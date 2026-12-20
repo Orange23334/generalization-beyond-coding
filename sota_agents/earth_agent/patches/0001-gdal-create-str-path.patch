@@ -1,0 +1,68 @@
+Patch against Earth-Agent, https://github.com/opendatalab/Earth-Agent,
+commit ca1dfaef750654331308a434966d307f1728fd90. Earth-Agent is licensed under the MIT License,
+Copyright (c) 2026 OpenDataLab. The lines below marked + and - are modifications of Earth-Agent
+source files made for the paper "Generalization Beyond Coding": GDAL output paths are passed as strings.
+The unmarked lines are quoted from Earth-Agent for context.
+
+diff --git a/agent/tools/Analysis.py b/agent/tools/Analysis.py
+index 8b6ee71..26300f8 100644
+--- a/agent/tools/Analysis.py
++++ b/agent/tools/Analysis.py
+@@ -570,7 +570,7 @@ def getis_ord_gi_star(image_path: str, weight_matrix: list, output_path: str) ->
+     # Save as float32 TIFF without georeference
+     driver = gdal.GetDriverByName("GTiff")
+     out_ds = driver.Create(
+-        TEMP_DIR / output_path,
++        str(TEMP_DIR / output_path),
+         xsize=gi_star.shape[1],
+         ysize=gi_star.shape[0],
+         bands=1,
+diff --git a/agent/tools/Inversion.py b/agent/tools/Inversion.py
+index e121033..d6bdc24 100644
+--- a/agent/tools/Inversion.py
++++ b/agent/tools/Inversion.py
+@@ -1037,7 +1037,7 @@ def ATI(
+         temp_dst = 'temp_dst.tif'
+         try:
+             driver = gdal.GetDriverByName('GTiff')
+-            dataset = driver.Create(temp_src, src_profile['width'], src_profile['height'], 1, gdal.GDT_Float32)
++            dataset = driver.Create(str(temp_src), src_profile['width'], src_profile['height'], 1, gdal.GDT_Float32)
+             transform = src_profile['transform']
+             geotransform = [transform[2], transform[0], transform[1], transform[5], transform[3], transform[4]]
+             dataset.SetGeoTransform(geotransform)
+diff --git a/agent/tools/Statistics.py b/agent/tools/Statistics.py
+index 89ed04e..929863f 100644
+--- a/agent/tools/Statistics.py
++++ b/agent/tools/Statistics.py
+@@ -2806,13 +2806,13 @@ def calculate_tif_average(file_list: list[str], output_path: str, uint8: bool =
+     
+     if len(avg_img.shape) == 2:
+         # Single band
+-        out_ds = driver.Create(output_path, cols, rows, 1, data_type)
++        out_ds = driver.Create(str(output_path), cols, rows, 1, data_type)
+         out_ds.SetGeoTransform(geotransform)
+         out_ds.SetProjection(projection)
+         out_ds.GetRasterBand(1).WriteArray(avg_img)
+     else:
+         # Multi band
+-        out_ds = driver.Create(output_path, cols, rows, bands, data_type)
++        out_ds = driver.Create(str(output_path), cols, rows, bands, data_type)
+         out_ds.SetGeoTransform(geotransform)
+         out_ds.SetProjection(projection)
+         for i in range(bands):
+@@ -2924,13 +2924,13 @@ def calculate_tif_difference(image_a_path: str, image_b_path: str, output_path:
+     
+     if len(diff_img.shape) == 2:
+         # Single band
+-        out_ds = driver.Create(output_path, cols_a, rows_a, 1, data_type)
++        out_ds = driver.Create(str(output_path), cols_a, rows_a, 1, data_type)
+         out_ds.SetGeoTransform(geotransform)
+         out_ds.SetProjection(projection)
+         out_ds.GetRasterBand(1).WriteArray(diff_img)
+     else:
+         # Multi band
+-        out_ds = driver.Create(output_path, cols_a, rows_a, bands_a, data_type)
++        out_ds = driver.Create(str(output_path), cols_a, rows_a, bands_a, data_type)
+         out_ds.SetGeoTransform(geotransform)
+         out_ds.SetProjection(projection)
+         for i in range(bands_a):

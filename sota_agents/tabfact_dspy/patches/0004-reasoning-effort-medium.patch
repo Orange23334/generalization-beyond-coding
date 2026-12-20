@@ -1,0 +1,34 @@
+Patch against tabfact-prompt-optimization, https://github.com/xiaodu0123/tabfact-prompt-optimization, commit
+df4beb245b57846b85d451ef00d63872d352bf5c. tabfact-prompt-optimization is licensed under the MIT License, Copyright (c) 2026
+Xiaotang Du (licenses/MIT-tabfact-prompt-optimization.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/scripts/utils.py b/scripts/utils.py
+index 342393c..4f2de64 100644
+--- a/scripts/utils.py
++++ b/scripts/utils.py
+@@ -131,8 +131,15 @@ def create_lm(model_name: str, port: int, config: dict[str, Any]) -> dspy.LM:
+     # `temperature=1.0` is passed explicitly because DSPy's own default is 0.0 and gpt-5.6-sol
+     # serves only its default; `max_tokens` likewise has to clear DSPy's floor for reasoning
+     # models. Both are properties of the backbone, not choices.
++    #
++    # `reasoning_effort` (patch 0004): every agent of the comparison sends the effort
++    # explicitly. It fails closed: an UNSET TABFACT_LM_REASONING_EFFORT still sends "medium", and
++    # only an explicitly EMPTY value omits the parameter (endpoint default). dspy.LM keeps it in
++    # self.kwargs, so it is in every request and in DSPy's cache key; litellm passes it through for
++    # `openai/<name>` models as the Chat Completions field `reasoning_effort`.
+     _base = os.environ.get("TABFACT_LM_BASE_URL")
+     if _base:
++        _effort = os.environ.get("TABFACT_LM_REASONING_EFFORT", "medium").strip()
+         return dspy.LM(
+             model=f"openai/{os.environ.get('TABFACT_LM_MODEL', model_name)}",
+             api_base=_base,
+@@ -141,6 +148,7 @@ def create_lm(model_name: str, port: int, config: dict[str, Any]) -> dspy.LM:
+             temperature=1.0,
+             max_tokens=int(os.environ.get("TABFACT_LM_MAX_TOKENS", "16000")),
+             cache=True,
++            **({"reasoning_effort": _effort} if _effort else {}),
+         )
+ 
+     if model_name == "gpt-4o":

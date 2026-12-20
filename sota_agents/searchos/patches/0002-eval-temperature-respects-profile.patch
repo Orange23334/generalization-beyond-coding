@@ -1,0 +1,55 @@
+Patch against SearchOS, https://github.com/antins-labs/SearchOS, commit
+31d9e4248f0256347f208a67346a0e7931553e81. SearchOS is licensed under the MIT License, Copyright (c) 2026 SearchOS contributors
+(licenses/MIT-SearchOS.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/eval/preprocess.py b/eval/preprocess.py
+index 7cd7150..08fcf88 100644
+--- a/eval/preprocess.py
++++ b/eval/preprocess.py
+@@ -122,10 +122,18 @@ async def clean_query(query: str, *, role: str = "judge", max_retries: int = 3)
+     from searchos.config.models import get_model_for
+ 
+     model = get_model_for(role)
+-    try:
+-        model = model.bind(temperature=0)
+-    except Exception:
+-        pass
++    # `temperature=0` is bound only when the role's profile actually sets a temperature.
++    # Changed for the comparison with a coding agent, not upstream: the hard-coded bind
++    # overrode the profile, and gpt-5.6-sol rejects any temperature but its default with
++    # a 400. Upstream never hit it because every builtin profile names a temperature.
++    # The failure is quiet -- clean_query tries three times, gives up, and falls back to
++    # the raw query, so the run continues with the query cleaner silently disabled.
++    from searchos.config.models import resolve_profile
++    if resolve_profile(role).temperature is not None:
++        try:
++            model = model.bind(temperature=0)
++        except Exception:
++            pass
+     prompt = _PROMPT.format(query=query)
+     parsed = None
+     last_raw = ""
+@@ -299,10 +307,17 @@ async def generate_schema_hints(
+     lines = [",".join(r) for r in rows]
+ 
+     model = get_model_for(role)
+-    try:
+-        model = model.bind(temperature=0)
+-    except Exception:
+-        pass
++    # `temperature=0` is bound only when the role's profile actually sets a temperature.
++    # Changed for the comparison with a coding agent, not upstream: the hard-coded bind
++    # overrode the profile, and gpt-5.6-sol rejects any temperature but its default with
++    # a 400. Upstream never hit it because every builtin profile names a temperature.
++    # The failure is quiet -- generate_schema_hints tries twice, gives up, and returns no hints.
++    from searchos.config.models import resolve_profile
++    if resolve_profile(role).temperature is not None:
++        try:
++            model = model.bind(temperature=0)
++        except Exception:
++            pass
+ 
+     is_table = (answer_type or "table") == "table"
+     if is_table:

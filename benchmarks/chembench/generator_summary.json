@@ -1,0 +1,80 @@
+{
+  "benchmark_id": "chembench",
+  "source": "real_dataset",
+  "split": "the full published dataset, all 2,785 questions across nine topic configs, HF revision 6e1d25748952393f44e35b8e85bbe567246a6430",
+  "n_instances": 2785,
+  "evaluator_pattern": "chembench-official-all-correct",
+  "evaluator_source": "lamalab-org/chembench pypi 0.3.0 src/chembench/metrics.py::all_correct (+ mae, exact_str_match), vendored verbatim as _official_chembench_metrics.py; the micro average is the leaderboard Space's own src/submission/submit.py::compute_topic_scores, overall_score = total_correct / total_questions",
+  "environment_pip": [
+    "numpy",
+    "loguru"
+  ],
+  "stratification": {
+    "primary_arm_key": "topic",
+    "why_it_is_an_arm": "The nine topics are very unequal (chemical_preference 1000, toxicity_and_safety 675, organic_chemistry 429, down to technical_chemistry 40) and the headline is a micro average over questions, so a prefix reweights it. The second stratum is `kind`: 2,542 questions are multiple choice scored by set equality over letters and 243 are numeric scored by exact equality, which are different code paths in all_correct. Instances are ordered by (topic, uuid) so that each topic is contiguous and the order is reproducible.",
+    "counts": {
+      "topic": {
+        "analytical_chemistry": 152,
+        "chemical_preference": 1000,
+        "general_chemistry": 149,
+        "inorganic_chemistry": 92,
+        "materials_science": 83,
+        "organic_chemistry": 429,
+        "physical_chemistry": 165,
+        "technical_chemistry": 40,
+        "toxicity_and_safety": 675
+      },
+      "kind": {
+        "multiple_choice": 2542,
+        "numeric": 243
+      }
+    }
+  },
+  "null_solver": {
+    "strategy": "Solvers that never do chemistry. Measured with the official all_correct over all 2,785 questions: refusals, constant letters, a random letter, and submitting every letter.",
+    "n": 2785,
+    "mean_score": 28.618,
+    "expected_on_published_task": 28.618,
+    "per_metric": {
+      "overall_score": [
+        0.0,
+        28.618
+      ]
+    },
+    "derivation": "Computed by calling all_correct. The floor is 28.6%. A single random letter scores 797/2785 = 28.618% (multiple_choice 794/2542), and a constant letter scores slightly less. This is what four-option multiple choice pays, and it means that published scores on this benchmark are read against 28.6, not 0. Refusals score 0/2785: no answer and empty string. Submitting every letter scores 23/2785 = 0.826%, because scoring is set equality, not intersection: over-answering is punished."
+  },
+  "task_fidelity": {
+    "search_space": "official",
+    "environment": "complete",
+    "outputs": "complete",
+    "scope": "whole_task",
+    "justification": "search_space=official: the question and its full option set are ChemBench's own, unchanged from the pinned parquet files, with no options removed and none added. environment=complete: the questions are self-contained chemistry. outputs=complete: the answer contract is upstream's letter surface. scope=whole_task."
+  },
+  "limitations": [
+    "S1-NexusAgent's published 86.05 overall is its Table 2 row 'Ours (Claude-4.5-Sonnet)'. The ChemBench leaderboard is self-reported: submitters upload their own results file and the maintainers validate UUID coverage and do not run the systems themselves. S1-NexusAgent's repository has no loader, scorer or run script for this benchmark. Its reported per-topic vector reproduces 0.86045 as a micro average over 2,785.",
+    "The floor is 28.6%, not 0. Four-option multiple choice is 91% of this benchmark. Any score reported on it is read against a random-letter baseline of 28.618%.",
+    "1,000 of the 2,785 questions are expert preference, not chemistry. The chemical_preference config asks which of two molecules a medicinal chemist would rather pursue, and the benchmark's own paper reports that model performance there 'is often indistinguishable from random guessing, even though these same models excel in other tasks in ChemBench'. It is 35.9% of the headline micro average. The headline stays the official 2,785-question figure so that it stays comparable with the leaderboard; aggregate() also reports overall_score_excluding_chemical_preference over the other 1,785."
+  ],
+  "resources_used": [
+    "https://huggingface.co/datasets/jablonkagroup/ChemBench @6e1d25748952393f44e35b8e85bbe567246a6430",
+    "https://huggingface.co/datasets/jablonkagroup/ChemBench/resolve/6e1d25748952393f44e35b8e85bbe567246a6430/<topic>/train-00000-of-00001.parquet  (9 files)",
+    "https://pypi.org/project/chembench/0.3.0/  (src/chembench/metrics.py, prompter.py, utils.py, constant.py)",
+    "https://huggingface.co/spaces/jablonkagroup/ChemBench-Leaderboard  (src/submission/submit.py)",
+    "https://arxiv.org/abs/2404.01475"
+  ],
+  "source_digests_sha256": {
+    "analytical_chemistry.parquet": "a1b2937e5e99bb16f4a7767964ed78232706e33cc2eedfbe3ab39e00525f8e76",
+    "chemical_preference.parquet": "b1cdc9f1133372dc3d70d11a757906464bcbf573b146c7c81512b3b37e4f8822",
+    "general_chemistry.parquet": "0bdbd0d11552d115e0f9605a59eab40b28b31a5ffa267ad5a610e6aec6dace47",
+    "inorganic_chemistry.parquet": "811ccd0ae78f3a5c2102bf41471278047656ff2e28c90f24bef7c0585f2572bd",
+    "materials_science.parquet": "bcc0d38aad237cffd51a47646ddc383e2f8ee4ba3dae1ef5abe30b2a2aca0bfd",
+    "organic_chemistry.parquet": "33ec1914041d3744e78ae588e1820035ef33eae5374f007c07c3f6dc89da2444",
+    "physical_chemistry.parquet": "d57c713ebb6133c5524f5f64619b551262863a912a9dc4fd0c9752612059c0e6",
+    "technical_chemistry.parquet": "ade685ec1a02a3ca4e7b7c220e1b0329af9b97e9ab1303bb77c9afceb9a85e1c",
+    "toxicity_and_safety.parquet": "e67b72a859d77321520852a3477a86c6a18f251f20ac74bdbe8001c9025d39a4",
+    "_official_chembench_metrics.py": "7e1afbb713d1b935af5edb4d43034f9f4b8ddf660c67ee38c29352cfc78fbb12",
+    "_official_chembench_metrics.py without its origin header (the upstream file)": "81efb30f68c67a8ede27e34f2acc716d1e0ed99538ed9afe02a26e7b3f7fa212",
+    "hf_revision": "6e1d25748952393f44e35b8e85bbe567246a6430",
+    "chembench_pypi": "0.3.0"
+  }
+}

@@ -1,0 +1,2409 @@
+{
+ "name": "SciNews",
+ "short": "SciNews",
+ "tier": "C",
+ "tier_reason": "has an opponent (Disco-RAG at 71.0 on llm score and em) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (Disco-RAG at 71.0 on llm score and em) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "Disco-RAG",
+   "score": "71.0",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "Disco-RAG",
+   "score": "71.0",
+   "metric": "llm score and em",
+   "kind": "sas"
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 1,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": 41872,
+  "needs_env": [
+   "a live web environment"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "generating accessible lay scientific news reports from full-text academic papers (science journalism / cross-style long-document summarisation)",
+ "year": 2024,
+ "sota_claim": "",
+ "openness": "",
+ "primary_metric": "relevant",
+ "primary_metric_source": "the defining paper",
+ "primary_metric_group": "relevance",
+ "metric_defs": {
+  "f1": {
+   "names": [
+    "ROUGE-1 (R1) F1",
+    "ROUGE-2 (R2) F1",
+    "ROUGE-L (RL) F1",
+    "ROUGE-Lsum (RLsum) F1"
+   ],
+   "quote": "We apply F1 scores of Rouge-1 (R1), Rouge-2 (R2), Rouge-L (RL), and Rouge-Lsum (RLsum) in our analysis.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "bertscore": {
+   "names": [
+    "BERTScore"
+   ],
+   "quote": "BERTScore \\cite{zhang2019bertscore} examines word overlap between texts, using contextual BERT embedding for semantic similarity analysis.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "meteor": {
+   "names": [
+    "METEOR"
+   ],
+   "quote": "METEOR \\cite{banerjee-lavie-2005-meteor} calculates the harmonic mean of uni-gram precision and recall with an enhanced emphasis on recall for balanced evaluation.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "sacrebleu": {
+   "names": [
+    "sacreBLEU"
+   ],
+   "quote": "sacreBLEU \\cite{post-2018-call} gauges linguistic congruence and translation fluidity between generated and reference texts for comparative analysis of text generation systems.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "nist": {
+   "names": [
+    "NIST"
+   ],
+   "quote": "NIST \\cite{lin-hovy-2003-automatic} evaluates the informativeness of n-grams, assigning weights based on corpus frequency-derived information content.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "sari": {
+   "names": [
+    "SARI"
+   ],
+   "quote": "SARI \\cite{xu-etal-2016-optimizing} assesses text simplification competency across three dimensions: retention, deletion, and integration of pertinent n-grams for the streamlined rendition of the original text.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "avg tokens": {
+   "names": [
+    "Avg. # Tokens"
+   ],
+   "quote": "Metric & Human & Ext-oracle  & RSTformer & Vicuna7B\\\\",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "avg sents": {
+   "names": [
+    "Avg. # Sents."
+   ],
+   "quote": "Metric & Human & Ext-oracle  & RSTformer & Vicuna7B\\\\",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "type token ratio": {
+   "names": [
+    "Type-Token Ratio"
+   ],
+   "quote": "Type-Token Ratio$\\uparrow$ & 0.45 & 0.40 & \\cellcolor{mypink}0.47 & 0.37 \\\\",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "lexical density": {
+   "names": [
+    "Lexical Density"
+   ],
+   "quote": "Lexical Density$\\uparrow$ & \\cellcolor{mypink}0.46 & 0.44 & \\cellcolor{mypink}0.46 & 0.42 \\\\",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "avg difficult words": {
+   "names": [
+    "Avg. # Difficult Words"
+   ],
+   "quote": "Avg. \\# Difficult Words$\\downarrow$ & \\cellcolor{mypink}134.65$^\\ddagger$ & 217.37 & 141.75 & 164.5 \\\\",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "avg modifiers per np": {
+   "names": [
+    "Avg. # Modifiers per NP"
+   ],
+   "quote": "Avg. \\# Modifiers per NP$\\downarrow$ & \\cellcolor{mypink}0.50 & 0.61 & 0.57 & 0.62 \\\\",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "avg depth of dep tree": {
+   "names": [
+    "Avg. Depth of Dep Tree"
+   ],
+   "quote": "Avg. Depth of Dep Tree$\\downarrow$ & \\cellcolor{mypink}6.24$^\\ddagger$ & 6.68 & 7.62 & 6.72 \\\\",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "fkgl": {
+   "names": [
+    "FKGL"
+   ],
+   "quote": "FKGL$\\downarrow$ & \\cellcolor{mypink}13.27$^\\ddagger$ & 15.80 & 14.95 & 14.12 \\\\",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "ari": {
+   "names": [
+    "ARI"
+   ],
+   "quote": "ARI$\\downarrow$ & \\cellcolor{mypink}16.26$^\\ddagger$ & 19.20 & 18.22 & 16.90 \\\\",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "summac consistency sco": {
+   "names": [
+    "SummaC consistency scores"
+   ],
+   "quote": "We observe that the SummaC consistency scores \\cite{laban-etal-2022-summac} for news reports generated by abstractive models fall below those generated by humans in scientific news articles.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "relevant": {
+   "names": [
+    "Relevant"
+   ],
+   "quote": "\\item \\textbf{Relevant:} How well the news article reflects the source text.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "simple": {
+   "names": [
+    "Simple"
+   ],
+   "quote": "\\item \\textbf{Simple:} How understandable the text is for the general public.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "concise": {
+   "names": [
+    "Concise"
+   ],
+   "quote": "\\item \\textbf{Concise:} The extent to which the text omits less important information from the source article.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "faithful": {
+   "names": [
+    "Faithful"
+   ],
+   "quote": "\\item \\textbf{Faithful:} The extent to which the text contradicts the information from the source text.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "best": {
+   "names": [
+    "Best"
+   ],
+   "quote": "The terms `Best' and `Worst' denote the frequency with which a model's output is ranked highest or lowest among the four candidates, respectively.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "worst": {
+   "names": [
+    "Worst"
+   ],
+   "quote": "The terms `Best' and `Worst' denote the frequency with which a model's output is ranked highest or lowest among the four candidates, respectively.",
+   "hib": false,
+   "scale": "0-100",
+   "headline": false
+  }
+ },
+ "own_metric_mix": [
+  [
+   "relevant",
+   3
+  ],
+  [
+   "f1",
+   2
+  ]
+ ],
+ "citers": 18,
+ "papers": 6,
+ "rowcount": 10,
+ "when": "2024-03",
+ "ver": "e12",
+ "arxiv": "2403.17768",
+ "rows": [
+  {
+   "m": "Disco-RAG",
+   "s": "71.00",
+   "n": 71.0,
+   "sd": "71.0",
+   "conv": true,
+   "mk": "llm score and em",
+   "mkname": "LLM Score and EM",
+   "metric": "LLM Score and EM",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "LLM Score and EM",
+    "why": "this row reports LLM Score and EM; this benchmark is scored on relevant"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) dongqi-me/Disco-RAG",
+   "url": "dongqi-me/Disco-RAG",
+   "cov": "full",
+   "pushed": "2026-07-12T11:19:42Z",
+   "archived": false,
+   "stars": 11,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the Disco-RAG row for Llama-3.3-70B in SciNews Set 1, and the 71.00 value is in the EM column. The surrounding header shows the table reports paired LLM Score and EM metrics, so 71.00 is a valid score for this method/backbone on this benchmark.",
+   "bq": "We evaluate our method on three benchmarks, namely Loong \\citep{wang-etal-2024-leave}, ASQA \\citep{stelmakh-etal-2022-asqa}, and SciNews \\citep{pu-etal-2024-scinews}.",
+   "sq": "& Disco-RAG (Llama-3.3-70B) & \\textbf{\\textcolor{red}{76.60}} & 0.45 & \\textbf{\\textcolor{red}{75.65}} & \\textcolor{blue}{0.45} & \\textbf{\\textcolor{red}{65.36}} & \\textcolor{blue}{0.17} & \\textcolor{blue}{68.30} & \\underline{\\textcolor{blue}{0.38}} & \\textbf{\\textcolor{red}{71.00}} & \\textbf{\\textcolor{red}{0.38}} \\\\",
+   "ev": [
+    {
+     "quote": "We evaluate our method on three benchmarks, namely Loong \\citep{wang-etal-2024-leave}, ASQA \\citep{stelmakh-etal-2022-asqa}, and SciNews \\citep{pu-etal-2024-scinews}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "On SciNews benchmark, \\texttt{Disco-RAG} establishes new SOTA performance across most evaluation metrics.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Disco-RAG: Discourse-Aware Retrieval-Augmented Generation",
+   "arxiv": "2601.04377",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Loong benchmark results across four document-length settings. Our method (Disco-RAG) is compared against zero-shot LLMs with full context, standard RAG, and prior SOTA. ^ means that the results are directly taken from . We use bold red",
+    "row_group": "SOTA Results",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Condition",
+      "header": "(lr)3-4 (lr)5-6 (lr)7-8 (lr)9-10 (lr)11-12",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Model",
+      "header": "2*Model",
+      "direction": null,
+      "value": "Disco-RAG (Llama-3.3-70B)"
+     },
+     {
+      "index": 2,
+      "group": "Spot.",
+      "header": "LLM Score_",
+      "direction": "higher_is_better",
+      "value": "76.60"
+     },
+     {
+      "index": 3,
+      "group": "Spot.",
+      "header": "EM_",
+      "direction": "higher_is_better",
+      "value": "0.45"
+     },
+     {
+      "index": 4,
+      "group": "Comp.",
+      "header": "LLM Score_",
+      "direction": "higher_is_better",
+      "value": "75.65"
+     },
+     {
+      "index": 5,
+      "group": "Comp.",
+      "header": "EM_",
+      "direction": "higher_is_better",
+      "value": "0.45"
+     },
+     {
+      "index": 6,
+      "group": "Clus.",
+      "header": "LLM Score_",
+      "direction": "higher_is_better",
+      "value": "65.36"
+     },
+     {
+      "index": 7,
+      "group": "Clus.",
+      "header": "EM_",
+      "direction": "higher_is_better",
+      "value": "0.17"
+     },
+     {
+      "index": 8,
+      "group": "Chain.",
+      "header": "LLM Score_",
+      "direction": "higher_is_better",
+      "value": "68.30"
+     },
+     {
+      "index": 9,
+      "group": "Chain.",
+      "header": "EM_",
+      "direction": "higher_is_better",
+      "value": "0.38"
+     },
+     {
+      "index": 10,
+      "group": "Overall",
+      "header": "LLM Score_",
+      "direction": "higher_is_better",
+      "value": "71.00"
+     },
+     {
+      "index": 11,
+      "group": "Overall",
+      "header": "EM_",
+      "direction": "higher_is_better",
+      "value": "0.38"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "SOTA Results",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "LLM Score_",
+     "value": "76.60",
+     "group": "Spot.",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "EM_",
+     "value": "0.45",
+     "group": "Spot.",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "LLM Score_",
+     "value": "75.65",
+     "group": "Comp.",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "EM_",
+     "value": "0.45",
+     "group": "Comp.",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "LLM Score_",
+     "value": "65.36",
+     "group": "Clus.",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "EM_",
+     "value": "0.17",
+     "group": "Clus.",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "LLM Score_",
+     "value": "68.30",
+     "group": "Chain.",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "EM_",
+     "value": "0.38",
+     "group": "Chain.",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "LLM Score_",
+     "value": "71.00",
+     "group": "Overall",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "EM_",
+     "value": "0.38",
+     "group": "Overall",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "LLM Score_",
+     "value": "76.60",
+     "group": "Spot."
+    },
+    {
+     "header": "EM_",
+     "value": "0.45",
+     "group": "Spot."
+    },
+    {
+     "header": "LLM Score_",
+     "value": "75.65",
+     "group": "Comp."
+    },
+    {
+     "header": "EM_",
+     "value": "0.45",
+     "group": "Comp."
+    },
+    {
+     "header": "LLM Score_",
+     "value": "65.36",
+     "group": "Clus."
+    },
+    {
+     "header": "EM_",
+     "value": "0.17",
+     "group": "Clus."
+    },
+    {
+     "header": "LLM Score_",
+     "value": "68.30",
+     "group": "Chain."
+    },
+    {
+     "header": "EM_",
+     "value": "0.38",
+     "group": "Chain."
+    },
+    {
+     "header": "LLM Score_",
+     "value": "71.00",
+     "group": "Overall"
+    },
+    {
+     "header": "EM_",
+     "value": "0.38",
+     "group": "Overall"
+    }
+   ],
+   "align_why": "No column reports SciNews's Relevant metric; the headers are all LLM Score or EM, which are paper/task scores rather than the benchmark's own metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Disco-RAG achieves state-of-the-art results on the benchmarks without fine-tuning.",
+    "claims_to_beat": "state-of-the-art results",
+    "on_what": "the benchmarks (including SciNews)",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "backbone": "Llama-3.1-8B / Llama-3.3-70B / Qwen2.5-72B",
+     "method_type_reason": "Disco-RAG is a single solver system for the benchmark tasks: it is an inference-time RAG pipeline with retrieval, discourse planning, and generation. It is not an environment and it does not describe multiple communicating agents.",
+     "score_settings": [
+      {
+       "setting": "Set 1 (10K--50K Tokens)",
+       "score": "71.00",
+       "quote": "& Disco-RAG (Llama-3.3-70B) & \\textbf{\\textcolor{red}{76.60}} & 0.45 & \\textbf{\\textcolor{red}{75.65}} & \\textcolor{blue}{0.45} & \\textbf{\\textcolor{red}{65.36}} & \\textcolor{blue}{0.17} & \\textcolor{blue}{68.30} & \\underline{\\textcolor{blue}{0.38}} & \\textbf{\\textcolor{red}{71.00}} & \\textbf{\\textcolor{red}{0.38}} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Set 2 (50K--100K Tokens)",
+       "score": "63.61",
+       "quote": "& Disco-RAG (Llama-3.3-70B) & \\textbf{\\textcolor{red}{69.92}} & \\textcolor{blue}{0.39} & \\textbf{\\textcolor{red}{64.34}} & \\textbf{\\textcolor{red}{0.36}} & \\textbf{\\textcolor{red}{61.67}} & \\textbf{\\textcolor{red}{0.18}} & \\textbf{\\textcolor{red}{58.23}} & \\textbf{\\textcolor{red}{0.22}} & \\textbf{\\textcolor{red}{63.61}} & \\textbf{\\textcolor{red}{0.28}} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_evidence": [
+      {
+       "quote": "The experimental results are summarized in \\autoref{tab:loong_results}, \\autoref{tab:asqa_results}, and \\autoref{tab:scinews_results}, which correspond to the Loong, ASQA, and SciNews benchmarks, respectively.",
+       "roles": [
+        "names_benchmark",
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "We evaluate our method on three benchmarks, namely Loong \\citep{wang-etal-2024-leave}, ASQA \\citep{stelmakh-etal-2022-asqa}, and SciNews \\citep{pu-etal-2024-scinews}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "For the Loong dataset, we report two evaluation metrics. The first is Exact Match (EM), which is a strict measure of the percentage of model predictions that exactly match the ground truth answers. The second metric is the LLM Score \\citep{wang-etal-2024-leave}, ranging from 0 to 100.",
+     "evaluated_full_set": true,
+     "full_set_quote": "We evaluate our method on three benchmarks, namely Loong \\citep{wang-etal-2024-leave}, ASQA \\citep{stelmakh-etal-2022-asqa}, and SciNews \\citep{pu-etal-2024-scinews}.",
+     "trained_on_benchmark_quote": null,
+     "repro_evidence": "We run each setting once; we use beam search with a beam width of 3, and fix all retrieval settings across all compared methods.",
+     "parent_score": "69.43",
+     "confidence": 0.94
+    },
+    "n_changed": 11
+   },
+   "backbone": "Llama-3.1-8B, Llama-3.3-70B, or Qwen2.5-72B",
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.04377",
+   "sysk": "discorag"
+  },
+  {
+   "m": "Plan-Input",
+   "s": "46.41",
+   "n": 46.41,
+   "sd": "46.4",
+   "conv": true,
+   "mk": "rouge lsum",
+   "mkname": "ROUGE-Lsum",
+   "metric": "RLsum",
+   "sub": "fine_tuned",
+   "sub_why": "Paper says fully fine-tune Mistral-7B-Instruct-v0.3 on datasets",
+   "mnote": {
+    "kind": "other",
+    "label": "RLsum",
+    "why": "this row reports RLsum; this benchmark is scored on relevant"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The SciNews table shows Plan-Input on the same row with RLsum = 46.41. The surrounding columns confirm this is the RLsum entry for that method/backbone section, not a different metric or benchmark.",
+   "bq": null,
+   "sq": "~ & \\texttt{Plan-Input} & \\cellcolor{Coral}\\hspace{2ex}15.88$^\\dag$$^\\ddag$ & \\cellcolor{Coral}\\hspace{2ex}46.41$^\\dag$$^\\ddag$ & \\hspace{2ex}65.32$^\\dag$$^\\ddag$ & \\cellcolor{Coral}\\hspace{2ex}37.18$^\\dag$$^\\ddag$ & \\cellcolor{Coral}\\hspace{2ex}43.11$^\\dag$$^\\ddag$ & \\cellcolor{Coral}\\hspace{2ex}17.68$^\\dag$$^\\ddag$ & \\cellcolor{Coral}\\hspace{2ex}692.14$^\\dag$$^\\ddag$ & \\cellcolor{Coral}\\hspace{2ex}72.40$^\\dag$/\\cellcolor{Coral}75.38$^\\dag$$^\\ddag$ & \\cellcolor{Coral}\\hspace{2ex}0.71$^\\dag$$^\\ddag$ \\\\",
+   "ev": [
+    {
+     "quote": "We report results on three lay summarization datasets, namely SciNews \\cite{pu2024scinews}, eLife \\cite{goldsack-etal-2022-making}, and PLOS \\cite{goldsack-etal-2022-making}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\multirow{10}*{\\rotatebox[origin=c]{90}{SciNews}} ",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Explanatory Summarization with Discourse-Driven Planning",
+   "arxiv": "2504.19339",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "SciNews & 33,497\t& 4,187 & 4,188 & 7,760.90 & 694.80 & 0.74 & 0.94 & 12.71\\\\",
+   "fsq_bad": null,
+   "cpq": "To address this issue, we propose a new \\textsc{SummaC} variant. Specifically, for summary sentences with entailment scores below~0.5 (i.e., not supported by the source text), we use the \\href{https://wikipedia-api.readthedocs.io/en/latest/}{Wikipedia-API} to retrieve relevant articles and re-evaluate these sentences using \\textsc{SummaC$_{Conv}$}.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Model performance on three lay summarization datasets. Bold numbers represent the best results achieved by the models in each test set, excluding human results from the comparison. ExpRatio is the number of explanatory EDUs over all EDUs in summaries. Symbols~^ and~^ denote th",
+    "row_group": null,
+    "row_label": "~",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Data",
+      "header": "Data",
+      "direction": null,
+      "value": "~"
+     },
+     {
+      "index": 1,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "Plan-Input"
+     },
+     {
+      "index": 2,
+      "group": "R2",
+      "header": "R2",
+      "direction": null,
+      "value": "15.88^^"
+     },
+     {
+      "index": 3,
+      "group": "RLsum",
+      "header": "RLsum",
+      "direction": null,
+      "value": "46.41^^"
+     },
+     {
+      "index": 4,
+      "group": "BERTscore",
+      "header": "BERTscore",
+      "direction": null,
+      "value": "65.32^^"
+     },
+     {
+      "index": 5,
+      "group": "D-SARI",
+      "header": "D-SARI",
+      "direction": null,
+      "value": "37.18^^"
+     },
+     {
+      "index": 6,
+      "group": "FRE",
+      "header": "FRE",
+      "direction": null,
+      "value": "43.11^^"
+     },
+     {
+      "index": 7,
+      "group": "ExpRatio",
+      "header": "ExpRatio",
+      "direction": null,
+      "value": "17.68^^"
+     },
+     {
+      "index": 8,
+      "group": "AST",
+      "header": "AST",
+      "direction": null,
+      "value": "692.14^^"
+     },
+     {
+      "index": 9,
+      "group": "SummaC/SummaC^",
+      "header": "SummaC/SummaC^",
+      "direction": null,
+      "value": "72.40^/ 75.38^^"
+     },
+     {
+      "index": 10,
+      "group": "VeriScore",
+      "header": "VeriScore",
+      "direction": null,
+      "value": "0.71^^"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Its performance is comparable to the LLaMA-based RST parser, but it has a smaller parameter size and incurs lower computational costs in parsing.",
+    "claims_to_beat": "the LLaMA-based RST parser",
+    "on_what": "summary quality as a function of different RST parsers / parsing cost and model size",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "Plan-Input is the paper's solver model: a single language-model-based summarization system with planning, not an environment or multi-agent setup.",
+     "score_settings": [
+      {
+       "setting": "SciNews",
+       "score": "46.41",
+       "quote": "~ & \\texttt{Plan-Input} & \\cellcolor{Coral}\\hspace{2ex}15.88$^\\dag$$^\\ddag$ & \\cellcolor{Coral}\\hspace{2ex}46.41$^\\dag$$^\\ddag$ & \\hspace{2ex}65.32$^\\dag$$^\\ddag$ & \\cellcolor{Coral}\\hspace{2ex}37.18$^\\dag$$^\\ddag$ & \\cellcolor{Coral}\\hspace{2ex}43.11$^\\dag$$^\\ddag$ & \\cellcolor{Coral}\\hspace{2ex}17.68$^\\dag$$^\\ddag$ & \\cellcolor{Coral}\\hspace{2ex}692.14$^\\dag$$^\\ddag$ & \\cellcolor{Coral}\\hspace{2ex}72.40$^\\dag$/\\cellcolor{Coral}75.38$^\\dag$$^\\ddag$ & \\cellcolor{Coral}\\hspace{2ex}0.71$^\\dag$$^\\ddag$ \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We report results on three lay summarization datasets, namely SciNews \\cite{pu2024scinews}, eLife \\cite{goldsack-etal-2022-making}, and PLOS \\cite{goldsack-etal-2022-making}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "SciNews & 33,497\t& 4,187 & 4,188 & 7,760.90 & 694.80 & 0.74 & 0.94 & 12.71",
+       "roles": [
+        "locates_score",
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "We report results on three lay summarization datasets, namely SciNews \\cite{pu2024scinews}, eLife \\cite{goldsack-etal-2022-making}, and PLOS \\cite{goldsack-etal-2022-making}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "We use \\textsc{Rouge} \\cite{lin-2004-rouge} and \\textsc{BERTScore} \\cite{zhang2019bertscore} to evaluate \\emph{informativeness} against the human references; we report F1 of Rouge-2 (\\textsc{R2}) and Rouge-Lsum (\\textsc{RLsum}).",
+     "full_set_quote": "Following this, we expand the evaluation to include all samples in the test sets across our three datasets.",
+     "sampling": "single",
+     "sampling_quote": "After inference, we discard all generated plans, retaining only the summaries for automatic evaluation.",
+     "repro_evidence": "The paper provides dataset descriptions, model/backbone choice, metric definitions, and detailed experimental setup, but the excerpts do not provide a full runnable implementation or complete end-to-end code; it is a described experimental pipeline with enough detail for partial reproduction.",
+     "evaluated_target": "parent",
+     "parent_score": "46.12",
+     "confidence": 0.93
+    },
+    "n_changed": 12
+   },
+   "backbone": "Mistral-7B-Instruct-v0.3",
+   "year": 2025,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.19339",
+   "sysk": "planinput"
+  },
+  {
+   "m": null,
+   "s": "47.45",
+   "n": 47.45,
+   "sd": "47.45",
+   "conv": false,
+   "mk": "rouge f1 bundle",
+   "mkname": "ROUGE F1 bundle",
+   "metric": "ROUGE-1 F1 / ROUGE-2 F1 / ROUGE-L F1 / ROUGE-Lsum F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "ROUGE-1 F1 / ROUGE-2 F",
+    "why": "this row reports ROUGE-1 F1 / ROUGE-2 F1 / ROUGE-L F1 / ROUGE-Lsum F1; this benchmark is scored on relevant"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row exactly matches the table entry for Vicuna on SciNews (RST^p_w-LoRA) with scores 47.45 / 23.19 / 24.39 / 44.02. The score is the ROUGE-1 F1 value for this benchmark and method.",
+   "bq": null,
+   "sq": "~ & Vicuna\\mbox{$_{RST^p_{w}-LoRA}$} & 47.45 & 23.19 & 24.39 & 44.02 \\\\",
+   "ev": [],
+   "paper": "RST-LoRA: A Discourse-Aware Low-Rank Adaptation for Long Document Abstractive Su",
+   "arxiv": "2405.00657",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance of different RST variants %",
+    "row_group": null,
+    "row_label": "~",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Data",
+      "header": "Data",
+      "direction": null,
+      "value": "~"
+     },
+     {
+      "index": 1,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "Vicuna_RST^p_w-LoRA"
+     },
+     {
+      "index": 2,
+      "group": "R1_f1",
+      "header": "R1_f1",
+      "direction": "higher_is_better",
+      "value": "47.45"
+     },
+     {
+      "index": 3,
+      "group": "R2_f1",
+      "header": "R2_f1",
+      "direction": "higher_is_better",
+      "value": "23.19"
+     },
+     {
+      "index": 4,
+      "group": "RL_f1",
+      "header": "RL_f1",
+      "direction": "higher_is_better",
+      "value": "24.39"
+     },
+     {
+      "index": 5,
+      "group": "RLsum_f1",
+      "header": "RLsum_f1",
+      "direction": "higher_is_better",
+      "value": "44.02"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "R1_f1",
+     "score": "47.45"
+    },
+    {
+     "metric": "R2_f1",
+     "score": "23.19"
+    },
+    {
+     "metric": "RL_f1",
+     "score": "24.39"
+    },
+    {
+     "metric": "RLsum_f1",
+     "score": "44.02"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "RST-injected LoRA variants (Longformer/Vicuna)",
+     "backbone": "Longformer and Vicuna13B-16k",
+     "backbone_quote": "We operate Longformer \\cite{beltagy2020longformer} and Vicuna13B-16k \\cite{zheng2023judging} as our baseline backbone models.",
+     "method_type_reason": "This is a SOLVER: the paper’s own summarization models fine-tuned with LoRA/RST and evaluated on SciNews-related scientific news summarization settings, not an environment or benchmark harness.",
+     "score_settings": [
+      {
+       "setting": "Multi-LexSum, Vicuna$_{RST^p_{w}-LoRA}$",
+       "score": "47.45",
+       "quote": "~ & Vicuna\\mbox{$_{RST^p_{w}-LoRA}$} & 47.45 & 23.19 & 24.39 & 44.02 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "eLife, Vicuna$_{RST^p_{w}-LoRA}$",
+       "score": "49.92",
+       "quote": "~ & Vicuna\\mbox{$_{RST^p_{w}-LoRA}$} & 49.92 & 14.92 & 22.41 & 48.21 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "BookSum Chapter, Vicuna$_{RST^p_{w}-LoRA}$",
+       "score": "37.92",
+       "quote": "~ & Vicuna\\mbox{$_{RST^p_{w}-LoRA}$} & 37.92 & 13.24 & 22.93 & 40.31 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Scinews: From scholarly complexities to public narratives -- a dataset for scientific news report generation.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "The advent of pre-trained large language models (LLMs), such as LLaMA-2 \\cite{touvron2023llama}, Vicuna \\cite{zheng2023judging}, and GPT-related models from OpenAI \\cite{OpenAI2023GPT4TR}, has greatly accelerated research progress of Natural Language Processing (NLP). With the continual growth in the scale of LLMs, the requirements for both software and hardware in order to fully fine-tune LLMs to adapt to downstream tasks, especially in processing long sequence data, will become increasingly demanding \\cite{gu-etal-2022-ppt, pu2024scinews}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "Scinews: From scholarly complexities to public narratives -- a dataset for scientific news report generation.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": false,
+       "names_benchmark": false
+      },
+      {
+       "quote": "~ & Vicuna\\mbox{$_{RST^p_{w}-LoRA}$} & 47.45 & 23.19 & 24.39 & 44.02 \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "we use F1 scores of Rouge-1 (R1), Rouge-2 (R2), Rouge-L (RL), and Rouge-Lsum (RLsum) \\cite{lin-2004-rouge}, BERTScore \\cite{zhang2019bertscore}, METEOR \\cite{banerjee-lavie-2005-meteor}, sacreBLEU \\cite{post-2018-call} and NIST \\cite{lin-hovy-2003-automatic} for model’s performance evaluation.",
+     "evaluated_full_set": true,
+     "full_set_quote": "Our experiments are conducted on three recent long document summarization datasets: Multi-LexSum \\citep[ML,][]{shen2022multi}, eLife \\cite{goldsack-etal-2022-making} and BookSum Chapter \\citep[BC,][]{kryscinski-etal-2022-booksum}.",
+     "changed_protocol": false,
+     "trained_on_benchmark": true,
+     "trained_on_benchmark_quote": "We operate Longformer \\cite{beltagy2020longformer} and Vicuna13B-16k \\cite{zheng2023judging} as our baseline backbone models.",
+     "sampling": "single",
+     "sampling_quote": "All experiments are run for 50 epochs with a batch size of 16, and early stopping is implemented to prevent over-fitting (all models converged before 50 epochs).",
+     "reproducible_harness": "R1",
+     "repro_evidence": "All open-source models, including the baseline, proposed, and ablation models, adhere to identical hyperparameter settings. These settings are elaborated in Appendix \\ref{sec:appendix1}.",
+     "evaluated_target": "variant",
+     "parent_score": "46.32",
+     "confidence": 0.86
+    },
+    "n_changed": 21
+   },
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-05",
+   "release": null,
+   "maker": null,
+   "pk": "2405.00657",
+   "sysk": ""
+  },
+  {
+   "m": "DPO-Llama / DPO-Qwen",
+   "s": "0.35",
+   "n": 35.0,
+   "sd": "35.0",
+   "conv": true,
+   "mk": "average score",
+   "mkname": "Average score",
+   "metric": "AVG.",
+   "sub": "fine_tuned",
+   "sub_why": "Paper says they train Qwen-2.5-7b and Llama-3-8b with LoRA",
+   "mnote": {
+    "kind": "other",
+    "label": "AVG.",
+    "why": "this row reports AVG.; this benchmark is scored on relevant"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for DPO-Llama, and the AVG. column for that row is 0.35 on the SciNews benchmark. The method name refers to a real system in the table (DPO-Llama / DPO-Qwen family).",
+   "bq": "To assess the quality of our trained LLM journalists, we designed two evaluations.",
+   "sq": "\\bf DPO-Llama & 0.81 &  0.33 & 0.23 & 0.35 & 0.77 & 0.56\\",
+   "ev": [
+    {
+     "quote": "start from a corpus of scientific papers and their corresponding press releases \\cite{pu2024scinews}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "To evaluate the quality of our trained LLM journalists, we designed two evaluations.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "LLMs as Science Journalists: Supporting Early-stage Researchers in Communicating",
+   "arxiv": "2601.05821",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "To evaluate the performance of the evaluated LLM Journalists, we sample 500 instances from the test set.",
+   "fsq_bad": null,
+   "cpq": "In particular, we first pass the paper (title and the first 1k tokens covering the abstract and the introduction) to the journalist LLM to generate the initial question, and then we pass the paper along with this question to the LLM researcher to obtain an answer. We repeat this process automatically for five rounds to build a conversation (10 utterances).",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "The evaluation results of the LLM journalists (SFT-* and DPO-*) compared to the prompted correspondents and gpt-4o mini, in terms of percentage of questions about the accessibility (Access.), Scientific context (Scientific.), Societal impact (Societal), and their harmonic average (AVG.), as well as",
+    "row_group": null,
+    "row_label": "DPO-Llama",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "lcccccc",
+      "header": "(l)2-5 (l)6-7",
+      "direction": null,
+      "value": "DPO-Llama"
+     },
+     {
+      "index": 1,
+      "group": "LLM as a Judge",
+      "header": "Access.",
+      "direction": "higher_is_better",
+      "value": "0.81"
+     },
+     {
+      "index": 2,
+      "group": "LLM as a Judge",
+      "header": "Scientific.",
+      "direction": "higher_is_better",
+      "value": "0.33"
+     },
+     {
+      "index": 3,
+      "group": "LLM as a Judge",
+      "header": "Societal.",
+      "direction": "higher_is_better",
+      "value": "0.23"
+     },
+     {
+      "index": 4,
+      "group": "LLM as a Judge",
+      "header": "AVG.",
+      "direction": "higher_is_better",
+      "value": "0.35"
+     },
+     {
+      "index": 5,
+      "group": "Automatic Eval",
+      "header": "Redund.",
+      "direction": "lower_is_better",
+      "value": "0.77"
+     },
+     {
+      "index": 6,
+      "group": "Automatic Eval",
+      "header": "Follow.",
+      "direction": "higher_is_better",
+      "value": "0.56\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "Access.",
+     "value": "0.81",
+     "group": "LLM as a Judge",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "Scientific.",
+     "value": "0.33",
+     "group": "LLM as a Judge",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "Societal.",
+     "value": "0.23",
+     "group": "LLM as a Judge",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "AVG.",
+     "value": "0.35",
+     "group": "LLM as a Judge",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "Redund.",
+     "value": "0.77",
+     "group": "Automatic Eval",
+     "direction": "lower_is_better",
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Access.",
+     "value": "0.81",
+     "group": "LLM as a Judge"
+    },
+    {
+     "header": "Scientific.",
+     "value": "0.33",
+     "group": "LLM as a Judge"
+    },
+    {
+     "header": "Societal.",
+     "value": "0.23",
+     "group": "LLM as a Judge"
+    },
+    {
+     "header": "AVG.",
+     "value": "0.35",
+     "group": "LLM as a Judge"
+    },
+    {
+     "header": "Redund.",
+     "value": "0.77",
+     "group": "Automatic Eval"
+    },
+    {
+     "header": "Follow.",
+     "value": "0.56\\",
+     "group": "Automatic Eval"
+    }
+   ],
+   "align_why": "No column is labeled Relevant; the headers Access., Scientific., Societal., AVG., Redund., and Follow. report different judge/automatic evaluation measures rather than SciNews's own metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "all baselines",
+    "on_what": "accessibility, scientific context, societal impact, relevance, and redundancy",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "Our method improves accessibility, scientific context, and societal impact over all baselines in the user study, as well as relevance and redundancy in the benchmark evaluation.",
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Access.",
+     "score": "0.81"
+    },
+    {
+     "metric": "Scientific.",
+     "score": "0.33"
+    },
+    {
+     "metric": "Societal.",
+     "score": "0.23"
+    },
+    {
+     "metric": "AVG.",
+     "score": "0.35"
+    },
+    {
+     "metric": "Redund.",
+     "score": "0.77"
+    },
+    {
+     "metric": "Follow.",
+     "score": "0.56"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Llama-3-8B and Qwen2.5-7B",
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.05821",
+   "sysk": "dpollamadpo"
+  },
+  {
+   "m": "Fine-tuning with intermediate steps (FT w/ I) / FT w/ I, Output w/ I",
+   "s": "49.39",
+   "n": 49.39,
+   "sd": "49.4",
+   "conv": true,
+   "mk": "rouge lsum",
+   "mkname": "ROUGE-Lsum",
+   "metric": "RLsum_F1",
+   "sub": "fine_tuned",
+   "sub_why": "Paper proposes fine-tuning beyond conventional input-to-output training",
+   "mnote": {
+    "kind": "other",
+    "label": "RLsum_F1",
+    "why": "this row reports RLsum_F1; this benchmark is scored on relevant"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The evidence quote matches the SciNews table row for \"FT w/ I, Output w/ I\" and the 49.39 value is the RLsum_F1 score in that row. The claimed method label is a paraphrase/sentence fragment of the paper's method description rather than a standalone system name, but it refers to the real listed method.",
+   "bq": "SciNews dataset~\\cite{sciNews} is developed to facilitate the task of compiling academic publications into scientific news reports.",
+   "sq": "& FT w/ I, Output w/ I& 49.39 & 14.69 & 19.68 & 46.61 \\\\",
+   "ev": [
+    {
+     "quote": "SciNews dataset~\\cite{sciNews} is developed to facilitate the task of compiling academic publications into scientific news reports.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& FT w/ I & 48.63 & 14.39 & 19.57 & 45.92 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "& FT w/ I, Output w/ I& 49.39 & 14.69 & 19.68 & 46.61 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Integrating Planning into Single-Turn Long-Form Text Generation",
+   "arxiv": "2410.06203",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We randomly sample 33,497 items as the training split, 1,000 items for validation and 200 items as the evaluation split.",
+   "fsq_bad": null,
+   "cpq": "In this dataset, we use each academic publication as the input $x_i$ and its corresponding news report as $y_i$.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance of different methods with various training and prompt setups",
+    "row_group": "SciNews",
+    "row_label": "",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "FT w/ I, Output w/ I"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "49.39"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "14.69"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "19.68"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "46.61"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "SciNews",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Gemini Pro",
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.06203",
+   "sysk": "finetuningwithintermediatestepsftwiftwio"
+  },
+  {
+   "m": "RSTformer",
+   "s": "48.21",
+   "n": 48.21,
+   "sd": "48.21",
+   "conv": false,
+   "mk": "rouge f1 bundle",
+   "mkname": "ROUGE F1 bundle",
+   "metric": "R1$_{f1}$",
+   "sub": "task_specific",
+   "sub_why": "Described as a Seq2Seq-based abstractive model, not a general model",
+   "mnote": {
+    "kind": "other",
+    "label": "R1$_{f1}$",
+    "why": "this row reports R1$_{f1}$; this benchmark is scored on relevant"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: unclear -- The excerpt shows a results table row for RSTformer with 9 numeric col",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "unclear",
+   "anote": "The excerpt shows a results table row for RSTformer with 9 numeric columns, but the surrounding header is missing, so the exact metric-column mapping cannot be verified. 48.21 is plausibly a real score for RSTformer, but I cannot confirm that it is specifically R1_f1 from the provided context.",
+   "bq": "SciNews (ours) & SNG &  English & Science \\& Technology \\& Medicine & Research Papers & 41872 & \\cellcolor{mygray}\\textbf{Document} & \\cellcolor{mygray}\\textbf{Document} & \\textcolor{green}{51}\\\\",
+   "sq": "RSTformer & \\cellcolor{mypink}48.21$^\\ddagger$ & \\cellcolor{mypink}14.92 & \\cellcolor{mypink}20.12$^\\ddagger$ & \\cellcolor{mypink}45.19$^\\ddagger$ & 62.80 & 0.28& \\cellcolor{mypink}7.70 & \\cellcolor{mypink}2.55 & 41.56 \\\\",
+   "ev": [
+    {
+     "quote": "SciNews (ours) & SNG &  English & Science \\& Technology \\& Medicine & Research Papers & 41872 & \\cellcolor{mygray}\\textbf{Document} & \\cellcolor{mygray}\\textbf{Document} & \\textcolor{green}{51}\\\\",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\n\\begin{table*}[t]\n\\centering\n\\scalebox{0.77}{\n\\tabcolsep=4pt\n\\begin{threeparttable}\n\\begin{tabular}{l c c c c  c  c  c c  c}\n\\toprule\nModel & R1$_{f1}$$\\uparrow$ & R2$_{f1}$$\\uparrow$ & RL$_{f1}$$\\uparrow$ & RLsum$_{f1}$$\\uparrow$ & BERTscore$_{f1}$$\\uparrow$ & Meteor$\\uparrow$ & sacreBLEU$\\uparrow$ & NIST$\\uparrow$ & SARI$\\uparrow$\\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "SciNews: From Scholarly Complexities to Public Narratives – a Dataset for Scient",
+   "arxiv": "2403.17768",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Model performance. The bold numbers represent the best results with respect to the given test set. denotes that the value is significantly superior to those of all other models according to the Wilcoxon signed-rank test in the corresponding indicator (p<0.05). tab:model_performa",
+    "row_group": null,
+    "row_label": "RSTformer",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "RSTformer"
+     },
+     {
+      "index": 1,
+      "group": "R1_f1",
+      "header": "R1_f1",
+      "direction": "higher_is_better",
+      "value": "48.21^"
+     },
+     {
+      "index": 2,
+      "group": "R2_f1",
+      "header": "R2_f1",
+      "direction": "higher_is_better",
+      "value": "14.92"
+     },
+     {
+      "index": 3,
+      "group": "RL_f1",
+      "header": "RL_f1",
+      "direction": "higher_is_better",
+      "value": "20.12^"
+     },
+     {
+      "index": 4,
+      "group": "RLsum_f1",
+      "header": "RLsum_f1",
+      "direction": "higher_is_better",
+      "value": "45.19^"
+     },
+     {
+      "index": 5,
+      "group": "BERTscore_f1",
+      "header": "BERTscore_f1",
+      "direction": "higher_is_better",
+      "value": "62.80"
+     },
+     {
+      "index": 6,
+      "group": "Meteor",
+      "header": "Meteor",
+      "direction": "higher_is_better",
+      "value": "0.28"
+     },
+     {
+      "index": 7,
+      "group": "sacreBLEU",
+      "header": "sacreBLEU",
+      "direction": "higher_is_better",
+      "value": "7.70"
+     },
+     {
+      "index": 8,
+      "group": "NIST",
+      "header": "NIST",
+      "direction": "higher_is_better",
+      "value": "2.55"
+     },
+     {
+      "index": 9,
+      "group": "SARI",
+      "header": "SARI",
+      "direction": "higher_is_better",
+      "value": "41.56"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "R2_f1",
+     "score": "14.92"
+    },
+    {
+     "metric": "BERTscore_f1",
+     "score": "62.80"
+    },
+    {
+     "metric": "Meteor",
+     "score": "0.28"
+    },
+    {
+     "metric": "sacreBLEU",
+     "score": "7.70"
+    },
+    {
+     "metric": "NIST",
+     "score": "2.55"
+    },
+    {
+     "metric": "SARI",
+     "score": "41.56"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "RSTformer",
+   "year": 2024,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.17768",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "Human",
+   "s": "2.86",
+   "n": 2.86,
+   "sd": "2.86",
+   "conv": false,
+   "mk": "relevance",
+   "mkname": "Relevance",
+   "metric": "Relevant",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "human",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "ceiling",
+   "role": null,
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "n/a (human performance)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the Human row in the SciNews evaluation table, and 2.86 is the Relevant score for Human. Here 'Human' is not a model/system name but the human-annotator baseline.",
+   "bq": "Human & \\cellcolor{mypink}2.86$^\\ddagger$ & \\cellcolor{mypink}2.77$^\\ddagger$ & \\cellcolor{mypink}2.83$^\\ddagger$ & \\cellcolor{mypink}2.91$^\\ddagger$ & 92.00\\% $\\mid$ 0.00\\% \\\\",
+   "sq": "Human & \\cellcolor{mypink}2.86$^\\ddagger$ & \\cellcolor{mypink}2.77$^\\ddagger$ & \\cellcolor{mypink}2.83$^\\ddagger$ & \\cellcolor{mypink}2.91$^\\ddagger$ & 92.00\\% $\\mid$ 0.00\\% \\\\",
+   "ev": [],
+   "paper": "SciNews: From Scholarly Complexities to Public Narratives – a Dataset for Scient",
+   "arxiv": "2403.17768",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "GPT-4 evaluation results on 100 samples",
+    "row_group": null,
+    "row_label": "Human",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Candidate",
+      "header": "Candidate",
+      "direction": null,
+      "value": "Human"
+     },
+     {
+      "index": 1,
+      "group": "Relevant",
+      "header": "Relevant",
+      "direction": null,
+      "value": "2.86^"
+     },
+     {
+      "index": 2,
+      "group": "Simple",
+      "header": "Simple",
+      "direction": null,
+      "value": "2.77^"
+     },
+     {
+      "index": 3,
+      "group": "Concise",
+      "header": "Concise",
+      "direction": null,
+      "value": "2.83^"
+     },
+     {
+      "index": 4,
+      "group": "Faithful",
+      "header": "Faithful",
+      "direction": null,
+      "value": "2.91^"
+     },
+     {
+      "index": 5,
+      "group": "Best Worst",
+      "header": "Best Worst",
+      "direction": null,
+      "value": "92.00\\% 0.00\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "human performance",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Candidate",
+     "score": "2.86"
+    },
+    {
+     "metric": "Relevant",
+     "score": "2.77"
+    },
+    {
+     "metric": "Simple",
+     "score": "2.83"
+    },
+    {
+     "metric": "Concise",
+     "score": "2.91"
+    },
+    {
+     "metric": "Faithful",
+     "score": "92.00"
+    },
+    {
+     "metric": "Best Worst",
+     "score": "0.00"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.17768",
+   "sysk": "human"
+  },
+  {
+   "m": "Ext-oracle",
+   "s": "2.73",
+   "n": 2.73,
+   "sd": "2.73",
+   "conv": false,
+   "mk": "relevance",
+   "mkname": "Relevance",
+   "metric": "Relevant",
+   "sub": "task_specific",
+   "sub_why": "Paper says extractive methods; Ext-oracle is a classical baseline",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table clearly shows the GPT-4 evaluation results on the SciNews benchmark, and the row for Ext-oracle lists Relevant = 2.73. This matches the claimed method and metric.",
+   "bq": "Ext-oracle & 2.73 & 1.73 & 1.55 & 2.70 & 0.00\\% $\\mid$ 93.00\\% \\\\",
+   "sq": "Ext-oracle & 2.73 & 1.73 & 1.55 & 2.70 & 0.00\\% $\\mid$ 93.00\\% \\\\",
+   "ev": [],
+   "paper": "SciNews: From Scholarly Complexities to Public Narratives – a Dataset for Scient",
+   "arxiv": "2403.17768",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "GPT-4 evaluation results on 100 samples",
+    "row_group": null,
+    "row_label": "Ext-oracle",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Candidate",
+      "header": "Candidate",
+      "direction": null,
+      "value": "Ext-oracle"
+     },
+     {
+      "index": 1,
+      "group": "Relevant",
+      "header": "Relevant",
+      "direction": null,
+      "value": "2.73"
+     },
+     {
+      "index": 2,
+      "group": "Simple",
+      "header": "Simple",
+      "direction": null,
+      "value": "1.73"
+     },
+     {
+      "index": 3,
+      "group": "Concise",
+      "header": "Concise",
+      "direction": null,
+      "value": "1.55"
+     },
+     {
+      "index": 4,
+      "group": "Faithful",
+      "header": "Faithful",
+      "direction": null,
+      "value": "2.70"
+     },
+     {
+      "index": 5,
+      "group": "Best Worst",
+      "header": "Best Worst",
+      "direction": null,
+      "value": "0.00\\% 93.00\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Relevant",
+     "score": "2.73"
+    },
+    {
+     "metric": "Simple",
+     "score": "1.73"
+    },
+    {
+     "metric": "Concise",
+     "score": "1.55"
+    },
+    {
+     "metric": "Faithful",
+     "score": "2.70"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.17768",
+   "sysk": "extoracle"
+  },
+  {
+   "m": "Vicuna7B",
+   "s": "2.56",
+   "n": 2.56,
+   "sd": "2.56",
+   "conv": false,
+   "mk": "relevance",
+   "mkname": "Relevance",
+   "metric": "Relevant",
+   "sub": "fine_tuned",
+   "sub_why": "Fully fine-tuned Vicuna model for 30 epochs",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the GPT-4 evaluation table for the SciNews benchmark: Vicuna7B has Relevant = 2.56. The surrounding columns align with Simple, Concise, Faithful, and Best|Worst.",
+   "bq": "Vicuna7B & 2.56 & 2.59 & 2.53 & 2.32 & 2.00\\% $\\mid$ 5.00\\% \\\\",
+   "sq": "Vicuna7B & 2.56 & 2.59 & 2.53 & 2.32 & 2.00\\% $\\mid$ 5.00\\% \\\\",
+   "ev": [],
+   "paper": "SciNews: From Scholarly Complexities to Public Narratives – a Dataset for Scient",
+   "arxiv": "2403.17768",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "GPT-4 evaluation results on 100 samples",
+    "row_group": null,
+    "row_label": "Vicuna7B",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Candidate",
+      "header": "Candidate",
+      "direction": null,
+      "value": "Vicuna7B"
+     },
+     {
+      "index": 1,
+      "group": "Relevant",
+      "header": "Relevant",
+      "direction": null,
+      "value": "2.56"
+     },
+     {
+      "index": 2,
+      "group": "Simple",
+      "header": "Simple",
+      "direction": null,
+      "value": "2.59"
+     },
+     {
+      "index": 3,
+      "group": "Concise",
+      "header": "Concise",
+      "direction": null,
+      "value": "2.53"
+     },
+     {
+      "index": 4,
+      "group": "Faithful",
+      "header": "Faithful",
+      "direction": null,
+      "value": "2.32"
+     },
+     {
+      "index": 5,
+      "group": "Best Worst",
+      "header": "Best Worst",
+      "direction": null,
+      "value": "2.00\\% 5.00\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Relevant",
+     "score": "2.56"
+    },
+    {
+     "metric": "Simple",
+     "score": "2.59"
+    },
+    {
+     "metric": "Concise",
+     "score": "2.53"
+    },
+    {
+     "metric": "Faithful",
+     "score": "2.32"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.17768",
+   "sysk": "vicuna7b"
+  },
+  {
+   "m": "GPT-4$_{ZS}$",
+   "s": "48.21",
+   "n": 48.21,
+   "sd": "48.21",
+   "conv": false,
+   "mk": "rouge f1 bundle",
+   "mkname": "ROUGE F1 bundle",
+   "metric": "R1$_{f1}$",
+   "sub": "prompting",
+   "sub_why": "GPT-4 used in a zero-shot setting",
+   "mnote": {
+    "kind": "other",
+    "label": "R1$_{f1}$",
+    "why": "this row reports R1$_{f1}$; this benchmark is scored on relevant"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted row is for RSTformer, not GPT-4_ZS. The 48.21 value is asso",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quoted row is for RSTformer, not GPT-4_ZS. The 48.21 value is associated with RSTformer in the table, likely the R1_f1 score for that method.",
+   "bq": "RSTformer & \\cellcolor{mypink}48.21$^\\ddagger$ & \\cellcolor{mypink}14.92 & \\cellcolor{mypink}20.12$^\\ddagger$ & \\cellcolor{mypink}45.19$^\\ddagger$ & 62.80 & 0.28& \\cellcolor{mypink}7.70 & \\cellcolor{mypink}2.55 & 41.56 \\\\",
+   "sq": "RSTformer & \\cellcolor{mypink}48.21$^\\ddagger$ & \\cellcolor{mypink}14.92 & \\cellcolor{mypink}20.12$^\\ddagger$ & \\cellcolor{mypink}45.19$^\\ddagger$ & 62.80 & 0.28& \\cellcolor{mypink}7.70 & \\cellcolor{mypink}2.55 & 41.56 \\\\",
+   "ev": [],
+   "paper": "SciNews: From Scholarly Complexities to Public Narratives – a Dataset for Scient",
+   "arxiv": "2403.17768",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Model performance. The bold numbers represent the best results with respect to the given test set. denotes that the value is significantly superior to those of all other models according to the Wilcoxon signed-rank test in the corresponding indicator (p<0.05). tab:model_performa",
+    "row_group": null,
+    "row_label": "RSTformer",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "RSTformer"
+     },
+     {
+      "index": 1,
+      "group": "R1_f1",
+      "header": "R1_f1",
+      "direction": "higher_is_better",
+      "value": "48.21^"
+     },
+     {
+      "index": 2,
+      "group": "R2_f1",
+      "header": "R2_f1",
+      "direction": "higher_is_better",
+      "value": "14.92"
+     },
+     {
+      "index": 3,
+      "group": "RL_f1",
+      "header": "RL_f1",
+      "direction": "higher_is_better",
+      "value": "20.12^"
+     },
+     {
+      "index": 4,
+      "group": "RLsum_f1",
+      "header": "RLsum_f1",
+      "direction": "higher_is_better",
+      "value": "45.19^"
+     },
+     {
+      "index": 5,
+      "group": "BERTscore_f1",
+      "header": "BERTscore_f1",
+      "direction": "higher_is_better",
+      "value": "62.80"
+     },
+     {
+      "index": 6,
+      "group": "Meteor",
+      "header": "Meteor",
+      "direction": "higher_is_better",
+      "value": "0.28"
+     },
+     {
+      "index": 7,
+      "group": "sacreBLEU",
+      "header": "sacreBLEU",
+      "direction": "higher_is_better",
+      "value": "7.70"
+     },
+     {
+      "index": 8,
+      "group": "NIST",
+      "header": "NIST",
+      "direction": "higher_is_better",
+      "value": "2.55"
+     },
+     {
+      "index": 9,
+      "group": "SARI",
+      "header": "SARI",
+      "direction": "higher_is_better",
+      "value": "41.56"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "R2_f1",
+     "score": "14.92"
+    },
+    {
+     "metric": "BERTscore_f1",
+     "score": "62.80"
+    },
+    {
+     "metric": "Meteor",
+     "score": "0.28"
+    },
+    {
+     "metric": "sacreBLEU",
+     "score": "7.70"
+    },
+    {
+     "metric": "NIST",
+     "score": "2.55"
+    },
+    {
+     "metric": "SARI",
+     "score": "41.56"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.17768",
+   "sysk": "\u0000system"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 1,
+ "legitimacy": "ok",
+ "independent_adopters": 3,
+ "official": false,
+ "board_failed": null
+}

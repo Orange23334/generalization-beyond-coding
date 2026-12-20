@@ -1,0 +1,52 @@
+{
+  "benchmark": "STaRK-PRIME (Semi-structured Textual and Relational Knowledge base retrieval, PRIME dataset) --- one of STaRK's three datasets; STaRK defines no cross-dataset topline and every score is per dataset",
+  "web_mode": "corpus_retrieval",
+  "k": 1,
+  "budget_turns": 24,
+  "eval_n": 2801,
+  "emit_n": 2801,
+  "eval_scope": "prime_full_synthetic_test_split",
+  "metric": "Hit@1 x100 over the full 129,375-node PRIME candidate pool, computed by the benchmark's own stark_qa.evaluator.Evaluator (torchmetrics retrieval_hit_rate), copied verbatim from snap-stanford/stark @b246b9490b1dc216892ce78303140014506932c1, as an unweighted mean over the queries. aggregate() returns Hit@1, the column in which published systems report PRIME results, and reports Hit@5, Recall@20 and MRR beside it. Recall@20 is the official retrieval_recall(top_k=20).",
+  "sota_score": 48.2,
+  "sota_system": "ARK (Adaptive Retriever of Knowledge), Polonuer et al., 'Autonomous Knowledge Graph Exploration with Adaptive Breadth-Depth Retrieval', arXiv:2601.13969, ACL 2026 Main. Table 1, 'Retrieval performance on STaRK synthetic test sets': PRIME Hit@1 48.20 (R@20 69.46, MRR 57.68), GPT-4.1 backbone, n = 3 parallel agents, T_max = 20 (Appendix A.2). The table's own baselines (BM25 12.75, ada-002 12.63) are STaRK's canonical full-split values, so 48.20 is on the full n=2801 test split, not the paper's 10% ablation subset. Code mims-harvard/ark @8d3191b9de1e.",
+  "post_cutoff": false,
+  "tools_required": [
+    "shell and python over a staged 129,375-node knowledge base (no network)",
+    "the agent builds its own retrieval index; no embedding model and no vector index are provided"
+  ],
+  "needs_env": false,
+  "emit_n_note": "The number of instances to emit: the full official synthetic test split of PRIME, which is also the set the published systems are evaluated on. Emitting fewer gives a subsample; state its n.",
+  "web_mode_source": "The task is retrieval over a knowledge base that is staged with every instance (data/nodes.jsonl.xz and data/edges.csv.xz, about 17 MB); nothing outside it is needed, and the benchmark's queries and gold answers are public.",
+  "metric_source": {
+    "scorer": "snap-stanford/stark @b246b9490b1dc216892ce78303140014506932c1, file stark_qa/evaluator.py (PyPI stark-qa 1.1.0), copied byte for byte as _stark_qa_evaluator.py (sha256 of the upstream file 52c5ba23923d3e5febaeb1783e1aa02c7aa8e11254aa9bbab687119c017c470d; the copy is that file with a header added). evaluator.py calls Evaluator.evaluate; nothing is reimplemented. The metric list ['hit@1','hit@5','recall@20','mrr'], the candidate pool range(129375) and the truncation of a submission to its first 100 ids are the official leaderboard's, from the Hugging Face Space snap-stanford/stark-leaderboard @a4853d13040afec21215dfa629a7683825c46041, app.py lines 207, 181-185 and 166."
+  },
+  "k_source": {
+    "our_k": 1,
+    "note": "One attempt per query. The published training-free systems on this benchmark are evaluated with fixed settings and no repeated sampling."
+  },
+  "comparator_repo": {
+    "system": "ARK",
+    "url": "https://github.com/mims-harvard/ark",
+    "commit": "8d3191b9de1e"
+  },
+  "sota_score_alternatives": {
+    "_frame": "sota_score (48.2, ARK) is the best published training-free result on the full synthetic test split of PRIME and the only kind of system that can be run on another backbone model. The entries below are stronger on PRIME but are trained on STaRK's own training split.",
+    "af_retriever": {
+      "score": 46.2,
+      "system": "AF-Retriever (Autofocus-Retriever), arXiv:2505.09246v4, Table 3, PRIME hit@1 46.2 (hit@5 63.7, mrr 54.0) over the full 2801-query synthetic test split; training-free, with a dense text-embedding-3-small index over every PRIME node. Code: kramerlab/AF-Retriever."
+    },
+    "grasp": {
+      "score": 67.8,
+      "system": "GRASP: plan-based graph retrieval, fusion with a dense retriever, fine-tuned reranker",
+      "paper": "arXiv:2605.30237v2, Table 1",
+      "prime_metrics": "hit@1 67.8, hit@5 88.0, mrr 76.8, recall@20 88.1",
+      "why_not_comparable": "Trained on STaRK: the reranker is supervised on the training queries and the fusion hyperparameters are searched on the validation split."
+    },
+    "graphraft": {
+      "score": 63.71,
+      "system": "GraphRAFT: an LLM fine-tuned to emit Cypher queries against a graph database",
+      "paper": "arXiv:2504.05478v2, Table 1",
+      "why_not_comparable": "Fine-tunes model weights."
+    }
+  }
+}

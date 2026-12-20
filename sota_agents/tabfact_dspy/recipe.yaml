@@ -1,0 +1,52 @@
+# Recipe of one purpose-built SOTA agent. Read by `python -m compare sota <setup|run|score>`.
+id: tabfact_dspy
+name: "CoT+MIPROv2"
+benchmarks: [scitab]
+upstream:
+  url: https://github.com/xiaodu0123/tabfact-prompt-optimization
+  commit: df4beb245b57846b85d451ef00d63872d352bf5c
+  license: MIT
+python: "3.12"
+lock: requirements.lock
+patches:                 # there is no 0003
+  - 0001-lm-escape-hatch.patch
+  - 0002-scitab-data-path.patch
+  - 0004-reasoning-effort-medium.patch
+  - 0005-effort-empty-means-medium.patch
+patches_included: true
+entry: {run: run.sh, score: score.py}
+backbone:
+  api: chat
+  env:                   # variable the agent reads: system variable it is set from ("=x" is the literal x)
+    TABFACT_LM_BASE_URL: OPENAI_BASE_URL
+    TABFACT_LM_API_KEY: OPENAI_API_KEY
+    TABFACT_LM_MODEL: BACKBONE_MODEL
+    TABFACT_LM_REASONING_EFFORT: "=medium"
+    TABFACT_LM_MAX_TOKENS: "=16000"
+    DSPY_CACHEDIR: "=<run folder>/dspy_cache"
+    LITELLM_LOCAL_MODEL_COST_MAP: "=True"
+  reasoning_effort: medium
+  small_model_roles: []
+services:
+  - kind: docker_image
+    what: Harbor egress-control sidecar image and the python:3.12-slim run image
+    start: started and removed per run by compare/metering/harbor_sandbox.sh, which run.sh and build_program.sh call
+secrets: [OPENAI_API_KEY]
+network: {extra_allow: [], deny: []}
+sandbox: sidecar
+sandbox_entry: run_sh        # run.sh builds the cleaned gold-free input on the host and enters the sidecar itself
+order_dependent: false
+operating_point:
+  - "module cot (dspy.ChainOfThought) with the MIPROv2-optimized instruction: eval.py --module cot --dataset scitab --split test --load_path <optimized program>"
+  - "optimizer build with the repository defaults: optimise.py --module cot --dataset hybrid --optimiser miprov2 (auto_mode medium), seed 0, num_threads 1, instruction only (no demonstrations)"
+  - "SciTab inputs cleaned of the markup tags, as the upstream README states"
+  - "evaluation with 4 threads and a fresh DSPy cache per run"
+deviations:
+  - "The optimized instruction is not the published one: upstream releases the optimizer but not the instruction fitted to GPT-4o, so the released optimizer was run on gpt-5.6-sol (program/optimised_program.json)."
+  - "The SciTab cleaning step is stated in the upstream README but not shipped; scitab_clean.py reconstructs it from the 80 cleaned SciTab rows upstream ships (320 of 320 fields reproduce)."
+  - "The agent reads cleaned claims and tables while the coding agent reads the benchmark's tagged text."
+  - "Scored on the benchmark's 1,224 claims (sampled), not on the 429-claim test split of the agent's paper; score.py reports that portion as a second column."
+  - "80 of the 1,224 claims appear in the optimizer's data (hybrid_train 40, hybrid_dev 40); they are listed in scitab_overlap_ids.json and scored separately on request."
+  - "Backbone through an OpenAI-compatible endpoint by an added create_lm branch; temperature 1.0 and max_tokens 16000 are forced by the backbone."
+  - "reasoning_effort=medium is sent on every call (upstream sends none)."
+  - "eval.py reads a subset file with the selected rows, because it has no instance selector."

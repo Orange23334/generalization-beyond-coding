@@ -1,0 +1,30 @@
+Patch against REMem, https://github.com/intuit-ai-research/REMem, commit
+d87840be922c9815a3c97ec24d9c25e4af5c295a (upstream license: Apache-2.0). The context and removed
+lines are upstream code; the added lines are modifications made for the paper's comparison.
+
+diff --git a/src/remem/embedding_model/__init__.py b/src/remem/embedding_model/__init__.py
+index c33ee9e..48d638d 100644
+--- a/src/remem/embedding_model/__init__.py
++++ b/src/remem/embedding_model/__init__.py
+@@ -1,3 +1,5 @@
++import os
++
+ from .base import BaseEmbeddingModel, EmbeddingConfig
+ 
+ 
+@@ -6,7 +8,14 @@ def _get_embedding_client(global_config, embedding_model_name: str = "nvidia/NV-
+         from .openai_embedding_client import CacheOpenAIEmbeddingModel
+ 
+         if openai_style_server and "text-embedding" not in embedding_model_name:  # Local server, using OpenAI style API
+-            base_url = "http://localhost:8001/v1/"
++            # Read from the environment; this is a change for the comparison, not upstream.
++            # Upstream hard-codes :8001, which is where its own NVEmbedV2_server.py listens. The
++            # comparison system already serves nvidia/NV-Embed-v2 -- the model REMem's own default
++            # names -- from its shared embedding service (one worker per model, since NV-Embed-v2
++            # needs transformers 4.42.4 and cannot share an environment with other models).
++            # Pointing REMem at it means ONE copy of a 7B embedder on the GPU instead of two.
++            # The model is the same; only the process serving it differs.
++            base_url = os.environ.get("REMEM_EMBEDDING_BASE_URL", "http://localhost:8001/v1/")
+         else:  # Using OpenAI official embedding API
+             base_url = "https://api.openai.com/v1/"
+         embedding_client = CacheOpenAIEmbeddingModel(None, global_config, embedding_model_name, base_url=base_url)

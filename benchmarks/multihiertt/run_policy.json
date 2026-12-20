@@ -1,0 +1,24 @@
+{
+  "benchmark": "MultiHiertt (dev split, 1,044 questions over multiple hierarchical tables plus text from financial reports)",
+  "web_mode": "none",
+  "k": 1,
+  "budget_turns": 16,
+  "eval_n": 1044,
+  "eval_scope": "full_dev_split (all 1,044 released dev items, released order, both arms: 842 arithmetic + 202 span_selection). The answers of the official test split are private and are scored only through the benchmark's CodaLab competition.",
+  "metric": "moca_answer_accuracy: the SOTA agent's own answers_match (1% relative tolerance, x100 and /100 accepted as equivalent, whole-string equality for spans), vendored from mocafin/executor.py and called as mocafin/evaluate.py::_run_one calls it, plus the paper's sign rule: a numeric prediction whose magnitude matches a positive reference also counts as correct, for every agent. This is the column the published 71.17 sits on, so aggregate() returns it. aggregate() also reports the benchmark's own official Exact Match and numeracy-focused F1 from psunlpgroup/MultiHiertt evaluate.py::evaluation_prediction_result, vendored and called on a one-item dataset per instance, plus both arms separately. The official columns are capped at 90.61 because the submission format is answer-only; never read them against 71.17.",
+  "sota_score": 71.17,
+  "sota_system": "MoCA-Agent (market-of-claims code agent: claim catalog, 4 trader roles, market clearing, python synthesizer, sandboxed executor, code-aware verifier, <=1 repair round, selector committee) on Qwen3.6-27B served via vLLM, arXiv:2606.11537v2, code UBC-NLP/MoCA-Agent @f8004486749f7061e4f426320f71283e66a649a2",
+  "post_cutoff": true,
+  "tools_required": [
+    "file-read",
+    "code-execution (python, stdlib only)"
+  ],
+  "needs_env": false,
+  "emit_n": 1044,
+  "web_mode_source": "The SOTA agent builds its context from the tables and paragraphs of the record and retrieves nothing; the prompt carries the same paragraph stream with each table spliced in at its own marker, and the record is staged in the task as one file. The context is the input, not something to retrieve, so the agent's network stays closed.",
+  "comparator_repo": {
+    "system": "MoCA-Agent",
+    "url": "https://github.com/UBC-NLP/MoCA-Agent",
+    "commit": "f8004486749f"
+  }
+}

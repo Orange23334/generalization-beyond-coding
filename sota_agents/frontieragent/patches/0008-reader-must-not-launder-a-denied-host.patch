@@ -1,0 +1,169 @@
+Patch against FrontierAgent, https://github.com/ApodexAI/FrontierAgent, commit
+9e533db6f6c34d16037ee5ec964c479d0eb51cde. FrontierAgent is licensed under the Apache License, Version 2.0 (licenses/Apache-2.0.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+Patch 0008 for ApodexAI/FrontierAgent at commit 9e533db6f6c3 (not upstream).
+
+The Jina reader must not fetch a host that the run's egress proxy denies.
+
+Why. FrontierScience-Research is run open book, and its egress proxy can deny huggingface.co and
+hf.co (PROBE_DENY_HUGGINGFACE=1), because the track's tasks and rubrics are published at
+huggingface.co/datasets/openai/frontierscience. The proxy enforces that rule on the CONNECT host.
+With JINA_API_KEY set, web_fetch goes through r.jina.ai: the proxy then sees only
+`CONNECT r.jina.ai:443`, while the denied host travels inside the TLS body as a path segment and
+the reader fetches it server-side. Upstream's own guard (`_BANNED_URL_PATTERNS`) is two
+substrings, `huggingface.co/datasets` and `huggingface.co/spaces`; it does not cover
+`huggingface.co/api/datasets/...` or `datasets-server.huggingface.co/rows?dataset=...`, which
+serve the same rows.
+
+What this patch does. `_bounded_fetch.egress_denied_host(url)` reads a comma list from
+FRONTIERAGENT_FETCH_DENY_HOSTS at call time and returns the denied host, on the same
+dot-boundary rule the egress proxy uses; it inspects every http(s) URL inside the string, because
+`https://r.jina.ai/<inner>` is the reader's own calling convention and the tool strips only one
+such prefix. Both Jina entry points consult it before composing a reader request. Unset, the
+behaviour is upstream's, byte for byte; run.sh sets the variable to the hosts the proxy denies.
+
+What it does not do. It makes nothing unreachable that the run would otherwise fetch, and it
+does not rewrite or weaken upstream's `_BANNED_URL_PATTERNS`: a refused reader call falls through
+to `_scrape_url_with_python`, the direct path, where the proxy answers 403.
+
+Expected results of `egress_denied_host` with FRONTIERAGENT_FETCH_DENY_HOSTS=huggingface.co,hf.co
+(unset: None for every URL):
+    https://huggingface.co/datasets/openai/frontierscience    -> huggingface.co
+    https://huggingface.co/api/datasets/.../parquet           -> huggingface.co
+    https://datasets-server.huggingface.co/rows?dataset=...   -> datasets-server.huggingface.co
+    https://hf.co/x                                           -> hf.co
+    https://r.jina.ai/https://huggingface.co/api/datasets/...  -> huggingface.co
+    https://r.jina.ai/https://r.jina.ai/https://hf.co/datasets/... -> hf.co
+    https://evilhuggingface.co/x                              -> None   (dot boundary)
+    https://pmc.ncbi.nlm.nih.gov/..., https://www.nature.com/... -> None
+`_scrape_url_with_jina()` on a denied host, with a key set, returns
+    {'success': False, 'error': "huggingface.co is on the operator's egress deny list; not
+     handing it to the Jina reader"}
+
+diff --git a/plugins/tools/_bounded_fetch.py b/plugins/tools/_bounded_fetch.py
+index f97ab5a..2a52e48 100644
+--- a/plugins/tools/_bounded_fetch.py
++++ b/plugins/tools/_bounded_fetch.py
+@@ -62,6 +62,68 @@ _BLOCKED_URL_EXTENSIONS = (
+ )
+ 
+ 
++def egress_denied_host(url: str) -> str | None:
++    """The denied host in *url* when the operator's egress deny list refuses it.
++
++    Comparison patch 0008, NOT upstream. The scrape path can reach a
++    host two ways. Directly: the run's egress proxy sees ``CONNECT host:443``
++    and applies the operator's ``--deny`` list. Through the Jina reader: the
++    proxy sees only ``CONNECT r.jina.ai:443`` and the denied host travels
++    inside the TLS body as a path segment. On an open-web benchmark whose
++    answer key is published on one host, that difference is the whole
++    isolation -- ``egress_proxy.py --allow-all --deny huggingface.co --deny
++    hf.co`` stops the direct fetch and cannot see the laundered one.
++
++    So the same list is applied here, BEFORE a URL is handed to the reader.
++    ``FRONTIERAGENT_FETCH_DENY_HOSTS`` is a comma-separated host list read at
++    call time; unset (upstream's state) this returns ``None`` always and
++    nothing changes. Matching is on a dot boundary, exactly as the proxy
++    matches (``egress_proxy._allowed``): ``evilhuggingface.co`` is NOT caught
++    by an entry for ``huggingface.co``, ``datasets-server.huggingface.co`` is.
++
++    EVERY http(s) URL inside the string is checked, not just the outer one,
++    because ``https://r.jina.ai/https://denied.example/x`` is the reader's own
++    calling convention and the tool strips only one such prefix -- a nested
++    pair would otherwise walk straight past a host check.
++
++    Upstream's ``_BANNED_URL_PATTERNS`` is left exactly as it is: it is a
++    narrower substring rule for two dataset paths, and it is not the
++    operator's list. Nothing becomes unreachable that the run would otherwise
++    fetch: the caller falls through to the direct path, where the proxy
++    refuses it with the same 403 the model gets when Jina is not configured.
++    """
++    raw = os.environ.get("FRONTIERAGENT_FETCH_DENY_HOSTS", "")
++    hosts = [h.strip().lower().rstrip(".") for h in raw.split(",") if h.strip()]
++    if not hosts:
++        return None
++    from urllib.parse import urlsplit
++
++    targets: list[str] = []
++    text = url or ""
++    low = text.lower()
++    start = 0
++    while True:
++        i = min(
++            (p for p in (low.find("http://", start), low.find("https://", start))
++             if p != -1),
++            default=-1,
++        )
++        if i == -1:
++            break
++        try:
++            host = (urlsplit(text[i:]).hostname or "").lower().rstrip(".")
++        except Exception:
++            host = ""
++        if host:
++            targets.append(host)
++        start = i + 8
++    for target in targets:
++        for h in hosts:
++            if target == h or target.endswith("." + h):
++                return target
++    return None
++
++
+ def blocked_download_url(url: str) -> str | None:
+     """The matched extension when ``url``'s path names a dataset/archive
+     download, else ``None``. Match is on the URL *path* (query/fragment
+diff --git a/plugins/tools/web_fetch.py b/plugins/tools/web_fetch.py
+index 92a6744..44f5924 100644
+--- a/plugins/tools/web_fetch.py
++++ b/plugins/tools/web_fetch.py
+@@ -502,6 +502,15 @@ async def _jina_scrape(url: str, api_key: str, base_url: str) -> str:
+        cache, which would otherwise hand back the same shell.
+     4. Retry 429/5xx with exponential backoff (unchanged).
+     """
++    # Patch 0008 (comparison): see ``_bounded_fetch.egress_denied_host``.
++    # This legacy implementation is not bound by the gateway_responses profile
++    # (``web_fetch_impl: aligned``); the guard is here so the rule does not
++    # depend on which implementation a profile selects.
++    from plugins.tools._bounded_fetch import egress_denied_host as _egress_denied
++
++    if _egress_denied(url):
++        return ""
++
+     escalated = False
+ 
+     for attempt in range(_MAX_RETRIES):
+diff --git a/plugins/tools/web_fetch_aligned.py b/plugins/tools/web_fetch_aligned.py
+index 6a197f9..cc5cfbd 100644
+--- a/plugins/tools/web_fetch_aligned.py
++++ b/plugins/tools/web_fetch_aligned.py
+@@ -27,6 +27,7 @@ from plugins.tools._bounded_fetch import (
+     binary_content_type,
+     blocked_download_url,
+     decode_body,
++    egress_denied_host,
+     next_hop,
+     non_public_url_error,
+     pin_to_address,
+@@ -140,6 +141,19 @@ async def _scrape_url_with_jina(
+     if url.startswith("https://r.jina.ai/") and url.count("http") >= 2:
+         url = url[len("https://r.jina.ai/") :]
+ 
++    # Patch 0008 (comparison, not upstream): a host the run's egress
++    # proxy denies must not be fetched THROUGH the reader either -- the proxy
++    # only ever sees ``CONNECT r.jina.ai:443``. Refusing here sends the caller
++    # down the direct path, where the proxy answers 403 exactly as it does
++    # when Jina is not configured. Unset env = upstream behaviour.
++    denied = egress_denied_host(url)
++    if denied:
++        return {
++            "success": False, "content": "",
++            "error": f"{denied} is on the operator's egress deny list; "
++                     "not handing it to the Jina reader",
++        }
++
+     jina_url = f"{_jina_base_url()}/{url}"
+     headers = {
+         "Authorization": f"Bearer {api_key}",

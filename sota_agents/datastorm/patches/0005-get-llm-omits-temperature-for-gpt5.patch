@@ -1,0 +1,47 @@
+Patch against DataSTORM, https://github.com/stanford-oval/DataSTORM,
+commit 29ba2031290e40a388ce548582d4e43bbac05d72. DataSTORM is licensed under the Apache License,
+Version 2.0. The lines below marked + and - are modifications of DataSTORM source files made for
+the paper "Generalization Beyond Coding": get_llm does not pass a temperature for gpt-5-family models.
+The unmarked lines are quoted from DataSTORM for context. DataSTORM's NOTICE file reads:
+
+    DataSTORM
+    Copyright 2026 Stanford Open Virtual Assistant Lab
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    This product includes software developed at the Stanford Open Virtual
+    Assistant Lab as part of the STORM and Co-STORM projects
+    (https://github.com/stanford-oval/storm), previously distributed under the
+    MIT License, Copyright (c) 2024 Stanford Open Virtual Assistant Lab.
+    Portions of knowledge_storm/collaborative_storm/ derive from that work.
+
+diff --git a/knowledge_storm/langfuse_llm.py b/knowledge_storm/langfuse_llm.py
+--- a/knowledge_storm/langfuse_llm.py
++++ b/knowledge_storm/langfuse_llm.py
+@@ -62,12 +62,21 @@
+     # taking the CLI's model flags. DATASTORM_MODEL_OVERRIDE routes every call, named or not,
+     # to one model, which is what "the same backbone for every call" needs on another endpoint.
+     model_name = os.getenv("DATASTORM_MODEL_OVERRIDE") or model_name
++    # gpt-5-family models serve only their default temperature and reject top_p outright. lm.py's
++    # OpenAIModel already strips both; THIS is a different call path and passed temperature=0.0
++    # into ChatOpenAI. Every get_llm() consumer goes through
++    # call_llm_with_structured_output[_readonly], which re-sets llm.temperature = 1.0 for any
++    # "gpt-5"-named model before the send, so on the wire this change is inert for those calls.
++    # Same rule as lm.py, same regex, so the two cannot drift apart.
++    kw = {}
++    if not re.search(r"(^|/|-)gpt-5", model_name or ""):
++        kw["temperature"] = temperature
+     return ChatOpenAI(
+         openai_api_base=base,
+         model=model_name,
+-        temperature=temperature,
+         api_key=os.getenv("AZURE_OPENAI_API_KEY"),
+         rate_limiter=rate_limiter,
++        **kw,
+     )
+ 
+ T = TypeVar("T")

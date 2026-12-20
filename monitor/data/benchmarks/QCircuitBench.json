@@ -1,0 +1,2546 @@
+{
+ "name": "QCircuitBench",
+ "short": "QCircuitBench",
+ "tier": "X",
+ "tier_reason": "a coding benchmark, out of scope for a generalisation claim",
+ "run_value": {
+  "tier": "X",
+  "reason": "a coding benchmark, out of scope for a generalisation claim",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": 120290,
+  "needs_env": [
+   "a simulator"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "science",
+ "year": null,
+ "sota_claim": null,
+ "openness": null,
+ "primary_metric": "verification function",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "score": {
+   "names": [
+    "BLEU Score"
+   ],
+   "quote": "\\item \\textbf{BLEU Score}: This metric measures how closely the generated code matches the reference code, with a higher BLEU score indicating more similarity.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "byte perplexity": {
+   "names": [
+    "Byte Perplexity"
+   ],
+   "quote": "\\item \\textbf{Byte Perplexity}: Evaluates the model’s ability to predict the next byte in a sequence. Lower PPL suggests stronger autoregressive modeling and more coherent outputs.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "verification function": {
+   "names": [
+    "Verification Function"
+   ],
+   "quote": "\\item \\textbf{Verification Function}: This function performs syntax checking and semantic evaluation of the code produced by language models.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": true
+  },
+  "qasm syntax": {
+   "names": [
+    "QASM Syntax"
+   ],
+   "quote": "QASM Syntax: We first check the syntax of the OpenQASM code provided by the model. The syntax verification function $V_{\\text{QASM}}(q)$ is set to be 1 if the QASM syntax is correct, and 0 otherwise.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "python syntax": {
+   "names": [
+    "Python Syntax"
+   ],
+   "quote": "Python Syntax: Similarly, the syntax of the post-processing Python code, denoted $V_{\\text{code}}(c)$, is set to be 1 if the Python syntax is correct, and 0 otherwise.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "semantic": {
+   "names": [
+    "Semantic"
+   ],
+   "quote": "Semantic: If both syntax checks pass, we proceed to evaluate the functional correctness.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "efficiency evaluation": {
+   "names": [
+    "Efficiency Evaluation"
+   ],
+   "quote": "\\item \\textbf{Efficiency Evaluation}: We incorporate another three metrics to evaluate the efficiency of generated algorithms.",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "gate count ratio": {
+   "names": [
+    "Gate Count Ratio"
+   ],
+   "quote": "Gate Count Ratio: the number of quantum gates used by the model, divided by that of the reference implementation. A lower ratio indicates higher gate-level efficiency.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "shot count ratio": {
+   "names": [
+    "Shot Count Ratio"
+   ],
+   "quote": "Shot Count Ratio: the query complexity required by the model, divided by the reference. Again, a smaller value indicates better efficiency.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "time count ratio": {
+   "names": [
+    "Time Count Ratio"
+   ],
+   "quote": "Time Count Ratio: the total execution time of the model, divided by the reference. A lower ratio reflects better runtime performance.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 13,
+ "papers": 3,
+ "rowcount": 11,
+ "when": "2024-10",
+ "ver": "e12",
+ "arxiv": "2410.07961",
+ "rows": [
+  {
+   "m": "QASM-Eval",
+   "s": "0.85",
+   "n": 85.0,
+   "sd": "85.0",
+   "conv": true,
+   "mk": "pass 1",
+   "mkname": "pass@1",
+   "metric": "pass@1",
+   "sub": "prompting",
+   "sub_why": "Standard pass@k metric implies evaluation with prompting",
+   "mnote": {
+    "kind": "other",
+    "label": "pass@1",
+    "why": "this row reports pass@1; this benchmark is scored on verification function"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quote is from the row for llama70b-ours in the QASM-Eval results t",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quote is from the row for llama70b-ours in the QASM-Eval results table. The claimed method QASM-Eval is the benchmark/method name, not the row method. The 0.85 appears to be the pass@1 score for llama70b-ours, not for QASM-Eval itself.",
+   "bq": null,
+   "sq": "llama70b-ours & 0.80 & 0.96 & 1.00 & 0.64 & 0.85\\",
+   "ev": [],
+   "paper": "QASM-Eval: A Dataset to Train and Evaluate LLMs on OpenQASM-3 Beyond Quantum Cir",
+   "arxiv": "2605.30358",
+   "raw": null,
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results (pass@1) on QASM-Eval across task categories. ``-fs'' denotes few-shot prompting with exemplars. ``-QCB'',``-AGQ'' and ``-ours'' denote LoRA fine-tuning on QCircuitBench, Agent-Q and on the QASM-Eval training set, respectively.",
+    "row_group": "pass@1",
+    "row_label": "llama70b-ours",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "llama70b-ours"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.80"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.96"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.00"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.64"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.85\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "pass@1",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Classical",
+     "score": "0.80"
+    },
+    {
+     "metric": "Timing",
+     "score": "0.96"
+    },
+    {
+     "metric": "Pulse",
+     "score": "1.00"
+    },
+    {
+     "metric": "Complex",
+     "score": "0.64"
+    },
+    {
+     "metric": "Overall",
+     "score": "0.85"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "QASM-Eval fine-tuned Llama-70B / Llama-8B variants",
+     "backbone": "Llama-3.3-70B-Instruct and Meta-Llama-3.1-8B-Instruct",
+     "backbone_quote": "(1) We first evaluate QASM-Eval on a range of models, including a large reasoning-oriented LLM (ChatGPT-5.2-Thinking; denoted \\texttt{gpt-5.2}), DeepSeek-V3-0324 (\\texttt{dpsk-v3}), a medium-scale open-source model Llama-3.3-70B-Instruct (\\texttt{llama70b-base}), and a small open-source model Meta-Llama-3.1-8B-Instruct (\\texttt{llama8b-base}).",
+     "method_type_reason": "This is a solver-style model evaluation: they run prompting and LoRA-fine-tuned LLMs on the benchmark tasks and report pass@1. It is not the benchmark environment or reference implementation.",
+     "score_settings": [
+      {
+       "setting": "llama70b-ours, overall",
+       "score": "0.85",
+       "quote": "llama70b-ours & 0.80 & 0.96 & 1.00 & 0.64 & 0.85\\",
+       "verified": true
+      },
+      {
+       "setting": "llama8b-ours, overall",
+       "score": "0.52",
+       "quote": "llama8b-ours & 0.52 & 0.64 & 0.84 & 0.08 & 0.52\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Table~\\ref{tab:main-results} reports the main pass@1 results on QASM-Eval across task categories.",
+     "metric_quote": "Table~\\ref{tab:main-results} reports the main pass@1 results on QASM-Eval across task categories.",
+     "evaluated_full_set": true,
+     "full_set_quote": "For each model and each task, we sample 5 independent solutions and compute pass@$k$ accordingly.",
+     "changed_protocol": false,
+     "trained_on_benchmark_quote": "(iii) fine-tuning on the QASM-Eval training set (\\texttt{llama70b-ours}, \\texttt{llama8b-ours}).",
+     "sampling": "best_of_k",
+     "sampling_quote": "For each model and each task, we sample 5 independent solutions and compute pass@$k$ accordingly.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "For reproducibility and future research, all code associated with QASM-Eval is publicly available at \\url{https://github.com/fuzhenxiao/QASM-Eval}.",
+     "evaluated_target": "variant",
+     "parent_score": "0.27",
+     "confidence": 0.95
+    },
+    "n_changed": 19
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.30358",
+   "sysk": "qasmeval"
+  },
+  {
+   "m": "GPT-4o",
+   "s": "0.2734",
+   "n": 27.339999999999996,
+   "sd": "27.3",
+   "conv": true,
+   "mk": "qasm syntax",
+   "mkname": "QASM Syntax",
+   "metric": "QASM syntax score",
+   "sub": "frontier",
+   "sub_why": "Plain GPT-4o model name; no wrapper or adaptation described",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt is a table row for GPT-4o in QCircuitBench. The last value 0.2734 appears as the final column of that row, and the surrounding text indicates the paper evaluates GPT-4o on this benchmark. The metric label 'QASM syntax score' is plausible for one of the table's reported metrics, though the exact header is not fully visible in the quote.",
+   "bq": "GPT-4o & 1 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 1.0000 & 1.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.2308 & 1.0000 & 0.8333 & 0.5833 & \\multirow{2}{*}{\\parbox{1.2cm}{\\centering 0.2734}}",
+   "sq": "GPT-4o & 1 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 1.0000 & 1.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.2308 & 1.0000 & 0.8333 & 0.5833 & \\multirow{2}{*}{\\parbox{1.2cm}{\\centering 0.2734}}",
+   "ev": [],
+   "paper": "QCircuitBench: A Large-Scale Dataset for Benchmarking Quantum Algorithm Design",
+   "arxiv": "2410.07961",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "QASM syntax score for benchmarking quantum algorithm design. !%",
+    "row_group": "0.5cm 1",
+    "row_label": "GPT-4o",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "GPT-4o"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.2308"
+     },
+     {
+      "index": 16,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 17,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.8333"
+     },
+     {
+      "index": 18,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.5833"
+     },
+     {
+      "index": 19,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "2*1.2cm 0.2734"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "0.5cm 1",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.07961",
+   "sysk": "gpt4o"
+  },
+  {
+   "m": "GPT-4o",
+   "s": "0.5775",
+   "n": 57.75,
+   "sd": "57.8",
+   "conv": true,
+   "mk": "qasm syntax",
+   "mkname": "QASM Syntax",
+   "metric": "QASM syntax score",
+   "sub": "frontier",
+   "sub_why": "GPT-4o is named as a plain model, with no wrapper mentioned",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt is from the QCircuitBench results table and the row is for GPT-4o. The quoted 0.5775 appears as the row’s final summary score, matching the claimed method and benchmark. GPT-4o is a real system.",
+   "bq": "GPT-4o & 5 & 1.0000 & 1.0000 & 0.0000 & 0.6154 & 0.5385 & 0.9231 & 0.5714 & 1.0000 & 1.0000 & 0.4444 & 0.0769 & 0.1111 & 0.0000 & 0.2308 & 0.7222 & 1.0000 & 0.5833  & \\multirow{2}{*}{\\parbox{1.2cm}{\\centering 0.5775}}",
+   "sq": "GPT-4o & 5 & 1.0000 & 1.0000 & 0.0000 & 0.6154 & 0.5385 & 0.9231 & 0.5714 & 1.0000 & 1.0000 & 0.4444 & 0.0769 & 0.1111 & 0.0000 & 0.2308 & 0.7222 & 1.0000 & 0.5833  & \\multirow{2}{*}{\\parbox{1.2cm}{\\centering 0.5775}}",
+   "ev": [],
+   "paper": "QCircuitBench: A Large-Scale Dataset for Benchmarking Quantum Algorithm Design",
+   "arxiv": "2410.07961",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "QASM syntax score for benchmarking quantum algorithm design. !%",
+    "row_group": "0.5cm 1",
+    "row_label": "GPT-4o",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "GPT-4o"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "5"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6154"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.5385"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.9231"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.5714"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.4444"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0769"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1111"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.2308"
+     },
+     {
+      "index": 16,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.7222"
+     },
+     {
+      "index": 17,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 18,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.5833"
+     },
+     {
+      "index": 19,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "2*1.2cm 0.5775"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "0.5cm 1",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.07961",
+   "sysk": "gpt4o"
+  },
+  {
+   "m": "Llama3",
+   "s": "0.2435",
+   "n": 24.349999999999998,
+   "sd": "24.3",
+   "conv": true,
+   "mk": "qasm syntax",
+   "mkname": "QASM Syntax",
+   "metric": "QASM syntax score",
+   "sub": "frontier",
+   "sub_why": "Plain named Llama3 used as-is; no training or wrapper mentioned",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row explicitly shows Llama3, shot 1, with Avg = 0.2435 in the QASM syntax score table for QCircuitBench. The surrounding rows confirm this is the Llama3 entry, not another method.",
+   "bq": "Llama3 & 1 & 0.1538 & 0.2308 & 0.3077 & 0.4615 & 0.0000 & 0.1538 & 0.1429 & 0.4615 & 0.1429 & 0.3333 & 0.5385 & 0.4444 & 0.0000 & 0.2574 & 0.1667 & 0.0000 & 0.3438 &  \\multirow{2}{*}{\\parbox{1.2cm}{\\centering 0.2435}}",
+   "sq": "Llama3 & 1 & 0.1538 & 0.2308 & 0.3077 & 0.4615 & 0.0000 & 0.1538 & 0.1429 & 0.4615 & 0.1429 & 0.3333 & 0.5385 & 0.4444 & 0.0000 & 0.2574 & 0.1667 & 0.0000 & 0.3438 &  \\multirow{2}{*}{\\parbox{1.2cm}{\\centering 0.2435}}",
+   "ev": [],
+   "paper": "QCircuitBench: A Large-Scale Dataset for Benchmarking Quantum Algorithm Design",
+   "arxiv": "2410.07961",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "QASM syntax score for benchmarking quantum algorithm design. !%",
+    "row_group": "0.5cm 1",
+    "row_label": "Llama3",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Llama3"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1538"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.2308"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.3077"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.4615"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1538"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1429"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.4615"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1429"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.3333"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.5385"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.4444"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.2574"
+     },
+     {
+      "index": 16,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1667"
+     },
+     {
+      "index": 17,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 18,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.3438"
+     },
+     {
+      "index": 19,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "2*1.2cm 0.2435"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "0.5cm 1",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.07961",
+   "sysk": "llama3"
+  },
+  {
+   "m": "Llama3",
+   "s": "0.4602",
+   "n": 46.02,
+   "sd": "46.0",
+   "conv": true,
+   "mk": "qasm syntax",
+   "mkname": "QASM Syntax",
+   "metric": "QASM syntax score",
+   "sub": "frontier",
+   "sub_why": "Plain model name Llama3; paper says nothing was added or trained",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the Llama3 row at 5-shot in the QCircuitBench table, and 0.4602 is the Avg column for that row. The surrounding columns are per-circuit syntax scores, with Avg as the final aggregate.",
+   "bq": "Llama3 & 5 & 0.5385 & 0.3846 & 0.6154 & 0.5385 & 0.3846 & 0.1538 & 0.2857 & 0.9231 & 0.5000 & 0.3333 & 0.8462 & 0.3333 & 0.0000 & 0.2363 & 0.9375 & 0.0000 & 0.8125 & \\multirow{2}{*}{\\parbox{1.2cm}{\\centering 0.4602}}",
+   "sq": "Llama3 & 5 & 0.5385 & 0.3846 & 0.6154 & 0.5385 & 0.3846 & 0.1538 & 0.2857 & 0.9231 & 0.5000 & 0.3333 & 0.8462 & 0.3333 & 0.0000 & 0.2363 & 0.9375 & 0.0000 & 0.8125 & \\multirow{2}{*}{\\parbox{1.2cm}{\\centering 0.4602}}",
+   "ev": [],
+   "paper": "QCircuitBench: A Large-Scale Dataset for Benchmarking Quantum Algorithm Design",
+   "arxiv": "2410.07961",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "QASM syntax score for benchmarking quantum algorithm design. !%",
+    "row_group": "0.5cm 1",
+    "row_label": "Llama3",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Llama3"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "5"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.5385"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.3846"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6154"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.5385"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.3846"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1538"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.2857"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.9231"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.5000"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.3333"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.8462"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.3333"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.2363"
+     },
+     {
+      "index": 16,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.9375"
+     },
+     {
+      "index": 17,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 18,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.8125"
+     },
+     {
+      "index": 19,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "2*1.2cm 0.4602"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "0.5cm 1",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.07961",
+   "sysk": "llama3"
+  },
+  {
+   "m": "Qwen 2.5",
+   "s": "0.2844",
+   "n": 28.439999999999998,
+   "sd": "28.4",
+   "conv": true,
+   "mk": "qasm syntax",
+   "mkname": "QASM Syntax",
+   "metric": "QASM syntax score",
+   "sub": "frontier",
+   "sub_why": "Plain named model; paper says they evaluated off-the-shelf LLMs.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt is from the QCircuitBench results table and the row label is Qwen 2.5. The extracted value 0.2844 appears in the row as the final reported score, and the surrounding text describes QASM syntax as one of the evaluation metrics in this benchmark. The method name refers to a real model/system.",
+   "bq": "Qwen 2.5 & 1 & 0.0769 & 0.1538 & 0.0000 & 0.0769 & 0.0769 & 0.3077 & 0.4286 & 0.2308 & 0.2857 & 0.2222 & 0.5385 & 0.1111 & 0.0000 & 0.4515 & 0.8750 & 0.0000 & 1.0000 & \\multirow{2}{*}{\\parbox{1.2cm}{\\centering 0.2844}}",
+   "sq": "Qwen 2.5 & 1 & 0.0769 & 0.1538 & 0.0000 & 0.0769 & 0.0769 & 0.3077 & 0.4286 & 0.2308 & 0.2857 & 0.2222 & 0.5385 & 0.1111 & 0.0000 & 0.4515 & 0.8750 & 0.0000 & 1.0000 & \\multirow{2}{*}{\\parbox{1.2cm}{\\centering 0.2844}}",
+   "ev": [],
+   "paper": "QCircuitBench: A Large-Scale Dataset for Benchmarking Quantum Algorithm Design",
+   "arxiv": "2410.07961",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "QASM syntax score for benchmarking quantum algorithm design. !%",
+    "row_group": "1.3cm Qwen",
+    "row_label": "Qwen 2.5",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Qwen 2.5"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0769"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1538"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0769"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0769"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.3077"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.4286"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.2308"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.2857"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.2222"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.5385"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1111"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.4515"
+     },
+     {
+      "index": 16,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.8750"
+     },
+     {
+      "index": 17,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 18,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 19,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "2*1.2cm 0.2844"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "1.3cm Qwen",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.07961",
+   "sysk": "qwen25"
+  },
+  {
+   "m": "Qwen 2.5",
+   "s": "0.4307",
+   "n": 43.07,
+   "sd": "43.1",
+   "conv": true,
+   "mk": "qasm syntax",
+   "mkname": "QASM Syntax",
+   "metric": "QASM syntax score",
+   "sub": "frontier",
+   "sub_why": "Plain-name model Qwen 2.5; nothing says it was adapted",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is for Qwen 2.5 in the QCircuitBench results table, and the extracted value 0.4307 appears as the final merged cell for the QASM syntax score column. The surrounding text confirms QASM syntax is one of the evaluation metrics used in the benchmark.",
+   "bq": "Qwen 2.5 & 5 & 0.3077 & 0.6154 & 0.1538 & 0.3077 & 0.2308 & 0.1538 & 0.4286 & 0.6154 & 0.5714 & 0.2222 & 0.4615 & 0.2222 & 0.0000 & 0.3544 & 0.9583 & 1.0000 & 0.7188 & \\multirow{2}{*}{\\parbox{1.2cm}{\\centering 0.4307}}",
+   "sq": "Qwen 2.5 & 5 & 0.3077 & 0.6154 & 0.1538 & 0.3077 & 0.2308 & 0.1538 & 0.4286 & 0.6154 & 0.5714 & 0.2222 & 0.4615 & 0.2222 & 0.0000 & 0.3544 & 0.9583 & 1.0000 & 0.7188 & \\multirow{2}{*}{\\parbox{1.2cm}{\\centering 0.4307}}",
+   "ev": [],
+   "paper": "QCircuitBench: A Large-Scale Dataset for Benchmarking Quantum Algorithm Design",
+   "arxiv": "2410.07961",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "QASM syntax score for benchmarking quantum algorithm design. !%",
+    "row_group": "1.3cm Qwen",
+    "row_label": "Qwen 2.5",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Qwen 2.5"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "5"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.3077"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6154"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1538"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.3077"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.2308"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1538"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.4286"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6154"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.5714"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.2222"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.4615"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.2222"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.3544"
+     },
+     {
+      "index": 16,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.9583"
+     },
+     {
+      "index": 17,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 18,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.7188"
+     },
+     {
+      "index": 19,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "2*1.2cm 0.4307"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "1.3cm Qwen",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.07961",
+   "sysk": "qwen25"
+  },
+  {
+   "m": "DeepSeek-R1",
+   "s": "0.0576",
+   "n": 5.76,
+   "sd": "5.76",
+   "conv": true,
+   "mk": "qasm syntax",
+   "mkname": "QASM Syntax",
+   "metric": "QASM syntax score",
+   "sub": "frontier",
+   "sub_why": "Called by plain name; paper only says it benchmarked models",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt is from the QCircuitBench results table, and the DeepSeek-R1 row ends with a multirow QASM syntax score of 0.0576. The surrounding text explicitly defines QASM syntax as one of the benchmark verification metrics.",
+   "bq": "DeepSeek-R1 & 1 & 0.0000 & 0.0769 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.1429 & 0.0769 & 0.0714 & 0.0000 & 0.1538 & 0.0000 & 0.0000 & 0.07173 & 0.2292 & 0.0000 & 0.1563 & \\multirow{2}{*}{\\parbox{1.2cm}{\\centering 0.0576}}",
+   "sq": "DeepSeek-R1 & 1 & 0.0000 & 0.0769 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.1429 & 0.0769 & 0.0714 & 0.0000 & 0.1538 & 0.0000 & 0.0000 & 0.07173 & 0.2292 & 0.0000 & 0.1563 & \\multirow{2}{*}{\\parbox{1.2cm}{\\centering 0.0576}}",
+   "ev": [],
+   "paper": "QCircuitBench: A Large-Scale Dataset for Benchmarking Quantum Algorithm Design",
+   "arxiv": "2410.07961",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "QASM syntax score for benchmarking quantum algorithm design. !%",
+    "row_group": "1.2cm 0.2734",
+    "row_label": "DeepSeek-R1",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "DeepSeek-R1"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0769"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1429"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0769"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0714"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1538"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.07173"
+     },
+     {
+      "index": 16,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.2292"
+     },
+     {
+      "index": 17,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 18,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1563"
+     },
+     {
+      "index": 19,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "2*1.2cm 0.0576"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "1.2cm 0.2734",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.07961",
+   "sysk": "deepseekr1"
+  },
+  {
+   "m": "DeepSeek-R1",
+   "s": "0.1768",
+   "n": 17.68,
+   "sd": "17.7",
+   "conv": true,
+   "mk": "qasm syntax",
+   "mkname": "QASM Syntax",
+   "metric": "QASM syntax score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is from the QCircuitBench results table for DeepSeek-R1, and the highlighted 0.1768 appears as the final value in that row, matching the claimed QASM syntax score. DeepSeek-R1 is a real model/system.",
+   "bq": "DeepSeek-R1 & 5 & 0.3846 & 0.0769 & 0.0000 & 0.0769 & 0.0769 & 0.0000 & 0.0000 & 0.1538 & 0.1429 & 0.0000 & 0.2308 & 0.0000 & 0.0000 & 0.0084 & 0.4167 & 1.0000 & 0.4375 & \\multirow{2}{*}{\\parbox{1.2cm}{\\centering 0.1768}}",
+   "sq": "DeepSeek-R1 & 5 & 0.3846 & 0.0769 & 0.0000 & 0.0769 & 0.0769 & 0.0000 & 0.0000 & 0.1538 & 0.1429 & 0.0000 & 0.2308 & 0.0000 & 0.0000 & 0.0084 & 0.4167 & 1.0000 & 0.4375 & \\multirow{2}{*}{\\parbox{1.2cm}{\\centering 0.1768}}",
+   "ev": [],
+   "paper": "QCircuitBench: A Large-Scale Dataset for Benchmarking Quantum Algorithm Design",
+   "arxiv": "2410.07961",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "QASM syntax score for benchmarking quantum algorithm design. !%",
+    "row_group": "0.5cm 5",
+    "row_label": "DeepSeek-R1",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "DeepSeek-R1"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "5"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.3846"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0769"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0769"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0769"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1538"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1429"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.2308"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0084"
+     },
+     {
+      "index": 16,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.4167"
+     },
+     {
+      "index": 17,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 18,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.4375"
+     },
+     {
+      "index": 19,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "2*1.2cm 0.1768"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "0.5cm 5",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.07961",
+   "sysk": "deepseekr1"
+  },
+  {
+   "m": "Human",
+   "s": "0.6862",
+   "n": 68.62,
+   "sd": "68.6",
+   "conv": true,
+   "mk": "qasm syntax",
+   "mkname": "QASM Syntax",
+   "metric": "QASM syntax score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "human",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "ceiling",
+   "role": null,
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "n/a (human performance)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is the Human baseline in the QASM syntax score table, and the final value 0.6862 matches the Avg entry for that row. \"Human\" here is not a model/system name but a human-produced baseline.",
+   "bq": "Human & - & 0.5000 & 1.0000 & 0.0000 & 1.0000 & 1.0000 & 1.0000 & 1.0000 & 0.0000 & 0.0000 & 1.0000 & 1.0000 & 0.0000 & 0.5000 & 1.0000 & 1.0000 & 1.0000 & 0.6667 & 0.6862",
+   "sq": "Human & - & 0.5000 & 1.0000 & 0.0000 & 1.0000 & 1.0000 & 1.0000 & 1.0000 & 0.0000 & 0.0000 & 1.0000 & 1.0000 & 0.0000 & 0.5000 & 1.0000 & 1.0000 & 1.0000 & 0.6667 & 0.6862",
+   "ev": [],
+   "paper": "QCircuitBench: A Large-Scale Dataset for Benchmarking Quantum Algorithm Design",
+   "arxiv": "2410.07961",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "QASM syntax score for benchmarking quantum algorithm design. !%",
+    "row_group": "1.2cm 0.1768",
+    "row_label": "Human",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Human"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.5000"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0000"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.5000"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 16,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 17,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0000"
+     },
+     {
+      "index": 18,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6667"
+     },
+     {
+      "index": 19,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6862"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "1.2cm 0.1768",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "human performance",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.07961",
+   "sysk": "human"
+  },
+  {
+   "m": null,
+   "s": "59.5% in Qiskit, 54.8% in Cirq, and 42.9% in PennyLane",
+   "n": 59.5,
+   "sd": "59.5",
+   "conv": true,
+   "mk": "pass 1",
+   "mkname": "pass@1",
+   "metric": "Pass@1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Pass@1",
+    "why": "this row reports Pass@1; this benchmark is scored on verification function"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The quoted text is a narrative summary in the results section, not a r",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "not_a_score",
+   "anote": "The quoted text is a narrative summary in the results section, not a row tied to a specific method. It reports the strongest Pass@1 scores across frameworks, but the excerpt does not identify which method achieved them. 'None' is just a sentence fragment from the extractor, not a real system name.",
+   "bq": null,
+   "sq": "The strongest Pass@1 scores reach 59.5\\% in Qiskit, 54.8\\% in Cirq, and 42.9\\% in PennyLane, which is enough to show real progress but not enough to claim dependable cross-framework generation.",
+   "ev": [],
+   "paper": "QuanBench+: A Unified Multi-Framework Benchmark for LLM-Based Quantum Code Gener",
+   "arxiv": "2604.08570",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "QuanBench+",
+     "method_type_reason": "This is the benchmark’s own evaluation harness/benchmark, not a solver system. The excerpts say the paper introduces QuanBench+, a unified multi-framework evaluation, and reports how models were run against it; the benchmark itself is the environment in which solvers are tested.",
+     "score_settings": [
+      {
+       "setting": "Qiskit, Pass@1",
+       "score": "59.5%",
+       "quote": "The strongest Pass@1 scores reach 59.5\\% in Qiskit, 54.8\\% in Cirq, and 42.9\\% in PennyLane, which is enough to show real progress but not enough to claim dependable cross-framework generation.",
+       "verified": true
+      },
+      {
+       "setting": "Cirq, Pass@1",
+       "score": "54.8%",
+       "quote": "The strongest Pass@1 scores reach 59.5\\% in Qiskit, 54.8\\% in Cirq, and 42.9\\% in PennyLane, which is enough to show real progress but not enough to claim dependable cross-framework generation.",
+       "verified": true
+      },
+      {
+       "setting": "PennyLane, Pass@1",
+       "score": "42.9%",
+       "quote": "The strongest Pass@1 scores reach 59.5\\% in Qiskit, 54.8\\% in Cirq, and 42.9\\% in PennyLane, which is enough to show real progress but not enough to claim dependable cross-framework generation.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We therefore introduce QuanBench+, a unified multi-framework evaluation that holds task intent constant while varying only the target framework.",
+     "metric_quote": "For Pass@1, we use greedy decoding (temperature $0.0$) and sample one completion per task.",
+     "evaluated_full_set": true,
+     "full_set_quote": "We evaluate 42 tasks spanning quantum algorithms, state preparation, and gate decomposition; the task-count breakdown appears in Appendix~\\ref{sec:app_task_categories}.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We therefore introduce QuanBench+, a unified multi-framework evaluation that holds task intent constant while varying only the target framework.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "For Pass@1, we use greedy decoding (temperature $0.0$) and sample one completion per task.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "All generated solutions are executed in a controlled Python environment. To facilitate comparison with prior results, we use Python 3.10, Qiskit v0.46.0, Cirq v1.6.1, and PennyLane v0.43.1.\n\nFor each model completion, we apply the same evaluation procedure:\n\\begin{enumerate}[label=\\textbf{P\\arabic*:}, leftmargin=*, itemsep=0pt]\n    \\item Parse the completion and extract executable code.\n    \\item Execute the code in the target framework environment.\n    \\item Compare outputs using deterministic checks or a distributional threshold.\n\\end{enumerate}"
+    },
+    "n_changed": 15
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.08570",
+   "sysk": ""
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "ok",
+ "independent_adopters": 5,
+ "official": false,
+ "board_failed": null
+}

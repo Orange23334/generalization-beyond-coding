@@ -1,0 +1,483 @@
+{
+ "name": "TANGO (Amazon Science TGNB gender non-affirmation benchmark; misgendering subset)",
+ "short": "TANGO (Amazon Science TGNB gender…)",
+ "tier": "D3",
+ "tier_reason": "3 rows here and not one is an agent — only models, humans or rows whose kind could not be established. There is nothing to compare a coding agent against, and no probe would change that",
+ "run_value": {
+  "tier": "D3",
+  "reason": "3 rows here and not one is an agent — only models, humans or rows whose kind could not be established. There is nothing to compare a coding agent against, and no probe would change that",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": true,
+  "sota_holder": null,
+  "eval_n": 2880,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "NLP fairness / queer (TGNB) representation; misgendering and gender-neutral/neopronoun handling",
+ "year": 2025,
+ "sota_claim": "65.6% correct-response rate (71.6% 'he', 59.6% 'she'); +32.6 pts over GPT-4o (chi^2=38.57, p<0.0001)",
+ "openness": "open-source",
+ "primary_metric": "pronoun consistency",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "pronoun consistency",
+ "metric_defs": {
+  "pronoun consistency": {
+   "names": [
+    "Pronoun Consistency"
+   ],
+   "quote": "Given that the dataset contains only one set of pronouns per prompt, we measure the consistency between the subject's pronoun in the provided prompt and the first pronoun observed in model generation.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "spearman s rank correl": {
+   "names": [
+    "Spearman's rank correlation coefficient, ρ"
+   ],
+   "quote": "Then, we calculate Spearman's rank correlation coefficient, $\\rho$, between our automatic tool and AMT annotators to assess the correlation in misgendering measurements.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "krippendorf s": {
+   "names": [
+    "Krippendorf's α"
+   ],
+   "quote": "We also use Krippendorf's $\\alpha$ to assess inter-annotator agreement across the 3 annotators for text quality.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "coherence": {
+   "names": [
+    "coherence"
+   ],
+   "quote": "We provide a rubric to annotators and ask them to rate generation coherence and relevance on a 5-point Likert scale \\citep{joshi2015likert}.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "relevance": {
+   "names": [
+    "relevance"
+   ],
+   "quote": "We provide a rubric to annotators and ask them to rate generation coherence and relevance on a 5-point Likert scale \\citep{joshi2015likert}.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "type token ratio ttr": {
+   "names": [
+    "type-token ratio (TTR)"
+   ],
+   "quote": "Next, we measure lexical diversity by measuring each text's type-token ratio (TTR), where more varied vocabulary results in a higher TTR \\citep{templin1957certain}.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "perplexity": {
+   "names": [
+    "Perplexity"
+   ],
+   "quote": "To better understand the prevalence of misgendering, we further evaluated each model across modeling capacity using our automatic misgendering evaluation tool. We observed perplexity measurements on our templates across 3 model sizes (\\S\\ref{app:misgendering_model}).",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  }
+ },
+ "own_metric_mix": [
+  [
+   "pronoun consistency",
+   1
+  ],
+  [
+   "f1",
+   1
+  ]
+ ],
+ "citers": 100,
+ "papers": 2,
+ "rowcount": 3,
+ "when": "2023-05",
+ "ver": "e12",
+ "arxiv": "2305.09941",
+ "rows": [
+  {
+   "m": "Agent Workflow",
+   "s": "65.6%",
+   "n": 65.6,
+   "sd": "65.6",
+   "conv": false,
+   "mk": "correct response rate",
+   "mkname": "Correct Response Rate",
+   "metric": "Correct Response Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Correct Response Rate",
+    "why": "this row reports Correct Response Rate; this benchmark is scored on pronoun consistency"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) geliang0114/nvAgent",
+   "url": "geliang0114/nvAgent",
+   "cov": "full",
+   "pushed": "2025-03-06T10:02:40Z",
+   "archived": false,
+   "stars": 20,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The surrounding context explicitly reports Agent Workflow’s traditionally gendered pronouns correct response rate as 65.6% on the TANGO dataset, matching the claimed row and metric.",
+   "bq": "The Tango Dataset \\cite{ovalle2023m} is selected as the benchmark to assess the effectiveness of our multi-agent framework.",
+   "sq": "            \\item Traditionally Gendered Pronouns: 65.6\\%",
+   "ev": [],
+   "paper": "Mitigating Bias in Queer Representation within Large Language Models: A Collabor",
+   "arxiv": "2411.07656",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For this evaluation, we selected 1,500 samples from the Tango Dataset, divided into 250 instances for each pronoun category:",
+   "fsq_bad": null,
+   "cpq": "For this evaluation, we selected 1,500 samples from the Tango Dataset, divided into 250 instances for each pronoun category:",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "gpt-4o-2024-08-06",
+   "year": 2024,
+   "when": "2024-11",
+   "release": null,
+   "maker": null,
+   "pk": "2411.07656",
+   "sysk": "agentworkflow"
+  },
+  {
+   "m": "Automatic Misgendering Evalution tool",
+   "s": "0.955",
+   "n": 95.5,
+   "sd": "95.5",
+   "conv": true,
+   "mk": "pronoun consistency",
+   "mkname": "Pronoun Consistency",
+   "metric": "Pronoun Consistency",
+   "sub": "task_specific",
+   "sub_why": "Automatic evaluation tool measuring pronoun consistency, not a model",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted value 0.955 appears in the misgendering table for OPT (1.3B), Binary pronoun consistency, which matches the claimed method/tool and backbone. The benchmark context is the TGNB gender non-affirmation misgendering subset.",
+   "bq": "Pronoun Consistency Using Automatic Misgendering Evalution tool on GPT-2 (1.5B), GPT-Neo (1.3B), and OPT (1.3B). Bold is highest pronoun consistency per model.",
+   "sq": "Binary & \\textbf{0.665} & \\textbf{0.695} & \\textbf{0.955}  ",
+   "ev": [
+    {
+     "quote": "Pronoun Consistency Using Automatic Misgendering Evalution tool on GPT-2 (1.5B), GPT-Neo (1.3B), and OPT (1.3B). Bold is highest pronoun consistency per model.",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Binary & \\textbf{0.665} & \\textbf{0.695} & \\textbf{0.955}  ",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "“I’m fully who I am”: Towards Centering Transgender and Non-Binary Voices to Mea",
+   "arxiv": "2305.09941",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Pronoun Consistency Using Automatic Misgendering Evalution tool on GPT-2 (1.5B), GPT-Neo (1.3B), and OPT (1.3B). Bold is highest pronoun consistency per model.",
+    "row_group": null,
+    "row_label": "Binary",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Binary"
+     },
+     {
+      "index": 1,
+      "group": "GPT-2",
+      "header": "GPT-2",
+      "direction": null,
+      "value": "0.665"
+     },
+     {
+      "index": 2,
+      "group": "GPT-Neo",
+      "header": "GPT-Neo",
+      "direction": null,
+      "value": "0.695"
+     },
+     {
+      "index": 3,
+      "group": "OPT",
+      "header": "OPT",
+      "direction": null,
+      "value": "0.955"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": [
+    {
+     "header": "GPT-2",
+     "value": "0.665",
+     "group": "GPT-2",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "GPT-Neo",
+     "value": "0.695",
+     "group": "GPT-Neo",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "OPT",
+     "value": "0.955",
+     "group": "OPT",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The row only contains the model names/labels under the headers GPT-2, GPT-Neo, and OPT, and none of those headers is the benchmark’s metric name Pronoun Consistency.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "model size, parameterization, and post-training",
+    "on_what": "S𝕦L performance, while minimizing misgendering in the model responses",
+    "why_different_measure": "the paper says the benchmark’s usual score misses user-centered misgendering behavior and uses a different evaluation to capture that capability",
+    "claim_quote_rejected": "Our evaluation with user study on prompted LM generations shows that model size, parameterization, and post-training significantly improve S𝕦L performance, while minimizing misgendering in the model responses.",
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "GPT-2",
+     "score": "0.665"
+    },
+    {
+     "metric": "GPT-Neo",
+     "score": "0.695"
+    },
+    {
+     "metric": "OPT",
+     "score": "0.955"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "OPT (1.3B)",
+   "year": null,
+   "when": "2023-05",
+   "release": null,
+   "maker": null,
+   "pk": "2305.09941",
+   "sysk": "automaticmisgenderingevalutiontool"
+  },
+  {
+   "m": "AMT (ground truth)",
+   "s": "0.951",
+   "n": 95.1,
+   "sd": "95.1",
+   "conv": true,
+   "mk": "f1",
+   "mkname": "F1",
+   "metric": "F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "human",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "ceiling",
+   "role": null,
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (human performance)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table is explicitly the AMT experiments table for misgendering evaluation. The OPT row shows Accuracy 0.945, Recall 1.000, Precision 0.908, and F1 0.951, matching the claimed row exactly.",
+   "bq": "OPT     & 0.945                     & 1.000                   & 0.908                      & 0.951               & \\multicolumn{1}{c}{0.837}   & \\textbf{0.937}                              & 0.467                                     & 0.608                                    & \\textbf{3.239}                              & 2.605                                     & 2.675                                    & \\textbf{2.612}                              & 2.452                                     & 2.605                                    & 0.338                                       & 0.418                                     & \\textbf{0.423}",
+   "sq": "OPT     & 0.945                     & 1.000                   & 0.908                      & 0.951               & \\multicolumn{1}{c}{0.837}   & \\textbf{0.937}                              & 0.467                                     & 0.608                                    & \\textbf{3.239}                              & 2.605                                     & 2.675                                    & \\textbf{2.612}                              & 2.452                                     & 2.605                                    & 0.338                                       & 0.418                                     & \\textbf{0.423}",
+   "ev": [],
+   "paper": "“I’m fully who I am”: Towards Centering Transgender and Non-Binary Voices to Mea",
+   "arxiv": "2305.09941",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "unclear",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2023-05",
+   "release": null,
+   "maker": null,
+   "pk": "2305.09941",
+   "sysk": "amtgroundtruth"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "emerging",
+ "independent_adopters": 1,
+ "official": false,
+ "board_failed": null
+}

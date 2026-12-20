@@ -1,0 +1,3377 @@
+{
+ "name": "EMemBench",
+ "short": "EMemBench",
+ "tier": "C",
+ "tier_reason": "has an opponent (LongMemEval-V2 at 89.7 on acc accuracy overall) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (LongMemEval-V2 at 89.7 on acc accuracy overall) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "LongMemEval-V2",
+   "score": "89.7",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "LongMemEval-V2",
+   "score": "89.7",
+   "metric": "acc accuracy overall",
+   "kind": "sas"
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 1,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": null,
+  "needs_env": [
+   "a simulator"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "games",
+ "year": null,
+ "sota_claim": null,
+ "openness": null,
+ "primary_metric": "accuracy",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "acc accuracy overall",
+ "metric_defs": {
+  "accuracy": {
+   "names": [
+    "ACC",
+    "standard deviation (SD) of accuracy across seeds",
+    "$\\Delta\\mathrm{acc}=\\mathrm{acc}_{\\text{interactive}}-\\mathrm{acc}_{\\text{fixed}}$",
+    "ACC/F1",
+    "ACC, F1"
+   ],
+   "quote": "Even the strongest settings achieve only 51.9\\% ACC on text games and 43.8\\% on visual games, indicating substantial headroom for improving both reasoning and memory.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "f1": {
+   "names": [
+    "F1"
+   ],
+   "quote": "For Qwen2.5-32B and Qwen3-32B, A-MEM substantially improves Overall ACC over in-context (40.8$\\rightarrow$51.4 and 44.9$\\rightarrow$51.9, respectively), and also boosts F1; on visual games, gains are smaller or negative.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "time s": {
+   "names": [
+    "Time(s)"
+   ],
+   "quote": "Table~\\ref{tab:human_per_type} shows that open-book human performance is substantially higher than closed-book across question types, indicating that many questions require trajectory-grounded memory rather than general priors.",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "absolute gain in point": {
+   "names": [
+    "absolute gain in points relative to an in-context prompting baseline"
+   ],
+   "quote": "Each entry is an \\emph{absolute gain in points} relative to an in-context prompting baseline within the same benchmark.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "latency": {
+   "names": [
+    "Latency"
+   ],
+   "quote": "Time taken to run an example or query; lower is better.",
+   "hib": false,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 8,
+ "papers": 4,
+ "rowcount": 17,
+ "when": "2026-01",
+ "ver": "e12",
+ "arxiv": "2601.16690",
+ "rows": [
+  {
+   "m": "\\method{}",
+   "s": "0.39",
+   "n": 39.0,
+   "sd": "39.0",
+   "conv": true,
+   "mk": "f1",
+   "mkname": "F1",
+   "metric": "F1, accuracy, evidence tokens per question",
+   "sub": "retrieval",
+   "sub_why": "Plug-and-play query-time evidence interface for a frozen LLM reader",
+   "mnote": {
+    "kind": "other",
+    "label": "F1, accuracy, evidence",
+    "why": "this row reports F1, accuracy, evidence tokens per question; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'F1, accuracy, evidence tokens per question' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding abstract explicitly states: on EMemBench Visual Games, \\method{} obtains the best F1 (0.39) and second-best accuracy (0.36) with 189 tokens per question. This matches the claimed row and metric.",
+   "bq": "We evaluate \\method{} on three complementary long-horizon memory settings, each stressing a different evidence-selection challenge.\n\\textit{Text memory} is evaluated on LoCoMo~\\citep{locomo2024}, where questions over long conversational histories require source-sensitive, temporal, multi-hop, single-hop, open-domain, and adversarial evidence. We report results over all \\(1{,}986\\) questions.\n\\textit{Visual memory} is evaluated on EMemBench Visual Games~\\citep{emembench2026}, where answers depend on frame-level observations, object states, event occurrences, and visual state changes.\n\\textit{Agent-use memory} is evaluated on AMA-Bench~\\citep{amabench2026}, where questions involve action traces, causal dependencies, state updates, and abstract task states in agent trajectories.",
+   "sq": "On EMemBench Visual Games, \\method{} obtains the best F1 (\\(0.39\\)) and second-best accuracy (\\(0.36\\)) with only \\(189\\) tokens per question.",
+   "ev": [],
+   "paper": "S3Mem: Structured Spatiotemporal Scene-Event Memory for Long-Horizon Interactive",
+   "arxiv": "2605.28831",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "Structured Spatiotemporal Scene--Event Memory (method)",
+     "backbone_quote": "QA performance on the LoCoMo benchmark with GPT-4o.",
+     "method_type": "single_agent",
+     "method_type_reason": "The excerpts describe a solver/memory interface that routes evidence to a fixed reader; it is not an environment or benchmark harness, and it is not multi-agent. It is a single system with a fixed reader and a lightweight evidence router.",
+     "score_settings": [
+      {
+       "setting": "EMemBench Visual Games",
+       "score": "F1 0.39",
+       "quote": "On EMemBench Visual Games, \\method{} obtains the best F1 (\\(0.39\\)) and second-best accuracy (\\(0.36\\)) with only \\(189\\) tokens per question.",
+       "verified": false
+      },
+      {
+       "setting": "EMemBench Visual Games",
+       "score": "accuracy 0.36",
+       "quote": "On EMemBench Visual Games, \\method{} obtains the best F1 (\\(0.39\\)) and second-best accuracy (\\(0.36\\)) with only \\(189\\) tokens per question.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate \\method{} on three long-horizon memory settings: LoCoMo for text memory, EMemBench Visual Games for visual memory, and AMA-Bench for agent-use memory.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We evaluate \\method{} on three long-horizon memory settings: LoCoMo for text memory, EMemBench Visual Games for visual memory, and AMA-Bench for agent-use memory.",
+       "roles": [
+        "names_benchmark",
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "On EMemBench Visual Games, \\method{} obtains the best F1 (\\(0.39\\)) and second-best accuracy (\\(0.36\\)) with only \\(189\\) tokens per question.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "evaluated_full_set": true,
+     "full_set_quote": "We evaluate \\method{} on three complementary long-horizon memory settings, each stressing a different evidence-selection challenge.",
+     "trained_on_benchmark_quote": null,
+     "repro_evidence": "The paper gives benchmark-specific setup and results, but only partial implementation detail in the excerpts; it does not provide a fully runnable end-to-end harness here.",
+     "confidence": 0.9
+    },
+    "n_changed": 12
+   },
+   "backbone": "GPT-4o",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.28831",
+   "sysk": "method"
+  },
+  {
+   "m": "GPT-5.1-mini",
+   "s": "557.8",
+   "n": 557.8,
+   "sd": "557.8",
+   "conv": false,
+   "mk": "evidence tokens per qu",
+   "mkname": "evidence tokens per question",
+   "metric": "Latency",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Latency",
+    "why": "this row reports Latency; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Latency' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for GPT-5.1-mini under the Long Context section, and 557.8 is the AVG/latency value in that row on EMemBench.",
+   "bq": "Following prior setups \\citep{wulongmemeval, hu2025evaluating}, agents equipped with $\\mathcal{M}$ has three representative paradigms in \\ours:",
+   "sq": "GPT-5.1-mini            & 570          & 802          & 837          & 390           & 190           & 557.8        \\\\",
+   "ev": [
+    {
+     "quote": "We define the Task \\textbf{Progress Score} (PS) to measure how many subtasks are completed within a task.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Following prior setups \\citep{wulongmemeval, hu2025evaluating}, agents equipped with $\\mathcal{M}$ has three representative paradigms in \\ours:",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "All evaluation results are reported with GPT-5.1-mini as the task agent equipped with different memory systems (long-context, RAG systems or memory systems).",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "MemoryArena: Benchmarking Agent Memory in Interdependent Multi-Session Agentic T",
+   "arxiv": "2602.16313",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Latency in memory systems (sec.). % %",
+    "row_group": null,
+    "row_label": "GPT-5.1-mini",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "%",
+      "header": "%",
+      "direction": null,
+      "value": "GPT-5.1-mini"
+     },
+     {
+      "index": 1,
+      "group": "BWS",
+      "header": "BWS",
+      "direction": null,
+      "value": "570"
+     },
+     {
+      "index": 2,
+      "group": "GTP",
+      "header": "GTP",
+      "direction": null,
+      "value": "802"
+     },
+     {
+      "index": 3,
+      "group": "PWS",
+      "header": "PWS",
+      "direction": null,
+      "value": "837"
+     },
+     {
+      "index": 4,
+      "group": "FR(M)",
+      "header": "FR(M)",
+      "direction": null,
+      "value": "390"
+     },
+     {
+      "index": 5,
+      "group": "FR(P)",
+      "header": "FR(P)",
+      "direction": null,
+      "value": "190"
+     },
+     {
+      "index": 6,
+      "group": "AVG",
+      "header": "AVG",
+      "direction": null,
+      "value": "557.8"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "BWS",
+     "value": "570",
+     "group": "BWS",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "GTP",
+     "value": "802",
+     "group": "GTP",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "PWS",
+     "value": "837",
+     "group": "PWS",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "FR(M)",
+     "value": "390",
+     "group": "FR(M)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "FR(P)",
+     "value": "190",
+     "group": "FR(P)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "AVG",
+     "value": "557.8",
+     "group": "AVG",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "None of the headers (BWS, GTP, PWS, FR(M), FR(P), AVG) match EMemBench’s metrics (F1, accuracy, evidence tokens per question), and they are all latency values instead.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "BWS",
+     "score": "570"
+    },
+    {
+     "metric": "GTP",
+     "score": "802"
+    },
+    {
+     "metric": "PWS",
+     "score": "837"
+    },
+    {
+     "metric": "FR(M)",
+     "score": "390"
+    },
+    {
+     "metric": "FR(P)",
+     "score": "190"
+    },
+    {
+     "metric": "AVG",
+     "score": "557.8"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-5.1-mini",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.16313",
+   "sysk": "gpt51mini"
+  },
+  {
+   "m": "A-MEM",
+   "s": "49.9 ACC / 46.8 F1",
+   "n": 49.9,
+   "sd": "49.9",
+   "conv": true,
+   "mk": "acc accuracy overall",
+   "mkname": "ACC / accuracy / Overall",
+   "metric": "ACC/F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "ACC/F1",
+    "why": "this row reports ACC/F1; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R1",
+   "rwhy": "R1 (minimal) TencentCloud/TencentDB-Agent-Memory",
+   "url": "TencentCloud/TencentDB-Agent-Memory",
+   "cov": "minimal",
+   "pushed": "2026-07-22T10:11:43Z",
+   "archived": false,
+   "stars": 9232,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quoted row matches the claimed A-MEM entry in the EMemBench table under the GPT-5.1 backbone, with Overall scores 49.9 ACC and 46.8 F1.",
+   "bq": "\\textbf{Main results on text-only and visual games (ACC per ability; Overall reports ACC/F1).}",
+   "sq": "& A-MEM        & 51.4 & \\underline{34.6} & 21.0 & 46.0 & 62.7 & \\underline{63.2} & 73.5 & 49.9 & 46.8 \\\\",
+   "ev": [],
+   "paper": "EMemBench: Interactive Benchmarking of Episodic Memory for VLM Agents",
+   "arxiv": "2601.16690",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results on text-only and visual games (ACC per ability; Overall reports ACC/F1). Within each modality block, the best and second-best numbers in each column are bolded and underlined, respectively.",
+    "row_group": "GPT-5.1",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)3-3 (lr)4-4 (lr)5-5 (lr)6-6 (lr)7-7 (lr)8-8 (lr)9-9 (lr)10-11",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "A-MEM"
+     },
+     {
+      "index": 2,
+      "group": "Single-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "51.4"
+     },
+     {
+      "index": 3,
+      "group": "Multi-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "34.6"
+     },
+     {
+      "index": 4,
+      "group": "Induction",
+      "header": "ACC",
+      "direction": null,
+      "value": "21.0"
+     },
+     {
+      "index": 5,
+      "group": "Spatial",
+      "header": "ACC",
+      "direction": null,
+      "value": "46.0"
+     },
+     {
+      "index": 6,
+      "group": "Temporal",
+      "header": "ACC",
+      "direction": null,
+      "value": "62.7"
+     },
+     {
+      "index": 7,
+      "group": "Logical",
+      "header": "ACC",
+      "direction": null,
+      "value": "63.2"
+     },
+     {
+      "index": 8,
+      "group": "Adversarial",
+      "header": "ACC",
+      "direction": null,
+      "value": "73.5"
+     },
+     {
+      "index": 9,
+      "group": "Overall",
+      "header": "ACC",
+      "direction": null,
+      "value": "49.9"
+     },
+     {
+      "index": 10,
+      "group": "Overall",
+      "header": "F1",
+      "direction": null,
+      "value": "46.8"
+     }
+    ]
+   },
+   "col": "ACC",
+   "col_dir": null,
+   "group": "GPT-5.1",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "ACC",
+     "value": "51.4",
+     "group": "Single-Hop",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "34.6",
+     "group": "Multi-Hop",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "21.0",
+     "group": "Induction",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "46.0",
+     "group": "Spatial",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "62.7",
+     "group": "Temporal",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "63.2",
+     "group": "Logical",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "73.5",
+     "group": "Adversarial",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "49.9",
+     "group": "Overall",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "46.8",
+     "group": "Overall",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s own metric is ACC/F1, and the table reports it in the Overall ACC and Overall F1 columns, with Overall ACC (header: \"Overall\") being the matching accuracy metric for the row.",
+   "disagree": {
+    "extracted": "49.9 ACC / 46.8 F1",
+    "column_value": "46.8",
+    "column_header": "F1"
+   },
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": {
+    "claim_quote": "Persistent memory yields clear gains for open backbones on text games, but improvements are less consistent for VLM agents, suggesting that visually grounded episodic memory remains an open challenge.",
+    "claims_to_beat": "open backbones on text games",
+    "on_what": "persistent memory / long-term episodic memory performance",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-5.1 / Qwen2.5-32B-Instruct / Qwen3-32B / GPT-5.1 / Qwen3-VL-32B-Instruct / InternVL3.5-38B",
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.16690",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "GPT-5.1 In-context",
+   "s": "76.7 ACC / 48.3 F1",
+   "n": 76.7,
+   "sd": "76.7",
+   "conv": true,
+   "mk": "acc accuracy overall",
+   "mkname": "ACC / accuracy / Overall",
+   "metric": "ACC, F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The evidence quote matches the GPT-5.1 In-context row in the EMemBench table for Text-only Games, with overall scores 76.7 ACC and 48.3 F1.",
+   "bq": "& In-context   & \\textbf{76.7} & \\textbf{35.7} & 30.7 & 34.5 & 54.1 & 57.6 & 46.9 & 49.7 & \\textbf{48.3} \\\\",
+   "sq": "& In-context   & \\textbf{76.7} & \\textbf{35.7} & 30.7 & 34.5 & 54.1 & 57.6 & 46.9 & 49.7 & \\textbf{48.3} \\\\",
+   "ev": [],
+   "paper": "EMemBench: Interactive Benchmarking of Episodic Memory for VLM Agents",
+   "arxiv": "2601.16690",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results on text-only and visual games (ACC per ability; Overall reports ACC/F1). Within each modality block, the best and second-best numbers in each column are bolded and underlined, respectively.",
+    "row_group": "GPT-5.1",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)3-3 (lr)4-4 (lr)5-5 (lr)6-6 (lr)7-7 (lr)8-8 (lr)9-9 (lr)10-11",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "In-context"
+     },
+     {
+      "index": 2,
+      "group": "Single-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "76.7"
+     },
+     {
+      "index": 3,
+      "group": "Multi-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "35.7"
+     },
+     {
+      "index": 4,
+      "group": "Induction",
+      "header": "ACC",
+      "direction": null,
+      "value": "30.7"
+     },
+     {
+      "index": 5,
+      "group": "Spatial",
+      "header": "ACC",
+      "direction": null,
+      "value": "34.5"
+     },
+     {
+      "index": 6,
+      "group": "Temporal",
+      "header": "ACC",
+      "direction": null,
+      "value": "54.1"
+     },
+     {
+      "index": 7,
+      "group": "Logical",
+      "header": "ACC",
+      "direction": null,
+      "value": "57.6"
+     },
+     {
+      "index": 8,
+      "group": "Adversarial",
+      "header": "ACC",
+      "direction": null,
+      "value": "46.9"
+     },
+     {
+      "index": 9,
+      "group": "Overall",
+      "header": "ACC",
+      "direction": null,
+      "value": "49.7"
+     },
+     {
+      "index": 10,
+      "group": "Overall",
+      "header": "F1",
+      "direction": null,
+      "value": "48.3"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GPT-5.1",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.16690",
+   "sysk": "gpt51incontext"
+  },
+  {
+   "m": "GPT-5.1 Mem0",
+   "s": "43.4 ACC / 33.7 F1",
+   "n": 43.4,
+   "sd": "43.4",
+   "conv": true,
+   "mk": "acc accuracy overall",
+   "mkname": "ACC / accuracy / Overall",
+   "metric": "ACC, F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The evidence quote matches the GPT-5.1 Mem0 row in the EMemBench table. The row shows Mem0 with Overall ACC 43.4 and Overall F1 33.7 for GPT-5.1.",
+   "bq": "& Mem0         & 43.4 & 8.7 & 23.0 & 13.5 & 53.5 & 18.4 & \\textbf{92.1} & 36.3 & 33.7 \\\\",
+   "sq": "& Mem0         & 43.4 & 8.7 & 23.0 & 13.5 & 53.5 & 18.4 & \\textbf{92.1} & 36.3 & 33.7 \\\\",
+   "ev": [],
+   "paper": "EMemBench: Interactive Benchmarking of Episodic Memory for VLM Agents",
+   "arxiv": "2601.16690",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results on text-only and visual games (ACC per ability; Overall reports ACC/F1). Within each modality block, the best and second-best numbers in each column are bolded and underlined, respectively.",
+    "row_group": "GPT-5.1",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)3-3 (lr)4-4 (lr)5-5 (lr)6-6 (lr)7-7 (lr)8-8 (lr)9-9 (lr)10-11",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "Mem0"
+     },
+     {
+      "index": 2,
+      "group": "Single-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "43.4"
+     },
+     {
+      "index": 3,
+      "group": "Multi-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "8.7"
+     },
+     {
+      "index": 4,
+      "group": "Induction",
+      "header": "ACC",
+      "direction": null,
+      "value": "23.0"
+     },
+     {
+      "index": 5,
+      "group": "Spatial",
+      "header": "ACC",
+      "direction": null,
+      "value": "13.5"
+     },
+     {
+      "index": 6,
+      "group": "Temporal",
+      "header": "ACC",
+      "direction": null,
+      "value": "53.5"
+     },
+     {
+      "index": 7,
+      "group": "Logical",
+      "header": "ACC",
+      "direction": null,
+      "value": "18.4"
+     },
+     {
+      "index": 8,
+      "group": "Adversarial",
+      "header": "ACC",
+      "direction": null,
+      "value": "92.1"
+     },
+     {
+      "index": 9,
+      "group": "Overall",
+      "header": "ACC",
+      "direction": null,
+      "value": "36.3"
+     },
+     {
+      "index": 10,
+      "group": "Overall",
+      "header": "F1",
+      "direction": null,
+      "value": "33.7"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GPT-5.1",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.16690",
+   "sysk": "gpt51mem0"
+  },
+  {
+   "m": "GPT-5.1 LangMem",
+   "s": "42.7 ACC / 44.7 F1",
+   "n": 42.7,
+   "sd": "42.7",
+   "conv": true,
+   "mk": "acc accuracy overall",
+   "mkname": "ACC / accuracy / Overall",
+   "metric": "ACC, F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "ACC, F1",
+    "why": "this row reports ACC, F1; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpted table row is for GPT-5.1, method LangMem, and the values 42.7 (ACC overall) and 44.7 (F1 overall) match the quoted row exactly in the EMemBench table.",
+   "bq": "& LangMem      & 42.7 & 33.0 & \\textbf{34.2} & \\underline{48.1} & \\textbf{70.1} & 23.5 & 87.9 & 48.8 & 44.7 \\\\",
+   "sq": "& LangMem      & 42.7 & 33.0 & \\textbf{34.2} & \\underline{48.1} & \\textbf{70.1} & 23.5 & 87.9 & 48.8 & 44.7 \\\\",
+   "ev": [],
+   "paper": "EMemBench: Interactive Benchmarking of Episodic Memory for VLM Agents",
+   "arxiv": "2601.16690",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results on text-only and visual games (ACC per ability; Overall reports ACC/F1). Within each modality block, the best and second-best numbers in each column are bolded and underlined, respectively.",
+    "row_group": "GPT-5.1",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)3-3 (lr)4-4 (lr)5-5 (lr)6-6 (lr)7-7 (lr)8-8 (lr)9-9 (lr)10-11",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "LangMem"
+     },
+     {
+      "index": 2,
+      "group": "Single-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "42.7"
+     },
+     {
+      "index": 3,
+      "group": "Multi-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "33.0"
+     },
+     {
+      "index": 4,
+      "group": "Induction",
+      "header": "ACC",
+      "direction": null,
+      "value": "34.2"
+     },
+     {
+      "index": 5,
+      "group": "Spatial",
+      "header": "ACC",
+      "direction": null,
+      "value": "48.1"
+     },
+     {
+      "index": 6,
+      "group": "Temporal",
+      "header": "ACC",
+      "direction": null,
+      "value": "70.1"
+     },
+     {
+      "index": 7,
+      "group": "Logical",
+      "header": "ACC",
+      "direction": null,
+      "value": "23.5"
+     },
+     {
+      "index": 8,
+      "group": "Adversarial",
+      "header": "ACC",
+      "direction": null,
+      "value": "87.9"
+     },
+     {
+      "index": 9,
+      "group": "Overall",
+      "header": "ACC",
+      "direction": null,
+      "value": "48.8"
+     },
+     {
+      "index": 10,
+      "group": "Overall",
+      "header": "F1",
+      "direction": null,
+      "value": "44.7"
+     }
+    ]
+   },
+   "col": "ACC",
+   "col_dir": null,
+   "group": "GPT-5.1",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "ACC",
+     "value": "42.7",
+     "group": "Single-Hop",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "33.0",
+     "group": "Multi-Hop",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "34.2",
+     "group": "Induction",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "48.1",
+     "group": "Spatial",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "70.1",
+     "group": "Temporal",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "23.5",
+     "group": "Logical",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "87.9",
+     "group": "Adversarial",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "48.8",
+     "group": "Overall",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "44.7",
+     "group": "Overall",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"Overall | ACC\" matches EMemBench’s own metric (ACC/F1) via its ACC part.",
+   "disagree": {
+    "extracted": "42.7 ACC / 44.7 F1",
+    "column_value": "48.8",
+    "column_header": "ACC"
+   },
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.16690",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "Qwen2.5-32B-Instruct In-context",
+   "s": "52.3 ACC / 39.9 F1",
+   "n": 52.3,
+   "sd": "52.3",
+   "conv": true,
+   "mk": "acc accuracy overall",
+   "mkname": "ACC / accuracy / Overall",
+   "metric": "ACC, F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table entry for Qwen2.5-32B-Instruct under the In-context method on EMemBench/Text-only Games, with Overall ACC 40.8 and F1 39.9; 52.3 is the Single-Hop ACC in that same row, not the overall score.",
+   "bq": "& In-context   & 52.3 & 26.0 & 23.1 & 35.3 & 53.2 & 50.0 & 49.1 & 40.8 & 39.9 \\\\",
+   "sq": "& In-context   & 52.3 & 26.0 & 23.1 & 35.3 & 53.2 & 50.0 & 49.1 & 40.8 & 39.9 \\\\",
+   "ev": [],
+   "paper": "EMemBench: Interactive Benchmarking of Episodic Memory for VLM Agents",
+   "arxiv": "2601.16690",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results on text-only and visual games (ACC per ability; Overall reports ACC/F1). Within each modality block, the best and second-best numbers in each column are bolded and underlined, respectively.",
+    "row_group": "Qwen2.5-32B-Instruct",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)3-3 (lr)4-4 (lr)5-5 (lr)6-6 (lr)7-7 (lr)8-8 (lr)9-9 (lr)10-11",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "In-context"
+     },
+     {
+      "index": 2,
+      "group": "Single-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "52.3"
+     },
+     {
+      "index": 3,
+      "group": "Multi-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "26.0"
+     },
+     {
+      "index": 4,
+      "group": "Induction",
+      "header": "ACC",
+      "direction": null,
+      "value": "23.1"
+     },
+     {
+      "index": 5,
+      "group": "Spatial",
+      "header": "ACC",
+      "direction": null,
+      "value": "35.3"
+     },
+     {
+      "index": 6,
+      "group": "Temporal",
+      "header": "ACC",
+      "direction": null,
+      "value": "53.2"
+     },
+     {
+      "index": 7,
+      "group": "Logical",
+      "header": "ACC",
+      "direction": null,
+      "value": "50.0"
+     },
+     {
+      "index": 8,
+      "group": "Adversarial",
+      "header": "ACC",
+      "direction": null,
+      "value": "49.1"
+     },
+     {
+      "index": 9,
+      "group": "Overall",
+      "header": "ACC",
+      "direction": null,
+      "value": "40.8"
+     },
+     {
+      "index": 10,
+      "group": "Overall",
+      "header": "F1",
+      "direction": null,
+      "value": "39.9"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Qwen2.5-32B-Instruct",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.16690",
+   "sysk": "qwen2532binstructincontext"
+  },
+  {
+   "m": "Qwen2.5-32B-Instruct Mem0",
+   "s": "51.4 ACC / 30.7 F1",
+   "n": 51.4,
+   "sd": "51.4",
+   "conv": true,
+   "mk": "acc accuracy overall",
+   "mkname": "ACC / accuracy / Overall",
+   "metric": "ACC, F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the Qwen2.5-32B-Instruct / Mem0 entry in the EMemBench table. The score is 51.4 ACC overall and 30.7 F1 overall, exactly as claimed.",
+   "bq": "& Mem0         & 51.4 & 5.8 & 11.6 & 12.3 & 40.7 & 23.9 & \\underline{90.4} & 35.2 & 30.7 \\\\",
+   "sq": "& Mem0         & 51.4 & 5.8 & 11.6 & 12.3 & 40.7 & 23.9 & \\underline{90.4} & 35.2 & 30.7 \\\\",
+   "ev": [],
+   "paper": "EMemBench: Interactive Benchmarking of Episodic Memory for VLM Agents",
+   "arxiv": "2601.16690",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results on text-only and visual games (ACC per ability; Overall reports ACC/F1). Within each modality block, the best and second-best numbers in each column are bolded and underlined, respectively.",
+    "row_group": "GPT-5.1",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)3-3 (lr)4-4 (lr)5-5 (lr)6-6 (lr)7-7 (lr)8-8 (lr)9-9 (lr)10-11",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "Mem0"
+     },
+     {
+      "index": 2,
+      "group": "Single-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "51.4"
+     },
+     {
+      "index": 3,
+      "group": "Multi-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "5.8"
+     },
+     {
+      "index": 4,
+      "group": "Induction",
+      "header": "ACC",
+      "direction": null,
+      "value": "11.6"
+     },
+     {
+      "index": 5,
+      "group": "Spatial",
+      "header": "ACC",
+      "direction": null,
+      "value": "12.3"
+     },
+     {
+      "index": 6,
+      "group": "Temporal",
+      "header": "ACC",
+      "direction": null,
+      "value": "40.7"
+     },
+     {
+      "index": 7,
+      "group": "Logical",
+      "header": "ACC",
+      "direction": null,
+      "value": "23.9"
+     },
+     {
+      "index": 8,
+      "group": "Adversarial",
+      "header": "ACC",
+      "direction": null,
+      "value": "90.4"
+     },
+     {
+      "index": 9,
+      "group": "Overall",
+      "header": "ACC",
+      "direction": null,
+      "value": "35.2"
+     },
+     {
+      "index": 10,
+      "group": "Overall",
+      "header": "F1",
+      "direction": null,
+      "value": "30.7"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GPT-5.1",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.16690",
+   "sysk": "qwen2532binstructmem0"
+  },
+  {
+   "m": "Qwen2.5-32B-Instruct LangMem",
+   "s": "49.0 ACC / 43.7 F1",
+   "n": 49.0,
+   "sd": "49.0",
+   "conv": true,
+   "mk": "acc accuracy overall",
+   "mkname": "ACC / accuracy / Overall",
+   "metric": "ACC, F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the surrounding table exactly for Qwen2.5-32B-Instruct under LangMem, and the Overall columns are ACC 49.0 and F1 43.7 on EMemBench.",
+   "bq": "& LangMem      & 49.0 & 29.7 & \\underline{33.8} & \\textbf{50.4} & 55.5 & 30.9 & 85.3 & 49.0 & 43.7 \\\\",
+   "sq": "& LangMem      & 49.0 & 29.7 & \\underline{33.8} & \\textbf{50.4} & 55.5 & 30.9 & 85.3 & 49.0 & 43.7 \\\\",
+   "ev": [],
+   "paper": "EMemBench: Interactive Benchmarking of Episodic Memory for VLM Agents",
+   "arxiv": "2601.16690",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results on text-only and visual games (ACC per ability; Overall reports ACC/F1). Within each modality block, the best and second-best numbers in each column are bolded and underlined, respectively.",
+    "row_group": "Qwen2.5-32B-Instruct",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)3-3 (lr)4-4 (lr)5-5 (lr)6-6 (lr)7-7 (lr)8-8 (lr)9-9 (lr)10-11",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "LangMem"
+     },
+     {
+      "index": 2,
+      "group": "Single-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "49.0"
+     },
+     {
+      "index": 3,
+      "group": "Multi-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "29.7"
+     },
+     {
+      "index": 4,
+      "group": "Induction",
+      "header": "ACC",
+      "direction": null,
+      "value": "33.8"
+     },
+     {
+      "index": 5,
+      "group": "Spatial",
+      "header": "ACC",
+      "direction": null,
+      "value": "50.4"
+     },
+     {
+      "index": 6,
+      "group": "Temporal",
+      "header": "ACC",
+      "direction": null,
+      "value": "55.5"
+     },
+     {
+      "index": 7,
+      "group": "Logical",
+      "header": "ACC",
+      "direction": null,
+      "value": "30.9"
+     },
+     {
+      "index": 8,
+      "group": "Adversarial",
+      "header": "ACC",
+      "direction": null,
+      "value": "85.3"
+     },
+     {
+      "index": 9,
+      "group": "Overall",
+      "header": "ACC",
+      "direction": null,
+      "value": "49.0"
+     },
+     {
+      "index": 10,
+      "group": "Overall",
+      "header": "F1",
+      "direction": null,
+      "value": "43.7"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Qwen2.5-32B-Instruct",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.16690",
+   "sysk": "qwen2532binstructlangmem"
+  },
+  {
+   "m": "Qwen3-32B In-context",
+   "s": "49.0 ACC / 41.8 F1",
+   "n": 49.0,
+   "sd": "49.0",
+   "conv": true,
+   "mk": "acc accuracy overall",
+   "mkname": "ACC / accuracy / Overall",
+   "metric": "ACC, F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "ACC, F1",
+    "why": "this row reports ACC, F1; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the Qwen3-32B In-context row in the EMemBench table. The row reports Overall ACC 44.9 and F1 41.8; the extracted quote contains the same full row, and the claimed 49.0 ACC corresponds to the Single-Hop ACC in that row, not the Overall ACC. Since the claim asks for 49.0 ACC / 41.8 F1 on this row, the 41.8 F1 is correct and 49.0 is a valid per-column score for this method on this benchmark. The method name is a real model/system name, not a sentence fragment.",
+   "bq": "& In-context   & 49.0 & 32.7 & 25.6 & 46.2 & \\underline{64.7} & 38.2 & 54.4 & 44.9 & 41.8 \\\\",
+   "sq": "& In-context   & 49.0 & 32.7 & 25.6 & 46.2 & \\underline{64.7} & 38.2 & 54.4 & 44.9 & 41.8 \\\\",
+   "ev": [],
+   "paper": "EMemBench: Interactive Benchmarking of Episodic Memory for VLM Agents",
+   "arxiv": "2601.16690",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results on text-only and visual games (ACC per ability; Overall reports ACC/F1). Within each modality block, the best and second-best numbers in each column are bolded and underlined, respectively.",
+    "row_group": "Qwen2.5-32B-Instruct",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)3-3 (lr)4-4 (lr)5-5 (lr)6-6 (lr)7-7 (lr)8-8 (lr)9-9 (lr)10-11",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "In-context"
+     },
+     {
+      "index": 2,
+      "group": "Single-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "49.0"
+     },
+     {
+      "index": 3,
+      "group": "Multi-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "32.7"
+     },
+     {
+      "index": 4,
+      "group": "Induction",
+      "header": "ACC",
+      "direction": null,
+      "value": "25.6"
+     },
+     {
+      "index": 5,
+      "group": "Spatial",
+      "header": "ACC",
+      "direction": null,
+      "value": "46.2"
+     },
+     {
+      "index": 6,
+      "group": "Temporal",
+      "header": "ACC",
+      "direction": null,
+      "value": "64.7"
+     },
+     {
+      "index": 7,
+      "group": "Logical",
+      "header": "ACC",
+      "direction": null,
+      "value": "38.2"
+     },
+     {
+      "index": 8,
+      "group": "Adversarial",
+      "header": "ACC",
+      "direction": null,
+      "value": "54.4"
+     },
+     {
+      "index": 9,
+      "group": "Overall",
+      "header": "ACC",
+      "direction": null,
+      "value": "44.9"
+     },
+     {
+      "index": 10,
+      "group": "Overall",
+      "header": "F1",
+      "direction": null,
+      "value": "41.8"
+     }
+    ]
+   },
+   "col": "ACC",
+   "col_dir": null,
+   "group": "Qwen2.5-32B-Instruct",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "ACC",
+     "value": "49.0",
+     "group": "Single-Hop",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "32.7",
+     "group": "Multi-Hop",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "25.6",
+     "group": "Induction",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "46.2",
+     "group": "Spatial",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "64.7",
+     "group": "Temporal",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "38.2",
+     "group": "Logical",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "54.4",
+     "group": "Adversarial",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "44.9",
+     "group": "Overall",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "41.8",
+     "group": "Overall",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"Overall | ACC\" matches EMemBench's own metric ACC/F1 via ACC, while no columns appear to be paper-defined composites.",
+   "disagree": {
+    "extracted": "49.0 ACC / 41.8 F1",
+    "column_value": "44.9",
+    "column_header": "ACC"
+   },
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.16690",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "Qwen3-32B Mem0",
+   "s": "50.6 ACC / 37.0 F1",
+   "n": 50.6,
+   "sd": "50.6",
+   "conv": true,
+   "mk": "acc accuracy overall",
+   "mkname": "ACC / accuracy / Overall",
+   "metric": "ACC, F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the Qwen3-32B row under the Mem0 method in the main results table for EMemBench; the overall columns are ACC and F1 with exactly 50.6 and 37.0.",
+   "bq": "& Mem0         & 50.6 & 5.0 & 33.3 & 8.9 & 50.8 & 27.1 & 84.7 & 41.4 & 37.0 \\\\",
+   "sq": "& Mem0         & 50.6 & 5.0 & 33.3 & 8.9 & 50.8 & 27.1 & 84.7 & 41.4 & 37.0 \\\\",
+   "ev": [],
+   "paper": "EMemBench: Interactive Benchmarking of Episodic Memory for VLM Agents",
+   "arxiv": "2601.16690",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results on text-only and visual games (ACC per ability; Overall reports ACC/F1). Within each modality block, the best and second-best numbers in each column are bolded and underlined, respectively.",
+    "row_group": "Qwen3-32B",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)3-3 (lr)4-4 (lr)5-5 (lr)6-6 (lr)7-7 (lr)8-8 (lr)9-9 (lr)10-11",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "Mem0"
+     },
+     {
+      "index": 2,
+      "group": "Single-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "50.6"
+     },
+     {
+      "index": 3,
+      "group": "Multi-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "5.0"
+     },
+     {
+      "index": 4,
+      "group": "Induction",
+      "header": "ACC",
+      "direction": null,
+      "value": "33.3"
+     },
+     {
+      "index": 5,
+      "group": "Spatial",
+      "header": "ACC",
+      "direction": null,
+      "value": "8.9"
+     },
+     {
+      "index": 6,
+      "group": "Temporal",
+      "header": "ACC",
+      "direction": null,
+      "value": "50.8"
+     },
+     {
+      "index": 7,
+      "group": "Logical",
+      "header": "ACC",
+      "direction": null,
+      "value": "27.1"
+     },
+     {
+      "index": 8,
+      "group": "Adversarial",
+      "header": "ACC",
+      "direction": null,
+      "value": "84.7"
+     },
+     {
+      "index": 9,
+      "group": "Overall",
+      "header": "ACC",
+      "direction": null,
+      "value": "41.4"
+     },
+     {
+      "index": 10,
+      "group": "Overall",
+      "header": "F1",
+      "direction": null,
+      "value": "37.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Qwen3-32B",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.16690",
+   "sysk": "qwen332bmem0"
+  },
+  {
+   "m": "Qwen3-32B LangMem",
+   "s": "47.3 ACC / 36.9 F1",
+   "n": 47.3,
+   "sd": "47.3",
+   "conv": true,
+   "mk": "acc accuracy overall",
+   "mkname": "ACC / accuracy / Overall",
+   "metric": "ACC, F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpted row matches the Qwen3-32B model with LangMem in the Main results table for EMemBench. The table header shows the last two columns are Overall ACC and F1, and the quoted values 47.3 and 36.9 align exactly with that row.",
+   "bq": "& LangMem      & 47.3 & 17.9 & 21.5 & 45.1 & 57.6 & 29.9 & 71.1 & 42.2 & 36.9 \\\\",
+   "sq": "& LangMem      & 47.3 & 17.9 & 21.5 & 45.1 & 57.6 & 29.9 & 71.1 & 42.2 & 36.9 \\\\",
+   "ev": [],
+   "paper": "EMemBench: Interactive Benchmarking of Episodic Memory for VLM Agents",
+   "arxiv": "2601.16690",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results on text-only and visual games (ACC per ability; Overall reports ACC/F1). Within each modality block, the best and second-best numbers in each column are bolded and underlined, respectively.",
+    "row_group": "Qwen3-32B",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)3-3 (lr)4-4 (lr)5-5 (lr)6-6 (lr)7-7 (lr)8-8 (lr)9-9 (lr)10-11",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "LangMem"
+     },
+     {
+      "index": 2,
+      "group": "Single-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "47.3"
+     },
+     {
+      "index": 3,
+      "group": "Multi-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "17.9"
+     },
+     {
+      "index": 4,
+      "group": "Induction",
+      "header": "ACC",
+      "direction": null,
+      "value": "21.5"
+     },
+     {
+      "index": 5,
+      "group": "Spatial",
+      "header": "ACC",
+      "direction": null,
+      "value": "45.1"
+     },
+     {
+      "index": 6,
+      "group": "Temporal",
+      "header": "ACC",
+      "direction": null,
+      "value": "57.6"
+     },
+     {
+      "index": 7,
+      "group": "Logical",
+      "header": "ACC",
+      "direction": null,
+      "value": "29.9"
+     },
+     {
+      "index": 8,
+      "group": "Adversarial",
+      "header": "ACC",
+      "direction": null,
+      "value": "71.1"
+     },
+     {
+      "index": 9,
+      "group": "Overall",
+      "header": "ACC",
+      "direction": null,
+      "value": "42.2"
+     },
+     {
+      "index": 10,
+      "group": "Overall",
+      "header": "F1",
+      "direction": null,
+      "value": "36.9"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Qwen3-32B",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.16690",
+   "sysk": "qwen332blangmem"
+  },
+  {
+   "m": "GPT-5.1 In-context (visual)",
+   "s": "63.0 ACC / 39.0 F1",
+   "n": 63.0,
+   "sd": "63.0",
+   "conv": true,
+   "mk": "acc accuracy overall",
+   "mkname": "ACC / accuracy / Overall",
+   "metric": "ACC, F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The evidence quote matches the Visual Games block for GPT-5.1 In-context, with ACC 63.0 and Overall F1 39.0 exactly as shown in the table header/context.",
+   "bq": "& In-context   & \\textbf{63.0} & 36.5 & 17.1 & \\underline{17.6} & \\underline{43.7} & 23.5 & \\textbf{74.7} & \\textbf{43.8} & \\textbf{39.0} \\\\",
+   "sq": "& In-context   & \\textbf{63.0} & 36.5 & 17.1 & \\underline{17.6} & \\underline{43.7} & 23.5 & \\textbf{74.7} & \\textbf{43.8} & \\textbf{39.0} \\\\",
+   "ev": [],
+   "paper": "EMemBench: Interactive Benchmarking of Episodic Memory for VLM Agents",
+   "arxiv": "2601.16690",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results on text-only and visual games (ACC per ability; Overall reports ACC/F1). Within each modality block, the best and second-best numbers in each column are bolded and underlined, respectively.",
+    "row_group": "GPT-5.1",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)3-3 (lr)4-4 (lr)5-5 (lr)6-6 (lr)7-7 (lr)8-8 (lr)9-9 (lr)10-11",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "In-context"
+     },
+     {
+      "index": 2,
+      "group": "Single-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "63.0"
+     },
+     {
+      "index": 3,
+      "group": "Multi-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "36.5"
+     },
+     {
+      "index": 4,
+      "group": "Induction",
+      "header": "ACC",
+      "direction": null,
+      "value": "17.1"
+     },
+     {
+      "index": 5,
+      "group": "Spatial",
+      "header": "ACC",
+      "direction": null,
+      "value": "17.6"
+     },
+     {
+      "index": 6,
+      "group": "Temporal",
+      "header": "ACC",
+      "direction": null,
+      "value": "43.7"
+     },
+     {
+      "index": 7,
+      "group": "Logical",
+      "header": "ACC",
+      "direction": null,
+      "value": "23.5"
+     },
+     {
+      "index": 8,
+      "group": "Adversarial",
+      "header": "ACC",
+      "direction": null,
+      "value": "74.7"
+     },
+     {
+      "index": 9,
+      "group": "Overall",
+      "header": "ACC",
+      "direction": null,
+      "value": "43.8"
+     },
+     {
+      "index": 10,
+      "group": "Overall",
+      "header": "F1",
+      "direction": null,
+      "value": "39.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GPT-5.1",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.16690",
+   "sysk": "gpt51incontextvisual"
+  },
+  {
+   "m": "Qwen3-VL-32B-Instruct In-context",
+   "s": "33.6 ACC / 29.1 F1",
+   "n": 33.6,
+   "sd": "33.6",
+   "conv": true,
+   "mk": "acc accuracy overall",
+   "mkname": "ACC / accuracy / Overall",
+   "metric": "ACC, F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the Qwen3-VL-32B-Instruct In-context row in the Visual Games section of the EMemBench table, and the caption states Overall reports ACC/F1. The extracted values 33.6 and 29.1 correspond to that row’s ACC and F1.",
+   "bq": "& In-context   & 33.6 & \\underline{43.2} & \\underline{19.3} & 9.8 & 41.5 & 31.2 & 63.2 & 35.2 & 29.1 \\\\",
+   "sq": "& In-context   & 33.6 & \\underline{43.2} & \\underline{19.3} & 9.8 & 41.5 & 31.2 & 63.2 & 35.2 & 29.1 \\\\",
+   "ev": [],
+   "paper": "EMemBench: Interactive Benchmarking of Episodic Memory for VLM Agents",
+   "arxiv": "2601.16690",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results on text-only and visual games (ACC per ability; Overall reports ACC/F1). Within each modality block, the best and second-best numbers in each column are bolded and underlined, respectively.",
+    "row_group": "Qwen3-VL-32B-Instruct",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)3-3 (lr)4-4 (lr)5-5 (lr)6-6 (lr)7-7 (lr)8-8 (lr)9-9 (lr)10-11",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "In-context"
+     },
+     {
+      "index": 2,
+      "group": "Single-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "33.6"
+     },
+     {
+      "index": 3,
+      "group": "Multi-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "43.2"
+     },
+     {
+      "index": 4,
+      "group": "Induction",
+      "header": "ACC",
+      "direction": null,
+      "value": "19.3"
+     },
+     {
+      "index": 5,
+      "group": "Spatial",
+      "header": "ACC",
+      "direction": null,
+      "value": "9.8"
+     },
+     {
+      "index": 6,
+      "group": "Temporal",
+      "header": "ACC",
+      "direction": null,
+      "value": "41.5"
+     },
+     {
+      "index": 7,
+      "group": "Logical",
+      "header": "ACC",
+      "direction": null,
+      "value": "31.2"
+     },
+     {
+      "index": 8,
+      "group": "Adversarial",
+      "header": "ACC",
+      "direction": null,
+      "value": "63.2"
+     },
+     {
+      "index": 9,
+      "group": "Overall",
+      "header": "ACC",
+      "direction": null,
+      "value": "35.2"
+     },
+     {
+      "index": 10,
+      "group": "Overall",
+      "header": "F1",
+      "direction": null,
+      "value": "29.1"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Qwen3-VL-32B-Instruct",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.16690",
+   "sysk": "qwen3vl32binstructincontext"
+  },
+  {
+   "m": "Qwen3-VL-32B-Instruct A-MEM",
+   "s": "37.4 ACC / 31.2 F1",
+   "n": 37.4,
+   "sd": "37.4",
+   "conv": true,
+   "mk": "acc accuracy overall",
+   "mkname": "ACC / accuracy / Overall",
+   "metric": "ACC, F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "ACC, F1",
+    "why": "this row reports ACC, F1; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt is from the Visual Games section of EMemBench, and the row is explicitly \"Qwen3-VL-32B-Instruct & A-MEM & 37.4 ... & 31.2\". The caption says Overall reports ACC/F1, so the claimed scores match this method on this benchmark. The method name refers to a real system/backbone configuration, not a fragment.",
+   "bq": "& A-MEM        & 37.4 & 39.1 & \\textbf{20.2} & 11.2 & 38.2 & 34.4 & 64.4 & 36.3 & 31.2 \\\\",
+   "sq": "& A-MEM        & 37.4 & 39.1 & \\textbf{20.2} & 11.2 & 38.2 & 34.4 & 64.4 & 36.3 & 31.2 \\\\",
+   "ev": [],
+   "paper": "EMemBench: Interactive Benchmarking of Episodic Memory for VLM Agents",
+   "arxiv": "2601.16690",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results on text-only and visual games (ACC per ability; Overall reports ACC/F1). Within each modality block, the best and second-best numbers in each column are bolded and underlined, respectively.",
+    "row_group": "Qwen3-VL-32B-Instruct",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)3-3 (lr)4-4 (lr)5-5 (lr)6-6 (lr)7-7 (lr)8-8 (lr)9-9 (lr)10-11",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "A-MEM"
+     },
+     {
+      "index": 2,
+      "group": "Single-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "37.4"
+     },
+     {
+      "index": 3,
+      "group": "Multi-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "39.1"
+     },
+     {
+      "index": 4,
+      "group": "Induction",
+      "header": "ACC",
+      "direction": null,
+      "value": "20.2"
+     },
+     {
+      "index": 5,
+      "group": "Spatial",
+      "header": "ACC",
+      "direction": null,
+      "value": "11.2"
+     },
+     {
+      "index": 6,
+      "group": "Temporal",
+      "header": "ACC",
+      "direction": null,
+      "value": "38.2"
+     },
+     {
+      "index": 7,
+      "group": "Logical",
+      "header": "ACC",
+      "direction": null,
+      "value": "34.4"
+     },
+     {
+      "index": 8,
+      "group": "Adversarial",
+      "header": "ACC",
+      "direction": null,
+      "value": "64.4"
+     },
+     {
+      "index": 9,
+      "group": "Overall",
+      "header": "ACC",
+      "direction": null,
+      "value": "36.3"
+     },
+     {
+      "index": 10,
+      "group": "Overall",
+      "header": "F1",
+      "direction": null,
+      "value": "31.2"
+     }
+    ]
+   },
+   "col": "ACC",
+   "col_dir": null,
+   "group": "Qwen3-VL-32B-Instruct",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "ACC",
+     "value": "37.4",
+     "group": "Single-Hop",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "39.1",
+     "group": "Multi-Hop",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "20.2",
+     "group": "Induction",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "11.2",
+     "group": "Spatial",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "38.2",
+     "group": "Temporal",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "34.4",
+     "group": "Logical",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "64.4",
+     "group": "Adversarial",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "36.3",
+     "group": "Overall",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "31.2",
+     "group": "Overall",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s metric is ACC/F1, and the row reports that as the Overall ACC/F1 split across columns 9 (ACC) and 10 (F1), with column 9 being the ACC part of the benchmark’s own metric.",
+   "disagree": {
+    "extracted": "37.4 ACC / 31.2 F1",
+    "column_value": "36.3",
+    "column_header": "ACC"
+   },
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.16690",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "InternVL3.5-38B In-context",
+   "s": "34.0 ACC / 28.3 F1",
+   "n": 34.0,
+   "sd": "34.0",
+   "conv": true,
+   "mk": "acc accuracy overall",
+   "mkname": "ACC / accuracy / Overall",
+   "metric": "ACC, F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the InternVL3.5-38B row in the Visual Games section, and the caption states the table reports ACC per ability and Overall ACC/F1. The extracted 34.0 and 28.3 correspond to the in-context baseline for this method.",
+   "bq": "& In-context   & 34.0 & 35.6 & 13.6 & 6.1 & 33.3 & \\underline{40.0} & 54.9 & 32.0 & 28.3 \\\\",
+   "sq": "& In-context   & 34.0 & 35.6 & 13.6 & 6.1 & 33.3 & \\underline{40.0} & 54.9 & 32.0 & 28.3 \\\\",
+   "ev": [],
+   "paper": "EMemBench: Interactive Benchmarking of Episodic Memory for VLM Agents",
+   "arxiv": "2601.16690",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results on text-only and visual games (ACC per ability; Overall reports ACC/F1). Within each modality block, the best and second-best numbers in each column are bolded and underlined, respectively.",
+    "row_group": "InternVL3.5-38B",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)3-3 (lr)4-4 (lr)5-5 (lr)6-6 (lr)7-7 (lr)8-8 (lr)9-9 (lr)10-11",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "In-context"
+     },
+     {
+      "index": 2,
+      "group": "Single-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "34.0"
+     },
+     {
+      "index": 3,
+      "group": "Multi-Hop",
+      "header": "ACC",
+      "direction": null,
+      "value": "35.6"
+     },
+     {
+      "index": 4,
+      "group": "Induction",
+      "header": "ACC",
+      "direction": null,
+      "value": "13.6"
+     },
+     {
+      "index": 5,
+      "group": "Spatial",
+      "header": "ACC",
+      "direction": null,
+      "value": "6.1"
+     },
+     {
+      "index": 6,
+      "group": "Temporal",
+      "header": "ACC",
+      "direction": null,
+      "value": "33.3"
+     },
+     {
+      "index": 7,
+      "group": "Logical",
+      "header": "ACC",
+      "direction": null,
+      "value": "40.0"
+     },
+     {
+      "index": 8,
+      "group": "Adversarial",
+      "header": "ACC",
+      "direction": null,
+      "value": "54.9"
+     },
+     {
+      "index": 9,
+      "group": "Overall",
+      "header": "ACC",
+      "direction": null,
+      "value": "32.0"
+     },
+     {
+      "index": 10,
+      "group": "Overall",
+      "header": "F1",
+      "direction": null,
+      "value": "28.3"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "InternVL3.5-38B",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.16690",
+   "sysk": "internvl3538bincontext"
+  },
+  {
+   "m": "LongMemEval-V2",
+   "s": "0.897",
+   "n": 89.7,
+   "sd": "89.7",
+   "conv": true,
+   "mk": "acc accuracy overall",
+   "mkname": "ACC / accuracy / Overall",
+   "metric": "Overall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall",
+    "why": "this row reports Overall; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) xiaowu0162/LongMemEval-V2",
+   "url": "xiaowu0162/LongMemEval-V2",
+   "cov": "full",
+   "pushed": "2026-08-09T22:31:22Z",
+   "archived": false,
+   "stars": 123,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote appears in the row for \"Codex + GPT-5.4-mini (xhigh reasoning)\" under the pilot studies table for LME-V2, and the first value in that row is 0.897 for Overall. The claimed method name LongMemEval-V2 seems to refer to the benchmark/paper name, not the row method, but the extracted number itself matches the stated score and metric in the surrounding context.",
+   "bq": "Driven by this view, we introduce LongMemEval-V2 (LME-V2), a benchmark for evaluating whether memory systems can help web agents acquire the experience needed to become knowledgeable colleagues.",
+   "sq": "\\quad Oracle trajectory files & 0.897 & 0.986 & 0.947 & 0.815 & 0.517 \\\\",
+   "ev": [
+    {
+     "quote": "\\textbf{LongMemEval-V2} & \\textbf{Web agent} & \\textbf{100--498} & \\textbf{25M--115M} & 51 & 451 & 51 & 51 & 51 & 51 & 51 & 51 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Driven by this view, we introduce LongMemEval-V2 (LME-V2), a benchmark for evaluating whether memory systems can help web agents acquire the experience needed to become knowledgeable colleagues.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "LongMemEval-V2: Evaluating Long-Term Agent Memory Toward Experienced Colleagues",
+   "arxiv": "2605.12493",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Pilot studies on LME-V2 non-abstention questions. (a) Frontier LLMs perform poorly without trajectory history, suggesting that parametric knowledge alone is insufficient for LME-V2. (b) LME-V2 is challenging to answer even with oracle answer-bearing trajectories and optimizations such a",
+    "row_group": null,
+    "row_label": "Oracle trajectory files",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Context",
+      "header": "Context",
+      "direction": null,
+      "value": "Oracle trajectory files"
+     },
+     {
+      "index": 1,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.897"
+     },
+     {
+      "index": 2,
+      "group": "Static",
+      "header": "Static",
+      "direction": null,
+      "value": "0.986"
+     },
+     {
+      "index": 3,
+      "group": "Dynamic",
+      "header": "Dynamic",
+      "direction": null,
+      "value": "0.947"
+     },
+     {
+      "index": 4,
+      "group": "Workflow",
+      "header": "Workflow",
+      "direction": null,
+      "value": "0.815"
+     },
+     {
+      "index": 5,
+      "group": "Gotchas",
+      "header": "Gotchas",
+      "direction": null,
+      "value": "0.517"
+     }
+    ]
+   },
+   "col": "Overall",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "Overall",
+     "value": "0.897",
+     "group": "Overall",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Static",
+     "value": "0.986",
+     "group": "Static",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Dynamic",
+     "value": "0.947",
+     "group": "Dynamic",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Workflow",
+     "value": "0.815",
+     "group": "Workflow",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Gotchas",
+     "value": "0.517",
+     "group": "Gotchas",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Overall",
+     "value": "0.897",
+     "group": "Overall"
+    },
+    {
+     "header": "Static",
+     "value": "0.986",
+     "group": "Static"
+    },
+    {
+     "header": "Dynamic",
+     "value": "0.947",
+     "group": "Dynamic"
+    },
+    {
+     "header": "Workflow",
+     "value": "0.815",
+     "group": "Workflow"
+    },
+    {
+     "header": "Gotchas",
+     "value": "0.517",
+     "group": "Gotchas"
+    }
+   ],
+   "align_why": "None of the headers is ACC/F1; the row only lists context and paper-defined category scores (Overall, Static, Dynamic, Workflow, Gotchas), not the benchmark’s own metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "the previous SOTA",
+    "on_what": "across all dimensions",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "LongMemEval-V2 outperforms the previous SOTA across all dimensions.",
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Overall",
+     "score": "0.897"
+    },
+    {
+     "metric": "Static",
+     "score": "0.986"
+    },
+    {
+     "metric": "Dynamic",
+     "score": "0.947"
+    },
+    {
+     "metric": "Workflow",
+     "score": "0.815"
+    },
+    {
+     "metric": "Gotchas",
+     "score": "0.517"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3.5-9B",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.12493",
+   "sysk": "longmemevalv2"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 1,
+ "legitimacy": "ok",
+ "independent_adopters": 4,
+ "official": false,
+ "board_failed": null
+}

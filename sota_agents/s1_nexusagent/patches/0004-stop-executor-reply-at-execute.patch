@@ -1,0 +1,103 @@
+Patch against S1-NexusAgent, https://github.com/CASIA-LM/S1-NexusAgent, commit
+be56be5e22b2ca1f4e28011bd81a8e55796b4b73. S1-NexusAgent is licensed under the Apache License, Version 2.0, Copyright 2026
+S1-NexusAgent Contributors (licenses/Apache-2.0.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/workflow/nodes/models.py b/workflow/nodes/models.py
+index 77eb9f3..26ddbaf 100644
+--- a/workflow/nodes/models.py
++++ b/workflow/nodes/models.py
+@@ -66,7 +66,83 @@ def _chat(**kwargs):
+             dropped, kwargs.get("model"))
+     # ChatDeepSeek accepts `base_url`; ChatOpenAI's field is the same name, so the call sites
+     # below need no edits.
+-    return ChatOpenAI(use_responses_api=True, **kwargs)
++    cls = kwargs.pop("_client_class", ChatOpenAI)
++    return cls(use_responses_api=True, **kwargs)
++
++
++# ---------------------------------------------------------------------------
++# STOP AT </execute> -- patch 0004 of this comparison, not upstream.
++#
++# CodeAct's executor protocol, stated in the executor's own system prompt: every reply carries ONE
++# <execute> or ONE <solution>, "Never use both <execute> and <solution> in the same response"; the
++# code in <execute> is run in the sandbox and the model sees the real output before it concludes.
++# gpt-5.6-sol on the Responses API often breaks that rule: it writes the code, a predicted result
++# and a <solution> in one reply, and codeact_remote.call_model -- which checks <solution> first --
++# ends the subtask without ever running the code. Upstream sets no stop sequence, and the shared
++# backbone's endpoint refuses `stop` for it on both /chat/completions and /responses. So the rule
++# is enforced here instead: the execute model's reply is cut at the first </execute> that closes
++# an <execute>; everything after it (the predicted output, any <solution>) is dropped before
++# CodeAct parses the reply. S1's prompts, tools, parser and graph are untouched. The dropped text
++# is billed and is kept in the streamed events the runner records. S1_STOP_AT_EXECUTE=0 turns it
++# off (the as-released behaviour on this backbone).
++_STOP_AT_EXECUTE = os.environ.get("S1_STOP_AT_EXECUTE", "1") != "0"
++_TEXT_TYPES = ("text", "output_text")
++
++
++def _stop_at_execute(message):
++    """Return `message` cut after the first </execute> that follows an <execute>, or unchanged."""
++    content = getattr(message, "content", None)
++    if isinstance(content, str):
++        i = content.find("<execute>")
++        j = content.find("</execute>", i + len("<execute>")) if i >= 0 else -1
++        if j < 0:
++            return message
++        end = j + len("</execute>")
++        dropped_chars, dropped_blocks, new_content = len(content) - end, 0, content[:end]
++    elif isinstance(content, list):
++        seen_open, cut = False, None
++        for bi, block in enumerate(content):
++            if not (isinstance(block, dict) and block.get("type") in _TEXT_TYPES):
++                continue
++            text = block.get("text") or ""
++            start = 0
++            if not seen_open:
++                o = text.find("<execute>")
++                if o < 0:
++                    continue
++                seen_open, start = True, o + len("<execute>")
++            c = text.find("</execute>", start)
++            if c >= 0:
++                cut = (bi, c + len("</execute>"))
++                break
++        if cut is None:
++            return message
++        bi, end = cut
++        kept_block = dict(content[bi]); full = kept_block.get("text") or ""
++        kept_block["text"] = full[:end]
++        tail = content[bi + 1:]
++        dropped_chars = (len(full) - end) + sum(len(b.get("text") or "") for b in tail if isinstance(b, dict))
++        dropped_blocks = len(tail)
++        new_content = list(content[:bi]) + [kept_block]
++    else:
++        return message
++    if dropped_chars == 0 and dropped_blocks == 0:
++        return message
++    extra = dict(getattr(message, "additional_kwargs", None) or {})
++    extra["s1_stop_at_execute"] = {"dropped_chars": dropped_chars, "dropped_blocks": dropped_blocks}
++    logging.getLogger(__name__).info(
++        "stop-at-execute: dropped %d chars / %d blocks after </execute>", dropped_chars, dropped_blocks)
++    return message.model_copy(update={"content": new_content, "additional_kwargs": extra})
++
++
++class _StopAtExecuteChatOpenAI(ChatOpenAI):
++    """ChatOpenAI whose replies end at the first </execute> (patch 0004); used for the executor only."""
++
++    def invoke(self, input, config=None, **kwargs):  # noqa: A002
++        return _stop_at_execute(super().invoke(input, config=config, **kwargs))
++
++    async def ainvoke(self, input, config=None, **kwargs):  # noqa: A002
++        return _stop_at_execute(await super().ainvoke(input, config=config, **kwargs))
+ 
+ 
+ _planner_model = None
+@@ -105,6 +181,7 @@ def get_execute_model():
+             temperature=0.3,
+             max_tokens=8192,
+             timeout=30,
++            **({"_client_class": _StopAtExecuteChatOpenAI} if (_USE_RESPONSES_API and _STOP_AT_EXECUTE) else {}),
+         )
+     return _execute_model
+ 

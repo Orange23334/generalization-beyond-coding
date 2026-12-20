@@ -1,0 +1,1046 @@
+{
+ "name": "Custom GenMentor goal-to-skill mapping evaluation (arXiv:2501.15749, WWW 2025)",
+ "short": "Custom GenMentor goal-to-skill mapping…",
+ "tier": "D1",
+ "tier_reason": "2 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+ "run_value": {
+  "tier": "D1",
+  "reason": "2 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": 200,
+  "needs_env": [
+   "a live web environment"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "education / intelligent tutoring systems (goal-to-skill mapping)",
+ "year": 2025,
+ "sota_claim": "GPT-4o backbone, GenMentor: Recall 0.67 / Precision 0.63 / Goal Alignment 4.28 (best across all metrics)",
+ "openness": "open-source",
+ "primary_metric": "recall",
+ "primary_metric_source": "the defining paper",
+ "primary_metric_group": "recall",
+ "metric_defs": {
+  "recall": {
+   "names": [
+    "Recall"
+   ],
+   "quote": "To evaluate the quality of goal-to-skill mapping, we regard the skill requirements extracted from job postings as ground truth and use LLM to measure three metrics: Recall, the proportion of identified skills out of ground truth, assessing the comprehensiveness;",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "precision": {
+   "names": [
+    "Precision"
+   ],
+   "quote": "Precision, the necessity by calculating the proportion of correct skills among the generated outputs;",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "goal alignment": {
+   "names": [
+    "Goal Alignment"
+   ],
+   "quote": "and Goal Alignment, indicating how well the identified skills align with the given learning goal.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "human preference skill": {
+   "names": [
+    "human preference (skill gap identification)"
+   ],
+   "quote": "For skill gap identification, GenMentor was preferred in 22 out of 30 cases, demonstrating its superior ability to align skills with learning goals compared to CoTPrompt.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "coverage t": {
+   "names": [
+    "Coverage@t"
+   ],
+   "quote": "The proportion of target skills covered at threshold t; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "lcq pq aq": {
+   "names": [
+    "LCQ, PQ, AQ"
+   ],
+   "quote": "A composite of learning-coverage, precision, and alignment-quality scores; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 54,
+ "papers": 3,
+ "rowcount": 6,
+ "when": "2025-01",
+ "ver": "e12",
+ "arxiv": "2501.15749",
+ "rows": [
+  {
+   "m": "PACE",
+   "s": "67.51%",
+   "n": 67.51,
+   "sd": "67.5",
+   "conv": true,
+   "mk": "coverage t",
+   "mkname": "Coverage@t",
+   "metric": "Coverage@t",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Coverage@t",
+    "why": "this row reports Coverage@t; this benchmark is scored on recall"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted context explicitly says that on Quick Forgetter, PACE attai",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "CodeByZach/pace",
+   "cov": "unrelated",
+   "pushed": "2024-02-26T22:12:24Z",
+   "archived": false,
+   "stars": 15608,
+   "official": "no_someone_elses",
+   "attr": "wrong_method",
+   "anote": "The quoted context explicitly says that on Quick Forgetter, PACE attains C@50 of 91.22%, whereas GenMentor degrades from 71.66% at session 10 to 67.51% at session 50. So 67.51% is GenMentor's C@50, not PACE's.",
+   "bq": null,
+   "sq": "On Quick Forgetter ($\\psi=0.45$), PACE attains C@50 of 91.22\\%, whereas GenMentor degrades from 71.66\\% at session 10 to 67.51\\% at session 50, indicating negative learning progress.",
+   "ev": [
+    {
+     "quote": "agentic pipelines\\footnote{All agentic baselines are re-implemented from published descriptions to operate on the 9-1-1 call-taking data used in this study.} including GenMentor~\\cite{wang2025genmentor} and Agent4Edu~\\cite{gao2025agent4edu}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\noindent \\textbf{Goal.}\nThis experiment configuration studies \\textbf{\\textit{does PACE help trainee learn effectively and efficiently?}}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "From Table~\\ref{tab:main-results}, on Fast Learners, PACE reaches Z2H of 22.19 compared to Agent4Edu at 27.58, corresponding to 19.50\\% reduction, while achieving higher coverage (C@50: 95.27\\% vs.\\ 88.18\\%). The performance gap widens for more challenging archetypes. On Quick Forgetter ($\\psi=0.45$), PACE attains C@50 of 91.22\\%, whereas GenMentor degrades from 71.66\\% at session 10 to 67.51\\% at session 50, indicating negative learning progress.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "PACE: A Personalized Adaptive Curriculum Engine for 9-1-1 Call-taker Training",
+   "arxiv": "2603.05361",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "method_name": "GenMentor",
+     "method_type": "multi_agent",
+     "method_type_reason": "GenMentor is a SOLVER method being compared against PACE on the goal-to-skill mapping benchmark; the excerpt lists it among agentic pipelines, implying an agentic system rather than a plain model or the benchmark environment.",
+     "score_settings": [
+      {
+       "setting": "Quick Forgetter, session 50",
+       "score": "67.51%",
+       "quote": "On Quick Forgetter ($\\psi=0.45$), PACE attains C@50 of 91.22\\%, whereas GenMentor degrades from 71.66\\% at session 10 to 67.51\\% at session 50, indicating negative learning progress.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "(4) agentic pipelines\\footnote{All agentic baselines are re-implemented from published descriptions to operate on the 9-1-1 call-taking data used in this study.} including GenMentor~\\cite{wang2025genmentor} and Agent4Edu~\\cite{gao2025agent4edu}.",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "(1) \\textit{Coverage@$t$} measures the mastery cardinality fraction by session: \n$\\text{Coverage}@t = |\\{v : \\theta_v^{(t)} \\ge 0.85\\}| / |\\mathcal{V}|$;",
+     "evaluated_full_set": true,
+     "full_set_quote": "For each method, we train 40 simulated trainees for 50 sessions with batch size $K=5$.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "All agentic baselines are re-implemented from published descriptions to operate on the 9-1-1 call-taking data used in this study.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "All agentic baselines are re-implemented from published descriptions to operate on the 9-1-1 call-taking data used in this study.",
+     "evaluated_target": "parent",
+     "parent_score": "67.51%",
+     "confidence": 0.9
+    },
+    "n_changed": 17
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.05361",
+   "sysk": "pace"
+  },
+  {
+   "m": null,
+   "s": "54.0%",
+   "n": 54.0,
+   "sd": "54.0",
+   "conv": false,
+   "mk": "lcq pq aq",
+   "mkname": "LCQ, PQ, AQ",
+   "metric": "LCQ, PQ, AQ",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "LCQ, PQ, AQ",
+    "why": "this row reports LCQ, PQ, AQ; this benchmark is scored on recall"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for GenMentor, and the 54.0 value is the Overall score computed from LCQ 50.8, PQ 64.6, and AQ 46.6 on the LectūraAgents comparison benchmark. The claimed metric label 'LCQ, PQ, AQ' is actually the set of component metrics, not the single Overall score, but the 54.0 value itself belongs to this row.",
+   "bq": null,
+   "sq": "GenMentor~\\cite{ref53} & 50.8 & 64.6 & 46.6 & 54.0",
+   "ev": [],
+   "paper": "Lect\\=uraAgents: A Multi-Agent Framework for Adaptive Personalized AI-Assisted L",
+   "arxiv": "2606.16428",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "LCQ",
+     "score": "64.6"
+    },
+    {
+     "metric": "PQ",
+     "score": "46.6"
+    },
+    {
+     "metric": "AQ",
+     "score": "54.0"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "LectūraAgents",
+     "backbone": "Gemini 3 Pro",
+     "backbone_quote": "As reported in \\tabref{tab:frontier-models}, Gemini 3 Pro ranks first overall with an AAR of 80.4\\%, supported by strong LCQ (80.2\\%), PQ (83.3\\%), AQ (81.6\\%), and TAQ (76.5\\%) scores.",
+     "method_type_reason": "LectūraAgents is the paper's own SOLVER/system for personalized lecture generation and embodied teaching, not the benchmark environment; it uses a hierarchical multi-agent architecture and the paper evaluates its outputs against the benchmark-style metrics.",
+     "score_settings": [
+      {
+       "setting": "N (number of lectures) = 20",
+       "score": "54.0%",
+       "quote": "GenMentor~\\cite{ref53} & 50.8 & 64.6 & 46.6 & 54.0",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "GenMentor~\\cite{ref53}",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "GenMentor~\\cite{ref53} & 50.8 & 64.6 & 46.6 & 54.0",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "We identify two closely related open-source frameworks and one learning system with publicly available lecture data: Instructional Agents",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "GenMentor~\\cite{ref53}",
+       "roles": [
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "Our comparative evaluation assesses each framework or system based on lecture content quality (LCQ), assessment quality (AQ), and personalization (PQ) evaluation metrics, using the same evaluation method described in \\secref{sec:experiment-setup}.",
+     "evaluated_full_set": false,
+     "full_set_quote": "For InstructionalAgents and GenMentor, we generated 20 lectures using their publicly released implementations.",
+     "changed_protocol": false,
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "For InstructionalAgents and GenMentor, we generated 20 lectures using their publicly released implementations.",
+     "repro_evidence": "The paper gives enough methodological detail to reproduce the comparison setup and metrics, but only partial evidence of the exact public implementations/inputs used is shown in the excerpt.",
+     "evaluated_target": "parent",
+     "parent_score": "54.0%",
+     "confidence": 0.91
+    },
+    "n_changed": 19
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.16428",
+   "sysk": ""
+  },
+  {
+   "m": "GenMentor",
+   "s": "0.67",
+   "n": 67.0,
+   "sd": "67.0",
+   "conv": true,
+   "mk": "recall",
+   "mkname": "Recall",
+   "metric": "Recall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 4,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R1",
+   "rwhy": "R1 (full) GeminiLight/gen-mentor",
+   "url": "GeminiLight/gen-mentor",
+   "cov": "full",
+   "pushed": "2025-12-03T04:25:06Z",
+   "archived": false,
+   "stars": 78,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the table row for GPT4o + GenMentor in the goal-to-skill mapping benchmark, and the 0.67 value is the Recall score for that row.",
+   "bq": "\\begin{table}[t]\n\\centering\n\\caption{Evaluation results on goal-to-skill mapping.}",
+   "sq": "& \\textbf{GenMentor} & \\textbf{0.67} & 0.63 & \\textbf{4.28} \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Evaluation results on goal-to-skill mapping.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& \\textbf{GenMentor} & \\textbf{0.67} & 0.63 & \\textbf{4.28} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "LLM-powered Multi-agent Framework for Goal-oriented Learning in Intelligent Tuto",
+   "arxiv": "2501.15749",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Evaluation results on goal-to-skill mapping. 2.3pt % 0.48!%",
+    "row_group": "GPT4o",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "GenMentor"
+     },
+     {
+      "index": 2,
+      "group": "Recall",
+      "header": "Recall",
+      "direction": null,
+      "value": "0.67"
+     },
+     {
+      "index": 3,
+      "group": "Precision",
+      "header": "Precision",
+      "direction": null,
+      "value": "0.63"
+     },
+     {
+      "index": 4,
+      "group": "Goal Alignment",
+      "header": "Goal Alignment",
+      "direction": null,
+      "value": "4.28"
+     }
+    ]
+   },
+   "col": "Recall",
+   "col_dir": null,
+   "group": "GPT4o",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Recall",
+     "value": "0.67",
+     "group": "Recall",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Precision",
+     "value": "0.63",
+     "group": "Precision",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Goal Alignment",
+     "value": "4.28",
+     "group": "Goal Alignment",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Goal Alignment",
+     "value": "4.28",
+     "group": "Goal Alignment"
+    }
+   ],
+   "align_why": "The header \"Recall\" matches the benchmark’s own metric, while \"Goal Alignment\" is the paper-defined score.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": {
+    "claim_quote": "Extensive automated and human evaluations demonstrate GenMentor's effectiveness in learning guidance and content quality.",
+    "claims_to_beat": "the paper does not name a specific baseline in this sentence",
+    "on_what": "learning guidance and content quality",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Recall",
+     "score": "0.67"
+    },
+    {
+     "metric": "Precision",
+     "score": "0.63"
+    },
+    {
+     "metric": "Goal Alignment",
+     "score": "4.28"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4o",
+   "year": null,
+   "when": "2025-01",
+   "release": null,
+   "maker": null,
+   "pk": "2501.15749",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "DirPrompt",
+   "s": "0.42",
+   "n": 42.0,
+   "sd": "42.0",
+   "conv": true,
+   "mk": "recall",
+   "mkname": "Recall",
+   "metric": "Recall",
+   "sub": "prompting",
+   "sub_why": "Direct Prompt integrated into the prompt, no training",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "Kcrong/dirprompt",
+   "cov": "unrelated",
+   "pushed": "2024-06-17T13:46:00Z",
+   "archived": true,
+   "stars": 0,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quote matches the goal-to-skill mapping table for GPT-4o: DirPrompt has Recall 0.42, Precision 0.31, Goal Alignment 3.45. DirPrompt is a real baseline system/method name here.",
+   "bq": "& DirPrompt & 0.42 & 0.31 & 3.45 \\\\",
+   "sq": "& DirPrompt & 0.42 & 0.31 & 3.45 \\\\",
+   "ev": [],
+   "paper": "LLM-powered Multi-agent Framework for Goal-oriented Learning in Intelligent Tuto",
+   "arxiv": "2501.15749",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Evaluation results on goal-to-skill mapping. 2.3pt % 0.48!%",
+    "row_group": "GPT4o",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "DirPrompt"
+     },
+     {
+      "index": 2,
+      "group": "Recall",
+      "header": "Recall",
+      "direction": null,
+      "value": "0.42"
+     },
+     {
+      "index": 3,
+      "group": "Precision",
+      "header": "Precision",
+      "direction": null,
+      "value": "0.31"
+     },
+     {
+      "index": 4,
+      "group": "Goal Alignment",
+      "header": "Goal Alignment",
+      "direction": null,
+      "value": "3.45"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GPT4o",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Recall",
+     "score": "0.42"
+    },
+    {
+     "metric": "Precision",
+     "score": "0.31"
+    },
+    {
+     "metric": "Goal Alignment",
+     "score": "3.45"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-01",
+   "release": null,
+   "maker": null,
+   "pk": "2501.15749",
+   "sysk": "dirprompt"
+  },
+  {
+   "m": "CoTPrompt",
+   "s": "0.48",
+   "n": 48.0,
+   "sd": "48.0",
+   "conv": true,
+   "mk": "recall",
+   "mkname": "Recall",
+   "metric": "Recall",
+   "sub": "prompting",
+   "sub_why": "CoT reasoning integrated into the prompt",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) bitbitlemon/COTprompt",
+   "url": "bitbitlemon/COTprompt",
+   "cov": "mostly",
+   "pushed": "2026-01-17T10:04:58Z",
+   "archived": false,
+   "stars": 0,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quote exactly matches the table row for CoTPrompt under the GPT4o section of the goal-to-skill mapping evaluation, and 0.48 is the Recall value in that row.",
+   "bq": "& CoTPrompt & 0.48 & 0.39 & 3.51 \\\\",
+   "sq": "& CoTPrompt & 0.48 & 0.39 & 3.51 \\\\",
+   "ev": [],
+   "paper": "LLM-powered Multi-agent Framework for Goal-oriented Learning in Intelligent Tuto",
+   "arxiv": "2501.15749",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Evaluation results on goal-to-skill mapping. 2.3pt % 0.48!%",
+    "row_group": "GPT4o",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "CoTPrompt"
+     },
+     {
+      "index": 2,
+      "group": "Recall",
+      "header": "Recall",
+      "direction": null,
+      "value": "0.48"
+     },
+     {
+      "index": 3,
+      "group": "Precision",
+      "header": "Precision",
+      "direction": null,
+      "value": "0.39"
+     },
+     {
+      "index": 4,
+      "group": "Goal Alignment",
+      "header": "Goal Alignment",
+      "direction": null,
+      "value": "3.51"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GPT4o",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Recall",
+     "score": "0.48"
+    },
+    {
+     "metric": "Precision",
+     "score": "0.39"
+    },
+    {
+     "metric": "Goal Alignment",
+     "score": "3.51"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-01",
+   "release": null,
+   "maker": null,
+   "pk": "2501.15749",
+   "sysk": "cotprompt"
+  },
+  {
+   "m": "GenMentor w/o Tracks",
+   "s": "0.63",
+   "n": 63.0,
+   "sd": "63.0",
+   "conv": true,
+   "mk": "recall",
+   "mkname": "Recall",
+   "metric": "Recall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 4,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is the GenMentor w/o Tracks variant in the goal-to-skill mapping table, and 0.63 is its Recall for GPT-4o. This matches the claimed method, benchmark, and metric.",
+   "bq": "& \\textit{ w/o Tracks} & 0.63 & \\textbf{0.67} & 4.05 \\\\",
+   "sq": "& \\textit{ w/o Tracks} & 0.63 & \\textbf{0.67} & 4.05 \\\\",
+   "ev": [],
+   "paper": "LLM-powered Multi-agent Framework for Goal-oriented Learning in Intelligent Tuto",
+   "arxiv": "2501.15749",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Evaluation results on goal-to-skill mapping. 2.3pt % 0.48!%",
+    "row_group": "GPT4o",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "w/o Tracks"
+     },
+     {
+      "index": 2,
+      "group": "Recall",
+      "header": "Recall",
+      "direction": null,
+      "value": "0.63"
+     },
+     {
+      "index": 3,
+      "group": "Precision",
+      "header": "Precision",
+      "direction": null,
+      "value": "0.67"
+     },
+     {
+      "index": 4,
+      "group": "Goal Alignment",
+      "header": "Goal Alignment",
+      "direction": null,
+      "value": "4.05"
+     }
+    ]
+   },
+   "col": "Recall",
+   "col_dir": null,
+   "group": "GPT4o",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Recall",
+     "value": "0.63",
+     "group": "Recall",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Precision",
+     "value": "0.67",
+     "group": "Precision",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Goal Alignment",
+     "value": "4.05",
+     "group": "Goal Alignment",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Goal Alignment",
+     "value": "4.05",
+     "group": "Goal Alignment"
+    }
+   ],
+   "align_why": "The benchmark metric is Recall, which matches the header \"Recall\" in column 2; \"Goal Alignment\" is the paper-defined metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Recall",
+     "score": "0.63"
+    },
+    {
+     "metric": "Precision",
+     "score": "0.67"
+    },
+    {
+     "metric": "Goal Alignment",
+     "score": "4.05"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-01",
+   "release": null,
+   "maker": null,
+   "pk": "2501.15749",
+   "sysk": "\u0000system"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "ok",
+ "independent_adopters": 2,
+ "official": false,
+ "board_failed": null
+}

@@ -1,0 +1,54 @@
+{
+  "benchmark_id": "bright",
+  "source": "real_dataset",
+  "evaluator_pattern": "bright-trec-ndcg10",
+  "evaluator_source": "xlang-ai/BRIGHT @main retrievers.py::calculate_retrieval_metrics -- pytrec_eval.RelevanceEvaluator over ndcg_cut.10 -- with run.py's qrels construction (binary 1 per gold id) and its rule that no excluded id may appear in the run. pytrec_eval is called rather than reimplemented, because trec_eval's ndcg_cut has its own tie and ideal-ranking conventions.",
+  "n_instances": 423,
+  "split": "test",
+  "resources_used": [
+    "https://huggingface.co/datasets/xlangai/BRIGHT",
+    "https://github.com/xlang-ai/BRIGHT",
+    "https://github.com/LeqsNaN/RARG"
+  ],
+  "task_fidelity": {
+    "search_space": "official",
+    "environment": "complete",
+    "outputs": "complete",
+    "scope": "sub_task",
+    "scope_omitted": [
+      "The other eight BRIGHT domains"
+    ]
+  },
+  "null_solver": {
+    "strategy": "Return ten document ids without reading any document content: the first ten ids in the corpus file, and separately ten ids drawn at random from the corpus. Scored with pytrec_eval nDCG@10 over all 423 queries.",
+    "n": 423,
+    "mean_score": 0.0007,
+    "expected_on_published_task": 0.0007,
+    "per_metric": {
+      "nDCG@10": [
+        0.0007,
+        0.0007
+      ]
+    }
+  },
+  "source_digests_sha256": {
+    "corpus_biology.jsonl": "8542f64b1499d43bf52efbad5ae2fc6bf879593e37e4de56ab366fd1b68eaa0c",
+    "corpus_earth_science.jsonl": "695cb8ea735279b07db1a3433ad22928e8b9760242533383b90fc4b06c77bbe1",
+    "corpus_economics.jsonl": "558bbf62eaac21ae1057fe29d3514d24c24276706b75bb6ab0232d1716a8aadf",
+    "corpus_robotics.jsonl": "ec8ae7ea8c100f2b2968ec9930c5bf5c7e0731b4904e1c2482f41e131fdf0199",
+    "documents_biology.parquet": "8516d0c233f9c34e9eb6922b56e8a1698e5a6f6e504a9499fcd511cdd5741670",
+    "documents_earth_science.parquet": "abcb2cd130d7d333b364bf5c89b7ff3829e0f88eb6a2de8232c3df1173eeb8a2",
+    "documents_economics.parquet": "f3ba8a0fbc9a9aed07b4970cc686e32cfefcd06d6922402587adf871f006394c",
+    "documents_robotics.parquet": "2c83f286006a3b2e11a677abe88f382009c5ee79f97c1f43f6a571f3f94e6d15",
+    "examples_biology.parquet": "6e105c4f09d9a70b8a20ed6a4d0e386823a5545151df41b3f0e64eb5c5987829",
+    "examples_earth_science.parquet": "5d29f108701111984eb91c93d3e340a784a99df47dc11f43783d1b994010a91d",
+    "examples_economics.parquet": "2a79f0f3a881c7c03a258cf8ef8ac2db1ca9080963252d9a020bb45a264aa037",
+    "examples_robotics.parquet": "621484c87c9ebae12f81e32a0a8c5d085af4b95cbe1b575ab40ae4b659adb53a"
+  },
+  "source_digests_note": "sha256 of the files this build used: the examples and documents parquet files of the four domains and the corpus_<domain>.jsonl files the adapter derives from them.",
+  "source_revision_pin": {
+    "repo": "huggingface.co/datasets/xlangai/BRIGHT",
+    "revision": "3066d29c9651a576c8aba4832d249807b181ecae",
+    "note": "The digests above were computed on files downloaded without a revision pin. A download at the pinned revision should be checked against them."
+  }
+}

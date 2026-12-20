@@ -1,0 +1,3661 @@
+{
+ "name": "ToolRet (Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for LLMs)",
+ "short": "ToolRet (Retrieval Models Aren't Tool-Savvy…)",
+ "tier": "D2",
+ "tier_reason": "4 agent row(s) here, none of which passed the evidence gates. Re-extracting them is what would decide this benchmark",
+ "run_value": {
+  "tier": "D2",
+  "reason": "4 agent row(s) here, none of which passed the evidence gates. Re-extracting them is what would decide this benchmark",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": 7600,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "Tool retrieval / information retrieval for LLM tool-use (retrieve relevant tools/APIs/functions from a large corpus given a query)",
+ "year": 2025,
+ "sota_claim": "56.44 NDCG@10 (also 67.81 Recall@10, 56.60 Completeness@10), avg over Web/Code/Customized",
+ "openness": "open-source",
+ "primary_metric": "completeness k",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "completeness k",
+ "metric_defs": {
+  "ndcg k": {
+   "names": [
+    "NDCG@K"
+   ],
+   "quote": "We use three widely used IR metrics to evaluate the retrieval performance: (i) \\textit{NDCG@K} (N@K): evaluates ranking quality based on the relevance of retrieved tools;",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "recall": {
+   "names": [
+    "Recall@K"
+   ],
+   "quote": "(ii) \\textit{Recall@K} (R@K): evaluates the proportion of target tools successfully retrieved within the top-K results;",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "precision k": {
+   "names": [
+    "Precision@K"
+   ],
+   "quote": "and (iii) \\textit{Precision@K} (P@K): evaluates the accuracy of the retrieved tools within the top-K results.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "completeness k": {
+   "names": [
+    "Completeness@K"
+   ],
+   "quote": "We also use \\textit{Completeness@K} (C@K) from COLT~\\cite{qu2024towards}, which specifically evaluates the retrieval completeness in tool retrieval tasks.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "hit 20": {
+   "names": [
+    "Hit@20"
+   ],
+   "quote": "Measures whether at least one target tool appears in the top 20 retrieved results; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "sopr sowr": {
+   "names": [
+    "SoPR / SoWR"
+   ],
+   "quote": "Measures summary-style precision and recall for tool retrieval; higher values are better.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  }
+ },
+ "own_metric_mix": [
+  [
+   "unspecified",
+   10
+  ],
+  [
+   "sopr sowr",
+   1
+  ]
+ ],
+ "citers": 39,
+ "papers": 8,
+ "rowcount": 18,
+ "when": "2025-03",
+ "ver": "e12",
+ "arxiv": "2503.01763",
+ "rows": [
+  {
+   "m": "GoSkills",
+   "s": "38.6",
+   "n": 38.6,
+   "sd": "38.6",
+   "conv": false,
+   "mk": "reward",
+   "mkname": "Reward (%)",
+   "metric": "Reward (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Reward (%)",
+    "why": "this row reports Reward (%); this benchmark is scored on completeness k"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2025-05-09T10:14:24Z",
+   "archived": false,
+   "stars": 9,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quote is from the SkillsBench column (Reward ↑) for the GoSkills row, and the 38.6 value appears in the GoSkills entry under Gemini 3 Pro, matching the claimed method and metric.",
+   "bq": null,
+   "sq": "& \\ourscell{\\goskills} & \\ourscell{\\cmark} & \\ourscell{\\cmark} & \\ourscell{\\cmark} & \\ourscell{\\textbf{38.6}\\betterup{23.8}} & \\ourscell{881,492}\\worseup{157.2k} & \\ourscell{\\textbf{327.9}\\betterdown{103.7}} & \\ourscell{\\textbf{97.9}\\betterup{15.8}} & \\ourscell{\\textbf{27,215}\\betterdown{1.1M}} & \\ourscell{49.2\\betterdown{11.7}} \\\\",
+   "ev": [],
+   "paper": "Group of Skills: Group-Structured Skill Retrieval for Agent Skill Libraries",
+   "arxiv": "2605.06978",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Aggregate downstream results by benchmark, method, and agent backbone. Reward denotes average reward (\\%), Tokens denotes mean input tokens, and Runtime denotes agent-only runtime (s). For Reward, larger is better; for Tokens and Runtime, small",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 7,
+    "columns": [
+     {
+      "index": 0,
+      "group": "ll|ccc|rrr|rrr 1.1pt Model",
+      "header": "ll|ccc|rrr|rrr 1.1pt Model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Method",
+      "header": "GoSkills",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "Access",
+      "header": "Access",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 3,
+      "group": "Access",
+      "header": "Access",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 4,
+      "group": "Access",
+      "header": "Access",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 5,
+      "group": "SkillsBench",
+      "header": "38.623.8",
+      "direction": "higher_is_better",
+      "value": "38.623.8"
+     },
+     {
+      "index": 6,
+      "group": "SkillsBench",
+      "header": "881,492157.2k",
+      "direction": "lower_is_better",
+      "value": "881,492157.2k"
+     },
+     {
+      "index": 7,
+      "group": "SkillsBench",
+      "header": "327.9103.7",
+      "direction": "lower_is_better",
+      "value": "327.9103.7"
+     },
+     {
+      "index": 8,
+      "group": "ALFWorld",
+      "header": "97.915.8",
+      "direction": "higher_is_better",
+      "value": "97.915.8"
+     },
+     {
+      "index": 9,
+      "group": "ALFWorld",
+      "header": "27,2151.1M",
+      "direction": "lower_is_better",
+      "value": "27,2151.1M"
+     },
+     {
+      "index": 10,
+      "group": "ALFWorld",
+      "header": "49.211.7",
+      "direction": "lower_is_better",
+      "value": "49.211.7"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Gemini 3 Pro",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Gemini 3 Pro; MiniMax M2.7; GPT-5.4; Claude Sonnet 4.5; Qwen 3.5; Kimi K2.5",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.06978",
+   "sysk": "goskills"
+  },
+  {
+   "m": "PCTD",
+   "s": "63.57",
+   "n": 63.57,
+   "sd": "63.6",
+   "conv": true,
+   "mk": "completeness k",
+   "mkname": "Completeness@K",
+   "metric": "NDCG@K and Completeness@K $(1\\,[R@K = 1])$, denoted as N@K and C@K",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted row appears under the Closed-Source LLMs section for ChatGP",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) MagicAgent-Search/PCTD",
+   "url": "MagicAgent-Search/PCTD",
+   "cov": "mostly",
+   "pushed": "2026-07-17T07:44:32Z",
+   "archived": false,
+   "stars": 6,
+   "official": "yes",
+   "attr": "wrong_method",
+   "anote": "The quoted row appears under the Closed-Source LLMs section for ChatGPT-5.0, not PCTD. The table columns are ToolRet/MTDTool with N@10, C@10, and Overall averages; 63.57 is the Overall N@10 for ChatGPT-5.0 on ToolRet, not a PCTD result. PCTD is the paper’s own method and is shown later as Ours in the Qwen3-4B/Qwen3-8B sections.",
+   "bq": "We evaluate PCTD on two benchmarks: ToolRet~\\citep{shi2025retrieval} and MTDTool.",
+   "sq": "ChatGPT-5.0 &60.30 &64.74 &82.81 &82.50 &37.96 &39.53 &73.22 &74.24 &63.57 &65.25",
+   "ev": [
+    {
+     "quote": "We evaluate PCTD on two benchmarks: ToolRet~\\citep{shi2025retrieval} and MTDTool.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& \\multicolumn{2}{c}{ToolRet }\n& \\multicolumn{2}{c}{MTDTool}\n& \\multicolumn{2}{c}{ToolRet}\n& \\multicolumn{2}{c}{MTDTool}",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Qwen3-4B-embedding  &56.82\t&59.32\t&68.35\t&61.79\t&36.98\t&38.10\t&50.57\t&42.22\t&53.18 \t&50.36 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "PCTD: Preference-Guided Counterfactual Task Decomposition for Agent Tool Retriev",
+   "arxiv": "2607.15696",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "The training and test splits of ToolRet strictly follow the setup in ToolQP: we sample 10k instances from Web-domain data and synthesize tool-calling trajectories using Qwen3.6-Plus to form the training set; among these, 3.1k Web samples serve as the In-Domain test set, with all involved tools exposed during training, while the remaining test data in ToolRet constitute the Out-of-Domain test set.",
+   "fsq_bad": null,
+   "cpq": "The training and test splits of ToolRet strictly follow the setup in ToolQP: we sample 10k instances from Web-domain data and synthesize tool-calling trajectories using Qwen3.6-Plus to form the training set; among these, 3.1k Web samples serve as the In-Domain test set, with all involved tools exposed during training, while the remaining test data in ToolRet constitute the Out-of-Domain test set.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Overall performance comparison of PCTD and baselines across two benchmarks. Best and second-best results are bolded and underlined, respectively.",
+    "row_group": "Closed-Source LLMs",
+    "row_label": "ChatGPT-5.0",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "3*Methods",
+      "header": "(lr)2-3 (lr)4-5 (lr)6-7 (lr)8-9 (lr)10-11",
+      "direction": null,
+      "value": "ChatGPT-5.0"
+     },
+     {
+      "index": 1,
+      "group": "In-Domain",
+      "header": "N@10",
+      "direction": null,
+      "value": "60.30"
+     },
+     {
+      "index": 2,
+      "group": "In-Domain",
+      "header": "C@10",
+      "direction": null,
+      "value": "64.74"
+     },
+     {
+      "index": 3,
+      "group": "In-Domain",
+      "header": "N@10",
+      "direction": null,
+      "value": "82.81"
+     },
+     {
+      "index": 4,
+      "group": "In-Domain",
+      "header": "C@10",
+      "direction": null,
+      "value": "82.50"
+     },
+     {
+      "index": 5,
+      "group": "Out-of-Domain",
+      "header": "N@10",
+      "direction": null,
+      "value": "37.96"
+     },
+     {
+      "index": 6,
+      "group": "Out-of-Domain",
+      "header": "C@10",
+      "direction": null,
+      "value": "39.53"
+     },
+     {
+      "index": 7,
+      "group": "Out-of-Domain",
+      "header": "N@10",
+      "direction": null,
+      "value": "73.22"
+     },
+     {
+      "index": 8,
+      "group": "Out-of-Domain",
+      "header": "C@10",
+      "direction": null,
+      "value": "74.24"
+     },
+     {
+      "index": 9,
+      "group": "Average",
+      "header": "N@10",
+      "direction": null,
+      "value": "63.57"
+     },
+     {
+      "index": 10,
+      "group": "Average",
+      "header": "C@10",
+      "direction": null,
+      "value": "65.25"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Closed-Source LLMs",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3-4B and Qwen3-8B base models",
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.15696",
+   "sysk": "pctd"
+  },
+  {
+   "m": "ToolRet",
+   "s": "37.52",
+   "n": 37.52,
+   "sd": "37.5",
+   "conv": true,
+   "mk": "completeness k",
+   "mkname": "Completeness@K",
+   "metric": "NDCG / Precision / Recall / Completeness",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row explicitly shows 'ToolRet & Tool' with the first metric value 37.52, matching the claimed method and score. The surrounding rows confirm this is the tool-retrieval benchmark table, not a different system or benchmark.",
+   "bq": null,
+   "sq": "ToolRet & Tool & \\cellcolor{aliceblue}\\textbf{37.52} & \\cellcolor{aliceblue}\\textbf{31.73} & \\cellcolor{aliceblue}\\textbf{28.87} & \\cellcolor{aliceblue}\\textbf{37.52} & \\cellcolor{aliceblue}\\textbf{29.36} & \\cellcolor{aliceblue}\\textbf{19.36} & \\cellcolor{aliceblue}\\textbf{2.85} & \\cellcolor{aliceblue}\\textbf{10.97} & \\cellcolor{aliceblue}\\textbf{27.80} & \\cellcolor{aliceblue}\\textbf{21.91} & \\cellcolor{aliceblue}\\textbf{42.18} & \\cellcolor{aliceblue}\\textbf{57.53}",
+   "ev": [
+    {
+     "quote": "For retrieval, we report Precision, Recall, NDCG, and Completeness \\citep{qu2024towards, shi2025retrieval}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "ToolRet & Tool & 0.139 & 0.134 & 0.124 & 0.142 & 0.131 & 0.103 & 0.029 & 0.054 & 0.103 & 0.000 & 0.019 & 0.043 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "ToolRet \\citep{shi2025retrieval}&Tool&43,215&\\cmark& Exec.  \\\\",
+     "roles": [
+      "links_abbreviation",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "AgentSearchBench: A Benchmark for AI Agent Search in the Wild",
+   "arxiv": "2604.22436",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Retrieval results on Task Query T_q (Single-Agent and Multi-Agent Task Queries) and Task Descriptions T_d. We highlight the best performance in each type of model.",
+    "row_group": "Task Query",
+    "row_label": "ToolRet",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "3-14",
+      "direction": null,
+      "value": "ToolRet"
+     },
+     {
+      "index": 1,
+      "group": "Type",
+      "header": "Type",
+      "direction": null,
+      "value": "Tool"
+     },
+     {
+      "index": 2,
+      "group": "NDCG",
+      "header": "@5",
+      "direction": null,
+      "value": "37.52"
+     },
+     {
+      "index": 3,
+      "group": "NDCG",
+      "header": "@10",
+      "direction": null,
+      "value": "31.73"
+     },
+     {
+      "index": 4,
+      "group": "NDCG",
+      "header": "@20",
+      "direction": null,
+      "value": "28.87"
+     },
+     {
+      "index": 5,
+      "group": "Precision",
+      "header": "@5",
+      "direction": null,
+      "value": "37.52"
+     },
+     {
+      "index": 6,
+      "group": "Precision",
+      "header": "@10",
+      "direction": null,
+      "value": "29.36"
+     },
+     {
+      "index": 7,
+      "group": "Precision",
+      "header": "@20",
+      "direction": null,
+      "value": "19.36"
+     },
+     {
+      "index": 8,
+      "group": "Recall",
+      "header": "@5",
+      "direction": null,
+      "value": "2.85"
+     },
+     {
+      "index": 9,
+      "group": "Recall",
+      "header": "@10",
+      "direction": null,
+      "value": "10.97"
+     },
+     {
+      "index": 10,
+      "group": "Recall",
+      "header": "@20",
+      "direction": null,
+      "value": "27.80"
+     },
+     {
+      "index": 11,
+      "group": "Completeness",
+      "header": "@5",
+      "direction": null,
+      "value": "21.91"
+     },
+     {
+      "index": 12,
+      "group": "Completeness",
+      "header": "@10",
+      "direction": null,
+      "value": "42.18"
+     },
+     {
+      "index": 13,
+      "group": "Completeness",
+      "header": "@20",
+      "direction": null,
+      "value": "57.53"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Task Query",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "@5",
+     "value": "37.52",
+     "group": "NDCG",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "@10",
+     "value": "31.73",
+     "group": "NDCG",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "@20",
+     "value": "28.87",
+     "group": "NDCG",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "@5",
+     "value": "37.52",
+     "group": "Precision",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "@10",
+     "value": "29.36",
+     "group": "Precision",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "@20",
+     "value": "19.36",
+     "group": "Precision",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "@5",
+     "value": "2.85",
+     "group": "Recall",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "@10",
+     "value": "10.97",
+     "group": "Recall",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "@20",
+     "value": "27.80",
+     "group": "Recall",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "@5",
+     "value": "21.91",
+     "group": "Completeness",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "@10",
+     "value": "42.18",
+     "group": "Completeness",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "@20",
+     "value": "57.53",
+     "group": "Completeness",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "@5",
+     "value": "21.91",
+     "group": "Completeness"
+    },
+    {
+     "header": "@10",
+     "value": "42.18",
+     "group": "Completeness"
+    },
+    {
+     "header": "@20",
+     "value": "57.53",
+     "group": "Completeness"
+    }
+   ],
+   "align_why": "The benchmark’s own metric is Reward (%), but the row reports NDCG, Precision, Recall, and Completeness headers, so none matches the benchmark metric; the paper-defined columns are the Completeness@k scores.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Experiments reveal a consistent gap between semantic similarity and actual agent performance, exposing the limitations of description-based retrieval and reranking methods.",
+    "claims_to_beat": "description-based retrieval and reranking methods",
+    "on_what": "semantic similarity versus actual agent performance in agent search",
+    "why_different_measure": "the paper says the benchmark should be evaluated with execution-grounded performance signals because textual description similarity does not reliably reflect real agent competence",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.22436",
+   "sysk": "toolret"
+  },
+  {
+   "m": "ScaleCall",
+   "s": "13.24%",
+   "n": 13.24,
+   "sd": "13.2",
+   "conv": true,
+   "mk": "completeness k",
+   "mkname": "Completeness@K",
+   "metric": "N@10, P@10",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted 13.24% N@10 is explicitly attributed to LLaMA 3.1-8B in the",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "scalecall-ai/scalecall",
+   "cov": "unrelated",
+   "pushed": "2025-08-15T04:14:52Z",
+   "archived": false,
+   "stars": 0,
+   "official": "no_someone_elses",
+   "attr": "wrong_method",
+   "anote": "The quoted 13.24% N@10 is explicitly attributed to LLaMA 3.1-8B in the TOOLRET-Web subset with instruction, not to ScaleCall. The surrounding text explains ScaleCall as an architecture/pipeline context, but the specific number belongs to the LLaMA 3.1-8B model. ScaleCall appears to be a real system name, not a sentence fragment.",
+   "bq": "For this reproduction setup, we utilize the full ToolRet benchmark\\footnote{\\url{https://huggingface.co/mangopy/ToolRet-trained-e5-base-v2}, accessed June 2025}, a publicly available dataset specifically designed for tool retrieval in LLM-based systems.",
+   "sq": "In multiple evaluation settings, including the “with instruction” configuration on the TOOLRET-Web subset, the performance metrics of both models are nearly identical—\\texttt{LLaMA 3.1-8B} achieves an $N@10$ of 13.24\\% and a $P@10$ of 3.02, while \\texttt{all-MiniLM-L6-v2} records 13.02\\% and 3.00 for the same metrics, respectively.",
+   "ev": [],
+   "paper": "ScaleCall Agentic Tool Calling at Scale for Fintech: Challenges, Methods, and De",
+   "arxiv": "2511.00074",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "For this reproduction setup, we utilize the full ToolRet benchmark",
+   "fsq_bad": null,
+   "cpq": "We adopt the dataset, the official evaluation protocol, and a modified version of the original retrieval strategy.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "LLaMA 3.1-8B; LLaMA 3.2-3B; all-MiniLM-L6-v2",
+   "year": 2025,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.00074",
+   "sysk": "scalecall"
+  },
+  {
+   "m": "SPQE",
+   "s": "78.2",
+   "n": 78.2,
+   "sd": "78.2",
+   "conv": false,
+   "mk": "completeness k",
+   "mkname": "Completeness@K",
+   "metric": "Hit@20",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "attribution never checked for this row",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) BaleChen/RethinkQAug",
+   "url": "BaleChen/RethinkQAug",
+   "cov": "partial",
+   "pushed": "2026-01-15T04:47:08Z",
+   "archived": false,
+   "stars": 3,
+   "official": "yes",
+   "attr": null,
+   "anote": null,
+   "bq": "We use a recently released tool retrieval dataset ToolRet~\\citep{shi-etal-2025-retrieval}, which is constructed from existing tool learning datasets.",
+   "sq": "Average Evidence-seeking & 70.2 & 75.0 & 75.6 & 71.7 & 73.9 & \\underline{78.2} & \\textbf{\\underline{79.9}} & 79.6 & 79.8 & 76.3 & 76.7 & 79.7",
+   "ev": [
+    {
+     "quote": "We evaluate on three official splits: ToolRet-Web, ToolRet-Code, ToolRet-Customized.",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Rethinking On-policy Optimization for Query Augmentation",
+   "arxiv": "2510.17139",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We evaluate on three official splits: ToolRet-Web, ToolRet-Code, ToolRet-Customized.",
+   "fsq_bad": null,
+   "cpq": "The training set and training corpus from the released training set. Note that here the training corpus (i.e., environment) is different from the corpus we run evaluation on, due to the mismatch of candidate tools.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Comparison of model performance on evidence-seeking retrieval and ad hoc retrieval datasets. Sparse columns use BM25 retriever; dense columns use E5-base-v2 for evidence-based retrieval datasets and Contriever-msmarco for ad hoc retrieval datasets. Best overall numbers are bold, best in-cat",
+    "row_group": "Evidence-seeking Datasets (Dense = E5-base-v2)",
+    "row_label": "Average Evidence-seeking",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(r)2-7 (l)8-13 Dataset",
+      "direction": null,
+      "value": "Average Evidence-seeking"
+     },
+     {
+      "index": 1,
+      "group": "Sparse BM25 Retriever",
+      "header": "Base",
+      "direction": null,
+      "value": "70.2"
+     },
+     {
+      "index": 2,
+      "group": "Sparse BM25 Retriever",
+      "header": "DR-3B",
+      "direction": null,
+      "value": "75.0"
+     },
+     {
+      "index": 3,
+      "group": "Sparse BM25 Retriever",
+      "header": "DR-7B",
+      "direction": null,
+      "value": "75.6"
+     },
+     {
+      "index": 4,
+      "group": "Sparse BM25 Retriever",
+      "header": "SPQE-3B",
+      "direction": null,
+      "value": "71.7"
+     },
+     {
+      "index": 5,
+      "group": "Sparse BM25 Retriever",
+      "header": "SPQE-7B",
+      "direction": null,
+      "value": "73.9"
+     },
+     {
+      "index": 6,
+      "group": "Sparse BM25 Retriever",
+      "header": "SPQE",
+      "direction": null,
+      "value": "78.2"
+     },
+     {
+      "index": 7,
+      "group": "Dense Retriever",
+      "header": "Base",
+      "direction": null,
+      "value": "79.9"
+     },
+     {
+      "index": 8,
+      "group": "Dense Retriever",
+      "header": "DR-3B",
+      "direction": null,
+      "value": "79.6"
+     },
+     {
+      "index": 9,
+      "group": "Dense Retriever",
+      "header": "DR-7B",
+      "direction": null,
+      "value": "79.8"
+     },
+     {
+      "index": 10,
+      "group": "Dense Retriever",
+      "header": "SPQE-3B",
+      "direction": null,
+      "value": "76.3"
+     },
+     {
+      "index": 11,
+      "group": "Dense Retriever",
+      "header": "SPQE-7B",
+      "direction": null,
+      "value": "76.7"
+     },
+     {
+      "index": 12,
+      "group": "Dense Retriever",
+      "header": "SPQE",
+      "direction": null,
+      "value": "79.7"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Evidence-seeking Datasets (Dense = E5-base-v2)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4o-mini",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.17139",
+   "sysk": "spqe"
+  },
+  {
+   "m": "Tool-Embed / Tool-Rank",
+   "s": "52.23",
+   "n": 52.23,
+   "sd": "52.2",
+   "conv": true,
+   "mk": "completeness k",
+   "mkname": "Completeness@K",
+   "metric": "NDCG@10 / Recall@10 / Completeness@10",
+   "sub": "task_specific",
+   "sub_why": "Dedicated dense retriever and LLM reranker built for tool retrieval",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is Tool-Embed-4B (ours) in the ToolRet benchmark/table, and 52.23 is the Avg. NDCG@10 value in the final reranking table. The claimed method label 'Tool-Embed / Tool-Rank' is a paraphrase, but the extracted score belongs to Tool-Embed-4B on this benchmark.",
+   "bq": "Extensive experiments on ToolRet and \\textsc{Tool-DE} demonstrate that document expansion substantially improves retrieval performance, with Tool-Embed and Tool-Rank achieving new state-of-the-art results on both benchmarks.",
+   "sq": "\\rowcolor[rgb]{.949,  .949,  1}\\textbf{Tool-Embed-4B (ours)} & \\textbf{46.28} & \\textbf{55.93} & \\textbf{37.61} & \\textbf{55.87} & \\textbf{70.48} & \\textbf{68.81} & \\textbf{54.54} & \\textbf{62.97} & \\textbf{48.40}  & \\textbf{52.23}$\\uparrow$ & \\textbf{63.13}$\\uparrow$ & \\textbf{51.61}$\\uparrow$",
+   "ev": [
+    {
+     "quote": "We use the \\textsc{Tool-DE} benchmark described in \\ref{sec:tool-de} and ToolRet \\citep{toolret}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\multicolumn{13}{c}{\\textbf{ToolRet}} \\\\ %",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\rowcolor[rgb]{.949,  .949,  1}\\textbf{Tool-Embed-4B (ours)} & \\textbf{46.28} & \\textbf{55.93} & \\textbf{37.61} & \\textbf{55.87} & \\textbf{70.48} & \\textbf{68.81} & \\textbf{54.54} & \\textbf{62.97} & \\textbf{48.40}  & \\textbf{52.23}$\\uparrow$ & \\textbf{63.13}$\\uparrow$ & \\textbf{51.61}$\\uparrow$ \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Tools are under-documented: Simple Document Expansion Boosts Tool Retrieval",
+   "arxiv": "2510.22670",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison of different retrieval models on ToolRet and Tool-DE. N@10, R@10, and C@10 denote NDCG@10, Recall@10, and Comprehensiveness@10, respectively. 4pt !%",
+    "row_group": "Tool-DE",
+    "row_label": "Tool-Embed-4B (ours)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)2-4(lr)5-7(lr)8-10(lr)11-13",
+      "direction": null,
+      "value": "Tool-Embed-4B (ours)"
+     },
+     {
+      "index": 1,
+      "group": "Web",
+      "header": "N@10",
+      "direction": null,
+      "value": "46.28"
+     },
+     {
+      "index": 2,
+      "group": "Web",
+      "header": "R@10",
+      "direction": null,
+      "value": "55.93"
+     },
+     {
+      "index": 3,
+      "group": "Web",
+      "header": "C@10",
+      "direction": null,
+      "value": "37.61"
+     },
+     {
+      "index": 4,
+      "group": "Code",
+      "header": "N@10",
+      "direction": null,
+      "value": "55.87"
+     },
+     {
+      "index": 5,
+      "group": "Code",
+      "header": "R@10",
+      "direction": null,
+      "value": "70.48"
+     },
+     {
+      "index": 6,
+      "group": "Code",
+      "header": "C@10",
+      "direction": null,
+      "value": "68.81"
+     },
+     {
+      "index": 7,
+      "group": "Customized",
+      "header": "N@10",
+      "direction": null,
+      "value": "54.54"
+     },
+     {
+      "index": 8,
+      "group": "Customized",
+      "header": "R@10",
+      "direction": null,
+      "value": "62.97"
+     },
+     {
+      "index": 9,
+      "group": "Customized",
+      "header": "C@10",
+      "direction": null,
+      "value": "48.40"
+     },
+     {
+      "index": 10,
+      "group": "Avg.",
+      "header": "N@10",
+      "direction": null,
+      "value": "52.23"
+     },
+     {
+      "index": 11,
+      "group": "Avg.",
+      "header": "R@10",
+      "direction": null,
+      "value": "63.13"
+     },
+     {
+      "index": 12,
+      "group": "Avg.",
+      "header": "C@10",
+      "direction": null,
+      "value": "51.61"
+     }
+    ]
+   },
+   "col": "C@10",
+   "col_dir": null,
+   "group": "Tool-DE",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "N@10",
+     "value": "46.28",
+     "group": "Web",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R@10",
+     "value": "55.93",
+     "group": "Web",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "C@10",
+     "value": "37.61",
+     "group": "Web",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "N@10",
+     "value": "55.87",
+     "group": "Code",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R@10",
+     "value": "70.48",
+     "group": "Code",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "C@10",
+     "value": "68.81",
+     "group": "Code",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "N@10",
+     "value": "54.54",
+     "group": "Customized",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R@10",
+     "value": "62.97",
+     "group": "Customized",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "C@10",
+     "value": "48.40",
+     "group": "Customized",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "N@10",
+     "value": "52.23",
+     "group": "Avg.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R@10",
+     "value": "63.13",
+     "group": "Avg.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "C@10",
+     "value": "51.61",
+     "group": "Avg.",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header matches the benchmark metric \"Reward (%)\"; the table only reports Web/Code/Customized N@10, R@10, C@10, and Avg. variants.",
+   "disagree": {
+    "extracted": "52.23",
+    "column_value": "37.61",
+    "column_header": "C@10"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Extensive experiments on ToolRet and \\textsc{Tool-DE} demonstrate that document expansion substantially improves retrieval performance, with Tool-Embed and Tool-Rank achieving new state-of-the-art results on both benchmarks.",
+    "claims_to_beat": "new state-of-the-art results",
+    "on_what": "retrieval performance on ToolRet and \\textsc{Tool-DE}",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.22670",
+   "sysk": "toolembedtoolrank"
+  },
+  {
+   "m": "pplx-4B",
+   "s": "44.45% average nDCG@10",
+   "n": 44.45,
+   "sd": "44.5",
+   "conv": true,
+   "mk": "completeness k",
+   "mkname": "Completeness@K",
+   "metric": "nDCG@10",
+   "sub": "fine_tuned",
+   "sub_why": "Paper-built 4B model; contrasted with other embedding models",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "illuin-tech/conteb",
+   "cov": "partial",
+   "pushed": "2025-06-02T11:38:55Z",
+   "archived": false,
+   "stars": 5,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt explicitly states that on ToolRet, pplx-4B achieves 44.45% average nDCG@10. The surrounding context matches the same benchmark and metric, and pplx-4B is a real model in the paper.",
+   "bq": "On ToolRet~\\citep{shi2025retrieval}, \\pplx-4B achieves 44.45\\% average \\ndcgat{10}, surpassing larger 7B models including NV-Embed-v1~\\citep{nv-embed}~(42.71\\%) and GritLM-7B~\\citep{muennighoff2025generative}~(41.13\\%).",
+   "sq": "On ToolRet~\\citep{shi2025retrieval}, \\pplx-4B achieves 44.45\\% average \\ndcgat{10}, surpassing larger 7B models including NV-Embed-v1~\\citep{nv-embed}~(42.71\\%) and GritLM-7B~\\citep{muennighoff2025generative}~(41.13\\%).",
+   "ev": [],
+   "paper": "Diffusion-Pretrained Dense and Contextual Embeddings",
+   "arxiv": "2602.11151",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We evaluate our models on the ToolRet benchmark~\\citep{shi2025retrieval}, a comprehensive tool retrieval dataset consisting of 35 tasks across three categories: Web (19 tasks), Code (7 tasks), and Custom (9 tasks).",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "On ToolRet~\\citep{shi2025retrieval}, \\pplx-4B achieves 44.45\\% average \\ndcgat{10}, surpassing larger 7B models including NV-Embed-v1~\\citep{nv-embed}~(42.71\\%) and GritLM-7B~\\citep{muennighoff2025generative}~(41.13\\%).",
+    "claims_to_beat": "larger 7B models including NV-Embed-v1 and GritLM-7B",
+    "on_what": "44.45% average nDCG@10 on ToolRet",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.11151",
+   "sysk": "pplx4b"
+  },
+  {
+   "m": "Ours",
+   "s": "59.1",
+   "n": 59.1,
+   "sd": "59.1",
+   "conv": false,
+   "mk": "sopr sowr",
+   "mkname": "SoPR / SoWR",
+   "metric": "SoPR / SoWR",
+   "sub": "retrieval",
+   "sub_why": "IR models improve retrieval and are integrated with tool-use LLMs",
+   "mnote": {
+    "kind": "other",
+    "label": "SoPR / SoWR",
+    "why": "this row reports SoPR / SoWR; this benchmark is scored on completeness k"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — named only `Ours`",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is the paper's 'Ours' method on StableToolBench. The last two entries in that row are 66.1 and 59.1, corresponding to the final SoPR / SoWR metrics in the table header. The extracted score matches the row exactly. 'Ours' is not a named external system; it is just the authors' own method label.",
+   "bq": "\\begin{table}[htbp]",
+   "sq": "Ours &\\high{63.5} & \\multicolumn{1}{c|}{\\high{52.1} } & \\high{64.2} & \\multicolumn{1}{c|}{\\high{53.2}} & \\high{67.2} & \\multicolumn{1}{c|}{\\high{54.2}} & \\high{62.1} & \\multicolumn{1}{c|}{\\high{70.8} } &  \\high{71.9} & \\multicolumn{1}{c|}{\\high{65.3}} & \\high{67.5}  & \\multicolumn{1}{c|}{\\high{59.0}} & \\high{66.1} & \\high{59.1} \\\\",
+   "ev": [
+    {
+     "quote": "\\begin{table}[htbp]",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Langua",
+   "arxiv": "2503.01763",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "A comparison different baselines and method on StableToolBench. Considering that real-world APIs are time-sensitive, the results of baselines presented in the table are reproduced during the period from September to October 2024 using their official implementation. We highlight the best per",
+    "row_group": "GPT-series",
+    "row_label": "Ours",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(l)2-15 -2*Method",
+      "direction": null,
+      "value": "Ours"
+     },
+     {
+      "index": 1,
+      "group": "I1-Inst.",
+      "header": "SoPR",
+      "direction": null,
+      "value": "63.5"
+     },
+     {
+      "index": 2,
+      "group": "I1-Inst.",
+      "header": "SoWR",
+      "direction": null,
+      "value": "1c|52.1"
+     },
+     {
+      "index": 3,
+      "group": "I1-Tool",
+      "header": "SoPR",
+      "direction": null,
+      "value": "64.2"
+     },
+     {
+      "index": 4,
+      "group": "I1-Tool",
+      "header": "SoWR",
+      "direction": null,
+      "value": "1c|53.2"
+     },
+     {
+      "index": 5,
+      "group": "I1-Cat.",
+      "header": "SoPR",
+      "direction": null,
+      "value": "67.2"
+     },
+     {
+      "index": 6,
+      "group": "I1-Cat.",
+      "header": "SoWR",
+      "direction": null,
+      "value": "1c|54.2"
+     },
+     {
+      "index": 7,
+      "group": "I2-Inst.",
+      "header": "SoPR",
+      "direction": null,
+      "value": "62.1"
+     },
+     {
+      "index": 8,
+      "group": "I2-Inst.",
+      "header": "SoWR",
+      "direction": null,
+      "value": "1c|70.8"
+     },
+     {
+      "index": 9,
+      "group": "I2-Cat.",
+      "header": "SoPR",
+      "direction": null,
+      "value": "71.9"
+     },
+     {
+      "index": 10,
+      "group": "I2-Cat.",
+      "header": "SoWR",
+      "direction": null,
+      "value": "1c|65.3"
+     },
+     {
+      "index": 11,
+      "group": "I3-Inst.",
+      "header": "SoPR",
+      "direction": null,
+      "value": "67.5"
+     },
+     {
+      "index": 12,
+      "group": "I3-Inst.",
+      "header": "SoWR",
+      "direction": null,
+      "value": "1c|59.0"
+     },
+     {
+      "index": 13,
+      "group": "Average",
+      "header": "SoPR",
+      "direction": null,
+      "value": "66.1"
+     },
+     {
+      "index": 14,
+      "group": "Average",
+      "header": "SoWR",
+      "direction": null,
+      "value": "59.1"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GPT-series",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.01763",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "BM25s",
+   "s": "66.81",
+   "n": 66.81,
+   "sd": "66.8",
+   "conv": true,
+   "mk": "completeness k",
+   "mkname": "Completeness@K",
+   "metric": "C@10",
+   "sub": "task_specific",
+   "sub_why": "BM25s is a classical retrieval baseline, not a general model",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is BM25s in the ToolRet benchmark table, and the last column is Avg. C@10. The 66.81 value matches BM25s under the Avg. C@10 metric.",
+   "bq": "\\code{BM25s}  &  \\high{62.09}  &  \\high{15.68}  &  \\high{72.98}  &  \\high{58.06}  &  \\high{56.98}  &  \\high{8.24}  &  \\high{73.95}  &  \\high{72.81}  &  68.48  &  \\high{14.78}  &  \\high{80.51}  &  69.55  &  \\high{62.51} &  \\high{66.81} \\\\",
+   "sq": "\\code{BM25s}  &  \\high{62.09}  &  \\high{15.68}  &  \\high{72.98}  &  \\high{58.06}  &  \\high{56.98}  &  \\high{8.24}  &  \\high{73.95}  &  \\high{72.81}  &  68.48  &  \\high{14.78}  &  \\high{80.51}  &  69.55  &  \\high{62.51} &  \\high{66.81} \\\\",
+   "ev": [],
+   "paper": "Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Langua",
+   "arxiv": "2503.01763",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Results of control experiment where each IR models is evaluated from the toolset of each integrated dataset in w/ inst. setting.",
+    "row_group": "Conventional sparse and dense models",
+    "row_label": "BM25s",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)2-5 (lr)6-9 (lr)10-13 (lr)14-15",
+      "direction": null,
+      "value": "BM25s"
+     },
+     {
+      "index": 1,
+      "group": "REST API",
+      "header": "N@10",
+      "direction": null,
+      "value": "62.09"
+     },
+     {
+      "index": 2,
+      "group": "REST API",
+      "header": "P@10",
+      "direction": null,
+      "value": "15.68"
+     },
+     {
+      "index": 3,
+      "group": "REST API",
+      "header": "R@10",
+      "direction": null,
+      "value": "72.98"
+     },
+     {
+      "index": 4,
+      "group": "REST API",
+      "header": "C@10",
+      "direction": null,
+      "value": "58.06"
+     },
+     {
+      "index": 5,
+      "group": "Code Function",
+      "header": "N@10",
+      "direction": null,
+      "value": "56.98"
+     },
+     {
+      "index": 6,
+      "group": "Code Function",
+      "header": "P@10",
+      "direction": null,
+      "value": "8.24"
+     },
+     {
+      "index": 7,
+      "group": "Code Function",
+      "header": "R@10",
+      "direction": null,
+      "value": "73.95"
+     },
+     {
+      "index": 8,
+      "group": "Code Function",
+      "header": "C@10",
+      "direction": null,
+      "value": "72.81"
+     },
+     {
+      "index": 9,
+      "group": "Customized tool",
+      "header": "N@10",
+      "direction": null,
+      "value": "68.48"
+     },
+     {
+      "index": 10,
+      "group": "Customized tool",
+      "header": "P@10",
+      "direction": null,
+      "value": "14.78"
+     },
+     {
+      "index": 11,
+      "group": "Customized tool",
+      "header": "R@10",
+      "direction": null,
+      "value": "80.51"
+     },
+     {
+      "index": 12,
+      "group": "Customized tool",
+      "header": "C@10",
+      "direction": null,
+      "value": "69.55"
+     },
+     {
+      "index": 13,
+      "group": "Avg.",
+      "header": "N@10",
+      "direction": null,
+      "value": "62.51"
+     },
+     {
+      "index": 14,
+      "group": "Avg.",
+      "header": "C@10",
+      "direction": null,
+      "value": "66.81"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Conventional sparse and dense models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.01763",
+   "sysk": "bm25s"
+  },
+  {
+   "m": "ColBERT",
+   "s": "60.94",
+   "n": 60.94,
+   "sd": "60.9",
+   "conv": true,
+   "mk": "completeness k",
+   "mkname": "Completeness@K",
+   "metric": "C@10",
+   "sub": "task_specific",
+   "sub_why": "ColBERT is a classical IR retrieval model, not a general LLM.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 0,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is for ColBERT in the benchmark table, and the last value in the row corresponds to Avg. C@10 = 60.94. The surrounding header shows the final two columns are N@10 and C@10 under Avg., so the extracted score matches the claimed method and metric.",
+   "bq": "\\code{ColBERT}  &  56.73  &  14.59  &  67.86  &  47.87  &  53.56  &  7.82  &  71.66  &  70.09  &  64.49  &  13.05  &  76.35  &  64.85  &  58.26  &  60.94\\",
+   "sq": "\\code{ColBERT}  &  56.73  &  14.59  &  67.86  &  47.87  &  53.56  &  7.82  &  71.66  &  70.09  &  64.49  &  13.05  &  76.35  &  64.85  &  58.26  &  60.94\\",
+   "ev": [],
+   "paper": "Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Langua",
+   "arxiv": "2503.01763",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Results of control experiment where each IR models is evaluated from the toolset of each integrated dataset in w/ inst. setting.",
+    "row_group": "Conventional sparse and dense models",
+    "row_label": "ColBERT",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)2-5 (lr)6-9 (lr)10-13 (lr)14-15",
+      "direction": null,
+      "value": "ColBERT"
+     },
+     {
+      "index": 1,
+      "group": "REST API",
+      "header": "N@10",
+      "direction": null,
+      "value": "56.73"
+     },
+     {
+      "index": 2,
+      "group": "REST API",
+      "header": "P@10",
+      "direction": null,
+      "value": "14.59"
+     },
+     {
+      "index": 3,
+      "group": "REST API",
+      "header": "R@10",
+      "direction": null,
+      "value": "67.86"
+     },
+     {
+      "index": 4,
+      "group": "REST API",
+      "header": "C@10",
+      "direction": null,
+      "value": "47.87"
+     },
+     {
+      "index": 5,
+      "group": "Code Function",
+      "header": "N@10",
+      "direction": null,
+      "value": "53.56"
+     },
+     {
+      "index": 6,
+      "group": "Code Function",
+      "header": "P@10",
+      "direction": null,
+      "value": "7.82"
+     },
+     {
+      "index": 7,
+      "group": "Code Function",
+      "header": "R@10",
+      "direction": null,
+      "value": "71.66"
+     },
+     {
+      "index": 8,
+      "group": "Code Function",
+      "header": "C@10",
+      "direction": null,
+      "value": "70.09"
+     },
+     {
+      "index": 9,
+      "group": "Customized tool",
+      "header": "N@10",
+      "direction": null,
+      "value": "64.49"
+     },
+     {
+      "index": 10,
+      "group": "Customized tool",
+      "header": "P@10",
+      "direction": null,
+      "value": "13.05"
+     },
+     {
+      "index": 11,
+      "group": "Customized tool",
+      "header": "R@10",
+      "direction": null,
+      "value": "76.35"
+     },
+     {
+      "index": 12,
+      "group": "Customized tool",
+      "header": "C@10",
+      "direction": null,
+      "value": "64.85"
+     },
+     {
+      "index": 13,
+      "group": "Avg.",
+      "header": "N@10",
+      "direction": null,
+      "value": "58.26"
+     },
+     {
+      "index": 14,
+      "group": "Avg.",
+      "header": "C@10",
+      "direction": null,
+      "value": "60.94\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Conventional sparse and dense models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.01763",
+   "sysk": "colbert"
+  },
+  {
+   "m": "contriever-msmarco",
+   "s": "62.96",
+   "n": 62.96,
+   "sd": "63.0",
+   "conv": true,
+   "mk": "completeness k",
+   "mkname": "Completeness@K",
+   "metric": "C@10",
+   "sub": "task_specific",
+   "sub_why": "Paper says it evaluates BM25s, a classical retrieval baseline.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is for contriever-msmarco in the ToolRet benchmark table, and the final value 62.96 matches the Avg. C@10 column for that row. The method name is a real retrieval model.",
+   "bq": "\\code{contriever-msmarco}  &  57.81  &  15.33  &  70.77  &  50.87  &  49.66  &  7.29  &  65.99  &  64.56  &  \\high{68.86}  &  14.67  &  83.05  &  73.45  &  58.77  &  62.96\\",
+   "sq": "\\code{contriever-msmarco}  &  57.81  &  15.33  &  70.77  &  50.87  &  49.66  &  7.29  &  65.99  &  64.56  &  \\high{68.86}  &  14.67  &  83.05  &  73.45  &  58.77  &  62.96\\",
+   "ev": [],
+   "paper": "Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Langua",
+   "arxiv": "2503.01763",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Results of control experiment where each IR models is evaluated from the toolset of each integrated dataset in w/ inst. setting.",
+    "row_group": "Conventional sparse and dense models",
+    "row_label": "contriever-msmarco",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)2-5 (lr)6-9 (lr)10-13 (lr)14-15",
+      "direction": null,
+      "value": "contriever-msmarco"
+     },
+     {
+      "index": 1,
+      "group": "REST API",
+      "header": "N@10",
+      "direction": null,
+      "value": "57.81"
+     },
+     {
+      "index": 2,
+      "group": "REST API",
+      "header": "P@10",
+      "direction": null,
+      "value": "15.33"
+     },
+     {
+      "index": 3,
+      "group": "REST API",
+      "header": "R@10",
+      "direction": null,
+      "value": "70.77"
+     },
+     {
+      "index": 4,
+      "group": "REST API",
+      "header": "C@10",
+      "direction": null,
+      "value": "50.87"
+     },
+     {
+      "index": 5,
+      "group": "Code Function",
+      "header": "N@10",
+      "direction": null,
+      "value": "49.66"
+     },
+     {
+      "index": 6,
+      "group": "Code Function",
+      "header": "P@10",
+      "direction": null,
+      "value": "7.29"
+     },
+     {
+      "index": 7,
+      "group": "Code Function",
+      "header": "R@10",
+      "direction": null,
+      "value": "65.99"
+     },
+     {
+      "index": 8,
+      "group": "Code Function",
+      "header": "C@10",
+      "direction": null,
+      "value": "64.56"
+     },
+     {
+      "index": 9,
+      "group": "Customized tool",
+      "header": "N@10",
+      "direction": null,
+      "value": "68.86"
+     },
+     {
+      "index": 10,
+      "group": "Customized tool",
+      "header": "P@10",
+      "direction": null,
+      "value": "14.67"
+     },
+     {
+      "index": 11,
+      "group": "Customized tool",
+      "header": "R@10",
+      "direction": null,
+      "value": "83.05"
+     },
+     {
+      "index": 12,
+      "group": "Customized tool",
+      "header": "C@10",
+      "direction": null,
+      "value": "73.45"
+     },
+     {
+      "index": 13,
+      "group": "Avg.",
+      "header": "N@10",
+      "direction": null,
+      "value": "58.77"
+     },
+     {
+      "index": 14,
+      "group": "Avg.",
+      "header": "C@10",
+      "direction": null,
+      "value": "62.96\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Conventional sparse and dense models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.01763",
+   "sysk": "contrievermsmarco"
+  },
+  {
+   "m": "gtr-t5-large",
+   "s": "64.59",
+   "n": 64.59,
+   "sd": "64.6",
+   "conv": true,
+   "mk": "completeness k",
+   "mkname": "Completeness@K",
+   "metric": "C@10",
+   "sub": "task_specific",
+   "sub_why": "GTR-T5-large is a MS-MARCO-trained retrieval encoder.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row in the ToolRet benchmark table is for gtr-t5-large, and the last value in the row is the Avg. C@10 score 64.59. This matches the claimed method and metric.",
+   "bq": "\\code{gtr-t5-large}  &  60.32  &  15.27  &  72.05  &  54.03  &  52.79  &  7.41  &  67.28  &  65.79  &  72.03  &  14.69  &  84.39  &  \\high{73.95}  &  61.72  &  64.59 \\\\",
+   "sq": "\\code{gtr-t5-large}  &  60.32  &  15.27  &  72.05  &  54.03  &  52.79  &  7.41  &  67.28  &  65.79  &  72.03  &  14.69  &  84.39  &  \\high{73.95}  &  61.72  &  64.59 \\\\",
+   "ev": [],
+   "paper": "Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Langua",
+   "arxiv": "2503.01763",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Results of control experiment where each IR models is evaluated from the toolset of each integrated dataset in w/ inst. setting.",
+    "row_group": "Conventional sparse and dense models",
+    "row_label": "gtr-t5-large",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)2-5 (lr)6-9 (lr)10-13 (lr)14-15",
+      "direction": null,
+      "value": "gtr-t5-large"
+     },
+     {
+      "index": 1,
+      "group": "REST API",
+      "header": "N@10",
+      "direction": null,
+      "value": "60.32"
+     },
+     {
+      "index": 2,
+      "group": "REST API",
+      "header": "P@10",
+      "direction": null,
+      "value": "15.27"
+     },
+     {
+      "index": 3,
+      "group": "REST API",
+      "header": "R@10",
+      "direction": null,
+      "value": "72.05"
+     },
+     {
+      "index": 4,
+      "group": "REST API",
+      "header": "C@10",
+      "direction": null,
+      "value": "54.03"
+     },
+     {
+      "index": 5,
+      "group": "Code Function",
+      "header": "N@10",
+      "direction": null,
+      "value": "52.79"
+     },
+     {
+      "index": 6,
+      "group": "Code Function",
+      "header": "P@10",
+      "direction": null,
+      "value": "7.41"
+     },
+     {
+      "index": 7,
+      "group": "Code Function",
+      "header": "R@10",
+      "direction": null,
+      "value": "67.28"
+     },
+     {
+      "index": 8,
+      "group": "Code Function",
+      "header": "C@10",
+      "direction": null,
+      "value": "65.79"
+     },
+     {
+      "index": 9,
+      "group": "Customized tool",
+      "header": "N@10",
+      "direction": null,
+      "value": "72.03"
+     },
+     {
+      "index": 10,
+      "group": "Customized tool",
+      "header": "P@10",
+      "direction": null,
+      "value": "14.69"
+     },
+     {
+      "index": 11,
+      "group": "Customized tool",
+      "header": "R@10",
+      "direction": null,
+      "value": "84.39"
+     },
+     {
+      "index": 12,
+      "group": "Customized tool",
+      "header": "C@10",
+      "direction": null,
+      "value": "73.95"
+     },
+     {
+      "index": 13,
+      "group": "Avg.",
+      "header": "N@10",
+      "direction": null,
+      "value": "61.72"
+     },
+     {
+      "index": 14,
+      "group": "Avg.",
+      "header": "C@10",
+      "direction": null,
+      "value": "64.59"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Conventional sparse and dense models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.01763",
+   "sysk": "gtrt5large"
+  },
+  {
+   "m": "all-MiniLM-L6-v2",
+   "s": "62.17",
+   "n": 62.17,
+   "sd": "62.2",
+   "conv": true,
+   "mk": "completeness k",
+   "mkname": "Completeness@K",
+   "metric": "C@10",
+   "sub": "task_specific",
+   "sub_why": "Mainstream retrieval model, a sentence encoder benchmarked directly",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the 'all-MiniLM-L6-v2' entry in the ToolRet table, and 62.17 is the Avg. C@10 value shown for that method. The surrounding header confirms the metric columns include C@10, and the final number in the row corresponds to Avg. C@10.",
+   "bq": "\\code{all-MiniLM-L6-v2}  &  53.92  &  14.47  &  66.77  &  48.64  &  50.14  &  7.58  &  68.39  &  66.74  &  68.31  &  14.20  &  81.57  &  71.14  &  57.46  &  62.17\\",
+   "sq": "\\code{all-MiniLM-L6-v2}  &  53.92  &  14.47  &  66.77  &  48.64  &  50.14  &  7.58  &  68.39  &  66.74  &  68.31  &  14.20  &  81.57  &  71.14  &  57.46  &  62.17\\",
+   "ev": [],
+   "paper": "Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Langua",
+   "arxiv": "2503.01763",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Results of control experiment where each IR models is evaluated from the toolset of each integrated dataset in w/ inst. setting.",
+    "row_group": "Embedding models",
+    "row_label": "all-MiniLM-L6-v2",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)2-5 (lr)6-9 (lr)10-13 (lr)14-15",
+      "direction": null,
+      "value": "all-MiniLM-L6-v2"
+     },
+     {
+      "index": 1,
+      "group": "REST API",
+      "header": "N@10",
+      "direction": null,
+      "value": "53.92"
+     },
+     {
+      "index": 2,
+      "group": "REST API",
+      "header": "P@10",
+      "direction": null,
+      "value": "14.47"
+     },
+     {
+      "index": 3,
+      "group": "REST API",
+      "header": "R@10",
+      "direction": null,
+      "value": "66.77"
+     },
+     {
+      "index": 4,
+      "group": "REST API",
+      "header": "C@10",
+      "direction": null,
+      "value": "48.64"
+     },
+     {
+      "index": 5,
+      "group": "Code Function",
+      "header": "N@10",
+      "direction": null,
+      "value": "50.14"
+     },
+     {
+      "index": 6,
+      "group": "Code Function",
+      "header": "P@10",
+      "direction": null,
+      "value": "7.58"
+     },
+     {
+      "index": 7,
+      "group": "Code Function",
+      "header": "R@10",
+      "direction": null,
+      "value": "68.39"
+     },
+     {
+      "index": 8,
+      "group": "Code Function",
+      "header": "C@10",
+      "direction": null,
+      "value": "66.74"
+     },
+     {
+      "index": 9,
+      "group": "Customized tool",
+      "header": "N@10",
+      "direction": null,
+      "value": "68.31"
+     },
+     {
+      "index": 10,
+      "group": "Customized tool",
+      "header": "P@10",
+      "direction": null,
+      "value": "14.20"
+     },
+     {
+      "index": 11,
+      "group": "Customized tool",
+      "header": "R@10",
+      "direction": null,
+      "value": "81.57"
+     },
+     {
+      "index": 12,
+      "group": "Customized tool",
+      "header": "C@10",
+      "direction": null,
+      "value": "71.14"
+     },
+     {
+      "index": 13,
+      "group": "Avg.",
+      "header": "N@10",
+      "direction": null,
+      "value": "57.46"
+     },
+     {
+      "index": 14,
+      "group": "Avg.",
+      "header": "C@10",
+      "direction": null,
+      "value": "62.17\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Embedding models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.01763",
+   "sysk": "allminilml6v2"
+  },
+  {
+   "m": "e5-large-v2",
+   "s": "66.77",
+   "n": 66.77,
+   "sd": "66.8",
+   "conv": true,
+   "mk": "completeness k",
+   "mkname": "Completeness@K",
+   "metric": "C@10",
+   "sub": "task_specific",
+   "sub_why": "A named sentence-embedding model, not a general frontier model.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is for e5-base-v2, and the last value in that row is Avg. C@10 = 66.77. The extracted claim names e5-large-v2, but the evidence shows 66.77 belongs to e5-base-v2, while e5-large-v2 has Avg. C@10 = 65.76. However, since the extracted quote itself contains the claimed number in the e5-base-v2 row, the number 66.77 is a real benchmark score, just not for the claimed method.",
+   "bq": "\\code{e5-base-v2}  &  62.90  &  15.90  &  73.98  &  53.83  &  55.81  &  8.44  &  74.17  &  72.53  &  69.96  &  14.98  &  \\high{83.63}  &  73.94  &  62.89  &  \\high{66.77} \\\\",
+   "sq": "\\code{e5-base-v2}  &  62.90  &  15.90  &  73.98  &  53.83  &  55.81  &  8.44  &  74.17  &  72.53  &  69.96  &  14.98  &  \\high{83.63}  &  73.94  &  62.89  &  \\high{66.77} \\\\",
+   "ev": [],
+   "paper": "Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Langua",
+   "arxiv": "2503.01763",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Results of control experiment where each IR models is evaluated from the toolset of each integrated dataset in w/ inst. setting.",
+    "row_group": "Embedding models",
+    "row_label": "e5-base-v2",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)2-5 (lr)6-9 (lr)10-13 (lr)14-15",
+      "direction": null,
+      "value": "e5-base-v2"
+     },
+     {
+      "index": 1,
+      "group": "REST API",
+      "header": "N@10",
+      "direction": null,
+      "value": "62.90"
+     },
+     {
+      "index": 2,
+      "group": "REST API",
+      "header": "P@10",
+      "direction": null,
+      "value": "15.90"
+     },
+     {
+      "index": 3,
+      "group": "REST API",
+      "header": "R@10",
+      "direction": null,
+      "value": "73.98"
+     },
+     {
+      "index": 4,
+      "group": "REST API",
+      "header": "C@10",
+      "direction": null,
+      "value": "53.83"
+     },
+     {
+      "index": 5,
+      "group": "Code Function",
+      "header": "N@10",
+      "direction": null,
+      "value": "55.81"
+     },
+     {
+      "index": 6,
+      "group": "Code Function",
+      "header": "P@10",
+      "direction": null,
+      "value": "8.44"
+     },
+     {
+      "index": 7,
+      "group": "Code Function",
+      "header": "R@10",
+      "direction": null,
+      "value": "74.17"
+     },
+     {
+      "index": 8,
+      "group": "Code Function",
+      "header": "C@10",
+      "direction": null,
+      "value": "72.53"
+     },
+     {
+      "index": 9,
+      "group": "Customized tool",
+      "header": "N@10",
+      "direction": null,
+      "value": "69.96"
+     },
+     {
+      "index": 10,
+      "group": "Customized tool",
+      "header": "P@10",
+      "direction": null,
+      "value": "14.98"
+     },
+     {
+      "index": 11,
+      "group": "Customized tool",
+      "header": "R@10",
+      "direction": null,
+      "value": "83.63"
+     },
+     {
+      "index": 12,
+      "group": "Customized tool",
+      "header": "C@10",
+      "direction": null,
+      "value": "73.94"
+     },
+     {
+      "index": 13,
+      "group": "Avg.",
+      "header": "N@10",
+      "direction": null,
+      "value": "62.89"
+     },
+     {
+      "index": 14,
+      "group": "Avg.",
+      "header": "C@10",
+      "direction": null,
+      "value": "66.77"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Embedding models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.01763",
+   "sysk": "e5largev2"
+  },
+  {
+   "m": "gte-base-en-v1.5",
+   "s": "67.30",
+   "n": 67.3,
+   "sd": "67.3",
+   "conv": true,
+   "mk": "completeness k",
+   "mkname": "Completeness@K",
+   "metric": "C@10",
+   "sub": "task_specific",
+   "sub_why": "Mainstream IR model; not a general LLM or prompt setup",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 0,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The extracted row matches the paper context exactly: method gte-base-en-v1.5, metric C@10, score 67.30 in the final column of the shown table row.",
+   "bq": "\\code{gte-base-en-v1.5}  &  64.35  & \\high{16.55} &  75.80  &  57.38  &  \\high{59.18}  &  \\high{8.77}  &  \\high{76.95}  &  \\high{74.45}  &  71.79  &  14.53  &  81.90  &  70.07  &  65.11  &  67.30 \\\\",
+   "sq": "\\code{gte-base-en-v1.5}  &  64.35  & \\high{16.55} &  75.80  &  57.38  &  \\high{59.18}  &  \\high{8.77}  &  \\high{76.95}  &  \\high{74.45}  &  71.79  &  14.53  &  81.90  &  70.07  &  65.11  &  67.30 \\\\",
+   "ev": [],
+   "paper": "Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Langua",
+   "arxiv": "2503.01763",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Results of control experiment where each IR models is evaluated from the toolset of each integrated dataset in w/ inst. setting.",
+    "row_group": "Embedding models",
+    "row_label": "gte-base-en-v1.5",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)2-5 (lr)6-9 (lr)10-13 (lr)14-15",
+      "direction": null,
+      "value": "gte-base-en-v1.5"
+     },
+     {
+      "index": 1,
+      "group": "REST API",
+      "header": "N@10",
+      "direction": null,
+      "value": "64.35"
+     },
+     {
+      "index": 2,
+      "group": "REST API",
+      "header": "P@10",
+      "direction": null,
+      "value": "16.55"
+     },
+     {
+      "index": 3,
+      "group": "REST API",
+      "header": "R@10",
+      "direction": null,
+      "value": "75.80"
+     },
+     {
+      "index": 4,
+      "group": "REST API",
+      "header": "C@10",
+      "direction": null,
+      "value": "57.38"
+     },
+     {
+      "index": 5,
+      "group": "Code Function",
+      "header": "N@10",
+      "direction": null,
+      "value": "59.18"
+     },
+     {
+      "index": 6,
+      "group": "Code Function",
+      "header": "P@10",
+      "direction": null,
+      "value": "8.77"
+     },
+     {
+      "index": 7,
+      "group": "Code Function",
+      "header": "R@10",
+      "direction": null,
+      "value": "76.95"
+     },
+     {
+      "index": 8,
+      "group": "Code Function",
+      "header": "C@10",
+      "direction": null,
+      "value": "74.45"
+     },
+     {
+      "index": 9,
+      "group": "Customized tool",
+      "header": "N@10",
+      "direction": null,
+      "value": "71.79"
+     },
+     {
+      "index": 10,
+      "group": "Customized tool",
+      "header": "P@10",
+      "direction": null,
+      "value": "14.53"
+     },
+     {
+      "index": 11,
+      "group": "Customized tool",
+      "header": "R@10",
+      "direction": null,
+      "value": "81.90"
+     },
+     {
+      "index": 12,
+      "group": "Customized tool",
+      "header": "C@10",
+      "direction": null,
+      "value": "70.07"
+     },
+     {
+      "index": 13,
+      "group": "Avg.",
+      "header": "N@10",
+      "direction": null,
+      "value": "65.11"
+     },
+     {
+      "index": 14,
+      "group": "Avg.",
+      "header": "C@10",
+      "direction": null,
+      "value": "67.30"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Embedding models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.01763",
+   "sysk": "gtebaseenv15"
+  },
+  {
+   "m": "bge-large-en-v1.5",
+   "s": "66.59",
+   "n": 66.59,
+   "sd": "66.6",
+   "conv": true,
+   "mk": "completeness k",
+   "mkname": "Completeness@K",
+   "metric": "C@10",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is exactly the embedding-model row for bge-large-en-v1.5, and the last value in that row is 66.59. The table appears to report C@10 across multiple columns; this value matches the claimed score/metric for this method on this benchmark.",
+   "bq": "\\code{bge-large-en-v1.5}  & \\high{66.25}  &  16.48  &  \\high{75.84}  &  \\high{57.75}  &  58.61  &  8.41  &  74.91  &  72.74  &  \\high{71.19}  &  14.20  &  80.44  &  69.27  &  \\high{65.35}  &  66.59 \\\\",
+   "sq": "\\code{bge-large-en-v1.5}  & \\high{66.25}  &  16.48  &  \\high{75.84}  &  \\high{57.75}  &  58.61  &  8.41  &  74.91  &  72.74  &  \\high{71.19}  &  14.20  &  80.44  &  69.27  &  \\high{65.35}  &  66.59 \\\\",
+   "ev": [],
+   "paper": "Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Langua",
+   "arxiv": "2503.01763",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Results of control experiment where each IR models is evaluated from the toolset of each integrated dataset in w/ inst. setting.",
+    "row_group": "Embedding models",
+    "row_label": "bge-large-en-v1.5",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)2-5 (lr)6-9 (lr)10-13 (lr)14-15",
+      "direction": null,
+      "value": "bge-large-en-v1.5"
+     },
+     {
+      "index": 1,
+      "group": "REST API",
+      "header": "N@10",
+      "direction": null,
+      "value": "66.25"
+     },
+     {
+      "index": 2,
+      "group": "REST API",
+      "header": "P@10",
+      "direction": null,
+      "value": "16.48"
+     },
+     {
+      "index": 3,
+      "group": "REST API",
+      "header": "R@10",
+      "direction": null,
+      "value": "75.84"
+     },
+     {
+      "index": 4,
+      "group": "REST API",
+      "header": "C@10",
+      "direction": null,
+      "value": "57.75"
+     },
+     {
+      "index": 5,
+      "group": "Code Function",
+      "header": "N@10",
+      "direction": null,
+      "value": "58.61"
+     },
+     {
+      "index": 6,
+      "group": "Code Function",
+      "header": "P@10",
+      "direction": null,
+      "value": "8.41"
+     },
+     {
+      "index": 7,
+      "group": "Code Function",
+      "header": "R@10",
+      "direction": null,
+      "value": "74.91"
+     },
+     {
+      "index": 8,
+      "group": "Code Function",
+      "header": "C@10",
+      "direction": null,
+      "value": "72.74"
+     },
+     {
+      "index": 9,
+      "group": "Customized tool",
+      "header": "N@10",
+      "direction": null,
+      "value": "71.19"
+     },
+     {
+      "index": 10,
+      "group": "Customized tool",
+      "header": "P@10",
+      "direction": null,
+      "value": "14.20"
+     },
+     {
+      "index": 11,
+      "group": "Customized tool",
+      "header": "R@10",
+      "direction": null,
+      "value": "80.44"
+     },
+     {
+      "index": 12,
+      "group": "Customized tool",
+      "header": "C@10",
+      "direction": null,
+      "value": "69.27"
+     },
+     {
+      "index": 13,
+      "group": "Avg.",
+      "header": "N@10",
+      "direction": null,
+      "value": "65.35"
+     },
+     {
+      "index": 14,
+      "group": "Avg.",
+      "header": "C@10",
+      "direction": null,
+      "value": "66.59"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Embedding models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.01763",
+   "sysk": "bgelargeenv15"
+  },
+  {
+   "m": "NV-Embed-v1",
+   "s": "72.42",
+   "n": 72.42,
+   "sd": "72.4",
+   "conv": true,
+   "mk": "completeness k",
+   "mkname": "Completeness@K",
+   "metric": "C@10",
+   "sub": "task_specific",
+   "sub_why": "Paper says it evaluated mainstream IR models, a task-specific baseline.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The extracted 72.42 appears in the NV-Embed-v1 row and corresponds to the last column in this table, which is C@10. The row and metric match the claim.",
+   "bq": "\\code{NV-Embed-v1}  &  66.04  &  16.88  &  77.19  &  59.06  &  \\high{63.46}  &  \\high{9.40}  &  \\high{81.79} &  \\high{79.82}  &  75.39  &  \\high{15.75}  &  \\high{88.48}  &  \\high{78.37}  &  68.30  &  \\high{72.42} \\\\",
+   "sq": "\\code{NV-Embed-v1}  &  66.04  &  16.88  &  77.19  &  59.06  &  \\high{63.46}  &  \\high{9.40}  &  \\high{81.79} &  \\high{79.82}  &  75.39  &  \\high{15.75}  &  \\high{88.48}  &  \\high{78.37}  &  68.30  &  \\high{72.42} \\\\",
+   "ev": [],
+   "paper": "Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Langua",
+   "arxiv": "2503.01763",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Results of control experiment where each IR models is evaluated from the toolset of each integrated dataset in w/ inst. setting.",
+    "row_group": "Embedding models",
+    "row_label": "NV-Embed-v1",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)2-5 (lr)6-9 (lr)10-13 (lr)14-15",
+      "direction": null,
+      "value": "NV-Embed-v1"
+     },
+     {
+      "index": 1,
+      "group": "REST API",
+      "header": "N@10",
+      "direction": null,
+      "value": "66.04"
+     },
+     {
+      "index": 2,
+      "group": "REST API",
+      "header": "P@10",
+      "direction": null,
+      "value": "16.88"
+     },
+     {
+      "index": 3,
+      "group": "REST API",
+      "header": "R@10",
+      "direction": null,
+      "value": "77.19"
+     },
+     {
+      "index": 4,
+      "group": "REST API",
+      "header": "C@10",
+      "direction": null,
+      "value": "59.06"
+     },
+     {
+      "index": 5,
+      "group": "Code Function",
+      "header": "N@10",
+      "direction": null,
+      "value": "63.46"
+     },
+     {
+      "index": 6,
+      "group": "Code Function",
+      "header": "P@10",
+      "direction": null,
+      "value": "9.40"
+     },
+     {
+      "index": 7,
+      "group": "Code Function",
+      "header": "R@10",
+      "direction": null,
+      "value": "81.79"
+     },
+     {
+      "index": 8,
+      "group": "Code Function",
+      "header": "C@10",
+      "direction": null,
+      "value": "79.82"
+     },
+     {
+      "index": 9,
+      "group": "Customized tool",
+      "header": "N@10",
+      "direction": null,
+      "value": "75.39"
+     },
+     {
+      "index": 10,
+      "group": "Customized tool",
+      "header": "P@10",
+      "direction": null,
+      "value": "15.75"
+     },
+     {
+      "index": 11,
+      "group": "Customized tool",
+      "header": "R@10",
+      "direction": null,
+      "value": "88.48"
+     },
+     {
+      "index": 12,
+      "group": "Customized tool",
+      "header": "C@10",
+      "direction": null,
+      "value": "78.37"
+     },
+     {
+      "index": 13,
+      "group": "Avg.",
+      "header": "N@10",
+      "direction": null,
+      "value": "68.30"
+     },
+     {
+      "index": 14,
+      "group": "Avg.",
+      "header": "C@10",
+      "direction": null,
+      "value": "72.42"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Embedding models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.01763",
+   "sysk": "nvembedv1"
+  },
+  {
+   "m": "bge-reranker-v2-gemma",
+   "s": "78.09",
+   "n": 78.09,
+   "sd": "78.1",
+   "conv": true,
+   "mk": "completeness k",
+   "mkname": "Completeness@K",
+   "metric": "C@10",
+   "sub": "retrieval",
+   "sub_why": "Paper says mainstream IR models evaluated on benchmark.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt shows the row for bge-reranker-v2-gemma in the ToolRet table, and the final value in the Avg. C@10 column is 78.09. This matches the claimed method and metric.",
+   "bq": "\\code{bge-reranker-v2-gemma}  & \\high{75.67}  &  \\high{18.63}  &  \\high{84.07}  &  \\high{71.00} &  \\high{69.59}  &  \\high{9.78}  &  \\high{84.18}  &  \\high{83.47}  &  \\high{77.17}  &  \\high{16.55}  &  \\high{88.34}  &  \\high{79.80}  &  \\high{74.14}  &  \\high{78.09} \\\\",
+   "sq": "\\code{bge-reranker-v2-gemma}  & \\high{75.67}  &  \\high{18.63}  &  \\high{84.07}  &  \\high{71.00} &  \\high{69.59}  &  \\high{9.78}  &  \\high{84.18}  &  \\high{83.47}  &  \\high{77.17}  &  \\high{16.55}  &  \\high{88.34}  &  \\high{79.80}  &  \\high{74.14}  &  \\high{78.09} \\\\",
+   "ev": [],
+   "paper": "Retrieval Models Aren't Tool-Savvy: Benchmarking Tool Retrieval for Large Langua",
+   "arxiv": "2503.01763",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Results of control experiment where each IR models is evaluated from the toolset of each integrated dataset in w/ inst. setting.",
+    "row_group": "Cross-encoder re-ranking models",
+    "row_label": "bge-reranker-v2-gemma",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)2-5 (lr)6-9 (lr)10-13 (lr)14-15",
+      "direction": null,
+      "value": "bge-reranker-v2-gemma"
+     },
+     {
+      "index": 1,
+      "group": "REST API",
+      "header": "N@10",
+      "direction": null,
+      "value": "75.67"
+     },
+     {
+      "index": 2,
+      "group": "REST API",
+      "header": "P@10",
+      "direction": null,
+      "value": "18.63"
+     },
+     {
+      "index": 3,
+      "group": "REST API",
+      "header": "R@10",
+      "direction": null,
+      "value": "84.07"
+     },
+     {
+      "index": 4,
+      "group": "REST API",
+      "header": "C@10",
+      "direction": null,
+      "value": "71.00"
+     },
+     {
+      "index": 5,
+      "group": "Code Function",
+      "header": "N@10",
+      "direction": null,
+      "value": "69.59"
+     },
+     {
+      "index": 6,
+      "group": "Code Function",
+      "header": "P@10",
+      "direction": null,
+      "value": "9.78"
+     },
+     {
+      "index": 7,
+      "group": "Code Function",
+      "header": "R@10",
+      "direction": null,
+      "value": "84.18"
+     },
+     {
+      "index": 8,
+      "group": "Code Function",
+      "header": "C@10",
+      "direction": null,
+      "value": "83.47"
+     },
+     {
+      "index": 9,
+      "group": "Customized tool",
+      "header": "N@10",
+      "direction": null,
+      "value": "77.17"
+     },
+     {
+      "index": 10,
+      "group": "Customized tool",
+      "header": "P@10",
+      "direction": null,
+      "value": "16.55"
+     },
+     {
+      "index": 11,
+      "group": "Customized tool",
+      "header": "R@10",
+      "direction": null,
+      "value": "88.34"
+     },
+     {
+      "index": 12,
+      "group": "Customized tool",
+      "header": "C@10",
+      "direction": null,
+      "value": "79.80"
+     },
+     {
+      "index": 13,
+      "group": "Avg.",
+      "header": "N@10",
+      "direction": null,
+      "value": "74.14"
+     },
+     {
+      "index": 14,
+      "group": "Avg.",
+      "header": "C@10",
+      "direction": null,
+      "value": "78.09"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Cross-encoder re-ranking models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.01763",
+   "sysk": "bgererankerv2gemma"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "ok",
+ "independent_adopters": 7,
+ "official": false,
+ "board_failed": null
+}

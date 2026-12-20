@@ -1,0 +1,22 @@
+Patch against Earth-Agent, https://github.com/opendatalab/Earth-Agent,
+commit ca1dfaef750654331308a434966d307f1728fd90. Earth-Agent is licensed under the MIT License,
+Copyright (c) 2026 OpenDataLab. The lines below marked + and - are modifications of Earth-Agent
+source files made for the paper "Generalization Beyond Coding": the expert-model table is found relative to the repository.
+The unmarked lines are quoted from Earth-Agent for context.
+
+--- a/agent/tools/Perception.py
++++ b/agent/tools/Perception.py
+@@ -389,7 +389,12 @@
+ def get_model_output(model_name: str, input_image_path: str, **args):
+     import pandas as pd
+ 
+-    results = pd.read_csv('/root/autodl-tmp/Earth-Agent/benchmark/model_results.csv', sep=';')
++    # Repository-relative, not the authors' machine path: the same shipped file, found from this
++    # module's location (patch 0002). Without it every expert-model lookup raises on any
++    # other machine, and 60 of the 247 questions run without the perception layer.
++    import os as _os
++    _csv = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))), 'benchmark', 'model_results.csv')
++    results = pd.read_csv(_csv, sep=';')
+     result = None
+     try:
+         # classification

@@ -1,0 +1,33 @@
+Patch against S1-NexusAgent, https://github.com/CASIA-LM/S1-NexusAgent, commit
+be56be5e22b2ca1f4e28011bd81a8e55796b4b73. S1-NexusAgent is licensed under the Apache License, Version 2.0, Copyright 2026
+S1-NexusAgent Contributors (licenses/Apache-2.0.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+--- a/workflow/__init__.py
++++ b/workflow/__init__.py
+@@ -98,6 +98,13 @@
+                 _log.info("backbone shim: dropped %s (rejected by this endpoint) for model %r",
+                           dropped, kwargs.get("model"))
+             kwargs.setdefault("use_responses_api", True)
++            # Patch 0005: SEND reasoning effort on every call of this client, default
++            # medium. Fail-closed: an unset S1_REASONING_EFFORT still sends medium; only an explicitly
++            # empty value omits the field (the endpoint default then applies). A caller that passes
++            # its own `reasoning` / `reasoning_effort` keeps it (none in workflow/ does).
++            _effort = _os.environ.get("S1_REASONING_EFFORT", "medium").strip()
++            if _effort and "reasoning" not in kwargs and "reasoning_effort" not in kwargs:
++                kwargs["reasoning"] = {"effort": _effort}
+             super().__init__(**kwargs)
+ 
+         # Hooked here and not on `_create_chat_result`: the Responses path never calls that one.
+@@ -142,6 +149,10 @@
+         def __init__(self, **kwargs):
+             for k in _DROP_UNSUPPORTED:
+                 kwargs.pop(k, None)
++            # Patch 0005, Chat Completions shape of the same pin (reasoning_effort), same fail-closed rule.
++            _effort = _os.environ.get("S1_REASONING_EFFORT", "medium").strip()
++            if _effort and "reasoning" not in kwargs and "reasoning_effort" not in kwargs:
++                kwargs["reasoning_effort"] = _effort
+             super().__init__(**kwargs)
+ 
+     _ShimmedChatDeepSeek.__name__ = "ChatDeepSeek"

@@ -1,0 +1,5560 @@
+{
+ "name": "SciBench",
+ "short": "SciBench",
+ "tier": "B1",
+ "tier_reason": "the scaffold carries +49.6 over a general model here (AgentSPEX at 90.6 on accuracy vs GPT-4-Turbo at 41.0), so a direct agent probably loses — and what it loses to is the finding. The strongest agent here is not the one we can run: the runnable comparator is AeroTherm-GPT at 42.6",
+ "run_value": {
+  "tier": "B1",
+  "reason": "the scaffold carries +49.6 over a general model here (AgentSPEX at 90.6 on accuracy vs GPT-4-Turbo at 41.0), so a direct agent probably loses — and what it loses to is the finding. The strongest agent here is not the one we can run: the runnable comparator is AeroTherm-GPT at 42.6",
+  "version": "rv1",
+  "scaffold_gain": 49.62,
+  "runnable_opponent": {
+   "method": "AeroTherm-GPT",
+   "score": "42.6",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "AgentSPEX",
+   "score": "90.6",
+   "metric": "accuracy",
+   "kind": null
+  },
+  "model_baseline": {
+   "method": "GPT-4-Turbo",
+   "score": "41.0"
+  },
+  "n_mas": 1,
+  "n_sas": 1,
+  "saturated": true,
+  "sota_holder": {
+   "is_agent": false,
+   "holder": "RCSD (rubric-conditioned self-distillation, post-trained Qwen3-8B) for the clean full-benchmark number; RunAgent (constraint-guided plan execution, agentic) and AgentSPEX (GPT-5) for higher subset numbers",
+   "score": "RCSD 70.8 accuracy; RunAgent 80.56 / 78.05 / 62.0 on Stat / Calc / Diff subsets; AgentSPEX 90.61% pass@1 on the 213-problem chemistry subsets",
+   "source": "arXiv 2606.19327 §Main results (RCSD); arXiv 2605.00798 (RunAgent, ledger); arXiv 2604.13346 (AgentSPEX)",
+   "correction": "Full-set accuracy: RCSD 70.8 (2606.19327, Qwen3-8B, single-source); independently corroborated as 'not SOTA' by OPD² 50.9 pass@1 full-set (2607.15161) and by GPT-4o 44.3 inside AeroTherm-GPT's own table. Subset numbers (AgentSPEX 90.61 on 213 chemistry problems, RunAgent 80.56/78.05/62.0 on math subsets) are not full-set SOTA.",
+   "why": "Upheld with an extra nail the call missed: I read 2604.01738 line 605 and its header — the row is 'SciBench & 695 & Acc & Llama-3 70B 35.8 & AeroTherm 42.6 & Δ +6.8 & GPT-4o 44.3', so a plain frontier model beats our comparator by 1.7 points in the comparator's OWN table on the same 695-problem full set. Beyond that, OPD² reports 50.9 pass@1 with full_set=True and no protocol change, and RCSD repo",
+   "frame_note": "SciBench is heavily subsetted in practice. AeroTherm-GPT's 42.6 is on the full 695 open-ended problems. AgentSPEX's 90.61 is only the four chemistry textbook subsets (N=213) and RunAgent's numbers are the math subsets — ",
+   "version": "sotaholder1"
+  },
+  "eval_n": 869,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "College-level scientific problem solving (Mathematics, Physics, Chemistry)",
+ "year": 2023,
+ "sota_claim": "80.56% (Stat), 78.05% (Calc), 62.0% (Diff) — SciBench math subsets",
+ "openness": "closed-API",
+ "primary_metric": "accuracy",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "accuracy",
+ "metric_defs": {
+  "accuracy": {
+   "names": [
+    "accuracy score"
+   ],
+   "quote": "We report the model performance in terms of accuracy score for each textbook and an average score over all problems.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "score": {
+   "names": [
+    "score"
+   ],
+   "quote": "The experiment results summarized in \\cref{exam_result} indicate a notable performance advantage of GPT-4, which achieves an averaged score of 57.54\\%.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 253,
+ "papers": 25,
+ "rowcount": 31,
+ "when": "2023-07",
+ "ver": "e12",
+ "arxiv": "2307.10635",
+ "rows": [
+  {
+   "m": "RCSD",
+   "s": "70.8",
+   "n": 70.8,
+   "sd": "70.8",
+   "conv": false,
+   "mk": "unspecified",
+   "mkname": null,
+   "metric": null,
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) carriegu0818/RCSD",
+   "url": "carriegu0818/RCSD",
+   "cov": "partial",
+   "pushed": "2026-06-18T20:36:57Z",
+   "archived": false,
+   "stars": 5,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is the Qwen3-8B backbone section, and the highlighted +method (Ours) entry reports SciBench = 70.8. This matches the claim for RCSD on SciBench; RCSD is the paper’s method name corresponding to +method (Ours).",
+   "bq": "We evaluate on a diverse set of science reasoning benchmarks: 1) Verifiabl: \\textsc{GPQA-Diamon} \\citep{rein2024gpqa}, \\textsc{SciBench} \\citep{wang2023scibench}, \\textsc{PIQA} \\citep{bisk2020piqa}, ResearchQA\\citep{yifei2025researchqa}, 2) non-verifiable: \\textsc{RaR-Science}~\\citep{gunjal2025rubrics} and \\textsc{RubricHub}~\\citep{li2026rubrichub}.",
+   "sq": "\\rowcolor{ourblue}\n+\\method (Ours)      & \\textbf{64.5} & \\textbf{70.8} & \\textbf{90.8} & 68.6 & \\textbf{73.1} & \\textbf{55.7} & \\textbf{70.6} \\\\",
+   "ev": [],
+   "paper": "Rethinking Reward Supervision: Rubric-Conditioned Self-Distillation",
+   "arxiv": "2606.19327",
+   "raw": "\\method",
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results on diverse reasoning benchmarks. Qwen3-8B is used as the backbone model. GRPO is trained for 500 steps while self-distillation based methods are trained for 100 steps, following prior work's implementation. Higher is better for all metrics.",
+    "row_group": null,
+    "row_label": "+ (Ours)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "+ (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "GPQA-D",
+      "header": "GPQA-D",
+      "direction": null,
+      "value": "64.5"
+     },
+     {
+      "index": 2,
+      "group": "SciBench",
+      "header": "SciBench",
+      "direction": null,
+      "value": "70.8"
+     },
+     {
+      "index": 3,
+      "group": "PIQA",
+      "header": "PIQA",
+      "direction": null,
+      "value": "90.8"
+     },
+     {
+      "index": 4,
+      "group": "RaR",
+      "header": "RaR",
+      "direction": null,
+      "value": "68.6"
+     },
+     {
+      "index": 5,
+      "group": "ResearchQA",
+      "header": "ResearchQA",
+      "direction": null,
+      "value": "73.1"
+     },
+     {
+      "index": 6,
+      "group": "RubricHub",
+      "header": "RubricHub",
+      "direction": null,
+      "value": "55.7"
+     },
+     {
+      "index": 7,
+      "group": "Avg",
+      "header": "Avg",
+      "direction": null,
+      "value": "70.6"
+     }
+    ]
+   },
+   "col": "SciBench",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "GPQA-D",
+     "value": "64.5",
+     "group": "GPQA-D",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SciBench",
+     "value": "70.8",
+     "group": "SciBench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "PIQA",
+     "value": "90.8",
+     "group": "PIQA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "RaR",
+     "value": "68.6",
+     "group": "RaR",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ResearchQA",
+     "value": "73.1",
+     "group": "ResearchQA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "RubricHub",
+     "value": "55.7",
+     "group": "RubricHub",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg",
+     "value": "70.6",
+     "group": "Avg",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header `SciBench` matches the benchmark itself, so that column reports its metric (accuracy).",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "GPQA-D",
+     "score": "64.5"
+    },
+    {
+     "metric": "SciBench",
+     "score": "70.8"
+    },
+    {
+     "metric": "PIQA",
+     "score": "90.8"
+    },
+    {
+     "metric": "RaR",
+     "score": "68.6"
+    },
+    {
+     "metric": "ResearchQA",
+     "score": "73.1"
+    },
+    {
+     "metric": "RubricHub",
+     "score": "55.7"
+    },
+    {
+     "metric": "Avg",
+     "score": "70.6"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3-8B",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.19327",
+   "sysk": "rcsd"
+  },
+  {
+   "m": "OPD$^2$",
+   "s": "50.9",
+   "n": 50.9,
+   "sd": "50.9",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "pass@1 (single-sample accuracy)",
+   "sub": "fine_tuned",
+   "sub_why": "On-policy distillation methods implemented with GRPOTrainer",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is for OPD^2, and the 50.9 value appears in the same row. The four values likely correspond to different columns in the SciBench table, with 50.9 matching the claimed score for Gemma4-E4B-it under pass@1.",
+   "bq": "GPQA~\\cite{rein2024gpqa}, SuperGPQA~\\cite{pteam2025supergpqascalingllmevaluation}, and SciBench~\\cite{wang2024scibench} are selected for science.",
+   "sq": "\\quad + OPD$^2$    & \\underline{57.8} & \\textbf{37.7} & \\textbf{50.9} & \\textbf{48.8} \\\\",
+   "ev": [],
+   "paper": "On-Policy Delta Distillation",
+   "arxiv": "2607.15161",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "For each benchmark, we report pass@1 (single-sample accuracy), averaged across the listed number of repetitions.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Gemma4-E4B-it",
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.15161",
+   "sysk": "opd2"
+  },
+  {
+   "m": "Multi-domain Contrastive Policy Optimization",
+   "s": "34.92",
+   "n": 34.92,
+   "sd": "34.9",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted table row is for Multi-domain Contrastive Policy Optimization (rendered as the paper's method name with -GRPO). In the Qwen3-4B backbone section, the SciBench column value for that row is 34.92, matching the claim and the accuracy metric.",
+   "bq": "For evaluation, we use AMC23~\\citep{mathai2024amc23}, AIME24~\\citep{h4aime2024}, and AIME25~\\citep{opencompassaime2025} for Math, LiveCodeBench v5 and v6~\\citep{jain2024livecodebench} for Code, GPQA-Diamond~\\citep{rein2023gpqa} and SciBench~\\citep{wang2023scibench} for Science, the held-out Toolpaca split for ToolUse, and 1k held-out non-overlapping Beaver examples for Safety.",
+   "sq": "\\rowcolor{mcpo_grpo!10}\\textbf{\\method{}-GRPO}\n                        & \\underline{81.25} & \\underline{54.15} & \\underline{43.23} & \\underline{28.46} & \\underline{30.77} & \\underline{48.81} & \\underline{34.92} & \\textbf{60.29} & \\textbf{83.32} & \\underline{51.69}",
+   "ev": [
+    {
+     "quote": "For evaluation, we use AMC23~\\citep{mathai2024amc23}, AIME24~\\citep{h4aime2024}, and AIME25~\\citep{opencompassaime2025} for Math, LiveCodeBench v5 and v6~\\citep{jain2024livecodebench} for Code, GPQA-Diamond~\\citep{rein2023gpqa} and SciBench~\\citep{wang2023scibench} for Science, the held-out Toolpaca split for ToolUse, and 1k held-out non-overlapping Beaver examples for Safety.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\rowcolor{mcpo_grpo!10}\\textbf{\\method{}-GRPO}\n                        & \\underline{81.25} & \\underline{54.15} & \\underline{43.23} & \\underline{28.46} & \\underline{30.77} & \\underline{48.81} & \\underline{34.92} & \\textbf{60.29} & \\textbf{83.32} & \\underline{51.69} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Harmony in Diversity: Multi-domain Contrastive Policy Optimization for Large Rea",
+   "arxiv": "2605.25443",
+   "raw": "MCPO-GRPO",
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "For evaluation, we use AMC23~\\citep{mathai2024amc23}, AIME24~\\citep{h4aime2024}, and AIME25~\\citep{opencompassaime2025} for Math, LiveCodeBench v5 and v6~\\citep{jain2024livecodebench} for Code, GPQA-Diamond~\\citep{rein2023gpqa} and SciBench~\\citep{wang2023scibench} for Science, the held-out Toolpaca split for ToolUse, and 1k held-out non-overlapping Beaver examples for Safety.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3-4B",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.25443",
+   "sysk": "multidomaincontrastivepolicyoptimization"
+  },
+  {
+   "m": "GPT-4-Turbo",
+   "s": "40.99",
+   "n": 40.99,
+   "sd": "41.0",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy (%)",
+   "sub": "frontier",
+   "sub_why": "Plain named GPT-4-Turbo model; no added architecture described",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the SciBench textbook dataset table reporting accuracy (%). The GPT-4-Turbo row ends with the average score 40.99, matching the claimed method and metric.",
+   "bq": "caption{Experimental results in terms of accuracy (\\%) on the textbook dataset. The best performing score is highlighted in \\textbf{bold} and second-best is \\ul{underlined}. The average score is weighted by the number of problems in each textbook.}",
+   "sq": "GPT-4-Turbo & \\textbf{57.01} & \\textbf{41.03} & \\textbf{35.29} & \\textbf{26.53} & \\textbf{24.66} & \\ul{21.28} & \\textbf{26.87} & \\textbf{46.00} & \\textbf{61.33} & \\ul{52.38} & \\textbf{40.99} \\\\",
+   "ev": [],
+   "paper": "SciBench: Evaluating College-Level Scientific Problem-Solving Abilities of Large",
+   "arxiv": "2307.10635",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "atkins",
+     "score": "57.01"
+    },
+    {
+     "metric": "chemmc",
+     "score": "41.03"
+    },
+    {
+     "metric": "quan",
+     "score": "35.29"
+    },
+    {
+     "metric": "matter",
+     "score": "26.53"
+    },
+    {
+     "metric": "fund",
+     "score": "24.66"
+    },
+    {
+     "metric": "thermo",
+     "score": "26.87"
+    },
+    {
+     "metric": "diff",
+     "score": "46.00"
+    },
+    {
+     "metric": "stat",
+     "score": "61.33"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4-Turbo",
+   "year": null,
+   "when": "2023-07",
+   "release": null,
+   "maker": null,
+   "pk": "2307.10635",
+   "sysk": "gpt4turbo"
+  },
+  {
+   "m": "AeroTherm-GPT",
+   "s": "42.6",
+   "n": 42.6,
+   "sd": "42.6",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) TPS-qxx/AeroTherm-GPT",
+   "url": "TPS-qxx/AeroTherm-GPT",
+   "cov": "mostly",
+   "pushed": "2026-03-23T10:21:18Z",
+   "archived": false,
+   "stars": 1,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quoted table row explicitly shows SciBench, metric Acc, and the AeroTherm-GPT column with value 42.6; this matches the claimed method/backbone entry.",
+   "bq": "\\item \\textbf{SciBench} \\cite{wang2024scibench}: 695 college-level open-ended science problems (physics, chemistry, mathematics). Metric: answer accuracy.",
+   "sq": "SciBench        & 695   & Acc    & 35.8 & 42.6 & \\textbf{+6.8} & 44.3 \\\\",
+   "ev": [
+    {
+     "quote": "SciBench        & 695   & Acc    & 35.8 & 42.6 & \\textbf{+6.8} & 44.3 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\item \\textbf{SciBench} \\cite{wang2024scibench}: 695 college-level open-ended science problems (physics, chemistry, mathematics). Metric: answer accuracy.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "AeroTherm-GPT: A Verification-Centered LLM Framework for Thermal Protection Syst",
+   "arxiv": "2604.01738",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "\\item \\textbf{SciBench} \\cite{wang2024scibench}: 695 college-level open-ended science problems (physics, chemistry, mathematics). Metric: answer accuracy.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Cross-benchmark validation results (Track~B). Panel~(a): scientific reasoning; AeroTherm-GPT's SFT provides meaningful gains on SciBench (+6.8) and GPQA (+5.8) with minimal MMLU-STEM forgetting (+1.5). Panel~(b): code generation; the VER iterative repair mechanism improves pass@1 across all base mod",
+    "row_group": null,
+    "row_label": "SciBench",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Benchmark",
+      "header": "Therm",
+      "direction": null,
+      "value": "SciBench"
+     },
+     {
+      "index": 1,
+      "group": "n",
+      "header": "n",
+      "direction": null,
+      "value": "695"
+     },
+     {
+      "index": 2,
+      "group": "Metric",
+      "header": "GPT-4o",
+      "direction": null,
+      "value": "Acc"
+     },
+     {
+      "index": 3,
+      "group": "Llama-3",
+      "header": "Llama-3",
+      "direction": null,
+      "value": "35.8"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "42.6"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "+6.8"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "44.3"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": [
+    {
+     "header": "n",
+     "value": "695",
+     "group": "n",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Llama-3",
+     "value": "35.8",
+     "group": "Llama-3",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "42.6",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "+6.8",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "44.3",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header reports SciBench’s own metric pass@1; the table only shows an aggregate 'Acc' column.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "AeroTherm-GPT achieves 88.7% End-to-End Success Rate (95% CI: 87.5–89.9), a gain of +12.5 pp over the matched non-CDG ablation baseline, without catastrophic forgetting on scientific reasoning and code generation tasks.",
+    "claims_to_beat": "the matched non-CDG ablation baseline",
+    "on_what": "End-to-End Success Rate",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Llama-3 70B",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.01738",
+   "sysk": "aerotherm"
+  },
+  {
+   "m": "SparseX",
+   "s": "26.05",
+   "n": 26.05,
+   "sd": "26.1",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (minimal) MemTensor/SparseX",
+   "url": "MemTensor/SparseX",
+   "cov": "minimal",
+   "pushed": "2026-06-01T03:36:29Z",
+   "archived": false,
+   "stars": 4,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is the SciBench row for Qwen2.5-72B Instruct, and the 26.05 value appears in the SparseX (w/o hybrid) column for this benchmark with accuracy as the metric.",
+   "bq": "The downstream tasks cover a broad range of domains to verify applicability in collaborative reasoning systems, including MATH~\\cite{hendrycks2021math}, GSM-Hard~\\cite{gao2022pal}, and AQUA-RAT~\\cite{ling2017aqua} for mathematical reasoning; SciBench~\\cite{wang2024scibench} and GPQA~\\cite{rein2024gpqa} for scientific reasoning; MMLU-Pro~\\cite{wang2024mmluPro} for general knowledge understanding; and MedQA~\\cite{jin2021medqa} and MedMCQA~\\cite{pal2022medmcqa} for medical-domain evaluation.",
+   "sq": " & \\textbf{SciBench} & 25.05 & 26.05 & 26.05 & 27.25 & 26.85 & 27.45 \\\\",
+   "ev": [
+    {
+     "quote": "& \\textbf{SciBench} & 20.24 & 21.04 & 18.44 & 21.04 & 20.84 & 20.24 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& \\textbf{SciBench} & 25.05 & 26.05 & 26.05 & 27.25 & 26.85 & 27.45 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& \\textbf{SciBench} & 6.01 & 4.21 & 8.62 & 11.02 & 11.22 & 11.22 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "SparseX: Efficient Segment-Level KV Cache Sharing for Interleaved LLM Serving",
+   "arxiv": "2606.01751",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Quality comparison across models, tasks, and workflows in the multi-agent system scenario. 3pt 0.940.94 !",
+    "row_group": "Qwen2.5-72B Instruct",
+    "row_label": "",
+    "n_header_rows": 5,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(w/o hybrid)",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Task",
+      "header": "SparseX",
+      "direction": null,
+      "value": "SciBench"
+     },
+     {
+      "index": 2,
+      "group": "AutoGen",
+      "header": "AutoGen",
+      "direction": null,
+      "value": "25.05"
+     },
+     {
+      "index": 3,
+      "group": "AutoGen",
+      "header": "AutoGen",
+      "direction": null,
+      "value": "26.05"
+     },
+     {
+      "index": 4,
+      "group": "AutoGen",
+      "header": "AutoGen",
+      "direction": null,
+      "value": "26.05"
+     },
+     {
+      "index": 5,
+      "group": "MAD",
+      "header": "MAD",
+      "direction": null,
+      "value": "27.25"
+     },
+     {
+      "index": 6,
+      "group": "MAD",
+      "header": "MAD",
+      "direction": null,
+      "value": "26.85"
+     },
+     {
+      "index": 7,
+      "group": "MAD",
+      "header": "MAD",
+      "direction": null,
+      "value": "27.45"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Qwen2.5-72B Instruct",
+   "group_bad": null,
+   "axis": null,
+   "others": [
+    {
+     "header": "AutoGen",
+     "value": "25.05",
+     "group": "AutoGen",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "AutoGen",
+     "value": "26.05",
+     "group": "AutoGen",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "AutoGen",
+     "value": "26.05",
+     "group": "AutoGen",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MAD",
+     "value": "27.25",
+     "group": "MAD",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MAD",
+     "value": "26.85",
+     "group": "MAD",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MAD",
+     "value": "27.45",
+     "group": "MAD",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No header matches SciBench’s pass@1 metric; the row only shows the benchmark name in column 1 and model/workflow results like AutoGen and MAD in the remaining columns.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": null,
+    "on_what": null,
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "the paper does not say",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.01751",
+   "sysk": "sparsex"
+  },
+  {
+   "m": "AgentSPEX",
+   "s": "90.61%",
+   "n": 90.61,
+   "sd": "90.6",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "pass@1 accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) ScaleML/AgentSPEX",
+   "url": "ScaleML/AgentSPEX",
+   "cov": "full",
+   "pushed": "2026-07-22T16:36:37Z",
+   "archived": false,
+   "stars": 93,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the SciBench table row exactly: AgentSPEX (Ours) with GPT-5 in Science has score 90.61%. The metric in the table is simply Score, which for this benchmark row corresponds to the reported exact-match-style evaluation in the claim context.",
+   "bq": null,
+   "sq": "AgentSPEX (Ours) & GPT-5 & Science & \\textbf{90.61\\%} \\\\",
+   "ev": [
+    {
+     "quote": "\\multicolumn{4}{c}{\\textbf{SciBench}~\\citep{wang2024scibenchevaluatingcollegelevelscientific}} \\\\",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "AgentSPEX (Ours) & GPT-5 & Science & \\textbf{90.61\\%} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "AgentSPEX: An Agent SPecification and EXecution Language",
+   "arxiv": "2604.13346",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "\\item \\textbf{SciBench}~\\citep{wang2024scibenchevaluatingcollegelevelscientific} is a collegiate-level scientific problem-solving benchmark featuring open-ended, free-response questions from widely-used textbooks. We use the chemistry subsets: Atkins' Physical Chemistry ($N{=}101$), Chemistry by McMurry \\& Fay ($N{=}33$), Properties of Matter ($N{=}47$), and Quantum Chemistry ($N{=}32$), totaling 213 problems. Evaluation uses exact match against reference solutions.",
+   "fsq_bad": null,
+   "cpq": "\\item \\textbf{SciBench}~\\citep{wang2024scibenchevaluatingcollegelevelscientific} is a collegiate-level scientific problem-solving benchmark featuring open-ended, free-response questions from widely-used textbooks. We use the chemistry subsets: Atkins' Physical Chemistry ($N{=}101$), Chemistry by McMurry \\& Fay ($N{=}33$), Properties of Matter ($N{=}47$), and Quantum Chemistry ($N{=}32$), totaling 213 problems. Evaluation uses exact match against reference solutions.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Evaluation results on seven different benchmarks. SWE-Bench Verified results are reported as the average performance of Claude-Opus-4.5 and Claude-Opus-4.6. ^*Denotes use of high-reasoning effort.",
+    "row_group": "SciBench~",
+    "row_label": "AgentSPEX (Ours)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Agent",
+      "header": "Agent",
+      "direction": null,
+      "value": "AgentSPEX (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "GPT-5"
+     },
+     {
+      "index": 2,
+      "group": "Domain",
+      "header": "Domain",
+      "direction": null,
+      "value": "Science"
+     },
+     {
+      "index": 3,
+      "group": "Score",
+      "header": "Score",
+      "direction": null,
+      "value": "90.61\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "SciBench~",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-5",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.13346",
+   "sysk": "agentspex"
+  },
+  {
+   "m": "Ours (Direct-Distill); Ours (Logic-Distill); Ours (RST)",
+   "s": "29.21",
+   "n": 29.21,
+   "sd": "29.21",
+   "conv": false,
+   "mk": "not stated",
+   "mkname": "not stated",
+   "metric": "GPQA / SciBench / PhysR. / Avg.",
+   "sub": "fine_tuned",
+   "sub_why": "Distill and RST indicate adapted models, not plain frontier use",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted value 29.21 appears in the Ours (Direct-Distill) row under the PhysR. column for Llama-3.1-8B; the full row is 46.90 / 37.82 / 29.21 / 37.98. The extracted shorthand is consistent with this table entry.",
+   "bq": null,
+   "sq": "& \\textbf{46.90} & \\textbf{37.82} & 29.21 & \\textbf{37.98}",
+   "ev": [
+    {
+     "quote": "\\caption{Comparative results on public physics benchmarks between our constructed data and baselines}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "& \\textbf{GPQA} & \\textbf{SciBench} & \\textbf{PhysR.} & \\textbf{Avg.}\n& \\textbf{GPQA} & \\textbf{SciBench} & \\textbf{PhysR.} & \\textbf{Avg.}\n& \\textbf{GPQA} & \\textbf{SciBench} & \\textbf{PhysR.} & \\textbf{Avg.} \\\\",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{Ours (Direct-Distill)}\n& 80k\n& \\textbf{46.90} & \\textbf{37.82} & 29.21 & \\textbf{37.98}\n& 37.98 & \\underline{48.70} & 22.18 & 36.29\n& 51.55 & 50.77 & 30.50 & 44.27 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "{\\textbf{Ours (Logic-Distill)}}\n& \\textbf{40k}\n& 39.53 & \\underline{35.75} & \\textbf{30.13} & \\underline{35.14}\n& \\underline{43.02} & \\textbf{49.22} & \\textbf{42.88} & \\textbf{45.04}\n& 53.49 & \\underline{53.71} & \\textbf{53.05} & \\textbf{53.42} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "{\\textbf{Ours (RST)}}\n& 80k\n& 40.70 & 27.46 & 24.77 & 30.98\n& \\textbf{47.67} & 38.86 & \\underline{37.71} & \\underline{41.41}\n& \\textbf{60.46} & \\textbf{55.95} & \\underline{40.36} & \\underline{52.26} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Scientific Logicality Enriched Methodology for LLM Reasoning: A Practice in Phys",
+   "arxiv": "2605.17104",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparative results on public physics benchmarks between our constructed data and baselines !",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Backbone",
+      "header": "(lr)1-1(lr)3-6(lr)7-10(lr)11-14 SFT Dataset",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Data",
+      "header": "2*Data",
+      "direction": null,
+      "value": "46.90"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": "GPQA",
+      "direction": null,
+      "value": "37.82"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": "SciBench",
+      "direction": null,
+      "value": "29.21"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": "PhysR.",
+      "direction": null,
+      "value": "37.98"
+     }
+    ]
+   },
+   "col": "SciBench",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "2*Data",
+     "value": "46.90",
+     "group": "2*Data",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "GPQA",
+     "value": "37.82",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SciBench",
+     "value": "29.21",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "PhysR.",
+     "value": "37.98",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"SciBench\" exactly matches the benchmark, and its metric is accuracy.",
+   "disagree": null,
+   "col_fixed": true,
+   "variant": null,
+   "row_kind": null,
+   "was": "46.90",
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "all baselines",
+    "on_what": "scientific logicality metrics on the SciBench, GPQA, and PhysR datasets",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "Our method outperforms all baselines in terms of scientific logicality metrics on the SciBench, GPQA, and PhysR datasets.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Llama-3.1-8B; Qwen2.5-7B-Instruct; DeepSeek-R1-Distill-Qwen-7B",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.17104",
+   "sysk": "oursdirectdistillourslogicdistilloursrst"
+  },
+  {
+   "m": "Qwen2.5-1.5B-Instruct trained with GRPO",
+   "s": "0.631",
+   "n": 63.1,
+   "sd": "63.1",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Test accuracy",
+   "sub": "fine_tuned",
+   "sub_why": "Trained with GRPO; paper says models were trained in this setting",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted table is explicitly under the subsection \"Curriculum on Olm",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quoted table is explicitly under the subsection \"Curriculum on Olmo-2-7B-Instruct\" and reports test accuracy on NL and NL-AAVE for different training strategies on Olmo-2-7B-Instruct. The claimed method \"Qwen2.5-1.5B-Instruct trained with GRPO\" does not appear here; the number 0.631 belongs to the Graph+NL training row for Olmo-2-7B-Instruct, not to a Qwen model or GRPO. Also, this is not SciBench; it is a curriculum/generalization table in a different section of the paper.",
+   "bq": "Specifically, we focus on hard math questions from levels 4 and 5 from MATH \\citep{hendrycks2021measuring} and physics questions from SciBench \\citep{wang2024scibench}.",
+   "sq": "\\begin{tabular}{>{\\raggedright\\arraybackslash}p{6cm}cc}\n    \\toprule\n    \\textbf{Train Setting} & \\textbf{Test Acc. (NL)} & \\textbf{Test Acc. (NL-AAVE)} \\\\\n    \\midrule\n    Graph (40 steps) + NL (40 steps) & \\textbf{0.631} & \\textbf{0.569}$^*$  \\\\\n    NL only (80 steps) & 0.613 & 0.431 \\\\\n    \\bottomrule\n\\end{tabular}",
+   "ev": [],
+   "paper": "Can Large Language Models Generalize Procedures Across Representations?",
+   "arxiv": "2602.03542",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For physics, we also use 200 instances for testing and leave 227 instances for training.",
+   "fsq_bad": null,
+   "cpq": "Specifically, we focus on hard math questions from levels 4 and 5 from MATH \\citep{hendrycks2021measuring} and physics questions from SciBench \\citep{wang2024scibench}.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Test accuracy on NL and NL-AAVE datasets for different training strategies on Olmo-2-7B-Instruct. Best results are in bold. Results with ^* are statistically significant improvement over 80-step NL by McNemar’s tests . Our method outperfor",
+    "row_group": null,
+    "row_label": "tabular>p6cmcc Train Setting",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Train Setting",
+      "header": "Train Setting",
+      "direction": null,
+      "value": "tabular>p6cmcc Train Setting"
+     },
+     {
+      "index": 1,
+      "group": "Test Acc. (NL)",
+      "header": "Test Acc. (NL)",
+      "direction": null,
+      "value": "Test Acc. (NL)"
+     },
+     {
+      "index": 2,
+      "group": "Test Acc. (NL-AAVE)",
+      "header": "Test Acc. (NL-AAVE)",
+      "direction": null,
+      "value": "Test Acc. (NL-AAVE) Graph (40 steps) + NL (40 steps)"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.631"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.569^* NL only (80 steps)"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.613"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.431 tabular"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Train Setting",
+     "score": "80"
+    },
+    {
+     "metric": "Test Acc. (NL)",
+     "score": "0.613"
+    },
+    {
+     "metric": "Test Acc. (NL-AAVE)",
+     "score": "0.431"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-1.5B-Instruct",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.03542",
+   "sysk": "qwen2515binstructtrainedwithgrpo"
+  },
+  {
+   "m": "MATRIX-PT (Ours)",
+   "s": "10.26",
+   "n": 10.26,
+   "sd": "10.3",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is a table entry for MATRIX-PT (Ours). In the table, the third value under the text-only SciBench column is 10.26, and SciBench is explicitly the benchmark named in the claim. The surrounding caption confirms SciBench is text-only by design, matching the metric/score shown.",
+   "bq": null,
+   "sq": "\\textbf{MATRIX-PT (Ours)} & \\textbf{79.37} & \\textbf{71.8} & \\textbf{10.26}\n& \\textbf{79.49} & \\textbf{10.44} \\\\",
+   "ev": [
+    {
+     "quote": "\\textbf{Model}\n& \\textbf{ScienceQA-T}\n& \\textbf{PubMedQA-T}\n& \\textbf{SciBench}\n& \\textbf{ScienceQA}\n& \\textbf{SciBench} \\\\",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{MATRIX-PT (Ours)} & \\textbf{79.37} & \\textbf{71.8} & \\textbf{10.26}\n& \\textbf{79.49} & \\textbf{10.44} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "To assess whether improvements induced by multimodal post-training extend beyond the MATRIX benchmark, we evaluate the post-trained model on a set of established scientific reasoning benchmarks spanning different domains and task formats: ScienceQA~\\cite{saikh2022scienceqa}, PubMedQA~\\cite{jin2019pubmedqa}, and SciBench~\\cite{wang2023scibench}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "MATRIX: A Multimodal Benchmark and Post-Training Framework for Materials Science",
+   "arxiv": "2602.00376",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance on scientific benchmarks under text-only and text+vision evaluation. Text-only results for ScienceQA~ and PubMedQA~ exclude vision-dependent questions, while text+vision results are reported using the full benchmarks. SciBench~wang202",
+    "row_group": null,
+    "row_label": "MATRIX-PT (Ours)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-4 (lr)5-6 Model",
+      "direction": null,
+      "value": "MATRIX-PT (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "Text-only Evaluation",
+      "header": "ScienceQA-T",
+      "direction": null,
+      "value": "79.37"
+     },
+     {
+      "index": 2,
+      "group": "Text-only Evaluation",
+      "header": "PubMedQA-T",
+      "direction": null,
+      "value": "71.8"
+     },
+     {
+      "index": 3,
+      "group": "Text-only Evaluation",
+      "header": "SciBench",
+      "direction": null,
+      "value": "10.26"
+     },
+     {
+      "index": 4,
+      "group": "Text + Vision Evaluation",
+      "header": "ScienceQA",
+      "direction": null,
+      "value": "79.49"
+     },
+     {
+      "index": 5,
+      "group": "Text + Vision Evaluation",
+      "header": "SciBench",
+      "direction": null,
+      "value": "10.44"
+     }
+    ]
+   },
+   "col": "SciBench",
+   "col_dir": null,
+   "group": "Text-only Evaluation & 2cText + Vision Evaluation",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "ScienceQA-T",
+     "value": "79.37",
+     "group": "Text-only Evaluation",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "PubMedQA-T",
+     "value": "71.8",
+     "group": "Text-only Evaluation",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SciBench",
+     "value": "10.26",
+     "group": "Text-only Evaluation",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ScienceQA",
+     "value": "79.49",
+     "group": "Text + Vision Evaluation",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SciBench",
+     "value": "10.44",
+     "group": "Text + Vision Evaluation",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The SciBench benchmark’s metric is accuracy, and the row’s SciBench column reports that score for SciBench.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.00376",
+   "sysk": "matrixptours"
+  },
+  {
+   "m": "LLaDA2.0-flash",
+   "s": "4.13",
+   "n": 4.13,
+   "sd": "4.13",
+   "conv": false,
+   "mk": "unspecified",
+   "mkname": null,
+   "metric": null,
+   "sub": "fine_tuned",
+   "sub_why": "instruction-tuned variant, indicating adapted weights for deployment",
+   "mnote": {
+    "kind": "unknown",
+    "label": "metric not recorded",
+    "why": "no metric was recorded for this row, so it cannot be placed on or off accuracy -- it is shown apart from the ranked rows"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is a table row for SciBench, and the last column corresponds to LLaDA2.0-flash with score 4.13.",
+   "bq": null,
+   "sq": "SciBench & 4.54 & 4.14 & 5.13 & 4.13 \\\\",
+   "ev": [
+    {
+     "quote": "\\item \\textbf{Knowledge}: MMLU \\citep{hendrycks2020mmlu}, MMLU-Pro \\citep{wang2024mmlupro}, GPQA-Diamond \\citep{rein2024gpqa}, ARC \\citep{clark2018think}, CMMLU \\citep{li2023cmmlu} C-Eval \\citep{huang2023ceval}, GAOKAO-Bench \\citep{zhang2023evaluating}, SciBench \\citep{wang2023scibench}, PHYBench \\citep{qiu2025phybench}, TriviaQA \\citep{joshi2017triviaqa}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{Benchmark Performance of LLaDA2.0-flash}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "SciBench & 4.54 & 4.14 & 5.13 & 4.13 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "LLaDA2.0: Scaling Up Diffusion Language Models to 100B",
+   "arxiv": "2512.15745",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Benchmark Performance of LLaDA2.0-flash % 由于表头较长，建议取消下面两行注释以缩放表格适应页面宽度 !%",
+    "row_group": "Knowledge",
+    "row_label": "SciBench",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Benchmark",
+      "header": "Benchmark",
+      "direction": null,
+      "value": "SciBench"
+     },
+     {
+      "index": 1,
+      "group": "Qwen3-30B-A3B-Instruct-2507",
+      "header": "Qwen3-30B-A3B-Instruct-2507",
+      "direction": null,
+      "value": "4.54"
+     },
+     {
+      "index": 2,
+      "group": "Ling-flash-2.0",
+      "header": "Ling-flash-2.0",
+      "direction": null,
+      "value": "4.14"
+     },
+     {
+      "index": 3,
+      "group": "LLaDA2.0-flash-preview",
+      "header": "LLaDA2.0-flash-preview",
+      "direction": null,
+      "value": "5.13"
+     },
+     {
+      "index": 4,
+      "group": "LLaDA2.0-flash",
+      "header": "LLaDA2.0-flash",
+      "direction": null,
+      "value": "4.13"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Knowledge",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "Qwen3-30B-A3B-Instruct-2507",
+     "value": "4.54",
+     "group": "Qwen3-30B-A3B-Instruct-2507",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Ling-flash-2.0",
+     "value": "4.14",
+     "group": "Ling-flash-2.0",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "LLaDA2.0-flash-preview",
+     "value": "5.13",
+     "group": "LLaDA2.0-flash-preview",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "LLaDA2.0-flash",
+     "value": "4.13",
+     "group": "LLaDA2.0-flash",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Qwen3-30B-A3B-Instruct-2507",
+     "value": "4.54",
+     "group": "Qwen3-30B-A3B-Instruct-2507"
+    },
+    {
+     "header": "Ling-flash-2.0",
+     "value": "4.14",
+     "group": "Ling-flash-2.0"
+    },
+    {
+     "header": "LLaDA2.0-flash-preview",
+     "value": "5.13",
+     "group": "LLaDA2.0-flash-preview"
+    },
+    {
+     "header": "LLaDA2.0-flash",
+     "value": "4.13",
+     "group": "LLaDA2.0-flash"
+    }
+   ],
+   "align_why": "No column is labeled accuracy or an equivalent of SciBench’s metric; all reported values are paper-specific scores for the listed models.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "all comparable models",
+    "on_what": "13 benchmarks including MMLU-Pro, GPQA, GSM8K, DART-Math, HumanEval+, MBPP+ and XSum",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "LLaDA2.0-flash establishes new SOTA on 13 benchmarks including MMLU-Pro, GPQA, GSM8K, DART-Math, HumanEval+, MBPP+ and XSum, outperforming all comparable models.",
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Qwen3-30B-A3B-Instruct-2507",
+     "score": "4.54"
+    },
+    {
+     "metric": "Ling-flash-2.0",
+     "score": "4.14"
+    },
+    {
+     "metric": "LLaDA2.0-flash-preview",
+     "score": "5.13"
+    },
+    {
+     "metric": "LLaDA2.0-flash",
+     "score": "4.13"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.15745",
+   "sysk": "llada20"
+  },
+  {
+   "m": "CoMAS",
+   "s": "34.67%",
+   "n": 34.67,
+   "sd": "34.7",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) xxyQwQ/CoMAS",
+   "url": "xxyQwQ/CoMAS",
+   "cov": "full",
+   "pushed": "2026-01-26T14:32:31Z",
+   "archived": false,
+   "stars": 53,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted text explicitly states that under the Vanilla setup, CoMAS on SciBench is 34.67%. This matches the claimed method, benchmark, and score.",
+   "bq": "Under the Vanilla setup, CoMAS yields the best results on GSM8K (85.40\\%), HumanEval (70.73\\%), SciBench (34.67\\%), and MMLU (62.40\\%), while being close to the best on the remaining datasets.",
+   "sq": "Under the Vanilla setup, CoMAS yields the best results on GSM8K (85.40\\%), HumanEval (70.73\\%), SciBench (34.67\\%), and MMLU (62.40\\%), while being close to the best on the remaining datasets.",
+   "ev": [],
+   "paper": "CoMAS: Co-Evolving Multi-Agent Systems via Interaction Rewards",
+   "arxiv": "2510.08529",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For evaluation efficiency, we randomly retain 500 samples if the benchmark contains more than 500 tasks.",
+   "fsq_bad": null,
+   "cpq": "For evaluation efficiency, we randomly retain 500 samples if the benchmark contains more than 500 tasks.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-3B-Instruct",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.08529",
+   "sysk": "comas"
+  },
+  {
+   "m": "RGR-GRPO",
+   "s": "55.8",
+   "n": 55.8,
+   "sd": "55.8",
+   "conv": false,
+   "mk": "score",
+   "mkname": "score",
+   "metric": "Average Score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Average Score",
+    "why": "this row reports Average Score; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) volcengine/verl",
+   "url": "volcengine/verl",
+   "cov": "partial",
+   "pushed": "2026-07-23T03:09:02Z",
+   "archived": false,
+   "stars": 22617,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is RGR-GRPO on the Qwen2.5-7B section, and the final AVG. value is 55.8. This matches the claimed method, backbone, and metric.",
+   "bq": "Pass@\\textit{k} performance (\\%) of Qwen2.5-7B across physics, chemistry, and math subjects in Sci-Bench.",
+   "sq": "\\rowcolor{cellHighlight} \nRGR-GRPO$^{\\ddagger}$ (Ours)                  & \\textbf{75.2} & \\textbf{66.8} & \\textbf{67.9} & \\underline{86.3} & \\underline{45.4} & \\textbf{48.8} & \\textbf{43.7} & \\textbf{74.3} & \\textbf{56.7} & \\textbf{38.9} & \\textbf{36.7} & \\textbf{28.9} & \\textbf{55.8} \\\\",
+   "ev": [],
+   "paper": "Reward and Guidance through Rubrics: Promoting Exploration to Improve Multi-Doma",
+   "arxiv": "2511.12344",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance (\\%) on subject-specific and general-domain benchmarks. On-policy and hybrid off-policy RL methods are denoted by ^ and ^, respectively. The best result for each metric is in bold, and the second best is underlined.",
+    "row_group": "Qwen2.5-7B",
+    "row_label": "RGR-GRPO^ (Ours)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)2-4 (lr)5-6 (lr)7-8 (lr)9-13",
+      "direction": null,
+      "value": "RGR-GRPO^ (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "Math",
+      "header": "MATH",
+      "direction": null,
+      "value": "75.2"
+     },
+     {
+      "index": 2,
+      "group": "Math",
+      "header": "MATH500",
+      "direction": null,
+      "value": "66.8"
+     },
+     {
+      "index": 3,
+      "group": "Math",
+      "header": "SMath",
+      "direction": null,
+      "value": "67.9"
+     },
+     {
+      "index": 4,
+      "group": "Physics",
+      "header": "PIQA",
+      "direction": null,
+      "value": "86.3"
+     },
+     {
+      "index": 5,
+      "group": "Physics",
+      "header": "SPhys",
+      "direction": null,
+      "value": "45.4"
+     },
+     {
+      "index": 6,
+      "group": "Chemistry",
+      "header": "Chem",
+      "direction": null,
+      "value": "48.8"
+     },
+     {
+      "index": 7,
+      "group": "Chemistry",
+      "header": "SChem",
+      "direction": null,
+      "value": "43.7"
+     },
+     {
+      "index": 8,
+      "group": "General",
+      "header": "MMLU",
+      "direction": null,
+      "value": "74.3"
+     },
+     {
+      "index": 9,
+      "group": "General",
+      "header": "MMLU^+",
+      "direction": null,
+      "value": "56.7"
+     },
+     {
+      "index": 10,
+      "group": "General",
+      "header": "GPQA^*",
+      "direction": null,
+      "value": "38.9"
+     },
+     {
+      "index": 11,
+      "group": "General",
+      "header": "GPQA",
+      "direction": null,
+      "value": "36.7"
+     },
+     {
+      "index": 12,
+      "group": "General",
+      "header": "OLY",
+      "direction": null,
+      "value": "28.9"
+     },
+     {
+      "index": 13,
+      "group": "2*AVG.",
+      "header": "2*AVG.",
+      "direction": null,
+      "value": "55.8"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Qwen2.5-7B",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-7B-Base",
+   "year": 2025,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.12344",
+   "sysk": "rgrgrpo"
+  },
+  {
+   "m": "Ring-mini-linear-2.0 and Ring-flash-linear-2.0",
+   "s": "5.46",
+   "n": 5.46,
+   "sd": "5.46",
+   "conv": false,
+   "mk": "not stated",
+   "mkname": "not stated",
+   "metric": "not stated",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "not stated",
+    "why": "this row reports not stated; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table explicitly lists the SciBench row, and the first numeric entry under the Ring-mini-linear-2.0 / Ring-flash-linear-2.0 comparison corresponds to 5.46. The claimed method names are real systems and the score matches the SciBench benchmark entry.",
+   "bq": null,
+   "sq": "& SciBench & 5.46 & 4.74 & 4.39 & 4.43 \\\\",
+   "ev": [
+    {
+     "quote": "& SciBench & 5.46 & 4.74 & 4.39 & 4.43 \\\\",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Specifically, Ring-mini-linear-2.0 is compared against Ring-mini-2.0~\\footnote{https://huggingface.co/inclusionAI/Ring-mini-2.0}, \nQwen3-8B-thinking~\\citep{yang2025qwen3}, and GPT-OSS-20B-Medium~\\citep{agarwal2025gpt}.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\item \\textbf{General Reasoning}: GPQA-Diamond~\\citep{rein2024gpqa}, SciBench~\\citep{wang2023scibench}, DROP~\\citep{dua2019drop}, MuSR~\\citep{sprague2023musr}, Multi-LogiEval~\\citep{patel2024multi}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& SciBench & 5.13 & 5.18 & 4.34 & 4.11 & 4.93 & 4.11 & 4.68 \\\\",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "For Ring-flash-linear-2.0, the comparison includes Ring-Flash-2.0~\\footnote{https://huggingface.co/inclusionAI/Ring-flash-2.0}, \nQwen3-32B-Thinking~\\citep{yang2025qwen3}, Gemini-2.5-Flash~\\citep{comanici2025gemini}, GPT-OSS-120B-Medium~\\citep{agarwal2025gpt}, Seed-OSS-36B-Instruct~\\footnote{https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct}, and Qwen3-Next-80BA3B-Thinking~\\footnote{https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Thinking}.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Every Attention Matters: An Efficient Hybrid Architecture for Long-Context Reaso",
+   "arxiv": "2510.19338",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance of Ring-flash-mini-2.0 versus counterparts on various reasoning benchmarks. 1.6pt",
+    "row_group": "General Reasoning",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2* Benchmark",
+      "header": "2* Benchmark",
+      "direction": null,
+      "value": "SciBench"
+     },
+     {
+      "index": 2,
+      "group": "Ring-Mini-",
+      "header": "Linear-2.0",
+      "direction": null,
+      "value": "5.46"
+     },
+     {
+      "index": 3,
+      "group": "Ring-Mini-",
+      "header": "2.0",
+      "direction": null,
+      "value": "4.74"
+     },
+     {
+      "index": 4,
+      "group": "Qwen3-8B-",
+      "header": "Thinking",
+      "direction": null,
+      "value": "4.39"
+     },
+     {
+      "index": 5,
+      "group": "GPT-OSS-",
+      "header": "20B-Medium",
+      "direction": null,
+      "value": "4.43"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "General Reasoning",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "Linear-2.0",
+     "value": "5.46",
+     "group": "Ring-Mini-",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "2.0",
+     "value": "4.74",
+     "group": "Ring-Mini-",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Thinking",
+     "value": "4.39",
+     "group": "Qwen3-8B-",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "20B-Medium",
+     "value": "4.43",
+     "group": "GPT-OSS-",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Linear-2.0",
+     "value": "5.46",
+     "group": "Ring-Mini-"
+    },
+    {
+     "header": "2.0",
+     "value": "4.74",
+     "group": "Ring-Mini-"
+    },
+    {
+     "header": "Thinking",
+     "value": "4.39",
+     "group": "Qwen3-8B-"
+    },
+    {
+     "header": "20B-Medium",
+     "value": "4.43",
+     "group": "GPT-OSS-"
+    }
+   ],
+   "align_why": "None of the headers matches SciBench’s accuracy metric; the visible columns are model names/scores, not an accuracy column.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Compared to a 32 billion parameter dense model, this series reduces inference cost to 1/10, and compared to the original Ring series, the cost is also reduced by over 50%.",
+    "claims_to_beat": "a 32 billion parameter dense model; the original Ring series",
+    "on_what": "inference cost",
+    "why_different_measure": "a cheaper proxy",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.19338",
+   "sysk": "ring"
+  },
+  {
+   "m": "<shortname>",
+   "s": "41.3",
+   "n": 41.3,
+   "sd": "41.3",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — named only `Ours`",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The evidence quote is from the SciBench table and the last entry in the Ours row under the Overall column is 41.3. This matches the claimed method and metric (Accuracy).",
+   "bq": "Dotted arrows connect ReST-MCTS (60 h) to \\shortname{} (72 h), showing the direction of improvement. \\shortname{} achieves higher accuracy on both benchmarks at slightly higher compute.",
+   "sq": "\\hspace{0.5em} \\textbf{\\shortname{}} (Ours) & 44.8 & 71.5 & \\textbf{35.9} & 36.8 & 45.8 & 33.6 & 25.9 & 10.4 & 78.4 & 27.8 & 41.3 \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Training compute vs. accuracy on Math and SciBench. Dotted arrows connect ReST-MCTS (60 h) to \\shortname{} (72 h), showing the direction of improvement. \\shortname{} achieves higher accuracy on both benchmarks at slightly higher compute.}",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Adversarial Training for Process Reward Models",
+   "arxiv": "2511.22888",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison APRM with baselines on SciBench. Domains: atk=Atkins, cal=Calculus, cmc=ChemMC, cls=Classical, dif=Differential Eq., fun=Fundamentals, mat=Matter, qua=Quantum, sta=Statistics, the=Thermodynamics. !",
+    "row_group": "Solver: Gemma-3-12B-IT",
+    "row_label": "(Ours)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "(Ours)"
+     },
+     {
+      "index": 1,
+      "group": "atk",
+      "header": "atk",
+      "direction": null,
+      "value": "44.8"
+     },
+     {
+      "index": 2,
+      "group": "cal",
+      "header": "cal",
+      "direction": null,
+      "value": "71.5"
+     },
+     {
+      "index": 3,
+      "group": "cmc",
+      "header": "cmc",
+      "direction": null,
+      "value": "35.9"
+     },
+     {
+      "index": 4,
+      "group": "cls",
+      "header": "cls",
+      "direction": null,
+      "value": "36.8"
+     },
+     {
+      "index": 5,
+      "group": "dif",
+      "header": "dif",
+      "direction": null,
+      "value": "45.8"
+     },
+     {
+      "index": 6,
+      "group": "fun",
+      "header": "fun",
+      "direction": null,
+      "value": "33.6"
+     },
+     {
+      "index": 7,
+      "group": "mat",
+      "header": "mat",
+      "direction": null,
+      "value": "25.9"
+     },
+     {
+      "index": 8,
+      "group": "qua",
+      "header": "qua",
+      "direction": null,
+      "value": "10.4"
+     },
+     {
+      "index": 9,
+      "group": "sta",
+      "header": "sta",
+      "direction": null,
+      "value": "78.4"
+     },
+     {
+      "index": 10,
+      "group": "the",
+      "header": "the",
+      "direction": null,
+      "value": "27.8"
+     },
+     {
+      "index": 11,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "41.3"
+     }
+    ]
+   },
+   "col": "Overall",
+   "col_dir": null,
+   "group": "Solver: Gemma-3-12B-IT",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "atk",
+     "value": "44.8",
+     "group": "atk",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "cal",
+     "value": "71.5",
+     "group": "cal",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "cmc",
+     "value": "35.9",
+     "group": "cmc",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "cls",
+     "value": "36.8",
+     "group": "cls",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "dif",
+     "value": "45.8",
+     "group": "dif",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "fun",
+     "value": "33.6",
+     "group": "fun",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "mat",
+     "value": "25.9",
+     "group": "mat",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "qua",
+     "value": "10.4",
+     "group": "qua",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "sta",
+     "value": "78.4",
+     "group": "sta",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "the",
+     "value": "27.8",
+     "group": "the",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Overall",
+     "value": "41.3",
+     "group": "Overall",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"Overall\" is the only column that matches SciBench's accuracy metric as the aggregate benchmark score.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "atk",
+     "score": "44.8"
+    },
+    {
+     "metric": "cal",
+     "score": "71.5"
+    },
+    {
+     "metric": "cmc",
+     "score": "35.9"
+    },
+    {
+     "metric": "cls",
+     "score": "36.8"
+    },
+    {
+     "metric": "dif",
+     "score": "45.8"
+    },
+    {
+     "metric": "fun",
+     "score": "33.6"
+    },
+    {
+     "metric": "mat",
+     "score": "25.9"
+    },
+    {
+     "metric": "qua",
+     "score": "10.4"
+    },
+    {
+     "metric": "sta",
+     "score": "78.4"
+    },
+    {
+     "metric": "the",
+     "score": "27.8"
+    },
+    {
+     "metric": "Overall",
+     "score": "41.3"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Gemma-3-12B",
+   "year": 2025,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.22888",
+   "sysk": "shortname"
+  },
+  {
+   "m": "RefTool",
+   "s": "13.0%",
+   "n": 13.0,
+   "sd": "13.0",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The quoted text is a narrative statement about an average margin of 13",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) xxxiaol/RefTool",
+   "url": "xxxiaol/RefTool",
+   "cov": "mostly",
+   "pushed": "2026-02-28T20:44:19Z",
+   "archived": false,
+   "stars": 5,
+   "official": null,
+   "attr": "not_a_score",
+   "anote": "The quoted text is a narrative statement about an average margin of 13.0% in performance, not a table row assigning an accuracy score to RefTool on SciBench. The surrounding context indicates this is an overall improvement over tool creation methods, not a benchmark-specific result cell.",
+   "bq": "(3) \\textbf{Chemistry}: SciBench-chemistry~\\citep{wangscibench}, focusing on three sub-datasets (\\texttt{chemmc}, \\texttt{quan}, and \\texttt{matter}) related to physical and quantum chemistry.",
+   "sq": "Notably, \\textsc{RefTool} surpasses all tool creation methods by an average margin of \\(13.0\\%\\), highlighting the advantage of references in tool creation.",
+   "ev": [],
+   "paper": "RefTool: Reference-Guided Tool Creation for Knowledge-Intensive Reasoning",
+   "arxiv": "2505.21413",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "(3) \\textbf{Chemistry}: SciBench-chemistry~\\citep{wangscibench}, focusing on three sub-datasets (\\texttt{chemmc}, \\texttt{quan}, and \\texttt{matter}) related to physical and quantum chemistry.\\footnote{We omit the other sub-dataset \\texttt{atkins} because its question source overlaps with our reference material.}",
+   "fsq_bad": null,
+   "cpq": "(3) \\textbf{Chemistry}: SciBench-chemistry~\\citep{wangscibench}, focusing on three sub-datasets (\\texttt{chemmc}, \\texttt{quan}, and \\texttt{matter}) related to physical and quantum chemistry.\\footnote{We omit the other sub-dataset \\texttt{atkins} because its question source overlaps with our reference material.}",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Llama-3.1-70B; Gemini-1.5-Pro; GPT-4; GPT-4o",
+   "year": 2025,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.21413",
+   "sysk": "reftool"
+  },
+  {
+   "m": "X-MAS-Design",
+   "s": "66.06",
+   "n": 66.06,
+   "sd": "66.1",
+   "conv": true,
+   "mk": "score",
+   "mkname": "score",
+   "metric": "Average",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Average",
+    "why": "this row reports Average; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 4,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) MASWorks/X-MAS",
+   "url": "MASWorks/X-MAS",
+   "cov": "mostly",
+   "pushed": "2025-05-30T22:15:24Z",
+   "archived": false,
+   "stars": 34,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is explicitly for X-MAS-Design under the X-MAS-Proto block, and the surrounding text says the table reports SciBench among the evaluated datasets. The 66.06 value is the Average in that row, matching the claim.",
+   "bq": "We test MAS on a \\textit{held-out} test splits of MATH-500, MBPP, SciBench, PubMedQA, and FinanceBench, covering the examined 5 domains.",
+   "sq": "\\rowcolor{blue!8} \\multirow{-5}{*}{\\cellcolor{white}X-MAS-Proto} & \\textbf{X-MAS-Design} & \\textbf{88.40} & \\textbf{77.51} & \\textbf{41.20} & \\textbf{51.20} & 72.00 & \\textbf{66.06}\\\\",
+   "ev": [
+    {
+     "quote": "We test MAS on a \\textit{held-out} test splits of MATH-500, MBPP, SciBench, PubMedQA, and FinanceBench, covering the examined 5 domains.",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "science~\\cite{rein2023gpqa,wangscibench,sun2024scieval,feng2024sciknoweval}",
+     "roles": [
+      "names_benchmark",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "X-MAS: Towards Building Multi-Agent Systems with Heterogeneous LLMs",
+   "arxiv": "2505.16997",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We test MAS on a \\textit{held-out} test splits of MATH-500, MBPP, SciBench, PubMedQA, and FinanceBench, covering the examined 5 domains.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Transitioning from homogeneous to heterogeneous LLM-driven MAS (X-MAS-Design). There are four considered MAS methods and four candidate models. X-MAS-Design consistently achieves top performances across 5 domains (3 are relatively out-of-domain for candidate LLMs).",
+    "row_group": null,
+    "row_label": "-5* X-MAS-Proto",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "MAS Method",
+      "header": "MAS Method",
+      "direction": null,
+      "value": "-5* X-MAS-Proto"
+     },
+     {
+      "index": 1,
+      "group": "LLM",
+      "header": "LLM",
+      "direction": null,
+      "value": "X-MAS-Design"
+     },
+     {
+      "index": 2,
+      "group": "Math",
+      "header": "Math",
+      "direction": null,
+      "value": "88.40"
+     },
+     {
+      "index": 3,
+      "group": "Coding",
+      "header": "Coding",
+      "direction": null,
+      "value": "77.51"
+     },
+     {
+      "index": 4,
+      "group": "Science",
+      "header": "Science",
+      "direction": null,
+      "value": "41.20"
+     },
+     {
+      "index": 5,
+      "group": "Medicine",
+      "header": "Medicine",
+      "direction": null,
+      "value": "51.20"
+     },
+     {
+      "index": 6,
+      "group": "Finance",
+      "header": "Finance",
+      "direction": null,
+      "value": "72.00"
+     },
+     {
+      "index": 7,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "66.06"
+     }
+    ]
+   },
+   "col": "Science",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "Math",
+     "value": "88.40",
+     "group": "Math",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Coding",
+     "value": "77.51",
+     "group": "Coding",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Science",
+     "value": "41.20",
+     "group": "Science",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Medicine",
+     "value": "51.20",
+     "group": "Medicine",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Finance",
+     "value": "72.00",
+     "group": "Finance",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Average",
+     "value": "66.06",
+     "group": "Average",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column is the benchmark's own accuracy metric; the row only reports domain scores like Math, Coding, Science, Medicine, Finance, and Average.",
+   "disagree": {
+    "extracted": "66.06",
+    "column_value": "41.20",
+    "column_header": "Science"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Specifically, in a chatbot-only MAS scenario, the heterogeneous configuration yields up to 8.4\\% performance improvement on the MATH dataset.",
+    "claims_to_beat": "the homogeneous configuration",
+    "on_what": "performance improvement on the MATH dataset",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Math",
+     "score": "88.40"
+    },
+    {
+     "metric": "Coding",
+     "score": "77.51"
+    },
+    {
+     "metric": "Science",
+     "score": "41.20"
+    },
+    {
+     "metric": "Medicine",
+     "score": "51.20"
+    },
+    {
+     "metric": "Finance",
+     "score": "72.00"
+    },
+    {
+     "metric": "Average",
+     "score": "66.06"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen-2.5-32B-Instruct, Qwen-2.5-Coder-32B-Instruct, Qwen-2.5-Math-7B-Instruct, and Mistral-Small-3.1-24B-Instruct-2503",
+   "year": 2025,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.16997",
+   "sysk": "xmasdesign"
+  },
+  {
+   "m": "MAS-GPT",
+   "s": "24.21",
+   "n": 24.21,
+   "sd": "24.21",
+   "conv": false,
+   "mk": "unspecified",
+   "mkname": null,
+   "metric": null,
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "mas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) rui-ye/MAS-GPT",
+   "url": "rui-ye/MAS-GPT",
+   "cov": "full",
+   "pushed": "2025-06-26T08:58:33Z",
+   "archived": false,
+   "stars": 81,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is the MAS-GPT (Ours) row in the table. The extracted 24.21 is the value under the SciBench column for that same row, and the table caption/context confirms the benchmark is SciBench using Llama-3-70B-Instruct.",
+   "bq": null,
+   "sq": "\\textbf{MAS-GPT (Ours)} & 68.65 & 93.39 & 62.40 & 80.25 & 78.88 & 78.38 & 37.62 & 24.21 & \\textbf{65.47}\\\\",
+   "ev": [
+    {
+     "quote": "Method & {MATH} & {GSM8K} & {GSM-H} & {H-Eval$^*$} & {H-Eval+$^*$} & {MMLU} & {GPQA$^*$} & {SciBench$^*$} & {Avg.} \\\\",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{MAS-GPT (Ours)} & 68.65 & 93.39 & 62.40 & 80.25 & 78.88 & 78.38 & 37.62 & 24.21 & \\textbf{65.47}\\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "These include MATH~\\cite{hendrycksmath2021}, GSM8K~\\cite{cobbe2021gsm8k}, and GSM-Hard~\\cite{gsm-hard} for math domains; HumanEval~\\cite{humaneval} and HumanEval+~\\cite{evalplus} for coding tasks; MMLU~\\cite{mmlu} for general QA tasks; GPQA~\\cite{rein2023gpqa} and SciBench~\\cite{wangscibench} for science topics.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "MAS-GPT: Training LLMs to Build LLM-based Multi-Agent Systems",
+   "arxiv": "2503.03686",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparing MAS-GPT with 10 baselines across 8 benchmarks using Llama-3-70B-Instruct, MAS-GPT performs the best on average, verifying its generality in handling diverse queries. Benchmarks with ^* are out-of-domain for MAS-GPT. 5pt center",
+    "row_group": null,
+    "row_label": "MAS-GPT (Ours)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "MAS-GPT (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "MATH",
+      "header": "MATH",
+      "direction": null,
+      "value": "68.65"
+     },
+     {
+      "index": 2,
+      "group": "GSM8K",
+      "header": "GSM8K",
+      "direction": null,
+      "value": "93.39"
+     },
+     {
+      "index": 3,
+      "group": "GSM-H",
+      "header": "GSM-H",
+      "direction": null,
+      "value": "62.40"
+     },
+     {
+      "index": 4,
+      "group": "H-Eval^*",
+      "header": "H-Eval^*",
+      "direction": null,
+      "value": "80.25"
+     },
+     {
+      "index": 5,
+      "group": "H-Eval+^*",
+      "header": "H-Eval+^*",
+      "direction": null,
+      "value": "78.88"
+     },
+     {
+      "index": 6,
+      "group": "MMLU",
+      "header": "MMLU",
+      "direction": null,
+      "value": "78.38"
+     },
+     {
+      "index": 7,
+      "group": "GPQA^*",
+      "header": "GPQA^*",
+      "direction": null,
+      "value": "37.62"
+     },
+     {
+      "index": 8,
+      "group": "SciBench^*",
+      "header": "SciBench^*",
+      "direction": null,
+      "value": "24.21"
+     },
+     {
+      "index": 9,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "65.47"
+     }
+    ]
+   },
+   "col": "SciBench^*",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "MATH",
+     "value": "68.65",
+     "group": "MATH",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "GSM8K",
+     "value": "93.39",
+     "group": "GSM8K",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "GSM-H",
+     "value": "62.40",
+     "group": "GSM-H",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "H-Eval^*",
+     "value": "80.25",
+     "group": "H-Eval^*",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "H-Eval+^*",
+     "value": "78.88",
+     "group": "H-Eval+^*",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MMLU",
+     "value": "78.38",
+     "group": "MMLU",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "GPQA^*",
+     "value": "37.62",
+     "group": "GPQA^*",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SciBench^*",
+     "value": "24.21",
+     "group": "SciBench^*",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg.",
+     "value": "65.47",
+     "group": "Avg.",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The SciBench^* column is the one that directly corresponds to SciBench's accuracy metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Llama-3-70B-Instruct",
+   "year": 2025,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.03686",
+   "sysk": "mas"
+  },
+  {
+   "m": "FuseLLM",
+   "s": "1.65",
+   "n": 1.65,
+   "sd": "1.65",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "EM accuracy",
+   "sub": "fine_tuned",
+   "sub_why": "lightweight continual training transfers knowledge to target LLM",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted table row is for SciBench, and the final column under the FuseLLM method shows 1.65 with EM accuracy. The surrounding header and caption confirm this is the SciBench benchmark in the generative benchmarks table.",
+   "bq": "SciBench~\\citep{wang2023scibench} is a benchmark to evaluate the \\textit{theorem application} ability. We conduct a few-shot evaluation with CoT prompts and report the EM accuracy.",
+   "sq": "SciBench  & 0.68  & 0.88 & 0.14  & 0.94 \\textcolor{lightblue}{(+571.43\\%)}  & \\textbf{1.65} \\textcolor{blue}{(+1078.57\\%)} \\\\",
+   "ev": [],
+   "paper": "Knowledge Fusion of Large Language Models",
+   "arxiv": "2401.10491",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall results of FuseLLM and baselines in additional generative benchmarks, where percentages indicate the rate of improvement/decrease compared to Llama-2.",
+    "row_group": null,
+    "row_label": "SciBench",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Task",
+      "header": "Task",
+      "direction": null,
+      "value": "SciBench"
+     },
+     {
+      "index": 1,
+      "group": "OpenLLaMA",
+      "header": "OpenLLaMA",
+      "direction": null,
+      "value": "0.68"
+     },
+     {
+      "index": 2,
+      "group": "MPT",
+      "header": "MPT",
+      "direction": null,
+      "value": "0.88"
+     },
+     {
+      "index": 3,
+      "group": "Llama-2",
+      "header": "Llama-2",
+      "direction": null,
+      "value": "0.14"
+     },
+     {
+      "index": 4,
+      "group": "Llama-2 CLM",
+      "header": "Llama-2 CLM",
+      "direction": null,
+      "value": "0.94 (+571.43\\%)"
+     },
+     {
+      "index": 5,
+      "group": "FuseLLM",
+      "header": "FuseLLM",
+      "direction": null,
+      "value": "1.65 (+1078.57\\%)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "OpenLLaMA",
+     "score": "0.68"
+    },
+    {
+     "metric": "MPT",
+     "score": "0.88"
+    },
+    {
+     "metric": "Llama-2",
+     "score": "0.14"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Llama-2 7B",
+   "year": 2024,
+   "when": "2024-01",
+   "release": null,
+   "maker": null,
+   "pk": "2401.10491",
+   "sysk": "fusellm"
+  },
+  {
+   "m": "Captain Agent",
+   "s": "65.85 (Sci) Chemistry / 53.12 (Sci) Physics",
+   "n": 65.85,
+   "sd": "65.8",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "1Archer/captain-agent",
+   "cov": "unrelated",
+   "pushed": "2026-07-22T03:59:59Z",
+   "archived": false,
+   "stars": 2,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is the SciBench/real-world-scenarios table, and the 84.25 value is the Avg. accuracy for \\\\Ours (Captain Agent) in that table. The surrounding context explicitly says all results use gpt-4-0125-preview as the backbone, so 'backbone: None' is not part of the reported table row but does not affect the score attribution.",
+   "bq": null,
+   "sq": "\\rowcolor{light-gray} \\Ours  & \\textbf{77.55}      &  \\textbf{96.95}           & \\textbf{88.32}         & \\textbf{65.85}           & \\textbf{53.12} & \\textbf{84.25} \\\\hline",
+   "ev": [
+    {
+     "quote": "(Scientific) Chemistry &\n  SciBench~\\citep{scibench} &\n  41 &",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\rowcolor{light-gray} (Scientific) Physics &\n  SciBench~\\citep{scibench} &\n  34 &",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\rowcolor{light-gray} \\Ours  & \\textbf{77.55}      &  \\textbf{96.95}           & \\textbf{88.32}         & \\textbf{65.85}           & \\textbf{53.12} & \\textbf{84.25} \\\\hline",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Adaptive In-conversation Team Building for Language Model Agents",
+   "arxiv": "2405.19425",
+   "raw": "\\Ours",
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "(Scientific) Chemistry & SciBench~\\citep{scibench} & 41 &  ...  (Scientific) Physics & SciBench~\\citep{scibench} & 34 &   -- the paper's own dataset table: two SciBench scenarios of 41 and 34 problems. It reports no combined SciBench figure.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Comparison results on different real-world scenarios. We record each scenario's accuracy for each baseline and Captain Agent, and mark the best results in bold. We adopt gpt-4-0125-preview as the backbone LLM model for all results.",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "77.55"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "96.95"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "88.32"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "65.85"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "53.12"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "84.25 hline"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": [
+    {
+     "header": null,
+     "value": "77.55",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "96.95",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "88.32",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "65.85",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "53.12",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header is shown, so none can be identified as reporting SciBench's accuracy.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "A comprehensive evaluation across six real-world scenarios demonstrates that \\Ours significantly outperforms existing multi-agent methods with 21.94\\% improvement in average accuracy, providing outstanding performance without requiring task-specific prompt engineering.",
+    "claims_to_beat": "existing multi-agent methods",
+    "on_what": "average accuracy across six real-world scenarios",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Mathematics",
+     "score": "77.55"
+    },
+    {
+     "metric": "Programming",
+     "score": "96.95"
+    },
+    {
+     "metric": "Data Analysis",
+     "score": "88.32"
+    },
+    {
+     "metric": "(Sci) Chemistry",
+     "score": "65.85"
+    },
+    {
+     "metric": "(Sci) Physics",
+     "score": "53.12"
+    },
+    {
+     "metric": "Avg.",
+     "score": "84.25"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "gpt-4-0125-preview",
+   "year": 2024,
+   "when": "2024-05",
+   "release": null,
+   "maker": null,
+   "pk": "2405.19425",
+   "sysk": "captainagent"
+  },
+  {
+   "m": "Llama3.1-8B-AWL",
+   "s": "62.75",
+   "n": 62.75,
+   "sd": "62.8",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Answer Accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "Rose-STL-Lab/Adapting-While-Learning",
+   "cov": "full",
+   "pushed": "2026-07-18T08:54:14Z",
+   "archived": false,
+   "stars": 7,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpted row matches method Llama3.1-8B-AWL on the SciBench column, and the surrounding table caption confirms this is the Answer Accuracy-style table for tool usage accuracy. The underlined 62.75 is the SciBench entry for that method.",
+   "bq": null,
+   "sq": "Llama3.1-8B-\\oursshort & $\\mathbf{61.60}$ & $\\mathbf{66.67}$ & $\\mathbf{63.45}$ & $\\mathbf{67.00}$ & $\\mathbf{62.09}$ & $\\underline{62.75}$ & $\\mathbf{63.93}$",
+   "ev": [
+    {
+     "quote": "\\multicolumn{1}{c}{Models} & Mujoco              & PDE                 & Climate             & Epidemiology        & MATH                & SciBench            & \\textbf{Average}    \\\\ \\hline",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Llama3.1-8B-\\oursshort & $\\underline{60.00}$ & $\\mathbf{76.67}$ & $63.33$ & $66.67$ & $64.12$ & $\\mathbf{73.33}$ & $\\mathbf{67.35}$ \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\caption{The Accuracy of Tool Usage, measured with $\\frac{EN + HT}{EN + ET + HT + HN}$.}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Adapting While Learning: Grounding LLMs for Scientific Problems with Intelligent",
+   "arxiv": "2411.00412",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "Since SciBench does not provide a training set, we randomly split it into training and test data sets.",
+   "fsq_bad": null,
+   "cpq": "Since SciBench does not provide a training set, we randomly split it into training and test data sets.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "The Accuracy of Tool Usage, measured with 12 (ENEN+ET + HTHN+HT).",
+    "row_group": null,
+    "row_label": "Llama3.1-8B-",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": "Llama3.1-8B-"
+     },
+     {
+      "index": 1,
+      "group": "Mujoco",
+      "header": "Mujoco",
+      "direction": null,
+      "value": "61.60"
+     },
+     {
+      "index": 2,
+      "group": "PDE",
+      "header": "PDE",
+      "direction": null,
+      "value": "66.67"
+     },
+     {
+      "index": 3,
+      "group": "Climate",
+      "header": "Climate",
+      "direction": null,
+      "value": "63.45"
+     },
+     {
+      "index": 4,
+      "group": "Epidemiology",
+      "header": "Epidemiology",
+      "direction": null,
+      "value": "67.00"
+     },
+     {
+      "index": 5,
+      "group": "MATH",
+      "header": "MATH",
+      "direction": null,
+      "value": "62.09"
+     },
+     {
+      "index": 6,
+      "group": "SciBench",
+      "header": "SciBench",
+      "direction": null,
+      "value": "62.75"
+     },
+     {
+      "index": 7,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "63.93"
+     }
+    ]
+   },
+   "col": "SciBench",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Mujoco",
+     "value": "61.60",
+     "group": "Mujoco",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "PDE",
+     "value": "66.67",
+     "group": "PDE",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Climate",
+     "value": "63.45",
+     "group": "Climate",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Epidemiology",
+     "value": "67.00",
+     "group": "Epidemiology",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MATH",
+     "value": "62.09",
+     "group": "MATH",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SciBench",
+     "value": "62.75",
+     "group": "SciBench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Average",
+     "value": "63.93",
+     "group": "Average",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The SciBench column matches the benchmark's own metric, accuracy.",
+   "disagree": null,
+   "col_fixed": true,
+   "variant": null,
+   "row_kind": null,
+   "was": "63.93",
+   "claim": {
+    "claim_quote": "Compared to the original instruct model (8B), models post-trained with \\oursshort~achieve 29.11\\% higher answer accuracy and 12.72\\% better tool usage accuracy, even surpassing state-of-the-art models including GPT-4o and Claude-3.5 on 4 custom-created datasets.",
+    "claims_to_beat": "the original instruct model (8B), and state-of-the-art models including GPT-4o and Claude-3.5",
+    "on_what": "answer accuracy and tool usage accuracy (on 6 scientific benchmark datasets; specifically on 4 custom-created datasets for the SOTA comparison)",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Mujoco",
+     "score": "61.60"
+    },
+    {
+     "metric": "PDE",
+     "score": "66.67"
+    },
+    {
+     "metric": "Climate",
+     "score": "63.45"
+    },
+    {
+     "metric": "Epidemiology",
+     "score": "67.00"
+    },
+    {
+     "metric": "MATH",
+     "score": "62.09"
+    },
+    {
+     "metric": "SciBench",
+     "score": "62.75"
+    },
+    {
+     "metric": "Average",
+     "score": "63.93"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Llama-3.1-8B-Instruct",
+   "year": 2024,
+   "when": "2024-11",
+   "release": null,
+   "maker": null,
+   "pk": "2411.00412",
+   "sysk": "llama318bawl"
+  },
+  {
+   "m": "ChemAgent",
+   "s": "57.16",
+   "n": 57.16,
+   "sd": "57.2",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) gersteinlab/chemagent",
+   "url": "gersteinlab/chemagent",
+   "cov": "mostly",
+   "pushed": "2025-07-31T08:54:14Z",
+   "archived": false,
+   "stars": 90,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is ChemAgent under the GPT-4 (gpt-4-1106-preview) section, and the 57.16 value is the Avg. accuracy for that row on SciBench.",
+   "bq": null,
+   "sq": "\\ours{}   &\\multicolumn{1}{c}{\\textbf{74.36}}  &\\multicolumn{1}{c}{\\textbf{48.98}}   &\\multicolumn{1}{c}{\\textbf{61.18}}  &\\multicolumn{1}{c}{\\textbf{44.12}}     &\\multicolumn{1}{c}{\\textbf{57.16}}  \\\\",
+   "ev": [
+    {
+     "quote": "We use four chemistry datasets from SciBench~\\citep{wang2023scibench}, and the detailed distribution of the specific fields covered by each problem in the four datasets is shown in Figure~\\ref{fig: dataset}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{Performance on the test sets of four datasets: \\texttt{QUAN}, \\texttt{CHEMMC}, \\texttt{ATKINS}, and \\texttt{MATTER}.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "The Chemistry domain of SciBench has four datasets, each hand-collected from four college chemistry textbooks.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "ChemAgent: Self-updating Library in Large Language Models Improves Chemical Reas",
+   "arxiv": "2501.06590",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We use four chemistry datasets from SciBench~\\citep{wang2023scibench}",
+   "fsq_bad": null,
+   "cpq": "We evaluate the accuracy by comparing their outputs with the correct answers, using a relative tolerance of 0.01.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance on the test sets of four datasets: QUAN, CHEMMC, ATKINS, and MATTER. Results are compared with baselines under two different setups: a zero-shot setting with no demonstrations and a few-shot setting with three demonstrations. Accuracy scores are comput",
+    "row_group": "ChemAgent, all based on GPT-4 (gpt-4-1106-preview) %w/ the Test Set",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "CHEMMC",
+      "header": "CHEMMC",
+      "direction": null,
+      "value": "1c74.36"
+     },
+     {
+      "index": 2,
+      "group": "MATTER",
+      "header": "MATTER",
+      "direction": null,
+      "value": "1c48.98"
+     },
+     {
+      "index": 3,
+      "group": "ATKINS",
+      "header": "ATKINS",
+      "direction": null,
+      "value": "1c61.18"
+     },
+     {
+      "index": 4,
+      "group": "QUAN",
+      "header": "QUAN",
+      "direction": null,
+      "value": "1c44.12"
+     },
+     {
+      "index": 5,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "1c57.16"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "ChemAgent, all based on GPT-4 (gpt-4-1106-preview) %w/ the Test Set",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "CHEMMC",
+     "score": "74.36"
+    },
+    {
+     "metric": "MATTER",
+     "score": "48.98"
+    },
+    {
+     "metric": "ATKINS",
+     "score": "61.18"
+    },
+    {
+     "metric": "QUAN",
+     "score": "44.12"
+    },
+    {
+     "metric": "Avg.",
+     "score": "57.16"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4 (gpt-4-1106-preview)",
+   "year": 2025,
+   "when": "2025-01",
+   "release": null,
+   "maker": null,
+   "pk": "2501.06590",
+   "sysk": "chemagent"
+  },
+  {
+   "m": "SciGLM",
+   "s": "3.77",
+   "n": 3.77,
+   "sd": "3.77",
+   "conv": false,
+   "mk": "score",
+   "mkname": "score",
+   "metric": "weighted average score",
+   "sub": "frontier",
+   "sub_why": "ChatGLM3-32B-Base is a plain named base model",
+   "mnote": {
+    "kind": "other",
+    "label": "weighted average score",
+    "why": "this row reports weighted average score; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted row is for ChatGLM3-6B-Base, not SciGLM. The 3.77 value app",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quoted row is for ChatGLM3-6B-Base, not SciGLM. The 3.77 value appears in the same row of the SciBench table as the weighted average score, but it is attributed to the base ChatGLM3 model row shown in the excerpt, not specifically to a SciGLM method/backbone combination named as claimed.",
+   "bq": "High-level evaluation like SciBench~\\cite{wang2023scibench} and GPQA~\\cite{rein2023gpqa}, which evaluate the scientific reasoning capabilities of LLMs at the college level and even graduate level.",
+   "sq": "\\textbf{\\model} (ChatGLM3-6B-Base) & &\\textbf{51.97} \\t&\\textbf{60.00} \\t&\\underline{45.34} \\t&{62.09}  &\\textbf{3.77} &25.25 &\\textbf{41.40} \\t&\\textbf{45.32}",
+   "ev": [],
+   "paper": "SciInstruct: a Self-Reflective Instruction Annotated Dataset for Training Scient",
+   "arxiv": "2401.07950",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We use fine-tuned \\model (32B) and ChatGLM (32B) to generate $N \\geq K$ (in this paper, $N=30$ and $K \\leq 25$) solutions per question, allowing for a more accurate examination of the LLM's true pass rate on that question.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Results on scientific reasoning tasks. Experiments indicate that fine-tuning on SciInstruct consistently outperforms the base model % SciGLM fine-tuning consistently outperforms the base ChatGLM3 across various parameter scales. Avg. Sci represents the weighted average score",
+    "row_group": "(\\# parameter = 6B 7B)",
+    "row_label": "(ChatGLM3-6B-Base)",
+    "n_header_rows": 4,
+    "columns": [
+     {
+      "index": 0,
+      "group": "@cccccccccc@ .10em.4ex.65ex Model",
+      "header": "Claude-v1.3",
+      "direction": null,
+      "value": "(ChatGLM3-6B-Base)"
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "CEval-Hard",
+      "header": "39.14",
+      "direction": null,
+      "value": "51.97"
+     },
+     {
+      "index": 3,
+      "group": "CEval-Sci",
+      "header": "44.64",
+      "direction": null,
+      "value": "60.00"
+     },
+     {
+      "index": 4,
+      "group": "MMLU-Sci",
+      "header": "-",
+      "direction": null,
+      "value": "45.34"
+     },
+     {
+      "index": 5,
+      "group": "SciEval",
+      "header": "63.45",
+      "direction": null,
+      "value": "62.09"
+     },
+     {
+      "index": 6,
+      "group": "SciBench",
+      "header": "-",
+      "direction": null,
+      "value": "3.77"
+     },
+     {
+      "index": 7,
+      "group": "GPQA\\_Diamond",
+      "header": "-",
+      "direction": null,
+      "value": "25.25"
+     },
+     {
+      "index": 8,
+      "group": "Avg. Sci",
+      "header": "-",
+      "direction": null,
+      "value": "41.40"
+     },
+     {
+      "index": 9,
+      "group": "Avg. \\Sci+Math\\",
+      "header": "-",
+      "direction": null,
+      "value": "45.32"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "(\\# parameter = 6B 7B)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "ChatGLM3 (6B and 32B), Llama3-8B-Instruct, and Mistral-7B: MetaMath",
+   "year": 2024,
+   "when": "2024-01",
+   "release": null,
+   "maker": null,
+   "pk": "2401.07950",
+   "sysk": "sci"
+  },
+  {
+   "m": "StructChem",
+   "s": "47.64",
+   "n": 47.64,
+   "sd": "47.6",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy scores",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) ozyyshr/StructChem",
+   "url": "ozyyshr/StructChem",
+   "cov": "mostly",
+   "pushed": "2024-05-04T18:43:39Z",
+   "archived": false,
+   "stars": 41,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is the row for \\ours (StructChem) in the Few-shot setting, and the last value in that row is 47.64. The surrounding table shows GPT-3.5 and GPT-4 averages; 47.64 is the GPT-4 average accuracy for this method on SciBench.",
+   "bq": null,
+   "sq": "\\colorbox{lightorange}{\\ours}&\\textbf{32.35} &\\textbf{43.59}&\\textbf{26.17}&\\textbf{24.49}&\\textbf{31.66}&\\textbf{41.18}&\\textbf{58.97}&\\textbf{59.81}&\\textbf{30.67}&\\textbf{47.64}\\\\",
+   "ev": [
+    {
+     "quote": "In our experiments, we use four datasets taken from SciBench~\\cite{wang2023scibench}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "The datasets cover a wide range of subfields including quantum chemistry, physical chemistry, kinetics, and matter, etc.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\colorbox{lightorange}{\\ours}&\\textbf{32.35} &\\textbf{43.59}&\\textbf{26.17}&\\textbf{24.49}&\\textbf{31.66}&\\textbf{41.18}&\\textbf{58.97}&\\textbf{59.81}&\\textbf{30.67}&\\textbf{47.64}\\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Structured Chemistry Reasoning with Large Language Models",
+   "arxiv": "2311.09656",
+   "raw": "\\ours",
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the table row belongs to Avg., not this benchmark",
+   "caveats": [
+    {
+     "label": "aggregate row",
+     "why": "this row belongs to Avg., not to this benchmark"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "The test set of the four datasets.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": {
+    "caption": "Results on the test sets for the four datasets, quan, chemmc, atkins, matter. We compare with baselines from two different settings, a zero-shot setting with no demonstrations and a few-shot setting with 3 demonstrations. We compute the accuracy scores with the",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Methods",
+      "header": "(lr)2-5 (lr)7-10",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "GPT-3.5",
+      "header": "quan",
+      "direction": null,
+      "value": "32.35"
+     },
+     {
+      "index": 2,
+      "group": "GPT-3.5",
+      "header": "chemmc",
+      "direction": null,
+      "value": "43.59"
+     },
+     {
+      "index": 3,
+      "group": "GPT-3.5",
+      "header": "atkins",
+      "direction": null,
+      "value": "26.17"
+     },
+     {
+      "index": 4,
+      "group": "GPT-3.5",
+      "header": "matter",
+      "direction": null,
+      "value": "24.49"
+     },
+     {
+      "index": 5,
+      "group": "2*Avg.",
+      "header": "2*Avg.",
+      "direction": null,
+      "value": "31.66"
+     },
+     {
+      "index": 6,
+      "group": "GPT-4",
+      "header": "quan",
+      "direction": null,
+      "value": "41.18"
+     },
+     {
+      "index": 7,
+      "group": "GPT-4",
+      "header": "chemmc",
+      "direction": null,
+      "value": "58.97"
+     },
+     {
+      "index": 8,
+      "group": "GPT-4",
+      "header": "atkins",
+      "direction": null,
+      "value": "59.81"
+     },
+     {
+      "index": 9,
+      "group": "GPT-4",
+      "header": "matter",
+      "direction": null,
+      "value": "30.67"
+     },
+     {
+      "index": 10,
+      "group": "2*Avg.",
+      "header": "2*Avg.",
+      "direction": null,
+      "value": "47.64"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Avg.",
+   "group_bad": true,
+   "axis": null,
+   "others": [
+    {
+     "header": "quan",
+     "value": "32.35",
+     "group": "GPT-3.5",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "chemmc",
+     "value": "43.59",
+     "group": "GPT-3.5",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "atkins",
+     "value": "26.17",
+     "group": "GPT-3.5",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "matter",
+     "value": "24.49",
+     "group": "GPT-3.5",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "2*Avg.",
+     "value": "31.66",
+     "group": "2*Avg.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "quan",
+     "value": "41.18",
+     "group": "GPT-4",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "chemmc",
+     "value": "58.97",
+     "group": "GPT-4",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "atkins",
+     "value": "59.81",
+     "group": "GPT-4",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "matter",
+     "value": "30.67",
+     "group": "GPT-4",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "2*Avg.",
+     "value": "47.64",
+     "group": "2*Avg.",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column is labeled with SciBench’s pass@1 (single-sample accuracy) or an equivalent benchmark metric; the only headers are dataset names (quan, chemmc, atkins, matter) and their average.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "We can see that the majority of the samples have reasoning steps spanning $[3,5]$.",
+    "claims_to_beat": null,
+    "on_what": null,
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-3.5 and GPT-4",
+   "year": 2023,
+   "when": "2023-11",
+   "release": null,
+   "maker": null,
+   "pk": "2311.09656",
+   "sysk": "structchem"
+  },
+  {
+   "m": "wrong-over-wrong alignment",
+   "s": "0.108",
+   "n": 10.8,
+   "sd": "10.8",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Acc",
+   "sub": "fine_tuned",
+   "sub_why": "QLoRA fine-tuning with DPO on LLaMA3-8B",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the SciBench column in the Mix-Generator row for ​\\textsc{score} M_{50}. The surrounding table shows this exact value as Acc on SciBench for that method/backbone context.",
+   "bq": "To better prove this, we implement wrong-over-wrong alignment on SciBench \\citep{wang2023scibench} and MedMCQA \\citep{pal2022medmcqa} where no such proxy to evaluate the wrongness of answers exists.",
+   "sq": "\\textsc{score} $M_{\\textit{50}}$ &0.548 &0.083 &\\cellcolor[HTML]{d4edda}\\textbf{0.108} &\\cellcolor[HTML]{d4edda}\\textbf{0.591} \\\\",
+   "ev": [],
+   "paper": "Varying Shades of Wrong: Aligning LLMs with Wrong Answers Only",
+   "arxiv": "2410.11055",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "\\item \\textbf{SciBench} \\citep{wang2023scibench}: We sample 625 questions from the official dataset and split them into train, validation, and test sets with an 8:1:1 ratio.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Generalization datasets without distinctive wrong-over-wrong separability. Wrong-over-wrong alignment is not helpful for domains without clear right-wrong distinctions. wraptable Alignment on domains without clear right-wrong distinctions",
+    "row_group": "\\ \\ Self-Generator",
+    "row_label": "score M_50",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "[1.5pt] 3*Method",
+      "header": "(lr)2-3(lr)4-5",
+      "direction": null,
+      "value": "score M_50"
+     },
+     {
+      "index": 1,
+      "group": "MedMCQA",
+      "header": "Acc_",
+      "direction": "higher_is_better",
+      "value": "0.548"
+     },
+     {
+      "index": 2,
+      "group": "MedMCQA",
+      "header": "ECE_",
+      "direction": "lower_is_better",
+      "value": "0.083"
+     },
+     {
+      "index": 3,
+      "group": "SciBench",
+      "header": "Acc_",
+      "direction": "higher_is_better",
+      "value": "0.108"
+     },
+     {
+      "index": 4,
+      "group": "SciBench",
+      "header": "ECE_",
+      "direction": "lower_is_better",
+      "value": "0.591"
+     }
+    ]
+   },
+   "col": "Acc_",
+   "col_dir": "higher_is_better",
+   "group": "\\ \\ Self-Generator",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Acc_",
+     "value": "0.548",
+     "group": "MedMCQA",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "ECE_",
+     "value": "0.083",
+     "group": "MedMCQA",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Acc_",
+     "value": "0.108",
+     "group": "SciBench",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "ECE_",
+     "value": "0.591",
+     "group": "SciBench",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "(lr)2-3(lr)4-5",
+     "value": "score M_50",
+     "group": "[1.5pt] 3*Method"
+    }
+   ],
+   "align_why": "The SciBench column with header Acc_ reports accuracy, which is the benchmark’s own metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "LLAMA3-8B",
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.11055",
+   "sysk": "wrongoverwrongalignment"
+  },
+  {
+   "m": "LLaMA-2-70B",
+   "s": "2.41",
+   "n": 2.41,
+   "sd": "2.41",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy (%)",
+   "sub": "frontier",
+   "sub_why": "Plain LLaMA-2-70B chat model listed among unimodal LLMs",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "ishan0102/vimGPT",
+   "cov": "unrelated",
+   "pushed": "2024-09-25T21:47:45Z",
+   "archived": false,
+   "stars": 2649,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quote matches the table row for LLaMA-2-70B in the SciBench textbook dataset results, and 2.41 is the Avg. accuracy (%) for that row.",
+   "bq": "LLaMA-2-70B & 1.87  & 2.56  & 0.00  & 0.00  & 1.40  & 0.00  & 0.00  & 0.00  & 10.70 & 4.76  & 2.41 \\\\",
+   "sq": "LLaMA-2-70B & 1.87  & 2.56  & 0.00  & 0.00  & 1.40  & 0.00  & 0.00  & 0.00  & 10.70 & 4.76  & 2.41 \\\\",
+   "ev": [],
+   "paper": "SciBench: Evaluating College-Level Scientific Problem-Solving Abilities of Large",
+   "arxiv": "2307.10635",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "atkins",
+     "score": "1.87"
+    },
+    {
+     "metric": "chemmc",
+     "score": "2.56"
+    },
+    {
+     "metric": "quan",
+     "score": "0.00"
+    },
+    {
+     "metric": "matter",
+     "score": "0.00"
+    },
+    {
+     "metric": "fund",
+     "score": "1.40"
+    },
+    {
+     "metric": "class",
+     "score": "0.00"
+    },
+    {
+     "metric": "thermo",
+     "score": "0.00"
+    },
+    {
+     "metric": "diff",
+     "score": "0.00"
+    },
+    {
+     "metric": "stat",
+     "score": "10.70"
+    },
+    {
+     "metric": "calc",
+     "score": "4.76"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2023-07",
+   "release": null,
+   "maker": null,
+   "pk": "2307.10635",
+   "sysk": "llama270b"
+  },
+  {
+   "m": "Mistral-7B",
+   "s": "6.23",
+   "n": 6.23,
+   "sd": "6.23",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt is from a table of accuracy (%) on the textbook dataset (SciBench). The row labeled Mistral-7B has the sequence ending in 6.23, which matches the claimed score for the average column in that row.",
+   "bq": "Mistral-7B & 9.35 & 5.13 & 8.82  & 4.08  & 5.48  & 2.13  & 0.00  & 4.00  & 12.00 & 2.38 & 6.23 \\\\",
+   "sq": "Mistral-7B & 9.35 & 5.13 & 8.82  & 4.08  & 5.48  & 2.13  & 0.00  & 4.00  & 12.00 & 2.38 & 6.23 \\\\",
+   "ev": [],
+   "paper": "SciBench: Evaluating College-Level Scientific Problem-Solving Abilities of Large",
+   "arxiv": "2307.10635",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "atkins",
+     "score": "9.35"
+    },
+    {
+     "metric": "chemmc",
+     "score": "5.13"
+    },
+    {
+     "metric": "quan",
+     "score": "8.82"
+    },
+    {
+     "metric": "matter",
+     "score": "4.08"
+    },
+    {
+     "metric": "fund",
+     "score": "5.48"
+    },
+    {
+     "metric": "class",
+     "score": "2.13"
+    },
+    {
+     "metric": "thermo",
+     "score": "0.00"
+    },
+    {
+     "metric": "diff",
+     "score": "4.00"
+    },
+    {
+     "metric": "stat",
+     "score": "12.00"
+    },
+    {
+     "metric": "calc",
+     "score": "2.38"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2023-07",
+   "release": null,
+   "maker": null,
+   "pk": "2307.10635",
+   "sysk": "mistral7b"
+  },
+  {
+   "m": "Claude2",
+   "s": "14.94",
+   "n": 14.94,
+   "sd": "14.9",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy (%)",
+   "sub": "frontier",
+   "sub_why": "Plain Claude2 model, no task-specific training or wrapper described",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the Claude2 row in the SciBench textbook dataset table, and 14.94 is the Avg. accuracy (%) for that row.",
+   "bq": "Claude2 & 15.00 & 12.83 & 14.71 & 10.20 & 12.33 & 6.40  & 9.00  & 4.00  & 38.70 & 16.70 & 14.94 \\\\",
+   "sq": "Claude2 & 15.00 & 12.83 & 14.71 & 10.20 & 12.33 & 6.40  & 9.00  & 4.00  & 38.70 & 16.70 & 14.94 \\\\",
+   "ev": [],
+   "paper": "SciBench: Evaluating College-Level Scientific Problem-Solving Abilities of Large",
+   "arxiv": "2307.10635",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "atkins",
+     "score": "15.00"
+    },
+    {
+     "metric": "chemmc",
+     "score": "12.83"
+    },
+    {
+     "metric": "quan",
+     "score": "14.71"
+    },
+    {
+     "metric": "matter",
+     "score": "10.20"
+    },
+    {
+     "metric": "fund",
+     "score": "12.33"
+    },
+    {
+     "metric": "class",
+     "score": "6.40"
+    },
+    {
+     "metric": "thermo",
+     "score": "9.00"
+    },
+    {
+     "metric": "diff",
+     "score": "4.00"
+    },
+    {
+     "metric": "stat",
+     "score": "38.70"
+    },
+    {
+     "metric": "calc",
+     "score": "16.70"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2023-07",
+   "release": null,
+   "maker": null,
+   "pk": "2307.10635",
+   "sysk": "claude2"
+  },
+  {
+   "m": "GPT-3.5-Turbo",
+   "s": "9.59",
+   "n": 9.59,
+   "sd": "9.59",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy (%)",
+   "sub": "frontier",
+   "sub_why": "Plain named GPT-3.5-Turbo evaluated as a general model",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches GPT-3.5-Turbo in the SciBench textbook dataset table, and the last value is the average accuracy (%) of 9.59.",
+   "bq": "GPT-3.5-Turbo & 4.67  & 20.51 & 8.82  & 2.04  & 10.96 & 2.13  & 2.94  & 6.00  & 28.00 & 9.30  & 9.59 \\\\",
+   "sq": "GPT-3.5-Turbo & 4.67  & 20.51 & 8.82  & 2.04  & 10.96 & 2.13  & 2.94  & 6.00  & 28.00 & 9.30  & 9.59 \\\\",
+   "ev": [],
+   "paper": "SciBench: Evaluating College-Level Scientific Problem-Solving Abilities of Large",
+   "arxiv": "2307.10635",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "atkins",
+     "score": "4.67"
+    },
+    {
+     "metric": "chemmc",
+     "score": "20.51"
+    },
+    {
+     "metric": "quan",
+     "score": "8.82"
+    },
+    {
+     "metric": "matter",
+     "score": "2.04"
+    },
+    {
+     "metric": "fund",
+     "score": "10.96"
+    },
+    {
+     "metric": "class",
+     "score": "2.13"
+    },
+    {
+     "metric": "thermo",
+     "score": "2.94"
+    },
+    {
+     "metric": "diff",
+     "score": "6.00"
+    },
+    {
+     "metric": "stat",
+     "score": "28.00"
+    },
+    {
+     "metric": "calc",
+     "score": "9.30"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2023-07",
+   "release": null,
+   "maker": null,
+   "pk": "2307.10635",
+   "sysk": "gpt35turbo"
+  },
+  {
+   "m": "GPT-4",
+   "s": "33.79",
+   "n": 33.79,
+   "sd": "33.8",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy (%)",
+   "sub": "frontier",
+   "sub_why": "Plain GPT-4 model named directly, no added wrapping described",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is the GPT-4 row in the SciBench table, and 33.79 is the Avg. accuracy (%) for that row. The surrounding context confirms this is the benchmark's accuracy table.",
+   "bq": "GPT-4 & \\ul{45.79} & \\ul{28.21} & \\ul{26.47} & \\ul{22.45} & \\ul{23.29} & \\textbf{25.53}  & \\ul{17.91} & \\ul{32.00} & \\ul{49.33} & \\textbf{54.76} & \\ul{33.79} \\\\",
+   "sq": "GPT-4 & \\ul{45.79} & \\ul{28.21} & \\ul{26.47} & \\ul{22.45} & \\ul{23.29} & \\textbf{25.53}  & \\ul{17.91} & \\ul{32.00} & \\ul{49.33} & \\textbf{54.76} & \\ul{33.79} \\\\",
+   "ev": [],
+   "paper": "SciBench: Evaluating College-Level Scientific Problem-Solving Abilities of Large",
+   "arxiv": "2307.10635",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "class",
+     "score": "25.53"
+    },
+    {
+     "metric": "calc",
+     "score": "54.76"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2023-07",
+   "release": null,
+   "maker": null,
+   "pk": "2307.10635",
+   "sysk": "gpt4"
+  },
+  {
+   "m": "GPT-4-Turbo",
+   "s": "40.99",
+   "n": 40.99,
+   "sd": "41.0",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy (%)",
+   "sub": "frontier",
+   "sub_why": "Plain named GPT-4-Turbo model; no added architecture described",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the SciBench textbook dataset table reporting accuracy (%). The GPT-4-Turbo row ends with the average score 40.99, matching the claimed method and metric.",
+   "bq": "GPT-4-Turbo & \\textbf{57.01} & \\textbf{41.03} & \\textbf{35.29} & \\textbf{26.53} & \\textbf{24.66} & \\ul{21.28} & \\textbf{26.87} & \\textbf{46.00} & \\textbf{61.33} & \\ul{52.38} & \\textbf{40.99} \\\\",
+   "sq": "GPT-4-Turbo & \\textbf{57.01} & \\textbf{41.03} & \\textbf{35.29} & \\textbf{26.53} & \\textbf{24.66} & \\ul{21.28} & \\textbf{26.87} & \\textbf{46.00} & \\textbf{61.33} & \\ul{52.38} & \\textbf{40.99} \\\\",
+   "ev": [],
+   "paper": "SciBench: Evaluating College-Level Scientific Problem-Solving Abilities of Large",
+   "arxiv": "2307.10635",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "atkins",
+     "score": "57.01"
+    },
+    {
+     "metric": "chemmc",
+     "score": "41.03"
+    },
+    {
+     "metric": "quan",
+     "score": "35.29"
+    },
+    {
+     "metric": "matter",
+     "score": "26.53"
+    },
+    {
+     "metric": "fund",
+     "score": "24.66"
+    },
+    {
+     "metric": "thermo",
+     "score": "26.87"
+    },
+    {
+     "metric": "diff",
+     "score": "46.00"
+    },
+    {
+     "metric": "stat",
+     "score": "61.33"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2023-07",
+   "release": null,
+   "maker": null,
+   "pk": "2307.10635",
+   "sysk": "gpt4turbo"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 1,
+ "n_sas": 1,
+ "legitimacy": "ok",
+ "independent_adopters": 27,
+ "official": false,
+ "board_failed": null
+}

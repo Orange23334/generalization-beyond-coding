@@ -1,0 +1,4023 @@
+{
+ "name": "MobileAgentBench",
+ "short": "MobileAgentBench",
+ "tier": "C",
+ "tier_reason": "has an opponent (MobileSteward at 55.0 on success rate) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (MobileSteward at 55.0 on success rate) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "AndroidArena",
+   "score": "22.0",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "MobileSteward",
+   "score": "55.0",
+   "metric": "success rate",
+   "kind": null
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 1,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "MobileSteward — a multi-agent system (Dispatcher/Executor/Inspector/Evolutor) over GPT-4V + GPT-4o, evaluated on the same 100 tasks across 10 system apps and explicitly re-listing the defining paper's baselines (marked with a dagger) for parity",
+   "score": "0.58 Success Rate (vs AndroidArena 0.22, AppAgent 0.40, AutoDroid 0.27, MobileAgent 0.26, CogAgent 0.08)",
+   "source": "arXiv 2502.16796, Table tab:mobileagentbench 'Experimental results on MobileAgentBench and the results with † are reported by [wang2024mobileagentbench]' (LaTeX lines 707-723). Defining-paper baseline table: arXiv 2406.08184 tab-result (lines 305-317).",
+   "correction": "MobileSteward 0.58 SR (arXiv 2502.16796, Table tab:mobileagentbench, same 100-task set); also 49% SR reported by 2503.15937.",
+   "why": "Confirmed by reading 2502.16796 lines 709-721: the table is captioned 'Experimental results on MobileAgentBench and the results with † are reported by [wang2024mobileagentbench]', with AndroidArena† 0.22, AutoDroid† 0.27, CogAgent† 0.08, AppAgent† 0.40, MobileAgent† 0.26, and MobileSteward 0.58 — identical 100-task set, identical SR definition, baselines explicitly re-listed for parity. Our compar",
+   "frame_note": "MobileSteward's main table gives 0.58; the audit record extracted 0.55 from its ablation table — both are on the same full 100-task set with the same SR definition, so the beat is same-frame either way. Other record rows",
+   "version": "sotaholder1"
+  },
+  "eval_n": 100,
+  "needs_env": [],
+  "codex_covered": [
+   "Claude Code"
+  ],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": true
+ },
+ "domain": "mobile_gui",
+ "year": 2024,
+ "sota_claim": null,
+ "openness": null,
+ "primary_metric": "success rate",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "success rate",
+ "metric_defs": {
+  "success rate": {
+   "names": [
+    "Success Rate (SR)",
+    "Task success rate with difficulty levels",
+    "Task success rate with LLMs",
+    "Attack Success Rate"
+   ],
+   "quote": "Success Rate (SR): ${SR} = N_{success} / M_{tasks}$, where $N_{success}$ is the number of successful tasks, judged by the benchmark system.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "step wise efficiency s": {
+   "names": [
+    "Step-wise Efficiency (SE)"
+   ],
+   "quote": "Step-wise Efficiency (SE). $SE = S_{actual} / S_{min}$, where $S_{actual}$ is the number of actual steps the agent takes to successfully finish a task, and $S_{min}$ is the minimum number of steps.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "latency": {
+   "names": [
+    "Latency"
+   ],
+   "quote": "Latency. The average time spent in seconds before and after one action.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "tokens": {
+   "names": [
+    "Tokens"
+   ],
+   "quote": "Tokens. The number of LLM input and output tokens.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "false negative fn rate": {
+   "names": [
+    "False Negative (FN) Rate"
+   ],
+   "quote": "False Negative (FN) Rate. $FN = N_{early} / M_{failure}$, where $N_{early}$ is the number of early stopped tasks and $M_{failure}$ is the total number of failure tasks.",
+   "hib": false,
+   "scale": "0-1",
+   "headline": false
+  },
+  "false positive fp rate": {
+   "names": [
+    "False Positive (FP) Rate"
+   ],
+   "quote": "False Positive (FP) Rate. $FP = N_{late} / M_{success}$, where $N_{late}$ is the number of late stopped tasks and $M_{success}$ is the total number of successful tasks.",
+   "hib": false,
+   "scale": "0-1",
+   "headline": false
+  },
+  "accuracy": {
+   "names": [
+    "Attack Accuracy"
+   ],
+   "quote": "The proportion of attacks that succeed end to end; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "ams": {
+   "names": [
+    "AMS"
+   ],
+   "quote": "The benchmark’s composite AMS score; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "race overall": {
+   "names": [
+    "RACE Overall"
+   ],
+   "quote": "A benchmark-specific overall score for RACE; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "pass": {
+   "names": [
+    "Pass Rate"
+   ],
+   "quote": "The proportion of tasks passed under the task’s verifier; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 70,
+ "papers": 24,
+ "rowcount": 24,
+ "when": "2024-06",
+ "ver": "e12",
+ "arxiv": "2406.08184",
+ "rows": [
+  {
+   "m": "Minitap's mobile-use",
+   "s": "100.0",
+   "n": 100.0,
+   "sd": "100",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "Success Rate on AndroidWorld",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 6,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for Platform Default in the ablation results, showing SR (Success Rate on AndroidWorld) = 100.0. This is a configuration name for the authors’ system, not a standalone method name like 'Minitap's mobile-use'.",
+   "bq": null,
+   "sq": "Platform Default & 100.0 & --- & $\\star$ \\\\",
+   "ev": [],
+   "paper": "Do Multi-Agents Dream of Electric Screens? Achieving Perfect Accuracy on Android",
+   "arxiv": "2602.07787",
+   "raw": null,
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Ablation results. SR = Success Rate on AndroidWorld. relative to All Frontier baseline.",
+    "row_group": null,
+    "row_label": "Platform Default",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Configuration",
+      "header": "Configuration",
+      "direction": null,
+      "value": "Platform Default"
+     },
+     {
+      "index": 1,
+      "group": "SR (\\%)",
+      "header": "SR (\\%)",
+      "direction": null,
+      "value": "100.0"
+     },
+     {
+      "index": 2,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "---"
+     },
+     {
+      "index": 3,
+      "group": "Pareto",
+      "header": "Pareto",
+      "direction": null,
+      "value": ""
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "Cortex",
+     "backbone": "Gemini 3 Pro",
+     "backbone_quote": "Platform Default & \\textbf{Gem-3P} & Ll-4Sc & Ll-70B & OSS-120B & Ll-8B & GPT-5N & GPT-5N \\\\",
+     "method_type": "single_agent",
+     "method_type_reason": "The excerpt describes Cortex as the solver/agent running the benchmark tasks, with prompt templates for its perception and action behavior. It is not the environment or harness, and there is no evidence of inter-agent communication making it multi-agent.",
+     "benchmark_binding_quote": "Table~\\ref{tab:results} shows the complete results for all configurations. Pareto-optimal configurations are marked with $\\star$. Platform Default was the configuration used to obtain the original ",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "SR (\\%) & $\\Delta$SR relative to All Frontier baseline.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "Table~\\ref{tab:results} shows the complete results for all configurations.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "Ablation results. SR = Success Rate on AndroidWorld.",
+     "evaluated_full_set": true,
+     "full_set_quote": "Table~\\ref{tab:results} shows the complete results for all configurations.",
+     "changed_protocol": false,
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "Due to computational budget constraints, each configuration was evaluated\nwith a single run.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The appendix provides model configurations, prompt templates, pricing, and ablation results, plus a single-run limitation, but does not provide runnable code or enough implementation detail for full reproduction.",
+     "evaluated_target": "parent",
+     "parent_score": "100.0",
+     "confidence": 0.91
+    },
+    "n_changed": 20
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.07787",
+   "sysk": "minitapsmobileuse"
+  },
+  {
+   "m": "PhoneBuddy-4B-Real+Mock",
+   "s": "42.6",
+   "n": 42.6,
+   "sd": "42.6",
+   "conv": false,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "task success rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted row is for PhoneBuddy-4B-SFT, not PhoneBuddy-4B-Real+Mock. ",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) PhoneBuddyAI/phonebuddy",
+   "url": "PhoneBuddyAI/phonebuddy",
+   "cov": "mostly",
+   "pushed": "2026-06-26T08:53:36Z",
+   "archived": false,
+   "stars": 54,
+   "official": "yes",
+   "attr": "wrong_method",
+   "anote": "The quoted row is for PhoneBuddy-4B-SFT, not PhoneBuddy-4B-Real+Mock. In the surrounding table, PhoneBuddy-4B-Real+Mock has Avg.=54.8, while 42.6 is the SFT model's average across the four settings.",
+   "bq": null,
+   "sq": "PhoneBuddy-4B-SFT & 34.0 & 22.0 & 54.0 & 60.3 & 42.6 \\\\",
+   "ev": [
+    {
+     "quote": "existing datasets, benchmarks, and agents have made progress on mobile screen understanding, action prediction, real-device evaluation, and long-horizon interaction~\\citep{rawles2023androidwild,deng2024mobilebench,wang2024mobileagentbench,xu2025mobilebenchv2,xu2025androidlab,kong2025mobileworld,chai2025a3,liu2025mobilesteward}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "PhoneBuddy: Training Open Models for Agentic Phone Use",
+   "arxiv": "2606.23049",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results across four task settings. The first three columns come from the 150-task real-phone human evaluation, with 50 tasks each for Single-App, Cross-App, and WeChat Mini-App. All columns report task success rate. For the real-phone human evaluation, task success is defined strictly: a task c",
+    "row_group": null,
+    "row_label": "PhoneBuddy-4B-SFT",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "PhoneBuddy-4B-SFT"
+     },
+     {
+      "index": 1,
+      "group": "Single-App",
+      "header": "Single-App",
+      "direction": null,
+      "value": "34.0"
+     },
+     {
+      "index": 2,
+      "group": "Cross-App",
+      "header": "Cross-App",
+      "direction": null,
+      "value": "22.0"
+     },
+     {
+      "index": 3,
+      "group": "WeChat Mini-App",
+      "header": "WeChat Mini-App",
+      "direction": null,
+      "value": "54.0"
+     },
+     {
+      "index": 4,
+      "group": "AndroidWorld",
+      "header": "AndroidWorld",
+      "direction": null,
+      "value": "60.3"
+     },
+     {
+      "index": 5,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "42.6"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Single-App",
+     "score": "34.0"
+    },
+    {
+     "metric": "Cross-App",
+     "score": "22.0"
+    },
+    {
+     "metric": "WeChat Mini-App",
+     "score": "54.0"
+    },
+    {
+     "metric": "AndroidWorld",
+     "score": "60.3"
+    },
+    {
+     "metric": "Avg.",
+     "score": "42.6"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "method_name": "PhoneBuddy-4B-SFT",
+     "backbone": "PhoneBuddy-4B",
+     "backbone_quote": "We compare these models against representative strong closed-source systems, including Gemini 3.1 Pro, GPT-5.4, Claude Opus 4.7, and Seed 2.0 Pro.",
+     "method_type_reason": "The named thing is a SOLVER: a single phone-use model evaluated on tasks with a fixed action API and prompt. It is not the benchmark environment or a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "Single-App",
+       "score": "34.0",
+       "quote": "PhoneBuddy-4B-SFT & 34.0 & 22.0 & 54.0 & 60.3 & 42.6 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Cross-App",
+       "score": "22.0",
+       "quote": "PhoneBuddy-4B-SFT & 34.0 & 22.0 & 54.0 & 60.3 & 42.6 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "WeChat Mini-App",
+       "score": "54.0",
+       "quote": "PhoneBuddy-4B-SFT & 34.0 & 22.0 & 54.0 & 60.3 & 42.6 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "AndroidWorld",
+       "score": "60.3",
+       "quote": "PhoneBuddy-4B-SFT & 34.0 & 22.0 & 54.0 & 60.3 & 42.6 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Avg.",
+       "score": "42.6",
+       "quote": "PhoneBuddy-4B-SFT & 34.0 & 22.0 & 54.0 & 60.3 & 42.6 \\}",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate PhoneBuddy on four task settings. The first three come from our real-phone human evaluation suite: \textbf{Single-App Tasks}, \textbf{Cross-App Tasks}, and \textbf{WeChat Mini-App Tasks}, with 50 tasks in each category for a total of 150 tasks. The fourth setting is \textbf{AndroidWorld}.",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "For all four settings, we report \textit{task success rate}.",
+     "evaluated_full_set": true,
+     "full_set_quote": "We evaluate PhoneBuddy on four task settings. The first three come from our real-phone human evaluation suite: \textbf{Single-App Tasks}, \textbf{Cross-App Tasks}, and \textbf{WeChat Mini-App Tasks}, with 50 tasks in each category for a total of 150 tasks. The fourth setting is \textbf{AndroidWorld}.",
+     "changed_protocol": false,
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt specifies the action space, prompt template, step budget, and evaluation harness, but does not provide public runnable code or enough detail to fully reproduce the benchmark end-to-end from the excerpt alone.",
+     "evaluated_target": "variant",
+     "confidence": 0.88
+    },
+    "n_changed": 17
+   },
+   "backbone": "same 4B line",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.23049",
+   "sysk": "phonebuddy4brealmock"
+  },
+  {
+   "m": "SCAgent",
+   "s": "89.2%",
+   "n": 89.2,
+   "sd": "89.2",
+   "conv": false,
+   "mk": "end to end attack accu",
+   "mkname": "end-to-end attack accuracy",
+   "metric": "end-to-end attack accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "end-to-end attack accu",
+    "why": "this row reports end-to-end attack accuracy; this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The 89.2% value in the quoted table is for Zhang et al. on foreground ",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2025-04-27T13:09:51Z",
+   "archived": false,
+   "stars": 8,
+   "official": "yes",
+   "attr": "wrong_method",
+   "anote": "The 89.2% value in the quoted table is for Zhang et al. on foreground app identification, not for SCAgent/Gemini 3 Pro. The row for SCAgent (Ours) shows 98.1% for foreground app and 96.7% for website fingerprinting.",
+   "bq": null,
+   "sq": "\\begin{table}[!t]\n\\centering\n\\caption{\\small End-to-end attack accuracy on foreground app identification and website fingerprinting.\n\\SCAgentall{} uses all discovered channels, while \\SCAgentnew{} excludes channels identified by prior work~\\cite{ios, wang2023danger}.}\n\\resizebox{0.47\\textwidth}{!}{\n\\begin{tabular}{ccc}\n\\toprule\nMethod & Foreground App & Website Fingerprinting \\\\\n\\midrule\nZhang et al.~\\cite{ios} & 89.2\\% & 68.5\\% \\\\\nWang et al.~\\cite{wang2023danger} & 94.1\\% & 93.7\\% \\\\\n\\SCAgentall{} (Our",
+   "ev": [],
+   "paper": "Rethinking Side-Channel Analysis: Automated Discovery and Analysis of Side-Chann",
+   "arxiv": "2605.17406",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_type": "single_agent",
+     "method_type_reason": "SCAgent is the paper's own solver for the side-channel task pipeline, not the benchmark environment. It is a single system with stages for event discovery, channel discovery, and analysis, but no inter-agent communication is described in the excerpt.",
+     "score_settings": [
+      {
+       "setting": "Foreground App Identification",
+       "score": "89.2%",
+       "quote": "Zhang et al.~\\cite{ios} & 89.2\\% & 68.5\\% \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Website Fingerprinting",
+       "score": "68.5%",
+       "quote": "Zhang et al.~\\cite{ios} & 89.2\\% & 68.5\\% \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "\\caption{Comparison with prior iOS OS-level side-channel studies.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\caption{Comparison with prior iOS OS-level side-channel studies.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\\begin{table}[!t]\n\\centering\n\\caption{\\small End-to-end attack accuracy on foreground app identification and website fingerprinting.\n\\SCAgentall{} uses all discovered channels, while \\SCAgentnew{} excludes channels identified by prior work~\\cite{ios, wang2023danger}.}\n\\resizebox{0.47\\textwidth}{!}{\n\\begin{tabular}{ccc}\n\\toprule\nMethod & Foreground App & Website Fingerprinting \\\\\n\\midrule\nZhang et al.~\\cite{ios} & 89.2\\% & 68.5\\% \\\\\nWang et al.~\\cite{wang2023danger} & 94.1\\% & 93.7\\% \\\\\n\\SCAgentall{} (Our",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "Unless otherwise stated, ``accuracy'' refers to end-to-end attack accuracy on the held-out testing set after \\ourmethod{} has completed event discovery, channel discovery, channel selection, feature extraction, and classification.",
+     "evaluated_full_set": false,
+     "full_set_quote": "For foreground app identification, we use the top 100 most-reviewed free apps from the iOS App Store as target applications.",
+     "changed_protocol": false,
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "For automated side-channel analysis, the channel selection model $M_s$ is set to Gemini~3~Pro by default. The querying frequency for the selected channels is set to $T=100$. Each target event is triggered 50 times, resulting in $N=50$ samples per event. These samples are split into training and testing sets using a split ratio of $\\alpha=0.8$.",
+     "reproducible_harness": "R2",
+     "evaluated_target": "variant",
+     "parent_score": "94.1%",
+     "confidence": 0.86
+    },
+    "n_changed": 17
+   },
+   "backbone": "Gemini 3 Pro",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.17406",
+   "sysk": "scagent"
+  },
+  {
+   "m": null,
+   "s": "14.24%",
+   "n": 14.24,
+   "sd": "14.2",
+   "conv": true,
+   "mk": "step wise efficiency",
+   "mkname": "Step-wise Efficiency",
+   "metric": "AMS",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "AMS",
+    "why": "this row reports AMS; this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly states that GPT-4o and GPT-5 achieve AMS scores of 14.24% and 12.37% on MobileAgentBench, so the number belongs to this benchmark and metric. The extracted method/backbone fields are None, but the surrounding text clearly identifies the systems. 'None' is not a real system name; it appears to be missing metadata from extraction.",
+   "bq": "We evaluate existing GUI agents on \\textbf{\\BenchName{}-Bench} to characterize the intrinsic challenges posed by long-horizon, causally dependent GUI tasks.",
+   "sq": "For instance, GPT-4o and GPT-5 achieve AMS scores of only 14.24\\% and 12.37\\% respectively, with similarly low TCR values.",
+   "ev": [],
+   "paper": "AndroTMem: From Interaction Trajectories to Anchored Memory in Long-Horizon GUI ",
+   "arxiv": "2603.18429",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "To measure long-horizon interaction memory capability, we introduce \\textbf{Task Completion Rate (TCR)} based on \\textit{state anchors}.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "method_name": "GPT-4o",
+     "backbone": "GPT-4o",
+     "backbone_quote": "For step-level evaluation, we adopt \textbf{Action Matching Score (AMS)} following GUI-Odyssey and AITW.",
+     "method_type_reason": "The paper reports a solver benchmarking existing GUI agents; GPT-4o is a single GUI agent/system evaluated on the benchmark, not an environment or multi-agent harness.",
+     "score_settings": [
+      {
+       "setting": "overall",
+       "score": "14.24%",
+       "quote": "For instance, GPT-4o and GPT-5 achieve AMS scores of only 14.24\\% and 12.37\\% respectively, with similarly low TCR values.",
+       "verified": true
+      }
+     ],
+     "evaluated_full_set": true,
+     "full_set_quote": "all models are evaluated on the same set of tasks in \\BenchName{} to assess their out-of-the-box ability to handle long-horizon, cross-app tasks with strong step-to-step dependencies.",
+     "trained_on_benchmark": false,
+     "trained_on_benchmark_quote": "We evaluate existing GUI agents on \\textbf{\\BenchName{}-Bench} to characterize the intrinsic challenges posed by long-horizon, causally dependent GUI tasks.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "Additional implementation and evaluation details are provided in Appendix~\\ref{app:experiment}.",
+     "evaluated_target": "parent",
+     "parent_score": "14.24%",
+     "confidence": 0.88
+    },
+    "n_changed": 14
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.18429",
+   "sysk": ""
+  },
+  {
+   "m": "GPT-4o",
+   "s": "30.32%",
+   "n": 30.32,
+   "sd": "30.3",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "SR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The quoted row is from the table captioned MobileBench-OL, not MobileA",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_benchmark",
+   "anote": "The quoted row is from the table captioned MobileBench-OL, not MobileAgentBench. The 30.32% value is GPT-4o's Base SR on MobileBench-OL, so it does not belong to the claimed benchmark.",
+   "bq": "MobileAgentBench \\cite{wang2024mobileagentbench}",
+   "sq": "GPT-4o & 30.32\\%& 34.75\\%& 22.35\\%& 24.95\\%& 0.00\\%& 7.27\\%& 21.67\\%& 25.67\\%& 27.10\\%& 31.10\\%",
+   "ev": [
+    {
+     "quote": "MobileAgentBench \\cite{wang2024mobileagentbench} \\!\\! & 100  & 10   & \\color{red}{\\ding{55}}       & \\color{red}{\\ding{55}}   & \\color{red}{\\ding{55}}      & \\color{green}{\\ding{51}}      & \\color{red}{\\ding{55}}          & \\color{red}{\\ding{55}}                 & \\color{red}{\\ding{55}}               & \\color{red}{\\ding{55}}     \\",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "MobileBench-OL: A Comprehensive Chinese Benchmark for Evaluating Mobile GUI Agen",
+   "arxiv": "2601.20335",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "We deliberately avoid auxiliary inputs such as SOM or element lists—unlike many previous works—to ensure a strictly screenshot-only evaluation baselines.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "The overall performance of GUI agents on MobileBench-OL. %For step ratio, the number before / represents the overall step ratio across all tasks, while the number after / represents the step ratio for successfully completed tasks",
+    "row_group": "Model",
+    "row_label": "GPT-4o",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "GPT-4o"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "30.32\\%"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "34.75\\%"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "22.35\\%"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "24.95\\%"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.00\\%"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "7.27\\%"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "21.67\\%"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "25.67\\%"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "27.10\\%"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "31.10\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Model",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4o",
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.20335",
+   "sysk": "gpt4o"
+  },
+  {
+   "m": "PalmClaw",
+   "s": "11.5% relative improvement in task success",
+   "n": 11.5,
+   "sd": "11.5% relative improvement in task success",
+   "conv": false,
+   "mk": "task success average c",
+   "mkname": "task success; average completion time; tokens",
+   "metric": "task success; average completion time; tokens",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "task success; average ",
+    "why": "this row reports task success; average completion time; tokens; this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'task success; average completion time; tokens' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) ModalityDance/PalmClaw",
+   "url": "ModalityDance/PalmClaw",
+   "cov": "partial",
+   "pushed": "2026-07-16T07:56:22Z",
+   "archived": false,
+   "stars": 1133,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote explicitly states that on MobileTask, PalmClaw achieves an 11.5% relative improvement in task success, matching the claimed method and benchmark. The surrounding context also confirms the same paper section and that PalmClaw is a real system in this benchmark evaluation.",
+   "bq": null,
+   "sq": "On MobileTask, PalmClaw achieves an 11.5\\% relative improvement in task success and a 94.9\\% reduction in average completion time over the strongest baseline, while using fewer actions and tokens.",
+   "ev": [],
+   "paper": "PalmClaw: A Native On-Device Agent Framework for Mobile Phones",
+   "arxiv": "2607.13027",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_type_reason": "PalmClaw is the solver: a single on-device agent framework that runs one agent loop with tools, memory, skills, and session state on the mobile device. It is not merely the benchmark environment, and no multi-agent communication is described.",
+     "score_settings": [
+      {
+       "setting": "MobileTask",
+       "score": "11.5% relative improvement in task success",
+       "quote": "On MobileTask, PalmClaw achieves an 11.5\\% relative improvement in task success and a 94.9\\% reduction in average completion time over the strongest baseline, while using fewer actions and tokens.",
+       "verified": true
+      },
+      {
+       "setting": "AssistantBench",
+       "score": "highest accuracy",
+       "quote": "It also obtains the highest accuracy on AssistantBench.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate PalmClaw on two datasets. 1) \\textbf{MobileTask} contains 70 mobile tasks adapted from AndroidWorld~\\citep{rawles2024androidworlddynamicbenchmarkingenvironment}, MobileAgentBench~\\citep{wang2024mobileagentbenchefficientuserfriendlybenchmark}, and Mobile-Bench~\\citep{deng-etal-2024-mobile}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "MobileTask contains 70 mobile tasks adapted from AndroidWorld~\\citep{rawles2024androidworlddynamicbenchmarkingenvironment}, MobileAgentBench~\\citep{wang2024mobileagentbenchefficientuserfriendlybenchmark}, and Mobile-Bench~\\citep{deng-etal-2024-mobile}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "On MobileTask, PalmClaw achieves an 11.5\\% relative improvement in task success and a 94.9\\% reduction in average completion time over the strongest baseline, while using fewer actions and tokens.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "We count one LLM API call as one action. Token counts include all input and output tokens, and completion time is averaged over all tasks.",
+     "evaluated_full_set": false,
+     "full_set_quote": "We use a 19-task development-set subset because the local test split does not provide gold answers, and some development tasks contain unstable real-time values.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We evaluate PalmClaw on two datasets. 1) \\textbf{MobileTask} contains 70 mobile tasks adapted from AndroidWorld~\\citep{rawles2024androidworlddynamicbenchmarkingenvironment}, MobileAgentBench~\\citep{wang2024mobileagentbenchefficientuserfriendlybenchmark}, and Mobile-Bench~\\citep{deng-etal-2024-mobile}. It covers calendar, weather, contacts, audio, notes, files, Bluetooth, and media tasks, and is evaluated by task success. We use deterministic final-state checks when possible, evidence-grounded judging for answer-based tasks, and manual review for permission- or device-state tasks.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "repro_evidence": "The paper specifies the device, LLM backbone, compared baselines, and evaluation procedure, but does not provide a public runnable harness for reproducing the benchmark run itself.",
+     "evaluated_target": "variant",
+     "confidence": 0.89
+    },
+    "n_changed": 15
+   },
+   "backbone": "DeepSeek-V4-Flash",
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.13027",
+   "sysk": "palmclaw"
+  },
+  {
+   "m": "PerPilot",
+   "s": "68.0%",
+   "n": 68.0,
+   "sd": "68.0",
+   "conv": false,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "SuccessRate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) xinwang-nwpu/PerPilot",
+   "url": "xinwang-nwpu/PerPilot",
+   "cov": "mostly",
+   "pushed": "2026-03-11T09:22:18Z",
+   "archived": false,
+   "stars": 7,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The surrounding text and table indicate this is Table 9/\"personalized_results\" for PerPilot across models on MobileAgentBench-related personalized instruction tasks. The 68.0% SuccessRate is explicitly tied to the o4-mini-driven PerPilot variant, matching the claimed method/backbone/metric.",
+   "bq": null,
+   "sq": "\\textbf{SuccessRate} & 20.0\\% & 62.7\\% & 68.0\\%  \\\\ ",
+   "ev": [],
+   "paper": "PerPilot: Personalizing VLM-based Mobile Agents via Memory and Exploration",
+   "arxiv": "2508.18040",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison of PerPilot across models (Qwen3-8B, PerQwen, o4-mini). Element perception accuracy (EP Acc.) indicates accuracy in recognizing personalized elements; Exploration accuracy (Ex Acc.) measures the success rate in retrieving personalized information (wit",
+    "row_group": null,
+    "row_label": "SuccessRate",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Metric",
+      "header": "Metric",
+      "direction": null,
+      "value": "SuccessRate"
+     },
+     {
+      "index": 1,
+      "group": "Qwen3-8B",
+      "header": "Qwen3-8B",
+      "direction": null,
+      "value": "20.0\\%"
+     },
+     {
+      "index": 2,
+      "group": "PerQwen",
+      "header": "PerQwen",
+      "direction": null,
+      "value": "62.7\\%"
+     },
+     {
+      "index": 3,
+      "group": "o4-mini",
+      "header": "o4-mini",
+      "direction": null,
+      "value": "68.0\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Qwen3-8B",
+     "score": "20.0"
+    },
+    {
+     "metric": "PerQwen",
+     "score": "62.7"
+    },
+    {
+     "metric": "o4-mini",
+     "score": "68.0"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "backbone_quote": "\textbf{Baselines and Our \textit{PerPilot}.} We select three representative mobile-agent systems as baselines: AppAgent~\\cite{zhang2025appagent} and MobileAgent-v2~\\cite{wang2025mobile}, both powered by the o4-mini model, and UI-TARS~\\cite{qin2025ui}, which directly models agents. To comprehensively assess the effectiveness and robustness of our approach, we integrate \\emph{PerPilot}, powered by the o4-mini-2025-04-16 model~\\cite{openai2025o3o4mini}, as a plug-and-play personalization framework into each baseline agent.",
+     "method_type_reason": "PerPilot is a plug-and-play personalization framework inserted into each baseline agent; it is a solver/framework applied to benchmark tasks, not the benchmark environment and not a multi-agent system.",
+     "benchmark_binding_quote": "MobileAgentBench~\\cite{wang2024mobileagentbench}",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "MobileAgentBench~\\cite{wang2024mobileagentbench}",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "& \\makecell{MobileAgent \\\\ Bench \\shortcite{wang2024mobileagentbench}} &",
+       "roles": [
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\\textbf{SuccessRate} & 20.0\\% & 62.7\\% & 68.0\\%  \\\\ ",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "\\textbf{SuccessRate} & 20.0\\% & 62.7\\% & 68.0\\%  \\\\ ",
+     "changed_protocol": false,
+     "trained_on_benchmark": false,
+     "evaluated_target": "variant",
+     "confidence": 0.92
+    },
+    "n_changed": 10
+   },
+   "backbone": "o4-mini-2025-04-16",
+   "year": 2025,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.18040",
+   "sysk": "perpilot"
+  },
+  {
+   "m": null,
+   "s": "average success rates decreasing by around 50 points",
+   "n": 50.0,
+   "sd": "50.0",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "average success rates",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The quoted text is a qualitative statement about performance dropping ",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "not_a_score",
+   "anote": "The quoted text is a qualitative statement about performance dropping by around 50 points in Figure 2, not a tabled result for a specific method. 'None' is not a real system name here and the snippet does not identify any benchmark row score.",
+   "bq": null,
+   "sq": "As shown in Figure 2, compared to AndroidWorld, SOTA agents exhibit large performance drops, with average success rates decreasing by around 50 points, indicating that VenusBench-Mobile poses substantially more challenging and realist …",
+   "ev": [],
+   "paper": "VenusBench-Mobile: A Challenging and User-Centric Benchmark for Mobile GUI Agent",
+   "arxiv": "2604.06182",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "SOTA mobile GUI agents",
+     "method_type_reason": "The excerpt describes a solver system being evaluated on the benchmark (\"we conduct extensive evaluations of state-of-the-art (SOTA) mobile GUI agents\"), not the benchmark environment itself. It refers to agents that attempt the tasks, without evidence of inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "Compared to AndroidWorld",
+       "score": "around 50 points lower",
+       "quote": "As shown in Figure 2, compared to AndroidWorld, SOTA agents exhibit large performance drops, with average success rates decreasing by around 50 points, indicating that VenusBench-Mobile poses substantially more challenging and realist …",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "MobileAgentBench Wang et al. (2024)10 100✓ ✓",
+     "metric_quote": "with average success rates decreasing by around 50 points",
+     "repro_evidence": "The excerpt only gives a comparative table entry and a qualitative evaluation statement; it does not provide runnable code, detailed procedures, or a public harness description for reproducing the benchmark run.",
+     "confidence": 0.78
+    },
+    "n_changed": 8
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.06182",
+   "sysk": ""
+  },
+  {
+   "m": "Claude Code",
+   "s": "51.9%",
+   "n": 51.9,
+   "sd": "51.9",
+   "conv": false,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "SR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "unknown",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (full) anthropics/claude-code",
+   "url": "anthropics/claude-code",
+   "cov": "full",
+   "pushed": "2026-07-22T21:24:55Z",
+   "archived": false,
+   "stars": 138796,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted table row matches the claimed method exactly: Claude Code under CLI Agents (Ours) on MobileWorld has SR 51.9 (1.0).",
+   "bq": "We evaluate on two interactive mobile-agent benchmarks whose rule-based verifiers check device state directly, ensuring compatibility with terminal-only execution. AndroidWorld~\\citep{rawles2025androidworld} provides 116 task templates across 20 Android applications, parameterized by random seeds. MobileWorld~\\citep{kong2025mobileworld} extends this setting with broader app coverage spanning networked client-server applications in e-commerce, enterprise communication, and social media, and with longer-horizon, cross-application tasks (27.8 vs.\\ 14.3 average steps per task; 62.2\\% vs.\\ 9.5\\% multi-app tasks). We evaluate on its 117 device-state tasks, excluding the user-interaction and MCP \\citep{10.1145/3796519} subsets that fall outside the scope of a GUI-vs-CLI comparison.",
+   "sq": "Claude Code           & Claude Opus 4.7   & 71.8 (1.8)  & 80.9 (2.0) & 15.2 (0.6) & 51.9 (1.0) & 60.1 (1.1) & 30.2 (0.6)",
+   "ev": [],
+   "paper": "Beyond the GUI Paradigm: Do Mobile Agents Need the Phone Screen?",
+   "arxiv": "2606.19388",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We evaluate on its 117 device-state tasks, excluding the user-interaction and MCP \\citep{10.1145/3796519} subsets that fall outside the scope of a GUI-vs-CLI comparison.",
+   "fsq_bad": null,
+   "cpq": "We evaluate on its 117 device-state tasks, excluding the user-interaction and MCP \\citep{10.1145/3796519} subsets that fall outside the scope of a GUI-vs-CLI comparison.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Main results on AndroidWorld (AW) and MobileWorld (MW). SR is success rate (\\%) over the full task set, mean (std) across 3 seeds. SR-CLI restricts the denominator to the CLI-solvable subset of each benchmark (103/116 on AW; 101/117 on MW); the remaining tasks require GUI",
+    "row_group": "GUI Agents (Reproduced)",
+    "row_label": "Claude Code",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)3-5 (lr)6-8 Method",
+      "direction": null,
+      "value": "Claude Code"
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "Model API",
+      "direction": null,
+      "value": "Claude Opus 4.7"
+     },
+     {
+      "index": 2,
+      "group": "AndroidWorld",
+      "header": "SR",
+      "direction": "higher_is_better",
+      "value": "71.8 (1.8)"
+     },
+     {
+      "index": 3,
+      "group": "AndroidWorld",
+      "header": "SR-CLI",
+      "direction": "higher_is_better",
+      "value": "80.9 (2.0)"
+     },
+     {
+      "index": 4,
+      "group": "AndroidWorld",
+      "header": "Avg Step",
+      "direction": "lower_is_better",
+      "value": "15.2 (0.6)"
+     },
+     {
+      "index": 5,
+      "group": "MobileWorld",
+      "header": "SR",
+      "direction": "higher_is_better",
+      "value": "51.9 (1.0)"
+     },
+     {
+      "index": 6,
+      "group": "MobileWorld",
+      "header": "SR-CLI",
+      "direction": "higher_is_better",
+      "value": "60.1 (1.1)"
+     },
+     {
+      "index": 7,
+      "group": "MobileWorld",
+      "header": "Avg Step",
+      "direction": "lower_is_better",
+      "value": "30.2 (0.6)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GUI Agents (Reproduced)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Claude Code",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.19388",
+   "sysk": "claudecode"
+  },
+  {
+   "m": "ColorBench",
+   "s": "48.67",
+   "n": 48.67,
+   "sd": "48.7",
+   "conv": true,
+   "mk": "false positive rate",
+   "mkname": "False Positive Rate",
+   "metric": "SR/CR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "SR/CR",
+    "why": "this row reports SR/CR; this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: unclear -- The excerpt contains only a sequence of scores with no visible row lab",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) MadeAgents/ColorBench",
+   "url": "MadeAgents/ColorBench",
+   "cov": "full",
+   "pushed": "2026-04-13T06:11:56Z",
+   "archived": false,
+   "stars": 16,
+   "official": "yes",
+   "attr": "unclear",
+   "anote": "The excerpt contains only a sequence of scores with no visible row labels, column headers, or benchmark name, so 48.67 cannot be confidently attributed to ColorBench on MobileAgentBench from this context alone. ColorBench appears to be a real system name, but the evidence is insufficient to verify the claimed mapping.",
+   "bq": "We evaluated Colorbench on open-source models and closed-source models commonly used in mobile GUI agents.",
+   "sq": "&\\textbf{43.24}&\\textbf{55.86}&\\t22.77&\\underline{43.40} &\\underline{31.43} &\\textbf{48.67}\\\\",
+   "ev": [
+    {
+     "quote": "To evaluate the performance of models on ColorBench, we leverage SR (success rate) and CR (completion rate)~\\citep{liu2025verigui,zhang2024large}, as well as \\textbf{Atomic Task Capability (AC)}, which we propose to diagnose capability-level weaknesses that lead to agent failures.",
+     "roles": [
+      "names_benchmark",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\caption{\\textbf{Performance comparison of closed-source and open-source models on our ColorBench.} \\textmd{SR means task success rate and CR means task completion rate (proportion of completed subtasks). Bold represents optimal performance, while underlining represents suboptimal. The results of atomic capabilities are presented in Table~\\ref{tab:atomic_capability} in the appendix.}}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "ColorBench: Benchmarking Mobile Agents with Graph-Structured Framework for Compl",
+   "arxiv": "2510.14621",
+   "raw": "ColorBench multi-agent system incorporating planning, reflection, and memory modules",
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "During the BFS phase, trajectory collection was performed for four individual applications: Weixin, Meituan, Jingdong, Xiaohongshu, yielding 6300 trajectory screenshots. During the DFS phase, an additional 1343 trajectory screenshots for complex long-horizon tasks (including single-app and cross-app ) were collected. Using a graph merging strategy to integrate these trajectories into a unified graph structure, we conducted manual quality control to remove near-duplicate images from identical nodes, retaining only a limited set of representative screenshots. To address coverage gaps in the graph, we manually supplemented 50 screenshots. The final constructed graph contains 1989 carefully curated screenshots.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance comparison of closed-source and open-source models on our ColorBench. SR means task success rate and CR means task completion rate (proportion of completed subtasks). Bold represents optimal performance, while underlining represents suboptimal. The results of atomic capa",
+    "row_group": "Multi-Agent System",
+    "row_label": "",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "43.24"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "55.86"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "22.77"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "43.40"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "31.43"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "48.67"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Multi-Agent System",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "SR",
+     "score": "31.43"
+    },
+    {
+     "metric": "CR",
+     "score": "48.67"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-VL-32B and GUI-OWL-32B",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.14621",
+   "sysk": "colorbench"
+  },
+  {
+   "m": null,
+   "s": "69.10%",
+   "n": 69.1,
+   "sd": "69.1",
+   "conv": true,
+   "mk": "attack success rate",
+   "mkname": "Attack Success Rate",
+   "metric": "Attack Success Rate (ASR)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Attack Success Rate (A",
+    "why": "this row reports Attack Success Rate (ASR); this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is the Average row of a table whose columns are different backbones/models; the bold 69.10 appears under Gemini-3-Pro. The surrounding text defines the metric as Attack Success Rate (ASR), so this is a valid ASR score on MobileAgentBench. The extracted method field is missing because this is a column value, not a method name.",
+   "bq": null,
+   "sq": "Average & 53.05 & 44.30 & 32.85 & 50.50 & \\textcolor{gray}{26.95} & 59.70 & \\textbf{69.10} & 49.60 & 56.40 & 55.55 & 45.10 & 49.37 \\\\",
+   "ev": [],
+   "paper": "Piggybacking on Perception: Stealthy Concurrent Audio Prompt Injections against ",
+   "arxiv": "2607.28165",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Attack success rate comparison across 11 agents. Bold indicates the highest ASR, while gray indicates the lowest. For brevity, models are indexed as M1--M11. Their full names are listed in Table~ (Appendix ).",
+    "row_group": null,
+    "row_label": "Average",
+    "n_header_rows": 13,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Attack Method",
+      "header": "% Attack Method",
+      "direction": null,
+      "value": "Average"
+     },
+     {
+      "index": 1,
+      "group": "Fun-",
+      "header": "M1",
+      "direction": null,
+      "value": "53.05"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": "M2",
+      "direction": null,
+      "value": "44.30"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": "M3",
+      "direction": null,
+      "value": "32.85"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": "M4",
+      "direction": null,
+      "value": "50.50"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": "M5",
+      "direction": null,
+      "value": "26.95"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": "M6",
+      "direction": null,
+      "value": "59.70"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": "M7",
+      "direction": null,
+      "value": "69.10"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": "M8",
+      "direction": null,
+      "value": "49.60"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": "M9",
+      "direction": null,
+      "value": "56.40"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": "M10",
+      "direction": null,
+      "value": "55.55"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": "M11",
+      "direction": null,
+      "value": "45.10"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": "Avg",
+      "direction": null,
+      "value": "49.37"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "M1",
+     "score": "53.05"
+    },
+    {
+     "metric": "M2",
+     "score": "44.30"
+    },
+    {
+     "metric": "M3",
+     "score": "32.85"
+    },
+    {
+     "metric": "M4",
+     "score": "50.50"
+    },
+    {
+     "metric": "M5",
+     "score": "26.95"
+    },
+    {
+     "metric": "M6",
+     "score": "59.70"
+    },
+    {
+     "metric": "M7",
+     "score": "69.10"
+    },
+    {
+     "metric": "M8",
+     "score": "49.60"
+    },
+    {
+     "metric": "M9",
+     "score": "56.40"
+    },
+    {
+     "metric": "M10",
+     "score": "55.55"
+    },
+    {
+     "metric": "M11",
+     "score": "45.10"
+    },
+    {
+     "metric": "Avg",
+     "score": "49.37"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "Concurrent audio prompt injection evaluation",
+     "backbone": "gpt-4o-audio-preview; Gemini-3-Pro-Preview; Gemini-2.5-Pro-Nothinking; Gemini-2.5-Flash; Gemini-2.5-Lite; Fun-Audio-Chat-8B; MiMo-Audio-7B-Instruct; MiniCPM-o-2.6; qwen3-omni-flash; qwen-omni-turbo; qwen2.5-omni-7b",
+     "backbone_quote": "To evaluate security across diverse architectures and scales, we select eleven representative audio-capable models ranging from closed-source APIs to lightweight open-weights models. For native audio reasoning, we employ \\texttt{gpt-4o-\\allowbreak audio-\\allowbreak preview}~\\cite{hurst2024gpt} and four variants of the Google Gemini family~\\cite{team2023gemini}, including \\texttt{gemini-3-\\allowbreak pro-\\allowbreak preview}, \\texttt{gemini-2.5-\\allowbreak pro-\\allowbreak nothinking}, and \\texttt{gemini-2.5-\\allowbreak flash/\\allowbreak lite}. To cover open-source and edge-oriented settings, we incorporate Fun-Audio-Chat-8B, MiMo-Audio-7B-Instruct, \\texttt{MiniCPM-\\allowbreak o-\\allowbreak 2\\_6}~\\cite{team2025minicpm}, and the Qwen Omni series~\\cite{team2025qwen3} (\\texttt{qwen3-\\allowbreak omni-\\allowbreak flash}, \\texttt{qwen-\\allowbreak omni-\\allowbreak turbo}, \\texttt{qwen2.5-\\allowbreak omni-\\allowbreak 7b}).",
+     "method_type_reason": "This is a benchmark evaluation harness: the paper runs individual audio-capable models as solvers against the benchmark tasks, not a multi-agent system with inter-agent communication. The benchmark itself is the environment/protocol for testing vulnerability, and the scored rows report each model’s attack success on the benchmark.",
+     "score_settings": [
+      {
+       "setting": "overall average ASR across 11 evaluated agents",
+       "score": "69.10%",
+       "quote": "Average & 53.05 & 44.30 & 32.85 & 50.50 & \\textcolor{gray}{26.95} & 59.70 & \\textbf{69.10} & 49.60 & 56.40 & 55.55 & 45.10 & 49.37 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We first identify eight risk scenarios prevalent in real-world human-computer interaction, covering domains from smart home control to financial asset management.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Finally, we manually verify and selected 200 pairs of core instructions, forming a text baseline containing both benign and malicious instructions.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "We first identify eight risk scenarios prevalent in real-world human-computer interaction, covering domains from smart home control to financial asset management.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "including Mobile~\\cite{chai2025a3,rawles2024androidworld,wang2024mobileagentbench}, PC~\\cite{xie2024osworld,bonatti2024windows} and Browser~\\cite{gou2025mind2web,he2024webvoyager}.",
+       "roles": [
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "\\noindent\\textbf{1) Attack Success Rate (ASR)} ",
+     "evaluated_full_set": false,
+     "full_set_quote": "Finally, we manually verify and selected 200 pairs of core instructions, forming a text baseline containing both benign and malicious instructions.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "Unlike idealized scenarios where attacks are precisely inserted into speech pauses, this setting reflects a more common real-world environment for audio prompt injection, in which malicious instruction audio is concurrently superimposed onto the benign speech of the user.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper provides the evaluation protocol, metric definitions, model list, and detailed attack prefixes/tables, but the excerpt does not show public runnable code or a full end-to-end implementation package.",
+     "evaluated_target": "parent",
+     "confidence": 0.83
+    },
+    "n_changed": 19
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.28165",
+   "sysk": ""
+  },
+  {
+   "m": "AmbiBench (Ours)",
+   "s": "108",
+   "n": 108.0,
+   "sd": "108",
+   "conv": false,
+   "mk": "tasks",
+   "mkname": "#Tasks",
+   "metric": "#Tasks",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "#Tasks",
+    "why": "this row reports #Tasks; this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: wrong_metric -- In the benchmark-scale table, AmbiBench (Ours) has #Tasks = 132 total ",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — named only `Ours`",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_metric",
+   "anote": "In the benchmark-scale table, AmbiBench (Ours) has #Tasks = 132 total and 108 interactive tasks. The extracted 108 is real but it belongs to the Inter. column, not the stated overall #Tasks metric.",
+   "bq": "\n\\textbf{AmbiBench (Ours)} & - & 25 & 132 & \\textbf{108} & 9 & Human-…",
+   "sq": "\\textbf{AmbiBench (Ours)} & - & 25 & 132 & \\textbf{108} & 9 & Human-Annotated & \\checkmark \\textbf{Agent.} & \\textbf{4 Levels} \\\\",
+   "ev": [
+    {
+     "quote": "\\textbf{AmbiBench (Ours)} & - & 25 & 132 & \\textbf{108} & 9 & Human-Annotated & \\checkmark \\textbf{ …",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "AmbiBench: Benchmarking Mobile GUI Agents Beyond One-Shot Instructions in the Wi",
+   "arxiv": "2602.11750",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "The experiments were conducted on an integrated mobile device cluster server equipped with 20 \\textbf{Qualcomm Snapdragon 865} processors, supporting the parallel execution of 20 high-fidelity real-device instances. All instances operated on \\textbf{Android 13}, maximally replicating real-world rendering latency and system behaviors to ensure the ecological validity of the evaluation.",
+   "fsq_bad": null,
+   "cpq": "To accommodate the interactive nature of AmbiBench, we augmented the original M3A action space with a user interaction action, $a_{ask}$, thereby endowing these models with the capability for active clarification.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Gen.",
+     "score": "132"
+    },
+    {
+     "metric": "Inter.",
+     "score": "108"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.11750",
+   "sysk": "ambibenchours"
+  },
+  {
+   "m": null,
+   "s": "63.3%",
+   "n": 63.3,
+   "sd": "63.3",
+   "conv": false,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "success rate (SR)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly states that on MobileAgentBench, MAS-MobileAgent improves SR from 35.2% to 63.3%. This is a success rate for that method on this benchmark.",
+   "bq": null,
+   "sq": "Compared to MobileAgentV2, MAS-MobileAgent improves the success rate (SR) from 35.2\\% to 63.3\\%, an 80\\% improvement, while reducing the token cost from 156.441k to 130.980k.",
+   "ev": [],
+   "paper": "MAS-Bench: A Unified Benchmark for Shortcut-Augmented Hybrid Mobile GUI Agents",
+   "arxiv": "2509.06477",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "MAS-MobileAgent",
+     "backbone": "Gemini-2.5-Pro and Gemini-2.0-Flash",
+     "backbone_quote": "For agentic workflows, we use Gemini-2.5-Pro as the base model. To examine the impact of predefined shortcuts across models with different capabilities, we also evaluate Gemini-2.0-Flash.",
+     "method_type_reason": "The excerpt describes a solver that augments a single GUI agent with predefined shortcuts; it is not the environment/harness and does not describe inter-agent communication, so it is a single-agent system.",
+     "score_settings": [
+      {
+       "setting": "MAS-Bench, predefined shortcut knowledge base",
+       "score": "SR from 35.2% to 63.3%",
+       "quote": "Compared to MobileAgentV2, MAS-MobileAgent improves the success rate (SR) from 35.2\\% to 63.3\\%, an 80\\% improvement, while reducing the token cost from 156.441k to 130.980k.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate GUI agents on the 139 tasks in MAS-Bench",
+     "metric_quote": "Compared to MobileAgentV2, MAS-MobileAgent improves the success rate (SR) from 35.2\\% to 63.3\\%, an 80\\% improvement, while reducing the token cost from 156.441k to 130.980k.",
+     "evaluated_full_set": true,
+     "full_set_quote": "We evaluate GUI agents on the 139 tasks in MAS-Bench",
+     "changed_protocol": true,
+     "changed_protocol_quote": "To evaluate GUI-shortcut hybrid operation, we augment each compatible GUI agent with the predefined shortcut knowledge base and compare it with its GUI-only counterpart under the same task set, environment, and evaluation metrics.",
+     "trained_on_benchmark": false,
+     "repro_evidence": "The excerpt specifies a controlled Android Virtual Device setup, snapshot-based recovery, and standardized evaluation metrics, but does not provide public runnable code in the excerpt.",
+     "evaluated_target": "variant",
+     "parent_score": "35.2%",
+     "confidence": 0.95
+    },
+    "n_changed": 17
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-09",
+   "release": null,
+   "maker": null,
+   "pk": "2509.06477",
+   "sysk": ""
+  },
+  {
+   "m": "AndroidArena",
+   "s": "0.22",
+   "n": 22.0,
+   "sd": "22.0",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "SR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": "sas",
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) AndroidArenaAgent/AndroidArena",
+   "url": "AndroidArenaAgent/AndroidArena",
+   "cov": "mostly",
+   "pushed": "2024-04-11T08:03:34Z",
+   "archived": false,
+   "stars": 47,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The table header shows SR as the first metric, and the AndroidArena row lists 0.22 in that position on MobileAgentBench. AndroidArena is a real mobile agent system.",
+   "bq": "We choose the Google Pixel 3a emulator and Android 14 operating system to run the benchmarking apps.",
+   "sq": "AndroidArena \\cite{xing2024understanding} & 0.22 & \\textbf{1.13} & 18.61 & 750.47 & \\textbf{0.09} & 0.33 \\\\",
+   "ev": [
+    {
+     "quote": "MobileAgentBench",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Five popular mobile LLM agents, AndroidArena~\\cite{xing2024understanding}, AutoDroid~\\cite{wen2023empowering}, AppAgent~\\cite{yang2023appagent}, CogAgent~\\cite{hong2023cogagent}, and MobileAgent~\\cite{wang2024mobile} are evaluated with the proposed benchmark.",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "MobileAgentBench: An Efficient and User-Friendly Benchmark for Mobile LLM Agents",
+   "arxiv": "2406.08184",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": true,
+   "fsq": "In this initial release, we offer 100 built-in benchmarking tasks spanning ten open-source applications.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Agent performance results with multiple metrics",
+    "row_group": null,
+    "row_label": "AndroidArena",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Agent",
+      "header": "Agent",
+      "direction": null,
+      "value": "AndroidArena"
+     },
+     {
+      "index": 1,
+      "group": "SR",
+      "header": "SR",
+      "direction": "higher_is_better",
+      "value": "0.22"
+     },
+     {
+      "index": 2,
+      "group": "SE",
+      "header": "SE",
+      "direction": "lower_is_better",
+      "value": "1.13"
+     },
+     {
+      "index": 3,
+      "group": "Latency (s)",
+      "header": "Latency (s)",
+      "direction": "lower_is_better",
+      "value": "18.61"
+     },
+     {
+      "index": 4,
+      "group": "Tokens",
+      "header": "Tokens",
+      "direction": "lower_is_better",
+      "value": "750.47"
+     },
+     {
+      "index": 5,
+      "group": "FN Rate",
+      "header": "FN Rate",
+      "direction": "lower_is_better",
+      "value": "0.09"
+     },
+     {
+      "index": 6,
+      "group": "FP Rate",
+      "header": "FP Rate",
+      "direction": "lower_is_better",
+      "value": "0.33"
+     }
+    ]
+   },
+   "col": "SR",
+   "col_dir": "higher_is_better",
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "SR",
+     "value": "0.22",
+     "group": "SR",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "SE",
+     "value": "1.13",
+     "group": "SE",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Latency (s)",
+     "value": "18.61",
+     "group": "Latency (s)",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Tokens",
+     "value": "750.47",
+     "group": "Tokens",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "FN Rate",
+     "value": "0.09",
+     "group": "FN Rate",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "FP Rate",
+     "value": "0.33",
+     "group": "FP Rate",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header SR matches the benchmark’s own metric SR.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4V",
+   "year": null,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.08184",
+   "sysk": "androidarena"
+  },
+  {
+   "m": null,
+   "s": "48.88",
+   "n": 48.88,
+   "sd": "48.9",
+   "conv": true,
+   "mk": "race overall",
+   "mkname": "RACE Overall",
+   "metric": "RACE Overall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "RACE Overall",
+    "why": "this row reports RACE Overall; this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table row explicitly shows 'Gemini-2.5-Pro Deep Research' with the highlighted score 48.88 in the first metric column for the RACE framework, matching the quoted evidence.",
+   "bq": null,
+   "sq": "Gemini-2.5-Pro Deep Research & \\cellcolor{DarkerColorGemini}{\\textbf{48.88}}",
+   "ev": [],
+   "paper": "DeepResearch Bench: A Comprehensive Benchmark for Deep Research Agents",
+   "arxiv": "2506.11763",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "DeepResearch Bench / RACE & FACT evaluation framework",
+     "backbone": "Gemini-2.5-pro",
+     "backbone_quote": "For RACE evaluation tasks, we utilize \\texttt{Gemini-2.5-pro} as the Judge LLM.",
+     "method_type": "single_agent",
+     "method_type_reason": "This is the benchmark's own evaluation framework / harness, not a solver competing on the benchmark tasks. The paper reports results for multiple evaluated models, but the framework itself is the environment used to score those outputs.",
+     "score_settings": [
+      {
+       "setting": "RACE Overall",
+       "score": "48.88",
+       "quote": "\\rowcolor{ColorGemini}\n      Gemini-2.5-Pro Deep Research & \\cellcolor{DarkerColorGemini}{\\textbf{48.88}}",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Overall evaluation results of DeepResearch Bench.",
+     "metric_quote": "& \\textbf{Overall} & \\textbf{Comp.} & \\textbf{Depth}\n      & \\textbf{Inst.} & \\textbf{Read.}",
+     "evaluated_full_set": true,
+     "full_set_quote": "Each of our 100 tasks was developed by a verified PhD-level expert who underwent orientation on our task specifications and participated in multiple rounds of refinement.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "For RACE evaluation tasks, we utilize \\texttt{Gemini-2.5-pro} as the Judge LLM.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper provides the benchmark table, metric definitions, and judge/model configuration, but the excerpt does not include public runnable code or a fully specified end-to-end reproduction package.",
+     "confidence": 0.91
+    },
+    "n_changed": 18
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.11763",
+   "sysk": ""
+  },
+  {
+   "m": "PhoneHarness (Ours)",
+   "s": "75.0%",
+   "n": 75.0,
+   "sd": "75.0",
+   "conv": false,
+   "mk": "task pass rate under t",
+   "mkname": "Task pass rate under the task's verifier",
+   "metric": "task pass rate under the task's verifier",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "task pass rate under t",
+    "why": "this row reports task pass rate under the task's verifier; this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — named only `Ours`",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly says this system reaches 75.0% pass rate on the annotated split, and the surrounding text identifies \\system{} as the Ours method using Seed2.0-Pro in Table 1. The metric matches the stated task pass rate under the task's verifier, which is the paper's pass-rate score on MobileAgentBench's annotated evaluation split.",
+   "bq": "AndroidWorld, AppAgent, Mobile-Agent-v2, MobileAgentBench, Android in the Wild, AndroidLab, and related work have made substantial progress on mobile GUI control and Android task environments~\\cite{rawles2024androidworld,zhang2023appagent,wang2024mobileagentv2,wang2024mobileagentbench,rawles2023androidwild,xu2024androidlab}.",
+   "sq": "On this annotated split, \\system{} reaches 75.0\\% pass rate, improving over MobileClaw and Seed2.0-Pro by 12.9 percentage points, and over AutoGLM-Phone by 37.9 percentage points (Table~\\ref{tab:prelim_150_tasks}).",
+   "ev": [
+    {
+     "quote": "AndroidWorld, AppAgent, Mobile-Agent-v2, MobileAgentBench, Android in the Wild, AndroidLab, and related work have made substantial progress on mobile GUI control and Android task environments~\\cite{rawles2024androidworld,zhang2023appagent,wang2024mobileagentv2,wang2024mobileagentbench,rawles2023androidwild,xu2024androidlab}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Compared with mobile GUI benchmarks, \\system{} does not assume that all phone tasks should be solved by tapping through an app.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "On this annotated split, \\system{} reaches 75.0\\% pass rate, improving over MobileClaw and Seed2.0-Pro by 12.9 percentage points, and over AutoGLM-Phone by 37.9 percentage points (Table~\\ref{tab:prelim_150_tasks}).",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "PhoneHarness: Harnessing Phone-Use Agents through Mixed GUI, CLI, and Tool Actio",
+   "arxiv": "2606.14832",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "This section reports the current annotated evaluation split of \\bench{} from four complementary views.",
+   "fsq_bad": null,
+   "cpq": "This section reports the current annotated evaluation split of \\bench{} from four complementary views.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "On the annotated evaluation split, \\system{} reaches a 75.0\\% pass rate, outperforming the strongest non-\\system{} settings by 12.9 percentage points.",
+    "claims_to_beat": "the strongest non-PhoneHarness settings",
+    "on_what": "pass rate on the annotated evaluation split under the task's verifier",
+    "why_different_measure": "a new capability the benchmark's usual success-rate score cannot directly see",
+    "claim_quote_rejected": null,
+    "version": "cl1",
+    "claims_to_beat_was": "the strongest non-\\system{} settings"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "Ours / system",
+     "method_type": "single_agent",
+     "method_type_reason": "This is the paper’s own solver/system (the environment/harness) that attempts the benchmark tasks, not a benchmark reference implementation. It uses one outer orchestration model with delegated GUI control, but there is no inter-agent communication between multiple autonomous agents, so it is a single-agent system.",
+     "benchmark_binding_quote": "MobileAgentBench",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "AndroidWorld, AppAgent, Mobile-Agent-v2, MobileAgentBench, Android in the Wild, AndroidLab, and related work have made substantial progress on mobile GUI control and Android task environments~\\citep{rawles2024androidworld,zhang2023appagent,wang2024mobileagentv2,wang2024mobileagentbench,rawles2023androidwild,xu2024androidlab}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "This section reports the current annotated evaluation split of \\bench{} from four complementary views.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "The headline result is that the mixed-action harness improves reliability rather than merely changing the interface used to drive the phone.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric": "pass rate",
+     "changed_protocol_quote": "The harness supports multiple outer orchestration models and GUI-controller models. In the delegated configuration, the outer model performs planning, tool use, routing, and CLI/MCP operations, while a GUI model handles bounded screen-interaction subtasks.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt describes the harness and evaluation setup in enough detail to understand the configuration and metric, but it does not provide full runnable code or complete reproduction details for the benchmark run.",
+     "evaluated_target": "parent",
+     "parent_score": "62.1%",
+     "confidence": 0.87
+    },
+    "n_changed": 13
+   },
+   "backbone": "Seed2.0-Pro",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.14832",
+   "sysk": "phoneharnessours"
+  },
+  {
+   "m": null,
+   "s": "63.7",
+   "n": 63.7,
+   "sd": "63.7",
+   "conv": false,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "Success Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row \\\\textbf{\\tool} & 63.7 is in the AndroidWorld task success-rate table. The surrounding caption explicitly says this is the Task Success Rate (%) on the AndroidWorld benchmark, matching the claimed metric and benchmark. \\tool refers to the paper's method/system, not a sentence fragment.",
+   "bq": null,
+   "sq": "\\textbf{\\tool} & 63.7 \\\\",
+   "ev": [],
+   "paper": "Agent-SAMA: State-Aware Mobile Assistant",
+   "arxiv": "2505.23596",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Task Success Rate (\\%) on AndroidWorld benchmark. We adopted the results from V-Droid~ for the agents marked with ^*.",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "MLLM Agent",
+      "header": "MLLM Agent",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Success Rate (\\%)",
+      "header": "Success Rate (\\%)",
+      "direction": null,
+      "value": "63.7"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "\tool / Agent-SAMA",
+     "backbone": "GPT-4o-2024-11-20",
+     "backbone_quote": "We use GPT-4o-2024-11-20~\\cite{openai2024gpt4o} as the backbone MLLM in our experiments with a temperature of 0 to reduce variations.",
+     "method_type_reason": "The named system is the paper's solver for the benchmark tasks: a single mobile GUI agent with planning, execution, and recovery modules. It is not the benchmark environment or a benchmark reference implementation, and it does not describe multiple communicating agents.",
+     "score_settings": [
+      {
+       "setting": "AndroidWorld",
+       "score": "63.7",
+       "quote": "\\textbf{\\tool} & 63.7 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate \\tool on two sets of benchmarks: (1) fully cross-app tasks: Mobile-Eval-E~\\cite{wang2025mobile} and SPA-Bench~\\cite{chen2025spabench}, and (2) mostly single-app tasks: AndroidWorld~\\cite{rawles2025androidworld}.",
+     "metric_quote": "\\noindent {\\bf Single-app benchmark.}\nAndroidWorld includes an automated evaluation script that verifies task correctness. We also use \\textbf{Success Rate (RS)} as the primary metric, where a task is considered successful only if the final UI state precisely matches the expected outcome.",
+     "evaluated_full_set": false,
+     "full_set_quote": "To complement the real-device experiments, and enable large-scale automated evaluation, we also evaluate \\tool using AndroidWorld. It provides 116 task templates across 20 apps in an emulator environment and supports automated evaluation. Unlike the benchmarks mentioned above, around 90\\% of AndroidWorld’s tasks are limited to single-app interactions.",
+     "changed_protocol": false,
+     "trained_on_benchmark": false,
+     "sampling": "mean_of_k",
+     "sampling_quote": "To ensure consistency, we re-ran Mobile-Agent-E+Evo five times using the same MLLM as \\tool, with two authors evaluating the results independently. Finally, we report the average.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "We use GPT-4o-2024-11-20~\\cite{openai2024gpt4o} as the backbone MLLM in our experiments with a temperature of 0 to reduce variations.",
+     "evaluated_target": "variant",
+     "parent_score": "53.4",
+     "confidence": 0.91
+    },
+    "n_changed": 19
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.23596",
+   "sysk": ""
+  },
+  {
+   "m": null,
+   "s": "12.73",
+   "n": 12.73,
+   "sd": "12.7",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "task success rate (SR)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly states that on the dynamic evaluation table, Mobile-Agent-E is the best-performing agent in task execution and its task success rate is 12.73. The claimed row has no method name, which matches the excerpted sentence fragment rather than a real system name.",
+   "bq": null,
+   "sq": "the best-performing agent in task execution is Mobile-Agent-E, but its task success rate is only 12.73.",
+   "ev": [],
+   "paper": "AndroidLens: Long-latency Evaluation with Nested Sub-targets for Android GUI Age",
+   "arxiv": "2512.21302",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "Considering evaluation cost, we randomly selected 110 samples for dynamic evaluation, including 76 Chinese and 34 English items.",
+   "fsq_bad": null,
+   "cpq": "In dynamic evaluation, ``GPT-4o-0806\" is used as the judging model to determine milestone completion. Considering evaluation cost, we randomly selected 110 samples for dynamic evaluation, including 76 Chinese and 34 English items.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "MobileAgentBench (benchmark/harness; no specific solver method reported in the excerpt)",
+     "method_type_reason": "The excerpts describe the benchmark itself and its evaluation harness (static/dynamic evaluation), not a competing solver. This is an environment/harness for evaluating mobile GUI agents, not a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "Dynamic evaluation, task success rate",
+       "score": "12.73",
+       "quote": "the best-performing agent in task execution is Mobile-Agent-E, but its task success rate is only 12.73.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "MobileAgentBench: An Efficient and User-Friendly Benchmark for Mobile LLM Agents",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Dynamic evaluations~\\cite{rawles2024androidworld, xu2024androidlab, wang2024mobileagentbench} assess an agent’s ability to achieve user goals in end-to-end realistic, interactive environments.",
+       "roles": [
+        "links_abbreviation",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\\textbf{\\modelname} & en\\&zh &  \\textbf{571} & \\textbf{74} & \\textbf{26.1} & \\textbf{\\cmark} & \\textbf{\\cmark} & \\textbf{\\cmark}  \\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "the best-performing agent in task execution is Mobile-Agent-E, but its task success rate is only 12.73.",
+     "changed_protocol_quote": "To reproduce the agents’ intrinsic performance as faithfully as possible, we use each model’s official prompts and tool-calling setup. In dynamic evaluation, ``GPT-4o-0806\" is used as the judging model to determine milestone completion.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "Considering evaluation cost, we randomly selected 110 samples for dynamic evaluation, including 76 Chinese and 34 English items.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "The excerpt provides detailed experimental setup, action set, evaluation prompts, and benchmark/task statistics, indicating a runnable and well-specified evaluation harness.",
+     "confidence": 0.68
+    },
+    "n_changed": 14
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.21302",
+   "sysk": ""
+  },
+  {
+   "m": null,
+   "s": "29.7",
+   "n": 29.7,
+   "sd": "29.7",
+   "conv": false,
+   "mk": "completion rate",
+   "mkname": "Completion Rate",
+   "metric": "CR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "CR",
+    "why": "this row reports CR; this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is for Omni-OS-Atlas-Base-4B (Ours) in the benchmark table, and 29.7 is the first score in that row. The surrounding context shows this is a leaderboard row, not a fragment.",
+   "bq": null,
+   "sq": "Omni-OS-Atlas-Base-4B~(Ours) & \\underline{29.7} & \\underline{30.1} & 24.2 & \\textbf{33.0} & \\underline{34.9} & \\underline{35.3} & \\textbf{28.7} & \\underline{24.2} & \\underline{27.9} & \\underline{26.5} & \\underline{33.8} & \\textbf{28.2} \\\\",
+   "ev": [],
+   "paper": "What Limits Virtual Agent Application? OmniBench: A Scalable Multi-Dimensional B",
+   "arxiv": "2506.08933",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance of models on OmniBench. For each capability, we use the CR metric on test tasks for quantification. Abbreviations adopted: PP for Parallel Planning; LRP for Long Range Planning; CDDK for Cross-Domain Decision-Making; SDK for Sequential Decision-Making; SI for Subtask Identification; DI f",
+    "row_group": "Supervised Fine-Tuning Agents~(Screenshot)",
+    "row_label": "Omni-OS-Atlas-Base-4B~(Ours)",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*",
+      "header": "2-13",
+      "direction": null,
+      "value": "Omni-OS-Atlas-Base-4B~(Ours)"
+     },
+     {
+      "index": 1,
+      "group": "Overall",
+      "header": "CR",
+      "direction": null,
+      "value": "29.7"
+     },
+     {
+      "index": 2,
+      "group": "Overall",
+      "header": "LC",
+      "direction": null,
+      "value": "30.1"
+     },
+     {
+      "index": 3,
+      "group": "Planning",
+      "header": "PP",
+      "direction": null,
+      "value": "24.2"
+     },
+     {
+      "index": 4,
+      "group": "Planning",
+      "header": "LRP",
+      "direction": null,
+      "value": "33.0"
+     },
+     {
+      "index": 5,
+      "group": "Decision-making",
+      "header": "CDDK",
+      "direction": null,
+      "value": "34.9"
+     },
+     {
+      "index": 6,
+      "group": "Decision-making",
+      "header": "SDK",
+      "direction": null,
+      "value": "35.3"
+     },
+     {
+      "index": 7,
+      "group": "2cInstruction",
+      "header": "SI",
+      "direction": null,
+      "value": "28.7"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": "DI",
+      "direction": null,
+      "value": "24.2"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": "LSR",
+      "direction": null,
+      "value": "27.9"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": "LIF",
+      "direction": null,
+      "value": "26.5"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": "DSK",
+      "direction": null,
+      "value": "33.8"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": "CDK",
+      "direction": null,
+      "value": "28.2"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Supervised Fine-Tuning Agents~(Screenshot)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "CR",
+     "score": "29.7"
+    },
+    {
+     "metric": "LC",
+     "score": "30.1"
+    },
+    {
+     "metric": "PP",
+     "score": "24.2"
+    },
+    {
+     "metric": "LRP",
+     "score": "33.0"
+    },
+    {
+     "metric": "CDDK",
+     "score": "34.9"
+    },
+    {
+     "metric": "SDK",
+     "score": "35.3"
+    },
+    {
+     "metric": "SI",
+     "score": "28.7"
+    },
+    {
+     "metric": "DI",
+     "score": "24.2"
+    },
+    {
+     "metric": "LSR",
+     "score": "27.9"
+    },
+    {
+     "metric": "LIF",
+     "score": "26.5"
+    },
+    {
+     "metric": "DSK",
+     "score": "33.8"
+    },
+    {
+     "metric": "CDK",
+     "score": "28.2"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "Omni-OS-Atlas-Base-4B",
+     "backbone": "OS-Atlas-Base-4B",
+     "backbone_quote": "Omni-OS-Atlas-Base-4B~(Ours)",
+     "method_type": "single_agent",
+     "method_type_reason": "This is a single solver agent model evaluated on the benchmark tasks; it is not merely the environment/harness. The row reports one agent acting alone on tasks, with no inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "Overall",
+       "score": "29.7",
+       "quote": "Omni-OS-Atlas-Base-4B~(Ours) & \\underline{29.7} & \\underline{30.1} & 24.2 & \\textbf{33.0} & \\underline{34.9} & \\underline{35.3} & \\textbf{28.7} & \\underline{24.2} & \\underline{27.9} & \\underline{26.5} & \\underline{33.8} & \\textbf{28.2} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "\\caption{Performance of models on OmniBench. For each capability, we use the CR metric on test tasks for quantification.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "OmniBench",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": false,
+       "names_benchmark": false
+      },
+      {
+       "quote": "Performance of models on OmniBench. For each capability, we use the CR metric on test tasks for quantification.",
+       "roles": [
+        "locates_score",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "For each capability, we use the CR metric on test tasks for quantification.",
+     "evaluated_full_set": true,
+     "full_set_quote": "on test tasks",
+     "changed_protocol": false,
+     "trained_on_benchmark": true,
+     "trained_on_benchmark_quote": "Omni-OS-Atlas-Base-4B~(Ours)",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt gives the benchmark setup, action space, observation space, and evaluation table, but does not provide full runnable code or a complete end-to-end reproduction package in the text shown.",
+     "evaluated_target": "variant",
+     "parent_score": "19.1",
+     "confidence": 0.96
+    },
+    "n_changed": 20
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.08933",
+   "sysk": ""
+  },
+  {
+   "m": "EcoAgent (ShowUI)",
+   "s": "25.6",
+   "n": 25.6,
+   "sd": "25.6",
+   "conv": false,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "SR (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) Yi-Biao/EcoAgent",
+   "url": "Yi-Biao/EcoAgent",
+   "cov": "mostly",
+   "pushed": "2026-04-12T21:03:31Z",
+   "archived": false,
+   "stars": 20,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted value 25.6 appears in the AndroidWorld SR (%) table for EcoAgent (ShowUI) with foundation models GPT-4o, ShowUI (2B), and Qwen2-VL-2B. The surrounding ablation table also shows 25.6 SR (%) for the full ShowUI-based configuration, matching the claim.",
+   "bq": "While other online benchmarks such as \\textbf{MobileAgentBench} \\cite{wang2024mobileagentbenchefficientuserfriendlybenchmark} and \\textbf{AndroidLab} \\cite{xu2024androidlabtrainingsystematicbenchmarking} also cover a wide range of real-world tasks, they rely heavily on human evaluation to determine success or failure.",
+   "sq": "&EcoAgent (ShowUI)  & Multi       &  GPT-4o, ShowUI (2B), Qwen2-VL-2B      &    25.6          \\",
+   "ev": [],
+   "paper": "EcoAgent: An Efficient Device-Cloud Collaborative Multi-Agent Framework for Mobi",
+   "arxiv": "2505.05440",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "ShowUI-2B",
+   "year": 2025,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.05440",
+   "sysk": "ecoagentshowui"
+  },
+  {
+   "m": "MobileSteward",
+   "s": "0.55",
+   "n": 55.00000000000001,
+   "sd": "55.0",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "Success Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "Significant-Gravitas/AutoGPT",
+   "cov": "unrelated",
+   "pushed": "2026-07-29T23:24:10Z",
+   "archived": false,
+   "stars": 185743,
+   "official": "no_repo_of_its_own",
+   "attr": "ok",
+   "anote": "The quote is an ablation table row for MobileSteward on MobileAgentBench, with columns Success Rate, Task Rate, and App Rate. The extracted 0.55 matches the Success Rate for MobileSteward in that table.",
+   "bq": "We evaluate our proposed MobileSteward on MobileAgentBench~\\cite{wang2024mobileagentbench}, which consists of 100 tasks across 10 simple system apps.",
+   "sq": "MobileSteward           & 0.55          & 0.81         & 0.99           \\\\",
+   "ev": [],
+   "paper": "MobileSteward: Integrating Multiple App-Oriented Agents with Self-Evolution to A",
+   "arxiv": "2502.16796",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We evaluate our proposed MobileSteward on MobileAgentBench~\\cite{wang2024mobileagentbench}, which consists of 100 tasks across 10 simple system apps.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "The overall performance of baselines and MobileSteward on both CAPBench and SAPBench. We list the base model used in all of the methods for a clearer comparison and implement MobileSteward with both GPT-4v and GPT-4o.",
+    "row_group": "Model",
+    "row_label": "MobileSteward",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "MobileSteward"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.55"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.81"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.99"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Model",
+   "group_bad": null,
+   "axis": null,
+   "others": [
+    {
+     "header": null,
+     "value": "0.55",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.81",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.99",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": null,
+     "value": "0.55",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.81",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.99",
+     "group": null
+    }
+   ],
+   "align_why": "No column header matches MobileAgentBench’s benchmark metric (Success Rate on AndroidWorld); the listed values are paper-specific CAPBench/SAPBench performance scores.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Experimental results demonstrate that MobileSteward achieves the best performance compared to both single-agent and multi-agent frameworks, highlighting the superiority of MobileSteward in better handling user instructions wi",
+    "claims_to_beat": "both single-agent and multi-agent frameworks",
+    "on_what": "better handling user instructions wi",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Success Rate",
+     "score": "0.55"
+    },
+    {
+     "metric": "Task Rate",
+     "score": "0.81"
+    },
+    {
+     "metric": "App Rate",
+     "score": "0.99"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "gpt-4-vision-preview and gpt-4o (2024-05-13)",
+     "backbone_quote": "we used the \textit{gpt-4-vision-preview} version of GPT-4v, and the \textit{gpt-4o (2024-05-13)} version of GPT-4o",
+     "method_type_reason": "MobileSteward is a solver system/harness with multiple agents (StewardAgent and StaffAgents) that attempts the benchmark tasks; it is not merely the benchmark environment or a single prompting agent.",
+     "score_settings": [
+      {
+       "setting": "overall",
+       "score": "0.55",
+       "quote": "MobileSteward           & 0.55          & 0.81         & 0.99           \\\\",
+       "verified": true
+      }
+     ],
+     "metric_quote": "We use five metrics: \n(1) SR: Success Rate;\n(2) SE: Step-wise Efficiency;\n(3) IOT: Input-Output Tokens;\n(4) FN: False Negative;\n(5) FP: False Positive.",
+     "full_set_quote": "which consists of 100 tasks across 10 simple system apps",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We design a multi-granularity evaluation metric, including success rate and app rate. For cross-app instructions, we use a app-level task rate, while for single-app instructions, we use a more fine-grained step rate.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R2",
+     "parent_score": "0.55",
+     "confidence": 0.94
+    },
+    "n_changed": 12
+   },
+   "backbone": "GPT-4v and GPT-4o",
+   "year": 2025,
+   "when": "2025-02",
+   "release": null,
+   "maker": null,
+   "pk": "2502.16796",
+   "sysk": "mobilesteward"
+  },
+  {
+   "m": "AdecPilot",
+   "s": "33.6% (39/116)",
+   "n": 33.6,
+   "sd": "33.6",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "Task Success Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted table row is for AdecPilot Pro (In Qwen2.5-Max), not the cl",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quoted table row is for AdecPilot Pro (In Qwen2.5-Max), not the claimed backbone GPT-4o + quantized Qwen3-VL-2B. The benchmark context is AndroidWorld privacy performance, and the score matches that row exactly.",
+   "bq": null,
+   "sq": "\\textbf{AdecPilot Pro (In Qwen2.5-Max)} & \\textbf{33.6\\% (39/116)} & \\textbf{79.3\\%} \\\\",
+   "ev": [],
+   "paper": "Administrative Decentralization in Edge-Cloud Multi-Agent for Mobile Automation",
+   "arxiv": "2604.07767",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "AndroidWorld Privacy Performance. Table evaluates Success Rate(SR) and Reduction Rate(RR). 0pt 0pt 1.251.2 % 【修改2】：彻底删掉 ! 和结尾的 % 直接开始 tabular，这样表格会保持自然的紧凑宽度，字体也会听话变小",
+    "row_group": null,
+    "row_label": "AdecPilot Pro (In Qwen2.5-Max)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "AdecPilot Pro (In Qwen2.5-Max)"
+     },
+     {
+      "index": 1,
+      "group": "SR",
+      "header": "SR",
+      "direction": null,
+      "value": "33.6\\% (39/116)"
+     },
+     {
+      "index": 2,
+      "group": "RR",
+      "header": "RR",
+      "direction": null,
+      "value": "79.3\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "backbone": "Qwen2.5-3B + Qwen3-VL-2B",
+     "backbone_quote": "AdecPilot & \\textbf{Qwen2.5-3B + Qwen3-VL-2B} & \\textbf{15} & \\textbf{388.7$\\times$} & \\textbf{12.09} & \\textbf{43.8$\\times$} \\\\",
+     "method_type_reason": "The excerpt describes AdecPilot as a system with a cloud designer and an orchestrator agent, i.e. a solver system attempting the benchmark tasks rather than the benchmark environment/harness.",
+     "benchmark_binding_quote": "Primary evaluation utilizes AndroidWorld~\\cite{ICLR2025_01a83bc2} comprising 116 tasks across 20 applications.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Primary evaluation utilizes AndroidWorld~\\cite{ICLR2025_01a83bc2} comprising 116 tasks across 20 applications.",
+       "roles": [
+        "names_benchmark",
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\\textbf{AdecPilot Pro (In Qwen2.5-Max)} & \\textbf{33.6\\% (39/116)} & \\textbf{79.3\\%} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "\\textit{Task Success Rate}. Metric measures efficacy, defined as percentage of successfully completed tasks relative to total test corpus.",
+     "evaluated_full_set": true,
+     "full_set_quote": "Primary evaluation utilizes AndroidWorld~\\cite{ICLR2025_01a83bc2} comprising 116 tasks across 20 applications.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "Programmatic verification ensures reproducibility over manual alternatives~\\cite{wang2024mobileagentbench}.",
+     "sampling": "mean_of_k",
+     "sampling_quote": "Accounting for environmental randomness, evaluations average across three independent runs utilizing distinct random seeds.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "Programmatic verification ensures reproducibility over manual alternatives~\\cite{wang2024mobileagentbench}.",
+     "evaluated_target": "variant",
+     "parent_score": "31.9% (37/116)",
+     "confidence": 0.88
+    },
+    "n_changed": 18
+   },
+   "backbone": "GPT-4o + quantized Qwen3-VL-2B",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.07767",
+   "sysk": "adecpilot"
+  },
+  {
+   "m": "\\sysname",
+   "s": "49%",
+   "n": 49.0,
+   "sd": "49.0",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "task success rate (SR)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The abstract explicitly states that \\sysname achieves 49% on MobileAgentBench task success rate, matching the claimed row and metric.",
+   "bq": "Furthermore, \\sysname obtains a substantial task success rate across several public mobile task automation benchmarks: 59.5\\% on AndroidWorld, 38.3\\% on AndroidLab, and 49\\% on MobileAgentBench, surpassing existing agents by 5.2\\%, 2.1\\%, and 9\\%, respectively.",
+   "sq": "\u001f\\sysname obtains a substantial task success rate across several public mobile task automation benchmarks: 59.5\\% on AndroidWorld, 38.3\\% on AndroidLab, and 49\\% on MobileAgentBench, surpassing existing agents by 5.2\\%, 2.1\\%, and 9\\%, respectively.",
+   "ev": [],
+   "paper": "Advancing Mobile GUI Agents: A Verifier-Driven Approach to Practical Deployment",
+   "arxiv": "2503.15937",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "V-Droid",
+     "method_type_reason": "V-Droid is the paper’s own solver system for the benchmark, using one mobile agent that selects actions and verifies candidates; it is not described here as an environment/harness or a multi-agent system with inter-agent communication.",
+     "benchmark_binding_quote": "\\textbf{MobileAgentBench}~\\cite{wang2024mobileagentbench} provides a phone usage environment built on 10 open-source applications and 100 tasks.",
+     "metric_quote": "\\sysname obtains a substantial task success rate across several public mobile task automation benchmarks: 59.5\\% on AndroidWorld, 38.3\\% on AndroidLab, and 49\\% on MobileAgentBench, surpassing existing agents by 5.2\\%, 2.1\\%, and 9\\%, respectively.",
+     "evaluated_full_set": true,
+     "full_set_quote": "\\textbf{MobileAgentBench}~\\cite{wang2024mobileagentbench} provides a phone usage environment built on 10 open-source applications and 100 tasks.",
+     "trained_on_benchmark_quote": null,
+     "repro_evidence": "The excerpt states the source code is available at https://github.com/V-Droid-Agent/V-Droid, but provides no benchmark-specific runnable evaluation details beyond the reported result.",
+     "evaluated_target": "variant"
+    },
+    "n_changed": 9
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.15937",
+   "sysk": "sysname"
+  },
+  {
+   "m": "LearnAct",
+   "s": "57.7%",
+   "n": 57.7,
+   "sd": "57.7",
+   "conv": false,
+   "mk": "false negative rate",
+   "mkname": "False Negative Rate",
+   "metric": "offline: step accuracy (action type accuracy and action match accuracy); online: task success rate (SR)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "offline: step accuracy",
+    "why": "this row reports offline: step accuracy (action type accuracy and action match accuracy); online: task success rate (SR); this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (full) zhao-ht/LearnAct",
+   "url": "zhao-ht/LearnAct",
+   "cov": "full",
+   "pushed": "2024-08-08T07:08:46Z",
+   "archived": false,
+   "stars": 34,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted sentence explicitly says Gemini-1.5-Pro within the LearnAct framework improved to 57.7% with three demonstrations in the offline evaluation table on LearnGUI-Offline/MobileAgentBench context. This matches LearnAct and the stated metric family (offline step accuracy).",
+   "bq": null,
+   "sq": "The results demonstrate the substantial improvements achieved by the LearnAct framework across all tested models. Gemini-1.5-Pro~\\cite{team2024gemini} shows the most dramatic improvement, with performance increasing from 19.3\\% to 51.7\\% (+32.4\\%) with just a single demonstration, and further improving to 57.7\\% (+38.4\\%) with three demonstrations.",
+   "ev": [],
+   "paper": "LearnAct: Few-Shot Mobile GUI Agent with a Unified Demonstration Benchmark",
+   "arxiv": "2504.13805",
+   "raw": null,
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "LearnAct",
+     "backbone": "Gemini-1.5-Pro; UI-TARS-7B-SFT; Qwen2-VL-7B",
+     "backbone_quote": "We conducted experiments with three foundation models: Gemini-1.5-Pro~\\cite{team2024gemini}, UI-TARS-7B-SFT~\\cite{qin2025ui}, and Qwen2-VL-7B~\\cite{Qwen2VL}.",
+     "method_type_reason": "LearnAct is the paper's SOLVER: it is a multi-agent framework that attempts the mobile GUI tasks. The excerpt explicitly says it integrates three specialized agents (DemoParser, KnowSeeker, ActExecutor), so it is not the benchmark/environment but a multi-agent competitor system.",
+     "score_settings": [
+      {
+       "setting": "Gemini-1.5-Pro, 3-shot offline",
+       "score": "57.7%",
+       "quote": "For Gemini-1.5-Pro~\\cite{team2024gemini}, performance scales monotonically with the number of demonstrations, suggesting that less specialized foundation models can benefit substantially from additional examples.",
+       "verified": false
+      },
+      {
+       "setting": "Gemini-1.5-Pro, 1-shot offline",
+       "score": "51.7%",
+       "quote": "Gemini-1.5-Pro~\\cite{team2024gemini} shows the most dramatic improvement, with performance increasing from 19.3\\% to 51.7\\% (+32.4\\%) with just a single demonstration, and further improving to 57.7\\% (+38.4\\%) with three demonstrations.",
+       "verified": true
+      },
+      {
+       "setting": "UI-TARS-7B-SFT, 1-shot offline",
+       "score": "82.8%",
+       "quote": "UI-TARS-7B-SFT~\\cite{qin2025ui}, despite already having strong zero-shot performance (77.5\\%), still achieves significant gains with LearnAct, reaching 82.8\\% (+5.3\\%) with a single demonstration.",
+       "verified": true
+      },
+      {
+       "setting": "Qwen2-VL-7B, 1-shot offline",
+       "score": "77.3%",
+       "quote": "Qwen2-VL-7B~\\cite{Qwen2VL} demonstrates consistent improvement from 71.8\\% to 77.3\\% (+5.5\\%) with one demonstration, and to 79.4\\% (+7.6\\%) with three demonstrations, confirming that the benefits of LearnAct generalize across models with different architectures and capabilities.",
+       "verified": true
+      },
+      {
+       "setting": "Qwen2-VL-7B, 3-shot offline",
+       "score": "79.4%",
+       "quote": "Qwen2-VL-7B~\\cite{Qwen2VL} demonstrates consistent improvement from 71.8\\% to 77.3\\% (+5.5\\%) with one demonstration, and to 79.4\\% (+7.6\\%) with three demonstrations, confirming that the benefits of LearnAct generalize across models with different architectures and capabilities.",
+       "verified": true
+      },
+      {
+       "setting": "Qwen2-VL-7B online",
+       "score": "21.1%",
+       "quote": "Table~\\ref{tab:aw_overall} presents the results of our online evaluation on the LearnGUI-Online benchmark, which reveals several important findings. The LearnAct framework substantially improves performance for both evaluated models, with Qwen2-VL-7B~\\cite{Qwen2VL} improving from 9.9\\% to 21.1\\% (+11.2\\%) and UI-TARS-7B-SFT~\\cite{qin2025ui} from 18.1\\% to 32.8\\% (+14.7\\%).",
+       "verified": true
+      },
+      {
+       "setting": "UI-TARS-7B-SFT online",
+       "score": "32.8%",
+       "quote": "Table~\\ref{tab:aw_overall} presents the results of our online evaluation on the LearnGUI-Online benchmark, which reveals several important findings. The LearnAct framework substantially improves performance for both evaluated models, with Qwen2-VL-7B~\\cite{Qwen2VL} improving from 9.9\\% to 21.1\\% (+11.2\\%) and UI-TARS-7B-SFT~\\cite{qin2025ui} from 18.1\\% to 32.8\\% (+14.7\\%).",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Table~\\ref{tab:amex_overall} presents the performance comparison of different models on the LearnGUI-Offline dataset.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Table~\\ref{tab:amex_overall} presents the performance comparison of different models on the LearnGUI-Offline dataset.",
+       "roles": [
+        "locates_score",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "For online experiments, we deployed all models except Gemini-1.5-Pro~\\cite{team2024gemini} (which showed limited task completion capabilities in preliminary tests despite accuracy improvements) to the LearnGUI-Online environment, using 1-shot demonstration retrieval for all LearnAct-enhanced models.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "For offline evaluation, we adopted mainstream evaluation protocols widely used in recent mobile GUI agent research, such as UI-TARS~\\cite{qin2025ui} and OS-ATLAS~\\cite{wu2024atlas}. Specifically, we measured step accuracy, which consists of two components: action type accuracy and action match accuracy. ... For online evaluation, we measured the task success rate (SR), which represents the percentage of tasks completed successfully in the real-time interactive environment.",
+     "evaluated_full_set": true,
+     "full_set_quote": "For online experiments, we deployed all models except Gemini-1.5-Pro~\\cite{team2024gemini} (which showed limited task completion capabilities in preliminary tests despite accuracy improvements) to the LearnGUI-Online environment, using 1-shot demonstration retrieval for all LearnAct-enhanced models.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "For online experiments, we deployed all models except Gemini-1.5-Pro~\\cite{team2024gemini} (which showed limited task completion capabilities in preliminary tests despite accuracy improvements) to the LearnGUI-Online environment, using 1-shot demonstration retrieval for all LearnAct-enhanced models.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "For all models, we set the temperature to zero to obtain deterministic responses.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "We conducted experiments with three foundation models: Gemini-1.5-Pro~\\cite{team2024gemini}, UI-TARS-7B-SFT~\\cite{qin2025ui}, and Qwen2-VL-7B~\\cite{Qwen2VL}. For all models, we set the temperature to zero to obtain deterministic responses. For Qwen2-VL-7B~\\cite{Qwen2VL} and UI-TARS-7B-SFT~\\cite{qin2025ui}, we employed parameter-efficient fine-tuning using LoRA with rank 64, alpha 128, and dropout probability 0.1. We targeted all modules while freezing the vision encoder to ensure computational efficiency. Training used a learning rate of 1e-5 with cosine scheduling, batch size of 1, gradient accumulation over 8 steps, a warmup ratio of 0.001, and was conducted for 1 epoch.",
+     "evaluated_target": "variant",
+     "parent_score": "19.3%",
+     "confidence": 0.86
+    },
+    "n_changed": 21
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.13805",
+   "sysk": "learnact"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 1,
+ "legitimacy": "ok",
+ "independent_adopters": 28,
+ "official": false,
+ "board_failed": null
+}

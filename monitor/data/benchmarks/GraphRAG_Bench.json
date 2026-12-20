@@ -1,0 +1,3978 @@
+{
+ "name": "GraphRAG-Bench",
+ "short": "GraphRAG-Bench",
+ "tier": "C",
+ "tier_reason": "has an opponent (Youtu-GraphRAG at 86.5 on average accuracy) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (Youtu-GraphRAG at 86.5 on average accuracy) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "G-Retriever",
+   "score": "69.8",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "Youtu-GraphRAG",
+   "score": "86.5",
+   "metric": "average accuracy",
+   "kind": null
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 2,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": false,
+   "holder": "Youtu-GraphRAG (vertically unified agentic graph-RAG framework with schema-guided extraction and agentic retrieval); within the defining paper alone, RAPTOR at 73.58",
+   "score": "86.54 (Youtu-GraphRAG); 73.58 (RAPTOR, defining paper)",
+   "source": "arXiv:2508.19855 Table tab:main_results, G-Bench 'Open' column, DeepSeek-V3-0324 block; arXiv:2506.02404 baseline table",
+   "correction": "73.58 Average Accuracy — RAPTOR, in the benchmark's own baseline table (arXiv:2506.02404, tab:generation), ahead of HippoRAG 72.64, GraphRAG 72.50, GFM-RAG 72.10, KGP 71.86. Youtu-GraphRAG's 86.54 is a top-20 'Open' setting with a DeepSeek-V3-0324 backbone (changed protocol in the audit record) and should not be the headline number. Note the beater is a retrieval pipeline, not an agent — the audit's stronger_is_an_agent=true is wrong for the verified beat.",
+   "why": "Read the defining paper's generation table directly: DALK 69.30↓, G-Retriever 69.84↓, LightRAG 71.22, ToG 71.71, KGP 71.86, GFM-RAG 72.10, GraphRAG 72.50, HippoRAG 72.64, RAPTOR 73.58 (highlighted best) — with plain GPT-4o-mini at 70.68 and even TF-IDF 71.71 / BM-25 71.66 above both of our comparators, which are the only two rows the paper marks with ↓ (i.e. they degrade the base model). Same tabl",
+   "frame_note": "Youtu reports top-20 Accuracy under an 'Open' answering setting with a DeepSeek-V3-0324 backbone; the defining paper reports Average Accuracy under its own harness and backbone. The scales are close enough that both put ",
+   "version": "sotaholder1"
+  },
+  "eval_n": 1018,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": true
+ },
+ "domain": "retrieval_rag",
+ "year": 2025,
+ "sota_claim": null,
+ "openness": null,
+ "primary_metric": "score",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "average accuracy",
+ "metric_defs": {
+  "score": {
+   "names": [
+    "generation score",
+    "reasoning score",
+    "AR score",
+    "organizational score"
+   ],
+   "quote": "The AR score is computed based on the combination of answer correctness (generation score) and rationale correctness (reasoning score), with the following evaluation rules:",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "accuracy": {
+   "names": [
+    "GPT-Acc"
+   ],
+   "quote": "A benchmark-specific GPT-based accuracy score; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 24,
+ "papers": 11,
+ "rowcount": 22,
+ "when": "2025-06",
+ "ver": "e12",
+ "arxiv": "2506.02404",
+ "rows": [
+  {
+   "m": "KG Self-Evolve Algorithm",
+   "s": "67-68%",
+   "n": 67.0,
+   "sd": "67.0",
+   "conv": true,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "organizational score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "organizational score",
+    "why": "this row reports organizational score; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "pw-Chen-km/KG-SEA",
+   "cov": "unrelated",
+   "pushed": "2025-11-27T22:08:44Z",
+   "archived": false,
+   "stars": 0,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The excerpt explicitly states that on GraphRAG-Bench, organizational scores increased to 67-68%, which matches the claimed metric and benchmark for KG Self-Evolve Algorithm.",
+   "bq": "Experiments on GraphRAG-Bench with state-of-the-art baselines show consistent improvements, with node counts reduced by $\\mathrm{4}-\\mathrm{5} \\%$, relation types consolidated by $\\mathrm{7} - \\text{8 \\%}$, and organizational scores increasing from $63-66 \\%$ to $67-68 \\%$.",
+   "sq": "Experiments on GraphRAG-Bench with state-of-the-art baselines show consistent improvements, with node counts reduced by $\\mathrm{4}-\\mathrm{5} \\%$, relation types consolidated by $\\mathrm{7} - \\text{8 \\%}$, and organizational scores increasing from $63-66 \\%$ to $67-68 \\%$.",
+   "ev": [],
+   "paper": "KG-SEA: A Self-Evolving Framework for Iterative Knowledge Graph Construction in ",
+   "arxiv": null,
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type": "single_agent",
+     "method_type_reason": "The named thing is a SOLVER: it is a plug-and-play post-processing module that refines an LLM-generated KG. It is not the benchmark environment or harness, and no inter-agent communication is described, so it is a single-agent system.",
+     "score_settings": [
+      {
+       "setting": "organizational score",
+       "score": "67-68%",
+       "quote": "organizational scores increasing from $63-66 \\%$ to $67-68 \\%$.",
+       "verified": true
+      }
+     ],
+     "metric_quote": "organizational scores increasing from $63-66 \\%$ to $67-68 \\%$.",
+     "repro_evidence": "Only a high-level description and benchmark result are provided; no runnable code, detailed procedure, or full experimental protocol is included in the excerpt.",
+     "parent_score": "63-66%",
+     "confidence": 0.89
+    },
+    "n_changed": 7
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": null,
+   "release": null,
+   "maker": null,
+   "pk": "kgseaaselfevolvingframeworkforiterativeknowledge",
+   "sysk": "kgselfevolvealgorithm"
+  },
+  {
+   "m": "MoG",
+   "s": "87.8",
+   "n": 87.8,
+   "sd": "87.8",
+   "conv": false,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "LLM-Acc and exact-match accuracy (Match-Acc); top-20 accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "LLM-Acc and exact-matc",
+    "why": "this row reports LLM-Acc and exact-match accuracy (Match-Acc); top-20 accuracy; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The quoted 87.8 is from the table of LLM-Acc results for MoG-IRCoT on ",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) DEEP-PolyU/MoG",
+   "url": "DEEP-PolyU/MoG",
+   "cov": "full",
+   "pushed": "2026-05-29T08:07:12Z",
+   "archived": false,
+   "stars": 3,
+   "official": "yes",
+   "attr": "wrong_benchmark",
+   "anote": "The quoted 87.8 is from the table of LLM-Acc results for MoG-IRCoT on HotpotQA, 2Wiki, and MuSiQue, not GraphRAG-Bench. The surrounding text explicitly says GraphRAG-Bench is a different benchmark, but this row is not from that benchmark. Also the metric is LLM-Acc in an IRCoT table, not Match-Acc/top-20 accuracy for GraphRAG-Bench.",
+   "bq": null,
+   "sq": "\\textbf{MoG-IRCoT (Ours)} & \\textbf{87.8} {\\tiny(\\textcolor{green!60!black}{$\\uparrow$ 1.5\\%})}&\\textbf{88.4} {\\tiny(\\textcolor{green!60!black}{$\\uparrow$ 3.4\\%})}  &\\textbf{67.2} {\\tiny(\\textcolor{green!60!black}{$\\uparrow$ 25.4\\%})}",
+   "ev": [
+    {
+     "quote": "& \\multicolumn{2}{c}{\\textbf{GraphRAG-Bench}}\\\\",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{MoG (Ours)} & \\textbf{86.7} {\\tiny(\\textcolor{green!60!black}{$\\uparrow$ 6.0\\%})}&\\textbf{85.7} {\\tiny(\\textcolor{green!60!black}{$\\uparrow$ 3.2\\%})}  &\\textbf{66.0} {\\tiny(\\textcolor{green!60!black}{$\\uparrow$ 22.9\\%})}  &\\textbf{81.0} {\\tiny(\\textcolor{green!60!black}{$\\uparrow$ 2.0\\%})} &\\textbf{77.0} {\\tiny(\\textcolor{green!60!black}{$\\uparrow$ 1.9\\%})}   \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "We conduct experiments on four widely used open-source multi-hop question answering benchmarks: HotpotQA~\\cite{yang2018hotpotqa}, 2Wiki~\\cite{ho2020constructing}, MuSiQue~\\cite{trivedi2022musique}, and GraphRAG-Bench~\\cite{xiao2025graphrag}, which span diverse domains and reasoning patterns.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "MoG: Mixture of Experts for Graph-based Retrieval-Augmented Generation",
+   "arxiv": "2605.31010",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": null,
+    "row_group": null,
+    "row_label": "MoG-IRCoT (Ours)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "MoG-IRCoT (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "HotpotQA",
+      "header": "HotpotQA",
+      "direction": null,
+      "value": "87.8 ( 1.5\\%)"
+     },
+     {
+      "index": 2,
+      "group": "2Wiki",
+      "header": "2Wiki",
+      "direction": null,
+      "value": "88.4 ( 3.4\\%)"
+     },
+     {
+      "index": 3,
+      "group": "MuSiQue",
+      "header": "MuSiQue",
+      "direction": null,
+      "value": "67.2 ( 25.4\\%)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "method_name": "MoG-IRCoT",
+     "method_type_reason": "MoG-IRCoT is a SOLVER method: a single retrieval-and-reasoning pipeline that iteratively reflects and generates sub-queries. It is not the benchmark environment and it does not describe multiple communicating agents.",
+     "score_settings": [
+      {
+       "setting": "HotpotQA",
+       "score": "87.8",
+       "quote": "\\textbf{MoG-IRCoT (Ours)} & \\textbf{87.8} {\\tiny(\\textcolor{green!60!black}{$\\uparrow$ 1.5\\%})}&\\textbf{88.4} {\\tiny(\\textcolor{green!60!black}{$\\uparrow$ 3.4\\%})}  &\\textbf{67.2} {\\tiny(\\textcolor{green!60!black}{$\\uparrow$ 25.4\\%})}",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Table~\\ref{tab:main_results} presents the performance on multi-hop question answering across four benchmarks in terms of top-20 accuracy.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "GraphRAG-Bench",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\\multirow{2}{*}{\\textbf{Model}}",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "changed_protocol": true,
+     "changed_protocol_quote": "We use DeepSeek-V3 as the backbone large language model. Performance is evaluated using both LLM-based semantic accuracy (LLM-Acc) and exact-match accuracy (Match-Acc).",
+     "repro_evidence": "We adopt DeepSeek-V3 and GPT-4o-mini as the backbone language models across all experiments and keep prompts and procedures fixed across datasets unless otherwise stated. ... All experiments were conducted on a CPU development machine with 50 GB of RAM.",
+     "parent_score": "86.5",
+     "confidence": 0.88
+    },
+    "n_changed": 10
+   },
+   "backbone": "DeepSeek-V3",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.31010",
+   "sysk": "mog"
+  },
+  {
+   "m": "Ours (DTKG)",
+   "s": "14.5/87.1",
+   "n": 14.5,
+   "sd": "14.5",
+   "conv": true,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "EM/ACC",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "EM/ACC",
+    "why": "this row reports EM/ACC; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is for “Ours (DTKG)” in the table “Performance on multi-hop datasets (EM/ACC)”, and the fifth column is GraphRAG-Bench. The extracted value 14.5/87.1 matches that cell exactly for Llama 3:8B.",
+   "bq": null,
+   "sq": "\\textbf{Ours (DTKG)} & \\textbf{38.2/85.8} & \\textbf{67.6/93.9} & \\textbf{46.3/90.0} & \\textbf{50.0/85.0} & \\textbf{14.5/87.1} & \\textbf{18.5/83.0} \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Performance on multi-hop datasets (EM/ACC)}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "In the experiments, we construct test sets using six representative multi-hop question answering datasets: HotpotQA~\\cite{yang2018hotpotqa}, Mintaka~\\cite{sen2022mintaka}, CWQ~\\cite{talmor2018web}, QALD10~\\cite{usbeck2024qald}, GraphRag-Bench~\\cite{xiao2025graphrag}, and Musique~\\cite{trivedi2022musique}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{Method} & \\textbf{Hotpot} & \\textbf{Mintaka} & \\textbf{CWQ} & \\textbf{QALD10-en} & \\textbf{GraphRAG-Bench} & \\textbf{MuSiQue} \\\\",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "DTKG: Dual-Track Knowledge Graph-Verified Reasoning Framework for Multi-Hop QA",
+   "arxiv": "2510.16302",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance on multi-hop datasets (EM/ACC) small 1.31.3 % 增加行间距，显得更专业 10pt % 增加列间距",
+    "row_group": null,
+    "row_label": "Ours (DTKG)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "Ours (DTKG)"
+     },
+     {
+      "index": 1,
+      "group": "Hotpot",
+      "header": "Hotpot",
+      "direction": null,
+      "value": "38.2/85.8"
+     },
+     {
+      "index": 2,
+      "group": "Mintaka",
+      "header": "Mintaka",
+      "direction": null,
+      "value": "67.6/93.9"
+     },
+     {
+      "index": 3,
+      "group": "CWQ",
+      "header": "CWQ",
+      "direction": null,
+      "value": "46.3/90.0"
+     },
+     {
+      "index": 4,
+      "group": "QALD10-en",
+      "header": "QALD10-en",
+      "direction": null,
+      "value": "50.0/85.0"
+     },
+     {
+      "index": 5,
+      "group": "GraphRAG-Bench",
+      "header": "GraphRAG-Bench",
+      "direction": null,
+      "value": "14.5/87.1"
+     },
+     {
+      "index": 6,
+      "group": "MuSiQue",
+      "header": "MuSiQue",
+      "direction": null,
+      "value": "18.5/83.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Multi-facet experiments on six datasets show DTKG achieves 5.0%-29.5% performance improvement.",
+    "claims_to_beat": "existing approaches that adopt either LLM-based fact verification or KG path-based chain construction",
+    "on_what": "performance on six datasets for multi-hop QA",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "DTKG (Dual-Track Knowledge Graph Verification and Reasoning Framework)",
+     "method_type_reason": "DTKG is a single solver system that uses one LLM-backed framework to perform reasoning and verification on the benchmark; it is not described as an environment/harness and does not involve multiple collaborating agents.",
+     "score_settings": [
+      {
+       "setting": "GraphRAG-Bench",
+       "score": "14.5/87.1",
+       "quote": "\\textbf{Ours (DTKG)} & \\textbf{38.2/85.8} & \\textbf{67.6/93.9} & \\textbf{46.3/90.0} & \\textbf{50.0/85.0} & \\textbf{14.5/87.1} & \\textbf{18.5/83.0} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "In the experiments, we construct test sets using six representative multi-hop question answering datasets: HotpotQA~\\cite{yang2018hotpotqa}, Mintaka~\\cite{sen2022mintaka}, CWQ~\\cite{talmor2018web}, QALD10~\\cite{usbeck2024qald}, GraphRag-Bench~\\cite{xiao2025graphrag}, and Musique~\\cite{trivedi2022musique}.",
+     "benchmark_binding_evidence": [],
+     "metric": "Exact Match (EM) and Semantic Match Accuracy (ACC)",
+     "metric_quote": "Model performance is quantified by two metrics:  \n\n\\textbf{Exact Match (EM)}: This metric measures the character-level complete consistency between the model's output answer and the gold standard answer. \n    $\n    \\text{EM} = \\mathbb{I}(\\hat{y} = y^*)\n    $  \n    where $\\hat{y}$ is the …",
+     "evaluated_full_set": true,
+     "full_set_quote": "In the experiments, we construct test sets using six representative multi-hop question answering datasets: HotpotQA~\\cite{yang2018hotpotqa}, Mintaka~\\cite{sen2022mintaka}, CWQ~\\cite{talmor2018web}, QALD10~\\cite{usbeck2024qald}, GraphRag-Bench~\\cite{xiao2025graphrag}, and Musique~\\cite{trivedi2022musique}.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt reports the benchmark setup and results table, but does not provide runnable code or full experimental details sufficient to classify as fully reproducible public harness.",
+     "evaluated_target": "parent",
+     "parent_score": "14.5/87.1",
+     "confidence": 0.93
+    },
+    "n_changed": 14
+   },
+   "backbone": "Llama 3:8B",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.16302",
+   "sysk": "oursdtkg"
+  },
+  {
+   "m": "LinearRAG",
+   "s": "66.95",
+   "n": 66.95,
+   "sd": "67.0",
+   "conv": true,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "Accuracy",
+   "sub": "retrieval",
+   "sub_why": "Paper says it constructs a hierarchical graph for retrieval",
+   "mnote": {
+    "kind": "other",
+    "label": "Accuracy",
+    "why": "this row reports Accuracy; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is LinearRAG (Ours) in the GraphRAG-Bench table, and the last value in that row is 66.95. The surrounding context shows the metric columns for this dataset include GPT-Acc., and the extracted score aligns with the Medical column in the GraphRAG-Bench portion of the table. LinearRAG is a real system.",
+   "bq": "We also test our approach on the domain-specific Medical dataset from GraphRAG-Bench~\\citep{xiang2025use}, showing that LinearRAG improves both generation results and retrieval quality.",
+   "sq": "\\rowcolor[HTML]{cbddf5} \\textbf{LinearRAG (Ours)} & \\textbf{249.78}& 0.093& \\textbf{0} & \\textbf{0} & \\textbf{66.95} \\\\",
+   "ev": [],
+   "paper": "LinearRAG: Linear Graph Retrieval Augmented Generation on Large-scale Corpora",
+   "arxiv": "2510.10114",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We follow the same evaluation method as HippoRAG, using the same corpus for retrieval and choosing 1,000 questions from each validation set.",
+   "fsq_bad": null,
+   "cpq": "We follow the same evaluation method as HippoRAG, using the same corpus for retrieval and choosing 1,000 questions from each validation set.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Efficiency and performance comparison of different GraphRAG methods. Notably, Accuracy represents the average of Contain-Acc. and GPT-Acc. metrics. Prompt tokens represent input to LLM, and completion tokens represent LLM output. Best results are highlighted in bold, and second-bes",
+    "row_group": null,
+    "row_label": "LinearRAG (Ours)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "(lr)2-3 (lr)4-5",
+      "direction": null,
+      "value": "LinearRAG (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "Time (s)",
+      "header": "Indexing",
+      "direction": null,
+      "value": "249.78"
+     },
+     {
+      "index": 2,
+      "group": "Time (s)",
+      "header": "Retrieval (Avg.)",
+      "direction": null,
+      "value": "0.093"
+     },
+     {
+      "index": 3,
+      "group": "Token Consumption (10^6)",
+      "header": "Prompt",
+      "direction": null,
+      "value": "0"
+     },
+     {
+      "index": 4,
+      "group": "Token Consumption (10^6)",
+      "header": "Completion",
+      "direction": null,
+      "value": "0"
+     },
+     {
+      "index": 5,
+      "group": "2*Accuracy",
+      "header": "2*Accuracy",
+      "direction": null,
+      "value": "66.95"
+     }
+    ]
+   },
+   "col": "2*Accuracy",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Indexing",
+     "value": "249.78",
+     "group": "Time (s)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Retrieval (Avg.)",
+     "value": "0.093",
+     "group": "Time (s)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Prompt",
+     "value": "0",
+     "group": "Token Consumption (10^6)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Completion",
+     "value": "0",
+     "group": "Token Consumption (10^6)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "2*Accuracy",
+     "value": "66.95",
+     "group": "2*Accuracy",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "2*Accuracy",
+     "value": "66.95",
+     "group": "2*Accuracy"
+    }
+   ],
+   "align_why": "The header \"2*Accuracy\" is the benchmark’s Accuracy metric expressed with a factor of 2, so it reports the same measure.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "LinearRAG is the paper’s own solver method for the benchmark tasks, not an environment or reference harness; the excerpt describes it as the method being evaluated against baselines on the benchmark.",
+     "score_settings": [
+      {
+       "setting": "overall accuracy on the 2WikiMultiHopQA evaluation table used for efficiency comparison",
+       "score": "66.95",
+       "quote": "\\rowcolor[HTML]{cbddf5} \\textbf{LinearRAG (Ours)} & \\textbf{249.78}& 0.093& \\textbf{0} & \\textbf{0} & \\textbf{66.95} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "To provide a more comprehensive assessment beyond generation performance, we adopt the settings from GraphRAG-Bench and utilize four tasks of increasing difficulty: Fact Retrieval, Complex Reasoning, Contextual Summa",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "The Medical dataset from GraphRAG-Bench~\\citep{xiang2025use}",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "For retrieval quality assessment, we adopt metrics from GraphRAG-Bench~\\citep{xiang2025use}: 1) \\textit{Context Relevance}, which measuring semantic alignment between questions and retrieved passages, and 2) \\textit{Evidence Recall}, which evaluating whether the retrieved contents contain all necessary information for the correct answer.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "To provide a more comprehensive assessment beyond generation performance, we adopt the settings from GraphRAG-Bench and utilize four tasks of increasing difficulty: Fact Retrieval, Complex Reasoning, Contextual Summa",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "Notably, Accuracy represents the average of Contain-Acc. and GPT-Acc. metrics.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt gives the evaluation setup, datasets, metrics, and hardware, but not public runnable code or full implementation details for reproducing the benchmark run.",
+     "confidence": 0.83
+    },
+    "n_changed": 9
+   },
+   "backbone": "GPT-4o-mini",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.10114",
+   "sysk": "linearrag"
+  },
+  {
+   "m": "GAM-RAG",
+   "s": "71.80",
+   "n": 71.8,
+   "sd": "71.8",
+   "conv": true,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "GPT-Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "GPT-Acc",
+    "why": "this row reports GPT-Acc; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "shr0x/ragemp-rp-gamemode",
+   "cov": "unrelated",
+   "pushed": "2026-04-16T02:35:14Z",
+   "archived": false,
+   "stars": 40,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quote is from the 2Wiki efficiency/robustness table, and the GAM-RAG row’s -5-turn Memorization entry lists GPT-Acc = 71.80 for the Same Query setting (with 3.11s latency). The method name appears to be a real system.",
+   "bq": "(3) \\textbf{Domain-specific QA.} We use the Medical dataset from GraphRAG-Bench~\\cite{xiao2025graphragbenchchallengingdomainspecificreasoning}, containing substantial domain-specific knowledge, to evaluate generalization in specialized scenarios.",
+   "sq": "\\hspace{0.8em}\\textit{-5-turn Memorization}     & / & / & \\textbf{71.80} & 3.11 & \\textbf{71.00} & 3.27 & \\textbf{69.80} & 3.61  ",
+   "ev": [
+    {
+     "quote": "(3) \\textbf{Domain-specific QA.} We use the Medical dataset from GraphRAG-Bench~\\cite{xiao2025graphragbenchchallengingdomainspecificreasoning}, containing substantial domain-specific knowledge, to evaluate generalization in specialized scenarios.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Medical~\\cite{xiao2025graphragbenchchallengingdomainspecificreasoning} & Domain QA & GraphRAG-Bench & 4{,}076 (all) \\\\",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "GAM-RAG: Gain-Adaptive Memory for Evolving Retrieval in Retrieval-Augmented Gene",
+   "arxiv": "2603.01783",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Medical~\\cite{xiao2025graphragbenchchallengingdomainspecificreasoning} & Domain QA & GraphRAG-Bench & 4{,}076 (all) \\\\",
+   "fsq_bad": null,
+   "cpq": "Since the answers of Medical are descriptive statements, we replace Contain-Acc with token-level F1.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "GAM-RAG is a solver method: a single retrieval-augmented system with memory/graph search and one backbone LLM, not an environment/harness and not a multi-agent setup.",
+     "score_settings": [
+      {
+       "setting": "Medical (GraphRAG-Bench), -5-turn Memorization",
+       "score": "71.80",
+       "quote": "\\hspace{0.8em}\\textit{-5-turn Memorization}     & / & / & \\textbf{71.80} & 3.11 & \\textbf{71.00} & 3.27 & \\textbf{69.80} & 3.61  ",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_evidence": [],
+     "metric_quote": "(1) Effectiveness: Following recent benchmarking protocols~\\cite{li2024looglelongcontextlanguagemodels}, we use an LLM judge (GPT-4o)~\\cite{zheng2023judgingllmasajudgemtbenchchatbot} to evaluate whether a predicted answer matches the ground truth, and Contain-Match Accuracy (Contain-Acc.), which measures whether the response contains the correct answer.",
+     "full_set_quote": "Medical~\\cite{xiao2025graphragbenchchallengingdomainspecificreasoning} & Domain QA & GraphRAG-Bench & 4{,}076 (all)",
+     "changed_protocol_quote": "(1) Effectiveness: Following recent benchmarking protocols~\\cite{li2024looglelongcontextlanguagemodels}, we use an LLM judge (GPT-4o)~\\cite{zheng2023judgingllmasajudgemtbenchchatbot} to evaluate whether a predicted answer matches the ground truth, and Contain-Match Accuracy (Contain-Acc.), which measures whether the response contains the correct answer. (2) Efficiency: We measure end-to-end efficiency from index construction to online inference, reporting token consumption and average wall-clock latency. (3) Implementations: Following HippoRAG2, we use Llama-3.3-70B-Instruct as the backbone LLM. All methods use the same embedding model all-mpnet-base-v2, and retrieve top-$5$ candidate passages/nodes per query. Since the answers of Medical are descriptive statements, we replace Contain-Acc with token-level F1.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "reproducible_harness": "R1",
+     "repro_evidence": "They provide dataset/evaluation details, metric definitions, implementation choices, and a full table of results, but the excerpt does not indicate public runnable code for this benchmark setup.",
+     "confidence": 0.92
+    },
+    "n_changed": 11
+   },
+   "backbone": "Llama-3.3-70B-Instruct",
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01783",
+   "sysk": "gamrag"
+  },
+  {
+   "m": "HyCE-RAG",
+   "s": "70.58",
+   "n": 70.58,
+   "sd": "70.6",
+   "conv": true,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Acc",
+    "why": "this row reports Acc; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "citation anchors to a different paper",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) mukulb02/HyCeRAG",
+   "url": "mukulb02/HyCeRAG",
+   "cov": "mostly",
+   "pushed": "2026-05-31T12:45:14Z",
+   "archived": false,
+   "stars": 0,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the GraphRAG-Bench table: on the Medical dataset, HyCE-RAG has Acc 70.58, Rel 64.53, Faith 81.71. The claimed score and metric are correct for this method/benchmark.",
+   "bq": "Table~\\ref{tab:main_results_multihop} and Table~\\ref{tab:main_results_graphragbench} report the results on multi-hop QA and GraphRAG-Bench datasets, respectively.",
+   "sq": "& HyCE-RAG         & \\textbf{70.58} & \\textbf{64.53} & \\textbf{81.71} \\\\",
+   "ev": [],
+   "paper": "HyCE-RAG: Hypergraph Chain-of-Evidence Retrieval-Augmented Generation for Explai",
+   "arxiv": "2607.22597",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "Following the evaluation protocols used in recent benchmarks such as GraphRAG Benchmark~\\cite{xiao2025graphrag} and LinearRAG~\\cite{zhuang2025linearrag}, we evaluate each method comprehensively. \nTraditional QA evaluation metrics, such as Exact Match (EM) or F1-score, primarily focus on literal string matching or the extraction of specific entities. However, in complex multi-hop reasoning scenarios, datasets often lack fine-grained ground-truth annotations for intermediate reasoning paths, making these lexical metrics inadequate and prone to false negatives. \nTo more accurately assess the semantic correctness, logical coherence, and factual grounding of the models, we adopt the widely recognized LLM-as-a-judge paradigm.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results on GraphRAG-Bench datasets. All values are percentages. Acc, Rel, and Faith denote answer correctness, context relevance, and faithfulness. N/A denotes metrics not applicable to methods without retrieved context. tab:main_results_graphragbench",
+    "row_group": "Medical",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Dataset",
+      "header": "Dataset",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "HyCE-RAG"
+     },
+     {
+      "index": 2,
+      "group": "Acc",
+      "header": "Acc",
+      "direction": null,
+      "value": "70.58"
+     },
+     {
+      "index": 3,
+      "group": "Rel",
+      "header": "Rel",
+      "direction": null,
+      "value": "64.53"
+     },
+     {
+      "index": 4,
+      "group": "Faith",
+      "header": "Faith",
+      "direction": null,
+      "value": "81.71"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Medical",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Acc",
+     "score": "70.58"
+    },
+    {
+     "metric": "Rel",
+     "score": "64.53"
+    },
+    {
+     "metric": "Faith",
+     "score": "81.71"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "HyCE-RAG is a single solver system: it is a hypergraph-based retrieval-augmented generation framework that uses one backbone LLM for retrieval/construction and answer generation, not a multi-agent system. The paper describes the benchmark evaluation harness for this solver, not an environment with inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "Medical",
+       "score": "70.58",
+       "quote": "& HyCE-RAG         & \\textbf{70.58} & \\textbf{64.53} & \\textbf{81.71} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Novel",
+       "score": "66.49",
+       "quote": "& HyCE-RAG         & \\textbf{66.49} & \\textbf{62.18} & \\textbf{79.83} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Table~\\ref{tab:main_results_graphragbench} report the results on multi-hop QA and GraphRAG-Bench datasets, respectively.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Table~\\ref{tab:main_results_graphragbench} report the results on multi-hop QA and GraphRAG-Bench datasets, respectively.",
+       "roles": [
+        "names_benchmark",
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "All values are percentages. \n$\\mathrm{Acc}$, $\\mathrm{Rel}$, and $\\mathrm{Faith}$ denote answer correctness, context relevance, and faithfulness.",
+     "evaluated_full_set": true,
+     "full_set_quote": "We use both the medical and novel subsets of the GraphRAG Benchmark~\\cite{xiao2025graphrag}.",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R2",
+     "repro_evidence": "All experiments employ \\texttt{gpt-oss-120b} as the backbone language model for both hypergraph construction and answer generation, encompassing entity extraction, relation extraction, evidence hyperedge construction, and final response generation~\\cite{openai2025gptoss120bgptoss20bmodel}. The model is deployed using \\texttt{vLLM} to enable efficient inference~\\cite{kwon2023efficient}. All experiments are conducted on a server equipped with six NVIDIA RTX 4090 GPUs. We use \\texttt{sentence-transformers/all-MiniLM-L6-v2} as the embedding model throughout all embedding-based components.",
+     "parent_score": "70.58",
+     "confidence": 0.94
+    },
+    "n_changed": 14
+   },
+   "backbone": "gpt-oss-120b",
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.22597",
+   "sysk": "hycerag"
+  },
+  {
+   "m": "GraphRAG",
+   "s": "73.58",
+   "n": 73.58,
+   "sd": "73.6",
+   "conv": true,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "Accuracy",
+   "sub": "retrieval",
+   "sub_why": "GraphRAG is explicitly a GraphRAG method in a retrieval pipeline",
+   "mnote": {
+    "kind": "other",
+    "label": "Accuracy",
+    "why": "this row reports Accuracy; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "haoyuhan1/RAGvsGraphRAG",
+   "cov": "partial",
+   "pushed": "2026-02-27T02:12:12Z",
+   "archived": false,
+   "stars": 2,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted row is from the Generation Accuracy table. RAPTOR is the method name, and 73.58 is the Average accuracy for RAPTOR, not GraphRAG. The claim’s backbone is misassigned; the score itself belongs to RAPTOR on this benchmark.",
+   "bq": "\n\\begin{table}[h]\n\\centering\n\\resizebox{\\linewidth}{!}{%\n\\begin{tabular}{lcccccc}\n\\hline\n\\multirow{2}{*}{Method} & \\multicolumn{6}{c}{Accuracy}     \\\\ \\cline{2-7} \n                        & Fill-in-blank & Multi-choice & Multi-select & True-or-false  & Open-ended & Average \\\\ \\hline",
+   "sq": "RAPTOR    & \\textbf{76.67} & 80.65 & 77.48 & 82.28 &  54.83 & \\textcolor{purple}{\\textbf{73.58}}$\\uparrow$",
+   "ev": [
+    {
+     "quote": "\\title{GraphRAG-Bench: Challenging\\\\ Domain-Specific Reasoning for Evaluating\\\\ Graph Retrieval-Augmented Generation}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\begin{table}[h]\n\\centering\n\\resizebox{\\linewidth}{!}{%\n\\begin{tabular}{lcccccc}\n\\hline\n\\multirow{2}{*}{Method} & \\multicolumn{6}{c}{Accuracy}     \\\\ \\cline{2-7} \n                        & Fill-in-blank & Multi-choice & Multi-select & True-or-false  & Open-ended & Average \\\\ \\hline",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "GraphRAG-Bench: Challenging Domain-Specific Reasoning for Evaluating Graph Retri",
+   "arxiv": "2506.02404",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of generation process.",
+    "row_group": "Accuracy",
+    "row_label": "RAPTOR",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "RAPTOR"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "76.67"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "80.65"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "77.48"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "82.28"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "54.83"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "73.58"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Accuracy",
+   "group_bad": null,
+   "axis": null,
+   "others": [
+    {
+     "header": null,
+     "value": "76.67",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "80.65",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "77.48",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "82.28",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "54.83",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "73.58",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header in the RAPTOR row is labeled Accuracy or any equivalent benchmark metric; all shown values are unlabeled numeric results.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": {
+    "claim_quote": "By applying nine contemporary GraphRAG methods to GraphRAG-Bench, we demonstrate its utility in quantifying how graph-based structuring improves model reasoning capabilities.",
+    "claims_to_beat": "nine contemporary GraphRAG methods",
+    "on_what": "quantifying how graph-based structuring improves model reasoning capabilities",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Fill-in-blank",
+     "score": "76.67"
+    },
+    {
+     "metric": "Multi-choice",
+     "score": "80.65"
+    },
+    {
+     "metric": "Multi-select",
+     "score": "77.48"
+    },
+    {
+     "metric": "True-or-false",
+     "score": "82.28"
+    },
+    {
+     "metric": "Open-ended",
+     "score": "54.83"
+    },
+    {
+     "metric": "Average",
+     "score": "73.58"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "RAPTOR",
+   "year": null,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.02404",
+   "sysk": "graphrag"
+  },
+  {
+   "m": "Youtu-GraphRAG",
+   "s": "86.54",
+   "n": 86.54,
+   "sd": "86.5",
+   "conv": true,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "top-20 Accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "top-20 Accuracy",
+    "why": "this row reports top-20 Accuracy; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) TencentCloudADP/Youtu-GraphRAG",
+   "url": "TencentCloudADP/Youtu-GraphRAG",
+   "cov": "mostly",
+   "pushed": "2026-02-26T12:57:55Z",
+   "archived": false,
+   "stars": 1223,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote exactly matches the Youtu-GraphRAG row in the main results table, and the surrounding text states these are top-20 accuracy results. The 86.54 value appears under the G-Bench Open column for the Deepseek-V3-0324 backbone, which is consistent with the table structure and the claimed method/metric.",
+   "bq": "To evaluate the framework's performance across diverse domains, we also employ GraphRAG-Bench(\\cite{graphrag-bench}), shorted as G-Bench, a benchmark dataset constructed from textbook corpora.",
+   "sq": "\\texttt{Youtu-GraphRAG}  & \\textbf{86.50} & \\textbf{81.20}& \\textbf{85.50} & \\textbf{77.60} & \\textbf{53.60} & \\textbf{47.50} & \\textbf{86.54} & \\textbf{42.88} & \\textbf{43.26}\\\\",
+   "ev": [
+    {
+     "quote": "To evaluate the framework's performance across diverse domains, we also employ GraphRAG-Bench(\\cite{graphrag-bench}), shorted as G-Bench, a benchmark dataset constructed from textbook corpora.",
+     "roles": [
+      "names_benchmark",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Youtu-GraphRAG: Vertically Unified Agents for Graph Retrieval-Augmented Complex ",
+   "arxiv": "2508.19855",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "To separately assess two critical capabilities:\n(1) recognizing knowledge limitations, and (2) leveraging LLMs' parametric knowledge, we therefore implement a dual-mode evaluation on three widely-used datasets:",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall performance comparisons over benchmark datasets in terms of top-20 Accuracy. 0.9!",
+    "row_group": "Deepseek-V3-0324",
+    "row_label": "Youtu-GraphRAG",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "(lr)2-3 (lr)4-5 (lr)6-7 (lr)8-8 (lr)9-9 (lr)10-10",
+      "direction": null,
+      "value": "Youtu-GraphRAG"
+     },
+     {
+      "index": 1,
+      "group": "HotpotQA",
+      "header": "Open",
+      "direction": null,
+      "value": "86.50"
+     },
+     {
+      "index": 2,
+      "group": "HotpotQA",
+      "header": "Reject",
+      "direction": null,
+      "value": "81.20"
+     },
+     {
+      "index": 3,
+      "group": "2Wiki",
+      "header": "Open",
+      "direction": null,
+      "value": "85.50"
+     },
+     {
+      "index": 4,
+      "group": "2Wiki",
+      "header": "Reject",
+      "direction": null,
+      "value": "77.60"
+     },
+     {
+      "index": 5,
+      "group": "MuSiQue",
+      "header": "Open",
+      "direction": null,
+      "value": "53.60"
+     },
+     {
+      "index": 6,
+      "group": "MuSiQue",
+      "header": "Reject",
+      "direction": null,
+      "value": "47.50"
+     },
+     {
+      "index": 7,
+      "group": "G-Bench",
+      "header": "Open",
+      "direction": null,
+      "value": "86.54"
+     },
+     {
+      "index": 8,
+      "group": "Annoy-CHS",
+      "header": "Open",
+      "direction": null,
+      "value": "42.88"
+     },
+     {
+      "index": 9,
+      "group": "Annoy-ENG",
+      "header": "Open",
+      "direction": null,
+      "value": "43.26"
+     }
+    ]
+   },
+   "col": "Open",
+   "col_dir": null,
+   "group": "Deepseek-V3-0324",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Open",
+     "value": "86.50",
+     "group": "HotpotQA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Reject",
+     "value": "81.20",
+     "group": "HotpotQA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Open",
+     "value": "85.50",
+     "group": "2Wiki",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Reject",
+     "value": "77.60",
+     "group": "2Wiki",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Open",
+     "value": "53.60",
+     "group": "MuSiQue",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Reject",
+     "value": "47.50",
+     "group": "MuSiQue",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Open",
+     "value": "86.54",
+     "group": "G-Bench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Open",
+     "value": "42.88",
+     "group": "Annoy-CHS",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Open",
+     "value": "43.26",
+     "group": "Annoy-ENG",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"G-Bench\" is the benchmark's own metric column for top-20 Accuracy, while the other columns are per-dataset Open/Reject scores rather than paper-defined composite metrics.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.19855",
+   "sysk": "youtugraphrag"
+  },
+  {
+   "m": "Naive RAG",
+   "s": "0.51",
+   "n": 51.0,
+   "sd": "51.0",
+   "conv": true,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "Acc",
+   "sub": "retrieval",
+   "sub_why": "Paper says it implemented Naive RAG as a RAG method",
+   "mnote": {
+    "kind": "other",
+    "label": "Acc",
+    "why": "this row reports Acc; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is explicitly labeled Naive, and the surrounding table is a GraphRAG-Bench results table with Acc (%) for multiple datasets. The first value for Naive is 0.51, matching the claimed score on this benchmark/metric. The method name refers to a real baseline/system, not a fragment.",
+   "bq": "We implement a range of RAG methods, including Fusion, HyDE, RAPTOR, RAT, REPLUG, Self-RAG, and Naive RAG, using LLaMA-3.1-8B\\footnote{{\\href{https://huggingface.co/meta-llama/Llama-3.1-8B}{meta-llama/Llama-3.1-8B}}} as the backbone generator.",
+   "sq": "\\textbf{Naive} & 0.51 & 0.86 & 0.73 & 0.69 & 0.39 & 0.67 & 0.38 & 0.71 & 0.34 & 0.87 \\\\",
+   "ev": [
+    {
+     "quote": "We implement a range of RAG methods, including Fusion, HyDE, RAPTOR, RAT, REPLUG, Self-RAG, and Naive RAG, using LLaMA-3.1-8B\\footnote{{\\href{https://huggingface.co/meta-llama/Llama-3.1-8B}{meta-llama/Llama-3.1-8B}}} as the backbone generator.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "GraphRAG-Bench",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "URAG: A Benchmark for Uncertainty Quantification in Retrieval-Augmented Large La",
+   "arxiv": "2603.19281",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For all tasks, the retrieval depth is fixed at 10 documents.",
+   "fsq_bad": null,
+   "cpq": "To comprehensively evaluate RAG uncertainty across diverse knowledge settings, we curate eight datasets spanning major domains such as code, mathematics, scientific research, news summarization, fact-checking, and healthcare. Each dataset is transformed into MCQA format.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "LLaMA-3.1-8B",
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.19281",
+   "sysk": "naiverag"
+  },
+  {
+   "m": "RAGRouter-Bench (Ours)",
+   "s": "30.3",
+   "n": 30.3,
+   "sd": "30.3",
+   "conv": false,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "Avg.",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Avg.",
+    "why": "this row reports Avg.; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — named only `Ours`",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the GraphRAG row under the DeepSeek-V3 section. The 30.3 value is the Avg. for GraphRAG on this benchmark/table.",
+   "bq": "\\textbf{RAGRouter-Bench (Ours)} & \\textbf{\\cmark} & \\textbf{\\cmark} & \\textbf{Adaptive} & \\textbf{\\cmark} & \\textbf{\\cmark} & \\textbf{\\cmark} & \\textbf{\\cmark} & \\textbf{\\cmark} & \\textbf{\\cmark} & \\textbf{\\cmark} \\\\",
+   "sq": "GraphRAG & \\cellcolor{rankfirst}\\textbf{90.2} & 22.5 & 20.6 & \\cellcolor{ranksecond}\\textbf{30.3} & 9k",
+   "ev": [
+    {
+     "quote": "\\textbf{RAGRouter-Bench (Ours)} & \\textbf{\\cmark} & \\textbf{\\cmark} & \\textbf{Adaptive} & \\textbf{\\cmark} & \\textbf{\\cmark} & \\textbf{\\cmark} & \\textbf{\\cmark} & \\textbf{\\cmark} & \\textbf{\\cmark} & \\textbf{\\cmark} \\\\",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "To this end, we introduce \\textbf{RAGRouter-Bench}, the first dataset and benchmark for adaptive RAG routing.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "RAGRouter-Bench: A Dataset and Benchmark for Adaptive RAG Routing",
+   "arxiv": "2602.00296",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "As shown in Table \\ref{tab:raw_stats}, these datasets exhibit extreme disparities in both document count (ranging from 1 to 21,100) and average length (107.9 to 221,495 tokens), thereby serving as an ideal testbed for evaluating the adaptability of RAG paradigms across distinct scales and structural settings.",
+   "fsq_bad": null,
+   "cpq": "RAGRouter-Bench introduces a unified evaluation protocol for effectiveness–efficiency trade-offs central to RAG routing decisions \\citep{jin2024flashrag}.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Main evaluation results across RAG paradigms, datasets, and backbone LLMs. Each paradigm reports LLM-as-a-Judge accuracy (\\%) by query type (Factual, Reasoning, Summary) and overall average, along with average token consumption per query. Green indicates best performa",
+    "row_group": "Model: DeepSeek-V3",
+    "row_label": "GraphRAG",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "(lr)2-6 (lr)7-11 (lr)12-16 (lr)17-21",
+      "direction": null,
+      "value": "GraphRAG"
+     },
+     {
+      "index": 1,
+      "group": "MuSiQue",
+      "header": "Fac.",
+      "direction": null,
+      "value": "90.2"
+     },
+     {
+      "index": 2,
+      "group": "MuSiQue",
+      "header": "Rea.",
+      "direction": null,
+      "value": "22.5"
+     },
+     {
+      "index": 3,
+      "group": "MuSiQue",
+      "header": "Sum.",
+      "direction": null,
+      "value": "20.6"
+     },
+     {
+      "index": 4,
+      "group": "MuSiQue",
+      "header": "Avg.",
+      "direction": null,
+      "value": "30.3"
+     },
+     {
+      "index": 5,
+      "group": "MuSiQue",
+      "header": "Tok.",
+      "direction": null,
+      "value": "9k"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Model: DeepSeek-V3",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "Fac.",
+     "value": "90.2",
+     "group": "MuSiQue",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Rea.",
+     "value": "22.5",
+     "group": "MuSiQue",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Sum.",
+     "value": "20.6",
+     "group": "MuSiQue",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg.",
+     "value": "30.3",
+     "group": "MuSiQue",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "None of the headers shown (Fac., Rea., Sum., Avg., Tok.) is the benchmark’s Accuracy metric; they are subtask/summary columns rather than the benchmark score itself.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Extensive experiments demonstrate that no one-size-fits-all paradigm exists across query–corpus pairs, and that adaptive routing yields more favorable effectiveness–efficiency trade-offs than fixed paradigm selection.",
+    "claims_to_beat": "fixed paradigm selection",
+    "on_what": "effectiveness–efficiency trade-offs",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Fac.",
+     "score": "90.2"
+    },
+    {
+     "metric": "Rea.",
+     "score": "22.5"
+    },
+    {
+     "metric": "Sum.",
+     "score": "20.6"
+    },
+    {
+     "metric": "Avg.",
+     "score": "30.3"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "DeepSeek-V3",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.00296",
+   "sysk": "ragrouterbenchours"
+  },
+  {
+   "m": "TF-IDF",
+   "s": "71.71",
+   "n": 71.71,
+   "sd": "71.7",
+   "conv": true,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "Average Accuracy",
+   "sub": "task_specific",
+   "sub_why": "TF-IDF is a classical baseline, not an agent or LLM wrapper",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2023-12-06T11:39:34Z",
+   "archived": false,
+   "stars": 86,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote is from the generation accuracy table on GraphRAG-Bench, and the TF-IDF row’s Average score is 71.71.",
+   "bq": "TF-IDF    & 75.71 & 77.88 & 72.52 &  84.17  & 50.18 &  71.71$\\uparrow$",
+   "sq": "TF-IDF    & 75.71 & 77.88 & 72.52 &  84.17  & 50.18 &  71.71$\\uparrow$",
+   "ev": [],
+   "paper": "GraphRAG-Bench: Challenging Domain-Specific Reasoning for Evaluating Graph Retri",
+   "arxiv": "2506.02404",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of generation process.",
+    "row_group": "Accuracy",
+    "row_label": "TF-IDF",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "TF-IDF"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "75.71"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "77.88"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "72.52"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "84.17"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "50.18"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "71.71"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Accuracy",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Fill-in-blank",
+     "score": "75.71"
+    },
+    {
+     "metric": "Multi-choice",
+     "score": "77.88"
+    },
+    {
+     "metric": "Multi-select",
+     "score": "72.52"
+    },
+    {
+     "metric": "True-or-false",
+     "score": "84.17"
+    },
+    {
+     "metric": "Open-ended",
+     "score": "50.18"
+    },
+    {
+     "metric": "Average",
+     "score": "71.71"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.02404",
+   "sysk": "tfidf"
+  },
+  {
+   "m": "BM-25",
+   "s": "71.66",
+   "n": 71.66,
+   "sd": "71.7",
+   "conv": true,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "Average Accuracy",
+   "sub": "task_specific",
+   "sub_why": "BM-25 is a classical retrieval baseline, not an LLM architecture",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is the BM-25 baseline in the generation accuracy table for GraphRAG-Bench, and 71.66 is its Average accuracy. BM-25 is a real retrieval system/baseline.",
+   "bq": "BM-25    &  74.28 & 78.80 & 71.17 & \\textbf{84.49} & 50.00 &   71.66$\\uparrow$",
+   "sq": "BM-25    &  74.28 & 78.80 & 71.17 & \\textbf{84.49} & 50.00 &   71.66$\\uparrow$",
+   "ev": [],
+   "paper": "GraphRAG-Bench: Challenging Domain-Specific Reasoning for Evaluating Graph Retri",
+   "arxiv": "2506.02404",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of generation process.",
+    "row_group": "Accuracy",
+    "row_label": "BM-25",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "BM-25"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "74.28"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "78.80"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "71.17"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "84.49"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "50.00"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "71.66"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Accuracy",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Fill-in-blank",
+     "score": "74.28"
+    },
+    {
+     "metric": "Multi-choice",
+     "score": "78.80"
+    },
+    {
+     "metric": "Multi-select",
+     "score": "71.17"
+    },
+    {
+     "metric": "True-or-false",
+     "score": "84.49"
+    },
+    {
+     "metric": "Open-ended",
+     "score": "50.00"
+    },
+    {
+     "metric": "Average",
+     "score": "71.66"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.02404",
+   "sysk": "bm25"
+  },
+  {
+   "m": "DALK",
+   "s": "69.30",
+   "n": 69.3,
+   "sd": "69.3",
+   "conv": true,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "Average Accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": "sas",
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) David-Li0406/DALK",
+   "url": "David-Li0406/DALK",
+   "cov": "mostly",
+   "pushed": "2025-01-11T22:11:18Z",
+   "archived": false,
+   "stars": 66,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The surrounding table is the generation-process evaluation on GraphRAG-Bench. DALK appears as a real system row, and the quoted value 69.30 is its Average Accuracy (the average of the five task accuracies in that row).",
+   "bq": "DALK    & 70.00   & 78.34 & 71.62   &  77.22  & 51.49  &  69.30$\\downarrow$",
+   "sq": "DALK    & 70.00   & 78.34 & 71.62   &  77.22  & 51.49  &  69.30$\\downarrow$",
+   "ev": [],
+   "paper": "GraphRAG-Bench: Challenging Domain-Specific Reasoning for Evaluating Graph Retri",
+   "arxiv": "2506.02404",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of generation process.",
+    "row_group": "Accuracy",
+    "row_label": "DALK",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "DALK"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "70.00"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "78.34"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "71.62"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "77.22"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "51.49"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "69.30"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Accuracy",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Fill-in-blank",
+     "score": "70.00"
+    },
+    {
+     "metric": "Multi-choice",
+     "score": "78.34"
+    },
+    {
+     "metric": "Multi-select",
+     "score": "71.62"
+    },
+    {
+     "metric": "True-or-false",
+     "score": "77.22"
+    },
+    {
+     "metric": "Open-ended",
+     "score": "51.49"
+    },
+    {
+     "metric": "Average",
+     "score": "69.30"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.02404",
+   "sysk": "dalk"
+  },
+  {
+   "m": "G-Retriever",
+   "s": "69.84",
+   "n": 69.84,
+   "sd": "69.8",
+   "conv": true,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "Average Accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": "sas",
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) XiaoxinHe/G-Retriever",
+   "url": "XiaoxinHe/G-Retriever",
+   "cov": "full",
+   "pushed": "2025-03-19T11:36:50Z",
+   "archived": false,
+   "stars": 548,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row matches the generation-results table: G-Retriever has Average = 69.84 on GraphRAG-Bench. The surrounding context is explicitly the evaluation of generation accuracy, and the row aligns with the claimed method and metric.",
+   "bq": "G-Retriever    & 70.95 & 77.42 & 71.62 &78.80 & 52.04 &   69.84$\\downarrow$",
+   "sq": "G-Retriever    & 70.95 & 77.42 & 71.62 &78.80 & 52.04 &   69.84$\\downarrow$",
+   "ev": [],
+   "paper": "GraphRAG-Bench: Challenging Domain-Specific Reasoning for Evaluating Graph Retri",
+   "arxiv": "2506.02404",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of generation process.",
+    "row_group": "Accuracy",
+    "row_label": "G-Retriever",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "G-Retriever"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "70.95"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "77.42"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "71.62"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "78.80"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "52.04"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "69.84"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Accuracy",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Fill-in-blank",
+     "score": "70.95"
+    },
+    {
+     "metric": "Multi-choice",
+     "score": "77.42"
+    },
+    {
+     "metric": "Multi-select",
+     "score": "71.62"
+    },
+    {
+     "metric": "True-or-false",
+     "score": "78.80"
+    },
+    {
+     "metric": "Open-ended",
+     "score": "52.04"
+    },
+    {
+     "metric": "Average",
+     "score": "69.84"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.02404",
+   "sysk": "gretriever"
+  },
+  {
+   "m": "LightRAG",
+   "s": "71.22",
+   "n": 71.22,
+   "sd": "71.2",
+   "conv": true,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "Average Accuracy",
+   "sub": "task_specific",
+   "sub_why": "Paper says LightRAG combines graph encoders with retrieval objectives",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) HKUDS/LightRAG",
+   "url": "HKUDS/LightRAG",
+   "cov": "full",
+   "pushed": "2026-07-23T02:13:23Z",
+   "archived": false,
+   "stars": 38016,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted table row matches LightRAG in the generation accuracy table for GraphRAG-Bench, and 71.22 is its Average Accuracy.",
+   "bq": "LightRAG    & 65.24 & 78.80 & 73.42  &  82.59 & 53.16   &   71.22$\\uparrow$",
+   "sq": "LightRAG    & 65.24 & 78.80 & 73.42  &  82.59 & 53.16   &   71.22$\\uparrow$",
+   "ev": [],
+   "paper": "GraphRAG-Bench: Challenging Domain-Specific Reasoning for Evaluating Graph Retri",
+   "arxiv": "2506.02404",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of generation process.",
+    "row_group": "Accuracy",
+    "row_label": "LightRAG",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "LightRAG"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "65.24"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "78.80"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "73.42"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "82.59"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "53.16"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "71.22"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Accuracy",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Fill-in-blank",
+     "score": "65.24"
+    },
+    {
+     "metric": "Multi-choice",
+     "score": "78.80"
+    },
+    {
+     "metric": "Multi-select",
+     "score": "73.42"
+    },
+    {
+     "metric": "True-or-false",
+     "score": "82.59"
+    },
+    {
+     "metric": "Open-ended",
+     "score": "53.16"
+    },
+    {
+     "metric": "Average",
+     "score": "71.22"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.02404",
+   "sysk": "lightrag"
+  },
+  {
+   "m": "ToG",
+   "s": "71.71",
+   "n": 71.71,
+   "sd": "71.7",
+   "conv": true,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "Average Accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is in the generation evaluation table. ToG appears as a real method/system, and its Average column is 71.71, matching the claim exactly.",
+   "bq": "ToG        & 70.48 & 78.80 &  \\textbf{78.38}  & 79.75 &  54.28  &   71.71$\\uparrow$",
+   "sq": "ToG        & 70.48 & 78.80 &  \\textbf{78.38}  & 79.75 &  54.28  &   71.71$\\uparrow$",
+   "ev": [],
+   "paper": "GraphRAG-Bench: Challenging Domain-Specific Reasoning for Evaluating Graph Retri",
+   "arxiv": "2506.02404",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of generation process.",
+    "row_group": "Accuracy",
+    "row_label": "ToG",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "ToG"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "70.48"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "78.80"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "78.38"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "79.75"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "54.28"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "71.71"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Accuracy",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Fill-in-blank",
+     "score": "70.48"
+    },
+    {
+     "metric": "Multi-choice",
+     "score": "78.80"
+    },
+    {
+     "metric": "Multi-select",
+     "score": "78.38"
+    },
+    {
+     "metric": "True-or-false",
+     "score": "79.75"
+    },
+    {
+     "metric": "Open-ended",
+     "score": "54.28"
+    },
+    {
+     "metric": "Average",
+     "score": "71.71"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.02404",
+   "sysk": "tog"
+  },
+  {
+   "m": "KGP",
+   "s": "71.86",
+   "n": 71.86,
+   "sd": "71.9",
+   "conv": true,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "Average Accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row appears in the generation accuracy table for GraphRAG-Bench. KGP is listed as a method, and the final value 71.86 is its Average Accuracy.",
+   "bq": "KGP       & 74.29 & 79.26 &74.77 &   82.28 & 51.49 &  71.86$\\uparrow$",
+   "sq": "KGP       & 74.29 & 79.26 &74.77 &   82.28 & 51.49 &  71.86$\\uparrow$",
+   "ev": [],
+   "paper": "GraphRAG-Bench: Challenging Domain-Specific Reasoning for Evaluating Graph Retri",
+   "arxiv": "2506.02404",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of generation process.",
+    "row_group": "Accuracy",
+    "row_label": "KGP",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "KGP"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "74.29"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "79.26"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "74.77"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "82.28"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "51.49"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "71.86"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Accuracy",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Fill-in-blank",
+     "score": "74.29"
+    },
+    {
+     "metric": "Multi-choice",
+     "score": "79.26"
+    },
+    {
+     "metric": "Multi-select",
+     "score": "74.77"
+    },
+    {
+     "metric": "True-or-false",
+     "score": "82.28"
+    },
+    {
+     "metric": "Open-ended",
+     "score": "51.49"
+    },
+    {
+     "metric": "Average",
+     "score": "71.86"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.02404",
+   "sysk": "kgp"
+  },
+  {
+   "m": "GFM-RAG",
+   "s": "72.10",
+   "n": 72.1,
+   "sd": "72.1",
+   "conv": true,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "Average Accuracy",
+   "sub": "task_specific",
+   "sub_why": "Graph neural encoders with specialized objectives for reasoning",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) RManLuo/gfm-rag",
+   "url": "RManLuo/gfm-rag",
+   "cov": "full",
+   "pushed": "2026-07-29T23:56:24Z",
+   "archived": false,
+   "stars": 288,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the generation evaluation table for GraphRAG-Bench: GFM-RAG has Average = 72.10, and the surrounding rows/columns align with the claimed method and metric.",
+   "bq": "GFM-RAG    & 72.38 & 80.65 & 72.07 & 82.59 & 52.79 &   72.10$\\uparrow$",
+   "sq": "GFM-RAG    & 72.38 & 80.65 & 72.07 & 82.59 & 52.79 &   72.10$\\uparrow$",
+   "ev": [],
+   "paper": "GraphRAG-Bench: Challenging Domain-Specific Reasoning for Evaluating Graph Retri",
+   "arxiv": "2506.02404",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of generation process.",
+    "row_group": "Accuracy",
+    "row_label": "GFM-RAG",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "GFM-RAG"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "72.38"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "80.65"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "72.07"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "82.59"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "52.79"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "72.10"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Accuracy",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Fill-in-blank",
+     "score": "72.38"
+    },
+    {
+     "metric": "Multi-choice",
+     "score": "80.65"
+    },
+    {
+     "metric": "Multi-select",
+     "score": "72.07"
+    },
+    {
+     "metric": "True-or-false",
+     "score": "82.59"
+    },
+    {
+     "metric": "Open-ended",
+     "score": "52.79"
+    },
+    {
+     "metric": "Average",
+     "score": "72.10"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.02404",
+   "sysk": "gfmrag"
+  },
+  {
+   "m": "GraphRAG",
+   "s": "72.50",
+   "n": 72.5,
+   "sd": "72.5",
+   "conv": true,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "Average Accuracy",
+   "sub": "retrieval",
+   "sub_why": "Paper describes GraphRAG methods, a graph-based retrieval pipeline",
+   "mnote": {
+    "kind": "other",
+    "label": "Average Accuracy",
+    "why": "this row reports Average Accuracy; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "haoyuhan1/RAGvsGraphRAG",
+   "cov": "partial",
+   "pushed": "2026-02-27T02:12:12Z",
+   "archived": false,
+   "stars": 2,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The surrounding table is the generation evaluation on GraphRAG-Bench, and the quoted row lists GraphRAG with Average = 72.50. This matches the claimed method, benchmark, and metric.",
+   "bq": "GraphRAG    &  75.24 & \\textbf{81.57} & 77.48 & 80.70  &52.42 &   72.50$\\uparrow$",
+   "sq": "GraphRAG    &  75.24 & \\textbf{81.57} & 77.48 & 80.70  &52.42 &   72.50$\\uparrow$",
+   "ev": [],
+   "paper": "GraphRAG-Bench: Challenging Domain-Specific Reasoning for Evaluating Graph Retri",
+   "arxiv": "2506.02404",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of generation process.",
+    "row_group": "Accuracy",
+    "row_label": "GraphRAG",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "GraphRAG"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "75.24"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "81.57"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "77.48"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "80.70"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "52.42"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "72.50"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Accuracy",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": null,
+     "value": "75.24",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "81.57",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "77.48",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "80.70",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "52.42",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "72.50",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark metric is Accuracy, which is reported directly by the numeric column under the Accuracy group (column 1, 75.24).",
+   "disagree": {
+    "extracted": "72.50",
+    "column_value": "75.24",
+    "column_header": null
+   },
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Fill-in-blank",
+     "score": "75.24"
+    },
+    {
+     "metric": "Multi-choice",
+     "score": "81.57"
+    },
+    {
+     "metric": "Multi-select",
+     "score": "77.48"
+    },
+    {
+     "metric": "True-or-false",
+     "score": "80.70"
+    },
+    {
+     "metric": "Open-ended",
+     "score": "52.42"
+    },
+    {
+     "metric": "Average",
+     "score": "72.50"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.02404",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "HippoRAG",
+   "s": "72.64",
+   "n": 72.64,
+   "sd": "72.6",
+   "conv": true,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "Average Accuracy",
+   "sub": "retrieval",
+   "sub_why": "Uses Personalized PageRank for single-step multi-hop retrieval",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) OSU-NLP-Group/HippoRAG",
+   "url": "OSU-NLP-Group/HippoRAG",
+   "cov": "mostly",
+   "pushed": "2026-07-13T00:10:52Z",
+   "archived": false,
+   "stars": 3881,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row matches the generation accuracy table for GraphRAG-Bench: HippoRAG has per-task accuracies 70.48, 80.18, 74.32, 81.65, 56.13 and Average 72.64.",
+   "bq": "HippoRAG     & 70.48 & 80.18 & 74.32 & 81.65 & \\textbf{56.13}  &  72.64$\\uparrow$",
+   "sq": "HippoRAG     & 70.48 & 80.18 & 74.32 & 81.65 & \\textbf{56.13}  &  72.64$\\uparrow$",
+   "ev": [],
+   "paper": "GraphRAG-Bench: Challenging Domain-Specific Reasoning for Evaluating Graph Retri",
+   "arxiv": "2506.02404",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of generation process.",
+    "row_group": "Accuracy",
+    "row_label": "HippoRAG",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "HippoRAG"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "70.48"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "80.18"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "74.32"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "81.65"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "56.13"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "72.64"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Accuracy",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Fill-in-blank",
+     "score": "70.48"
+    },
+    {
+     "metric": "Multi-choice",
+     "score": "80.18"
+    },
+    {
+     "metric": "Multi-select",
+     "score": "74.32"
+    },
+    {
+     "metric": "True-or-false",
+     "score": "81.65"
+    },
+    {
+     "metric": "Open-ended",
+     "score": "56.13"
+    },
+    {
+     "metric": "Average",
+     "score": "72.64"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.02404",
+   "sysk": "hipporag"
+  },
+  {
+   "m": "RAPTOR",
+   "s": "73.58",
+   "n": 73.58,
+   "sd": "73.6",
+   "conv": true,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "Average Accuracy",
+   "sub": "retrieval",
+   "sub_why": "GraphRAG integrates structured knowledge and advanced retrieval strategies",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) parthsarthi03/raptor",
+   "url": "parthsarthi03/raptor",
+   "cov": "mostly",
+   "pushed": "2024-09-03T08:34:31Z",
+   "archived": false,
+   "stars": 1738,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote is from the generation accuracy table. RAPTOR is a real system, and 73.58 is the Average Accuracy value in the RAPTOR row on this benchmark. The bold purple formatting does not indicate a misattribution here; it marks the best score.",
+   "bq": "RAPTOR    & \\textbf{76.67} & 80.65 & 77.48 & 82.28 &  54.83 & \\textcolor{purple}{\\textbf{73.58}}$\\uparrow$",
+   "sq": "RAPTOR    & \\textbf{76.67} & 80.65 & 77.48 & 82.28 &  54.83 & \\textcolor{purple}{\\textbf{73.58}}$\\uparrow$",
+   "ev": [],
+   "paper": "GraphRAG-Bench: Challenging Domain-Specific Reasoning for Evaluating Graph Retri",
+   "arxiv": "2506.02404",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of generation process.",
+    "row_group": "Accuracy",
+    "row_label": "RAPTOR",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "RAPTOR"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "76.67"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "80.65"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "77.48"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "82.28"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "54.83"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "73.58"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Accuracy",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Fill-in-blank",
+     "score": "76.67"
+    },
+    {
+     "metric": "Multi-choice",
+     "score": "80.65"
+    },
+    {
+     "metric": "Multi-select",
+     "score": "77.48"
+    },
+    {
+     "metric": "True-or-false",
+     "score": "82.28"
+    },
+    {
+     "metric": "Open-ended",
+     "score": "54.83"
+    },
+    {
+     "metric": "Average",
+     "score": "73.58"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.02404",
+   "sysk": "raptor"
+  },
+  {
+   "m": "LoSemB",
+   "s": "50.04",
+   "n": 50.04,
+   "sd": "50.0",
+   "conv": true,
+   "mk": "average accuracy",
+   "mkname": "Average Accuracy",
+   "metric": "Pass Rate",
+   "sub": "task_specific",
+   "sub_why": "BERT-base retriever backbone trained within LoSemB",
+   "mnote": {
+    "kind": "other",
+    "label": "Pass Rate",
+    "why": "this row reports Pass Rate; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The quote explicitly states LoSemB achieves 50.04% and 48.92% on ToolB",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_benchmark",
+   "anote": "The quote explicitly states LoSemB achieves 50.04% and 48.92% on ToolBench(I2). That is not GraphRAG-Bench, so the extracted row is from a different benchmark. LoSemB is a real method/system name.",
+   "bq": null,
+   "sq": "LoSemB consistently achieves the highest pass rate across both datasets and settings, reaching 50.04\\% and 48.92\\% on ToolBench(I2) in transductive and inductive settings, respectively.",
+   "ev": [],
+   "paper": "LoSemB: Logic-Guided Semantic Bridging for Inductive Tool Retrieval",
+   "arxiv": "2508.07690",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "backbone_quote": "Within \tt{LoSemB}, retrievers are trained using BERT-base as the backbone model.",
+     "method_type_reason": "LoSemB is the solver/competitor being evaluated on the benchmark; it is a retrieval model used to select tools, not an environment or benchmark harness.",
+     "score_settings": [
+      {
+       "setting": "ToolBench (I2), transductive",
+       "score": "50.04",
+       "quote": "LoSemB consistently achieves the highest pass rate across both datasets and settings, reaching 50.04\\% and 48.92\\% on ToolBench(I2) in transductive and inductive settings, respectively.",
+       "verified": true
+      },
+      {
+       "setting": "ToolBench (I2), inductive",
+       "score": "48.92",
+       "quote": "LoSemB consistently achieves the highest pass rate across both datasets and settings, reaching 50.04\\% and 48.92\\% on ToolBench(I2) in transductive and inductive settings, respectively.",
+       "verified": true
+      },
+      {
+       "setting": "ToolBench (I3), transductive",
+       "score": "57.24",
+       "quote": "LoSemB consistently achieves the highest pass rate across both datasets and settings, reaching 50.04\\% and 48.92\\% on ToolBench(I2) in transductive and inductive settings, respectively.",
+       "verified": false
+      },
+      {
+       "setting": "ToolBench (I3), inductive",
+       "score": "54.27",
+       "quote": "LoSemB consistently achieves the highest pass rate across both datasets and settings, reaching 50.04\\% and 48.92\\% on ToolBench(I2) in transductive and inductive settings, respectively.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate the performance of \\texttt{LoSemB} on three tool learning benchmarks: ToolBench~\\citep{qintoolllm}, UltraTool~\\citep{huang2024planning}, and APIGen~\\citep{lin2024hammer}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Table \\ref{tab:generation} summarizes the pass rate and win rate for transductive and inductive settings across ToolBench (I2) and ToolBench(I3).",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "We evaluate the performance of \\texttt{LoSemB} on three tool learning benchmarks: ToolBench~\\citep{qintoolllm}, UltraTool~\\citep{huang2024planning}, and APIGen~\\citep{lin2024hammer}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "For downstream generation performance, we adopt metrics from StableToolBench~\\citep{guo2024stabletoolbench}, including \\textit{Pass Rate}, which measures whether the model successfully completes a given task, and \\textit{Win Rate}, which employs an LLM judge to determine which approach produces superior results.",
+     "evaluated_full_set": false,
+     "full_set_quote": "In the inductive setting, we randomly select 10\\%, 20\\%, and 30\\% of test tools as unseen tools and exclude them from the training data.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "In the transductive setting, we filter the test set to remove instructions involving tools not present in the training data, ensuring all tools are included in the training set. In the inductive setting, we randomly select 10\\%, 20\\%, and 30\\% of test tools as unseen tools and exclude them from the training data.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "We set the training epochs for the retriever to 5 with a learning rate of $2 \\times 10^{-5}$ and warmup steps of 500. We carefully tune the layer number $L$ among $\\{2, 3, 4\\}$, parameter $J$ among $\\{3, 4, 5, 6, 7\\}$, and parameter $I$ among $\\{2, 3, 4, 5\\}$. For the GCN component, we set the training epochs to 200 with a learning rate of $1 \\times 10^{-3}$ and a weight decay of $1 \\times 10^{-4}$.",
+     "evaluated_target": "variant",
+     "confidence": 0.87
+    },
+    "n_changed": 16
+   },
+   "backbone": "BERT-base",
+   "year": 2025,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.07690",
+   "sysk": "losemb"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 2,
+ "legitimacy": "ok",
+ "independent_adopters": 6,
+ "official": false,
+ "board_failed": null
+}

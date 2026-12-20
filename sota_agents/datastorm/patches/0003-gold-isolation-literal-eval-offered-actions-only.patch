@@ -1,0 +1,61 @@
+Patch against DataSTORM, https://github.com/stanford-oval/DataSTORM,
+commit 29ba2031290e40a388ce548582d4e43bbac05d72. DataSTORM is licensed under the Apache License,
+Version 2.0. The lines below marked + and - are modifications of DataSTORM source files made for
+the paper "Generalization Beyond Coding": action arguments are parsed as literals and only offered actions are routed.
+The unmarked lines are quoted from DataSTORM for context. DataSTORM's NOTICE file reads:
+
+    DataSTORM
+    Copyright 2026 Stanford Open Virtual Assistant Lab
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    This product includes software developed at the Stanford Open Virtual
+    Assistant Lab as part of the STORM and Co-STORM projects
+    (https://github.com/stanford-oval/storm), previously distributed under the
+    MIT License, Copyright (c) 2024 Stanford Open Virtual Assistant Lab.
+    Portions of knowledge_storm/collaborative_storm/ derive from that work.
+
+diff --git a/knowledge_storm/datatalk_agent/agent.py b/knowledge_storm/datatalk_agent/agent.py
+index 09574aa..651ca34 100644
+--- a/knowledge_storm/datatalk_agent/agent.py
++++ b/knowledge_storm/datatalk_agent/agent.py
+@@ -243,7 +243,16 @@ class DatatalkParser(BaseParser):
+                 if state["actions"][-2].observation == REPEATED_ACTION_OBSERVATION and state["actions"][-1].action_argument == state["actions"][-2].action_argument:
+                     return END
+         
+-        return state["actions"][-1].action_name
++        # patch 0003 (gold isolation): route only to an action this turn OFFERED. The graph
++        # registers entity_linking, location_linking and execute_python_from_sql as nodes whether or not they are
++        # offered, and upstream's router returns any name the model emits, so an unoffered name reaches a node that
++        # runs model text (upstream's entity_linking evals its argument; execute_python_from_sql runs Python) in the
++        # orchestrator, whose working directory holds the released gold. available_actions None keeps upstream.
++        name = state["actions"][-1].action_name
++        offered = state.get("available_actions")
++        if offered is not None and name not in set(offered) | {"stop"}:
++            return END
++        return name
+ 
+     @staticmethod
+     async def controller(state):
+@@ -416,7 +425,7 @@ class DatatalkParser(BaseParser):
+             try:
+                 if isinstance(raw_arg, str):
+                     # Convert string input to tuple
+-                    parsed_tuple = eval(raw_arg)
++                    parsed_tuple = ast.literal_eval(raw_arg)  # patch 0003: literal parse only; eval ran model text as code
+                 else:
+                     parsed_tuple = raw_arg
+ 
+@@ -613,7 +622,7 @@ class DatatalkParser(BaseParser):
+             try:
+                 if isinstance(raw_arg, str):
+                     # Convert string input to tuple
+-                    parsed_tuple = eval(raw_arg)
++                    parsed_tuple = ast.literal_eval(raw_arg)  # patch 0003: literal parse only; eval ran model text as code
+                 else:
+                     parsed_tuple = raw_arg
+ 

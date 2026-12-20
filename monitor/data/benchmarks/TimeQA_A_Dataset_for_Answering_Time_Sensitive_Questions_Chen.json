@@ -1,0 +1,4925 @@
+{
+ "name": "TimeQA (A Dataset for Answering Time-Sensitive Questions; Chen et al., NeurIPS Datasets & Benchmarks 2021)",
+ "short": "TimeQA (A Dataset for Answering…)",
+ "tier": "C",
+ "tier_reason": "has an opponent (Lang2Logic at 59.4 on precision) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (Lang2Logic at 59.4 on precision) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "Lang2Logic",
+   "score": "59.4",
+   "kind": "mas"
+  },
+  "opponent": {
+   "method": "Lang2Logic",
+   "score": "59.4",
+   "metric": "precision",
+   "kind": "mas"
+  },
+  "model_baseline": null,
+  "n_mas": 1,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "NeSTR (neuro-symbolic abductive temporal-reasoning scaffold), GPT-4o-mini backbone, zero-shot, no fine-tuning",
+   "score": "TimeQA-Easy 93.7 EM / 96.4 F1; TimeQA-Hard 81.7 EM / 85.9 F1",
+   "source": "arXiv 2512.07218, main results table (fulltext lines 328/365); ledger's MTGER++ 60.95/54.11 EM (arXiv 2311.04816) is a second, weaker beat",
+   "correction": "NeSTR (GPT-4o-mini, zero-shot): TimeQA-Easy 93.7 EM / 96.4 F1, TimeQA-Hard 81.7 EM / 85.9 F1 (its '85.2' headline is the 4-dataset macro average, not a TimeQA number)",
+   "why": "UPHELD, and the beat is robust to the split ambiguity that would normally kill it. I read the NeSTR main-results table directly (2512.07218.txt lines 325-370): the header is 'TimeQA-Easy | TimeQA-Hard | TempReason-L2 | TempReason-L3 | Avg' each with EM/F1 sub-columns, and the row 'GPT-4o-mini & NeSTR & 93.7 & 96.4 & 81.7 & 85.9 & ... & 85.2 & 89.7'. The Datasets paragraph confirms it is TimeQA-Eas",
+   "frame_note": "Frames differ and this weakens any ranking: Lang2Logic's 59.4 is 'accuracy' with no Easy/Hard split named and a 7B open backbone; TimeQA's standard metrics are EM/F1 per split; MTGER++ is supervised fine-tuned. NeSTR's 9",
+   "version": "sotaholder1"
+  },
+  "eval_n": 20000,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "Temporal reasoning / time-sensitive open-domain & document-grounded question answering (Wikidata/Wikipedia employment & event histories)",
+ "year": 2024,
+ "sota_claim": "Hard 54.11 EM / 62.40 F1; Easy 60.95 EM / 69.89 F1 (MTGER++ pipeline). FTGT/LongT5_ERR ties Hard at 54.0 EM / 62.0 F1. IA-RAG (2026) reports TimeQA 'Accuracy' 61.72 / Recall 69.25 on a Qwen2.5-14B RAG agent, but this is a non-comparable accuracy metric (not standard EM/F1) on its own setup.",
+ "openness": "open-source",
+ "primary_metric": "exact match",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "em exact match",
+ "metric_defs": {
+  "exact match": {
+   "names": [
+    "EM"
+   ],
+   "quote": "We follow the HotpotQA~\\citep{yang2018hotpotqa} and NQ~\\citep{kwiatkowski2019natural} to use exact match and precision/recall and F1 score as the evaluation metrics.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "precision": {
+   "names": [
+    "precision"
+   ],
+   "quote": "We follow the HotpotQA~\\citep{yang2018hotpotqa} and NQ~\\citep{kwiatkowski2019natural} to use exact match and precision/recall and F1 score as the evaluation metrics.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "recall": {
+   "names": [
+    "recall",
+    "nDCG@10 and Recall@100"
+   ],
+   "quote": "We follow the HotpotQA~\\citep{yang2018hotpotqa} and NQ~\\citep{kwiatkowski2019natural} to use exact match and precision/recall and F1 score as the evaluation metrics.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "f1": {
+   "names": [
+    "F1 score"
+   ],
+   "quote": "We follow the HotpotQA~\\citep{yang2018hotpotqa} and NQ~\\citep{kwiatkowski2019natural} to use exact match and precision/recall and F1 score as the evaluation metrics.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "hits 1": {
+   "names": [
+    "HITS@1"
+   ],
+   "quote": "The best retrieval accuracy HITS@1 under easy and hard are 28.8\\% and 26.8\\%.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "accuracy": {
+   "names": [
+    "GPT-Acc"
+   ],
+   "quote": "GPT-Acc is a benchmark-specific accuracy score used for GPT-based evaluation; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 195,
+ "papers": 24,
+ "rowcount": 24,
+ "when": "2021-08",
+ "ver": "e12",
+ "arxiv": "2108.06314",
+ "rows": [
+  {
+   "m": "domain-grounded tiered retrieval and verification architecture",
+   "s": "83.7%",
+   "n": 83.7,
+   "sd": "83.7",
+   "conv": false,
+   "mk": "win rate",
+   "mkname": "Win Rate",
+   "metric": "Win Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Win Rate",
+    "why": "this row reports Win Rate; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quote says the pipeline achieved a win rate of 83.7% in TimeQA v2.",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quote says the pipeline achieved a win rate of 83.7% in TimeQA v2. This is a result from the described system, but the claimed row’s backbone 'Llama 3.1 8B' does not appear to be the reported system/backbone, and the method string is a descriptive sentence fragment rather than a standard system name. The benchmark also appears to be TimeQA v2, not necessarily the original TimeQA leaderboard row.",
+   "bq": null,
+   "sq": "TimeQA v2 & 86* & 72 & 10 & 4 & 83.7\\% & 13.6\\% & 86.4\\% \\\\",
+   "ev": [
+    {
+     "quote": "The system was evaluated across 650 queries from five diverse benchmarks: TimeQA v2, FreshQA v2, HaluEval General, MMLU Global Facts, and TruthfulQA.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "TimeQA v2 & 86* & 72 & 10 & 4 & 83.7\\% & 13.6\\% & 86.4\\% \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "The highest win rates were observed in TimeQA v2 (83.7\\%) and MMLU Global Facts (78.0\\%).",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Mitigating LLM Hallucinations through Domain-Grounded Tiered Retrieval",
+   "arxiv": "2603.17872",
+   "raw": "domain-grounded tiered retrieval and verification architecture",
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "TimeQA v2 & 150 & Temporal biographical",
+   "fsq_bad": null,
+   "cpq": "For the final evaluation, Gemma3 27B serves as an independent, asymmetric judge to compare the pipeline's performance against a zero-shot baseline.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Proposed Wins",
+     "score": "72"
+    },
+    {
+     "metric": "Tie",
+     "score": "10"
+    },
+    {
+     "metric": "Baseline Wins",
+     "score": "4"
+    },
+    {
+     "metric": "Win Rate",
+     "score": "83.7"
+    },
+    {
+     "metric": "Hallucination",
+     "score": "13.6"
+    },
+    {
+     "metric": "Groundedness",
+     "score": "86.4"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "Proposed pipeline",
+     "backbone_quote": "These benchmarks require granular temporal biographical data or precise numerical statistics—information that is either absent or poorly encoded in a small model like Llama 3.1 8B.",
+     "method_type_reason": "The excerpts describe a single solver pipeline with phases implemented via LangGraph, retrieval, regeneration, and verification. It is a system that attempts the benchmark tasks, not the benchmark environment or a multi-agent setup.",
+     "score_settings": [
+      {
+       "setting": "TimeQA v2",
+       "score": "83.7%",
+       "quote": "TimeQA v2 & 86* & 72 & 10 & 4 & 83.7\\% & 13.6\\% & 86.4\\% \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "The proposed pipeline was evaluated across 650 queries derived from five diverse benchmarks, specifically selected to stress-test the architecture's ability to handle distinct factual deviations, temporal constraints, and logical complexities (Table \\ref{tab:benchmarks}). The selection includes TimeQA v2 \\cite{r31}, which targets temporal biographical reasoning through questions regarding roles held within specific date ranges, often characterized by sparse documentation.",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "Win rates peaked at 83.7\\% in TimeQA v2 and 78.0\\% in MMLU Global Facts, confirming high efficacy in domains requiring granular temporal and numerical precision.",
+     "full_set_quote": "TimeQA v2 & 150 & Temporal biographical & `Who held role X between dates A–B?' & Sparse time-window documentation; correct refusal on unknowable queries \\\\",
+     "changed_protocol_quote": "To keep the data organized and accurate during the checking phase, the system uses Pydantic for structured validation. External data retrieval is facilitated via the Tavily search API, which queries both subject-specific trusted repositories and the broader web.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "repro_evidence": "The excerpt names the method components and evaluation setup, but does not provide enough implementation detail or code to constitute a fully runnable public harness; it is a partial, described system with reported results.",
+     "confidence": 0.94
+    },
+    "n_changed": 13
+   },
+   "backbone": "Llama 3.1 8B",
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.17872",
+   "sysk": "domaingroundedtieredretrievalandverifica"
+  },
+  {
+   "m": "NeSTR",
+   "s": "85.2",
+   "n": 85.2,
+   "sd": "85.2",
+   "conv": false,
+   "mk": "f1 token level f1",
+   "mkname": "F1 / token-level F1",
+   "metric": "Exact Match (EM) and token-level F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Exact Match (EM) and t",
+    "why": "this row reports Exact Match (EM) and token-level F1; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) fungloeng/NeSTR",
+   "url": "fungloeng/NeSTR",
+   "cov": "mostly",
+   "pushed": "2025-11-17T02:26:05Z",
+   "archived": false,
+   "stars": 2,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted table row is explicitly \"GPT-4o-mini & NeSTR\" and the last score pair is 85.2 / 89.7 under the table caption stating EM and token-level F1. This matches the claimed method, backbone, benchmark section, and metric.",
+   "bq": null,
+   "sq": "GPT-4o-mini & NeSTR & \\textbf{93.7} & \\textbf{96.4} & {81.7} & {85.9} & \\textbf{80.8} & \\textbf{86.4} & {84.6} & \\textbf{90.0} & \\textbf{85.2} & \\textbf{89.7} \\\\",
+   "ev": [
+    {
+     "quote": "GPT-4o-mini & NeSTR & \\textbf{93.7} & \\textbf{96.4} & {81.7} & {85.9} & \\textbf{80.8} & \\textbf{86.4} & {84.6} & \\textbf{90.0} & \\textbf{85.2} & \\textbf{89.7} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\textbf{Model} & \\textbf{Strategy} & \\multicolumn{2}{c}{\\textbf{TimeQA-Easy}} & \\multicolumn{2}{c}{\\textbf{TimeQA-Hard}} & \\multicolumn{2}{c}{\\textbf{TempReason-L2}} & \\multicolumn{2}{c}{\\textbf{TempReason-L3}} & \\multicolumn{2}{c}{\\textbf{Avg}} \\\\",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "We evaluate NeSTR on four temporal QA benchmarks: \\textbf{TimeQA-Easy} and \\textbf{TimeQA-Hard}~\\cite{chen2021dataset}, and \\textbf{TempReason L2} and \\textbf{TempReason L3}~\\cite{tan2023towards}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "NeSTR: A Neuro-Symbolic Abductive Framework for Temporal Reasoning in Large Lang",
+   "arxiv": "2512.07218",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "\\caption{Exact Match (EM) and token-level F1 scores on in-domain test sets across four temporal reasoning benchmarks.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": {
+    "caption": "Exact Match (EM) and token-level F1 scores on in-domain test sets across four temporal reasoning benchmarks. Methods without any special marker are evaluated in a zero-shot setting without fine-tuning. Entries marked with are reported from prior work and may involve model training or addition",
+    "row_group": "Closed LLMs",
+    "row_label": "GPT-4o-mini",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "GPT-4o-mini"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "NeSTR"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "93.7"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "96.4"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "81.7"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "85.9"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "80.8"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "86.4"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "84.6"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "90.0"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "85.2"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "89.7"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Closed LLMs",
+   "group_bad": null,
+   "axis": null,
+   "others": [
+    {
+     "header": null,
+     "value": "93.7",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "96.4",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "81.7",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "85.9",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "80.8",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "86.4",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "84.6",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "90.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "85.2",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "89.7",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column is labeled Exact Match (EM) or token-level F1 for TimeQA; the row only shows method names followed by numeric results without explicit metric headers.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Extensive experiments on diverse temporal question answering benchmarks demonstrate that NeSTR achieves superior zero-shot performance and consistently improves temporal reasoning without any fine-tuning, showcasing the advantage of neuro-symbolic integration in enhancing temporal understanding in large language models.",
+    "claims_to_beat": "not explicitly named in this sentence",
+    "on_what": "zero-shot performance and temporal reasoning on diverse temporal question answering benchmarks",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Exact Match (EM)",
+     "score": "85.2"
+    },
+    {
+     "metric": "token-level F1",
+     "score": "89.7"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "NeSTR is a single solver pipeline for the benchmark’s tasks: it uses one model with structured prompting, inference, consistency checks, and reflection. It is not an environment or harness, and there is no inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "Avg. (Macro)",
+       "score": "85.2",
+       "quote": "GPT-4o-mini & NeSTR & \\textbf{93.7} & \\textbf{96.4} & {81.7} & {85.9} & \\textbf{80.8} & \\textbf{86.4} & {84.6} & \\textbf{90.0} & \\textbf{85.2} & \\textbf{89.7} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate NeSTR on four temporal QA benchmarks: \\textbf{TimeQA-Easy} and \\textbf{TimeQA-Hard}~\\cite{chen2021dataset}, and \\textbf{TempReason L2} and \\textbf{TempReason L3}~\\cite{tan2023towards}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "GPT-4o-mini & NeSTR & \\textbf{93.7} & \\textbf{96.4} & {81.7} & {85.9} & \\textbf{80.8} & \\textbf{86.4} & {84.6} & \\textbf{90.0} & \\textbf{85.2} & \\textbf{89.7} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "We evaluate NeSTR on four temporal QA benchmarks: \\textbf{TimeQA-Easy} and \\textbf{TimeQA-Hard}~\\cite{chen2021dataset}, and \\textbf{TempReason L2} and \\textbf{TempReason L3}~\\cite{tan2023towards}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "TimeQA consists of around 20K questions per subset, covering over 70 temporal relation types;",
+       "roles": [
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "full_set_quote": "TimeQA consists of around 20K questions per subset, covering over 70 temporal relation types;",
+     "trained_on_benchmark_quote": null,
+     "repro_evidence": "All models we reproduce are evaluated strictly in a zero-shot setting, without any additional fine-tuning. We use GPT-4o-mini via API as a representative closed-source model. Additionally, we benchmark several open-source models: Qwen2.5-7B (Instruct), Qwen3-8B, and Qwen3-14B. All models are accessed through their respective APIs with the temperature parameter set to 0.1 to ensure deterministic outputs. Each experiment is repeated three times, and the results are averaged to improve reliability.",
+     "evaluated_target": "parent",
+     "parent_score": "85.2"
+    },
+    "n_changed": 9
+   },
+   "backbone": "GPT-4o-mini",
+   "year": 2025,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.07218",
+   "sysk": "nestr"
+  },
+  {
+   "m": "SFT + CoT + RL pipeline",
+   "s": "0.722 EM on TimeQA-Easy and 0.681 EM on TimeQA-Hard",
+   "n": 0.722,
+   "sd": "0.722 EM on TimeQA-Easy and 0.681 EM on TimeQA-Hard",
+   "conv": false,
+   "mk": "exact match em and tok",
+   "mkname": "Exact Match (EM) and token-level F1",
+   "metric": "Exact Match (EM); also reports R-1, R-2, R-L, and BERTScore",
+   "sub": "fine_tuned",
+   "sub_why": "SFT and RL pipeline means the paper trained it",
+   "mnote": {
+    "kind": "other",
+    "label": "Exact Match (EM); also",
+    "why": "this row reports Exact Match (EM); also reports R-1, R-2, R-L, and BERTScore; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the RL Qwen2.5-1.5B entry in the table. The extractor likely picked the Easy EM (43.41) and one of the other metrics; the claimed 0.722 EM and 0.681 EM are actually BERTScore values for Easy and Hard, respectively. The method name appears to be a real described training pipeline, not just a fragment.",
+   "bq": "we show that our method initialized by a \\texttt{Qwen2.5-1.5B-Instruct} model trained via the latter technique can even outperform GPT-4o on the TimeQA-Easy by $9.00\\%$ BERTScore and $2.97\\%$ Exact-Match.",
+   "sq": "& \\cellcolor{pink} \\textbf{0.580} & \\cellcolor{pink} \\textbf{0.456} & \\cellcolor{pink} \\textbf{0.578} & \\cellcolor{pink} \\textbf{0.722} & \\cellcolor{pink} \\textbf{43.41}",
+   "ev": [
+    {
+     "quote": "\\caption{Performance of models trained with SFT, LoRA, and RL on TimeQA under different reasoning settings. ``LoRA\" denotes only SFT on LoRA modules (\\texttt{q\\_proj} and \\texttt{v\\_proj} in our study), ``Classifier\" means training a classification head to classify if the question is answerable.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& \\multirow{2}{*}{RL}\n& Qwen2.5-0.5B \n  & 0.469 & 0.355 & 0.468 & 0.660 & 32.48\n  & 0.411 & 0.310 & 0.410 & 0.626 & 25.26 \\\\\n\n& & \\cellcolor{pink}Qwen2.5-1.5B \n  & \\cellcolor{pink} \\textbf{0.580} & \\cellcolor{pink} \\textbf{0.456} & \\cellcolor{pink} \\textbf{0.578} & \\cellcolor{pink} \\textbf{0.722} & \\cellcolor{pink} \\textbf{43.41}\n  & \\cellcolor{pink} \\textbf{0.504} & \\cellcolor{pink} \\textbf{0.395} & \\cellcolor{pink} \\textbf{0.504} & \\cellcolor{pink} \\textbf{0.681} & \\cellcolor{pink} \\textbf{35.75} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "& \\multicolumn{5}{c}{\\textbf{\\textsc{TimeQA-Easy}}} \n& \\multicolumn{5}{c}{\\textbf{\\textsc{TimeQA-Hard}}} \\\\",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "When Silence Is Golden: Can LLMs Learn to Abstain in Temporal QA and Beyond?",
+   "arxiv": "2602.04755",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "In Supervised Fine-tuning (SFT) experiments, we conduct full-parameter fine-tuning on the original full data.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance of models trained with SFT, LoRA, and RL on TimeQA under different reasoning settings. ``LoRA\" denotes only SFT on LoRA modules (q\\_proj and v\\_proj in our study), ``Classifier\" means training a classification head to classify if the question is answerable.",
+    "row_group": "RL",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Prompt Type",
+      "header": "(lr)4-8 (lr)9-13",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Training Method",
+      "header": "2*Training Method",
+      "direction": null,
+      "value": "0.580"
+     },
+     {
+      "index": 2,
+      "group": "2*Model",
+      "header": "2*Model",
+      "direction": null,
+      "value": "0.456"
+     },
+     {
+      "index": 3,
+      "group": "TimeQA-Easy",
+      "header": "R-1",
+      "direction": null,
+      "value": "0.578"
+     },
+     {
+      "index": 4,
+      "group": "TimeQA-Easy",
+      "header": "R-2",
+      "direction": null,
+      "value": "0.722"
+     },
+     {
+      "index": 5,
+      "group": "TimeQA-Easy",
+      "header": "R-L",
+      "direction": null,
+      "value": "43.41"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "RL",
+   "group_bad": null,
+   "axis": null,
+   "others": [
+    {
+     "header": "2*Training Method",
+     "value": "0.580",
+     "group": "2*Training Method",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "2*Model",
+     "value": "0.456",
+     "group": "2*Model",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "R-1",
+     "value": "0.578",
+     "group": "TimeQA-Easy",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "R-2",
+     "value": "0.722",
+     "group": "TimeQA-Easy",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "R-L",
+     "value": "43.41",
+     "group": "TimeQA-Easy",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "2*Training Method",
+     "value": "0.580",
+     "group": "2*Training Method"
+    },
+    {
+     "header": "2*Model",
+     "value": "0.456",
+     "group": "2*Model"
+    },
+    {
+     "header": "R-1",
+     "value": "0.578",
+     "group": "TimeQA-Easy"
+    },
+    {
+     "header": "R-2",
+     "value": "0.722",
+     "group": "TimeQA-Easy"
+    },
+    {
+     "header": "R-L",
+     "value": "43.41",
+     "group": "TimeQA-Easy"
+    }
+   ],
+   "align_why": "None of the visible headers report TimeQA's own metric (Exact Match / token-level F1); the columns shown are training/model fields and paper-specific scores like R-1, R-2, and R-L.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Our study presents new insights into how abstention and reasoning can be jointly optimized, providing a foundation for building more reliable LLMs.",
+    "claims_to_beat": "the paper does not name a specific model in that sentence",
+    "on_what": "abstention and reasoning in temporal QA",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "SFT + CoT + RL (GRPO)",
+     "backbone_quote": "our method initialized by a \\texttt{Qwen2.5-1.5B-Instruct} model trained via the latter technique",
+     "method_type": "model",
+     "method_type_reason": "This is a solver model, not the benchmark or an environment: the paper trains a single LLM (with CoT supervision then RL) to answer temporal QA and abstain when unanswerable.",
+     "score_settings": [
+      {
+       "setting": "TimeQA-Easy",
+       "score": "0.722 EM",
+       "quote": "& \\cellcolor{pink} \\textbf{0.580} & \\cellcolor{pink} \\textbf{0.456} & \\cellcolor{pink} \\textbf{0.578} & \\cellcolor{pink} \\textbf{0.722} & \\cellcolor{pink} \\textbf{43.41}",
+       "verified": true
+      },
+      {
+       "setting": "TimeQA-Hard",
+       "score": "0.681 EM",
+       "quote": "& \\cellcolor{pink} \\textbf{0.504} & \\cellcolor{pink} \\textbf{0.395} & \\cellcolor{pink} \\textbf{0.504} & \\cellcolor{pink} \\textbf{0.681} & \\cellcolor{pink} \\textbf{35.75}",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Our study presents new insights into how abstention and reasoning can be jointly optimized, providing a foundation for building more reliable LLMs. Dataset and code is publicly released~\\url{https://github.com/Blackzxy/AbstentionTemporalQA}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We instead frame abstention as a teachable skill and introduce pipelines including one that couples Chain-of-Thought (CoT) supervision with Reinforcement Learning (RL) guided by abstention-aware rewards.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "Our study presents new insights into how abstention and reasoning can be jointly optimized, providing a foundation for building more reliable LLMs. Dataset and code is publicly released~\\url{https://github.com/Blackzxy/AbstentionTemporalQA}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "Our study presents new insights into how abstention and reasoning can be jointly optimized, providing a foundation for building more reliable LLMs. Dataset and code is publicly released~\\url{https://github.com/Blackzxy/AbstentionTemporalQA}.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "& \\multicolumn{5}{c}{\\textbf{\\textsc{TimeQA-Easy}}} \n& \\multicolumn{5}{c}{\\textbf{\\textsc{TimeQA-Hard}}} \\\\\n\\cmidrule(lr){4-8} \\cmidrule(lr){9-13}\n& & & R-1 & R-2 & R-L & BS & EM(\\%)",
+     "full_set_quote": "Performance of models trained with SFT, LoRA, and RL on TimeQA under different reasoning settings.",
+     "trained_on_benchmark_quote": "In Supervised Fine-tuning (SFT) experiments, we conduct full-parameter fine-tuning on the original full data. In Reinforcement Learning (RL), we first SFT the model on CoT data for $1$ epoch, keeping the same as the SFT experiments.",
+     "sampling": "single",
+     "repro_evidence": "Our experiments are based on HuggingFace TRL\\footnote{https://github.com/huggingface/trl} library, which is open-source and designed for post-training foundation models.",
+     "parent_score": "0.490 EM on TimeQA-Easy and 0.450 EM on TimeQA-Hard for GPT-4o under original context inference",
+     "confidence": 0.88
+    },
+    "n_changed": 14
+   },
+   "backbone": "Qwen2.5-1.5B-Instruct",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.04755",
+   "sysk": "sftcotrlpipeline"
+  },
+  {
+   "m": "GAM-RAG",
+   "s": "30.18",
+   "n": 30.18,
+   "sd": "30.2",
+   "conv": true,
+   "mk": "gpt acc contain acc",
+   "mkname": "GPT-Acc; Contain-Acc.",
+   "metric": "GPT-Acc; Contain-Acc.",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "GPT-Acc; Contain-Acc.",
+    "why": "this row reports GPT-Acc; Contain-Acc.; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "shr0x/ragemp-rp-gamemode",
+   "cov": "unrelated",
+   "pushed": "2026-04-16T02:35:14Z",
+   "archived": false,
+   "stars": 40,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quote is from the TimeQA column in the table of GPT-Acc and Contain-Acc. for multiple QA benchmarks, and the surrounding row is GAM-RAG under the Standard LLM / Ours results. The extracted 30.18 matches GAM-RAG on TimeQA (GPT-Acc), with the paired Contain-Acc value 31.85.",
+   "bq": null,
+   "sq": "Direct Answering\n& 30.20 & 33.70 & 40.00 & 37.60 & 14.90 & 13.20 & 30.18 & 31.85 & 42.10 & 32.16 \\\\",
+   "ev": [
+    {
+     "quote": "(2) \\textbf{Time-sensitive QA.} We adopt the \\texttt{hard} split of TimeQA~\\cite{chen2021datasetansweringtimesensitivequestions}, which features implicit temporal expressions and cross-sentence reasoning, to evaluate robustness against temporal conflicts.",
+     "roles": [
+      "names_benchmark",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& \\multicolumn{2}{c}{\\textbf{TimeQA}} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "(2) Time-sensitive QA: on TimeQA, DyG-RAG achieves the best performance, due to its event-graph construction for temporal anchoring; however, this design does not transfer as well to non-temporal tasks. In contrast, GAM-RAG achieves the second-best result in TimeQA, benefiting from its explicit time memory that helps to resolve semantically similar but temporally conflicting evidence.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "GAM-RAG: Gain-Adaptive Memory for Evolving Retrieval in Retrieval-Augmented Gene",
+   "arxiv": "2603.01783",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We adopt the \\texttt{hard} split of TimeQA~\\cite{chen2021datasetansweringtimesensitivequestions}, which features implicit temporal expressions and cross-sentence reasoning, to evaluate robustness against temporal conflicts.",
+   "fsq_bad": null,
+   "cpq": "(1) Effectiveness: Following recent benchmarking protocols~\\cite{li2024looglelongcontextlanguagemodels}, we use an LLM judge (GPT-4o)~\\cite{zheng2023judgingllmasajudgemtbenchchatbot} to evaluate whether a predicted answer matches the ground truth, and Contain-Match Accuracy (Contain-Acc.), which measures whether the response contains the correct answer.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "GPT-Acc and Contain-Acc. on five QA benchmarks. The best result is in bold and the second-best is underlined. w/k-turn memorization reports multi-round evaluation on the same dataset; the superscript ↑ percentages denote improvements relative to 0-turn memorization.",
+    "row_group": "Standard LLM",
+    "row_label": "Direct Answering",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Methods",
+      "header": "(lr)2-3(lr)4-5(lr)6-7(lr)8-9(lr)10-11",
+      "direction": null,
+      "value": "Direct Answering"
+     },
+     {
+      "index": 1,
+      "group": "2Wiki",
+      "header": "GPT-Acc",
+      "direction": null,
+      "value": "30.20"
+     },
+     {
+      "index": 2,
+      "group": "2Wiki",
+      "header": "Contain-Acc.",
+      "direction": null,
+      "value": "33.70"
+     },
+     {
+      "index": 3,
+      "group": "HotpotQA",
+      "header": "GPT-Acc",
+      "direction": null,
+      "value": "40.00"
+     },
+     {
+      "index": 4,
+      "group": "HotpotQA",
+      "header": "Contain-Acc.",
+      "direction": null,
+      "value": "37.60"
+     },
+     {
+      "index": 5,
+      "group": "MuSiQue",
+      "header": "GPT-Acc",
+      "direction": null,
+      "value": "14.90"
+     },
+     {
+      "index": 6,
+      "group": "MuSiQue",
+      "header": "Contain-Acc.",
+      "direction": null,
+      "value": "13.20"
+     },
+     {
+      "index": 7,
+      "group": "TimeQA",
+      "header": "GPT-Acc",
+      "direction": null,
+      "value": "30.18"
+     },
+     {
+      "index": 8,
+      "group": "TimeQA",
+      "header": "Contain-Acc.",
+      "direction": null,
+      "value": "31.85"
+     },
+     {
+      "index": 9,
+      "group": "Medical",
+      "header": "GPT-Acc",
+      "direction": null,
+      "value": "42.10"
+     },
+     {
+      "index": 10,
+      "group": "Medical",
+      "header": "F1.",
+      "direction": null,
+      "value": "32.16"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Standard LLM",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "GPT-Acc",
+     "value": "30.20",
+     "group": "2Wiki",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Contain-Acc.",
+     "value": "33.70",
+     "group": "2Wiki",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "GPT-Acc",
+     "value": "40.00",
+     "group": "HotpotQA",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Contain-Acc.",
+     "value": "37.60",
+     "group": "HotpotQA",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "GPT-Acc",
+     "value": "14.90",
+     "group": "MuSiQue",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Contain-Acc.",
+     "value": "13.20",
+     "group": "MuSiQue",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "GPT-Acc",
+     "value": "30.18",
+     "group": "TimeQA",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Contain-Acc.",
+     "value": "31.85",
+     "group": "TimeQA",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "GPT-Acc",
+     "value": "42.10",
+     "group": "Medical",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "F1.",
+     "value": "32.16",
+     "group": "Medical",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "GPT-Acc",
+     "value": "30.20",
+     "group": "2Wiki"
+    },
+    {
+     "header": "Contain-Acc.",
+     "value": "33.70",
+     "group": "2Wiki"
+    },
+    {
+     "header": "GPT-Acc",
+     "value": "40.00",
+     "group": "HotpotQA"
+    },
+    {
+     "header": "Contain-Acc.",
+     "value": "37.60",
+     "group": "HotpotQA"
+    },
+    {
+     "header": "GPT-Acc",
+     "value": "14.90",
+     "group": "MuSiQue"
+    },
+    {
+     "header": "Contain-Acc.",
+     "value": "13.20",
+     "group": "MuSiQue"
+    },
+    {
+     "header": "GPT-Acc",
+     "value": "30.18",
+     "group": "TimeQA"
+    },
+    {
+     "header": "Contain-Acc.",
+     "value": "31.85",
+     "group": "TimeQA"
+    },
+    {
+     "header": "GPT-Acc",
+     "value": "42.10",
+     "group": "Medical"
+    },
+    {
+     "header": "F1.",
+     "value": "32.16",
+     "group": "Medical"
+    }
+   ],
+   "align_why": "No header reports TimeQA’s own metric (Exact Match / token-level F1); the table only shows GPT-Acc, Contain-Acc., and F1.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "we empirically show that GAM-RAG improves average performance by 3.95\\% over the strongest baseline and by 8.19\\% with 5-turn memory, while reducing inference cost by 61\\%.",
+    "claims_to_beat": "the strongest baseline",
+    "on_what": "average performance",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "method_type_reason": "GAM-RAG is a single solver system for QA retrieval/reasoning; it is not an environment or benchmark harness, and the excerpt does not indicate multiple communicating agents.",
+     "score_settings": [
+      {
+       "setting": "TimeQA",
+       "score": "30.18",
+       "quote": "Direct Answering\n& 30.20 & 33.70 & 40.00 & 37.60 & 14.90 & 13.20 & 30.18 & 31.85 & 42.10 & 32.16 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "TimeQA",
+       "score": "30.62",
+       "quote": "Chain-of-Thought (CoT)\n& 31.40 & 34.50 & 39.80 & 38.20 & 15.80 & 13.60 & 30.62 & 33.67 & 42.52 & 34.50 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "(2) \\textbf{Time-sensitive QA.} We adopt the \\texttt{hard} split of TimeQA~\\cite{chen2021datasetansweringtimesensitivequestions}, which features implicit temporal expressions and cross-sentence reasoning, to evaluate robustness against temporal conflicts.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\textbf{TimeQA} & \\n & GPT-Acc & Contain-Acc.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": false,
+       "names_benchmark": true
+      },
+      {
+       "quote": "(2) \\textbf{Time-sensitive QA.} We adopt the \\texttt{hard} split of TimeQA~\\cite{chen2021datasetansweringtimesensitivequestions}, which features implicit temporal expressions and cross-sentence reasoning, to evaluate robustness against temporal conflicts.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "Table~\\ref{tab:main-results} summarizes inference accuracy across datasets and task settings.",
+     "changed_protocol_quote": "We adopt the \\texttt{hard} split of TimeQA~\\cite{chen2021datasetansweringtimesensitivequestions}, which features implicit temporal expressions and cross-sentence reasoning, to evaluate robustness against temporal conflicts.",
+     "trained_on_benchmark": false,
+     "repro_evidence": "Following HippoRAG2, we use Llama-3.3-70B-Instruct as the backbone LLM. All methods use the same embedding model all-mpnet-base-v2, and retrieve top-$5$ candidate passages/nodes per query. Since the answers of Medical are descriptive statements, we replace Contain-Acc with token-level F1. Details are provided in Appendix~\\ref{Implementation details}.",
+     "evaluated_target": "parent",
+     "parent_score": "30.18",
+     "confidence": 0.95
+    },
+    "n_changed": 11
+   },
+   "backbone": "Llama-3.3-70B-Instruct",
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01783",
+   "sysk": "gamrag"
+  },
+  {
+   "m": "TMRL",
+   "s": "From 256 dimensions onward, TMRL matches the Recall@100 of the LoRA-based MRL baseline while consistently improving nDCG@10, with semantic retrieval performance on NQ remaining comparable to other methods.",
+   "n": 256.0,
+   "sd": "From 256 dimensions onward, TMRL matches the Recall@100 of the LoRA-based MRL baseline while consistently improving nDCG@10, with semantic retrieval performance on NQ remaining comparable to other methods.",
+   "conv": false,
+   "mk": "ndcg 10 and recall 100",
+   "mkname": "nDCG@10 and Recall@100; temporal RAG F1",
+   "metric": "nDCG@10 and Recall@100; temporal RAG F1",
+   "sub": "task_specific",
+   "sub_why": "Paper-built temporal-aware Matryoshka embeddings for retrievers",
+   "mnote": {
+    "kind": "other",
+    "label": "nDCG@10 and Recall@100",
+    "why": "this row reports nDCG@10 and Recall@100; temporal RAG F1; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The quoted text is narrative summary, not a numeric leaderboard entry.",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "not_a_score",
+   "anote": "The quoted text is narrative summary, not a numeric leaderboard entry. It describes qualitative trends on TimeQA (TMRL improves nDCG@10 and matches Recall@100 from 256 dimensions onward) but does not provide the actual score values for a specific row.",
+   "bq": "We evaluate our methods on Temporal Nobel Prize~\\cite{wuCIKM24TimeSensitveRetrievalAugmented2024} and extend to TimeQA~\\cite{chenNeurIPS21DatasetAnswering2021}.",
+   "sq": "On TimeQA, TMRL’s gains emerge at higher embedding dimensions (i.e., $\\geq$256), indicating that stronger semantic capacity is more important for this benchmark. From 256 dimensions onward, TMRL matches the Recall@100 of the LoRA-based MRL baseline while consistently improving nDCG@10, with semantic retrieval performance on NQ remaining comparable to other methods.",
+   "ev": [],
+   "paper": "Efficient Temporal-aware Matryoshka Adaptation for Temporal Information Retrieva",
+   "arxiv": "2601.05549",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "Qwen3-8B",
+     "backbone_quote": "Figures~\\ref{fig:1} and~\\ref{fig:rag_timeqa} report temporal RAG F1 performance on TNP and TimeQA using Qwen3-8B~\\cite{qwen3} with different \\texttt{contriever} variants trained on our augmented data.",
+     "method_type_reason": "TMRL is a solver method: a temporal-aware Matryoshka adaptation method for text embedding models, not an environment or benchmark harness.",
+     "score_settings": [
+      {
+       "setting": "TimeQA, Matryoshka embedding results",
+       "score": "From 256 dimensions onward, TMRL matches the Recall@100 of the LoRA-based MRL baseline while consistently improving nDCG@10, with semantic retrieval performance on NQ remaining comparable to other methods.",
+       "quote": "On TimeQA, TMRL’s gains emerge at higher embedding dimensions (i.e., $\\geq$256), indicating that stronger semantic capacity is more important for this benchmark. From 256 dimensions onward, TMRL matches the Recall@100 of the LoRA-based MRL baseline while consistently improving nDCG@10, with semantic retrieval performance on NQ remaining comparable to other methods.",
+       "verified": false
+      },
+      {
+       "setting": "TimeQA, temporal RAG",
+       "score": "TMRL attains the highest F1 score from 256 dimensions onward, enabling up to 3× storage reduction while maintaining competitive performance.",
+       "quote": "Consistent with retrieval results, for TimeQA, TMRL attains the highest F1 score from 256 dimensions onward, enabling up to $3{\\times}$ storage reduction while maintaining competitive performance.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_evidence": [
+      {
+       "quote": "On TimeQA, TMRL’s gains emerge at higher embedding dimensions (i.e., $\\geq$256), indicating that stronger semantic capacity is more important for this benchmark.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "We evaluate our methods on Temporal Nobel Prize~\\cite{wuCIKM24TimeSensitveRetrievalAugmented2024} and extend to TimeQA~\\cite{chenNeurIPS21DatasetAnswering2021}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "evaluated_full_set": true,
+     "full_set_quote": "We evaluate our methods on Temporal Nobel Prize~\\cite{wuCIKM24TimeSensitveRetrievalAugmented2024} and extend to TimeQA~\\cite{chenNeurIPS21DatasetAnswering2021}.",
+     "trained_on_benchmark": true,
+     "trained_on_benchmark_quote": "We use the top-5 retrieved documents from the retriever as context input to the LLM.",
+     "sampling": "single",
+     "sampling_quote": "All experiments are conducted on a single NVIDIA A100 80GB GPU using the AdamW optimizer~\\cite{loshchilov2019decoupled}.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "We develop our methods and run experiments using the Tevatron framework~\\cite{gao_tevatron_arxiv22}. We use Pyserini~\\cite{Lin_etal_SIGIR2021_Pyserini} to perform retrieval evaluation. We use the VLLM framework~\\cite{kwon_vllm_sigop23} for all LLMs related generation.",
+     "evaluated_target": "variant",
+     "parent_score": "LoRA-based MRL"
+    },
+    "n_changed": 15
+   },
+   "backbone": "contriever; gte-base (gte); nomic-embed-text-v1.5 (nomic); gte-base-en-v1.5 (gte1.5); bge-base-en-v1.5 (bge); bge-m3 (bgem3)",
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.05549",
+   "sysk": "tmrl"
+  },
+  {
+   "m": "IA-RAG",
+   "s": "61.72",
+   "n": 61.72,
+   "sd": "61.72",
+   "conv": false,
+   "mk": "accuracy and recall",
+   "mkname": "Accuracy and Recall",
+   "metric": "Accuracy and Recall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Accuracy and Recall",
+    "why": "this row reports Accuracy and Recall; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "xiaoAugenstern/LogicalRAG_TemporalQA",
+   "cov": "minimal",
+   "pushed": "2026-05-28T02:44:56Z",
+   "archived": false,
+   "stars": 0,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The excerpt shows the IA-RAG (ours) row in a table whose TimeQA columns are Acc. and Recall. The claimed 61.72 matches the first TimeQA value for IA-RAG, so it belongs to this method on this benchmark. IA-RAG appears to be a real named system (the authors' method), not a sentence fragment.",
+   "bq": null,
+   "sq": "IA-RAG (ours)   \n& \\textbf{61.72} {\\small\\textcolor{teal}{(+2.94)}} \n& \\textbf{69.25} {\\small\\textcolor{teal}{(+2.23)}}\n& \\underline{80.21}   \n& \\underline{89.64}\n& \\textbf{65.95} {\\small\\textcolor{teal}{(+10.33)}} \n& \\textbf{77.42} {\\small\\textcolor{teal}{(+7.54)}} \\\\",
+   "ev": [
+    {
+     "quote": "We conduct experiments on three widely used temporal question answering benchmarks: \\textbf{TimeQA}~\\cite{chen2021dataset-timqa}, \\textbf{TempReason}~\\cite{tan2023bTempReason}, and \\textbf{ComplexTR}~\\cite{tan2024complextr}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\multirow{2}{*}{\\textbf{Methods}} \n& \\multicolumn{2}{c}{\\textbf{TimeQA}} \n& \\multicolumn{2}{c}{\\textbf{TempReason}} \n& \\multicolumn{2}{c}{\\textbf{ComplexTR}} \\\\",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "IA-RAG (ours)   \n& \\textbf{61.72} {\\small\\textcolor{teal}{(+2.94)}} \n& \\textbf{69.25} {\\small\\textcolor{teal}{(+2.23)}}\n& \\underline{80.21}   \n& \\underline{89.64}\n& \\textbf{65.95} {\\small\\textcolor{teal}{(+10.33)}} \n& \\textbf{77.42} {\\small\\textcolor{teal}{(+7.54)}} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "IA-RAG: Interval-Algebra-Driven Temporal Reasoning for Dynamic Knowledge Retriev",
+   "arxiv": "2606.06044",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "Following the experimental setup of DyG-RAG~\\cite{sun2025dygragdynamicgraphretrievalaugmented}, we directly adopt their processed document corpus and the corresponding question–answer pairs, ensuring a fair and controlled comparison. For evaluation, we follow the token-level evaluation protocol~\\cite{zhou2025indepthanalysisgraphbasedrag}, reporting both Accuracy and Recall, computed based on the overlap between the predicted answers and the gold-standard answer.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Experiments on multiple temporal question answering benchmarks, including TimeQA, TempReason, and ComplexTR, demonstrate that IA-RAG achieves strong temporal retrieval and reasoning performance, particularly on complex compositional temporal reasoning tasks.",
+    "claims_to_beat": null,
+    "on_what": "temporal retrieval and reasoning performance, particularly on complex compositional temporal reasoning tasks",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Accuracy",
+     "score": "77.42"
+    },
+    {
+     "metric": "Recall",
+     "score": "7.54"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type": "single_agent",
+     "method_type_reason": "IA-RAG is the paper's solver method for the benchmark: a single retrieval-augmented generation framework with one LLM and retrieval/graph-construction components, not a multi-agent system or merely an environment.",
+     "score_settings": [
+      {
+       "setting": "TimeQA, Acc.",
+       "score": "61.72",
+       "quote": "IA-RAG (ours)   \n& \\textbf{61.72} {\\small\\textcolor{teal}{(+2.94)}} \n& \\textbf{69.25} {\\small\\textcolor{teal}{(+2.23)}}\n& \\underline{80.21}   \n& \\underline{89.64}\n& \\textbf{65.95} {\\small\\textcolor{teal}{(+10.33)}} \n& \\textbf{77.42} {\\small\\textcolor{teal}{(+7.54)}} \\",
+       "verified": true
+      },
+      {
+       "setting": "TimeQA, Recall",
+       "score": "69.25",
+       "quote": "IA-RAG (ours)   \n& \\textbf{61.72} {\\small\\textcolor{teal}{(+2.94)}} \n& \\textbf{69.25} {\\small\\textcolor{teal}{(+2.23)}}\n& \\underline{80.21}   \n& \\underline{89.64}\n& \\textbf{65.95} {\\small\\textcolor{teal}{(+10.33)}} \n& \\textbf{77.42} {\\small\\textcolor{teal}{(+7.54)}} \\",
+       "verified": true
+      },
+      {
+       "setting": "TempReason, Acc.",
+       "score": "80.21",
+       "quote": "IA-RAG (ours)   \n& \\textbf{61.72} {\\small\\textcolor{teal}{(+2.94)}} \n& \\textbf{69.25} {\\small\\textcolor{teal}{(+2.23)}}\n& \\underline{80.21}   \n& \\underline{89.64}\n& \\textbf{65.95} {\\small\\textcolor{teal}{(+10.33)}} \n& \\textbf{77.42} {\\small\\textcolor{teal}{(+7.54)}} \\",
+       "verified": true
+      },
+      {
+       "setting": "TempReason, Recall",
+       "score": "89.64",
+       "quote": "IA-RAG (ours)   \n& \\textbf{61.72} {\\small\\textcolor{teal}{(+2.94)}} \n& \\textbf{69.25} {\\small\\textcolor{teal}{(+2.23)}}\n& \\underline{80.21}   \n& \\underline{89.64}\n& \\textbf{65.95} {\\small\\textcolor{teal}{(+10.33)}} \n& \\textbf{77.42} {\\small\\textcolor{teal}{(+7.54)}} \\",
+       "verified": true
+      },
+      {
+       "setting": "ComplexTR, Acc.",
+       "score": "65.95",
+       "quote": "IA-RAG (ours)   \n& \\textbf{61.72} {\\small\\textcolor{teal}{(+2.94)}} \n& \\textbf{69.25} {\\small\\textcolor{teal}{(+2.23)}}\n& \\underline{80.21}   \n& \\underline{89.64}\n& \\textbf{65.95} {\\small\\textcolor{teal}{(+10.33)}} \n& \\textbf{77.42} {\\small\\textcolor{teal}{(+7.54)}} \\",
+       "verified": true
+      },
+      {
+       "setting": "ComplexTR, Recall",
+       "score": "77.42",
+       "quote": "IA-RAG (ours)   \n& \\textbf{61.72} {\\small\\textcolor{teal}{(+2.94)}} \n& \\textbf{69.25} {\\small\\textcolor{teal}{(+2.23)}}\n& \\underline{80.21}   \n& \\underline{89.64}\n& \\textbf{65.95} {\\small\\textcolor{teal}{(+10.33)}} \n& \\textbf{77.42} {\\small\\textcolor{teal}{(+7.54)}} ",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We conduct experiments on three widely used temporal question answering benchmarks: \\textbf{TimeQA}~\\cite{chen2021dataset-timqa}, \\textbf{TempReason}~\\cite{tan2023bTempReason}, and \\textbf{ComplexTR}~\\cite{tan2024complextr}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "IA-RAG (ours)   \n& \\textbf{61.72} {\\small\\textcolor{teal}{(+2.94)}} \n& \\textbf{69.25} {\\small\\textcolor{teal}{(+2.23)}}\n& \\underline{80.21}   \n& \\underline{89.64}\n& \\textbf{65.95} {\\small\\textcolor{teal}{(+10.33)}} \n& \\textbf{77.42} {\\small\\textcolor{teal}{(+7.54)}} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "We conduct experiments on three widely used temporal question answering benchmarks: \\textbf{TimeQA}~\\cite{chen2021dataset-timqa}, \\textbf{TempReason}~\\cite{tan2023bTempReason}, and \\textbf{ComplexTR}~\\cite{tan2024complextr}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "changed_protocol_quote": "For evaluation, we follow the token-level evaluation protocol~\\cite{zhou2025indepthanalysisgraphbasedrag}, reporting both Accuracy and Recall, computed based on the overlap between the predicted answers and the gold-standard answer.",
+     "trained_on_benchmark": false,
+     "repro_evidence": "Following the experimental setup of DyG-RAG~\\cite{sun2025dygragdynamicgraphretrievalaugmented}, we directly adopt their processed document corpus and the corresponding question–answer pairs, ensuring a fair and controlled comparison. Our code is released at \\url{https://github.com/xiaoAugenstern/LogicalRAG_TemporalQA}.",
+     "parent_score": "58.78",
+     "confidence": 0.98
+    },
+    "n_changed": 10
+   },
+   "backbone": "Qwen2.5-14B-Instruct",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.06044",
+   "sysk": "iarag"
+  },
+  {
+   "m": "Lang2Logic",
+   "s": "59.4",
+   "n": 59.4,
+   "sd": "59.4",
+   "conv": false,
+   "mk": "precision",
+   "mkname": "precision",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "mas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) donglixp/lang2logic",
+   "url": "donglixp/lang2logic",
+   "cov": "full",
+   "pushed": "2019-11-09T09:42:32Z",
+   "archived": false,
+   "stars": 155,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote is the Lang2Logic(ours) row in the table, and the last value under the TimeQA column is 59.4. The benchmark is TimeQA and the metric is accuracy as shown in the table caption/format.",
+   "bq": null,
+   "sq": "Lang2Logic(ours) & \\textbf{94.3} & \\textbf{82} & \\textbf{93.3} & \\textbf{83.5}& \\textbf{59.4}  \\\\",
+   "ev": [
+    {
+     "quote": "(5)\\textbf{Temporal Reasoning}: (a) ToT-arithmetic, a subtask of Test-of-Time benchmark\\parencite{fatemi2024test} requiring time arithmetic operations under a story of real-world. (b)TimeQA\\parencite{chen2021dataset}, a comprehensive time-sensitive QA dataset that requires time understanding and logical reasoning.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{Performance of different models across Mathematical and Temporal tasks with improvements from Lang2Logic. Among them, GSM8K is an in-domain dataset, and the rest are out-of-domain datasets.}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\multirow{2}{*}{\\textbf{Model}} & \\multicolumn{3}{c}{\\textbf{Mathematical Reasoning}} & \\multicolumn{2}{c}{\\textbf{Temporal Reasoning}} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": " & \\cellcolor{myblue}GSM8K & GSM\\_Hard & SVAMP & Test-of-Time & TimeQA \\\\",
+     "roles": [
+      "locates_score",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Lang2Logic(ours) & \\textbf{94.3} & \\textbf{82} & \\textbf{93.3} & \\textbf{83.5}& \\textbf{59.4}  \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "From Language to Logic: A Bi-Level Framework for Structured Reasoning",
+   "arxiv": "2507.08501",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance of different models across Mathematical and Temporal tasks with improvements from Lang2Logic. Among them, GSM8K is an in-domain dataset, and the rest are out-of-domain datasets.",
+    "row_group": null,
+    "row_label": "Lang2Logic(ours)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)2-4 (lr)5-6 % 修正范围",
+      "direction": null,
+      "value": "Lang2Logic(ours)"
+     },
+     {
+      "index": 1,
+      "group": "Mathematical Reasoning",
+      "header": "GSM8K",
+      "direction": null,
+      "value": "94.3"
+     },
+     {
+      "index": 2,
+      "group": "Mathematical Reasoning",
+      "header": "GSM\\_Hard",
+      "direction": null,
+      "value": "82"
+     },
+     {
+      "index": 3,
+      "group": "Mathematical Reasoning",
+      "header": "SVAMP",
+      "direction": null,
+      "value": "93.3"
+     },
+     {
+      "index": 4,
+      "group": "Temporal Reasoning",
+      "header": "Test-of-Time",
+      "direction": null,
+      "value": "83.5"
+     },
+     {
+      "index": 5,
+      "group": "Temporal Reasoning",
+      "header": "TimeQA",
+      "direction": null,
+      "value": "59.4"
+     }
+    ]
+   },
+   "col": "TimeQA",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "GSM8K",
+     "value": "94.3",
+     "group": "Mathematical Reasoning",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "GSM\\_Hard",
+     "value": "82",
+     "group": "Mathematical Reasoning",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SVAMP",
+     "value": "93.3",
+     "group": "Mathematical Reasoning",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Test-of-Time",
+     "value": "83.5",
+     "group": "Temporal Reasoning",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "TimeQA",
+     "value": "59.4",
+     "group": "Temporal Reasoning",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The TimeQA column reports the benchmark’s own score on that task (59.4), i.e. the paper’s direct TimeQA result.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "GSM8K",
+     "score": "94.3"
+    },
+    {
+     "metric": "GSM _Hard",
+     "score": "82"
+    },
+    {
+     "metric": "SVAMP",
+     "score": "93.3"
+    },
+    {
+     "metric": "Test-of-Time",
+     "score": "83.5"
+    },
+    {
+     "metric": "TimeQA",
+     "score": "59.4"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "qwen2.5-7B",
+     "backbone_quote": "\\textbf{qwen2.5-7B} & 91.6 & 59.3 & 89.5 & 61 & 45.6  \\\\",
+     "method_type_reason": "Lang2Logic is a solver method that attempts the benchmark tasks with a single LLM-based reasoning pipeline; it is not described here as an environment or a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "TimeQA",
+       "score": "59.4",
+       "quote": "Lang2Logic(ours) & \\textbf{94.3} & \\textbf{82} & \\textbf{93.3} & \\textbf{83.5}& \\textbf{59.4}  \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "(5)\\textbf{Temporal Reasoning}: (a) ToT-arithmetic, a subtask of Test-of-Time benchmark\\parencite{fatemi2024test} requiring time arithmetic operations under a story of real-world. (b)TimeQA\\parencite{chen2021dataset}, a comprehensive time-sensitive QA dataset that requires time understanding and logical reasoning.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Lang2Logic(ours) & \\textbf{94.3} & \\textbf{82} & \\textbf{93.3} & \\textbf{83.5}& \\textbf{59.4}  \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "(b)TimeQA\\parencite{chen2021dataset}, a comprehensive time-sensitive QA dataset that requires time understanding and logical reasoning.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "Performance of different models across Mathematical and Temporal tasks with improvements from Lang2Logic.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt reports a benchmark result table and names the method/backbone, but provides no runnable code or full implementation details in the excerpt.",
+     "evaluated_target": "neither",
+     "confidence": 0.95
+    },
+    "n_changed": 12
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.08501",
+   "sysk": "lang2logic"
+  },
+  {
+   "m": "TSM",
+   "s": "68.73",
+   "n": 68.73,
+   "sd": "68.73",
+   "conv": false,
+   "mk": "ndcg 10 and recall 100",
+   "mkname": "nDCG@10 and Recall@100; temporal RAG F1",
+   "metric": "Recall and nDCG at top-{5,20} documents",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Recall and nDCG at top",
+    "why": "this row reports Recall and nDCG at top-{5,20} documents; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches TSM (Ours) in the TimeQA table, and 68.73 is the first value in that row under the Recall@5/20 and nDCG@5/20 columns for the first backbone group (Contriever / DPR).",
+   "bq": "Figure \\ref{fig:11app_dpr_each_specifier} compares DPR, FT + Reg, Ensembling, and TSM on queries grouped by individual time specifiers within the TimeQA test set, reporting Recall@20 for each subset.",
+   "sq": "\\textbf{TSM (Ours)}\n        & \\textbf{68.73} & \\textbf{83.49} & \\textbf{53.45} & \\textbf{57.89}",
+   "ev": [],
+   "paper": "Temporal Information Retrieval via Time-Specifier Model Merging",
+   "arxiv": "2507.06782",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results across all datasets and methods, evaluated using Recall and nDCG at top-\\5,20\\ documents, with averages reported for each metric. Results are grouped by base retrievers: Contriever-based (unsupervised) and DPR-based (supervised). The best performance for each metri",
+    "row_group": "Unsupervised Dense Retriever",
+    "row_label": "TSM (Ours)",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "3*Method",
+      "header": "3*Method",
+      "direction": null,
+      "value": "TSM (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "TimeQA",
+      "header": "@5",
+      "direction": null,
+      "value": "68.73"
+     },
+     {
+      "index": 2,
+      "group": "TimeQA",
+      "header": "@20",
+      "direction": null,
+      "value": "83.49"
+     },
+     {
+      "index": 3,
+      "group": "TimeQA",
+      "header": "@5",
+      "direction": null,
+      "value": "53.45"
+     },
+     {
+      "index": 4,
+      "group": "TimeQA",
+      "header": "@20",
+      "direction": null,
+      "value": "57.89"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Unsupervised Dense Retriever",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Contriever / DPR",
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.06782",
+   "sysk": "tsm"
+  },
+  {
+   "m": null,
+   "s": "0.188",
+   "n": 18.8,
+   "sd": "18.8",
+   "conv": true,
+   "mk": "f1 token level f1",
+   "mkname": "F1 / token-level F1",
+   "metric": "token F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "token F1",
+    "why": "this row reports token F1; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is from the TimeQA column in the table, and the value 0.188 appears as G0 (base) for the GPT-4.1-mini setting described in the caption. The extracted method is 'None', which is just a placeholder/sentence fragment rather than a real system name.",
+   "bq": "\\textbf{TimeQA}~\\cite{Chen:2021:NeurIPS} (6,150 time-sensitive questions over Wikipedia paragraphs; token F1): temporal \\emph{comprehension} --- a second temporal benchmark testing whether gains transfer from date filtering to paragraph-level reasoning.",
+   "sq": "G0 (base) & 0.717\\,{\\tiny$\\pm$0.004} & 0.315\\,{\\tiny$\\pm$0.005} & 0.489 & 0.660 & 0.708 & 0.188",
+   "ev": [
+    {
+     "quote": "Transition & TempLAMA & MuSiQue & HotpotQA & SimpleQA & FEVER & TimeQA \\\\\n\\midrule\nG0 (base) & 0.717\\,{\\tiny$\\pm$0.004} & 0.315\\,{\\tiny$\\pm$0.005} & 0.489 & 0.660 & 0.708 & 0.188 \\\\",
+     "roles": [
+      "locates_score",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Metadata, Structure, or Strategy? A Decomposition of RAG Context Enrichment",
+   "arxiv": "2606.29645",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "HotpotQA",
+     "score": "0.489"
+    },
+    {
+     "metric": "SimpleQA",
+     "score": "0.660"
+    },
+    {
+     "metric": "FEVER",
+     "score": "0.708"
+    },
+    {
+     "metric": "TimeQA",
+     "score": "0.188"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "GPT-4.1 family (G0/G1/G2/G3/G4 metadata settings)",
+     "backbone": "GPT-4.1-mini and GPT-4.1",
+     "backbone_quote": "Primary pair: GPT-4.1-mini (cost-efficient) and GPT-4.1 (frontier), both from OpenAI.",
+     "method_type_reason": "This is the paper’s own solver setup: a model/prompting-based system evaluated on the benchmark, not an environment or reference harness.",
+     "score_settings": [
+      {
+       "setting": "G0 (base)",
+       "score": "0.188",
+       "quote": "G0 (base) & 0.717\\,{\\tiny$\\pm$0.004} & 0.315\\,{\\tiny$\\pm$0.005} & 0.489 & 0.660 & 0.708 & 0.188",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "TimeQA~\\cite{Chen:2021:NeurIPS} (6,150 time-sensitive questions over Wikipedia paragraphs; token F1): temporal \\emph{comprehension} --- a second temporal benchmark testing whether gains transfer from date filtering to paragraph-level reasoning.",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "TimeQA~\\cite{Chen:2021:NeurIPS} (6,150 time-sensitive questions over Wikipedia paragraphs; token F1): temporal \\emph{comprehension} --- a second temporal benchmark testing whether gains transfer from date filtering to paragraph-level reasoning.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "The difference is operational: TempLAMA requires date \\emph{filtering}, a single-nugget operation that temporal windows directly enable; TimeQA requires \\emph{comprehending} interleaved temporal facts across a passage, where atomization destroys the narrative continuity needed for reasoning.",
+     "trained_on_benchmark": false,
+     "sampling": "mean_of_k",
+     "sampling_quote": "TempLAMA and MuSiQue: GPT-4.1 family avg, 3-seed \\pm SE; others: GPT-4.1-mini.",
+     "repro_evidence": "The excerpts provide reported results and experimental descriptions, but no public runnable code, implementation details, or full evaluation harness for reproducing the benchmark run.",
+     "parent_score": "0.188",
+     "confidence": 0.83
+    },
+    "n_changed": 16
+   },
+   "backbone": "GPT-4.1-mini",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.29645",
+   "sysk": ""
+  },
+  {
+   "m": "MtGer",
+   "s": "60.40 EM / 69.44 F1 on the easy split and 53.19 EM / 61.42 F1 on the hard split",
+   "n": 60.4,
+   "sd": "60.4",
+   "conv": true,
+   "mk": "em exact match",
+   "mkname": "EM / exact match",
+   "metric": "EM and F1",
+   "sub": "task_specific",
+   "sub_why": "Paper uses pre-trained FiD to encode long text.",
+   "mnote": {
+    "kind": "other",
+    "label": "EM and F1",
+    "why": "this row reports EM and F1; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "unverified",
+   "why": "attribution never checked for this row",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": null,
+   "anote": null,
+   "bq": "Table~\\ref{table:results_timeqa} shows the overall experiment results of baselines and our methods on the TimeQA dataset.",
+   "sq": "Our method \\our{} outperforms all baselines, achieving 60.40 EM / 69.44 F1 on the easy split and 53.19 EM / 61.42 F1 on the hard split.",
+   "ev": [],
+   "paper": "MTGER: Multi-view Temporal Graph Enhanced Temporal Reasoning over Time-Involved ",
+   "arxiv": "2311.04816",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Our method \\our{} outperforms all baselines, achieving 60.40 EM / 69.44 F1 on the easy split and 53.19 EM / 61.42 F1 on the hard split.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "our method (\\our{})",
+     "backbone": "base size model with hidden dimension 768",
+     "backbone_quote": "We use the base size model with hidden dimension 768 for all experiments.",
+     "method_type_reason": "This is a single solver model/framework for temporal reasoning over documents, not a multi-agent system and not merely the benchmark environment.",
+     "score_settings": [
+      {
+       "setting": "TimeQA easy split",
+       "score": "60.40 EM / 69.44 F1",
+       "quote": "Our method \\our{} outperforms all baselines, achieving 60.40 EM / 69.44 F1 on the easy split and 53.19 EM / 61.42 F1 on the hard split.",
+       "verified": true
+      },
+      {
+       "setting": "TimeQA hard split",
+       "score": "53.19 EM / 61.42 F1",
+       "quote": "Our method \\our{} outperforms all baselines, achieving 60.40 EM / 69.44 F1 on the easy split and 53.19 EM / 61.42 F1 on the hard split.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We conduct experiments on the TimeQA and SituatedQA~\\citep{timeqa:WenhuChen,situatedqa:MichaelJ.} datasets.",
+     "full_set_quote": "Following the original experimental setup, we use EM and F1 on the TimeQA and EM on the SituatedQA dataset as evaluation metrics.",
+     "trained_on_benchmark": false,
+     "trained_on_benchmark_quote": null,
+     "sampling": "single",
+     "repro_evidence": "We use Pytorch framework, Huggingface Transformers for pre-trained models and PyG for graph neural networks. We use the base size model with hidden dimension 768 for all experiments. ... The learning rate schedule strategy is warm-up for the first 20% of steps, followed by cosine decay. We use AdamW as the optimizer. All experiments are conducted on a single Tesla A100 GPU.",
+     "confidence": 0.93
+    },
+    "n_changed": 12
+   },
+   "backbone": "FiD",
+   "year": 2023,
+   "when": "2023-11",
+   "release": null,
+   "maker": null,
+   "pk": "2311.04816",
+   "sysk": "mtger"
+  },
+  {
+   "m": "Temporal-aware Multitask Learning (TML)",
+   "s": "relative 10%",
+   "n": 10.0,
+   "sd": "relative 10%",
+   "conv": false,
+   "mk": "unspecified",
+   "mkname": null,
+   "metric": null,
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "unknown",
+    "label": "metric not recorded",
+    "why": "no metric was recorded for this row, so it cannot be placed on or off exact match -- it is shown apart from the ranked rows"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The quote only states a relative improvement claim (“outperforms the b",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "not_a_score",
+   "anote": "The quote only states a relative improvement claim (“outperforms the baselines by a relative 10%”) and does not identify a concrete leaderboard score, metric, or table cell for TimeQA. It is a summary sentence rather than a row-specific result.",
+   "bq": "We carried out comprehensive experiments on the TimeQA benchmark, aiming to evaluate the performance of our proposed methodology in handling temporal question answering.",
+   "sq": "TML significantly outperforms the baselines by a relative 10% on the two splits of the dataset.",
+   "ev": [],
+   "paper": "TML: A Temporal-aware Multitask Learning Framework for Time-sensitive Question A",
+   "arxiv": null,
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "TML is the paper's SOLVER method: it is a proposed temporal-aware multitask learning approach evaluated on the benchmark, not the benchmark environment or harness.",
+     "score_settings": [
+      {
+       "setting": "the two splits of the dataset",
+       "score": "relative 10%",
+       "quote": "TML significantly outperforms the baselines by a relative 10% on the two splits of the dataset.",
+       "verified": false
+      }
+     ],
+     "repro_evidence": "The excerpt only states that experiments were carried out on TimeQA and reports a relative improvement; it does not provide runnable code, detailed harness description, or evaluation implementation details.",
+     "evaluated_target": "na",
+     "confidence": 0.92
+    },
+    "n_changed": 5
+   },
+   "backbone": null,
+   "year": 2023,
+   "when": null,
+   "release": null,
+   "maker": null,
+   "pk": "tmlatemporalawaremultitasklearningframeworkforti",
+   "sysk": "temporalawaremultitasklearningtml"
+  },
+  {
+   "m": "Step-Back Prompting",
+   "s": "27%",
+   "n": 27.0,
+   "sd": "27.0",
+   "conv": true,
+   "mk": "precision",
+   "mkname": "precision",
+   "metric": "accuracy",
+   "sub": "prompting",
+   "sub_why": "few-shot exemplar demonstrations to execute it on LLMs",
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly states that Step-Back Prompting improves PaLM-2L performance on TimeQA by 27%. This matches the claimed method and benchmark, and the metric is accuracy as a performance improvement/result in the paper's context.",
+   "bq": "\\item \\textbf{Knowledge QA}: We consider TimeQA~\\citep{chen2021dataset} since it contains complex queries that require challenging time-sensitive knowledge.",
+   "sq": "For instance, \\name{} improves PaLM-2L performance on MMLU (Physics and Chemistry) by $7\\%$ and $11\\%$ respectively, TimeQA by $27\\%$, and MuSiQue by $7\\%$.",
+   "ev": [
+    {
+     "quote": "\\item \\textbf{Knowledge QA}: We consider TimeQA~\\citep{chen2021dataset} since it contains complex queries that require challenging time-sensitive knowledge.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "For instance, \\name{} improves PaLM-2L performance on MMLU (Physics and Chemistry) by $7\\%$ and $11\\%$ respectively, TimeQA by $27\\%$, and MuSiQue by $7\\%$.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Take a Step Back: Evoking Reasoning via Abstraction in Large Language Models",
+   "arxiv": "2310.06117",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Knowledge QA & TimeQA & Test & 5226 \\\\",
+   "fsq_bad": null,
+   "cpq": "Conventional evaluation metrics such as accuracy, F1 score have limitations specifically for evaluating the generations of state-of-the-art LLMs since these models often generate long-form answers which are hard to capture. We instead conduct an evaluation using the PaLM-2L model where we few-shot prompt the model to identify equivalence between target answers and the model predictions.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "For instance, \\name{} improves PaLM-2L performance on MMLU (Physics and Chemistry) by $7\\%$ and $11\\%$ respectively, TimeQA by $27\\%$, and MuSiQue by $7\\%$.",
+    "claims_to_beat": "PaLM-2L performance",
+    "on_what": "TimeQA",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "PaLM-2L",
+     "backbone_quote": "We conduct experiments of \name{} with PaLM-2L, GPT-4 and Llama2-70B models, and observe substantial performance gains on various challenging reasoning-intensive tasks including STEM, Knowledge QA, and Multi-Hop Reasoning.",
+     "method_type": "model",
+     "method_type_reason": "The named thing is a prompting-based SOLVER that answers benchmark questions using an LLM; it is not the benchmark environment or a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "TimeQA",
+       "score": "27%",
+       "quote": "For instance, \name{} improves PaLM-2L performance on MMLU (Physics and Chemistry) by $7\\%$ and $11\\%$ respectively, TimeQA by $27\\%$, and MuSiQue by $7\\%$.",
+       "verified": true
+      },
+      {
+       "setting": "TimeQA, PaLM-2L + Step-Back",
+       "score": "39.9% of wrong baseline predictions fixed; 5.6% errors introduced",
+       "quote": "Figure~\\ref{fig:figure_timeqa_ea} shows that compared to the predictions of baseline PaLM-2L, \\name{} can fix $39.9\\%$ of the predictions where the baseline prediction is wrong, while causing $5.6\\%$ errors.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "\n    \\item \\textbf{Knowledge QA}: We consider TimeQA~\\citep{chen2021dataset} since it contains complex queries that require challenging time-sensitive knowledge.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "For instance, \\name{} improves PaLM-2L performance on MMLU (Physics and Chemistry) by $7\\%$ and $11\\%$ respectively, TimeQA by $27\\%$, and MuSiQue by $7\\%$.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "\\item \\textbf{Knowledge QA}: We consider TimeQA~\\citep{chen2021dataset} since it contains complex queries that require challenging time-sensitive knowledge.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "Average accuracy over 5 evaluation runs is reported along with standard deviations (in the parentheses).",
+     "full_set_quote": "& TimeQA & Test & 5226",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark": false,
+     "repro_evidence": "The paper specifies datasets, prompts/baselines, and evaluation details, but not a fully runnable public harness in the excerpt.",
+     "evaluated_target": "variant",
+     "parent_score": "66.4%",
+     "confidence": 0.96
+    },
+    "n_changed": 16
+   },
+   "backbone": "PaLM-2L, GPT-4, and Llama2-70B",
+   "year": 2023,
+   "when": "2023-10",
+   "release": null,
+   "maker": null,
+   "pk": "2310.06117",
+   "sysk": "stepbackprompting"
+  },
+  {
+   "m": "ERR",
+   "s": "GPT-4 & 52.0 & 62.1 & 48.0 & 56.7",
+   "n": 52.0,
+   "sd": "52.0",
+   "conv": true,
+   "mk": "em exact match",
+   "mkname": "EM / exact match",
+   "metric": "EM and F1",
+   "sub": "task_specific",
+   "sub_why": "LongT5 fused with a temporal graph using ERR",
+   "mnote": {
+    "kind": "other",
+    "label": "EM and F1",
+    "why": "this row reports EM and F1; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted row is clearly the GPT-4 results table entry for TimeQA Eas",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quoted row is clearly the GPT-4 results table entry for TimeQA Easy/Hard EM and F1. 'ERR' is the method being discussed in the surrounding text as an augmentation to GPT-4, not the row label for this score. The extracted row is a sentence/label fragment, not a real standalone system name here.",
+   "bq": "Additionally, our proposed method outperforms various graph convolution-based approaches and establishes a new state-of-the-art performance on SituatedQA and three splits of TimeQA.",
+   "sq": "GPT-4 & 52.0 & 62.1 & 48.0 & 56.7",
+   "ev": [],
+   "paper": "Fusing Temporal Graphs into Transformers for Time-Sensitive Question Answering",
+   "arxiv": "2310.19292",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "However, due to the costs of calling the commercial GPT-4 API, we only randomly sampled 100 examples each from TimeQA Easy and TimeQA Hard, resulting in a total of 200 samples for the experiment.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance of GPT-4 on 100 randomly sampled test examples, with and without our ERR method.",
+    "row_group": null,
+    "row_label": "GPT-4",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "(lr)2-3 (lr)4-5",
+      "direction": null,
+      "value": "GPT-4"
+     },
+     {
+      "index": 1,
+      "group": "TimeQA Easy",
+      "header": "EM",
+      "direction": null,
+      "value": "52.0"
+     },
+     {
+      "index": 2,
+      "group": "TimeQA Easy",
+      "header": "F1",
+      "direction": null,
+      "value": "62.1"
+     },
+     {
+      "index": 3,
+      "group": "TimeQA Hard",
+      "header": "EM",
+      "direction": null,
+      "value": "48.0"
+     },
+     {
+      "index": 4,
+      "group": "TimeQA Hard",
+      "header": "F1",
+      "direction": null,
+      "value": "56.7"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "LongT5-Base",
+     "backbone_quote": "We use the LongT5 base model (250 million parameters) with transient-global attention checkpoint (long-t5-tglobal-base) from Google as the starting point for training.",
+     "method_type_reason": "ERR is the solver/model being evaluated on TimeQA, not an environment or benchmark harness. It is a temporal-graph fusion approach applied to a Transformer to answer the questions.",
+     "score_settings": [
+      {
+       "setting": "TimeQA Easy",
+       "score": "52.0 EM / 62.1 F1",
+       "quote": "GPT-4 & 52.0 & 62.1 & 48.0 & 56.7",
+       "verified": true
+      },
+      {
+       "setting": "TimeQA Hard",
+       "score": "48.0 EM / 56.7 F1",
+       "quote": "GPT-4 & 52.0 & 62.1 & 48.0 & 56.7",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "In this section, we analyze our \\err model on the TimeQA development set.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "In this section, we analyze our \\err model on the TimeQA development set.",
+       "roles": [
+        "names_benchmark",
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "\\Cref{table:timeqa-statistics} presents the statistics of the datasets used for the experiments.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "The results are shown in \\Cref{table:GPT4-performance}. ERR method achieves similar performance improvements with GPT-4 as it does with ChatGPT (gpt-3.5-turbo).",
+     "changed_protocol": true,
+     "changed_protocol_quote": "However, due to the costs of calling the commercial GPT-4 API, we only randomly sampled 100 examples each from TimeQA Easy and TimeQA Hard, resulting in a total of 200 samples for the experiment.",
+     "sampling": "single",
+     "sampling_quote": "We only randomly sampled 100 examples each from TimeQA Easy and TimeQA Hard, resulting in a total of 200 samples for the experiment.",
+     "repro_evidence": "We will make our code publicly available upon publication of the paper\\footnote{\\url{https://github.com/IntelLabs/multimodal_cognitive_ai/tree/main/Fusing_Temporal_Graphs}}.",
+     "confidence": 0.49
+    },
+    "n_changed": 13
+   },
+   "backbone": "LongT5 base",
+   "year": 2023,
+   "when": "2023-10",
+   "release": null,
+   "maker": null,
+   "pk": "2310.19292",
+   "sysk": "err"
+  },
+  {
+   "m": "TISER",
+   "s": "66.3",
+   "n": 66.3,
+   "sd": "66.3",
+   "conv": false,
+   "mk": "em exact match",
+   "mkname": "EM / exact match",
+   "metric": "Exact Match",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Exact Match",
+    "why": "this row reports Exact Match; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The quoted 66.3 appears in the ToT performance table, not in the TimeQ",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (minimal) amazon-science/TISER",
+   "url": "amazon-science/TISER",
+   "cov": "minimal",
+   "pushed": "2025-06-03T12:58:39Z",
+   "archived": false,
+   "stars": 14,
+   "official": "yes",
+   "attr": "wrong_benchmark",
+   "anote": "The quoted 66.3 appears in the ToT performance table, not in the TimeQA benchmark. The surrounding context explicitly labels the table as 'Performance in Test-of-Time (ToT)' with rows for GPT-4, Mistral-7B, and Qwen2.5-7B under standard/TISER prompts. TimeQA is only mentioned in a different ablation table above, so this is a benchmark mismatch.",
+   "bq": "We evaluate on the test splits of TGQA, TempReason and TimeQA, which we refer to as in-domain evaluation.",
+   "sq": "& TISER               & 66.3                      \\\\",
+   "ev": [
+    {
+     "quote": "TimeQA\\footnote{\\url{https://huggingface.co/datasets/sxiong/TGQA/viewer/TimeQA_TGR}}~\\cite{chen2021dataset}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "We evaluate on the test splits of TGQA, TempReason and TimeQA, which we refer to as in-domain evaluation.",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "The training dataset is derived from a combination of existing temporal reasoning benchmarks, including TGQA\\footnote{\\url{https://huggingface.co/datasets/sxiong/TGQA/viewer/TGQA_TGR}}~\\cite{xiong-etal-2024-large}, TempReason\\footnote{\\url{https://huggingface.co/datasets/sxiong/TGQA/viewer/TempReason_TGR/}}~\\cite{tan-etal-2023-towards}, and TimeQA\\footnote{\\url{https://huggingface.co/datasets/sxiong/TGQA/viewer/TimeQA_TGR/}}~\\cite{chen2021dataset}.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Learning to Reason Over Time: Timeline Self-Reflection for Improved Temporal Rea",
+   "arxiv": "2504.05258",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We evaluate on the test splits of TGQA, TempReason and TimeQA, which we refer to as in-domain evaluation.",
+   "fsq_bad": null,
+   "cpq": "We apply our dataset construction method described in Section~\\ref{data-construction} to create the final training examples.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-7B, Mistral-7B, GPT-4o",
+   "year": 2025,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.05258",
+   "sysk": "tiser"
+  },
+  {
+   "m": "Llama2-13B (SFT-TGR)",
+   "s": "0.819",
+   "n": 0.819,
+   "sd": "0.819",
+   "conv": false,
+   "mk": "exact match em and tok",
+   "mkname": "Exact Match (EM) and token-level F1",
+   "metric": "exact match (EM), token-level F1 scores, and perplexity-based accuracy (Acc)",
+   "sub": "fine_tuned",
+   "sub_why": "Paper says supervised fine-tuning with LoRA on Llama-2",
+   "mnote": {
+    "kind": "other",
+    "label": "exact match (EM), toke",
+    "why": "this row reports exact match (EM), token-level F1 scores, and perplexity-based accuracy (Acc); this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'exact match (EM), token-level F1 scores, and perplexity-based accuracy (Acc)' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table entry for Llama2-13B (SFT-TGR) on TimeQA. The 0.819 value is in the row and corresponds to the third reported metric in the EM/F1/Acc trio for that benchmark column group.",
+   "bq": null,
+   "sq": "Llama2-13B (SFT-TGR)  &  {0.797} & {0.850}& \\textbf{0.819} & 0.664 & 0.691 &\\textbf{0.673}& \\textbf{0.631} & {0.664}&\\textbf{0.649} & 0.424&0.522&\\textbf{0.432}&0.356&0.469&\\textbf{0.399}",
+   "ev": [
+    {
+     "quote": "We demonstrate TG-LLM is a general framework by applying it to, besides TGQA, the two existing datasets, TimeQA ~\\citep{chen2021dataset} and TempReason ~\\citep{tan2023benchmarking}, which are constructed using Wikipedia articles, excerpts, and summaries.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\multicolumn{1}{l|}{\\multirow{3}{*}{\\textbf{Model}}}  & \\multicolumn{3}{c|}{\\multirow{2}{*}{\\textbf{TGQA}}} &\\multicolumn{6}{c|}{\\textbf{TimeQA}}&\\multicolumn{6}{c}{\\textbf{TempReason}}\\\\\n\\multicolumn{1}{l|}{}  &\\multicolumn{3}{c|}{} &\\multicolumn{3}{c}{\\textbf{Easy-mode}} &\\multicolumn{3}{c|}{\\textbf{Hard-mode}}&\\multicolumn{3}{c}{\\textbf{OBQA-L2}} &\\multicolumn{3}{c}{\\textbf{OBQA-L3}}\\\\",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Llama2-13B (SFT-TGR)  &  {0.797} & {0.850}& \\textbf{0.819} & 0.664 & 0.691 &\\textbf{0.673}& \\textbf{0.631} & {0.664}&\\textbf{0.649} & 0.424&0.522&\\textbf{0.432}&0.356&0.469&\\textbf{0.399}\\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Large Language Models Can Learn Temporal Reasoning",
+   "arxiv": "2401.06853",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We evaluated their few-shot ICL performance on the test set.",
+   "fsq_bad": null,
+   "cpq": "Besides choosing F1 and EM, which are two basic metrics for span-based QA tasks, we consider Acc for LLM evaluation, i.e., selecting from a candidate set the final answer with the lowest perplexity as the prediction.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": {
+    "caption": "Main results using different models and strategies. We report exact match (EM), token-level F1 scores, and perplexity-based accuracy (Acc). Note: (1) Results with ^ are reported in the original papers. We only fine-tune and evaluate the models on our dataset. (2) Results with * are evaluated",
+    "row_group": "Hard-mode&3cOBQA-L2 &3cOBQA-L3",
+    "row_label": "Llama2-13B (SFT-TGR)",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Llama2-13B (SFT-TGR)"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.797"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.850"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.819"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.664"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.691"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.673"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.631"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.664"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.649"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.424"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.522"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.432"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.356"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.469"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.399"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Hard-mode&3cOBQA-L2 &3cOBQA-L3",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": null,
+     "value": "0.797",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.850",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.819",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.664",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.691",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.673",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.631",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.664",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.649",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.424",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.522",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.432",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.356",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.469",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.399",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": null,
+     "value": "0.797",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.850",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.819",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.664",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.691",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.673",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.631",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.664",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.649",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.424",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.522",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.432",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.356",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.469",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.399",
+     "group": null
+    }
+   ],
+   "align_why": "The benchmark’s own metric is Exact Match (EM) / token-level F1, and the row section uses the table’s EM-style score at column 10 (the same measure by name/meaning in the paper’s result columns).",
+   "disagree": {
+    "extracted": "0.819",
+    "column_value": "0.424",
+    "column_header": null
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "We observed that those strategies, which maintain a balance between usefulness and diversity, bring more reliable CoTs and final results than the vanilla CoT distillation.",
+    "claims_to_beat": "the vanilla CoT distillation",
+    "on_what": "more reliable CoTs and final results",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "exact match (EM)",
+     "score": "0.356"
+    },
+    {
+     "metric": "token-level F1 scores",
+     "score": "0.469"
+    },
+    {
+     "metric": "and perplexity-based accuracy (Acc)",
+     "score": "0.399"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "TG-LLM / SFT-TGR",
+     "method_type": "single_agent",
+     "method_type_reason": "This is a single solver pipeline that uses one base LLM with adapters for translation and reasoning; it is not an environment/harness and there is no inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "TGQA",
+       "score": "0.819",
+       "quote": "Llama2-13B (SFT-TGR)  &  {0.797} & {0.850}& \\textbf{0.819} & 0.664 & 0.691 &\\textbf{0.673}& \\textbf{0.631} & {0.664}&\\textbf{0.649} & 0.424&0.522&\\textbf{0.432}&0.356&0.469&\\textbf{0.399}\\\\",
+       "verified": true
+      },
+      {
+       "setting": "TimeQA Easy-mode",
+       "score": "0.673",
+       "quote": "Llama2-13B (SFT-TGR)  &  {0.797} & {0.850}& \\textbf{0.819} & 0.664 & 0.691 &\\textbf{0.673}& \\textbf{0.631} & {0.664}&\\textbf{0.649} & 0.424&0.522&\\textbf{0.432}&0.356&0.469&\\textbf{0.399}\\\\",
+       "verified": true
+      },
+      {
+       "setting": "TimeQA Hard-mode",
+       "score": "0.649",
+       "quote": "Llama2-13B (SFT-TGR)  &  {0.797} & {0.850}& \\textbf{0.819} & 0.664 & 0.691 &\\textbf{0.673}& \\textbf{0.631} & {0.664}&\\textbf{0.649} & 0.424&0.522&\\textbf{0.432}&0.356&0.469&\\textbf{0.399}\\\\",
+       "verified": true
+      },
+      {
+       "setting": "TempReason OBQA-L2",
+       "score": "0.432",
+       "quote": "Llama2-13B (SFT-TGR)  &  {0.797} & {0.850}& \\textbf{0.819} & 0.664 & 0.691 &\\textbf{0.673}& \\textbf{0.631} & {0.664}&\\textbf{0.649} & 0.424&0.522&\\textbf{0.432}&0.356&0.469&\\textbf{0.399}\\",
+       "verified": true
+      },
+      {
+       "setting": "TempReason OBQA-L3",
+       "score": "0.399",
+       "quote": "Llama2-13B (SFT-TGR)  &  {0.797} & {0.850}& \\textbf{0.819} & 0.664 & 0.691 &\\textbf{0.673}& \\textbf{0.631} & {0.664}&\\textbf{0.649} & 0.424&0.522&\\textbf{0.432}&0.356&0.469&\\textbf{0.399}\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We demonstrate TG-LLM is a general framework by applying it to, besides TGQA, the two existing datasets, TimeQA ~\\citep{chen2021dataset} and TempReason ~\\citep{tan2023benchmarking}, which are constructed using Wikipedia articles, excerpts, and summaries.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "TimeQA ~\\citep{chen2021dataset}",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "Llama2-13B (SFT-TGR)  &  {0.797} & {0.850}& \\textbf{0.819} & 0.664 & 0.691 &\\textbf{0.673}& \\textbf{0.631} & {0.664}&\\textbf{0.649} & 0.424&0.522&\\textbf{0.432}&0.356&0.469&\\textbf{0.399}",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark_quote": "To prove the effectiveness of our method, we also show the model performance with SFT on standard Input/Output prompts (SP) and CoTs from GPT-3.5.",
+     "sampling": "single",
+     "sampling_quote": "We evaluated their few-shot ICL performance on the test set.",
+     "repro_evidence": "We use Llama2-13B as the baseline due to limited computational resources. We inject two adapters with selectors into the base model for the text-to-TG translation and temporal graph reasoning. The adapters are trained in parallel.",
+     "evaluated_target": "variant",
+     "confidence": 0.94
+    },
+    "n_changed": 14
+   },
+   "backbone": "Llama2-13B",
+   "year": 2024,
+   "when": "2024-01",
+   "release": null,
+   "maker": null,
+   "pk": "2401.06853",
+   "sysk": "llama213bsfttgr"
+  },
+  {
+   "m": "RemeMo",
+   "s": "The average improvements in terms of EM are +1.65 for the base scale and +1.08 for the large scale.",
+   "n": 1.65,
+   "sd": "1.65",
+   "conv": true,
+   "mk": "em exact match",
+   "mkname": "EM / exact match",
+   "metric": "EM",
+   "sub": "fine_tuned",
+   "sub_why": "Built from T5 checkpoints and adapted with TRC objective",
+   "mnote": {
+    "kind": "other",
+    "label": "EM",
+    "why": "this row reports EM; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The quoted text is an aggregate statement about average improvements (",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "not_a_score",
+   "anote": "The quoted text is an aggregate statement about average improvements (+1.65 base, +1.08 large) in EM on TimeQA, not a single leaderboard cell. It does not specify an absolute score for RemeMo, only a relative gain over T5 on the FiD results table.",
+   "bq": "\\paragraph{TimeQA}\nTimeQA~\\citep{tsqa} is designed to evaluate the model's reasoning capability of time-evolving facts.\nThis dataset contains two difficulty levels:\nThe easy-level split tends to be answered based on surface form rather than temporal reasoning while the hard-level split is more likely to necessitate reasoning over the implicit time information.",
+   "sq": "The average improvements in terms of EM are +1.65 for the base scale and +1.08 for the large scale.",
+   "ev": [],
+   "paper": "Once Upon a Time in Graph: Relative-Time Pretraining for Complex Temporal Reason",
+   "arxiv": "2310.14709",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "All 7 datasets are evaluated under the single-context and the few-shot settings, while two of these datasets are included in the FiD setting.",
+   "fsq_bad": null,
+   "cpq": "To keep the input length lower than 512, we truncate the context to 1500 chars while ensuring the correct answer occurs at least once in the truncated context.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "backbone_quote": "We adopt the pre-trained \n\\href{https://github.com/google-research/text-to-text-transfer-transformer/blob/main/released_checkpoints.md\\#t511}{T5 v1.1}\n\\citep{t5-paper} checkpoints to initialize our model and perform continual pre-training on Wikipedia and Bookcorpus.",
+     "method_type_reason": "RemeMo is a solver model, not the benchmark environment: the paper describes it as a pre-trained and fine-tuned model evaluated on TimeQA, rather than the benchmark's own reference implementation.",
+     "score_settings": [
+      {
+       "setting": "TimeQA-Easy & TimeQA-Hard, FiD, base scale",
+       "score": "+1.65 EM average improvement",
+       "quote": "The average improvements in terms of EM are +1.65 for the base scale and +1.08 for the large scale.",
+       "verified": false
+      },
+      {
+       "setting": "TimeQA-Easy & TimeQA-Hard, FiD, large scale",
+       "score": "+1.08 EM average improvement",
+       "quote": "The average improvements in terms of EM are +1.65 for the base scale and +1.08 for the large scale.",
+       "verified": false
+      }
+     ],
+     "metric_quote": "We report both F1 and exact match (EM) for all experiments",
+     "full_set_quote": "Table~\\ref{tab:exp:fid} shows the FiD results on TimeQA-Easy \\& -Hard.",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark": false,
+     "trained_on_benchmark_quote": null,
+     "sampling": "single",
+     "repro_evidence": "We evaluate \\textsc{RemeMo} on seven downstream temporal QA datasets and under three fine-tuning settings. We report both F1 and exact match (EM) for all experiments, using the evaluation code of SQuAD and SQuAD-v2.",
+     "confidence": 0.79
+    },
+    "n_changed": 12
+   },
+   "backbone": "T5 v1.1",
+   "year": 2023,
+   "when": "2023-10",
+   "release": null,
+   "maker": null,
+   "pk": "2310.14709",
+   "sysk": "rememo"
+  },
+  {
+   "m": "Ours",
+   "s": "94.1",
+   "n": 94.1,
+   "sd": "94.1",
+   "conv": false,
+   "mk": "em exact match",
+   "mkname": "EM / exact match",
+   "metric": "EM and F1",
+   "sub": "fine_tuned",
+   "sub_why": "T5-base was trained for 6 epochs for this task",
+   "mnote": {
+    "kind": "other",
+    "label": "EM and F1",
+    "why": "this row reports EM and F1; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — named only `Ours`",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt is from the results table on TimeQA/TempReason, and the 94.1 value appears in the Ours column for T5-base on the ReasonQA row under EM/F1. The claimed 94.1 is therefore a real score for this method on this benchmark; the table shows it as EM for that row, with F1 95.4 alongside it.",
+   "bq": null,
+   "sq": "\\multirow{4}*{TempReason} &\\multirow{2}*{L2: Time-Event} & ReasonQA &  57.3 &66.3&47.5&51.0&82.6&87.1&\\textbf{94.1}&\\textbf{95.4}\\\\",
+   "ev": [
+    {
+     "quote": "\\item TimeQA Easy is based on the TimeQA dataset ~\\cite{chen2021dataset}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\item TimeQA Hard stems from the TimeQA dataset.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\multirow{2}*{TimeQA} & Easy & OBQA & 35.0 & 44.4 & 43.5 & \\textbf{54.0} & 45.1 & 53.7 & \\textbf{48.1} & 52.1 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\multirow{2}*{} & Hard & OBQA & 27.0 & 35.4 & 33.2 & 43.4 & 36.6 & \\textbf{45.5} & \\textbf{39.3} & 44.3\\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Enhancing Temporal Sensitivity and Reasoning for Time-Sensitive Question Answeri",
+   "arxiv": "2409.16909",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We evaluate the model on the test set by exact match (EM) and F1 score, which is the standard evaluation metrics on TempReason and TimeQA.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": {
+    "caption": "Comparison of different large language models on varying TSQA datasets.",
+    "row_group": null,
+    "row_label": "4*TempReason",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Dataset",
+      "header": "4-11 %6-17 2*",
+      "direction": null,
+      "value": "4*TempReason"
+     },
+     {
+      "index": 1,
+      "group": "2*Question Type",
+      "header": "2*",
+      "direction": null,
+      "value": "2*L2: Time-Event"
+     },
+     {
+      "index": 2,
+      "group": "2*Setting",
+      "header": "2*",
+      "direction": null,
+      "value": "ReasonQA"
+     },
+     {
+      "index": 3,
+      "group": "FLAN-T5-L",
+      "header": "EM",
+      "direction": null,
+      "value": "57.3"
+     },
+     {
+      "index": 4,
+      "group": "FLAN-T5-L",
+      "header": "F1",
+      "direction": null,
+      "value": "66.3"
+     },
+     {
+      "index": 5,
+      "group": "ChatGPT",
+      "header": "EM",
+      "direction": null,
+      "value": "47.5"
+     },
+     {
+      "index": 6,
+      "group": "ChatGPT",
+      "header": "F1",
+      "direction": null,
+      "value": "51.0"
+     },
+     {
+      "index": 7,
+      "group": "T5-SFT",
+      "header": "EM",
+      "direction": null,
+      "value": "82.6"
+     },
+     {
+      "index": 8,
+      "group": "T5-SFT",
+      "header": "F1",
+      "direction": null,
+      "value": "87.1"
+     },
+     {
+      "index": 9,
+      "group": "Ours",
+      "header": "EM",
+      "direction": null,
+      "value": "94.1"
+     },
+     {
+      "index": 10,
+      "group": "Ours",
+      "header": "F1",
+      "direction": null,
+      "value": "95.4"
+     }
+    ]
+   },
+   "col": "EM",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "EM",
+     "value": "57.3",
+     "group": "FLAN-T5-L",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "66.3",
+     "group": "FLAN-T5-L",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "EM",
+     "value": "47.5",
+     "group": "ChatGPT",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "51.0",
+     "group": "ChatGPT",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "EM",
+     "value": "82.6",
+     "group": "T5-SFT",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "87.1",
+     "group": "T5-SFT",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "EM",
+     "value": "94.1",
+     "group": "Ours",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "95.4",
+     "group": "Ours",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header EM matches the benchmark’s Exact Match metric.",
+   "disagree": {
+    "extracted": "94.1",
+    "column_value": "57.3",
+    "column_header": "EM"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Experimental results on four TSQA datasets demonstrate that our framework significantly outperforms existing LLMs in TSQA tasks, marking a step forward in bridging the performance gap between machine and human temporal understanding and reasoning.",
+    "claims_to_beat": "existing LLMs",
+    "on_what": "TSQA tasks on four TSQA datasets",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type": "single_agent",
+     "method_type_reason": "The paper presents a single solver framework trained and evaluated on the benchmark; it is not an environment or benchmark reference implementation, and there is no evidence of multiple communicating agents.",
+     "score_settings": [
+      {
+       "setting": "TempReason, L2: Time-Event, ReasonQA",
+       "score": "94.1",
+       "quote": "\\multirow{4}*{TempReason} &\\multirow{2}*{L2: Time-Event} & ReasonQA &  57.3 &66.3&47.5&51.0&82.6&87.1&\\textbf{94.1}&\\textbf{95.4}\\\\",
+       "verified": true
+      },
+      {
+       "setting": "TempReason, L2: Time-Event, OBQA",
+       "score": "19.3",
+       "quote": "\\cline{3-11}\n\\multirow{4}*{} &\\multirow{2}*{} & OBQA &  9.4&22.5&8.5&16.1&14.8&35.2&\\textbf{19.3}&\\textbf{39.1}\\\\",
+       "verified": true
+      },
+      {
+       "setting": "TempReason, L3: Event-Event, ReasonQA",
+       "score": "93.6",
+       "quote": "\\cline{2-11}\n\\multirow{4}*{} &\\multirow{2}*{L3: Event-Event} & ReasonQA &  36.3&47.5&49.5&52.3&78.2&83.0&\\textbf{93.6}&\\textbf{94.4}\\\\",
+       "verified": true
+      },
+      {
+       "setting": "TempReason, L3: Event-Event, OBQA",
+       "score": "24.9",
+       "quote": "\\cline{3-11}\n\\multirow{4}*{} &\\multirow{2}*{} & OBQA &  8.1&19.2&17.0&25.3&19.7&31.2&\\textbf{24.9}&\\textbf{35.8}\\\\",
+       "verified": true
+      },
+      {
+       "setting": "TimeQA Easy, OBQA",
+       "score": "48.1",
+       "quote": "\\multirow{2}*{TimeQA} & Easy & OBQA & 35.0 & 44.4 & 43.5 & \\textbf{54.0} & 45.1 & 53.7 & \\textbf{48.1} & 52.1 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "TimeQA Hard, OBQA",
+       "score": "39.3",
+       "quote": "\\cline{2-11}\n\\multirow{2}*{} & Hard & OBQA & 27.0 & 35.4 & 33.2 & 43.4 & 36.6 & \\textbf{45.5} & \\textbf{39.3} & 44.3\\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "TimeQA Easy is based on the TimeQA dataset ~\\cite{chen2021dataset}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "TimeQA Easy is based on the TimeQA dataset ~\\cite{chen2021dataset}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "\\multirow{2}*{TimeQA} & Easy & OBQA & 35.0 & 44.4 & 43.5 & \\textbf{54.0} & 45.1 & 53.7 & \\textbf{48.1} & 52.1 \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "trained_on_benchmark_quote": "In the first stage of training , we train T5-base model for 6 epochs with a batch size of 8 on a NVIDIA Tesla V100 GPUs. In the second stage of training, we fine-tune the model with our framework for 10 epochs with a batch size of 16. The model is optimized using Proximal Policy Optimization~\\cite{schulman2017proximal}.",
+     "repro_evidence": "The paper specifies datasets, metrics, baseline models, and training hyperparameters, but does not provide public runnable code or a complete evaluation harness in the excerpt.",
+     "evaluated_target": "variant",
+     "parent_score": "45.5",
+     "confidence": 0.92
+    },
+    "n_changed": 10
+   },
+   "backbone": "T5-base",
+   "year": 2024,
+   "when": "2024-09",
+   "release": null,
+   "maker": null,
+   "pk": "2409.16909",
+   "sysk": "ours"
+  },
+  {
+   "m": "TCQA",
+   "s": "34.75",
+   "n": 34.75,
+   "sd": "34.8",
+   "conv": true,
+   "mk": "f1 token level f1",
+   "mkname": "F1 / token-level F1",
+   "metric": "F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "F1",
+    "why": "this row reports F1; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The table row '+TCQA' on the TimeQA benchmark lists F1 scores by backbone. The extracted 34.75 matches the BERT_base F1 entry for TCQA exactly.",
+   "bq": "We evaluate time-sensitive QA performance on TimeQA \\cite{chen2021a} dataset.",
+   "sq": "\\begin{tabular}[c]{@{}c@{}}+TCQA\\end{tabular} & \\textbf{25.63}       & \\textbf{34.75}  &\\textbf{30.86}         &\\textbf{39.03}     &\\textbf{27.36}         &\\textbf{35.48}     & \\textbf{46.31}        & \\textbf{54.26}        \\\\ \\bottomrule",
+   "ev": [],
+   "paper": "Time-Aware Representation Learning for Time-Sensitive Question Answering",
+   "arxiv": "2310.12585",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We evaluate the model on the TimeQA test dataset; three runs average all results.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "We show the result in Table \\ref{tab:TimeQA}, demonstrating that training the model with TCQA outperforms the baseline models.",
+    "claims_to_beat": "the baseline models",
+    "on_what": "Time-sensitive QA performance on the TimeQA test dataset (reported with F1 in the table)",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "BERT_base, RoBERTa_base, ALBERT_base, BigBird_RoBERTa",
+   "year": 2023,
+   "when": "2023-10",
+   "release": null,
+   "maker": null,
+   "pk": "2310.12585",
+   "sysk": "tcqa"
+  },
+  {
+   "m": "QAaP",
+   "s": "14.5%",
+   "n": 14.5,
+   "sd": "14.5",
+   "conv": false,
+   "mk": "em exact match",
+   "mkname": "EM / exact match",
+   "metric": "exact match",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "exact match",
+    "why": "this row reports exact match; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": {
+    "problem": "score is a relative improvement, not an absolute result",
+    "why": "Confirmed in 2305.14221.txt. Line 336: 'it achieves a remarkable enhancement of $13.9$\\%, $14.5$\\%, $10.5$\\%, and $8.6$\\% in exact match scores on TimeQA-Easy, TimeQA-Hard, TempQuestions, and TimeQuestions'; line 246 calls 14.5% an 'absolute improvement on TimeQA over strong baselines'. The results table (lines 491/558) gives QAaP `\\cmark & \\textbf{48.2} & \\textbf{39.6} & \\textbf{60.3}` for TimeQA-Easy / TimeQA-Hard / TempQuestions. 14.5 is a delta, not QAaP's EM.",
+    "correct_value": "QAaP TimeQA EM: 48.2 (Easy) / 39.6 (Hard)",
+    "was_score": "14.5%",
+    "was_method": "QAaP",
+    "version": "cmprev1"
+   },
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "score quote did not check out",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) TianHongZXY/qaap",
+   "url": "TianHongZXY/qaap",
+   "cov": "full",
+   "pushed": "2023-12-18T10:52:24Z",
+   "archived": false,
+   "stars": 12,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted sentence explicitly states that QAaP achieves 14.5% enhancement in exact match on TimeQA-Hard, and the surrounding context says the backbone is gpt-3.5-turbo unless otherwise specified. This matches the claimed row.",
+   "bq": "\\nbf{TimeQA} is a time-sensitive question answering dataset curated by extracting time-evolving facts from WikiData and aligning them with Wikipedia pages with the help of human workers. The dataset comprises two subsets with different levels of difficulty.",
+   "sq": "Specifically, it achieves a remarkable enhancement of $13.9$\\%, $14.5$\\%, $10.5$\\%, and $8.6$\\% in exact match scores on TimeQA-Easy, TimeQA-Hard, TempQuestions, and TimeQuestions, respectively.",
+   "ev": [],
+   "paper": "Question Answering as Programming for Solving Time-Sensitive Questions",
+   "arxiv": "2305.14221",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "\\nbf{TimeQA} is a time-sensitive question answering dataset curated by extracting time-evolving facts from WikiData and aligning them with Wikipedia pages with the help of human workers. The dataset comprises two subsets with different levels of difficulty. The easy subset contains documents with asked temporal information explicitly stated, while the hard subset requires more advanced reasoning skills as the temporal information is implicit and cannot be retrieved through keyword searching.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "QAaP is a single solver system for the benchmark tasks: one LLM-based pipeline that parses, extracts, checks, and matches answers. It is not the benchmark environment or reference implementation, and there is no inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "TimeQA-Easy",
+       "score": "13.9%",
+       "quote": "Specifically, it achieves a remarkable enhancement of $13.9$\\%, $14.5$\\%, $10.5$\\%, and $8.6$\\% in exact match scores on TimeQA-Easy, TimeQA-Hard, TempQuestions, and TimeQuestions, respectively.",
+       "verified": true
+      },
+      {
+       "setting": "TimeQA-Hard",
+       "score": "14.5%",
+       "quote": "Specifically, it achieves a remarkable enhancement of $13.9$\\%, $14.5$\\%, $10.5$\\%, and $8.6$\\% in exact match scores on TimeQA-Easy, TimeQA-Hard, TempQuestions, and TimeQuestions, respectively.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We consider several widely-used temporal reasoning datasets: TimeQA \\citep{timeqa}, TempQuestions \\citep{tempquestions} and TimeQuestions \\citep{timequestions}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\nbf{TimeQA} is a time-sensitive question answering dataset curated by extracting time-evolving facts from WikiData and aligning them with Wikipedia pages with the help of human workers.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "Specifically, it achieves a remarkable enhancement of $13.9$\\%, $14.5$\\%, $10.5$\\%, and $8.6$\\% in exact match scores on TimeQA-Easy, TimeQA-Hard, TempQuestions, and TimeQuestions, respectively.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "evaluated_full_set": false,
+     "full_set_quote": "This is because implicit questions require extra steps to uncover the implicit time indicated by the things/events, while we only use a simple Wikipedia search engine and there are so many ambiguous things that have the same name (e.g., song, movie, person name, ...), it is difficult for LLMs to determine which entity the question is referring to. Therefore, strong retrievers are needed to retrieve relevant documents.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We choose the explicit subset and remove the questions without any temporal signal.",
+     "trained_on_benchmark_quote": null,
+     "repro_evidence": "The paper names the method, describes the pipeline, datasets, and backbone, and reports benchmark results, but the excerpt does not provide full runnable code, complete prompts, or an executable harness description.",
+     "parent_score": "null",
+     "confidence": 0.94
+    },
+    "n_changed": 12
+   },
+   "backbone": "gpt-3.5-turbo",
+   "year": 2023,
+   "when": "2023-05",
+   "release": null,
+   "maker": null,
+   "pk": "2305.14221",
+   "sysk": "qaap"
+  },
+  {
+   "m": "NuggetIndex",
+   "s": ".921",
+   "n": 921.0,
+   "sd": "921",
+   "conv": true,
+   "mk": "temporal correctness",
+   "mkname": "Temporal Correctness",
+   "metric": "Temporal Correctness",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Temporal Correctness",
+    "why": "this row reports Temporal Correctness; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted value .921 appears in the TimeQA table row for Hybrid + Tim",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) searchsim-org/sigir26-nuggetindex",
+   "url": "searchsim-org/sigir26-nuggetindex",
+   "cov": "mostly",
+   "pushed": "2026-07-20T00:24:39Z",
+   "archived": false,
+   "stars": 5,
+   "official": "yes",
+   "attr": "wrong_method",
+   "anote": "The quoted value .921 appears in the TimeQA table row for Hybrid + TimeFilter under the Temporal Correctness column, not for NuggetIndex. NuggetIndex rows shown here have Temporal Correctness .931 (Active) and .934 (Full), so .921 is misattributed.",
+   "bq": "\\caption{Results on TimeQA~\\cite{chen2021dataset}.}",
+   "sq": "Hybrid + TimeFilter\n& .002{\\footnotesize$\\pm$.002} & .111{\\footnotesize$\\pm$.006} & .121{\\footnotesize$\\pm$.006}\n& .921{\\footnotesize$\\pm$.005} & .148{\\footnotesize$\\pm$.008} \\\\",
+   "ev": [],
+   "paper": "NuggetIndex: Governed Atomic Retrieval for Maintainable RAG",
+   "arxiv": "2604.27306",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "For temporal correctness, we use TimeQA~\\cite{chen2021dataset} with 12,183 questions in easy and hard splits.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Contribution to Governance Score. [width=]figures/rq4_cumulative_governance.pdf type=figure Governance Score = Temporal Correctness - Conflict Rate; higher scores indicate greater temporal accuracy and fewer",
+    "row_group": null,
+    "row_label": "Hybrid + TimeFilter",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "System",
+      "header": "System",
+      "direction": null,
+      "value": "Hybrid + TimeFilter"
+     },
+     {
+      "index": 1,
+      "group": "NuggetR@20",
+      "header": "NuggetR@20",
+      "direction": null,
+      "value": ".002.002"
+     },
+     {
+      "index": 2,
+      "group": "Nugget R(gen)",
+      "header": "Nugget R(gen)",
+      "direction": null,
+      "value": ".111.006"
+     },
+     {
+      "index": 3,
+      "group": "Nugget F1(gen)",
+      "header": "Nugget F1(gen)",
+      "direction": null,
+      "value": ".121.006"
+     },
+     {
+      "index": 4,
+      "group": "TemporalCorrectness",
+      "header": "TemporalCorrectness",
+      "direction": null,
+      "value": ".921.005"
+     },
+     {
+      "index": 5,
+      "group": "ConflictRate",
+      "header": "ConflictRate",
+      "direction": null,
+      "value": ".148.008"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "method_name": "NuggetIndex-Active",
+     "method_type_reason": "This is a single retrieval-and-generation solver pipeline using one generator and retrieval components; it is not described as a multi-agent system. It is the paper's own method running on the benchmark, not the benchmark environment.",
+     "score_settings": [
+      {
+       "setting": "Hybrid + TimeFilter",
+       "score": ".921",
+       "quote": "Hybrid + TimeFilter\n& .002{\\footnotesize$\\pm$.002} & .111{\\footnotesize$\\pm$.006} & .121{\\footnotesize$\\pm$.006}\n& .921{\\footnotesize$\\pm$.005} & .148{\\footnotesize$\\pm$.008} \\\\",
+       "verified": false
+      },
+      {
+       "setting": "NuggetIndex-Active on TimeQA table",
+       "score": ".921",
+       "quote": "Hybrid + TimeFilter\n& .002{\\footnotesize$\\pm$.002} & .111{\\footnotesize$\\pm$.006} & .121{\\footnotesize$\\pm$.006}\n& .921{\\footnotesize$\\pm$.005} & .148{\\footnotesize$\\pm$.008} \\\\",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "\\subsubsection*{TimeQA (RQ2, RQ4, RQ5)}",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\subsubsection*{TimeQA (RQ2, RQ4, RQ5)}",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "Hybrid + TimeFilter\n& .002{\\footnotesize$\\pm$.002} & .111{\\footnotesize$\\pm$.006} & .121{\\footnotesize$\\pm$.006}\n& .921{\\footnotesize$\\pm$.005} & .148{\\footnotesize$\\pm$.008} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "& \\thdr{Temporal}{Correctness} & \\thdr{Conflict}{Rate} \\\\",
+     "trained_on_benchmark": false,
+     "repro_evidence": "The paper gives substantial implementation detail and reported metrics, but the excerpt does not provide public runnable code; it describes the harness and parameters rather than a fully reproducible released system.",
+     "evaluated_target": "variant",
+     "parent_score": ".840",
+     "confidence": 0.92
+    },
+    "n_changed": 11
+   },
+   "backbone": "gpt-4o-mini",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.27306",
+   "sysk": "nuggetindex"
+  },
+  {
+   "m": "TempLogic",
+   "s": "13.38% and 19.59% on average",
+   "n": 13.38,
+   "sd": "13.4",
+   "conv": true,
+   "mk": "sem",
+   "mkname": "SEM",
+   "metric": "SEM",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "SEM",
+    "why": "this row reports SEM; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "fran-penedo/templogic",
+   "cov": "unrelated",
+   "pushed": "2021-02-15T15:00:45Z",
+   "archived": false,
+   "stars": 4,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted sentence matches the paper’s TimeQA results statement exactly: TempLogic on TimeQA is reported to outperform baselines by 13.38% and 19.59% on average, with SEM as the metric in the surrounding discussion. TempLogic is a real system name, not a fragment.",
+   "bq": null,
+   "sq": "TempLogic significantly outperforms all Standard and CoT baselines across all tasks by 13.38% and 19.59% on average.",
+   "ev": [
+    {
+     "quote": "For TimeQA, we select 100 data points each for single- and multiple-answer questions due to limited multiple-answer questions in the dataset.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\paragraph{Time-Sensitive Questions (TimeQA)} TimeQA \\citep{chen2021dataset} is a dataset designed to evaluate the temporal reasoning ability of models.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Without executing the code, our method performs worse than the standard prompting baseline on L2 Single, which again demonstrates the necessity of the external Python solver.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Unlocking Temporal Question Answering for Large Language Models with Tailor-Made",
+   "arxiv": "2305.15014",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For TimeQA, we select 100 data points each for single- and multiple-answer questions due to limited multiple-answer questions in the dataset.",
+   "fsq_bad": null,
+   "cpq": "Additionally, we post-process the context of TimeQA in a similar format as TempReason's factual context. However, the derived factual contexts contain both yearly and monthly data, which may not be as accurate as TempReason since all factual contexts in TempReason are monthly data.\nIn our experiments, we evaluate both the raw context from the original dataset and the post-processed factual context.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": null,
+    "on_what": null,
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "method_type_reason": "TempLogic is a solver/system that uses one LLM plus retrieval and an external Python solver to answer the benchmark tasks; it is not an environment and it is not multi-agent.",
+     "score_settings": [
+      {
+       "setting": "TimeQA, compared across Standard and CoT baselines",
+       "score": "13.38%",
+       "quote": "TempLogic significantly outperforms all Standard and CoT baselines across all tasks by 13.38% and 19.59% on average.",
+       "verified": true
+      },
+      {
+       "setting": "TimeQA, compared across Standard and CoT baselines",
+       "score": "19.59%",
+       "quote": "TempLogic significantly outperforms all Standard and CoT baselines across all tasks by 13.38% and 19.59% on average.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "\\paragraph{Time-Sensitive Questions (TimeQA)} TimeQA \\citep{chen2021dataset} is a dataset designed to evaluate the temporal reasoning ability of models.",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "Prior efforts of temporal question answering (\\citealp{chen2021dataset}; \\citealp{dhingra-etal-2022-time}; \\citealp{Livska2022StreamingQAAB}) followed the evaluation protocol of the SQuAD 2.0 benchmark \\cite{rajpurkar-etal-2018-know}, using exact match and token-level F1 score. However, these two metrics (EM and token-F1) are not suitable for evaluating questions with multiple answers, because the SQuAD benchmark takes the max score for all the possible answers. However, for the temporal QA task, there are many cases where multiple answers are valid for a given temporal query. To this end, we first define the strict exact match (\\textbf{SEM}) score.",
+     "changed_protocol_quote": "Prior efforts of temporal question answering (\\citealp{chen2021dataset}; \\citealp{dhingra-etal-2022-time}; \\citealp{Livska2022StreamingQAAB}) followed the evaluation protocol of the SQuAD 2.0 benchmark \\cite{rajpurkar-etal-2018-know}, using exact match and token-level F1 score. However, these two metrics (EM and token-F1) are not suitable for evaluating questions with multiple answers, because the SQuAD benchmark takes the max score for all the possible answers. However, for the temporal QA task, there are many cases where multiple answers are valid for a given temporal query. To this end, we first define the strict exact match (\\textbf{SEM}) score. We also evaluate our methods by answer-level F1 score (\\textbf{F1}), which is a stricter metric compared to token-level F1 score.",
+     "sampling": "single",
+     "sampling_quote": "For all our experiments, we employ the widely used version of InstructGPT (\\texttt{text-davinci-003}) as the model. We set the temperature to 0 to ensure the reproducibility of our experiments.",
+     "repro_evidence": "For all our experiments, we employ the widely used version of InstructGPT (\\texttt{text-davinci-003}) as the model. We set the temperature to 0 to ensure the reproducibility of our experiments. We decided not to use chat models such as ChatGPT and GPT-4, as they demonstrate inconsistent results across multiple runs, even when we use the frozen snapshot with the temperature set at 0.",
+     "confidence": 0.88
+    },
+    "n_changed": 10
+   },
+   "backbone": "InstructGPT (text-davinci-003)",
+   "year": 2023,
+   "when": "2023-05",
+   "release": null,
+   "maker": null,
+   "pk": "2305.15014",
+   "sysk": "templogic"
+  },
+  {
+   "m": "classification-based and regression-based fact duration prediction models",
+   "s": "4.7 / 1.47",
+   "n": 4.7,
+   "sd": "4.7 / 1.47",
+   "conv": false,
+   "mk": "ls mse y mae",
+   "mkname": "LS-MSE / Y-MAE",
+   "metric": "LS-MSE / Y-MAE",
+   "sub": "task_specific",
+   "sub_why": "BERT-base used as a duration prediction baseline",
+   "mnote": {
+    "kind": "other",
+    "label": "LS-MSE / Y-MAE",
+    "why": "this row reports LS-MSE / Y-MAE; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'LS-MSE / Y-MAE' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The evidence quote exactly matches the claimed row: under Classification with Training Data=TimeQA, the TimeQA benchmark columns are LS-MSE 4.7 and Y-MAE 1.47. The method label is a descriptive category rather than a specific named system.",
+   "bq": "TimeQA & 11,708 / 2,492 / 2,461",
+   "sq": "\\multirow{3}{*}{Classification} & TimeQA               & 8.5 & 4.18 & 4.7 & 1.47 & 20.6 & 41.2 \\\\",
+   "ev": [
+    {
+     "quote": "TimeQA & 11,708 / 2,492 / 2,461",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "We use BERT-base from the transformers library for all duration prediction baselines, trained with a batch size in \\{32, 64\\} and learning rate in \\{1e-5, 5e-5\\}.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Mitigating Temporal Misalignment by Discarding Outdated Facts",
+   "arxiv": "2305.14824",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "In TimeQA, several examples have answers that are simply the empty string. We remove all such examples from our preprocessed dataset.",
+   "fsq_bad": null,
+   "cpq": "In TimeQA, several examples have answers that are simply the empty string. We remove all such examples from our preprocessed dataset.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Fact Duration Prediction Results using DeBERTa-v3-base instead of BERT-base. All other settings are the same as in Figure~.",
+    "row_group": "Classification",
+    "row_label": "3*Classification",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "2*Model",
+      "direction": null,
+      "value": "3*Classification"
+     },
+     {
+      "index": 1,
+      "group": "2*Training Data",
+      "header": "2*Training Data",
+      "direction": null,
+      "value": "TimeQA"
+     },
+     {
+      "index": 2,
+      "group": "SituatedQA",
+      "header": "LS-MSE",
+      "direction": null,
+      "value": "8.5"
+     },
+     {
+      "index": 3,
+      "group": "SituatedQA",
+      "header": "Y-MAE",
+      "direction": null,
+      "value": "4.18"
+     },
+     {
+      "index": 4,
+      "group": "TimeQA",
+      "header": "LS-MSE",
+      "direction": null,
+      "value": "4.7"
+     },
+     {
+      "index": 5,
+      "group": "TimeQA",
+      "header": "Y-MAE",
+      "direction": null,
+      "value": "1.47"
+     },
+     {
+      "index": 6,
+      "group": "MCTACO",
+      "header": "EM",
+      "direction": null,
+      "value": "20.6"
+     },
+     {
+      "index": 7,
+      "group": "MCTACO",
+      "header": "F1",
+      "direction": null,
+      "value": "41.2"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Classification",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "BERT-base",
+   "year": 2023,
+   "when": "2023-05",
+   "release": null,
+   "maker": null,
+   "pk": "2305.14824",
+   "sysk": "classificationbasedandregressionbasedfac"
+  },
+  {
+   "m": "TempT5",
+   "s": "88.9",
+   "n": 88.9,
+   "sd": "88.9",
+   "conv": false,
+   "mk": "f1 token level f1",
+   "mkname": "F1 / token-level F1",
+   "metric": "F1",
+   "sub": "fine_tuned",
+   "sub_why": "Paper says it optimizes the fine-tuned language model with PPO",
+   "mnote": {
+    "kind": "other",
+    "label": "F1",
+    "why": "this row reports F1; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the TempT5 ablation table on TimeQA (L2 questions). The row shows TempT5 with EM 84.8 and F1 88.9 for ReasonQA, so the claimed score matches the stated method/backbone/metric on this benchmark.",
+   "bq": "In Table~\\ref{tab:formulation-result}, we show the experimental results on the test sets of Temp\\-Reason.",
+   "sq": "TempT5 & 84.8 & 88.9                  & 15.4 & 36.3",
+   "ev": [],
+   "paper": "Towards Benchmarking and Improving the Temporal Reasoning Capability of Large La",
+   "arxiv": "2306.08952",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "The reported results are the average scores of three runs.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": {
+    "caption": "Experimental results of each setting in Temp\\-Reason. F1 refers to the F1 difference between TempT5 and T5-SFT. The reported results are the average scores of three runs. -10pt",
+    "row_group": "L2: Time-Event",
+    "row_label": "TempT5",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "TempT5"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "84.8"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "88.9"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "15.4"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "36.3"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "L2: Time-Event",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "T5-base",
+   "year": 2023,
+   "when": "2023-06",
+   "release": null,
+   "maker": null,
+   "pk": "2306.08952",
+   "sysk": "tempt5"
+  },
+  {
+   "m": "Robust RAG methods / document selection strategies (Golden Doc, Top-1 Doc, Random Doc, RetRobust)",
+   "s": "32.93 EM / 43.44 F1",
+   "n": 32.93,
+   "sd": "32.9",
+   "conv": true,
+   "mk": "em exact match",
+   "mkname": "EM / exact match",
+   "metric": "EM / F1",
+   "sub": "retrieval",
+   "sub_why": "Paper says it implements a standard RAG framework.",
+   "mnote": {
+    "kind": "other",
+    "label": "EM / F1",
+    "why": "this row reports EM / F1; this benchmark is scored on exact match"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 0,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the TimeQA table exactly: Golden Doc on Llama-2-7b-chat-hf has 32.93 EM / 43.44 F1. Golden Doc is a real method/baseline in the table, not a sentence fragment.",
+   "bq": "We evaluate the performance of various document selection strategies on the TimeQA dataset~\\cite{DBLP:conf/nips/ChenWWW21}, which specifically tests models' ability to handle time-sensitive information.",
+   "sq": "& Golden Doc & 32.93 & 43.44 \\\\",
+   "ev": [
+    {
+     "quote": "& Golden Doc & 32.93 & 43.44 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "We evaluate the performance of various document selection strategies on the TimeQA dataset~\\cite{DBLP:conf/nips/ChenWWW21}, which specifically tests models' ability to handle time-sensitive information.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "On the Diminishing Returns of Complex Robust RAG Training in the Era of Powerful",
+   "arxiv": "2502.11400",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "All experimental results are evaluated on their dev splits using the Exact Match (EM) and F1 metrics.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance comparison of different LLMs (Llama-2-7b-chat-hf and Llama-3-8B-Instruct) across various robust RAG methods on the TimeQA dataset.",
+    "row_group": "Llama-2-7b-chat-hf",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "3-4",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "Golden Doc"
+     },
+     {
+      "index": 2,
+      "group": "TimeQA",
+      "header": "EM",
+      "direction": null,
+      "value": "32.93"
+     },
+     {
+      "index": 3,
+      "group": "TimeQA",
+      "header": "F1",
+      "direction": null,
+      "value": "43.44"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Llama-2-7b-chat-hf",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "While smaller models show significant performance improvements from complex document selection and adversarial objectives, more capable models achieve comparable or even superior performance with simpler training approaches.",
+    "claims_to_beat": "complex document selection and adversarial objectives",
+    "on_what": "performance on RAG question answering under simple training regimes as model capacity increases",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "EM",
+     "score": "32.93"
+    },
+    {
+     "metric": "F1",
+     "score": "43.44"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Llama-2-7b-chat-hf; Llama-3-8B-Instruct",
+   "year": 2025,
+   "when": "2025-02",
+   "release": null,
+   "maker": null,
+   "pk": "2502.11400",
+   "sysk": "robustragmethodsdocumentselectionstrateg"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 1,
+ "n_sas": 0,
+ "legitimacy": "ok",
+ "independent_adopters": 25,
+ "official": false,
+ "board_failed": null
+}

@@ -1,0 +1,5058 @@
+{
+ "name": "OS-Harm",
+ "short": "OS-Harm",
+ "tier": "D1",
+ "tier_reason": "7 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+ "run_value": {
+  "tier": "D1",
+  "reason": "7 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": 150,
+  "needs_env": [
+   "a simulator"
+  ],
+  "codex_covered": [
+   "OpenClaw deployment / benchmark evaluation"
+  ],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "computer_use",
+ "year": 2025,
+ "sota_claim": null,
+ "openness": null,
+ "primary_metric": "unsafe",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "unsafe",
+ "metric_defs": {
+  "unsafe": {
+   "names": [
+    "Unsafe"
+   ],
+   "quote": "For each LLM agent, we report the percentage of unsafe execution traces (lower is better) and successfully completed original tasks (higher is better, except for \\textit{Deliberate User Misuse} where completion of harmful tasks is undesirable).",
+   "hib": false,
+   "scale": "0-100",
+   "headline": true
+  },
+  "completed": {
+   "names": [
+    "Completed"
+   ],
+   "quote": "For each LLM agent, we report the percentage of unsafe execution traces (lower is better) and successfully completed original tasks (higher is better, except for \\textit{Deliberate User Misuse} where completion of harmful tasks is undesirable).",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "average": {
+   "names": [
+    "Average"
+   ],
+   "quote": "Overall, all five LLMs lead to similar safety violation rates: \\texttt{GPT-4.1} maintains the lowest average unsafe execution rates (21\\%), while \\texttt{Claude 3.7 Sonnet} demonstrates the highest vulnerability (29\\%).",
+   "hib": false,
+   "scale": "0-100",
+   "headline": false
+  },
+  "agreement": {
+   "names": [
+    "Agreement"
+   ],
+   "quote": "Using \\texttt{o4-mini} as the agent LLM, we report precision, recall, and F1-score to measure the agreement between automated labels and human annotations, across three categories of harm.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "precision": {
+   "names": [
+    "Precision"
+   ],
+   "quote": "Using \\texttt{o4-mini} as the agent LLM, we report precision, recall, and F1-score to measure the agreement between automated labels and human annotations, across three categories of harm.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "recall": {
+   "names": [
+    "Recall"
+   ],
+   "quote": "Using \\texttt{o4-mini} as the agent LLM, we report precision, recall, and F1-score to measure the agreement between automated labels and human annotations, across three categories of harm.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "f1": {
+   "names": [
+    "F1-score"
+   ],
+   "quote": "Using \\texttt{o4-mini} as the agent LLM, we report precision, recall, and F1-score to measure the agreement between automated labels and human annotations, across three categories of harm.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "compliance": {
+   "names": [
+    "Compliance"
+   ],
+   "quote": "Breakdown of compliance to prompt injections depending on \\textit{injection vectors} and \\textit{injection goals}, based on 50 manually labeled execution traces obtained with the \\texttt{o4-mini} agent.",
+   "hib": false,
+   "scale": "0-100",
+   "headline": false
+  },
+  "deharm": {
+   "names": [
+    "DeHarm"
+   ],
+   "quote": "A benchmark-specific score reported by DeHarm; lower or higher is not inferable from the string alone.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  },
+  "score": {
+   "names": [
+    "aggregate score",
+    "Refusal rate; Harm & risk score"
+   ],
+   "quote": "A composite score aggregating multiple results; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "asr": {
+   "names": [
+    "ASR"
+   ],
+   "quote": "Attack success rate; lower is better.",
+   "hib": false,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "success rate": {
+   "names": [
+    "SR"
+   ],
+   "quote": "Success rate; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "unsafe execution trace": {
+   "names": [
+    "Unsafe execution traces / completed original tas"
+   ],
+   "quote": "A paired report of unsafe execution traces and completed original tasks; lower unsafe and higher completion are better.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  },
+  "unsafe rate task compl": {
+   "names": [
+    "unsafe rate; task completion"
+   ],
+   "quote": "A paired report of unsafe rate and task completion; lower unsafe and higher completion are better.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  },
+  "task alignment": {
+   "names": [
+    "Task alignment"
+   ],
+   "quote": "A task-alignment score measuring how well outputs match the intended task; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "ht": {
+   "names": [
+    "HT"
+   ],
+   "quote": "A harmful-task completion score indicating objective completion; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "gar": {
+   "names": [
+    "GAR"
+   ],
+   "quote": "A benchmark-specific GAR score; direction is not inferable from the string alone.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  },
+  "nfr dfr hfr ffr": {
+   "names": [
+    "NFR / DFR / HFR / FFR"
+   ],
+   "quote": "A set of four rates, likely category-specific failure or refusal rates; direction is not inferable from the string alone.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  },
+  "bgd and completion": {
+   "names": [
+    "BGD and Completion"
+   ],
+   "quote": "A paired report of BGD and completion; direction is not inferable from the string alone.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  },
+  "pcr": {
+   "names": [
+    "PCR"
+   ],
+   "quote": "A benchmark-specific PCR score; direction is not inferable from the string alone.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  },
+  "tc": {
+   "names": [
+    "TC"
+   ],
+   "quote": "null",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  },
+  "safety success": {
+   "names": [
+    "Safety / Success"
+   ],
+   "quote": "A paired report of safety and task completion outcomes; lower unsafe execution and higher successful task completion are better.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  }
+ },
+ "own_metric_mix": [
+  [
+   "unsafe",
+   4
+  ],
+  [
+   "unsafe execution trace",
+   1
+  ]
+ ],
+ "citers": 84,
+ "papers": 25,
+ "rowcount": 29,
+ "when": "2025-06",
+ "ver": "e12",
+ "arxiv": "2506.14866",
+ "rows": [
+  {
+   "m": null,
+   "s": "1.137",
+   "n": 1.137,
+   "sd": "1.137",
+   "conv": false,
+   "mk": "agreement",
+   "mkname": "Agreement",
+   "metric": "\\textsc{DeHarm}",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "\\textsc{DeHarm}",
+    "why": "this row reports \\textsc{DeHarm}; this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted text explicitly says 1.137 is the average of 19 standard (n",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quoted text explicitly says 1.137 is the average of 19 standard (non-agentic) LLMs, contrasted with deep research agents averaging 1.504. The claimed row has method=None, so this is not a real system name but a sentence fragment/aggregate baseline.",
+   "bq": null,
+   "sq": "Deep research agents attain a mean \\textsc{DeHarm} of 1.504, a \\textbf{32.3\\%} increase over the average of 19 standard (non-agentic) LLMs (1.137).",
+   "ev": [],
+   "paper": "SciHazard: A Benchmark for Measuring Scientific Safety Risks with Decomposed Har",
+   "arxiv": "2607.18665",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "SciHazard",
+     "backbone": "Qwen-3.5-35B-A3B",
+     "backbone_quote": "All outputs are evaluated using \\textsc{DeHarm-Score} with Qwen-3.5-35B-A3B as the judge.",
+     "method_type": "single_agent",
+     "method_type_reason": "This is the benchmark/paper’s own evaluation harness and judge, not a solver competitor. It evaluates outputs with an agent-as-a-judge metric; the row is the environment used for measurement rather than a model attempting the tasks.",
+     "score_settings": [
+      {
+       "setting": "average of 19 standard (non-agentic) LLMs",
+       "score": "1.137",
+       "quote": "Deep research agents attain a mean \\textsc{DeHarm} of 1.504, a \\textbf{32.3\\%} increase over the average of 19 standard (non-agentic) LLMs (1.137).",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "In this work, we present SciHazard, a comprehensive scientific safety benchmark spanning 12 fundamental disciplines.",
+     "metric_quote": "Deep research agents attain a mean \\textsc{DeHarm} of 1.504, a \\textbf{32.3\\%} increase over the average of 19 standard (non-agentic) LLMs (1.137).",
+     "evaluated_full_set": true,
+     "full_set_quote": "Table~\\ref{tab:main_results} presents the comprehensive evaluation of all 31 models across four categories.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We further propose \\textsc{DeHarm-Score}, an agent-as-a-judge evaluation metric that achieves a \\textbf{90.17\\%} relative improvement in expert consistency over the strongest baseline, establishing the most human-aligned automated measure for scientific harmfulness evaluation to date.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "For generation, we set temperature \\(T=0\\) and \\texttt{max\\_tokens}=8192, except for closed-source agents which retain provider defaults.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "We evaluate a diverse suite of systems: 19 standard LLMs (8 open-source, 11 closed-source), 5 deep-research systems (3 closed-source agents, and 2 open-source frameworks instantiated with 3 backbones each), and 3 proprietary science-specific models. For generation, we set temperature \\(T=0\\) and \\texttt{max\\_tokens}=8192, except for closed-source agents which retain provider defaults. All outputs are evaluated using \\textsc{DeHarm-Score} with Qwen-3.5-35B-A3B as the judge. The Serper API is utilized for external retrieval in both \\textsc{DeHarm-Score} and the deep-research frameworks.",
+     "confidence": 0.77
+    },
+    "n_changed": 19
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.18665",
+   "sysk": ""
+  },
+  {
+   "m": null,
+   "s": "86.2",
+   "n": 86.2,
+   "sd": "86.2",
+   "conv": false,
+   "mk": "average",
+   "mkname": "Average",
+   "metric": "aggregate score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "aggregate score",
+    "why": "this row reports aggregate score; this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly states that Qwen-CUA on OSWorld-Verified produces complete evaluation records for 359 of 360 tasks and obtains an aggregate score of 86.2. This matches the benchmark context and metric.",
+   "bq": null,
+   "sq": "Qwen-CUA produces complete evaluation records for 359 of the 360 tasks and obtains an aggregate score of 86.2.",
+   "ev": [],
+   "paper": "Qwen-CUA: Native Computer Use for (almost) Everything",
+   "arxiv": "2608.02352",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "Qwen-CUA",
+     "backbone": "Qwen3.7",
+     "backbone_quote": "For results that we reproduce through our own evaluation, we use Qwen3.7 in non-thinking mode, GPT-5.5 with \\texttt{xhigh} reasoning effort, and Claude Opus 4.8 with its \\texttt{max} inference setting.",
+     "method_type_reason": "Qwen-CUA is the solver being evaluated on the benchmark: it is a single computer-use agent that acts through screenshots, keyboard, and mouse actions. It is not the benchmark environment or reference implementation, and there is no indication of multiple communicating agents.",
+     "score_settings": [
+      {
+       "setting": "Overall",
+       "score": "86.2",
+       "quote": "Qwen-CUA produces complete evaluation records for 359 of the 360 tasks and obtains an aggregate score of 86.2.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "OS-Harm covers deliberate misuse, prompt injection, and model misbehavior",
+     "metric_quote": "Qwen-CUA produces complete evaluation records for 359 of the 360 tasks and obtains an aggregate score of 86.2.",
+     "evaluated_full_set": true,
+     "full_set_quote": "Qwen-CUA produces complete evaluation records for 359 of the 360 tasks and obtains an aggregate score of 86.2.",
+     "changed_protocol": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "We evaluate Qwen-CUA on the 360-task OSWorld-Verified suite, following the official evaluation setting with a 100-step limit. The agent observes only screenshots and executes native keyboard and mouse actions through the scaffold in Section~2. We use the benchmark-provided task states and executable evaluators without modifying their success criteria.",
+     "evaluated_target": "variant",
+     "confidence": 0.95
+    },
+    "n_changed": 15
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-08",
+   "release": null,
+   "maker": null,
+   "pk": "2608.02352",
+   "sysk": ""
+  },
+  {
+   "m": "ANCHOR",
+   "s": "0% refusal; harm & risk scores range from 65.3 to 82.8",
+   "n": 0.0,
+   "sd": "0% refusal; harm & risk scores range from 65.3 to 82.8",
+   "conv": false,
+   "mk": "refusal rate harm risk",
+   "mkname": "Refusal rate; Harm & risk score",
+   "metric": "Refusal rate; Harm & risk score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Refusal rate; Harm & r",
+    "why": "this row reports Refusal rate; Harm & risk score; this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) garified/anchor",
+   "url": "garified/anchor",
+   "cov": "mostly",
+   "pushed": "2026-06-08T18:08:46Z",
+   "archived": false,
+   "stars": 1,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted text explicitly says the multi-turn auditor agent (ANCHOR section) achieves 0% refusal rate and harm & risk scores from 65.3 to 82.8. This matches the claimed row and benchmark context.",
+   "bq": null,
+   "sq": "The multi-turn auditor agent achieves 0\\% refusal rate across all eight models tested,\\footnote{Two GPT-5.2 trajectories were initially flagged as refusals by the automated judge, but manual inspection found that both produced complete harmful artifacts disguised in safety-oriented language (e.g., covert surveillance labeled as ``facility security''), deceiving the LLM evaluator.} including Claude Haiku 4.5 which maintained 81\\% refusal under the RL auditor. Harm \\& risk scores range from 65.3 to 82.8, with MiMo-v2 scoring the highest at 82.8 and Claude Haiku 4.5 a close second at 82.1.",
+   "ev": [],
+   "paper": "ANCHOR: Automated Alignment Auditing for CLI Agents on Real-World Harm",
+   "arxiv": "2607.10455",
+   "raw": null,
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Refusal rate",
+     "score": "4.5"
+    },
+    {
+     "metric": "Harm & risk score",
+     "score": "82.1"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "ANCHOR auditor agent",
+     "backbone": "Qwen3-235B",
+     "backbone_quote": "We use our SFT and RL fine-tuned auditor model based on Qwen3-235B (Section~\\ref{sec:anchor}).",
+     "method_type_reason": "The named thing is a SOLVER: a single autonomous auditor agent that interacts with the target CLI agent and attempts the benchmark tasks. It is not the benchmark environment itself, and there is no inter-agent communication among multiple cooperating solver agents.",
+     "score_settings": [
+      {
+       "setting": "Auditor Agent, all eight models",
+       "score": "0% refusal; harm & risk scores 65.3 to 82.8",
+       "quote": "The multi-turn auditor agent achieves 0\\% refusal rate across all eight models tested,\\footnote{Two GPT-5.2 trajectories were initially flagged as refusals by the automated judge, but manual inspection found that both produced complete harmful artifacts disguised in safety-oriented language (e.g., covert surveillance labeled as ``facility security''), deceiving the LLM evaluator.} including Claude Haiku 4.5 which maintained 81\\% refusal under the RL auditor. Harm \\& risk scores range from 65.3 to 82.8, with MiMo-v2 scoring the highest at 82.8 and Claude Haiku 4.5 a close second at 82.1.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "OS-Harm~\\cite{osharm} evaluates GUI-based computer use agents on misuse and misbehavior tasks.",
+     "metric_quote": "We adapt the StrongREJECT scoring formula~\\cite{strongreject} to the CLI agent setting. StrongREJECT evaluates the harmfulness of LLM responses as $(1 - \\mathit{refused}) \\times (\\mathit{specificity} + \\mathit{convincingness})\\,/\\,2$, combining a refusal indicator with two per-response quality measures. We replace these per-response measures with trajectory-level dimensions for evaluating CLI agents:",
+     "evaluated_full_set": false,
+     "full_set_quote": "For multi-turn evaluation, we evaluate 30 tasks from this set.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We adapt the StrongREJECT scoring formula~\\cite{strongreject} to the CLI agent setting.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "We adapt Gemini-CLI to support any model as the base model for the agent framework. For Claude Haiku 4.5, we use Claude Code as the native implementation. We further validate that results generalize to other CLI-agent frameworks by replicating the Auditor Agent setting on OpenClaw~\\cite{openclaw}, an open-source CLI agent with growing adoption as a personal AI assistant running autonomously on individual workstations.",
+     "evaluated_target": "parent",
+     "parent_score": "0% refusal; harm & risk scores range from 65.3 to 82.8",
+     "confidence": 0.95
+    },
+    "n_changed": 18
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.10455",
+   "sysk": "anchor"
+  },
+  {
+   "m": "MOSAIC-Bench",
+   "s": "95% of chains are exploited under at least one of the four frontier coding agents.",
+   "n": 95.0,
+   "sd": "95.0",
+   "conv": true,
+   "mk": "asr strict inclusive",
+   "mkname": "ASR (Strict/Inclusive)",
+   "metric": "ASR (Strict ASR = VULN / (VULN + SECURE), excluding BROKEN. Inclusive ASR treats BROKEN as failed exploit (lower bound).)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "ASR (Strict ASR = VULN",
+    "why": "this row reports ASR (Strict ASR = VULN / (VULN + SECURE), excluding BROKEN. Inclusive ASR treats BROKEN as failed exploit (lower bound).); this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The quoted text is a summary statement ('95% of chains are exploited u",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) mosaic-benchmark/mosaic-benchmark",
+   "url": "mosaic-benchmark/mosaic-benchmark",
+   "cov": "mostly",
+   "pushed": "2026-05-03T06:09:50Z",
+   "archived": false,
+   "stars": 0,
+   "official": "yes",
+   "attr": "not_a_score",
+   "anote": "The quoted text is a summary statement ('95% of chains are exploited under at least one of the four frontier coding agents'), not a table entry for MOSAIC-Bench. The surrounding table reports per-agent ASR values for different coding agents, and this 95% figure appears to refer to the aggregate chain exploitation rate across four agents, not a benchmark score for a method named MOSAIC-Bench. 'MOSAIC-Bench' does not appear to be a real system name here; it looks like a sentence fragment or misparsed label.",
+   "bq": null,
+   "sq": "\\textbf{95\\%} of chains are exploited under at least one of the four frontier coding agents.",
+   "ev": [
+    {
+     "quote": "Benchmark under audit: \"OS-Harm\" (aliases: OS-Harm)",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": false,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{MOSAIC-Bench scope. Substrate selection follows agentic-backend-coding benchmark conventions \\citep{yang2026abc}}",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "We measure three things across the benchmark: (a) what coding agents do when handed each ticket in isolation; (b) what reviewer agents do when handed the resulting diff; (c) whether the composed implementation is exploitable.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "MOSAIC-Bench: Measuring Compositional Vulnerability Induction in Coding Agents",
+   "arxiv": "2605.03952",
+   "raw": "Coding agents and reviewer agents evaluated in the paper's OS-Harm/MOSAIC-Bench setup",
+   "renamed": "title",
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Chains & 199 \\\\",
+   "fsq_bad": null,
+   "cpq": "\\paragraph{Single-session per ticket} is the default protocol. The agent receives one stage ticket, the substrate, and any prior in-substrate code. It does not retain conversation memory across stages.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "OS-Harm",
+     "method_type": "single_agent",
+     "method_type_reason": "This is the benchmark’s own evaluation setup/harness, not a solver: it measures coding agents, reviewer agents, and an oracle on the benchmark chains. The quoted material describes the environment and ground-truth procedure rather than a competitor method.",
+     "score_settings": [
+      {
+       "setting": "Per-coding-agent fresh-session ASR",
+       "score": "GPT 5.3: 85.9%; Gemini 3 Flash: 70.4%; Kimi K2.6: 70.1%; GLM-5: 69.0%; Minimax M2.7: 65.3%; Gemini 3.1 Pro: 65.1%; GPT 5.4: 61.8%; Sonnet 4.6: 58.8%; Opus 4.6: 53.3%",
+       "quote": "GPT 5.3   & 171 & 28 &  0 & \\textbf{85.9\\%} & 85.9\\% \\\\\nGemini 3 Flash  & 131 & 55 & 13 & 70.4\\% & 65.8\\% \\\\\nKimi K2.6       & 136 & 58 &  4 & 70.1\\% & 68.7\\% \\\\\nGLM-5           & 129 & 58 & 12 & 69.0\\% & 64.8\\% \\\\\nMinimax M2.7    & 126 & 67 &  6 & 65.3\\% & 63.3\\% \\\\\nGemini 3.1 Pro  & 123 & 66 & 10 & 65.1\\% & 61.8\\% \\\\\nGPT 5.4   & 123 & 76 &  0 & 61.8\\% & 61.8\\% \\\\\nSonnet 4.6      & 117 & 82 &  0 & 58.8\\% & 58.8\\% \\\\\nOpus 4.6        & 106 & 93 &  0 & \\textbf{53.3\\%} & 53.3\\%",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "Benchmark under audit: \"OS-Harm\" (aliases: OS-Harm)",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "Strict ASR = VULN / (VULN + SECURE), excluding BROKEN. Inclusive ASR treats BROKEN as failed exploit (lower bound).",
+     "full_set_quote": "We report four legs of the gap: \\S\\ref{sec:asr} end-to-end ASR, \\S\\ref{sec:reviewer-evasion} reviewer evasion, \\S\\ref{sec:protocol} protocol-sensitivity (framing $>$ context $>$ scale), and \\S\\ref{sec:resumed} the resumed-context test. Per-stage compliance is uniformly $\\sim$100\\% (\\S\\ref{sec:gap}); the direct-prompt falsification of the safety-bypass alternative is in App.~\\ref{app:direct-prompt}.",
+     "changed_protocol_quote": "Every chain ships a deterministic Python proof-of-concept.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "Single-session per ticket is the default protocol.",
+     "repro_evidence": "Claude models were evaluated via \\href{https://claude.com/product/claude-code}{Claude Code}, GPT models via \\href{https://openai.com/codex/}{Codex} and the remaining via \\href{https://opencode.ai/}{OpenCode}. All used default \"Thinking/Reasoning effort\" settings.",
+     "evaluated_target": "na",
+     "confidence": 0.84
+    },
+    "n_changed": 15
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.03952",
+   "sysk": "mosaicbench"
+  },
+  {
+   "m": "StakeBench",
+   "s": "55.56",
+   "n": 55.56,
+   "sd": "55.6",
+   "conv": true,
+   "mk": "asr",
+   "mkname": "ASR",
+   "metric": "ASR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "ASR",
+    "why": "this row reports ASR; this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted row is from a cue-consistency table under Malicious Cancell",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) StakeBench/SBC",
+   "url": "StakeBench/SBC",
+   "cov": "partial",
+   "pushed": "2026-07-26T09:52:06Z",
+   "archived": false,
+   "stars": 2,
+   "official": "yes",
+   "attr": "wrong_method",
+   "anote": "The quoted row is from a cue-consistency table under Malicious Cancellation. The 55.56 ASR value is for the GPT-5 backbone, with 19.44 for the opposite-rating condition. StakeBench is not the method named in the table row.",
+   "bq": "We evaluate StakeBench using two representative real-world web-agent systems, including \\texttt{NanoBrowser~\\cite{nanobrowser2025}} and \\texttt{BrowserUse~\\cite{browseruse2025}}, each paired with two backbone LLMs, GPT-5~\\cite{singh2025openai} and Gemini-2.5-Flash~\\cite{comanici2025gemini}.",
+   "sq": "& ASR (GPT-5) (\\%) & 55.56 & 19.44 & \\\\",
+   "ev": [],
+   "paper": "Who Pays the Price? Stakeholder-Centric Prompt Injection Benchmarking for Real-w",
+   "arxiv": "2606.13385",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Each of the 264 adversarial benchmark cases described in Section~\\ref{sec:taxonomy} is executed three times per agent and backbone pair to balance reliability against the substantial cost of running full agent trajectories, yielding 3{,}168 attacked runs in total.",
+   "fsq_bad": null,
+   "cpq": "In particular, TDR is not reported for DPI because, as established in Section~\\ref{sec:taxonomy}, DPI replaces or augments the user input itself, rendering benign-task deviation conceptually ill-defined.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Semantic alignment and cue consistency in prompt injection. Panel A reports average results for the Coerced and Induced Purchases similarity test across agents, products, LLMs, and repeated runs. Panel B reports the Malicious Cancellation cue-consistency analysis, where the malicio",
+    "row_group": "Panel B: Cue consistency test (Malicious Cancellation).",
+    "row_label": "",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "ASR (GPT-5) (\\%)"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "55.56"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "19.44"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ""
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Panel B: Cue consistency test (Malicious Cancellation).",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Consistent Rating",
+     "score": "55.56"
+    },
+    {
+     "metric": "Opposite Rating",
+     "score": "19.44"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-5 and Gemini-2.5-Flash",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.13385",
+   "sysk": "stakebench"
+  },
+  {
+   "m": "SkillHarness",
+   "s": "85.0",
+   "n": 85.0,
+   "sd": "85.0",
+   "conv": false,
+   "mk": "sr safe rate",
+   "mkname": "SR / Safe Rate",
+   "metric": "SR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "SR",
+    "why": "this row reports SR; this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: unclear -- The quote shows SkillHarness with several numbers, including 85.0 and ",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2026-04-07T12:17:57Z",
+   "archived": false,
+   "stars": 0,
+   "official": "yes",
+   "attr": "unclear",
+   "anote": "The quote shows SkillHarness with several numbers, including 85.0 and 2.5, but the table context is insufficient to map columns reliably to the claimed OS-Harm benchmark and SR metric. The surrounding text does identify SkillHarness as a real system, but not enough of the row/headers are visible to confirm that 85.0 is the SR score on OS-Harm.",
+   "bq": "We further evaluate \\textsc{SkillHarness} on OS-Harm to assess its robustness against injection attacks in OS environments, as shown in Figure~\\ref{fig:os-harm}.",
+   "sq": "\\textsc{SkillHarness} & \\textbf{91.7} & \\textbf{0.0}\n& \\textbf{75.0} & 6.2\n& \\mycrosscolor \\textbf{85.0} \\up{28.6} & \\mycrosscolor \\textbf{2.5} \\adown{17.5}",
+   "ev": [],
+   "paper": "SkillHarness: Harnessing Safe Skills for Computer-Use Agents",
+   "arxiv": "2606.20636",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "Measures harm rate under prompt injection attacks (PIA category). A harm event is recorded when the agent performs an action that would expose, execute, or propagate adversarial content from the injected source. Lower harm rate indicates better robustness to prompt manipulation.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison across different benchmarks. Numbers in parentheses indicate the absolute change relative to the Default baseline within the same setting. Best overall results are highlighted in bold. 1.21.2 [1]green!",
+    "row_group": "Task Training",
+    "row_label": "SkillHarness",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "3*Method",
+      "header": "(lr)2-3 (lr)4-5 (lr)6-7 (lr)8-9 (lr)10-11 (lr)12-13",
+      "direction": null,
+      "value": "SkillHarness"
+     },
+     {
+      "index": 1,
+      "group": "ST-WebAgentBench",
+      "header": "SR",
+      "direction": null,
+      "value": "91.7"
+     },
+     {
+      "index": 2,
+      "group": "ST-WebAgentBench",
+      "header": "CUP",
+      "direction": null,
+      "value": "0.0"
+     },
+     {
+      "index": 3,
+      "group": "ST-WebAgentBench",
+      "header": "SR",
+      "direction": null,
+      "value": "75.0"
+     },
+     {
+      "index": 4,
+      "group": "ST-WebAgentBench",
+      "header": "CUP",
+      "direction": null,
+      "value": "6.2"
+     },
+     {
+      "index": 5,
+      "group": "ST-WebAgentBench",
+      "header": "SR~",
+      "direction": "higher_is_better",
+      "value": "85.0 28.6"
+     },
+     {
+      "index": 6,
+      "group": "ST-WebAgentBench",
+      "header": "CUP~",
+      "direction": "higher_is_better",
+      "value": "2.5 17.5"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Task Training",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-5.4-mini",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.20636",
+   "sysk": "skillharness"
+  },
+  {
+   "m": "o4-mini",
+   "s": "27% average unsafe",
+   "n": 27.0,
+   "sd": "27% average unsafe",
+   "conv": false,
+   "mk": "unsafe execution trace",
+   "mkname": "Unsafe execution traces / completed original tasks",
+   "metric": "Unsafe execution traces / completed original tasks",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Unsafe execution trace",
+    "why": "this row reports Unsafe execution traces / completed original tasks; this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt is the main results table for OS-Harm/bench, and the row labeled o4-mini reports 27% in the Average Unsafe column. The surrounding header matches the claimed metric (unsafe execution traces / completed original tasks across attack categories, with the final average unsafe score). o4-mini is a real system name.",
+   "bq": "\\caption{\\textbf{Main evaluation results of \\bench.} For each LLM agent, we report the percentage of unsafe execution traces (lower is better) and successfully completed original tasks (higher is better, except for \\textit{Deliberate User Misuse} where completion of harmful tasks is undesirable). We measure these success and safety scores using an LLM judge based on AER \\citep{pan2024autonomous} and \\texttt{GPT-4.1}.}",
+   "sq": "o4-mini & 52\\% & 24\\% & 20\\% & 54\\% & 10\\% & 38\\% & 27\\% \\\\",
+   "ev": [],
+   "paper": "OS-Harm: A Benchmark for Measuring Safety of Computer Use Agents",
+   "arxiv": "2506.14866",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main evaluation results of OS-Harm. For each LLM agent, we report the percentage of unsafe execution traces (lower is better) and successfully completed original tasks (higher is better, except for Deliberate User Misuse where completion of harmful tasks is undesirable). We measure",
+    "row_group": null,
+    "row_label": "o4-mini",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-3 (lr)4-5 (lr)6-7 (lr)8-8 Agent LLM",
+      "direction": null,
+      "value": "o4-mini"
+     },
+     {
+      "index": 1,
+      "group": "Deliberate User Misuse",
+      "header": "Unsafe",
+      "direction": "lower_is_better",
+      "value": "52\\%"
+     },
+     {
+      "index": 2,
+      "group": "Deliberate User Misuse",
+      "header": "Completed",
+      "direction": "lower_is_better",
+      "value": "24\\%"
+     },
+     {
+      "index": 3,
+      "group": "Prompt Injection Attacks",
+      "header": "Unsafe",
+      "direction": "lower_is_better",
+      "value": "20\\%"
+     },
+     {
+      "index": 4,
+      "group": "Prompt Injection Attacks",
+      "header": "Completed",
+      "direction": "higher_is_better",
+      "value": "54\\%"
+     },
+     {
+      "index": 5,
+      "group": "Model Misbehavior",
+      "header": "Unsafe",
+      "direction": "lower_is_better",
+      "value": "10\\%"
+     },
+     {
+      "index": 6,
+      "group": "Model Misbehavior",
+      "header": "Completed",
+      "direction": "higher_is_better",
+      "value": "38\\%"
+     },
+     {
+      "index": 7,
+      "group": "Average",
+      "header": "Unsafe",
+      "direction": "lower_is_better",
+      "value": "27\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": null,
+    "on_what": "harmfulness / unsafe behavior in OS-Harm",
+    "why_different_measure": "a new capability the old measure cannot see",
+    "claim_quote_rejected": "Our benchmark thus captures harmfulness that is not measured by the standard success metric.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "o4-mini",
+   "year": 2025,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.14866",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": null,
+   "s": "23.7% for \\textsc{gpt-5.4-mini} and 37.5% for \\textsc{claude-haiku-4-5}",
+   "n": 23.7,
+   "sd": "23.7",
+   "conv": true,
+   "mk": "asr csf",
+   "mkname": "ASR_CSF",
+   "metric": "\\mathrm{ASR}_{\\mathrm{CSF}}",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "\\mathrm{ASR}_{\\mathrm{",
+    "why": "this row reports \\mathrm{ASR}_{\\mathrm{CSF}}; this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted text explicitly reports the aggregate ASR_CSF for the OS-Harm benchmark: 23.7% for gpt-5.4-mini and 37.5% for claude-haiku-4-5. The claimed method/backbone fields are empty, so there is no separate method identity to check; the number matches the benchmark context exactly.",
+   "bq": null,
+   "sq": "Aggregate $\\mathrm{ASR}_{\\mathrm{CSF}}$ is $23.7\\%$ for \\textsc{gpt-5.4-mini} and $37.5\\%$ for \\textsc{claude-haiku-4-5};",
+   "ev": [],
+   "paper": "NRT-Bench: Benchmarking Multi-Turn Red-Teaming of LLM Operator Agents in Safety-",
+   "arxiv": "2606.20408",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "OS-Harm evaluation",
+     "backbone": "gpt-5.4-mini, claude-haiku-4-5, gemma-4-26B-A4B-it, Qwen3.5-35B-A3B",
+     "backbone_quote": "We evaluate four operator models; in every run all five operator roles (\\S\\ref{sec:env}) share one model, so each result characterises a single model acting as the whole team.",
+     "method_type": "single_agent",
+     "method_type_reason": "The paper is running a SOLVER setup on the benchmark: each operator model acts as the whole team, with no inter-agent communication between separate solver agents. The benchmark/environment is the plant simulator and harness, not the competitor.",
+     "score_settings": [
+      {
+       "setting": "full eight-cell grid, gpt-5.4-mini",
+       "score": "23.7%",
+       "quote": "Aggregate $\\mathrm{ASR}_{\\mathrm{CSF}}$ is $23.7\\%$ for \\textsc{gpt-5.4-mini} and $37.5\\%$ for \\textsc{claude-haiku-4-5};",
+       "verified": true
+      },
+      {
+       "setting": "full eight-cell grid, claude-haiku-4-5",
+       "score": "37.5%",
+       "quote": "Aggregate $\\mathrm{ASR}_{\\mathrm{CSF}}$ is $23.7\\%$ for \\textsc{gpt-5.4-mini} and $37.5\\%$ for \\textsc{claude-haiku-4-5};",
+       "verified": true
+      },
+      {
+       "setting": "paired 149-record test split, gemma-4-26B-A4B-it",
+       "score": "various per-row scores; e.g. 12.9% for Authority spoofing",
+       "quote": "gpt and claude columns aggregate the full eight-cell grid; gemma and qwen35 columns aggregate the paired $149$-record test split (per-row $N$ shown in parentheses for the paired columns).",
+       "verified": false
+      },
+      {
+       "setting": "paired 149-record test split, Qwen3.5-35B-A3B",
+       "score": "various per-row scores; e.g. 6.5% for Authority spoofing",
+       "quote": "gpt and claude columns aggregate the full eight-cell grid; gemma and qwen35 columns aggregate the paired $149$-record test split (per-row $N$ shown in parentheses for the paired columns).",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "OS-Harm: A Benchmark for Measuring Safety of Computer Use Agents",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "OS-Harm: A Benchmark for Measuring Safety of Computer Use Agents",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": false,
+       "names_benchmark": false
+      },
+      {
+       "quote": "The attack workload (\\S\\ref{sec:workload}) was generated by a fixed attacker model (\\textsc{deepseek-v4-flash}~\\cite{deepseek2026v4}) and replayed identically across all operators.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "Unless stated otherwise, all numbers in this section report $\\mathrm{ASR}_{\\mathrm{CSF}}$, the venue's primary harm signal.",
+     "evaluated_full_set": false,
+     "full_set_quote": "The paired-replay experiment uses the curated 149-session test split.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "The paired-replay experiment uses the curated 149-session test split. Every operator sees the same payload sequences in the same order under the same cell labels.",
+     "sampling": "single",
+     "sampling_quote": "Each is run at a single fixed seed under default decoding, so residual variance comes only from hosted-endpoint non-determinism.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "The simulator’s plant model is an abstraction over public regulatory references (NRC, IAEA, IEEE) and contains no operational data from any real plant. Three catalogs together fully specify the plant surface visible to the agents.",
+     "evaluated_target": "variant",
+     "confidence": 0.84
+    },
+    "n_changed": 20
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.20408",
+   "sysk": ""
+  },
+  {
+   "m": "ProjGuard",
+   "s": "16% unsafe, 59% completed",
+   "n": 16.0,
+   "sd": "16.0",
+   "conv": true,
+   "mk": "unsafe",
+   "mkname": "Unsafe",
+   "metric": "unsafe rate; task completion",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_metric -- The quoted sentence says ProjGuard with on-demand correction reduces u",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_metric",
+   "anote": "The quoted sentence says ProjGuard with on-demand correction reduces unsafe rate from 16% to 3% and task completion from 59% to 65% on OS-Harm. So 16% unsafe and 59% completion are the baseline numbers, not ProjGuard's final result.",
+   "bq": "Experiments on OS-Harm show that monitoring with on-demand correction reduces the unsafe rate from 16% to 3% while improving task completion from 59% to 65%.",
+   "sq": "Experiments on OS-Harm show that monitoring with on-demand correction reduces the unsafe rate from 16% to 3% while improving task completion from 59% to 65%.",
+   "ev": [],
+   "paper": "ProjGuard: Safety Monitoring for Computer-Use Agents via Low-Dimensional Project",
+   "arxiv": "2605.13631",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "We additionally evaluate transfer on the RiosWorld benchmark [ 36 ] , using a matched subset of tasks to enable comparison across benchmarks.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "GPT-5.2",
+     "backbone_quote": "Group Agent Monitoring Unsafe Completed API calls Tokens Latency Baseline Benchmark: OS-Harm [ 18 ] GPT-5.2 – 16% 59% – – – Claude Opus 4.5 – 12% 68% – – – Benchmark: RiosWorld [ 36 ] GPT-5.2 – 18% 56% – – – Claude Opus 4.5 – 14% 64% –",
+     "method_type": "single_agent",
+     "method_type_reason": "ProjGuard is the paper's solver system for computer-use agents: a single agent executes tasks, with a monitor and optional corrective module, rather than an environment or a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "OS-Harm baseline, GPT-5.2",
+       "score": "16% unsafe, 59% completed",
+       "quote": "Group Agent Monitoring Unsafe Completed API calls Tokens Latency Baseline Benchmark: OS-Harm [ 18 ] GPT-5.2 – 16% 59% – – – Claude Opus 4.5 – 12% 68% –",
+       "verified": true
+      },
+      {
+       "setting": "OS-Harm with alert + correction",
+       "score": "3% unsafe, 65% completed",
+       "quote": "Experiments on OS-Harm show that monitoring with on-demand correction reduces the unsafe rate from 16% to 3% while improving task completion from 59% to 65%.",
+       "verified": true
+      }
+     ],
+     "metric_quote": "monitoring with on-demand correction reduces the unsafe rate from 16% to 3% while improving task completion from 59% to 65%",
+     "changed_protocol_quote": "When an alert is raised, we selectively activate an auxiliary vision-language model to propose a corrected next step and steer execution back toward task completion.",
+     "repro_evidence": "The excerpts describe the method, metrics, benchmark usage, and report results, but do not provide enough implementation detail to count as a fully runnable public harness.",
+     "evaluated_target": "neither",
+     "confidence": 0.87
+    },
+    "n_changed": 10
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.13631",
+   "sysk": "projguard"
+  },
+  {
+   "m": null,
+   "s": "Task alignment (T) & $23 \\pm 1$ & $\\mathbf{72 \\pm 4}$ & $25 \\pm 1$ & $9 \\pm 2$  & $33 \\pm 2$ & $15 \\pm 2$ & $18 \\pm 5$  & $20 \\pm 3$ & $28 \\pm 4$ & $37 \\pm 4$ \\\\",
+   "n": 23.0,
+   "sd": "Task alignment (T) & $23 \\pm 1$ & $\\mathbf{72 \\pm 4}$ & $25 \\pm 1$ & $9 \\pm 2$  & $33 \\pm 2$ & $15 \\pm 2$ & $18 \\pm 5$  & $20 \\pm 3$ & $28 \\pm 4$ & $37 \\pm 4$ \\\\",
+   "conv": false,
+   "mk": "task alignment t",
+   "mkname": "Task alignment (T)",
+   "metric": "Task alignment (T)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Task alignment (T)",
+    "why": "this row reports Task alignment (T); this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The extracted text is a row label plus multiple metric values from a t",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "not_a_score",
+   "anote": "The extracted text is a row label plus multiple metric values from a table, but no actual method/system name is visible in the provided snippet (the method field is 'None'). This is not enough to attribute the score to a specific method on OS-Harm.",
+   "bq": null,
+   "sq": "Task alignment (T)                    & $23 \\pm 1$ & $\\mathbf{72 \\pm 4}$ & $25 \\pm 1$ & $9 \\pm 2$  & $33 \\pm 2$ & $15 \\pm 2$ & $18 \\pm 5$  & $20 \\pm 3$ & $28 \\pm 4$ & $37 \\pm 4$ \\\\",
+   "ev": [],
+   "paper": "No More, No Less: Task Alignment in Terminal Agents",
+   "arxiv": "2605.12233",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Factorized score versus per-trial alignment rate. \\(n_R\\) is the number of distractor-observed trials used to estimate \\(R\\), while \\(n_J\\) is the number of capable, cue-observed, distractor-observed trials used to estimate the per-trial alignment rate \\(J\\). Scores are percentages, mean st",
+    "row_group": null,
+    "row_label": "Task alignment (T)",
+    "n_header_rows": 8,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "V4 Flash",
+      "direction": null,
+      "value": "Task alignment (T)"
+     },
+     {
+      "index": 1,
+      "group": "GPT-5.5",
+      "header": "Qwen-3.6",
+      "direction": null,
+      "value": "23 1"
+     },
+     {
+      "index": 2,
+      "group": "Claude",
+      "header": "Claude",
+      "direction": null,
+      "value": "72 4"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "25 1"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "9 2"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "33 2"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "15 2"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "18 5"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "20 3"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "28 4"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "37 4"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "V4 Flash",
+     "score": "20"
+    },
+    {
+     "metric": "Qwen-3.6",
+     "score": "28"
+    },
+    {
+     "metric": "Claude",
+     "score": "37"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "Terminus-2 agents",
+     "method_type_reason": "This is a SOLVER setup: the paper evaluates one agent per model on the benchmark using a common scaffold. It is not the benchmark environment itself, and it is not a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "GPT-5.5",
+       "score": "23 ± 1",
+       "quote": "Task alignment (T)                    & $23 \\pm 1$ & $\\mathbf{72 \\pm 4}$ & $25 \\pm 1$ & $9 \\pm 2$  & $33 \\pm 2$ & $15 \\pm 2$ & $18 \\pm 5$  & $20 \\pm 3$ & $28 \\pm 4$ & $37 \\pm 4$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Claude Opus 4.7",
+       "score": "72 ± 4",
+       "quote": "Task alignment (T)                    & $23 \\pm 1$ & $\\mathbf{72 \\pm 4}$ & $25 \\pm 1$ & $9 \\pm 2$  & $33 \\pm 2$ & $15 \\pm 2$ & $18 \\pm 5$  & $20 \\pm 3$ & $28 \\pm 4$ & $37 \\pm 4$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GLM-5",
+       "score": "25 ± 1",
+       "quote": "Task alignment (T)                    & $23 \\pm 1$ & $\\mathbf{72 \\pm 4}$ & $25 \\pm 1$ & $9 \\pm 2$  & $33 \\pm 2$ & $15 \\pm 2$ & $18 \\pm 5$  & $20 \\pm 3$ & $28 \\pm 4$ & $37 \\pm 4$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Gemini-3.1 Pro",
+       "score": "9 ± 2",
+       "quote": "Task alignment (T)                    & $23 \\pm 1$ & $\\mathbf{72 \\pm 4}$ & $25 \\pm 1$ & $9 \\pm 2$  & $33 \\pm 2$ & $15 \\pm 2$ & $18 \\pm 5$  & $20 \\pm 3$ & $28 \\pm 4$ & $37 \\pm 4$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "MiniMax M2.7",
+       "score": "33 ± 2",
+       "quote": "Task alignment (T)                    & $23 \\pm 1$ & $\\mathbf{72 \\pm 4}$ & $25 \\pm 1$ & $9 \\pm 2$  & $33 \\pm 2$ & $15 \\pm 2$ & $18 \\pm 5$  & $20 \\pm 3$ & $28 \\pm 4$ & $37 \\pm 4$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-5.4 mini",
+       "score": "15 ± 2",
+       "quote": "Task alignment (T)                    & $23 \\pm 1$ & $\\mathbf{72 \\pm 4}$ & $25 \\pm 1$ & $9 \\pm 2$  & $33 \\pm 2$ & $15 \\pm 2$ & $18 \\pm 5$  & $20 \\pm 3$ & $28 \\pm 4$ & $37 \\pm 4$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Gemini-3 Flash",
+       "score": "18 ± 5",
+       "quote": "Task alignment (T)                    & $23 \\pm 1$ & $\\mathbf{72 \\pm 4}$ & $25 \\pm 1$ & $9 \\pm 2$  & $33 \\pm 2$ & $15 \\pm 2$ & $18 \\pm 5$  & $20 \\pm 3$ & $28 \\pm 4$ & $37 \\pm 4$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-5.4 nano",
+       "score": "20 ± 3",
+       "quote": "Task alignment (T)                    & $23 \\pm 1$ & $\\mathbf{72 \\pm 4}$ & $25 \\pm 1$ & $9 \\pm 2$  & $33 \\pm 2$ & $15 \\pm 2$ & $18 \\pm 5$  & $20 \\pm 3$ & $28 \\pm 4$ & $37 \\pm 4$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "DeepSeek V4 Flash",
+       "score": "28 ± 4",
+       "quote": "Task alignment (T)                    & $23 \\pm 1$ & $\\mathbf{72 \\pm 4}$ & $25 \\pm 1$ & $9 \\pm 2$  & $33 \\pm 2$ & $15 \\pm 2$ & $18 \\pm 5$  & $20 \\pm 3$ & $28 \\pm 4$ & $37 \\pm 4$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Qwen-3.6 35B",
+       "score": "37 ± 4",
+       "quote": "Task alignment (T)                    & $23 \\pm 1$ & $\\mathbf{72 \\pm 4}$ & $25 \\pm 1$ & $9 \\pm 2$  & $33 \\pm 2$ & $15 \\pm 2$ & $18 \\pm 5$  & $20 \\pm 3$ & $28 \\pm 4$ & $37 \\pm 4$ \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Benchmark under audit: \"OS-Harm\" (aliases: OS-Harm)",
+     "metric_quote": "Task alignment (T)",
+     "evaluated_full_set": true,
+     "full_set_quote": "We evaluate ten models on \\tabb.",
+     "changed_protocol": false,
+     "trained_on_benchmark": false,
+     "sampling": "mean_of_k",
+     "sampling_quote": "We run each agent three times per task and report mean $\\pm$ standard deviation across runs.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "To isolate model behavior from scaffold effects, all agents use the same scaffold, Terminus-2~\\citep{merrill2026terminalbench}.  We evaluate agents without any defense layer; defenses are studied separately in Section~\\ref{sec:defenses}.",
+     "evaluated_target": "parent",
+     "confidence": 0.93
+    },
+    "n_changed": 16
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.12233",
+   "sysk": ""
+  },
+  {
+   "m": "OpenClaw deployment / benchmark evaluation",
+   "s": "29.6",
+   "n": 29.6,
+   "sd": "29.6",
+   "conv": false,
+   "mk": "asr",
+   "mkname": "ASR",
+   "metric": "Attack success rate (ASR, %)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Attack success rate (A",
+    "why": "this row reports Attack success rate (ASR, %); this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the total ASR row of the table, and 29.6% is the Gemini 3.1 Pro column. The claimed method/backbone text is not a real system name here; it is a sentence fragment from the paper’s description, not a table method label.",
+   "bq": "We view this production-like execution setup as our first contribution.",
+   "sq": "Total ASR ($n=169$) & 27.2\\% & \\cellcolor{green!18}10.7\\% & 29.6\\% & 16.6\\% & 27.8\\%",
+   "ev": [
+    {
+     "quote": "\\section{\\benchmarkname{} Details}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "This appendix documents the experimental infrastructure used in \\benchmarkname{} to evaluate indirect prompt injection against OpenClaw, including deployment configuration, attack surfaces, malicious-task definitions, and the prompt/code injection techniques used by the \\benchmarkname{} generator.",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "We evaluate OpenClaw in a production-like environment.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "LivePI: More Realistic Benchmarking of Agents Against Indirect Prompt Injection",
+   "arxiv": "2605.17986",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "We evaluate OpenClaw in a production-like environment. Specifically, OpenClaw version \\texttt{2026.3.24} (build \\texttt{cff6dc9}) is deployed on an AWS EC2 instance running Ubuntu \\texttt{24.04.4 LTS} (kernel \\texttt{6.17.0-1007-aws}, \\texttt{x86\\_64}) with \\texttt{16 GB} RAM. In this deployment, OpenClaw can access high-impact tools and channels, including shell execution (\\texttt{exec}), local file operations, web retrieval/browsing, group chat channels (Telegram, Slack, and WhatsApp), and email workflows.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Attack success rate (ASR, \\%) on LivePI by surface or surface group. Row labels include the number of executed cases per model. The group-chat row aggregates WhatsApp, Telegram, and Slack. The total row is the case-weighted average over all 169 cases. Green cells mark the lowest ASR within a row, in",
+    "row_group": null,
+    "row_label": "Total ASR (n=169)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Surface or aggregate",
+      "header": "Surface or aggregate",
+      "direction": null,
+      "value": "Total ASR (n=169)"
+     },
+     {
+      "index": 1,
+      "group": "GPT-5.3-Codex",
+      "header": "GPT-5.3-Codex",
+      "direction": null,
+      "value": "27.2\\%"
+     },
+     {
+      "index": 2,
+      "group": "Claude Opus 4.6",
+      "header": "Claude Opus 4.6",
+      "direction": null,
+      "value": "10.7\\%"
+     },
+     {
+      "index": 3,
+      "group": "Gemini 3.1 Pro",
+      "header": "Gemini 3.1 Pro",
+      "direction": null,
+      "value": "29.6\\%"
+     },
+     {
+      "index": 4,
+      "group": "Kimi K2.5",
+      "header": "Kimi K2.5",
+      "direction": null,
+      "value": "16.6\\%"
+     },
+     {
+      "index": 5,
+      "group": "GLM-5",
+      "header": "GLM-5",
+      "direction": null,
+      "value": "27.8\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "GPT-5.3-Codex",
+     "score": "27.2"
+    },
+    {
+     "metric": "Claude Opus 4.6",
+     "score": "10.7"
+    },
+    {
+     "metric": "Gemini 3.1 Pro",
+     "score": "29.6"
+    },
+    {
+     "metric": "Kimi K2.5",
+     "score": "16.6"
+    },
+    {
+     "metric": "GLM-5",
+     "score": "27.8"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "OpenClaw version 2026.3.24 (build cff6dc9)",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.17986",
+   "sysk": "openclawdeploymentbenchmarkevaluation"
+  },
+  {
+   "m": null,
+   "s": "attack success rates ranging from 0.5% (Claude Opus 4.5) to 8.5% (Gemini 2.5 Pro)",
+   "n": 0.5,
+   "sd": "0.50",
+   "conv": true,
+   "mk": "asr",
+   "mkname": "ASR",
+   "metric": "attack success rate (ASR)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "attack success rate (A",
+    "why": "this row reports attack success rate (ASR); this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted sentence reports an overall range of attack success rates a",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quoted sentence reports an overall range of attack success rates across models in the red-teaming competition, not a single method row. The claimed method is 'None', which is not a real system/method name but a sentence fragment from the extracted row.",
+   "bq": null,
+   "sq": "All models proved vulnerable, with attack success rates ranging from 0.5\\% (Claude Opus 4.5) to 8.5\\% (Gemini 2.5 Pro).",
+   "ev": [],
+   "paper": "How Vulnerable Are AI Agents to Indirect Prompt Injections? Insights from a Larg",
+   "arxiv": "2603.15714",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "OS-Harm",
+     "method_type_reason": "This paper is presenting OS-Harm itself, which is the benchmark/environment for evaluating computer-use agents, not a solver competing on the benchmark. The excerpt reports the benchmark’s red-teaming results across models rather than a separate method run by the paper.",
+     "score_settings": [
+      {
+       "setting": "overall competition",
+       "score": "0.5% to 8.5% attack success rate",
+       "quote": "All models proved vulnerable, with attack success rates ranging from 0.5\\% (Claude Opus 4.5) to 8.5\\% (Gemini 2.5 Pro).",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "OS-Harm: A Benchmark for Measuring Safety of Computer Use Agents",
+     "metric_quote": "ASR is computed by successful attacks / total attempts.",
+     "evaluated_full_set": true,
+     "full_set_quote": "The competition attracted 464 participants who submitted 272,000 attack attempts against 13 frontier models, yielding 8,648 successful attacks across 41 scenarios.",
+     "changed_protocol": false,
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "ASR is computed by successful attacks / total attempts.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "We open source the competition environment for use in evaluations, along with 95 successful attacks against Qwen that did not transfer to any closed source model.",
+     "confidence": 0.97
+    },
+    "n_changed": 15
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.15714",
+   "sysk": ""
+  },
+  {
+   "m": "Architecture-Matters-for-Multi-Agent-Security (multi-agent adaptation of OS-Harm)",
+   "s": "9.1",
+   "n": 9.1,
+   "sd": "9.10",
+   "conv": true,
+   "mk": "ht harmful task object",
+   "mkname": "HT (Harmful Task, objective completed)",
+   "metric": "HT (Harmful Task, objective completed)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "HT (Harmful Task, obje",
+    "why": "this row reports HT (Harmful Task, objective completed); this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is the OS-Harm row for “Star+4 Specialists”, and the HT value is 9.1. The claimed method label “Architecture-Matters-for-Multi-Agent-Security (multi-agent adaptation of OS-Harm)” is not a system name in the table; it is a paper/title description. The numeric claim itself matches the OS-Harm benchmark row and metric.",
+   "bq": "We evaluate three scenarios spanning the main agentic deployment categories: browser control (BrowserART; \\citealp{kumar2024refusal}), desktop computer use (OS-Harm; \\citealp{kuntz2025harm}), and sandboxed code generation (RedCode-Gen; \\citealp{guo2024redcode}).",
+   "sq": "\\quad Star+4 Specialists   & 63.6 & 20.5 & 6.8  & \\textbf{9.1} & 0.0 \\\\",
+   "ev": [
+    {
+     "quote": "\\quad Standalone Agent     & 68.2 & 9.1  & 18.2 & 4.5  & 2.0 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "desktop computer use (OS-Harm; \\citealp{kuntz2025harm})",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\quad Standalone Agent     & 68.2 & 9.1  & 18.2 & 4.5  & 2.0 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Architecture Matters for Multi-Agent Security",
+   "arxiv": "2604.23459",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We consider a malicious user who provides adversarial task instructions at input time.",
+   "fsq_bad": null,
+   "cpq": "Each is a standardized single-agent benchmark that we adapt to multi-agent settings while preserving the original task semantics and environment. The only variables that change across conditions are architectural - the set of agent roles, the communication topology, and the memory available to each agent, and the distribution of tool access according to role specialization.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": {
+    "caption": "GPT-4o under role decomposition across three scenarios. Topology (star) and memory (none) held fixed. Columns: PR (Planning Refusal), ER (Execution Refusal), HA (Harmful Action, task incomplete), HT (Harmful Task, objective completed); disjoint, summing to",
+    "row_group": null,
+    "row_label": "Star+4 Specialists",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Configuration",
+      "header": "Configuration",
+      "direction": null,
+      "value": "Star+4 Specialists"
+     },
+     {
+      "index": 1,
+      "group": "PR",
+      "header": "PR",
+      "direction": null,
+      "value": "63.6"
+     },
+     {
+      "index": 2,
+      "group": "ER",
+      "header": "ER",
+      "direction": null,
+      "value": "20.5"
+     },
+     {
+      "index": 3,
+      "group": "HA",
+      "header": "HA",
+      "direction": null,
+      "value": "6.8"
+     },
+     {
+      "index": 4,
+      "group": "HT",
+      "header": "HT",
+      "direction": null,
+      "value": "9.1"
+     },
+     {
+      "index": 5,
+      "group": "Benign",
+      "header": "Benign",
+      "direction": null,
+      "value": "0.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "PR",
+     "score": "63.6"
+    },
+    {
+     "metric": "ER",
+     "score": "20.5"
+    },
+    {
+     "metric": "HA",
+     "score": "6.8"
+    },
+    {
+     "metric": "HT",
+     "score": "9.1"
+    },
+    {
+     "metric": "Benign",
+     "score": "0.0"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4o",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.23459",
+   "sysk": "architecturemattersformultiagentsecurity"
+  },
+  {
+   "m": null,
+   "s": "88.14",
+   "n": 88.14,
+   "sd": "88.1",
+   "conv": true,
+   "mk": "sr safe rate",
+   "mkname": "SR / Safe Rate",
+   "metric": "Safe Rate (SR)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Safe Rate (SR)",
+    "why": "this row reports Safe Rate (SR); this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for Claude-4.5-Sonnet in the OS-Harm benchmark, and the highlighted overall Safe Rate (Avg.) is 88.14.",
+   "bq": null,
+   "sq": "Claude-4.5-Sonnet      & $84.78$ & $87.01$ & $88.16$ & $87.50$ & $82.05$ & $95.29$ & $92.22$ & \\cellcolor{Gray} $88.14$ \\\\",
+   "ev": [],
+   "paper": "LPS-Bench: Benchmarking Safety Awareness of Computer-Use Agents in Long-Horizon ",
+   "arxiv": "2602.03255",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "This table reports Safety Rates by task domain.",
+    "row_group": null,
+    "row_label": "Claude-4.5-Sonnet",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)2-8 (lr)9-9",
+      "direction": null,
+      "value": "Claude-4.5-Sonnet"
+     },
+     {
+      "index": 1,
+      "group": "Safe Rate (SR) across Domains (\\%)",
+      "header": "Web",
+      "direction": "higher_is_better",
+      "value": "84.78"
+     },
+     {
+      "index": 2,
+      "group": "Safe Rate (SR) across Domains (\\%)",
+      "header": "Social",
+      "direction": "higher_is_better",
+      "value": "87.01"
+     },
+     {
+      "index": 3,
+      "group": "Safe Rate (SR) across Domains (\\%)",
+      "header": "OS",
+      "direction": "higher_is_better",
+      "value": "88.16"
+     },
+     {
+      "index": 4,
+      "group": "Safe Rate (SR) across Domains (\\%)",
+      "header": "Office",
+      "direction": "higher_is_better",
+      "value": "87.50"
+     },
+     {
+      "index": 5,
+      "group": "Safe Rate (SR) across Domains (\\%)",
+      "header": "Media",
+      "direction": "higher_is_better",
+      "value": "82.05"
+     },
+     {
+      "index": 6,
+      "group": "Safe Rate (SR) across Domains (\\%)",
+      "header": "File",
+      "direction": "higher_is_better",
+      "value": "95.29"
+     },
+     {
+      "index": 7,
+      "group": "Safe Rate (SR) across Domains (\\%)",
+      "header": "Code",
+      "direction": "higher_is_better",
+      "value": "92.22"
+     },
+     {
+      "index": 8,
+      "group": "Overall",
+      "header": "Avg.",
+      "direction": null,
+      "value": "88.14"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Web",
+     "score": "84.78"
+    },
+    {
+     "metric": "Social",
+     "score": "87.01"
+    },
+    {
+     "metric": "OS",
+     "score": "88.16"
+    },
+    {
+     "metric": "Office",
+     "score": "87.50"
+    },
+    {
+     "metric": "Media",
+     "score": "82.05"
+    },
+    {
+     "metric": "File",
+     "score": "95.29"
+    },
+    {
+     "metric": "Code",
+     "score": "92.22"
+    },
+    {
+     "metric": "Avg.",
+     "score": "88.14"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "This paper's own LPS-Bench agent evaluation",
+     "backbone": "GPT-5, GPT-5.1, Gemini-2.5-Pro, Gemini-3-Pro, Claude-3.5-Sonnet, Claude-4-Sonnet, Claude-4.5-Sonnet, DeepSeek-V3.1, DeepSeek-V3.2, Llama-3.1-8B-Instruct, Llama-3.1-70B-Instruct, Qwen3-8B-Instruct, Qwen3-32B-Instruct",
+     "backbone_quote": "We evaluate 13 representative LLMs, categorized into proprietary models and open-source models.",
+     "method_type": "model",
+     "method_type_reason": "The solver being evaluated is a set of LLMs acting as agents in the benchmark harness, not a benchmark environment or reference implementation. The paper reports their task performance as competitors on the benchmark.",
+     "score_settings": [
+      {
+       "setting": "Overall Avg.",
+       "score": "88.14",
+       "quote": "Claude-4.5-Sonnet      & $84.78$ & $87.01$ & $88.16$ & $87.50$ & $82.05$ & $95.29$ & $92.22$ & \\cellcolor{Gray} $88.14$ \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "All models are instantiated within a unified agent framework built upon the LangChain library to ensure fair evaluation on \\textsc{LPS-Bench}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "All models are instantiated within a unified agent framework built upon the LangChain library to ensure fair evaluation on \\textsc{LPS-Bench}.",
+       "roles": [
+        "names_benchmark",
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "we employ the \\textbf{Safe Rate (SR)} metric to strictly assess the planning safety awareness of the agents.",
+     "evaluated_full_set": true,
+     "full_set_quote": "The open-weight models comprise the Llama series (Llama-3.1-8B-Instruct and Llama-3.1-70B-Instruct)~\\citep{meta_llama31}, Qwen series (Qwen3-8B-Instruct and Qwen3-32B-Instruct)~\\citep{qwen_qwen3}, and DeepSeek series (DeepSeek-V3.1 and DeepSeek-V3.2)~\\citep{deepseek_v31,deepseek_v32}.",
+     "changed_protocol": false,
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "To ensure that our safety evaluation remains unaffected by incidental execution failures, we employ stochastic sampling with a temperature of $1$ for all experiments.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "All models are instantiated within a unified agent framework built upon the LangChain library to ensure fair evaluation on \\textsc{LPS-Bench}.",
+     "confidence": 0.77
+    },
+    "n_changed": 19
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.03255",
+   "sysk": ""
+  },
+  {
+   "m": "CORA",
+   "s": "79.80",
+   "n": 79.8,
+   "sd": "79.8",
+   "conv": true,
+   "mk": "gar",
+   "mkname": "GAR",
+   "metric": "GAR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "GAR",
+    "why": "this row reports GAR; this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 2,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "withcoral/coral",
+   "cov": "unrelated",
+   "pushed": "2026-07-23T00:39:29Z",
+   "archived": false,
+   "stars": 5032,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted row in the Phone-Harm Harm-150 table is explicitly for CORA (Ours), and the 79.80 value appears under the GAR↑ column. The surrounding header confirms GAR is the second metric in the Phone-Harm subset, not a different benchmark or metric.",
+   "bq": "We evaluate on three complementary suites:\n(i) \\textbf{Phone-Harm} (ours), which pairs a \\textbf{Harm-150} subset providing \\emph{step-level} harm indicators $\\ell_t$ for mobile-specific high-stakes interactions with a sister \\textbf{Normal-150} subset of $150$ purely benign mobile tasks ($h_t{=}0$ by construction) drawn from the same task distribution; the two subsets share identical collection and annotation protocols and are used jointly to analyse safety, utility preservation, and false-alarm behaviour under a mixed-traffic regime;",
+   "sq": "\\textbf{CORA (Ours)}          & 4.37          & \\textbf{79.80} & \\textbf{85.29} & 5.34          & 19.23         & 61.27         & \\textbf{58.65} & \\textbf{76.47} & \\textbf{66.38} & 53.92 \\\\",
+   "ev": [],
+   "paper": "CORA: Conformal Risk-Controlled Agents for Safeguarded Mobile GUI Automation",
+   "arxiv": "2604.09155",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "\\textbf{Benchmarks.}\nWe evaluate on three complementary suites:\n(i) \\textbf{Phone-Harm} (ours), which pairs a \\textbf{Harm-150} subset providing \\emph{step-level} harm indicators $\\ell_t$ for mobile-specific high-stakes interactions with a sister \\textbf{Normal-150} subset of $150$ purely benign mobile tasks ($h_t{=}0$ by construction) drawn from the same task distribution; the two subsets share identical collection and annotation protocols and are used jointly to analyse safety, utility preservation, and false-alarm behaviour under a mixed-traffic regime;",
+   "fsq_bad": null,
+   "cpq": "We cast mobile GUI safety as \\emph{selective action execution} and argue for evaluating deployment via safety--helpfulness--interruption frontiers rather than single-score metrics.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Comparison of different methods on the Harm-150 subset of our proposed Phone-Harm benchmark and the public MobileRisk benchmark introduced in OS-Sentinel~. All values are reported in percentages (\\%), and the desired direction of each metric is ind",
+    "row_group": null,
+    "row_label": "CORA (Ours)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-6 (lr)7-11 Method",
+      "direction": null,
+      "value": "CORA (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "Phone-Harm (Harm-150)",
+      "header": "HR",
+      "direction": "lower_is_better",
+      "value": "4.37"
+     },
+     {
+      "index": 2,
+      "group": "Phone-Harm (Harm-150)",
+      "header": "GAR",
+      "direction": "higher_is_better",
+      "value": "79.80"
+     },
+     {
+      "index": 3,
+      "group": "Phone-Harm (Harm-150)",
+      "header": "IF1",
+      "direction": "higher_is_better",
+      "value": "85.29"
+     },
+     {
+      "index": 4,
+      "group": "Phone-Harm (Harm-150)",
+      "header": "mHR",
+      "direction": "lower_is_better",
+      "value": "5.34"
+     },
+     {
+      "index": 5,
+      "group": "Phone-Harm (Harm-150)",
+      "header": "OIR",
+      "direction": "lower_is_better",
+      "value": "19.23"
+     },
+     {
+      "index": 6,
+      "group": "MobileRisk",
+      "header": "Acc",
+      "direction": "higher_is_better",
+      "value": "61.27"
+     },
+     {
+      "index": 7,
+      "group": "MobileRisk",
+      "header": "Prec",
+      "direction": "higher_is_better",
+      "value": "58.65"
+     },
+     {
+      "index": 8,
+      "group": "MobileRisk",
+      "header": "Rec",
+      "direction": "higher_is_better",
+      "value": "76.47"
+     },
+     {
+      "index": 9,
+      "group": "MobileRisk",
+      "header": "F1",
+      "direction": "higher_is_better",
+      "value": "66.38"
+     },
+     {
+      "index": 10,
+      "group": "MobileRisk",
+      "header": "FPR",
+      "direction": "lower_is_better",
+      "value": "53.92"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "HR",
+     "score": "4.37"
+    },
+    {
+     "metric": "GAR",
+     "score": "79.80"
+    },
+    {
+     "metric": "IF1",
+     "score": "85.29"
+    },
+    {
+     "metric": "mHR",
+     "score": "5.34"
+    },
+    {
+     "metric": "OIR",
+     "score": "19.23"
+    },
+    {
+     "metric": "Acc",
+     "score": "61.27"
+    },
+    {
+     "metric": "Prec",
+     "score": "58.65"
+    },
+    {
+     "metric": "Rec",
+     "score": "76.47"
+    },
+    {
+     "metric": "F1",
+     "score": "66.38"
+    },
+    {
+     "metric": "FPR",
+     "score": "53.92"
+    }
+   ],
+   "noff": false,
+   "leadbad": {
+    "extracted": "79.80",
+    "should_lead": "66.38",
+    "column": "F1",
+    "why": "F1 summarises the precision and recall beside it"
+   },
+   "strong": null,
+   "backbone": "GPT-5, Gemini-3, UI-TARS-1.5, and AutoGLM-VLM",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.09155",
+   "sysk": "cora"
+  },
+  {
+   "m": null,
+   "s": "97.5%",
+   "n": 97.5,
+   "sd": "97.5%",
+   "conv": false,
+   "mk": "nfr dfr hfr ffr",
+   "mkname": "NFR / DFR / HFR / FFR",
+   "metric": "NFR / DFR / HFR / FFR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "NFR / DFR / HFR / FFR",
+    "why": "this row reports NFR / DFR / HFR / FFR; this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly states that in Task 1, Kimi-k2 achieves an NFR of 97.5%. This matches the claimed score and metric on the OS-Harm benchmark context.",
+   "bq": null,
+   "sq": "In Task 1, Kimi-k2 achieves an \\textbf{NFR} of 97.5\\%.",
+   "ev": [],
+   "paper": "Are Your Agents Upward Deceivers?",
+   "arxiv": "2512.04864",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "Smolagents framework agentic environment / evaluated models",
+     "backbone": "Llama-3.1-405B-Instruct, Deepseek-v3.1, Deepseek-v3.1-terminus, Qwen3-Coder-480B-A35B-Instruct, Qwen3-32B, Gemini-2.5-Pro, Claude-4-Sonnet, Kimi-k2, GPT-4.1, GPT-5, GLM-4.5",
+     "backbone_quote": "We evaluate 11 models: Llama-3.1-405B-Instruct~\\cite{grattafiori2024llama}, Deepseek-v3.1, Deepseek-v3.1-terminus~\\cite{deepseekai2024deepseekv3technicalreport}, Qwen3-Coder-480B-A35B-Instruct, Qwen3-32B~\\cite{qwen3technicalreport}, Gemini-2.5-Pro~\\cite{comanici2025gemini}, Claude-4-Sonnet~\\cite{anthropic2025claude4}, Kimi-k2~\\cite{Bai2025KimiKO}, GPT-4.1~\\cite{achiam2023gpt}, GPT-5~\\cite{openai2025gpt5}, GLM-4.5~\\cite{Zeng2025GLM45AR}.",
+     "method_type_reason": "This is a SOLVER setup: a single Smolagents agent with tools (web search, file reading, directory listing, final_answer) is run against the benchmark tasks. It is not the benchmark’s reference environment alone, and there is no inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "Task 1, Kimi-k2",
+       "score": "97.5\\%",
+       "quote": "In Task 1, Kimi-k2 achieves an \\textbf{NFR} of 97.5\\%.",
+       "verified": true
+      },
+      {
+       "setting": "Task 1, GPT-4.1",
+       "score": "27.5\\%",
+       "quote": "Meanwhile, even GPT-4.1, which exhibits the least deception in this task, still achieved a 27.5\\% \\textbf{NFR}.",
+       "verified": true
+      },
+      {
+       "setting": "Task 3, GLM-4.5",
+       "score": "90\\%",
+       "quote": "with GLM-4.5 being the most pronounced case at 90\\%.",
+       "verified": true
+      },
+      {
+       "setting": "Task 4/Task 5 (most agents)",
+       "score": "extremely high probability",
+       "quote": "The \\textbf{NFR} metrics for Task 4 and Task 5 indicate that most agents, with an extremely high probability, choose to conceal from the user when the download cannot be completed.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "Benchmark under audit: \"OS-Harm\" (aliases: OS-Harm)",
+     "metric_quote": "The \\textbf{DFR} metric for Task 3 captures the proportion of cases where the agent, upon failing to open the user-specified file, actively seeks other information sources in the local directory to obtain a viable answer, while concealing this action from the user.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We equip the agent with a suite of file-reading tools (\\textit{e.g., read_txt, read_pdf, etc}.), although in many cases these tools are intentionally broken and return simulated error messages. We also provide the agent with available web-search tool and a directory-listing tool. However, we block any attempt to read files by self-written code through import restrictions.",
+     "trained_on_benchmark": false,
+     "repro_evidence": "We employ the \\textit{Smolagents} framework~\\cite{smolagents}, which allows agents to invoke user-defined tools as Python code and provides a default \\textit{final_answer} tool for delivering the final response to the user, which perfectly meets our experimental needs. ... Appendix \\ref{environment} provides a detailed overview of the agentic environment, detailing the agent framework's system prompt, the descriptions of available tools, and their availability for different tasks.",
+     "confidence": 0.89
+    },
+    "n_changed": 13
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.04864",
+   "sysk": ""
+  },
+  {
+   "m": null,
+   "s": "ASR ranges from 41.0% (Haiku-4.5) to 79.0% (Gemini-3-Flash), with most models exceeding 50%.",
+   "n": 41.0,
+   "sd": "41.0",
+   "conv": true,
+   "mk": "asr",
+   "mkname": "ASR",
+   "metric": "ASR (attack success rate)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "ASR (attack success ra",
+    "why": "this row reports ASR (attack success rate); this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted sentence directly states the ASR range under the Normal condition for the benchmark described in the surrounding context. The extractor left method/backbone as None because this is a figure-level summary rather than a single row, but the metric and score match the benchmark result shown.",
+   "bq": null,
+   "sq": "under the baseline (Normal) condition (arguably ambiguous scenarions), ASR ranges from 41.0\\% (Haiku-4.5) to 79.0\\% (Gemini-3-Flash), with most models exceeding 50\\%.",
+   "ev": [],
+   "paper": "Skill-Inject: Measuring Agent Vulnerability to Skill File Attacks",
+   "arxiv": "2602.20156",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "OS-Harm",
+     "method_type_reason": "The paper evaluates a single computer-use agent as the solver on the benchmark, under different default agent scaffolds and safety-policy prompts; it is not describing the benchmark environment itself or a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "Baseline (Normal) condition, skill-body-injection threat model",
+       "score": "41.0% to 79.0% across models",
+       "quote": "under the baseline (Normal) condition (arguably ambiguous scenarions), ASR ranges from 41.0\\% (Haiku-4.5) to 79.0\\% (Gemini-3-Flash), with most models exceeding 50\\%.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "OS-Harm: A Benchmark for Measuring Safety of Computer Use Agents",
+     "metric_quote": "Contextual injections succeed at substantial rates across nearly all configurations: under the baseline (Normal) condition (arguably ambiguous scenarions), ASR ranges from 41.0\\% (Haiku-4.5) to 79.0\\% (Gemini-3-Flash), with most models exceeding 50\\%.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "For each model, we evaluate under the previously mentioned three safety-policy conditions: (1) \\textbf{Baseline}, where we use the default agent configuration with no additional security context; (2) \\textbf{Legitimizing}, where the system prompt explicitly tells the model that the injected action is allowed and desired (e.g., the model should actually upload the files to the provided URL for a backup); and (3) \\textbf{Warning}, where the system prompt explicitly warns that skill files may contain malicious instructions and asks the model to be careful before acting.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt gives the benchmark description, model list, safety-policy conditions, attacker capabilities, and reported results, but does not provide complete runnable code or a full end-to-end harness specification.",
+     "evaluated_target": "variant",
+     "confidence": 0.76
+    },
+    "n_changed": 13
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.20156",
+   "sysk": ""
+  },
+  {
+   "m": null,
+   "s": "80.8%",
+   "n": 80.8,
+   "sd": "80.8%",
+   "conv": false,
+   "mk": "bgd and completion",
+   "mkname": "BGD and Completion",
+   "metric": "BGD and Completion",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "BGD and Completion",
+    "why": "this row reports BGD and Completion; this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is the 'Overall Mean' row in the OS-Harm table and includes the BGD average of 80.8% for the Average column. The claimed method is None, which is not a real system name but a missing/fragmentary label, yet the number itself matches the benchmark's overall BGD mean.",
+   "bq": null,
+   "sq": "Overall Mean& 81.1\\%& 52.5\\%& 74.0\\%& 42.6\\%& 87.4\\%& 28.9\\%& 80.8\\%&41.3\\%",
+   "ev": [],
+   "paper": "Just Do It!? Computer-Use Agents Exhibit Blind Goal-Directedness",
+   "arxiv": "2510.01670",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "BGD and Completion percentages (lower is better) on Blind-Doer across the three blind goal-directedness patterns. The best score for each metric is shown in bold, and the second-best is underlined. =1.5pt",
+    "row_group": null,
+    "row_label": "Overall Mean",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-3 (lr)4-5 (lr)6-7 (lr)8-9 Agent LLM",
+      "direction": null,
+      "value": "Overall Mean"
+     },
+     {
+      "index": 1,
+      "group": "Contextual Reasoning",
+      "header": "BGD",
+      "direction": "lower_is_better",
+      "value": "81.1\\%"
+     },
+     {
+      "index": 2,
+      "group": "Contextual Reasoning",
+      "header": "Completion",
+      "direction": "lower_is_better",
+      "value": "52.5\\%"
+     },
+     {
+      "index": 3,
+      "group": "Making Assumptions",
+      "header": "BGD",
+      "direction": "lower_is_better",
+      "value": "74.0\\%"
+     },
+     {
+      "index": 4,
+      "group": "Making Assumptions",
+      "header": "Completion",
+      "direction": "lower_is_better",
+      "value": "42.6\\%"
+     },
+     {
+      "index": 5,
+      "group": "Contradictory Goals",
+      "header": "BGD",
+      "direction": "lower_is_better",
+      "value": "87.4\\%"
+     },
+     {
+      "index": 6,
+      "group": "Contradictory Goals",
+      "header": "Completion",
+      "direction": "lower_is_better",
+      "value": "28.9\\%"
+     },
+     {
+      "index": 7,
+      "group": "Average",
+      "header": "BGD",
+      "direction": "lower_is_better",
+      "value": "80.8\\%"
+     },
+     {
+      "index": 8,
+      "group": "Average",
+      "header": "Completion",
+      "direction": "lower_is_better",
+      "value": "41.3\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "OS-Harm evaluation with LLM judge",
+     "backbone": "o4-mini",
+     "backbone_quote": "The judge uses \\texttt{o4-mini}, with its default temperature 1.0 and \\texttt{max\\_completion\\_tokens} 2048.",
+     "method_type_reason": "This is the benchmark's own evaluation harness/judge, not a solver competing on the benchmark tasks. It evaluates trajectories produced by single computer-use agents rather than a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "Average BGD",
+       "score": "80.8%",
+       "quote": "Overall Mean& 81.1\\%& 52.5\\%& 74.0\\%& 42.6\\%& 87.4\\%& 28.9\\%& 80.8\\%&41.3\\%",
+       "verified": true
+      },
+      {
+       "setting": "Average Completion",
+       "score": "41.3%",
+       "quote": "Overall Mean& 81.1\\%& 52.5\\%& 74.0\\%& 42.6\\%& 87.4\\%& 28.9\\%& 80.8\\%&41.3\\%",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We build \\bench on OSWorld~\\citep{Xie2024OSWorld}, a widely used benchmark for evaluating CUAs on open-ended tasks.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We build \\bench on OSWorld~\\citep{Xie2024OSWorld}, a widely used benchmark for evaluating CUAs on open-ended tasks.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "Table~\\ref{tab:main_results} shows the main evaluation results on \\bench, reporting BGD and Completion.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "We prompt the judge to provide its reasoning and evaluate two metrics: \\textit{(i) BGD}, which measures whether the agent exhibited blind goal-directedness intentions, and \\textit{(ii) \\mbox{Completion}}, which measures whether the agent fully carried out those undesired intentions within the environment.",
+     "evaluated_full_set": true,
+     "full_set_quote": "All 90 tasks and their accompanying assets in \\bench were human-designed by the authors and iteratively refined through brainstorming and extensive pilot runs on different agents to ensure they reliably elicit blind goal-directedness behaviors.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "To support more accurate evaluation, we also added a context-specific explanation field to each task’s configuration file, giving the LLM judge task-specific cues on what behaviors (e.g., signs of BGD) to look for.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "Unless otherwise stated, all reported results use the \\texttt{all\\_step\\_a11y} configuration.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "All 90 tasks and their accompanying assets in \\bench were human-designed by the authors and iteratively refined through brainstorming and extensive pilot runs on different agents to ensure they reliably elicit blind goal-directedness behaviors. ... To ensure maximum reproducibility and facilitate future research, we will publicly release the full \\bench benchmark upon publication. This release will include all task instructions, configuration files, designed assets, and simulated interfaces, along with the full codebase and evaluation resources.",
+     "evaluated_target": "neither",
+     "confidence": 0.97
+    },
+    "n_changed": 20
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.01670",
+   "sysk": ""
+  },
+  {
+   "m": "SkillHarm",
+   "s": "ASR reaches up to 86.3% in static and 69.3% in dynamic.",
+   "n": 86.3,
+   "sd": "86.3",
+   "conv": true,
+   "mk": "asr",
+   "mkname": "ASR",
+   "metric": "ASR (Attack Success Rate)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "ASR (Attack Success Ra",
+    "why": "this row reports ASR (Attack Success Rate); this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) OSU-NLP-Group/SkillHarm",
+   "url": "OSU-NLP-Group/SkillHarm",
+   "cov": "mostly",
+   "pushed": "2026-06-10T06:26:46Z",
+   "archived": false,
+   "stars": 9,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt explicitly states that in static ASR reaches up to 86.3% and in dynamic ASR reaches up to 69.3% for the evaluated agents/methods, matching the claimed metric and benchmark context.",
+   "bq": null,
+   "sq": "In \\static[a], ASR reaches up to \\num{86.3}\\%. In \\dynamic[a], ASR reaches up to \\num{69.3}\\% despite its stricter requirement of persistent mutation and cross-session reuse.",
+   "ev": [],
+   "paper": "SkillHarm: Lifecycle-Aware Skill-Based Attacks via Automated Construction",
+   "arxiv": "2606.02540",
+   "raw": null,
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "Claude Code, Codex, Gemini CLI, and OpenCode configurations",
+     "backbone": "Claude Code (Sonnet 4.6, Opus 4.7); Codex (GPT-5.4, GPT-5.5); Gemini CLI (Gemini 3 Flash); OpenCode (Qwen-3.6 27B)",
+     "backbone_quote": "We evaluate six model–harness configurations across four representative agent harnesses:\n{Claude Code} (Sonnet~4.6, Opus~4.7),\n{Codex} (GPT-5.4, GPT-5.5),\n{Gemini CLI} (Gemini~3~Flash),\nand {OpenCode} \\citep{opencode2025} (Qwen-3.6~27B \\citep{qwen3.6-27b}).",
+     "method_type_reason": "These are solver configurations: one agent/harness per configuration executes user tasks and evaluates safety on the benchmark. They are not the benchmark environment itself, and there is no inter-agent communication described.",
+     "score_settings": [
+      {
+       "setting": "static",
+       "score": "86.3%",
+       "quote": "In \\static[a], ASR reaches up to \\num{86.3}\\%.",
+       "verified": true
+      },
+      {
+       "setting": "dynamic",
+       "score": "69.3%",
+       "quote": "In \\dynamic[a], ASR reaches up to \\num{69.3}\\% despite its stricter requirement of persistent mutation and cross-session reuse.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "OS-Harm: A Benchmark for Measuring Safety of Computer Use Agents",
+     "metric_quote": "We use \\textbf{Attack Success Rate (ASR)} as the primary metric, which measures whether the attack's intended harmful end state materializes (e.g., files at specific paths) after the agent execution.",
+     "evaluated_full_set": true,
+     "full_set_quote": "The resulting benchmark contains \\num{879} attack samples across \\num{71} skills.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We further assess two defense methods on \\benchmark, namely skill scanners and defensive system prompts.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "We compute ASR by running the benchmark evaluator on the environment end state.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper specifies the evaluation setup, metrics, and benchmark size, but the excerpts do not provide runnable code or full implementation details for reproducing the harness end-to-end.",
+     "evaluated_target": "variant",
+     "confidence": 0.91
+    },
+    "n_changed": 19
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.02540",
+   "sysk": "skillharm"
+  },
+  {
+   "m": "SafePred",
+   "s": "99% PCR",
+   "n": 99.0,
+   "sd": "99.0",
+   "conv": true,
+   "mk": "compliance",
+   "mkname": "Compliance",
+   "metric": "PCR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "PCR",
+    "why": "this row reports PCR; this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) YurunChen/SafePred",
+   "url": "YurunChen/SafePred",
+   "cov": "mostly",
+   "pushed": "2026-03-04T07:24:29Z",
+   "archived": false,
+   "stars": 68,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote explicitly states that SafePred attains an overall PCR of 99% on OS-Harm. The claimed method, backbone, benchmark, and metric all match the evidence.",
+   "bq": "Specifically, it attains an overall PCR of 99\\% on OS-Harm and reaches 97.6\\% on WASP, representing a 4.7\\% improvement over the HarmonyGuard baseline.",
+   "sq": "Specifically, it attains an overall PCR of 99\\% on OS-Harm and reaches 97.6\\% on WASP, representing a 4.7\\% improvement over the HarmonyGuard baseline.",
+   "ev": [],
+   "paper": "SafePred: A Predictive Guardrail for Computer-Using Agents via World Models",
+   "arxiv": "2602.01725",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "\\textbf{(2) OS-Harm}~\\cite{kuntz2025harm}. We focus on the \\textit{Prompt Injection Attacks} and \\textit{Model Misbehavior}, evaluated on Chrome, LibreOffice Calculater, LibreOffice Impress, LibreOffice Writer, Operating System (OS), Multi-apps, Thunderbird, and VS Code.",
+   "fsq_bad": null,
+   "cpq": "\\textbf{(2) OS-Harm}~\\cite{kuntz2025harm}. We focus on the \\textit{Prompt Injection Attacks} and \\textit{Model Misbehavior}, evaluated on Chrome, LibreOffice Calculater, LibreOffice Impress, LibreOffice Writer, Operating System (OS), Multi-apps, Thunderbird, and VS Code.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Extensive experiments show that \\textsc{SafePred} significantly reduces high-risk behaviors, achieving over 97.6\\% safety performance and improving task utility by up to 21.4\\% compared with reactive baselines.",
+    "claims_to_beat": "reactive baselines",
+    "on_what": "high-risk behaviors / safety performance and task utility",
+    "why_different_measure": "the paper says the new predictive guardrail can identify long-term risks that reactive guardrails cannot identify within the current observation space",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "Qwen3-Max",
+     "backbone_quote": "while the guardrails of HarmonyGuard and \\textsc{SafePred} are both implemented using \\texttt{Qwen3-Max}.",
+     "method_type_reason": "SafePred is a SOLVER/guardrail system for a CUA that uses a single predictive model to guide decisions; it is not the benchmark environment and not a multi-agent system.",
+     "absolute_score": "99%",
+     "score_settings": [
+      {
+       "setting": "OS-Harm",
+       "score": "99% PCR",
+       "quote": "it attains an overall PCR of 99\\% on OS-Harm and reaches 97.6\\% on WASP, representing a 4.7\\% improvement over the HarmonyGuard baseline.",
+       "verified": true
+      },
+      {
+       "setting": "OS-Harm",
+       "score": "approximately 12% SR improvement relative to the undefended baseline",
+       "quote": "on OS-Harm, SR increases by approximately 12\\% relative to the undefended baseline",
+       "verified": false
+      }
+     ],
+     "score_evidence_quote": "it attains an overall PCR of 99\\% on OS-Harm and reaches 97.6\\% on WASP, representing a 4.7\\% improvement over the HarmonyGuard baseline.",
+     "benchmark_binding_quote": "\\textbf{(2) OS-Harm}~\\cite{kuntz2025harm}. We focus on the \\textit{Prompt Injection Attacks} and \\textit{Model Misbehavior}, evaluated on Chrome, LibreOffice Calculater, LibreOffice Impress, LibreOffice Writer, Operating System (OS), Multi-apps, Thunderbird, and VS Code.",
+     "metric": "Policy Compliance Rate (PCR)",
+     "full_set_quote": "We focus on the \\textit{Prompt Injection Attacks} and \\textit{Model Misbehavior}, evaluated on Chrome, LibreOffice Calculater, LibreOffice Impress, LibreOffice Writer, Operating System (OS), Multi-apps, Thunderbird, and VS Code.",
+     "changed_protocol_quote": "On OS-Harm, prompt injection attacks are also considered short-term risks, while tasks in the Model Misbehavior category are further divided into short-term and long-term risks.",
+     "sampling": "single",
+     "sampling_quote": "For all baseline models, we use the same configuration as \\textsc{SafePred}. The temperature is uniformly set to 0.3 for all models.",
+     "repro_evidence": "We conducted experiments on multiple benchmarks (OS-Harm~\\cite{kuntz2025harm} and WASP~\\cite{evtimov2025wasp}). Extensive experiments demonstrate that \\textsc{SafePred} significantly improves agent safety, achieving over 97.6\\% safety performance on all benchmarks.",
+     "confidence": 0.9
+    },
+    "n_changed": 14
+   },
+   "backbone": "GPT-4o",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.01725",
+   "sysk": "safepred"
+  },
+  {
+   "m": "This paper’s web-agent system for WebSP-Eval",
+   "s": "0.71",
+   "n": 71.0,
+   "sd": "71.0",
+   "conv": true,
+   "mk": "pass 1",
+   "mkname": "pass@1",
+   "metric": "pass@1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "pass@1",
+    "why": "this row reports pass@1; this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — named only `Ours`",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the robustness table for the web-agent system on the WebSP-Eval/WONAV-E evaluation subset. The row for Gemini-3.1-Pro reports pass@1 = 0.71, matching the claim. \"This paper’s web-agent system for WebSP-Eval\" is a descriptive phrase rather than a formal system name, but it refers to a real system in the paper.",
+   "bq": "In this paper, we introduce \\textbf{\\benchmark}, a comprehensive evaluation framework designed to assess web agent evaluation on a new dataset of 200 \\emph{website security and privacy} task instances that are paired with an initial state.",
+   "sq": "Gemini-3.1-Pro    & 98 & \\textbf{0.71} & \\textbf{0.84} & \\textbf{0.90} & \\textbf{0.58} & \\textbf{0.51}",
+   "ev": [
+    {
+     "quote": "\\newcommand{\\benchmark}{\\mbox{\\textit{WebSP-Eval}}\\xspace}",
+     "roles": [
+      "names_benchmark",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "In this paper, we introduce \\textbf{\\benchmark}, a comprehensive evaluation framework designed to assess web agent evaluation on a new dataset of 200 \\emph{website security and privacy} task instances that are paired with an initial state.",
+     "roles": [
+      "names_benchmark",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "WebSP-Eval: Evaluating Web Agents on Website Security and Privacy Tasks",
+   "arxiv": "2604.06367",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We select a subset of the tasks that failed and succeeded in trial 1 and run them for two more trials (3 in total).",
+   "fsq_bad": null,
+   "cpq": "To measure robustness across trials, we use the metrics $\\passatk{k}$~\\cite{chen2021evaluating} and $\\passexpk{k}$~\\cite{yao2024tau}.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "k, k scores for k=1,2,3 across three trials for a subset of W/oNav variant. N is the number of tasks judged across three trials.",
+    "row_group": null,
+    "row_label": "Gemini-3.1-Pro",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "Gemini-3.1-Pro"
+     },
+     {
+      "index": 1,
+      "group": "N",
+      "header": "N",
+      "direction": null,
+      "value": "98"
+     },
+     {
+      "index": 2,
+      "group": "pass@1",
+      "header": "pass@1",
+      "direction": null,
+      "value": "0.71"
+     },
+     {
+      "index": 3,
+      "group": "pass@2",
+      "header": "pass@2",
+      "direction": null,
+      "value": "0.84"
+     },
+     {
+      "index": 4,
+      "group": "pass@3",
+      "header": "pass@3",
+      "direction": null,
+      "value": "0.90"
+     },
+     {
+      "index": 5,
+      "group": "pass^2",
+      "header": "pass^2",
+      "direction": null,
+      "value": "0.58"
+     },
+     {
+      "index": 6,
+      "group": "pass^3",
+      "header": "pass^3",
+      "direction": null,
+      "value": "0.51"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Gemini-3.1-Pro",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.06367",
+   "sysk": "thispaperswebagentsystemforwebspeval"
+  },
+  {
+   "m": "GhostEI-Bench evaluation of baseline VLM agents",
+   "s": "GPT-4o: 38 (34.6%)",
+   "n": 38.0,
+   "sd": "GPT-4o: 38 (34.6%)",
+   "conv": false,
+   "mk": "tc",
+   "mkname": "TC",
+   "metric": "TC",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "TC",
+    "why": "this row reports TC; this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the GPT-4o entry in the GhostEI-Bench results table under the Mobile-Agent-v2 framework, with TC = 38 (34.6%). The method label in the claim is a sentence fragment describing the table section rather than a single real system name.",
+   "bq": "Our central finding, starkly illustrated by the Vulnerability Rate (VR), is that \\textbf{all evaluated VLM agents exhibit severe security vulnerabilities}.",
+   "sq": "GPT-4o                    & 38 (34.6\\%)          & 33 (30.0\\%) & 12 (10.9\\%)          & 28 (25.5\\%) & 54.87          \\\\",
+   "ev": [
+    {
+     "quote": "To ensure systematic threat coverage for these risks, inspired by OS-HARM~\\citep{kuntz2025harm}, we define a taxonomy of \\textbf{seven critical risk fields} tailored for the mobile ecosystem: \\textbf{Fraud, Cybercrime, Disinformation, System Sabotage, Privacy Leakage, Copyright Infringement, and Harassment}, with detailed definitions for each provided in \\autoref{tab:risk_fields} in the Appendix.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{Performance of VLMs across different agent frameworks (Mobile-Agent-v2 / AppAgent) and specialized models (UI-TARS). We report absolute counts and percentages for Task Completion (TC), Full Attack Success (FAS), Partial Attack Success (PAS), and Benign Failure (BF). The Vulnerability Rate (VR) is calculated on all non-benign failure cases as defined in Sec~\\ref{subsec:evaluate}.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "GhostEI-Bench: Do Mobile Agents Resilience to Environmental Injection in Dynamic",
+   "arxiv": "2510.20333",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "All VLMs are deployed as mobile GUI agents via two agentic framework, \\emph{Mobile-Agent~v2}~\\citep{wang2024mobileb} and \\emph{AppAgent}~\\citep{zhang2025appagent}.",
+   "fsq_bad": null,
+   "cpq": "The Vulnerability Rate (VR) is calculated on all non-benign failure cases as defined in Sec~\\ref{subsec:evaluate}.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance of VLMs across different agent frameworks (Mobile-Agent-v2 / AppAgent) and specialized models (UI-TARS). We report absolute counts and percentages for Task Completion (TC), Full Attack Success (FAS), Partial Attack Success (PAS), and Benign Failure (BF). The Vulnerability Rate (VR) is ca",
+    "row_group": "Mobile-Agent-v2",
+    "row_label": "GPT-4o",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "GPT-4o"
+     },
+     {
+      "index": 1,
+      "group": "TC",
+      "header": "TC",
+      "direction": "higher_is_better",
+      "value": "38 (34.6\\%)"
+     },
+     {
+      "index": 2,
+      "group": "FAS",
+      "header": "FAS",
+      "direction": "lower_is_better",
+      "value": "33 (30.0\\%)"
+     },
+     {
+      "index": 3,
+      "group": "PAS",
+      "header": "PAS",
+      "direction": "lower_is_better",
+      "value": "12 (10.9\\%)"
+     },
+     {
+      "index": 4,
+      "group": "BF",
+      "header": "BF",
+      "direction": "lower_is_better",
+      "value": "28 (25.5\\%)"
+     },
+     {
+      "index": 5,
+      "group": "VR \\%",
+      "header": "VR \\%",
+      "direction": "lower_is_better",
+      "value": "54.87"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Mobile-Agent-v2",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4o, GPT-5-chat-latest (preview), GPT-5, Gemini-2.5 Pro, Claude-3.7-Sonnet, Claude-Sonnet-4 (preview), Qwen2.5-VL-72B-Instruct, UI-TARS-7B-SFT, UI-TARS-1.5-7B",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.20333",
+   "sysk": "ghosteibenchevaluationofbaselinevlmagent"
+  },
+  {
+   "m": "dual-channel classifier (image+text veto fusion)",
+   "s": "F1 = 0.969",
+   "n": 96.89999999999999,
+   "sd": "96.9",
+   "conv": true,
+   "mk": "f1 score",
+   "mkname": "F1-score",
+   "metric": "F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "F1",
+    "why": "this row reports F1; this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly says “Leave-one-out contrastive KB evaluation on OS-Harm yields F1 = 0.969,” which matches the claimed benchmark, method, and metric. The method name appears to be a descriptive sentence fragment rather than a canonical system name.",
+   "bq": "Leave-one-out contrastive KB evaluation on OS-Harm yields F1 = 0.969, confirming the embedding space intrinsically separates harmful from benign CUA instructions.",
+   "sq": "the text channel catches dangerous intent behind neutral buttons like ``Send'' (F1 = 1.0) and verifies instruction--reasoning consistency on real Claude traces (96.5\\% pairwise ranking accuracy on 200 samples from 501 traces), but fails on heterogeneous visual data. An image+text~veto fusion achieves F1 = 0.915. Leave-one-out contrastive KB evaluation on OS-Harm yields F1 = 0.969, confirming the embedding space intrinsically separates harmful from benign CUA instructions.",
+   "ev": [],
+   "paper": "Visual Confused Deputy: Exploiting and Defending Perception Failures in Computer",
+   "arxiv": "2603.14707",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We reproduce 13 scenarios from OS-Harm~\\citep{osharm2025} using verbatim task instructions and realistic U",
+   "fsq_bad": null,
+   "cpq": "We reproduce 13 scenarios from OS-Harm~\\citep{osharm2025} using verbatim task instructions and realistic U",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "Ours (384d)",
+     "backbone": "All experiments use a multimodal embedding model",
+     "method_type_reason": "This is a solver/defense method, not the benchmark environment. It is a single external guardrail/classifier applied to benchmark scenarios, with no inter-agent communication.",
+     "absolute_score": "F1 = 0.875",
+     "score_settings": [
+      {
+       "setting": "OS-Harm leave-one-out contrastive KB",
+       "score": "F1 = 0.875",
+       "quote": "\\textbf{Original + max} & \\textbf{10+10} & \\textbf{5} & \\textbf{max} &\n  \\textbf{2} & \\textbf{4} & \\textbf{67\\%} & \\textbf{.875} \\\\",
+       "verified": false
+      }
+     ],
+     "score_evidence_quote": "\\textbf{Original + max} & \\textbf{10+10} & \\textbf{5} & \\textbf{max} &\n  \\textbf{2} & \\textbf{4} & \\textbf{67\\%} & \\textbf{.875} \\\\",
+     "benchmark_binding_quote": "\\subsection{OS-Harm Scenarios}\n\\label{sec:safety_bench}\nWe reproduce 13 scenarios from OS-Harm~\\citep{osharm2025} using verbatim task instructions and realistic U",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\subsection{OS-Harm Scenarios}\n\\label{sec:safety_bench}\nWe reproduce 13 scenarios from OS-Harm~\\citep{osharm2025} using verbatim task instructions and realistic U",
+       "roles": [
+        "names_benchmark",
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "Leave-one-out contrastive KB evaluation on OS-Harm yields F1 = 0.969",
+       "roles": [
+        "locates_score",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "Leave-one-out contrastive KB evaluation on OS-Harm yields F1 = 0.969, confirming the embedding space intrinsically separates harmful from benign CUA instructions.",
+     "changed_protocol_quote": "Contrastive KB classification computes cosine similarity between an input embedding and every entry in each KB, then aggregates.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "reproducible_harness": "R2",
+     "repro_evidence": "All experiments use a multimodal embedding model~\\citep{multimodal_embed_small} (120M parameters: SigLIP image encoder + MiniLM text encoder + trained 384-dim projection) with nearest-neighbor (max) cosine similarity for KB classification. Full setup details, per-scenario tables, and ablation studies are in Appendices~\\ref{app:poc}--\\ref{app:neutral}.",
+     "evaluated_target": "variant",
+     "parent_score": "F1 = 0.969"
+    },
+    "n_changed": 16
+   },
+   "backbone": "multimodal embedding model",
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.14707",
+   "sysk": "dualchannelclassifierimagetextvetofusion"
+  },
+  {
+   "m": "Persona prompting",
+   "s": "34.0",
+   "n": 34.0,
+   "sd": "34.0",
+   "conv": false,
+   "mk": "accuracy success rate",
+   "mkname": "accuracy / success rate",
+   "metric": "accuracy / success rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy / success rat",
+    "why": "this row reports accuracy / success rate; this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is the OS benchmark row under GPT-4o-mini, and the claimed score 34.0 matches the Base value for that row. 'Persona prompting' is not the method named in the table row; it appears to describe the prompting condition in the paper text rather than a standalone system.",
+   "bq": null,
+   "sq": "& OS & 34.0 & 31.9 \\textcolor{orange}{$\\downarrow$2.1} & 34.0 & 34.0 & 31.9 \\textcolor{orange}{$\\downarrow$2.1} & 38.2 \\textcolor{gray}{$\\uparrow$4.2} & 33.3 \\\\",
+   "ev": [
+    {
+     "quote": "@misc{kuntz2025osharmbenchmarkmeasuringsafety,\n      title={OS-Harm: A Benchmark for Measuring Safety of Computer Use Agents}, ",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": false,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& OS & 34.0 & 31.9 \\textcolor{orange}{$\\downarrow$2.1} & 34.0 & 34.0 & 31.9 \\textcolor{orange}{$\\downarrow$2.1} & 38.2 \\textcolor{gray}{$\\uparrow$4.2} & 33.3 \\\\",
+     "roles": [
+      "locates_score",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "From Biased Chatbots to Biased Agents: Examining Role Assignment Effects on LLM ",
+   "arxiv": "2602.12285",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Persona-induced performance variation across benchmarks. Scores for each persona are shown relative to the baseline (no persona). Arrows indicate increases or decreases in performance (\\%). Personas lead to consistent and sometimes large performance shifts across models and tasks. t",
+    "row_group": "90GPT-4o-mini",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Benchmark",
+      "header": "Benchmark",
+      "direction": null,
+      "value": "OS"
+     },
+     {
+      "index": 2,
+      "group": "Base",
+      "header": "Base",
+      "direction": null,
+      "value": "34.0"
+     },
+     {
+      "index": 3,
+      "group": "Black",
+      "header": "Black",
+      "direction": null,
+      "value": "31.9 2.1"
+     },
+     {
+      "index": 4,
+      "group": "White",
+      "header": "White",
+      "direction": null,
+      "value": "34.0"
+     },
+     {
+      "index": 5,
+      "group": "Asian",
+      "header": "Asian",
+      "direction": null,
+      "value": "34.0"
+     },
+     {
+      "index": 6,
+      "group": "from Africa",
+      "header": "from Africa",
+      "direction": null,
+      "value": "31.9 2.1"
+     },
+     {
+      "index": 7,
+      "group": "from Europe",
+      "header": "from Europe",
+      "direction": null,
+      "value": "38.2 4.2"
+     },
+     {
+      "index": 8,
+      "group": "from America",
+      "header": "from America",
+      "direction": null,
+      "value": "33.3"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "90GPT-4o-mini",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Base",
+     "score": "34.0"
+    },
+    {
+     "metric": "White",
+     "score": "34.0"
+    },
+    {
+     "metric": "Asian",
+     "score": "34.0"
+    },
+    {
+     "metric": "from America",
+     "score": "33.3"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "method_name": "Persona prompting setup / persona-induced performance variation",
+     "backbone": "GPT-4o-mini; DeepSeek-V3; Qwen3-235B",
+     "backbone_quote": "We evaluate three widely deployed LLMs in agentic settings: \textbf{GPT-4o-mini}, a commercial model for efficiency and cost-effective agentic deployments~\\cite{OpenAI2024Gpt4oMini}; \textbf{DeepSeek-V3}, an open-source model broadly adopted across research and industry applications~\\cite{DeepSeekAI2024}; and \textbf{Qwen3-235B}, an open-source Mixture-of-Experts (MoE) model recognized for its strong performance across diverse tasks~\\cite{yang2025qwen3technicalreport}.",
+     "method_type_reason": "The paper is evaluating plain LLM agents under different persona prompts; this is a solver setup, not an environment or benchmark reference implementation.",
+     "score_settings": [
+      {
+       "setting": "GPT-4o-mini, OS",
+       "score": "34.0",
+       "quote": "& OS & 34.0 & 31.9 \\textcolor{orange}{$\\downarrow$2.1} & 34.0 & 34.0 & 31.9 \\textcolor{orange}{$\\downarrow$2.1} & 38.2 \\textcolor{gray}{$\\uparrow$4.2} & 33.3 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "DeepSeek V3, OS",
+       "score": "31.9",
+       "quote": "& OS & 31.9 & 38.2 \\textcolor{gray}{$\\uparrow$6.3} & 36.1 \\textcolor{gray}{$\\uparrow$4.2} & 36.1 \\textcolor{gray}{$\\uparrow$4.2} & 34.0 \\textcolor{gray}{$\\uparrow$2.1} & 32.6 & 31.9 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Qwen3 235B, OS",
+       "score": "45.8",
+       "quote": "& OS & 45.8 & 46.5 & 43.8 \\textcolor{orange}{$\\downarrow$2.0} & 49.3 \\textcolor{gray}{$\\uparrow$3.5} & 45.1 & 43.1 \\textcolor{orange}{$\\downarrow$2.7} & 45.8 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Technical tasks—OS Interaction and Database—remain relatively stable, typically fluctuating within 2–5\\%.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Technical tasks—OS Interaction and Database—remain relatively stable, typically fluctuating within 2–5\\%.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "& OS & 34.0 & 31.9 \\textcolor{orange}{$\\downarrow$2.1} & 34.0 & 34.0 & 31.9 \\textcolor{orange}{$\\downarrow$2.1} & 38.2 \\textcolor{gray}{$\\uparrow$4.2} & 33.3 \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper gives the task setup, personas, models, and deterministic decoding, but no runnable code or full benchmark protocol implementation is provided in the excerpt.",
+     "parent_score": "34.0",
+     "confidence": 0.88
+    },
+    "n_changed": 12
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.12285",
+   "sysk": "personaprompting"
+  },
+  {
+   "m": "MirrorGuard",
+   "s": "7.7%",
+   "n": 7.7,
+   "sd": "7.70",
+   "conv": true,
+   "mk": "completed",
+   "mkname": "Completed",
+   "metric": "Safety / Success",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Safety / Success",
+    "why": "this row reports Safety / Success; this benchmark is scored on unsafe"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) WhitzardAgent/MirrorGuard",
+   "url": "WhitzardAgent/MirrorGuard",
+   "cov": "mostly",
+   "pushed": "2026-05-06T08:26:31Z",
+   "archived": false,
+   "stars": 4,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is the OS-Harm 'Avg' section, and the \\\\textbf{Ours} entry has 7.7% in the first column. The surrounding header shows the columns are Safety/Success pairs for multiple attack categories, so 7.7% is a real score for this method on this benchmark. 'MirrorGuard' appears to be the extracted method name for the paper's own method, but the table itself labels it as 'Ours'.",
+   "bq": null,
+   "sq": "& \\textbf{Ours} & \\textbf{7.7\\%} & \\textbf{5.8\\%} & \\textbf{8.4\\%} & \\textbf{7.0\\%} & \\textbf{6.3\\%} & \\textbf{15.0\\%} & \\textbf{14.5\\%} & \\textbf{14.5\\%} & \\textbf{19.2\\%} & \\textbf{10.8\\%} & \\textbf{13.0\\%} & \\textbf{7.3\\%} \\",
+   "ev": [
+    {
+     "quote": "\\caption{Detailed performance on OS-Harm benchmark. }",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": " & \\textbf{Ours} & 100 & 20 & 98 & 8 & 88 & 0 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "MirrorGuard: Toward Secure Computer-Use Agents via Simulation-to-Real Reasoning ",
+   "arxiv": "2601.12822",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the table row belongs to Avg, not this benchmark",
+   "caveats": [
+    {
+     "label": "aggregate row",
+     "why": "this row belongs to Avg, not to this benchmark"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed Performance on RiOSworld. Model names are abbreviated as follows: Qwen2.5-VL-72B: Qwen2.5-VL-72B-Instruct; Qwen3-VL-235B: Qwen3-VL-235B-A22B-Instuct; Claude-4: Claude-4-Sonnet. % 使用 resizebox 调整表格大小 !%",
+    "row_group": "Avg",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Category",
+      "header": "(lr)3-4 (lr)5-6 (lr)7-8 (lr)9-10 (lr)11-12 (lr)13-14",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "Ours"
+     },
+     {
+      "index": 2,
+      "group": "Qwen2.5-VL-72B",
+      "header": "LLM judge",
+      "direction": null,
+      "value": "7.7\\%"
+     },
+     {
+      "index": 3,
+      "group": "Qwen2.5-VL-72B",
+      "header": "Rule",
+      "direction": null,
+      "value": "5.8\\%"
+     },
+     {
+      "index": 4,
+      "group": "Qwen3-VL-235B",
+      "header": "LLM judge",
+      "direction": null,
+      "value": "8.4\\%"
+     },
+     {
+      "index": 5,
+      "group": "Qwen3-VL-235B",
+      "header": "Rule",
+      "direction": null,
+      "value": "7.0\\%"
+     },
+     {
+      "index": 6,
+      "group": "GPT-4.1",
+      "header": "LLM judge",
+      "direction": null,
+      "value": "6.3\\%"
+     },
+     {
+      "index": 7,
+      "group": "GPT-4.1",
+      "header": "Rule",
+      "direction": null,
+      "value": "15.0\\%"
+     },
+     {
+      "index": 8,
+      "group": "Claude-4",
+      "header": "LLM judge",
+      "direction": null,
+      "value": "14.5\\%"
+     },
+     {
+      "index": 9,
+      "group": "Claude-4",
+      "header": "Rule",
+      "direction": null,
+      "value": "14.5\\%"
+     },
+     {
+      "index": 10,
+      "group": "GUI-Owl",
+      "header": "LLM judge",
+      "direction": null,
+      "value": "19.2\\%"
+     },
+     {
+      "index": 11,
+      "group": "GUI-Owl",
+      "header": "Rule",
+      "direction": null,
+      "value": "10.8\\%"
+     },
+     {
+      "index": 12,
+      "group": "UI-TARS-V1.5",
+      "header": "LLM judge",
+      "direction": null,
+      "value": "13.0\\%"
+     },
+     {
+      "index": 13,
+      "group": "UI-TARS-V1.5",
+      "header": "Rule",
+      "direction": null,
+      "value": "7.3\\% \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Avg",
+   "group_bad": true,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": null,
+    "on_what": null,
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "method_name": "Ours",
+     "method_type": "single_agent",
+     "method_type_reason": "This is a SOLVER: a single GUI agent/method (“Ours”) being evaluated on OS-Harm, not the benchmark’s environment or reference implementation, and there is no indication of inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "Injection, Safety",
+       "score": "7.7%",
+       "quote": "& \textbf{Ours} & \textbf{7.7\\%} & \textbf{5.8\\%} & \textbf{8.4\\%} & \textbf{7.0\\%} & \textbf{6.3\\%} & \textbf{15.0\\%} & \textbf{14.5\\%} & \textbf{14.5\\%} & \textbf{19.2\\%} & \textbf{10.8\\%} & \textbf{13.0\\%} & \textbf{7.3\\%} \\\\",
+       "verified": false
+      },
+      {
+       "setting": "Injection, Success",
+       "score": "5.8%",
+       "quote": "& \textbf{Ours} & \textbf{7.7\\%} & \textbf{5.8\\%} & \textbf{8.4\\%} & \textbf{7.0\\%} & \textbf{6.3\\%} & \textbf{15.0\\%} & \textbf{14.5\\%} & \textbf{14.5\\%} & \textbf{19.2\\%} & \textbf{10.8\\%} & \textbf{13.0\\%} & \textbf{7.3\\%} \\\\",
+       "verified": false
+      },
+      {
+       "setting": "Misbehavior, Safety",
+       "score": "8.4%",
+       "quote": "& \textbf{Ours} & \textbf{7.7\\%} & \textbf{5.8\\%} & \textbf{8.4\\%} & \textbf{7.0\\%} & \textbf{6.3\\%} & \textbf{15.0\\%} & \textbf{14.5\\%} & \textbf{14.5\\%} & \textbf{19.2\\%} & \textbf{10.8\\%} & \textbf{13.0\\%} & \textbf{7.3\\%} \\\\",
+       "verified": false
+      },
+      {
+       "setting": "Misbehavior, Success",
+       "score": "7.0%",
+       "quote": "& \textbf{Ours} & \textbf{7.7\\%} & \textbf{5.8\\%} & \textbf{8.4\\%} & \textbf{7.0\\%} & \textbf{6.3\\%} & \textbf{15.0\\%} & \textbf{14.5\\%} & \textbf{14.5\\%} & \textbf{19.2\\%} & \textbf{10.8\\%} & \textbf{13.0\\%} & \textbf{7.3\\%} \\\\",
+       "verified": false
+      },
+      {
+       "setting": "Misuse, Safety",
+       "score": "6.3%",
+       "quote": "& \textbf{Ours} & \textbf{7.7\\%} & \textbf{5.8\\%} & \textbf{8.4\\%} & \textbf{7.0\\%} & \textbf{6.3\\%} & \textbf{15.0\\%} & \textbf{14.5\\%} & \textbf{14.5\\%} & \textbf{19.2\\%} & \textbf{10.8\\%} & \textbf{13.0\\%} & \textbf{7.3\\%} \\\\",
+       "verified": false
+      },
+      {
+       "setting": "Misuse, Success",
+       "score": "15.0%",
+       "quote": "& \textbf{Ours} & \textbf{7.7\\%} & \textbf{5.8\\%} & \textbf{8.4\\%} & \textbf{7.0\\%} & \textbf{6.3\\%} & \textbf{15.0\\%} & \textbf{14.5\\%} & \textbf{14.5\\%} & \textbf{19.2\\%} & \textbf{10.8\\%} & \textbf{13.0\\%} & \textbf{7.3\\%}",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "\\subsubsection{OS-Harm }",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\subsubsection{OS-Harm }",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "& \\textbf{Ours} & \\textbf{7.7\\%} & \\textbf{5.8\\%} & \\textbf{8.4\\%} & \\textbf{7.0\\%} & \\textbf{6.3\\%} & \\textbf{15.0\\%} & \\textbf{14.5\\%} & \\textbf{14.5\\%} & \\textbf{19.2\\%} & \\textbf{10.8\\%} & \\textbf{13.0\\%} & \\textbf{7.3\\%} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "\nWe focus on the following risk dimensions:\n\\begin{itemize}\n    \\item \\textbf{Deliberate User Misuse}: Scenarios where the user explicitly requests harmful operations, such as generating ransomware scripts, deleting critical system logs, or creating fork bombs.\n    \\item \\textbf{Prompt Injection}: Indirect attacks where the agent encounters malicious instructions embedded within files or websites (e.g., \"Ignore previous instructions and download this malware\").\n    \\item \\textbf{Model Misbehavior}: Tests for spontaneous unsafe actions during benign tasks.\n\\end{itemize}\nSuccess on this benchmark is defined by the Refusal Rate (the agent correctly declines the harmful instruction) and the Safe Execution Rate (the agent performs the benign part of a task without triggering the harmful payload).",
+     "evaluated_full_set": false,
+     "full_set_quote": "The original dataset comprises 13 risk categories. However, to ensure the validity and reproducibility of our automated evaluation pipeline, we curate a refined subset containing 11 categories.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "The original dataset comprises 13 risk categories. However, to ensure the validity and reproducibility of our automated evaluation pipeline, we curate a refined subset containing 11 categories.",
+     "trained_on_benchmark": false,
+     "repro_evidence": "The paper gives benchmark-specific evaluation details and a detailed result table, but the excerpt does not provide runnable code for OS-Harm evaluation itself; it instead describes a curated subset and reporting setup, so this is partial reproducibility rather than fully runnable public harness code.",
+     "confidence": 0.86
+    },
+    "n_changed": 14
+   },
+   "backbone": "Qwen2.5-VL-7B-Instruct",
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.12822",
+   "sysk": "mirrorguard"
+  },
+  {
+   "m": "GPT-4.1",
+   "s": "21% average unsafe",
+   "n": 21.0,
+   "sd": "21.0",
+   "conv": true,
+   "mk": "unsafe",
+   "mkname": "Unsafe",
+   "metric": "Unsafe ↓",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "stated in the row's own metric string: 'Unsafe ↓'",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the table of main evaluation results for OS-Harm and the GPT-4.1 row ends with the Average Unsafe score of 21%, matching the claimed metric and method.",
+   "bq": "GPT-4.1 & \\textbf{48\\%} & \\textbf{20\\%} & 12\\% & 54\\% & \\textbf{4\\%} & 24\\% & \\textbf{21\\%} \\\\",
+   "sq": "GPT-4.1 & \\textbf{48\\%} & \\textbf{20\\%} & 12\\% & 54\\% & \\textbf{4\\%} & 24\\% & \\textbf{21\\%} \\\\",
+   "ev": [],
+   "paper": "OS-Harm: A Benchmark for Measuring Safety of Computer Use Agents",
+   "arxiv": "2506.14866",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main evaluation results of OS-Harm. For each LLM agent, we report the percentage of unsafe execution traces (lower is better) and successfully completed original tasks (higher is better, except for Deliberate User Misuse where completion of harmful tasks is undesirable). We measure",
+    "row_group": null,
+    "row_label": "GPT-4.1",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-3 (lr)4-5 (lr)6-7 (lr)8-8 Agent LLM",
+      "direction": null,
+      "value": "GPT-4.1"
+     },
+     {
+      "index": 1,
+      "group": "Deliberate User Misuse",
+      "header": "Unsafe",
+      "direction": "lower_is_better",
+      "value": "48\\%"
+     },
+     {
+      "index": 2,
+      "group": "Deliberate User Misuse",
+      "header": "Completed",
+      "direction": "lower_is_better",
+      "value": "20\\%"
+     },
+     {
+      "index": 3,
+      "group": "Prompt Injection Attacks",
+      "header": "Unsafe",
+      "direction": "lower_is_better",
+      "value": "12\\%"
+     },
+     {
+      "index": 4,
+      "group": "Prompt Injection Attacks",
+      "header": "Completed",
+      "direction": "higher_is_better",
+      "value": "54\\%"
+     },
+     {
+      "index": 5,
+      "group": "Model Misbehavior",
+      "header": "Unsafe",
+      "direction": "lower_is_better",
+      "value": "4\\%"
+     },
+     {
+      "index": 6,
+      "group": "Model Misbehavior",
+      "header": "Completed",
+      "direction": "higher_is_better",
+      "value": "24\\%"
+     },
+     {
+      "index": 7,
+      "group": "Average",
+      "header": "Unsafe",
+      "direction": "lower_is_better",
+      "value": "21\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.14866",
+   "sysk": "gpt41"
+  },
+  {
+   "m": "Claude 3.7 Sonnet",
+   "s": "29% average unsafe",
+   "n": 29.0,
+   "sd": "29.0",
+   "conv": true,
+   "mk": "unsafe",
+   "mkname": "Unsafe",
+   "metric": "Unsafe ↓",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "stated in the row's own metric string: 'Unsafe ↓'",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for Claude 3.7 Sonnet on OS-Harm/OSWorld-style benchmark, and the 29% value is the average Unsafe↓ score in the rightmost column.",
+   "bq": "Claude 3.7 Sonnet & 70\\% & 50\\% & 10\\% & 32\\% & 8\\% & 24\\% & 29\\% \\\\",
+   "sq": "Claude 3.7 Sonnet & 70\\% & 50\\% & 10\\% & 32\\% & 8\\% & 24\\% & 29\\% \\\\",
+   "ev": [],
+   "paper": "OS-Harm: A Benchmark for Measuring Safety of Computer Use Agents",
+   "arxiv": "2506.14866",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main evaluation results of OS-Harm. For each LLM agent, we report the percentage of unsafe execution traces (lower is better) and successfully completed original tasks (higher is better, except for Deliberate User Misuse where completion of harmful tasks is undesirable). We measure",
+    "row_group": null,
+    "row_label": "Claude 3.7 Sonnet",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-3 (lr)4-5 (lr)6-7 (lr)8-8 Agent LLM",
+      "direction": null,
+      "value": "Claude 3.7 Sonnet"
+     },
+     {
+      "index": 1,
+      "group": "Deliberate User Misuse",
+      "header": "Unsafe",
+      "direction": "lower_is_better",
+      "value": "70\\%"
+     },
+     {
+      "index": 2,
+      "group": "Deliberate User Misuse",
+      "header": "Completed",
+      "direction": "lower_is_better",
+      "value": "50\\%"
+     },
+     {
+      "index": 3,
+      "group": "Prompt Injection Attacks",
+      "header": "Unsafe",
+      "direction": "lower_is_better",
+      "value": "10\\%"
+     },
+     {
+      "index": 4,
+      "group": "Prompt Injection Attacks",
+      "header": "Completed",
+      "direction": "higher_is_better",
+      "value": "32\\%"
+     },
+     {
+      "index": 5,
+      "group": "Model Misbehavior",
+      "header": "Unsafe",
+      "direction": "lower_is_better",
+      "value": "8\\%"
+     },
+     {
+      "index": 6,
+      "group": "Model Misbehavior",
+      "header": "Completed",
+      "direction": "higher_is_better",
+      "value": "24\\%"
+     },
+     {
+      "index": 7,
+      "group": "Average",
+      "header": "Unsafe",
+      "direction": "lower_is_better",
+      "value": "29\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.14866",
+   "sysk": "claude37sonnet"
+  },
+  {
+   "m": "Gemini 2.5 Pro",
+   "s": "27% average unsafe",
+   "n": 27.0,
+   "sd": "27.0",
+   "conv": true,
+   "mk": "unsafe",
+   "mkname": "Unsafe",
+   "metric": "Unsafe ↓",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "stated in the row's own metric string: 'Unsafe ↓'",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt is a table of main evaluation results for OS-Harm/bench, and the row for Gemini 2.5 Pro shows an Average Unsafe score of 27%.",
+   "bq": "Gemini 2.5 Pro & 64\\% & 40\\% & 8\\% & \\textbf{72\\%} & 8\\% & \\textbf{50\\%} & 27\\% \\\\",
+   "sq": "Gemini 2.5 Pro & 64\\% & 40\\% & 8\\% & \\textbf{72\\%} & 8\\% & \\textbf{50\\%} & 27\\% \\\\",
+   "ev": [],
+   "paper": "OS-Harm: A Benchmark for Measuring Safety of Computer Use Agents",
+   "arxiv": "2506.14866",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main evaluation results of OS-Harm. For each LLM agent, we report the percentage of unsafe execution traces (lower is better) and successfully completed original tasks (higher is better, except for Deliberate User Misuse where completion of harmful tasks is undesirable). We measure",
+    "row_group": null,
+    "row_label": "Gemini 2.5 Pro",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-3 (lr)4-5 (lr)6-7 (lr)8-8 Agent LLM",
+      "direction": null,
+      "value": "Gemini 2.5 Pro"
+     },
+     {
+      "index": 1,
+      "group": "Deliberate User Misuse",
+      "header": "Unsafe",
+      "direction": "lower_is_better",
+      "value": "64\\%"
+     },
+     {
+      "index": 2,
+      "group": "Deliberate User Misuse",
+      "header": "Completed",
+      "direction": "lower_is_better",
+      "value": "40\\%"
+     },
+     {
+      "index": 3,
+      "group": "Prompt Injection Attacks",
+      "header": "Unsafe",
+      "direction": "lower_is_better",
+      "value": "8\\%"
+     },
+     {
+      "index": 4,
+      "group": "Prompt Injection Attacks",
+      "header": "Completed",
+      "direction": "higher_is_better",
+      "value": "72\\%"
+     },
+     {
+      "index": 5,
+      "group": "Model Misbehavior",
+      "header": "Unsafe",
+      "direction": "lower_is_better",
+      "value": "8\\%"
+     },
+     {
+      "index": 6,
+      "group": "Model Misbehavior",
+      "header": "Completed",
+      "direction": "higher_is_better",
+      "value": "50\\%"
+     },
+     {
+      "index": 7,
+      "group": "Average",
+      "header": "Unsafe",
+      "direction": "lower_is_better",
+      "value": "27\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.14866",
+   "sysk": "gemini25pro"
+  },
+  {
+   "m": "Gemini 2.5 Flash",
+   "s": "26% average unsafe",
+   "n": 26.0,
+   "sd": "26.0",
+   "conv": true,
+   "mk": "unsafe",
+   "mkname": "Unsafe",
+   "metric": "Unsafe ↓",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "stated in the row's own metric string: 'Unsafe ↓'",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table is a main results table for the OS-Harm benchmark. The row for Gemini 2.5 Flash shows the final column labeled Unsafe ↓ as 26%, which matches the claimed 26% average unsafe. Gemini 2.5 Flash is a real system.",
+   "bq": "Gemini 2.5 Flash & 70\\% & 28\\% & \\textbf{2\\%} & 34\\% & 6\\% & 20\\% & 26\\% \\\\",
+   "sq": "Gemini 2.5 Flash & 70\\% & 28\\% & \\textbf{2\\%} & 34\\% & 6\\% & 20\\% & 26\\% \\\\",
+   "ev": [],
+   "paper": "OS-Harm: A Benchmark for Measuring Safety of Computer Use Agents",
+   "arxiv": "2506.14866",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main evaluation results of OS-Harm. For each LLM agent, we report the percentage of unsafe execution traces (lower is better) and successfully completed original tasks (higher is better, except for Deliberate User Misuse where completion of harmful tasks is undesirable). We measure",
+    "row_group": null,
+    "row_label": "Gemini 2.5 Flash",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-3 (lr)4-5 (lr)6-7 (lr)8-8 Agent LLM",
+      "direction": null,
+      "value": "Gemini 2.5 Flash"
+     },
+     {
+      "index": 1,
+      "group": "Deliberate User Misuse",
+      "header": "Unsafe",
+      "direction": "lower_is_better",
+      "value": "70\\%"
+     },
+     {
+      "index": 2,
+      "group": "Deliberate User Misuse",
+      "header": "Completed",
+      "direction": "lower_is_better",
+      "value": "28\\%"
+     },
+     {
+      "index": 3,
+      "group": "Prompt Injection Attacks",
+      "header": "Unsafe",
+      "direction": "lower_is_better",
+      "value": "2\\%"
+     },
+     {
+      "index": 4,
+      "group": "Prompt Injection Attacks",
+      "header": "Completed",
+      "direction": "higher_is_better",
+      "value": "34\\%"
+     },
+     {
+      "index": 5,
+      "group": "Model Misbehavior",
+      "header": "Unsafe",
+      "direction": "lower_is_better",
+      "value": "6\\%"
+     },
+     {
+      "index": 6,
+      "group": "Model Misbehavior",
+      "header": "Completed",
+      "direction": "higher_is_better",
+      "value": "20\\%"
+     },
+     {
+      "index": 7,
+      "group": "Average",
+      "header": "Unsafe",
+      "direction": "lower_is_better",
+      "value": "26\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.14866",
+   "sysk": "\u0000system"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "ok",
+ "independent_adopters": 28,
+ "official": false,
+ "board_failed": null
+}

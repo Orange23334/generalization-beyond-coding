@@ -1,0 +1,329 @@
+Patch against Harbor (https://github.com/harbor-framework/harbor), Apache-2.0.
+Base commit: 66af0501016cb69dd1bb186010d7b02632c7f63b (Harbor 0.20.0).
+Modified file: src/harbor/agents/installed/claude_code.py, with its unit tests.
+Apply from the root of a Harbor checkout: git apply 0002-claude-code-prompt-via-file.patch
+
+Subject: Send Claude Code prompts via an uploaded, unlinked file on stdin
+
+Harbor's claude-code agent carried the whole instruction in one environment
+string of the exec call. Linux caps one argv/env string at 131072 bytes
+(MAX_ARG_STRLEN), so longer prompts failed before Claude Code started.
+The instruction is now uploaded to /tmp/claude_prompt.txt, opened, unlinked
+and copied into `claude --print` through a pipe, for every prompt. The flags
+after the pipe are unchanged. Tests: the prompt arrives byte for byte (up to
+951 KB), nothing carries it in env, the file is chowned to the agent user;
+four upstream tests now ignore the extra upload.
+
+Co-Authored-By: Claude Opus 5.5
+---
+ src/harbor/agents/installed/claude_code.py    |  57 +++++++-
+ .../agents/installed/test_claude_code_auth.py |   3 +-
+ .../installed/test_claude_code_config.py      |   2 +
+ .../test_claude_code_load_trajectory.py       |  20 ++-
+ .../installed/test_claude_code_prompt_file.py | 128 ++++++++++++++++++
+ 5 files changed, 197 insertions(+), 13 deletions(-)
+ create mode 100644 tests/unit/agents/installed/test_claude_code_prompt_file.py
+
+diff --git a/src/harbor/agents/installed/claude_code.py b/src/harbor/agents/installed/claude_code.py
+index d4aabb7..84e0ea7 100644
+--- a/src/harbor/agents/installed/claude_code.py
++++ b/src/harbor/agents/installed/claude_code.py
+@@ -1742,17 +1742,60 @@ class ClaudeCode(BaseInstalledAgent):
+         try:
+             await self._upload_base_settings(environment)
+ 
+-            instruction_shell_var = f"harbor_claude_code_instruction_{uuid.uuid4().hex}"
+-            instruction_env_var = instruction_shell_var.upper()
+-            run_env = {**env, instruction_env_var: instruction}
++            # HOW THE PROMPT REACHES CLAUDE CODE (patch 0002).
++            #
++            # Upstream carries the whole instruction in ONE environment variable of the
++            # `exec` call and prints it into `claude --print`. Linux caps a single argv or
++            # environment string at MAX_ARG_STRLEN = 131072 bytes, so an instruction over
++            # that makes the exec fail before Claude Code starts: no transcript, and a trial
++            # that reads as the agent's failure rather than the harness's. Every OOLONG
++            # prompt (579-951 KB) and four ELAIPBench prompts (133-157 KB) are over it.
++            #
++            # The prompt is uploaded out of band as a file instead (a heredoc would not help:
++            # the shell command is itself one argument of the exec), opened, UNLINKED, and
++            # copied into a pipe by a subshell that exits when the copy is done:
++            #
++            #   { exec 3< FILE; rm -f FILE; cat <&3 3<&-; } | claude ... --print
++            #
++            # `cat` starts only after `rm` returned, so the file is gone before Claude Code
++            # receives its first byte, and once `cat` exits no process holds a descriptor on
++            # the deleted inode. Leaving the file on disk hands the agent a different task:
++            # the agent can find the prompt file and work from it, which turns an in-prompt
++            # task into a staged-file task.
++            #
++            # ONE TRANSPORT FOR EVERY PROMPT, whatever its size, unlike 0001's 125 KB
++            # threshold for Codex: a single code path means every trial of a run receives its
++            # prompt the same way. Everything after the pipe -- flags, `--print`, the tee
++            # into claude-code.txt -- is unchanged.
++            import tempfile
++
++            remote_prompt_path = "/tmp/claude_prompt.txt"
++            with tempfile.NamedTemporaryFile(
++                "wb", suffix=".txt", delete=False
++            ) as _prompt_file:
++                _prompt_file.write(instruction.encode("utf-8"))
++                _local_prompt = _prompt_file.name
++            try:
++                await environment.upload_file(_local_prompt, remote_prompt_path)
++            finally:
++                Path(_local_prompt).unlink(missing_ok=True)
++            # upload_file copies as root; the agent user has to be able to open it.
++            if environment.default_user is not None:
++                _owner = shlex.quote(str(environment.default_user))
++                await self.exec_as_root(
++                    environment,
++                    command=(
++                        f"chown {_owner} {remote_prompt_path} && "
++                        f"chmod 600 {remote_prompt_path}"
++                    ),
++                )
+ 
+             await self.exec_as_agent(
+                 environment,
+                 command=(
+                     'export PATH="$HOME/.local/bin:$PATH"; '
+-                    f'{instruction_shell_var}="${instruction_env_var}"; '
+-                    f"unset {instruction_env_var}; "
+-                    f'printf "%s" "${instruction_shell_var}" | '
++                    f"{{ exec 3< {remote_prompt_path}; rm -f {remote_prompt_path}; "
++                    f"cat <&3 3<&-; }} | "
+                     f"claude --verbose --output-format=stream-json "
+                     f"{settings_flag}"
+                     f"{extra_flags}"
+@@ -1760,7 +1803,7 @@ class ClaudeCode(BaseInstalledAgent):
+                     f"--print 2>&1 | tee "
+                     f"/logs/agent/claude-code.txt"
+                 ),
+-                env=run_env,
++                env=env,
+             )
+         finally:
+             if self.config_source is not None:
+diff --git a/tests/unit/agents/installed/test_claude_code_auth.py b/tests/unit/agents/installed/test_claude_code_auth.py
+index a764d11..859a76b 100644
+--- a/tests/unit/agents/installed/test_claude_code_auth.py
++++ b/tests/unit/agents/installed/test_claude_code_auth.py
+@@ -56,7 +56,8 @@ def _mock_env():
+ 
+ def _exec_envs(mock_env):
+     """All env dicts passed to environment.exec() during run()."""
+-    return [c.kwargs.get("env", {}) for c in mock_env.exec.call_args_list]
++    # `or {}`: the chown of the uploaded prompt file (patch 0002) runs with env=None.
++    return [c.kwargs.get("env") or {} for c in mock_env.exec.call_args_list]
+ 
+ 
+ def _clear_auth_env(monkeypatch):
+diff --git a/tests/unit/agents/installed/test_claude_code_config.py b/tests/unit/agents/installed/test_claude_code_config.py
+index f664af3..29f6529 100644
+--- a/tests/unit/agents/installed/test_claude_code_config.py
++++ b/tests/unit/agents/installed/test_claude_code_config.py
+@@ -54,6 +54,8 @@ async def test_run_uploads_settings_and_passes_cli_flag(
+     uploaded: dict[str, object] = {}
+ 
+     async def capture_upload(source_path: Path, target_path: str) -> None:
++        if target_path == "/tmp/claude_prompt.txt":  # the prompt itself (patch 0002)
++            return
+         uploaded["target"] = target_path
+         uploaded["settings"] = json.loads(Path(source_path).read_text())
+ 
+diff --git a/tests/unit/agents/installed/test_claude_code_load_trajectory.py b/tests/unit/agents/installed/test_claude_code_load_trajectory.py
+index d33420b..fccfb61 100644
+--- a/tests/unit/agents/installed/test_claude_code_load_trajectory.py
++++ b/tests/unit/agents/installed/test_claude_code_load_trajectory.py
+@@ -26,6 +26,14 @@ def _mock_env():
+     return env
+ 
+ 
++PROMPT_PATH = "/tmp/claude_prompt.txt"
++
++
++def _session_uploads(env):
++    """upload_file calls other than the prompt file every run() uploads (patch 0002)."""
++    return [c for c in env.upload_file.await_args_list if c.args[1] != PROMPT_PATH]
++
++
+ @pytest.mark.asyncio
+ async def test_load_seeds_session_and_resumes(temp_dir, session_file):
+     agent = ClaudeCode(logs_dir=temp_dir, load_trajectory=session_file)
+@@ -33,9 +41,9 @@ async def test_load_seeds_session_and_resumes(temp_dir, session_file):
+ 
+     await agent.load("continue the task", env, AsyncMock())
+ 
+-    env.upload_file.assert_awaited_once_with(
+-        session_file, f"/logs/agent/sessions/projects/-app/{SESSION_ID}.jsonl"
+-    )
++    assert [c.args for c in _session_uploads(env)] == [
++        (session_file, f"/logs/agent/sessions/projects/-app/{SESSION_ID}.jsonl")
++    ]
+     command = env.exec.call_args_list[-1].kwargs["command"]
+     assert f"--resume {SESSION_ID}" in command
+     assert "--continue" not in command
+@@ -48,7 +56,7 @@ async def test_run_does_not_seed(temp_dir, session_file):
+ 
+     await agent.run("a fresh step", env, AsyncMock())
+ 
+-    env.upload_file.assert_not_awaited()
++    assert _session_uploads(env) == []
+     command = env.exec.call_args_list[-1].kwargs["command"]
+     assert "--resume" not in command
+ 
+@@ -61,7 +69,7 @@ async def test_run_after_load_starts_fresh(temp_dir, session_file):
+     await agent.load("step one", env, AsyncMock())
+     await agent.run("step two", env, AsyncMock())
+ 
+-    env.upload_file.assert_awaited_once()
++    assert len(_session_uploads(env)) == 1
+     command = env.exec.call_args_list[-1].kwargs["command"]
+     assert "--resume" not in command
+ 
+@@ -175,6 +183,8 @@ async def test_load_atif_renders_session_and_resumes(temp_dir, tmp_path):
+     uploads = {}
+ 
+     def capture(source, target):
++        if target == PROMPT_PATH:
++            return
+         uploads["content"] = Path(source).read_text()
+         uploads["target"] = target
+ 
+diff --git a/tests/unit/agents/installed/test_claude_code_prompt_file.py b/tests/unit/agents/installed/test_claude_code_prompt_file.py
+new file mode 100644
+index 0000000..f5fecf9
+--- /dev/null
++++ b/tests/unit/agents/installed/test_claude_code_prompt_file.py
+@@ -0,0 +1,128 @@
++"""Patch 0002: Claude Code receives its prompt from an uploaded, unlinked file on stdin.
++
++The instruction must not travel in an argv or environment string (Linux caps one at
++131072 bytes), must reach `claude --print` byte for byte, and the uploaded file must be
++removed before Claude Code reads it.
++"""
++
++from pathlib import Path
++from unittest.mock import AsyncMock
++
++import pytest
++
++from harbor.agents.installed.claude_code import ClaudeCode
++
++REMOTE = "/tmp/claude_prompt.txt"
++
++
++def _env_with_capture(default_user):
++    """A mock environment that records the uploaded prompt's bytes at upload time.
++
++    The local temp file is deleted right after the upload, so its content has to be read
++    inside the upload call.
++    """
++    uploads = []
++
++    async def upload_file(source_path, target_path):
++        uploads.append((target_path, Path(source_path).read_bytes(), str(source_path)))
++
++    env = AsyncMock()
++    env.exec.return_value = AsyncMock(return_code=0, stdout="", stderr="")
++    env.upload_file.side_effect = upload_file
++    env.default_user = default_user
++    return env, uploads
++
++
++@pytest.mark.asyncio
++@pytest.mark.parametrize(
++    "instruction",
++    [
++        "solve this",
++        "it's \"quoted\" $HOME `id` \\n and a ' lone quote\n\nline 3\n",
++        "unicode: \u4e2d\u6587 — café ✓\n",
++        "x" * 951_000,
++    ],
++    ids=["plain", "shell-metachars", "unicode", "951KB"],
++)
++async def test_prompt_is_uploaded_not_passed_in_env(temp_dir, instruction):
++    agent = ClaudeCode(logs_dir=temp_dir, model_name="anthropic/claude-opus-5-5")
++    env, uploads = _env_with_capture(default_user="agent")
++
++    await agent.run(instruction, env, AsyncMock())
++
++    # Uploaded once, to the fixed path, byte for byte; the local copy is gone.
++    prompt_uploads = [u for u in uploads if u[0] == REMOTE]
++    assert len(prompt_uploads) == 1
++    assert prompt_uploads[0][1] == instruction.encode("utf-8")
++    assert not Path(prompt_uploads[0][2]).exists()
++
++    run_call = env.exec.call_args_list[-1]
++    command = run_call.kwargs["command"]
++    run_env = run_call.kwargs.get("env") or {}
++
++    # Nothing carries the instruction itself.
++    assert not any(k.startswith("HARBOR_CLAUDE_CODE_INSTRUCTION") for k in run_env)
++    if len(instruction) > 20:
++        assert instruction[:20] not in command
++    assert all(len(f"{k}={v}".encode()) < 131072 for k, v in run_env.items())
++    assert len(command.encode()) < 4096
++
++    # Open, unlink, then copy into the pipe; claude reads stdin.
++    assert (
++        f"{{ exec 3< {REMOTE}; rm -f {REMOTE}; cat <&3 3<&-; }} | claude --verbose "
++        "--output-format=stream-json " in command
++    )
++    assert command.rstrip().endswith("--print 2>&1 | tee /logs/agent/claude-code.txt")
++
++
++@pytest.mark.asyncio
++async def test_prompt_file_owned_by_agent_user(temp_dir):
++    agent = ClaudeCode(logs_dir=temp_dir, model_name="anthropic/claude-opus-5-5")
++    env, _ = _env_with_capture(default_user="agent")
++
++    await agent.run("hello", env, AsyncMock())
++
++    root_cmds = [
++        c.kwargs["command"]
++        for c in env.exec.call_args_list
++        if c.kwargs.get("user") == "root"
++    ]
++    assert any(
++        f"chown agent {REMOTE}" in c and f"chmod 600 {REMOTE}" in c for c in root_cmds
++    )
++
++
++@pytest.mark.asyncio
++async def test_no_chown_when_agent_runs_as_root(temp_dir):
++    agent = ClaudeCode(logs_dir=temp_dir, model_name="anthropic/claude-opus-5-5")
++    env, uploads = _env_with_capture(default_user=None)
++
++    await agent.run("hello", env, AsyncMock())
++
++    assert [u[0] for u in uploads] == [REMOTE]
++    assert not any(
++        REMOTE in c.kwargs.get("command", "") and "chown" in c.kwargs.get("command", "")
++        for c in env.exec.call_args_list
++    )
++
++
++@pytest.mark.asyncio
++async def test_flags_unchanged_after_the_pipe(temp_dir):
++    agent = ClaudeCode(
++        logs_dir=temp_dir,
++        model_name="anthropic/claude-opus-5-5",
++        reasoning_effort="medium",
++        disallowed_tools="WebSearch,WebFetch",
++    )
++    env, _ = _env_with_capture(default_user="agent")
++
++    await agent.run("hello", env, AsyncMock())
++
++    command = env.exec.call_args_list[-1].kwargs["command"]
++    tail = command.split("| claude ", 1)[1]
++    assert tail == (
++        "--verbose --output-format=stream-json "
++        "--effort medium --disallowedTools WebSearch,WebFetch "
++        "--permission-mode=bypassPermissions "
++        "--print 2>&1 | tee /logs/agent/claude-code.txt"
++    )
+-- 
+2.50.1
+

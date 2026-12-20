@@ -1,0 +1,3436 @@
+{
+ "name": "CLAPnq (CLAPNQ: Cohesive Long-form Answers from Passages in Natural Questions for RAG systems)",
+ "short": "CLAPnq (CLAPNQ: Cohesive Long-form Answers…)",
+ "tier": "D1",
+ "tier_reason": "1 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+ "run_value": {
+  "tier": "D1",
+  "reason": "1 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": 4946,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "RAG / long-form open-domain question answering (Wikipedia, from Natural Questions)",
+ "year": 2024,
+ "sota_claim": "RougeL 57.7 (generation, gold passage); 41.6 full RAG pipeline (E5-base-v2 retriever)",
+ "openness": "open-source",
+ "primary_metric": "ndcg 10",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "ndcg 10",
+ "metric_defs": {
+  "ndcg 10": {
+   "names": [
+    "nDCG@10"
+   ],
+   "quote": "We report the commonly used retrieval metrics of nDCG@10 and Recall@10 for retrieval.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "recall": {
+   "names": [
+    "Recall@10",
+    "Recall (this is the same as Rouge1)"
+   ],
+   "quote": "We report the commonly used retrieval metrics of nDCG@10 and Recall@10 for retrieval.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "rouge": {
+   "names": [
+    "ROUGE"
+   ],
+   "quote": "The first two are the commonly used \\rouge{} and Recall (this is the same as Rouge1).",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "rouge p": {
+   "names": [
+    "ROUGE_p"
+   ],
+   "quote": "We also provide \\rouge{}$_p$ which is an extractiveness metric that measures how \\textit{faithful} the response is.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "length in characters": {
+   "names": [
+    "length (in characters)"
+   ],
+   "quote": "In addition, we also provide the length (in characters) of the answer.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "accuracy": {
+   "names": [
+    "unanswerable accuracy"
+   ],
+   "quote": "Finally, we also provide the \\textit{unanswerable} accuracy.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "ndcg 1": {
+   "names": [
+    "nDCG@1"
+   ],
+   "quote": "We provide nDCG results for 1, 3 and 5 in addition to 10 to illustrate the potential impact on the full RAG pipeline which we report in Section~\\ref{sec:RAG}.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "ndcg 3": {
+   "names": [
+    "nDCG@3"
+   ],
+   "quote": "We provide nDCG results for 1, 3 and 5 in addition to 10 to illustrate the potential impact on the full RAG pipeline which we report in Section~\\ref{sec:RAG}.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "ndcg 5": {
+   "names": [
+    "nDCG@5"
+   ],
+   "quote": "We provide nDCG results for 1, 3 and 5 in addition to 10 to illustrate the potential impact on the full RAG pipeline which we report in Section~\\ref{sec:RAG}.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "faithscore": {
+   "names": [
+    "FaithScore"
+   ],
+   "quote": "A benchmark-specific faithfulness score for answers; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "agasf": {
+   "names": [
+    "agasF"
+   ],
+   "quote": "A benchmark-specific score abbreviated as agasF; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 39,
+ "papers": 7,
+ "rowcount": 15,
+ "when": "2024-04",
+ "ver": "e12",
+ "arxiv": "2404.02103",
+ "rows": [
+  {
+   "m": "dynamic token pruning mechanism",
+   "s": "up to a 1.74-fold speed-up",
+   "n": 1.74,
+   "sd": "up to a 1.74-fold speed-up",
+   "conv": false,
+   "mk": "speed up",
+   "mkname": "speed-up",
+   "metric": "speed-up",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "speed-up",
+    "why": "this row reports speed-up; this benchmark is scored on ndcg 10"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted text explicitly states that the proposed dynamic token pruning mechanism achieves up to a 1.74-fold speed-up on the ASQA and CLAPNQ benchmarks compared to the original FiD model. This matches the claimed method, backbone, metric, and includes CLAPNQ.",
+   "bq": "Experimental evaluations on two LFQA benchmarks, ASQA and CLAPNQ, demonstrate that the proposed method achieves up to a 1.74-fold speed-up while maintaining minimal degradation in answer quality, effectively enhancing computational efficiency compared to the original FiD model.",
+   "sq": "Experimental evaluations on two LFQA benchmarks, ASQA and CLAPNQ, demonstrate that the proposed method achieves up to a 1.74-fold speed-up while maintaining minimal degradation in answer quality, effectively enhancing computational efficiency compared to the original FiD model.",
+   "ev": [],
+   "paper": "Accelerating Inference in Retrieval-Augmented Generation Models for Long-Form Qu",
+   "arxiv": null,
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "FiD",
+     "backbone_quote": "Our method selectively identifies and removes tokens predicted to have low contributions to answer generation by jointly considering their contextual information and attention scores within the FiD encoder.",
+     "method_type_reason": "The excerpt describes a SOLVER method that modifies the FiD model to reduce decoder computation; it is not the benchmark environment or harness.",
+     "score_settings": [
+      {
+       "setting": "ASQA and CLAPNQ",
+       "score": "up to a 1.74-fold speed-up",
+       "quote": "Experimental evaluations on two LFQA benchmarks, ASQA and CLAPNQ, demonstrate that the proposed method achieves up to a 1.74-fold speed-up while maintaining minimal degradation in answer quality, effectively enhancing computational efficiency compared to the original FiD model.",
+       "verified": false
+      }
+     ],
+     "metric_quote": "demonstrate that the proposed method achieves up to a 1.74-fold speed-up",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt names the method and reports its evaluated outcome, but provides no runnable code, implementation details, or full experimental protocol beyond the speed-up claim.",
+     "confidence": 0.92
+    },
+    "n_changed": 8
+   },
+   "backbone": "Fusion-in-Decoder (FiD)",
+   "year": 2025,
+   "when": null,
+   "release": null,
+   "maker": null,
+   "pk": "acceleratinginferenceinretrievalaugmentedgenerat",
+   "sysk": "dynamictokenpruningmechanism"
+  },
+  {
+   "m": "CLAPnq-T5-lg",
+   "s": "57.7",
+   "n": 57.7,
+   "sd": "57.7",
+   "conv": false,
+   "mk": "rouge",
+   "mkname": "ROUGE",
+   "metric": "RougeL",
+   "sub": "fine_tuned",
+   "sub_why": "Paper says FLAN-T5-Large was fine-tuned for this experiment.",
+   "mnote": {
+    "kind": "other",
+    "label": "RougeL",
+    "why": "this row reports RougeL; this benchmark is scored on ndcg 10"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row for CLAPnq-T5-lg includes 57.7 in the RougeL column on the CLAPnq benchmark, matching the claimed method/backbone/metric.",
+   "bq": "Generation results with the gold passage using RougeL, Recall, RougeL$_p$, Length and Unanswerable accuracy as metrics.",
+   "sq": "CLAPnq-T5-lg  &\t\t-\t& 57.2 & 68.3 & 51.0 &  318 & 89.2\t&\t\t57.7\t\t&\t69.5\t\t\t&\t51.7 & 351  &\t86.8\t",
+   "ev": [
+    {
+     "quote": "Generation results with the gold passage using RougeL, Recall, RougeL$_p$, Length and Unanswerable accuracy as metrics.",
+     "roles": [
+      "names_benchmark",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "CLAPnq-T5-lg  &\t\t-\t& 57.2 & 68.3 & 51.0 &  318 & 89.2\t&\t\t57.7\t\t&\t69.5\t\t\t&\t51.7 & 351  &\t86.8\t",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "CLAPnq: Cohesive Long-form Answers from Passages in Natural Questions for RAG sy",
+   "arxiv": "2404.02103",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Generation results with the gold passage using RougeL, Recall, RougeL_p, Length and Unanswerable accuracy as metrics. Experiments using pre-trained models, few-shot (1 answerable / 1 unanswerable examples), the fine-tuned model, CLAPnq-T5-lg, and a full passage baseline. tab:generation_res",
+    "row_group": null,
+    "row_label": "CLAPnq-T5-lg",
+    "n_header_rows": 8,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "FLAN-T5-XXL",
+      "direction": null,
+      "value": "CLAPnq-T5-lg"
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "1/1",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 2,
+      "group": "Answerable",
+      "header": "28.3",
+      "direction": null,
+      "value": "57.2"
+     },
+     {
+      "index": 3,
+      "group": "Answerable",
+      "header": "21.1",
+      "direction": null,
+      "value": "68.3"
+     },
+     {
+      "index": 4,
+      "group": "Answerable",
+      "header": "13.0",
+      "direction": null,
+      "value": "51.0"
+     },
+     {
+      "index": 5,
+      "group": "Answerable",
+      "header": "63",
+      "direction": null,
+      "value": "318"
+     },
+     {
+      "index": 6,
+      "group": "Un-",
+      "header": "84.8",
+      "direction": null,
+      "value": "89.2"
+     },
+     {
+      "index": 7,
+      "group": "Answerable",
+      "header": "24.0",
+      "direction": null,
+      "value": "57.7"
+     },
+     {
+      "index": 8,
+      "group": "Answerable",
+      "header": "17.2",
+      "direction": null,
+      "value": "69.5"
+     },
+     {
+      "index": 9,
+      "group": "Answerable",
+      "header": "11.4",
+      "direction": null,
+      "value": "51.7"
+     },
+     {
+      "index": 10,
+      "group": "Answerable",
+      "header": "63",
+      "direction": null,
+      "value": "351"
+     },
+     {
+      "index": 11,
+      "group": "Un-",
+      "header": "89.2",
+      "direction": null,
+      "value": "86.8"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "28.3",
+     "value": "57.2",
+     "group": "Answerable",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "21.1",
+     "value": "68.3",
+     "group": "Answerable",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "13.0",
+     "value": "51.0",
+     "group": "Answerable",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "63",
+     "value": "318",
+     "group": "Answerable",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "84.8",
+     "value": "89.2",
+     "group": "Un-",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "24.0",
+     "value": "57.7",
+     "group": "Answerable",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "17.2",
+     "value": "69.5",
+     "group": "Answerable",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "11.4",
+     "value": "51.7",
+     "group": "Answerable",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "63",
+     "value": "351",
+     "group": "Answerable",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "89.2",
+     "value": "86.8",
+     "group": "Un-",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "FLAN-T5-XXL",
+     "value": "CLAPnq-T5-lg",
+     "group": ""
+    },
+    {
+     "header": "1/1",
+     "value": "-",
+     "group": ""
+    },
+    {
+     "header": "28.3",
+     "value": "57.2",
+     "group": "Answerable"
+    },
+    {
+     "header": "21.1",
+     "value": "68.3",
+     "group": "Answerable"
+    },
+    {
+     "header": "13.0",
+     "value": "51.0",
+     "group": "Answerable"
+    },
+    {
+     "header": "63",
+     "value": "318",
+     "group": "Answerable"
+    },
+    {
+     "header": "84.8",
+     "value": "89.2",
+     "group": "Un-"
+    },
+    {
+     "header": "24.0",
+     "value": "57.7",
+     "group": "Answerable"
+    },
+    {
+     "header": "17.2",
+     "value": "69.5",
+     "group": "Answerable"
+    },
+    {
+     "header": "11.4",
+     "value": "51.7",
+     "group": "Answerable"
+    },
+    {
+     "header": "63",
+     "value": "351",
+     "group": "Answerable"
+    }
+   ],
+   "align_why": "No column is labeled with the benchmark's own metric 'speed-up'; the table headers are Answerable/Unanswerable metrics and a length/count column instead.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": null,
+    "on_what": "cohesive long-form answer generation from a long passage in the CLAPnq benchmark",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "CLAPnq-T5-lg can accurately generate a cohesive answer based on a long passage and, as a consequence, eliminates a lot of the work of building a RAG system, yet still cannot perform retrieval.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "T5-lg",
+   "year": null,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.02103",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "HyDE",
+   "s": "42",
+   "n": 42.0,
+   "sd": "42.0",
+   "conv": true,
+   "mk": "ndcg 10",
+   "mkname": "nDCG@10",
+   "metric": "nDCG and recall (R@10)",
+   "sub": "retrieval",
+   "sub_why": "HyDE is a retrieval method; paper compares its RAG performance.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "hyde/hyde",
+   "cov": "unrelated",
+   "pushed": "2024-09-23T13:12:27Z",
+   "archived": false,
+   "stars": 1664,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quote matches the CLAPNQ appendix table for the HyDE row under the E5-base-v2 (ours) and +HyDE entries. The claimed 42 is the nDCG@1 value for HyDE in the CLAPnq benchmark table. HyDE is a real retrieval method/system.",
+   "bq": "In order to investigate the dependence of HyDE on factual information for improving retrieval performance, we do additional analysis. We select CLAPNQ \\citep{rosenthal2024clapnq} as a recently curated RAG dataset where the knowledge store is based on publicly available information (like SQuAD).",
+   "sq": "+ HyDE & $42$ & $57$ & $61$ & $63$ & $85$ \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Baselines for ClapNQ with HyDE.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "E5-base-v2 (ours) & $36$ & $51$ & $54$ & $58$ & $82$ \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "+ HyDE & $42$ & $57$ & $61$ & $63$ & $85$ \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "all-mpnet-base-v2 & $37$ & $51$ & $56$ & $61$ & $87$ \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "+ HyDE & $39$ & $56$ & $60$ & $63$ & $88$ \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Question-Based Retrieval using Atomic Units for Enterprise RAG",
+   "arxiv": "2405.12363",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Baselines for ClapNQ with HyDE.",
+    "row_group": null,
+    "row_label": "+ HyDE",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "+ HyDE"
+     },
+     {
+      "index": 1,
+      "group": "nDCG@1",
+      "header": "nDCG@1",
+      "direction": null,
+      "value": "42"
+     },
+     {
+      "index": 2,
+      "group": "nDCG@3",
+      "header": "nDCG@3",
+      "direction": null,
+      "value": "57"
+     },
+     {
+      "index": 3,
+      "group": "nDCG@5",
+      "header": "nDCG@5",
+      "direction": null,
+      "value": "61"
+     },
+     {
+      "index": 4,
+      "group": "nDCG@10",
+      "header": "nDCG@10",
+      "direction": null,
+      "value": "63"
+     },
+     {
+      "index": 5,
+      "group": "R@10",
+      "header": "R@10",
+      "direction": null,
+      "value": "85"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "nDCG@1",
+     "value": "42",
+     "group": "nDCG@1",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "nDCG@3",
+     "value": "57",
+     "group": "nDCG@3",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "nDCG@5",
+     "value": "61",
+     "group": "nDCG@5",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "nDCG@10",
+     "value": "63",
+     "group": "nDCG@10",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R@10",
+     "value": "85",
+     "group": "R@10",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "None of the headers match the benchmark's own metric of speed-up; the table reports nDCG@k and R@10, which are standard retrieval metrics rather than speed-up.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "The atomic breakdown of the chunk enables more accurate retrieval.",
+    "claims_to_beat": "chunks",
+    "on_what": "retrieval accuracy / recall in the enterprise RAG retrieval step",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "nDCG@1",
+     "score": "42"
+    },
+    {
+     "metric": "nDCG@3",
+     "score": "57"
+    },
+    {
+     "metric": "nDCG@5",
+     "score": "61"
+    },
+    {
+     "metric": "nDCG@10",
+     "score": "63"
+    },
+    {
+     "metric": "R@10",
+     "score": "85"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "E5-base-v2 (ours) + HyDE",
+     "backbone": "E5-base-v2",
+     "backbone_quote": "E5-base-v2 (ours)",
+     "method_type": "model",
+     "method_type_reason": "This is a solver method: a retrieval model setup (embedder + HyDE) evaluated on the CLAPNQ benchmark, not the benchmark environment or harness.",
+     "score_settings": [
+      {
+       "setting": "nDCG@1",
+       "score": "42",
+       "quote": "+ HyDE & $42$ & $57$ & $61$ & $63$ & $85$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "nDCG@3",
+       "score": "57",
+       "quote": "+ HyDE & $42$ & $57$ & $61$ & $63$ & $85$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "nDCG@5",
+       "score": "61",
+       "quote": "+ HyDE & $42$ & $57$ & $61$ & $63$ & $85$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "nDCG@10",
+       "score": "63",
+       "quote": "+ HyDE & $42$ & $57$ & $61$ & $63$ & $85$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "R@10",
+       "score": "85",
+       "quote": "+ HyDE & $42$ & $57$ & $61$ & $63$ & $85$ \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We select CLAPNQ \\citep{rosenthal2024clapnq} as a recently curated RAG dataset where the knowledge store is based on publicly available information (like SQuAD).",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "The top 5 rows are quoted directly from \\citet{rosenthal2024clapnq}.",
+       "roles": [
+        "locates_score",
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "We select CLAPNQ \\citep{rosenthal2024clapnq} as a recently curated RAG dataset where the knowledge store is based on publicly available information (like SQuAD).",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "As well as recall, we report nDCG \\citep{jarvelin2002cumulated} here as a standard retrieval metric used in \\citet{rosenthal2024clapnq} where the order of the retrieved chunks is accounted for in calculating the performance.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt reports results and describes the setup, but does not provide runnable code or full experimental details for exact reproduction.",
+     "parent_score": "41",
+     "confidence": 0.97
+    },
+    "n_changed": 14
+   },
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-05",
+   "release": null,
+   "maker": null,
+   "pk": "2405.12363",
+   "sysk": "hyde"
+  },
+  {
+   "m": "Granite 3.3 LoRA (context relevance LoRA adapter)",
+   "s": "0.99",
+   "n": 0.99,
+   "sd": "0.99",
+   "conv": false,
+   "mk": "precision scores on re",
+   "mkname": "Precision scores on relevant labels / recall scores on irrel",
+   "metric": "Precision scores on the relevant labels; recall scores on the irrelevant labels",
+   "sub": "fine_tuned",
+   "sub_why": "LoRA adapter fine-tuned for a particular task",
+   "mnote": {
+    "kind": "other",
+    "label": "Precision scores on th",
+    "why": "this row reports Precision scores on the relevant labels; recall scores on the irrelevant labels; this benchmark is scored on ndcg 10"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the CLAPNQ row in the evaluation table, and the bold 0.99 is under the Granite 3.3 LoRA column for the context relevance adapter. The surrounding text states these are precision/recall scores for relevant/irrelevant labels, so 0.99 is a real score for this method on this benchmark.",
+   "bq": null,
+   "sq": "CLAPNQ  & 0.97 & 0.31 & 0.69 &   \\textbf{0.99} &  \\\\",
+   "ev": [
+    {
+     "quote": "    \\item Question Answering datasets, that involve \\textit{implicit-fact retrieval}(\\cite{zhao2024retrievalaugmentedgenerationrag}): CLAPNQ (\\cite{rosenthal-etal-2025-clapnq}) and Drop (\\cite{dua-etal-2019-drop}). The datasets contain pre-existing negative labels.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "    {\\bf CLAPNQ}  & 0.97 & 0.31 & 0.69 &   \\textbf{0.99} &  \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "    {\\bf CLAPNQ}  &  0.97 & 0.00 & 0.65 & \\textbf{0.99} &  \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "A Library of LLM Intrinsics for Retrieval-Augmented Generation",
+   "arxiv": "2504.11704",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Context relevance evaluation: Precision scores on the relevant labels",
+    "row_group": null,
+    "row_label": "CLAPNQ",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Evaluation Dataset",
+      "header": "2*Evaluation Dataset",
+      "direction": null,
+      "value": "CLAPNQ"
+     },
+     {
+      "index": 1,
+      "group": "Llama",
+      "header": "3.3 70B",
+      "direction": null,
+      "value": "0.97"
+     },
+     {
+      "index": 2,
+      "group": "Granite",
+      "header": "Guardian",
+      "direction": null,
+      "value": "0.31"
+     },
+     {
+      "index": 3,
+      "group": "Granite 3.3",
+      "header": "Instruct",
+      "direction": null,
+      "value": "0.69"
+     },
+     {
+      "index": 4,
+      "group": "Granite 3.3",
+      "header": "LoRA",
+      "direction": null,
+      "value": "0.99"
+     },
+     {
+      "index": 5,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": ""
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "3.3 70B",
+     "value": "0.97",
+     "group": "Llama",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Guardian",
+     "value": "0.31",
+     "group": "Granite",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Instruct",
+     "value": "0.69",
+     "group": "Granite 3.3",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "LoRA",
+     "value": "0.99",
+     "group": "Granite 3.3",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "3.3 70B",
+     "value": "0.97",
+     "group": "Llama"
+    },
+    {
+     "header": "Guardian",
+     "value": "0.31",
+     "group": "Granite"
+    },
+    {
+     "header": "Instruct",
+     "value": "0.69",
+     "group": "Granite 3.3"
+    },
+    {
+     "header": "LoRA",
+     "value": "0.99",
+     "group": "Granite 3.3"
+    }
+   ],
+   "align_why": "The table headers are model names/systems (e.g. '3.3 70B', 'Guardian', 'Instruct', 'LoRA'), not the benchmark metric 'speed-up'.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "The LoRA adapter outperforms the vanilla model in overall F1 on both answerables and unanswerables.",
+    "claims_to_beat": "the vanilla model",
+    "on_what": "overall F1 on both answerables and unanswerables",
+    "why_different_measure": "The paper says it is evaluating a different task—binary answerability classification and a Joint Answerability-Faithfulness Score—rather than the benchmark’s usual ROUGE-based answer-quality measure.",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "Granite 3.3 8b Instruct - Hallucination Detection / context relevance LoRA adapter",
+     "backbone_quote": "Granite 3.3 8b Instruct - Hallucination Detection is a LoRA adapter for ibm-granite/granite-3.3-8b-instruct fine-tuned for the hallucination detection task of model outputs.",
+     "method_type": "single_agent",
+     "method_type_reason": "This is a SOLVER: a single LoRA-adapted model used to classify document relevance / hallucination, not an environment or benchmark harness, and not a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "CLAPNQ, precision on relevant labels",
+       "score": "0.99",
+       "quote": "CLAPNQ  & 0.97 & 0.31 & 0.69 &   \\textbf{0.99} &  \\\\",
+       "verified": true
+      },
+      {
+       "setting": "CLAPNQ, recall on irrelevant labels",
+       "score": "0.99",
+       "quote": "CLAPNQ  &  0.97 & 0.00 & 0.65 & \\textbf{0.99} &  \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Question Answering datasets, that involve \\textit{implicit-fact retrieval}(\\cite{zhao2024retrievalaugmentedgenerationrag}): CLAPNQ (\\cite{rosenthal-etal-2025-clapnq}) and Drop (\\cite{dua-etal-2019-drop}).",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "CLAPNQ  & 0.97 & 0.31 & 0.69 &   \\textbf{0.99} &  \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "Question Answering datasets, that involve \\textit{implicit-fact retrieval}(\\cite{zhao2024retrievalaugmentedgenerationrag}): CLAPNQ (\\cite{rosenthal-etal-2025-clapnq}) and Drop (\\cite{dua-etal-2019-drop}).",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "evaluated_full_set": false,
+     "full_set_quote": "The training data was generated synthetically using a Mixtral model and documents from the CLAPNQ dataset (\\cite{rosenthal-etal-2025-clapnq}). Based on this corpus, we generated several pairs of documents and multi-turn conversations along with a relevant/partially relevant/irrelevant label indicating the document's relevance to the last user question.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "Based on this corpus, we generated several pairs of documents and multi-turn conversations along with a relevant/partially relevant/irrelevant label indicating the document's relevance to the last user question. We then used Mixtral as an automatic judge to validate the generated labels and filter out noisy samples.",
+     "sampling": "single",
+     "repro_evidence": "The paper reports a benchmark table and training details, but only limited implementation details are given for this specific benchmark evaluation; no full runnable evaluation harness for CLAPNQ is provided in the excerpt.",
+     "evaluated_target": "parent",
+     "parent_score": "0.99",
+     "confidence": 0.93
+    },
+    "n_changed": 16
+   },
+   "backbone": "ibm-granite/granite-3.3-8b-instruct",
+   "year": 2025,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.11704",
+   "sysk": "granite33loracontextrelevanceloraadapter"
+  },
+  {
+   "m": "Canoe",
+   "s": "65.5",
+   "n": 65.5,
+   "sd": "65.5",
+   "conv": false,
+   "mk": "faithscore fs",
+   "mkname": "FaithScore (FS)",
+   "metric": "FaithScore (FS)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (full) S1s-Z/CANOE",
+   "url": "S1s-Z/CANOE",
+   "cov": "full",
+   "pushed": "2025-07-16T10:09:41Z",
+   "archived": false,
+   "stars": 46,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote is from the CLAPnq table and the extracted row is Canoe (Canoe-LLaMA-8B). In the surrounding context, the Canoe row contains 65.5 in one of the FS columns, so the score matches this method on this benchmark. The method name refers to a real system, though the table expands it as Canoe-LLaMA-8B.",
+   "bq": null,
+   "sq": "\\rowcolor{blue!5} \\textbf{\\textsc{Canoe}-LLaMA-8B} & \\textbf{85.8} \t& \\textbf{87.8} \t& \\textbf{65.5} &\t\\textbf{79.7}  \\\\",
+   "ev": [
+    {
+     "quote": "We include a text summarization task XSum \\citep{narayan-etal-2018-dont}, a text simplification task WikiLarge \\citep{zhang-lapata-2017-sentence}, and a long-form QA task CLAPNQ \\citep{rosenthal-etal-2025-clapnq}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{Model} & \\textbf{XSum} & \\textbf{WikiLarge} & \\textbf{CLAPNQ} & \\textbf{Avg} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{QualityScore (\\%) on long-form generation tasks.}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Teaching Large Language Models to Maintain Contextual Faithfulness via Synthetic",
+   "arxiv": "2505.16483",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "To evaluate the faithfulness of generated long-form answers, called FaithScore (FS), we use MiniCheck \\citep{tang-etal-2024-minicheck} to check whether the model response is grounded in the provided context.\nMiniCheck is a state-of-the-art method to recognize if LLM output can be grounded in given contexts.\nIf the model response contains at least one statement that cannot be inferred from the context, we consider it as a negative response; otherwise, it is a positive response.\nWe also query GPT-4o to evaluate the quality of generated responses, namely QualityScore.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "QualityScore (\\%) on long-form generation tasks.",
+    "row_group": "Alpaca",
+    "row_label": "Canoe-LLaMA-8B",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "Canoe-LLaMA-8B"
+     },
+     {
+      "index": 1,
+      "group": "XSum",
+      "header": "XSum",
+      "direction": null,
+      "value": "85.8"
+     },
+     {
+      "index": 2,
+      "group": "WikiLarge",
+      "header": "WikiLarge",
+      "direction": null,
+      "value": "87.8"
+     },
+     {
+      "index": 3,
+      "group": "CLAPNQ",
+      "header": "CLAPNQ",
+      "direction": null,
+      "value": "65.5"
+     },
+     {
+      "index": 4,
+      "group": "Avg",
+      "header": "Avg",
+      "direction": null,
+      "value": "79.7"
+     }
+    ]
+   },
+   "col": "CLAPNQ",
+   "col_dir": null,
+   "group": "Alpaca",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "XSum",
+     "value": "85.8",
+     "group": "XSum",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "WikiLarge",
+     "value": "87.8",
+     "group": "WikiLarge",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "CLAPNQ",
+     "value": "65.5",
+     "group": "CLAPNQ",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg",
+     "value": "79.7",
+     "group": "Avg",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header indicates the benchmark's own metric 'speed-up'; the CLAPNQ column is a QualityScore percentage, not a speed-up measure.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "XSum",
+     "score": "85.8"
+    },
+    {
+     "metric": "WikiLarge",
+     "score": "87.8"
+    },
+    {
+     "metric": "CLAPNQ",
+     "score": "65.5"
+    },
+    {
+     "metric": "Avg",
+     "score": "79.7"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "\textsc{Canoe}",
+     "backbone": "LLaMA-3-Instruct and Qwen-2.5-Instruct",
+     "backbone_quote": "Our experiments are conducted on LLaMA-3-Instruct and Qwen-2.5-Instruct.",
+     "method_type_reason": "\textsc{Canoe} is a solver method applied to the benchmark as a post-training alignment approach for a single LLM, not an environment or multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "CLAPNQ",
+       "score": "65.5",
+       "quote": "\rowcolor{blue!5} \\textbf{\\textsc{Canoe}-LLaMA-8B} & \\textbf{85.8} \t& \\textbf{87.8} \t& \\textbf{65.5} &\t\\textbf{79.7}  \\\\",
+       "verified": true
+      },
+      {
+       "setting": "CLAPNQ",
+       "score": "68.2",
+       "quote": "\\rowcolor{blue!5} \\textbf{\\textsc{Canoe}-Qwen-7B} & \\textbf{91.5} \t& \\textbf{87.3} \t& \\textbf{68.2}  \t& \\textbf{82.3} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "CLAPNQ",
+       "score": "73.5",
+       "quote": "\\rowcolor{blue!5} \\textbf{\\textsc{Canoe}-Qwen-14B} & \\textbf{91.9} \t& \\textbf{89.7} \t& \\textbf{73.5} & \t\\textbf{85.0} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "\\noindent \\textbf{CLAPNQ (Long-form QA).}\nCLAPNQ is a grounded long-form QA benchmark dataset for Retrieval Augmented Generation of LLMs.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\textbf{Long-form Generation Tasks.} ",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "We include a text summarization task XSum \\citep{narayan-etal-2018-dont}, a text simplification task WikiLarge \\citep{zhang-lapata-2017-sentence}, and a long-form QA task CLAPNQ \\citep{rosenthal-etal-2025-clapnq}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "\\rowcolor{blue!5} \\textbf{\\textsc{Canoe}-LLaMA-8B} & \\textbf{85.8} \t& \\textbf{87.8} \t& \\textbf{65.5} &\t\\textbf{79.7}  \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "To evaluate the faithfulness of generated long-form answers, called FaithScore (FS), we use MiniCheck \\citep{tang-etal-2024-minicheck} to check whether the model response is grounded in the provided context.",
+     "evaluated_full_set": false,
+     "full_set_quote": "To facilitate our evaluation, we use the first 1,000 data points from the test set to evaluate our method.",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark_quote": null,
+     "repro_evidence": "The paper gives benchmark and evaluation details plus tables of results, but this excerpt does not provide public runnable code for reproducing the benchmark evaluation end-to-end.",
+     "parent_score": "39.2",
+     "confidence": 0.91
+    },
+    "n_changed": 16
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.16483",
+   "sysk": "canoe"
+  },
+  {
+   "m": "CoCoA",
+   "s": "65.53",
+   "n": 65.53,
+   "sd": "65.53",
+   "conv": false,
+   "mk": "average",
+   "mkname": "Average",
+   "metric": "Avg",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Avg",
+    "why": "this row reports Avg; this benchmark is scored on ndcg 10"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the CoCoA row in the CLAPnq/NQ-style table, and 65.53 is the Avg value for CoCoA under the Llama2-13B block shown in the surrounding context.",
+   "bq": "Our evaluation also covers diverse long-form QA (LFQA) datasets spanning various query types and complexities: CLAPNQ ~\\citep{rosenthal-etal-2025-clapnq} (real web queries with gold documents and multi-source simulation), ExpertQA ~\\citep{malaviya-etal-2024-expertqa} (expert questions with verified answers), HAGRID ~\\citep{hagrid} (information-seeking questions with LLM-generated, evaluated answers), ELI5-WebGPT ~\\citep{nakano2021webgpt} (``Explain Like I'm Five'' style with human answers), and QuoteSum ~\\citep{schuster-etal-2024-semqa} (semi-extractive answers from multiple sources).",
+   "sq": "& \\textsc{CoCoA}     & \\textbf{49.49} & \\textbf{80.36} & \\textbf{89.00} & \\textbf{87.29} & \\textbf{43.04} & \\textbf{44.00} & \\textbf{65.53} \\\\",
+   "ev": [
+    {
+     "quote": "CLAPNQ ~\\citep{rosenthal-etal-2025-clapnq} (real web queries with gold documents and multi-source simulation)",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "CoCoA: Confidence and Context-Aware Adaptive Decoding for Resolving Knowledge Co",
+   "arxiv": "2508.17670",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For the long-form QA setting, we use the gold contexts included with each dataset: curated web documents in ELI5-WebGPT ~\\citep{nakano2021webgpt}, expert-verified domain documents in ExpertQA ~\\citep{malaviya-etal-2024-expertqa}, retrieved passages for attributed explanations in HAGRID ~\\citep{hagrid}, selected passages tailored for long-form answers in CLAPNQ ~\\citep{rosenthal-etal-2025-clapnq}, and Wikipedia passages supporting semi-extractive answers in QuoteSum ~\\citep{schuster-etal-2024-semqa}.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance metrics for different models and decoding strategies. CoCoA shows improvements over previous methods across all datasets. More details in Appendix~. %",
+    "row_group": "90Llama2-13B",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Decoding",
+      "header": "Decoding",
+      "direction": null,
+      "value": "CoCoA"
+     },
+     {
+      "index": 2,
+      "group": "NQ",
+      "header": "NQ",
+      "direction": null,
+      "value": "49.49"
+     },
+     {
+      "index": 3,
+      "group": "NQ-SWAP",
+      "header": "NQ-SWAP",
+      "direction": null,
+      "value": "80.36"
+     },
+     {
+      "index": 4,
+      "group": "TriviaQA",
+      "header": "TriviaQA",
+      "direction": null,
+      "value": "89.00"
+     },
+     {
+      "index": 5,
+      "group": "PopQA",
+      "header": "PopQA",
+      "direction": null,
+      "value": "87.29"
+     },
+     {
+      "index": 6,
+      "group": "HotpotQA",
+      "header": "HotpotQA",
+      "direction": null,
+      "value": "43.04"
+     },
+     {
+      "index": 7,
+      "group": "TabMWP",
+      "header": "TabMWP",
+      "direction": null,
+      "value": "44.00"
+     },
+     {
+      "index": 8,
+      "group": "Avg",
+      "header": "Avg",
+      "direction": null,
+      "value": "65.53"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "90Llama2-13B",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "NQ",
+     "value": "49.49",
+     "group": "NQ",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "NQ-SWAP",
+     "value": "80.36",
+     "group": "NQ-SWAP",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "TriviaQA",
+     "value": "89.00",
+     "group": "TriviaQA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "PopQA",
+     "value": "87.29",
+     "group": "PopQA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "HotpotQA",
+     "value": "43.04",
+     "group": "HotpotQA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "TabMWP",
+     "value": "44.00",
+     "group": "TabMWP",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg",
+     "value": "65.53",
+     "group": "Avg",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Decoding",
+     "value": "CoCoA",
+     "group": "Decoding"
+    },
+    {
+     "header": "Avg",
+     "value": "65.53",
+     "group": "Avg"
+    }
+   ],
+   "align_why": "The benchmark CLAPnq’s own metric is speed-up, and no table column header reports speed-up; the only non-dataset header here is Decoding (paper-defined) and Avg is just an average.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "NQ",
+     "score": "49.49"
+    },
+    {
+     "metric": "NQ-SWAP",
+     "score": "80.36"
+    },
+    {
+     "metric": "TriviaQA",
+     "score": "89.00"
+    },
+    {
+     "metric": "PopQA",
+     "score": "87.29"
+    },
+    {
+     "metric": "HotpotQA",
+     "score": "43.04"
+    },
+    {
+     "metric": "TabMWP",
+     "score": "44.00"
+    },
+    {
+     "metric": "Avg",
+     "score": "65.53"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "LLaMA 3 (8B, 70B) and Mistral (7B), plus LLaMA 2 (13B)",
+   "year": 2025,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.17670",
+   "sysk": "cocoa"
+  },
+  {
+   "m": "Elser with query rewrite",
+   "s": "0.43",
+   "n": 43.0,
+   "sd": "43.0",
+   "conv": true,
+   "mk": "recall 10",
+   "mkname": "Recall@10",
+   "metric": "\ragasF",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "\ragasF",
+    "why": "this row reports \ragasF; this benchmark is scored on ndcg 10"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- In the excerpted table, 0.43 is the “agg” score for Command-R+ (104B) ",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "In the excerpted table, 0.43 is the “agg” score for Command-R+ (104B) under the Reference setting (bullet), not a CLAPNQ ragasF score for Elser with query rewrite. The row for Elser with query rewrite is not shown here; the provided number belongs to the Command-R+ row.",
+   "bq": null,
+   "sq": "Command-R+ (104B)  & 0.86 & \\underline{0.86} & \\textbf{0.87} & \\textbf{0.69} & \\textbf{0.71} & \\textbf{0.66} & 0.66 & 0.62 & 0.59 & 0.43 & \\underline{0.40} & \\underline{0.38}",
+   "ev": [
+    {
+     "quote": "We use \\benchmark{} with the indexed corpora from the creation stage (Section \\ref{sec:corpora}) to evaluate lexical (BM25), dense (BGE-base 1.5 \\cite{bge_embedding}) and sparse (Elser) retrieval.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\multirow{ 2}{*}{\\clapnq\\ (208)}\t&\tLast Turn\t&\t0.20\t&\t0.43\t&\t0.53\t&\t0.65\t&\t0.48\t&\t0.46\t&\t0.49\t&\t0.54\t\\\\",
+     "roles": [
+      "locates_score",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\t&\\tQuery Rewrite\\t&\\t0.22\\t&\\t0.45\\t&\\t0.56\\t&\\t0.70\\t&\\t0.54\\t&\\t0.50\\t&\\t0.53\\t&\\t0.59\\t\\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": false,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "mtRAG: A Multi-Turn Conversational Benchmark for Evaluating Retrieval-Augmented ",
+   "arxiv": "2501.03468",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "The retrieval task is performed on the reference passages (i.e., those marked as relevant during the creation process). It is therefore only computed on answerable and partially answerable tasks where reference passages exist.",
+   "fsq_bad": null,
+   "cpq": "The most effective strategy was just using the last user turn. A particular challenge in multi-turn conversations is that a user turn may be non-standalone, employing shortcuts to express intent, or referencing entities or concepts from earlier in the conversation. To alleviate this we used a {\\em query rewrite} strategy, also known as contextual query rewriting \\cite{Zhou2023,Sun2023}\nto rewrite the user turn using an LLM\nso that it incorporates all necessary parts from the context into an unambiguous, standalone question (see Appendix \\ref{sec:query-rewriting} for implementation details).",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": {
+    "caption": "By first vs subsequent turns subtable % % subtable[t] 2.3pt tabularl|cccc|cccc|cccc & 4cRL_F & 4cRB_llm",
+    "row_group": null,
+    "row_label": "Command-R+ (104B)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Command-R+ (104B)"
+     },
+     {
+      "index": 1,
+      "group": "RL_F",
+      "header": "TURN 1",
+      "direction": null,
+      "value": "0.86"
+     },
+     {
+      "index": 2,
+      "group": "RL_F",
+      "header": "> TURN 1",
+      "direction": null,
+      "value": "0.86"
+     },
+     {
+      "index": 3,
+      "group": "RB_llm",
+      "header": "TURN 1",
+      "direction": null,
+      "value": "0.87"
+     },
+     {
+      "index": 4,
+      "group": "RB_llm",
+      "header": "> TURN 1",
+      "direction": null,
+      "value": "0.69"
+     },
+     {
+      "index": 5,
+      "group": "RB_alg",
+      "header": "TURN 1",
+      "direction": null,
+      "value": "0.71"
+     },
+     {
+      "index": 6,
+      "group": "RB_alg",
+      "header": "> TURN 1",
+      "direction": null,
+      "value": "0.66"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.66"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.62"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.59"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.43"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.40"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.38"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "Command-R+",
+     "backbone": "Command-R+ (104B)",
+     "backbone_quote": "Command-R+ (104B)",
+     "method_type": "model",
+     "method_type_reason": "The paper reports a solver/model row for Command-R+ on the benchmark; this is not the benchmark environment or a multi-agent system, just a single LLM-based method evaluated on the tasks.",
+     "score_settings": [
+      {
+       "setting": "Reference ($\\bullet$)",
+       "score": "0.43",
+       "quote": "Command-R+ (104B)  & 0.86 & \\underline{0.86} & \\textbf{0.87} & \\textbf{0.69} & \\textbf{0.71} & \\textbf{0.66} & 0.66 & 0.62 & 0.59 & 0.43 & \\underline{0.40} & \\underline{0.38}",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We next present the generator experiments.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\clapnq\\ (Wikipedia) & \\cite{rosenthal2024clapnq} & 4,293 & 183,408 & 42.7",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "\\clapnq\\ (208)\\t& Last Turn\\t& 0.20\\t& 0.43\\t& 0.53\\t& 0.65\\t& \\ldots",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": false,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "Comparing faithfulness of models on the human-generated \\benchmark\\ and synthetic \\benchmarksynth\\ using two metrics: \\ragasF\\ and BERT-K-Prec",
+     "full_set_quote": "We restrict this to the 426 tasks that have at most two reference passages to ensure all passages needed for the reference are included.",
+     "changed_protocol_quote": "We evaluate how LLMs perform under three retrieval settings, simulating ideal/noisy retrieval.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "repro_evidence": "The excerpt specifies the benchmark setup, retrieval settings, and reported tables, but does not provide public runnable code or full implementation details for the evaluated method beyond experimental description.",
+     "evaluated_target": "neither",
+     "confidence": 0.74
+    },
+    "n_changed": 16
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-01",
+   "release": null,
+   "maker": null,
+   "pk": "2501.03468",
+   "sysk": "elserwithqueryrewrite"
+  },
+  {
+   "m": "FLAN-T5-Large",
+   "s": "22.0",
+   "n": 22.0,
+   "sd": "22.0",
+   "conv": false,
+   "mk": "rouge",
+   "mkname": "ROUGE",
+   "metric": "RougeL (DEV answerable)",
+   "sub": "frontier",
+   "sub_why": "Plain FLAN-T5-Large model name; no task-specific wrapping mentioned",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row exactly matches the FLAN-T5-Large 1/0 entry in the CLAPNQ generation results table. The 22.0 value is RougeL on the DEV answerable subset.",
+   "bq": "FLAN-T5-Large\t\t&\t\t1/0\t\t&\t\t22.0\t\t&\t\t14.6\t\t& 8.8\t& 41 &\t77.3 &\t\t17.1\t\t&\t\t11.4\t\t&\t6.9 & 36 &\t82.6\t\t\\\t",
+   "sq": "FLAN-T5-Large\t\t&\t\t1/0\t\t&\t\t22.0\t\t&\t\t14.6\t\t& 8.8\t& 41 &\t77.3 &\t\t17.1\t\t&\t\t11.4\t\t&\t6.9 & 36 &\t82.6\t\t\\\t",
+   "ev": [],
+   "paper": "CLAPnq: Cohesive Long-form Answers from Passages in Natural Questions for RAG sy",
+   "arxiv": "2404.02103",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Generation results with the gold passage using RougeL, Recall, RougeL_p, Length and Unanswerable accuracy as metrics. Experiments using pre-trained models, few-shot (1 answerable / 1 unanswerable examples), the fine-tuned model, CLAPnq-T5-lg, and a full passage baseline. tab:generation_res",
+    "row_group": null,
+    "row_label": "FLAN-T5-Large",
+    "n_header_rows": 8,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "FLAN-T5-XXL",
+      "direction": null,
+      "value": "FLAN-T5-Large"
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "1/1",
+      "direction": null,
+      "value": "1/0"
+     },
+     {
+      "index": 2,
+      "group": "Answerable",
+      "header": "28.3",
+      "direction": null,
+      "value": "22.0"
+     },
+     {
+      "index": 3,
+      "group": "Answerable",
+      "header": "21.1",
+      "direction": null,
+      "value": "14.6"
+     },
+     {
+      "index": 4,
+      "group": "Answerable",
+      "header": "13.0",
+      "direction": null,
+      "value": "8.8"
+     },
+     {
+      "index": 5,
+      "group": "Answerable",
+      "header": "63",
+      "direction": null,
+      "value": "41"
+     },
+     {
+      "index": 6,
+      "group": "Un-",
+      "header": "84.8",
+      "direction": null,
+      "value": "77.3"
+     },
+     {
+      "index": 7,
+      "group": "Answerable",
+      "header": "24.0",
+      "direction": null,
+      "value": "17.1"
+     },
+     {
+      "index": 8,
+      "group": "Answerable",
+      "header": "17.2",
+      "direction": null,
+      "value": "11.4"
+     },
+     {
+      "index": 9,
+      "group": "Answerable",
+      "header": "11.4",
+      "direction": null,
+      "value": "6.9"
+     },
+     {
+      "index": 10,
+      "group": "Answerable",
+      "header": "63",
+      "direction": null,
+      "value": "36"
+     },
+     {
+      "index": 11,
+      "group": "Un-",
+      "header": "89.2",
+      "direction": null,
+      "value": "82.6 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.02103",
+   "sysk": "flant5large"
+  },
+  {
+   "m": "FLAN-T5-XXL",
+   "s": "31.9",
+   "n": 31.9,
+   "sd": "31.9",
+   "conv": false,
+   "mk": "rouge",
+   "mkname": "ROUGE",
+   "metric": "RougeL (DEV answerable)",
+   "sub": "frontier",
+   "sub_why": "Plain FLAN-T5-XXL used for zero/few-shot experiments",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for FLAN-T5-XXL with FS=1/0 on the DEV Answerable RougeL column. The extracted score 31.9 is exactly the DEV RougeL value shown.",
+   "bq": "FLAN-T5-XXL\t\t&\t\t1/0\t\t&\t\t31.9\t\t&\t\t23.6\t\t& 15.0\t& 75 &\t78.1 &\t\t28.9\t\t&\t\t21.1\t\t&\t14.3 & 76 &\t84.9\t\t\\\t",
+   "sq": "FLAN-T5-XXL\t\t&\t\t1/0\t\t&\t\t31.9\t\t&\t\t23.6\t\t& 15.0\t& 75 &\t78.1 &\t\t28.9\t\t&\t\t21.1\t\t&\t14.3 & 76 &\t84.9\t\t\\\t",
+   "ev": [],
+   "paper": "CLAPnq: Cohesive Long-form Answers from Passages in Natural Questions for RAG sy",
+   "arxiv": "2404.02103",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Generation results with the gold passage using RougeL, Recall, RougeL_p, Length and Unanswerable accuracy as metrics. Experiments using pre-trained models, few-shot (1 answerable / 1 unanswerable examples), the fine-tuned model, CLAPnq-T5-lg, and a full passage baseline. tab:generation_res",
+    "row_group": null,
+    "row_label": "FLAN-T5-XXL",
+    "n_header_rows": 8,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "FLAN-T5-XXL",
+      "direction": null,
+      "value": "FLAN-T5-XXL"
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "1/1",
+      "direction": null,
+      "value": "1/0"
+     },
+     {
+      "index": 2,
+      "group": "Answerable",
+      "header": "28.3",
+      "direction": null,
+      "value": "31.9"
+     },
+     {
+      "index": 3,
+      "group": "Answerable",
+      "header": "21.1",
+      "direction": null,
+      "value": "23.6"
+     },
+     {
+      "index": 4,
+      "group": "Answerable",
+      "header": "13.0",
+      "direction": null,
+      "value": "15.0"
+     },
+     {
+      "index": 5,
+      "group": "Answerable",
+      "header": "63",
+      "direction": null,
+      "value": "75"
+     },
+     {
+      "index": 6,
+      "group": "Un-",
+      "header": "84.8",
+      "direction": null,
+      "value": "78.1"
+     },
+     {
+      "index": 7,
+      "group": "Answerable",
+      "header": "24.0",
+      "direction": null,
+      "value": "28.9"
+     },
+     {
+      "index": 8,
+      "group": "Answerable",
+      "header": "17.2",
+      "direction": null,
+      "value": "21.1"
+     },
+     {
+      "index": 9,
+      "group": "Answerable",
+      "header": "11.4",
+      "direction": null,
+      "value": "14.3"
+     },
+     {
+      "index": 10,
+      "group": "Answerable",
+      "header": "63",
+      "direction": null,
+      "value": "76"
+     },
+     {
+      "index": 11,
+      "group": "Un-",
+      "header": "89.2",
+      "direction": null,
+      "value": "84.9 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.02103",
+   "sysk": "flant5xxl"
+  },
+  {
+   "m": "Llama-13B-chat",
+   "s": "35.5",
+   "n": 35.5,
+   "sd": "35.5",
+   "conv": false,
+   "mk": "rouge",
+   "mkname": "ROUGE",
+   "metric": "RougeL (DEV answerable)",
+   "sub": "prompting",
+   "sub_why": "Model is used via a prompt for generation.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpted row matches the table row for Llama-13B-chat in the generation results table on the CLAPNQ benchmark. The 35.5 value is the DEV Answerable RougeL score.",
+   "bq": "Llama-13B-chat\t\t&\t\t-\t&\t\t35.5\t\t&\t\t64.3\t\t&\t34.0 & 491 &\t25.0 &\t\t35.0\t\t&\t61.3\t\t&\t34.0  & 491  &\t27.4\t\t\\\t",
+   "sq": "Llama-13B-chat\t\t&\t\t-\t&\t\t35.5\t\t&\t\t64.3\t\t&\t34.0 & 491 &\t25.0 &\t\t35.0\t\t&\t61.3\t\t&\t34.0  & 491  &\t27.4\t\t\\\t",
+   "ev": [],
+   "paper": "CLAPnq: Cohesive Long-form Answers from Passages in Natural Questions for RAG sy",
+   "arxiv": "2404.02103",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Generation results with the gold passage using RougeL, Recall, RougeL_p, Length and Unanswerable accuracy as metrics. Experiments using pre-trained models, few-shot (1 answerable / 1 unanswerable examples), the fine-tuned model, CLAPnq-T5-lg, and a full passage baseline. tab:generation_res",
+    "row_group": null,
+    "row_label": "Llama-13B-chat",
+    "n_header_rows": 8,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "FLAN-T5-XXL",
+      "direction": null,
+      "value": "Llama-13B-chat"
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "1/1",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 2,
+      "group": "Answerable",
+      "header": "28.3",
+      "direction": null,
+      "value": "35.5"
+     },
+     {
+      "index": 3,
+      "group": "Answerable",
+      "header": "21.1",
+      "direction": null,
+      "value": "64.3"
+     },
+     {
+      "index": 4,
+      "group": "Answerable",
+      "header": "13.0",
+      "direction": null,
+      "value": "34.0"
+     },
+     {
+      "index": 5,
+      "group": "Answerable",
+      "header": "63",
+      "direction": null,
+      "value": "491"
+     },
+     {
+      "index": 6,
+      "group": "Un-",
+      "header": "84.8",
+      "direction": null,
+      "value": "25.0"
+     },
+     {
+      "index": 7,
+      "group": "Answerable",
+      "header": "24.0",
+      "direction": null,
+      "value": "35.0"
+     },
+     {
+      "index": 8,
+      "group": "Answerable",
+      "header": "17.2",
+      "direction": null,
+      "value": "61.3"
+     },
+     {
+      "index": 9,
+      "group": "Answerable",
+      "header": "11.4",
+      "direction": null,
+      "value": "34.0"
+     },
+     {
+      "index": 10,
+      "group": "Answerable",
+      "header": "63",
+      "direction": null,
+      "value": "491"
+     },
+     {
+      "index": 11,
+      "group": "Un-",
+      "header": "89.2",
+      "direction": null,
+      "value": "27.4 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.02103",
+   "sysk": "llama13bchat"
+  },
+  {
+   "m": "GPT 4",
+   "s": "35.9",
+   "n": 35.9,
+   "sd": "35.9",
+   "conv": false,
+   "mk": "rouge",
+   "mkname": "ROUGE",
+   "metric": "RougeL (DEV answerable)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the generation table on CLAPNQ. The GPT 4 row has DEV Answerable RougeL = 35.9, with the other values aligned as shown.",
+   "bq": "GPT 4 &\t\t-\t&\t35.9\t&\t67.7\t& 30.0  & 759 &\t18.0\t& 33.4\t\t&\t65.1\t\t& 30.3  & 797  &\t22.2 \t",
+   "sq": "GPT 4 &\t\t-\t&\t35.9\t&\t67.7\t& 30.0  & 759 &\t18.0\t& 33.4\t\t&\t65.1\t\t& 30.3  & 797  &\t22.2 \t",
+   "ev": [],
+   "paper": "CLAPnq: Cohesive Long-form Answers from Passages in Natural Questions for RAG sy",
+   "arxiv": "2404.02103",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Generation results with the gold passage using RougeL, Recall, RougeL_p, Length and Unanswerable accuracy as metrics. Experiments using pre-trained models, few-shot (1 answerable / 1 unanswerable examples), the fine-tuned model, CLAPnq-T5-lg, and a full passage baseline. tab:generation_res",
+    "row_group": null,
+    "row_label": "GPT 4",
+    "n_header_rows": 8,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "FLAN-T5-XXL",
+      "direction": null,
+      "value": "GPT 4"
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "1/1",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 2,
+      "group": "Answerable",
+      "header": "28.3",
+      "direction": null,
+      "value": "35.9"
+     },
+     {
+      "index": 3,
+      "group": "Answerable",
+      "header": "21.1",
+      "direction": null,
+      "value": "67.7"
+     },
+     {
+      "index": 4,
+      "group": "Answerable",
+      "header": "13.0",
+      "direction": null,
+      "value": "30.0"
+     },
+     {
+      "index": 5,
+      "group": "Answerable",
+      "header": "63",
+      "direction": null,
+      "value": "759"
+     },
+     {
+      "index": 6,
+      "group": "Un-",
+      "header": "84.8",
+      "direction": null,
+      "value": "18.0"
+     },
+     {
+      "index": 7,
+      "group": "Answerable",
+      "header": "24.0",
+      "direction": null,
+      "value": "33.4"
+     },
+     {
+      "index": 8,
+      "group": "Answerable",
+      "header": "17.2",
+      "direction": null,
+      "value": "65.1"
+     },
+     {
+      "index": 9,
+      "group": "Answerable",
+      "header": "11.4",
+      "direction": null,
+      "value": "30.3"
+     },
+     {
+      "index": 10,
+      "group": "Answerable",
+      "header": "63",
+      "direction": null,
+      "value": "797"
+     },
+     {
+      "index": 11,
+      "group": "Un-",
+      "header": "89.2",
+      "direction": null,
+      "value": "22.2"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.02103",
+   "sysk": "gpt4"
+  },
+  {
+   "m": "Mistral-7B-Instruct",
+   "s": "39.0",
+   "n": 39.0,
+   "sd": "39.0",
+   "conv": false,
+   "mk": "rouge",
+   "mkname": "ROUGE",
+   "metric": "RougeL (DEV answerable)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the generation table for CLAPNQ on the dev answerable subset. Mistral-7B-Instruct is a real model/system name, and 39.0 is the RougeL score for that row.",
+   "bq": "Mistral-7B-Instruct &\t\t-\t&\t\t39.0\t\t&\t\t56.0\t\t&  29.0\t& 384 &\t18.6\t&\t\t35.4\t\t&\t53.4 & 29.2  & 411 & 16.3 \t",
+   "sq": "Mistral-7B-Instruct &\t\t-\t&\t\t39.0\t\t&\t\t56.0\t\t&  29.0\t& 384 &\t18.6\t&\t\t35.4\t\t&\t53.4 & 29.2  & 411 & 16.3 \t",
+   "ev": [],
+   "paper": "CLAPnq: Cohesive Long-form Answers from Passages in Natural Questions for RAG sy",
+   "arxiv": "2404.02103",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Generation results with the gold passage using RougeL, Recall, RougeL_p, Length and Unanswerable accuracy as metrics. Experiments using pre-trained models, few-shot (1 answerable / 1 unanswerable examples), the fine-tuned model, CLAPnq-T5-lg, and a full passage baseline. tab:generation_res",
+    "row_group": null,
+    "row_label": "Mistral-7B-Instruct",
+    "n_header_rows": 8,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "FLAN-T5-XXL",
+      "direction": null,
+      "value": "Mistral-7B-Instruct"
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "1/1",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 2,
+      "group": "Answerable",
+      "header": "28.3",
+      "direction": null,
+      "value": "39.0"
+     },
+     {
+      "index": 3,
+      "group": "Answerable",
+      "header": "21.1",
+      "direction": null,
+      "value": "56.0"
+     },
+     {
+      "index": 4,
+      "group": "Answerable",
+      "header": "13.0",
+      "direction": null,
+      "value": "29.0"
+     },
+     {
+      "index": 5,
+      "group": "Answerable",
+      "header": "63",
+      "direction": null,
+      "value": "384"
+     },
+     {
+      "index": 6,
+      "group": "Un-",
+      "header": "84.8",
+      "direction": null,
+      "value": "18.6"
+     },
+     {
+      "index": 7,
+      "group": "Answerable",
+      "header": "24.0",
+      "direction": null,
+      "value": "35.4"
+     },
+     {
+      "index": 8,
+      "group": "Answerable",
+      "header": "17.2",
+      "direction": null,
+      "value": "53.4"
+     },
+     {
+      "index": 9,
+      "group": "Answerable",
+      "header": "11.4",
+      "direction": null,
+      "value": "29.2"
+     },
+     {
+      "index": 10,
+      "group": "Answerable",
+      "header": "63",
+      "direction": null,
+      "value": "411"
+     },
+     {
+      "index": 11,
+      "group": "Un-",
+      "header": "89.2",
+      "direction": null,
+      "value": "16.3"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.02103",
+   "sysk": "mistral7binstruct"
+  },
+  {
+   "m": "GPT 3.5",
+   "s": "39.8",
+   "n": 39.8,
+   "sd": "39.8",
+   "conv": false,
+   "mk": "rouge",
+   "mkname": "ROUGE",
+   "metric": "RougeL (DEV answerable)",
+   "sub": "frontier",
+   "sub_why": "GPT 3.5 is just a plain model name, not a built system",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the generation table for CLAPNQ/Natural Questions. The row for GPT 3.5 reports DEV Answerable RougeL = 39.8, which aligns with the claimed score and metric.",
+   "bq": "GPT 3.5 &\t\t-\t\t&\t39.8\t&\t58.9\t& 30.0 & 444 &\t37.0 &\t40.3\t&\t56.3\t& 29.9 & 375 &\t31.3\t\t\\\t",
+   "sq": "GPT 3.5 &\t\t-\t\t&\t39.8\t&\t58.9\t& 30.0 & 444 &\t37.0 &\t40.3\t&\t56.3\t& 29.9 & 375 &\t31.3\t\t\\\t",
+   "ev": [],
+   "paper": "CLAPnq: Cohesive Long-form Answers from Passages in Natural Questions for RAG sy",
+   "arxiv": "2404.02103",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Generation results with the gold passage using RougeL, Recall, RougeL_p, Length and Unanswerable accuracy as metrics. Experiments using pre-trained models, few-shot (1 answerable / 1 unanswerable examples), the fine-tuned model, CLAPnq-T5-lg, and a full passage baseline. tab:generation_res",
+    "row_group": null,
+    "row_label": "GPT 3.5",
+    "n_header_rows": 8,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "FLAN-T5-XXL",
+      "direction": null,
+      "value": "GPT 3.5"
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "1/1",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 2,
+      "group": "Answerable",
+      "header": "28.3",
+      "direction": null,
+      "value": "39.8"
+     },
+     {
+      "index": 3,
+      "group": "Answerable",
+      "header": "21.1",
+      "direction": null,
+      "value": "58.9"
+     },
+     {
+      "index": 4,
+      "group": "Answerable",
+      "header": "13.0",
+      "direction": null,
+      "value": "30.0"
+     },
+     {
+      "index": 5,
+      "group": "Answerable",
+      "header": "63",
+      "direction": null,
+      "value": "444"
+     },
+     {
+      "index": 6,
+      "group": "Un-",
+      "header": "84.8",
+      "direction": null,
+      "value": "37.0"
+     },
+     {
+      "index": 7,
+      "group": "Answerable",
+      "header": "24.0",
+      "direction": null,
+      "value": "40.3"
+     },
+     {
+      "index": 8,
+      "group": "Answerable",
+      "header": "17.2",
+      "direction": null,
+      "value": "56.3"
+     },
+     {
+      "index": 9,
+      "group": "Answerable",
+      "header": "11.4",
+      "direction": null,
+      "value": "29.9"
+     },
+     {
+      "index": 10,
+      "group": "Answerable",
+      "header": "63",
+      "direction": null,
+      "value": "375"
+     },
+     {
+      "index": 11,
+      "group": "Un-",
+      "header": "89.2",
+      "direction": null,
+      "value": "31.3 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.02103",
+   "sysk": "gpt35"
+  },
+  {
+   "m": "CLAPnq-T5-lg-200",
+   "s": "41.5",
+   "n": 41.5,
+   "sd": "41.5",
+   "conv": false,
+   "mk": "rouge",
+   "mkname": "ROUGE",
+   "metric": "RougeL (DEV answerable)",
+   "sub": "fine_tuned",
+   "sub_why": "Paper says FLAN-T5-Large was fine-tuned for the experiment",
+   "mnote": {
+    "kind": "other",
+    "label": "RougeL (DEV answerable",
+    "why": "this row reports RougeL (DEV answerable); this benchmark is scored on ndcg 10"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt explicitly shows the row for CLAPnq-T5-lg-200 in the generation results table for CLAPNQ. The 41.5 value is the DEV Answerable RougeL score for that row.",
+   "bq": "CLAPnq-T5-lg-200 & - & 41.5 & 51.3 & 42.1 & 272 & 89.7 & 40.5 & 49.2 & 39.0 & 271 & 92.0 \\",
+   "sq": "CLAPnq-T5-lg-200 & - & 41.5 & 51.3 & 42.1 & 272 & 89.7 & 40.5 & 49.2 & 39.0 & 271 & 92.0 \\",
+   "ev": [],
+   "paper": "CLAPnq: Cohesive Long-form Answers from Passages in Natural Questions for RAG sy",
+   "arxiv": "2404.02103",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Generation results with the gold passage using RougeL, Recall, RougeL_p, Length and Unanswerable accuracy as metrics. Experiments using pre-trained models, few-shot (1 answerable / 1 unanswerable examples), the fine-tuned model, CLAPnq-T5-lg, and a full passage baseline. tab:generation_res",
+    "row_group": null,
+    "row_label": "CLAPnq-T5-lg-200",
+    "n_header_rows": 8,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "FLAN-T5-XXL",
+      "direction": null,
+      "value": "CLAPnq-T5-lg-200"
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "1/1",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 2,
+      "group": "Answerable",
+      "header": "28.3",
+      "direction": null,
+      "value": "41.5"
+     },
+     {
+      "index": 3,
+      "group": "Answerable",
+      "header": "21.1",
+      "direction": null,
+      "value": "51.3"
+     },
+     {
+      "index": 4,
+      "group": "Answerable",
+      "header": "13.0",
+      "direction": null,
+      "value": "42.1"
+     },
+     {
+      "index": 5,
+      "group": "Answerable",
+      "header": "63",
+      "direction": null,
+      "value": "272"
+     },
+     {
+      "index": 6,
+      "group": "Un-",
+      "header": "84.8",
+      "direction": null,
+      "value": "89.7"
+     },
+     {
+      "index": 7,
+      "group": "Answerable",
+      "header": "24.0",
+      "direction": null,
+      "value": "40.5"
+     },
+     {
+      "index": 8,
+      "group": "Answerable",
+      "header": "17.2",
+      "direction": null,
+      "value": "49.2"
+     },
+     {
+      "index": 9,
+      "group": "Answerable",
+      "header": "11.4",
+      "direction": null,
+      "value": "39.0"
+     },
+     {
+      "index": 10,
+      "group": "Answerable",
+      "header": "63",
+      "direction": null,
+      "value": "271"
+     },
+     {
+      "index": 11,
+      "group": "Un-",
+      "header": "89.2",
+      "direction": null,
+      "value": "92.0 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "28.3",
+     "value": "41.5",
+     "group": "Answerable",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "21.1",
+     "value": "51.3",
+     "group": "Answerable",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "13.0",
+     "value": "42.1",
+     "group": "Answerable",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "63",
+     "value": "272",
+     "group": "Answerable",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "84.8",
+     "value": "89.7",
+     "group": "Un-",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "24.0",
+     "value": "40.5",
+     "group": "Answerable",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "17.2",
+     "value": "49.2",
+     "group": "Answerable",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "11.4",
+     "value": "39.0",
+     "group": "Answerable",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "63",
+     "value": "271",
+     "group": "Answerable",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header reports speed-up; the row only shows Answerable/Un- metrics and lengths, not the benchmark's own metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.02103",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "Full Passage",
+   "s": "49.5",
+   "n": 49.5,
+   "sd": "49.5",
+   "conv": false,
+   "mk": "rouge",
+   "mkname": "ROUGE",
+   "metric": "RougeL (DEV answerable)",
+   "sub": "task_specific",
+   "sub_why": "Full passage baseline: entire passage used as answer",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for the Full Passage baseline in the CLAPNQ generation results table on the DEV answerable subset, and 49.5 is the RougeL score there. The method label is a baseline descriptor rather than a named system.",
+   "bq": "Full Passage  &\t\t-\t\t& 49.5 & 97.4 & 100.0 &  912 & 0.0\t&\t\t49.2\t\t&\t98.7\t\t\t&\t100.0 & 1039  &\t0.0 \\",
+   "sq": "Full Passage  &\t\t-\t\t& 49.5 & 97.4 & 100.0 &  912 & 0.0\t&\t\t49.2\t\t&\t98.7\t\t\t&\t100.0 & 1039  &\t0.0 \\",
+   "ev": [],
+   "paper": "CLAPnq: Cohesive Long-form Answers from Passages in Natural Questions for RAG sy",
+   "arxiv": "2404.02103",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Generation results with the gold passage using RougeL, Recall, RougeL_p, Length and Unanswerable accuracy as metrics. Experiments using pre-trained models, few-shot (1 answerable / 1 unanswerable examples), the fine-tuned model, CLAPnq-T5-lg, and a full passage baseline. tab:generation_res",
+    "row_group": null,
+    "row_label": "Full Passage",
+    "n_header_rows": 8,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "FLAN-T5-XXL",
+      "direction": null,
+      "value": "Full Passage"
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "1/1",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 2,
+      "group": "Answerable",
+      "header": "28.3",
+      "direction": null,
+      "value": "49.5"
+     },
+     {
+      "index": 3,
+      "group": "Answerable",
+      "header": "21.1",
+      "direction": null,
+      "value": "97.4"
+     },
+     {
+      "index": 4,
+      "group": "Answerable",
+      "header": "13.0",
+      "direction": null,
+      "value": "100.0"
+     },
+     {
+      "index": 5,
+      "group": "Answerable",
+      "header": "63",
+      "direction": null,
+      "value": "912"
+     },
+     {
+      "index": 6,
+      "group": "Un-",
+      "header": "84.8",
+      "direction": null,
+      "value": "0.0"
+     },
+     {
+      "index": 7,
+      "group": "Answerable",
+      "header": "24.0",
+      "direction": null,
+      "value": "49.2"
+     },
+     {
+      "index": 8,
+      "group": "Answerable",
+      "header": "17.2",
+      "direction": null,
+      "value": "98.7"
+     },
+     {
+      "index": 9,
+      "group": "Answerable",
+      "header": "11.4",
+      "direction": null,
+      "value": "100.0"
+     },
+     {
+      "index": 10,
+      "group": "Answerable",
+      "header": "63",
+      "direction": null,
+      "value": "1039"
+     },
+     {
+      "index": 11,
+      "group": "Un-",
+      "header": "89.2",
+      "direction": null,
+      "value": "0.0 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.02103",
+   "sysk": "fullpassage"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "ok",
+ "independent_adopters": 6,
+ "official": false,
+ "board_failed": null
+}

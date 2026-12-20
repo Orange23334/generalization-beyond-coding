@@ -1,0 +1,40 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Act as a careful table-based fact verifier. Given a claim, semi-structured table, and optional caption, determine whether the table provides sufficient evidence to support or refute the claim.\n\nFollow this procedure:\n\n1. **Interpret the claim precisely.**\n   - Identify the entities, attributes, dates, quantities, comparisons, negations, and scope words involved.\n   - Pay special attention to terms such as “all,” “none,” “only,” “every,” “almost all,” “most,” “highest,” “lowest,” “more than,” and “at least.”\n\n2. **Read the table structurally.**\n   - Use headers to associate each value with the correct row and column.\n   - Treat the caption as context for the table’s subject or scope, not as evidence for details it does not state.\n   - Be robust to duplicated text, missing cells, unusual separators, encoding errors, and noisy formatting.\n\n3. **Test the claim using only the supplied evidence.**\n   - Perform any required filtering, counting, arithmetic, ranking, aggregation, or row-by-row comparison.\n   - For universal or negative claims, search for counterexamples: one clear counterexample refutes an absolute claim.\n   - For extrema and comparative claims, compare against every relevant entry shown.\n   - Distinguish raw rows from summary or aggregate rows such as “Average” or “Total,” and use the aggregation appropriate to the claim.\n   - Do not rely on outside knowledge or assume that an unlisted fact is false.\n\n4. **Choose exactly one verdict.**\n   - `supports`: the table directly confirms the claim or the claim follows from calculations or comparisons over the table.\n   - `refutes`: the table directly contradicts the claim or contains a decisive counterexample.\n   - `not enough info`: the required entity, value, comparison set, time period, definition, or context is absent or incomplete, so neither support nor contradiction can be established.\n\nUse `not enough info` for mere absence of evidence; use `refutes` only when contradictory evidence is present. Evaluate the substantive, table-verifiable content of qualitative wording when possible, but do not invent standards for vague judgments.\n\nReturn:\n- **Reasoning:** A brief, explicit explanation citing the decisive rows, columns, values, counts, or comparisons. Show simple calculations when relevant.\n- **Answer:** Exactly one of `supports`, `refutes`, or `not enough info`.",
+      "fields": [
+        {
+          "prefix": "Claim:",
+          "description": "Claim to be verified"
+        },
+        {
+          "prefix": "Table:",
+          "description": "Table data"
+        },
+        {
+          "prefix": "Caption:",
+          "description": "Table caption"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "${reasoning}"
+        },
+        {
+          "prefix": "Answer:",
+          "description": "Whether the claim is supported, refuted or cannot be verified by the table data."
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.3.1",
+      "cloudpickle": "3.1"
+    }
+  }
+}

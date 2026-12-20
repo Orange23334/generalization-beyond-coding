@@ -1,0 +1,160 @@
+Patch against S1-NexusAgent, https://github.com/CASIA-LM/S1-NexusAgent, commit
+be56be5e22b2ca1f4e28011bd81a8e55796b4b73. S1-NexusAgent is licensed under the Apache License, Version 2.0, Copyright 2026
+S1-NexusAgent Contributors (licenses/Apache-2.0.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/workflow/nodes/models.py b/workflow/nodes/models.py
+index b462a96..77eb9f3 100644
+--- a/workflow/nodes/models.py
++++ b/workflow/nodes/models.py
+@@ -1,6 +1,9 @@
+ """LLM model singletons — avoid reconstructing HTTP clients on every node call."""
+ from __future__ import annotations
+ 
++import logging
++import os
++
+ from langchain_deepseek import ChatDeepSeek
+ from langchain_openai import ChatOpenAI
+ 
+@@ -14,6 +17,58 @@ from workflow.prompt import (
+     reflection_output,
+ )
+ 
++# ---------------------------------------------------------------------------
++# BACKBONE SHIM -- added for the comparison with a coding agent, not upstream.
++#
++# Every node model below was built with ChatDeepSeek, which posts to /v1/chat/completions.
++# Against gpt-5.6-sol that endpoint refuses the whole tool-calling path:
++#
++#   400 BAD_REQUEST -- "Function tools with reasoning_effort are not supported for
++#   gpt-5.6-sol in /v1/chat/completions. To use function tools, use /v1/responses or set
++#   reasoning_effort to 'none'."
++#
++# That is not a corner case. get_planner_model() calls .with_structured_output(), which is a
++# function tool, and the execute node binds real tools; both die, so S1-NexusAgent cannot run
++# on this backbone at all without a change here. What the endpoint returns:
++#
++#   ChatDeepSeek  + chat completions, structured output ....... 400
++#   ChatDeepSeek  + chat completions, bind_tools ............... 400
++#   ChatOpenAI    + responses API,    structured output ....... ok
++#   ChatOpenAI    + responses API,    bind_tools .............. ok
++#
++# The alternative the error suggests -- reasoning_effort='none' -- would keep the client but
++# switch the model's reasoning off, which changes what is being measured far more than
++# changing which HTTP path carries the request. The responses API is also what the coding agent
++# uses, so both sides of the comparison reach the model the same way.
++#
++# Set NEXUS_USE_RESPONSES_API=0 to get the original ChatDeepSeek client back.
++_USE_RESPONSES_API = os.environ.get("NEXUS_USE_RESPONSES_API", "1") != "0"
++
++
++# gpt-5.6-sol also rejects `temperature` outright -- "Unsupported parameter: 'temperature' is
++# not supported with this model" -- so the per-node values below (0.0 to 0.3, 0.6 for chat) cannot
++# be sent. They are dropped rather than approximated. THIS IS A REAL DEVIATION and is recorded as
++# one: upstream varies temperature by role, and none of that survives. It does not affect the
++# comparison's fairness -- the coding agent runs on the same model under the same constraint --
++# but it does mean this is S1-NexusAgent's scaffold rather than S1-NexusAgent's configuration,
++# and a null result must not be read as "the scaffold does not help" without accounting for it.
++_DROP_UNSUPPORTED = ("temperature",)
++
++
++def _chat(**kwargs):
++    """A chat model, on whichever client the configured endpoint can actually serve."""
++    if not _USE_RESPONSES_API:
++        return ChatDeepSeek(**kwargs)
++    dropped = {k: kwargs.pop(k) for k in _DROP_UNSUPPORTED if k in kwargs}
++    if dropped:
++        logging.getLogger(__name__).info(
++            "backbone shim: dropped %s (rejected by this endpoint) for model %s",
++            dropped, kwargs.get("model"))
++    # ChatDeepSeek accepts `base_url`; ChatOpenAI's field is the same name, so the call sites
++    # below need no edits.
++    return ChatOpenAI(use_responses_api=True, **kwargs)
++
++
+ _planner_model = None
+ _execute_model = None
+ _supervisor_model = None
+@@ -29,7 +84,7 @@ def get_planner_model():
+     """planner node: structured plan generation."""
+     global _planner_model
+     if _planner_model is None:
+-        _planner_model = ChatDeepSeek(
++        _planner_model = _chat(
+             model=science_config.DeepSeekV3_2.model,
+             base_url=science_config.DeepSeekV3_2.base_url,
+             api_key=science_config.DeepSeekV3_2.api_key,
+@@ -43,7 +98,7 @@ def get_execute_model():
+     """execute node: CodeAct ReAct loop."""
+     global _execute_model
+     if _execute_model is None:
+-        _execute_model = ChatDeepSeek(
++        _execute_model = _chat(
+             model=science_config.DeepSeekV3_2.model,
+             base_url=science_config.DeepSeekV3_2.base_url,
+             api_key=science_config.DeepSeekV3_2.api_key,
+@@ -58,7 +113,7 @@ def get_supervisor_model():
+     """execute node: subtask review after each step."""
+     global _supervisor_model
+     if _supervisor_model is None:
+-        _supervisor_model = ChatDeepSeek(
++        _supervisor_model = _chat(
+             model=science_config.DeepSeekV3.model,
+             base_url=science_config.DeepSeekV3.base_url,
+             api_key=science_config.DeepSeekV3.api_key,
+@@ -73,7 +128,7 @@ def get_classify_model():
+     """talk_check node: classify small_talk vs science task."""
+     global _classify_model
+     if _classify_model is None:
+-        _classify_model = ChatDeepSeek(
++        _classify_model = _chat(
+             model=science_config.DeepSeekV3_2.model,
+             base_url=science_config.DeepSeekV3_2.base_url,
+             api_key=science_config.DeepSeekV3_2.api_key,
+@@ -86,7 +141,7 @@ def get_normal_chat_model():
+     """normal_chat node: conversational response."""
+     global _normal_chat_model
+     if _normal_chat_model is None:
+-        _normal_chat_model = ChatDeepSeek(
++        _normal_chat_model = _chat(
+             model=science_config.DeepSeekV3_2.model,
+             base_url=science_config.DeepSeekV3_2.base_url,
+             api_key=science_config.DeepSeekV3_2.api_key,
+@@ -100,7 +155,7 @@ def get_intent_model():
+     """intent_node: extract IntentSchema from user query."""
+     global _intent_model
+     if _intent_model is None:
+-        _intent_model = ChatDeepSeek(
++        _intent_model = _chat(
+             model=science_config.DeepSeekV3_2.model,
+             base_url=science_config.DeepSeekV3_2.base_url,
+             api_key=science_config.DeepSeekV3_2.api_key,
+@@ -114,7 +169,7 @@ def get_skill_match_model():
+     """skill_match_node: match user query to a skill workflow."""
+     global _skill_match_model
+     if _skill_match_model is None:
+-        _skill_match_model = ChatDeepSeek(
++        _skill_match_model = _chat(
+             model=science_config.DeepSeekV3_2.model,
+             base_url=science_config.DeepSeekV3_2.base_url,
+             api_key=science_config.DeepSeekV3_2.api_key,
+@@ -128,7 +183,7 @@ def get_reflection_model():
+     """reflection_node: score output quality."""
+     global _reflection_model
+     if _reflection_model is None:
+-        _reflection_model = ChatDeepSeek(
++        _reflection_model = _chat(
+             model=science_config.DeepSeekV3_2.model,
+             base_url=science_config.DeepSeekV3_2.base_url,
+             api_key=science_config.DeepSeekV3_2.api_key,
+@@ -143,7 +198,7 @@ def get_report_model():
+     """report_node: generate adaptive complexity report."""
+     global _report_model
+     if _report_model is None:
+-        _report_model = ChatDeepSeek(
++        _report_model = _chat(
+             model=science_config.DeepSeekV3_2.model,
+             base_url=science_config.DeepSeekV3_2.base_url,
+             api_key=science_config.DeepSeekV3_2.api_key,

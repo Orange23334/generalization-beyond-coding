@@ -1,0 +1,47 @@
+# Recipe of one purpose-built SOTA agent. Read by `python -m compare sota <setup|run|score>`.
+id: ensi_rag
+name: "EnSI-RAG"
+benchmarks: [oolong]
+upstream:
+  url: https://github.com/RamonMeng/EnSI-RAG
+  commit: 021ffa60883a078eac05ebf775ce61cd89b8bceb
+  license: none stated     # no license file at the root or in ensi-rag-oolong-eval/, the package used here
+python: "3.14"
+lock: requirements.lock
+patches: []
+patches_included: true     # there are none to include
+entry: {run: run.sh, score: score.py}
+backbone:
+  api: responses
+  env:                     # variable or setting the agent reads: system variable it is set from ("=x" is the literal x)
+    OPENAI_BASE_URL: OPENAI_BASE_URL
+    OPENAI_API_KEY: OPENAI_API_KEY
+    "config openai.base_url": OPENAI_BASE_URL
+    "config models.answer.model": BACKBONE_MODEL
+    "config models.record_extractor.model": SMALL_MODEL
+    "config models.{answer,record_extractor}.reasoning_effort": "=medium"
+  reasoning_effort: medium
+  small_model_roles: [record_extractor]
+services:
+  - kind: docker_image
+    what: Harbor egress-control sidecar image and the python:3.12-slim run image
+    start: started and removed per run by compare/metering/harbor_sandbox.sh, which run.sh calls
+  - kind: index
+    what: "the offline OOLONG slice (output of upstream's step 0 for the first 192 test queries at context length 262144, about 300 MB)"
+    start: "built once, without a model call, by prepare_slice.sh (needs the Hugging Face Hub)"
+secrets: [OPENAI_API_KEY]
+network: {extra_allow: [], deny: []}
+sandbox: sidecar
+sandbox_entry: run_sh        # run.sh checks the slice and builds the configuration on the host and enters the sidecar itself
+order_dependent: false     # queries are independent, but they run one at a time: every invocation rewrites the work dir's roll-up files
+operating_point:
+  - "strict query-wise QA, the procedure upstream's README prescribes for its results: 03_run_oolong_qa.py --start <i> --limit 1 per query"
+  - "first 192 queries of the test split of oolongbench/oolong-synth at context_len 262144"
+  - "record_batch_size 24, record_workers 4, evaluation_workers 4, retrieval_strategy all_records, embedding off, resume on (upstream's values)"
+deviations:
+  - "Record extractor on gpt-5.6-luna instead of gpt-4.1-mini; answer model gpt-5.6-sol instead of gpt-4.1."
+  - "temperature is not sent (upstream 0.0); reasoning effort medium on both roles (upstream sends none)."
+  - "max_output_tokens of the answer role 8192 instead of 512; request timeout 600 s and 10 retries instead of 180 s and 5."
+  - "The dataset is read from an offline slice file through upstream's own local_jsonl option, not streamed from the Hub, because the benchmark's network policy admits the model endpoint only."
+  - "A sample is run as one invocation per query into one work dir, because upstream's CLI selects contiguous slices only."
+  - "Scored with OOLONG's official checker through the benchmark's evaluator; upstream's published score uses the SLIDERS soft LLM judge for non-numeric answers (04_score_oolong.py), which is not run."

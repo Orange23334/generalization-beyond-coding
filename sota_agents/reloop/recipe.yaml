@@ -1,0 +1,38 @@
+# Recipe of one purpose-built SOTA agent. Read by `python -m compare sota <setup|run|score>`.
+id: reloop
+name: "ReLoop"
+benchmarks: [industryor]
+upstream:
+  url: https://github.com/junbolian/ReLoop.git
+  commit: 176a79072312db335aaab5169301d98d118a2380
+  license: LicenseRef-ReLoop-Research-and-Education-1.0   # custom license; text in LICENSE.ReLoop
+python: "3.14"
+lock: requirements.lock
+patches:
+  - 0001-treat-gpt5-as-a-reasoning-model-and-pin-the-effort.patch
+patches_included: true
+entry: {run: run.sh, score: score.py}
+backbone:
+  api: chat
+  env:                   # variable or flag the agent reads: system variable it is set from ("=x" is the literal x)
+    "--base-url": OPENAI_BASE_URL
+    "--api-key": OPENAI_API_KEY
+    "-m": BACKBONE_MODEL
+    RELOOP_REASONING_EFFORT: "=medium"
+  reasoning_effort: medium
+  small_model_roles: []
+services: []             # the Gurobi solver is a Python package of the environment (gurobipy), not a service
+secrets: [OPENAI_API_KEY]
+network: {extra_allow: [], deny: []}
+sandbox: host
+order_dependent: false
+operating_point:
+  - "run_ablation.py --enable-cpt: chain-of-thought generation plus L1 (execution) and L2 (behavioral) verification, the CoT+ReLoop column of the ReLoop paper"
+  - "dataset data/IndustryOR_fixedV2.jsonl of the pinned commit: the answer key ReLoop's published score was measured on"
+  - "scored at ReLoop's relative tolerance 1e-6 (its rule for IndustryOR)"
+  - "3 workers"
+deviations:
+  - "A gpt-5 model name takes ReLoop's reasoning-model branch: max_completion_tokens instead of max_tokens, no temperature (upstream would send temperature 0), and reasoning_effort=medium on every call."
+  - "Backbone gpt-5.6-sol instead of Claude Opus 4.6."
+  - "3 workers instead of the default 20."
+  - "The model-written solver code runs on the host behind an egress proxy that admits only the model endpoint, not inside the task container."

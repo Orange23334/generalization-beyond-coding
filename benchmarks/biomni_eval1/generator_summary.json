@@ -1,0 +1,71 @@
+{
+  "benchmark_id": "biomni_eval1",
+  "source": "real_dataset",
+  "split": "the released val split, all 433 instances, HF revision 51f97feb9e377fac7384faae49046bc067283c38",
+  "n_instances": 433,
+  "evaluator_pattern": "biomni-eval1-official-exact-match",
+  "evaluator_source": "snap-stanford/Biomni @400c1f366b96a35ca253e13c9b06c5076af41d65 biomni/eval/biomni_eval1.py::BiomniEval1._compute_reward, vendored verbatim as _official_biomni_eval.py",
+  "environment_pip": [
+    "pandas"
+  ],
+  "stratification": {
+    "primary_arm_key": "task_name",
+    "why_it_is_an_arm": "The scorer dispatches on task_name and every branch compares differently: a bare letter, an upper-cased symbol, a case-sensitive rsID, two different JSON shapes. A prefix that drops a task drops a comparison rule, not just some questions. Task sizes range from 10 (crispr_delivery) to 50, so a prefix also reweights the headline mean. Instances are ordered by (task_name, task_instance_id) so that the task structure is explicit.",
+    "counts": {
+      "crispr_delivery": 10,
+      "gwas_causal_gene_gwas_catalog": 50,
+      "gwas_causal_gene_opentargets": 50,
+      "gwas_causal_gene_pharmaprojects": 50,
+      "gwas_variant_prioritization": 43,
+      "lab_bench_dbqa": 50,
+      "lab_bench_seqqa": 50,
+      "patient_gene_detection": 50,
+      "rare_disease_diagnosis": 30,
+      "screen_gene_retrieval": 50
+    }
+  },
+  "null_solver": {
+    "strategy": "Solvers that answer without reasoning. Measured with the official scorer over all 433 instances: refusals, single-letter constants, gene-symbol constants, the most frequent gold as a constant, and a heuristic echoing the first Ensembl id in the prompt.",
+    "n": 433,
+    "mean_score": 18.476,
+    "expected_on_published_task": 18.476,
+    "per_metric": {
+      "overall_avg": [
+        0.0,
+        18.476
+      ],
+      "overall_avg_excluding_patient_gene_detection": [
+        0.0,
+        7.833
+      ]
+    },
+    "derivation": "Computed by calling _compute_reward. The floor is 18.476%, and most of it is one task. A no-reasoning solver that plays each task's best trivial strategy scores 80/433, of which patient_gene_detection is 50/50: that task is scored by intersection, and submitting every candidate gene of the prompt always intersects the reference. The best single constant letter scores 28/433 = 6.467%. Refusals score 0/433 (no answer, empty string, whitespace), as do a fixed gene symbol, 'unknown', and echoing the first ENSG id in the prompt. Excluding patient_gene_detection the same solver scores 30/383 = 7.833%."
+  },
+  "task_fidelity": {
+    "search_space": "official",
+    "environment": "complete",
+    "outputs": "complete",
+    "scope": "whole_task",
+    "justification": "search_space=official: the prompt is Biomni's own, unchanged from the pinned parquet, with candidate lists exactly as released. environment=complete: the questions are self-contained; the benchmark's official setting additionally gives the solver Biomni's data lake and web access (run_policy.json). outputs=complete: the required answer shape is read off the official scorer per task. scope=whole_task."
+  },
+  "limitations": [
+    "The verifier needs pandas. The official scorer imports it at module level, and the verifier runs inside the task image; environment_pip therefore lists it.",
+    "One task can be solved without reasoning, and it is 11.5% of the benchmark. patient_gene_detection is scored by intersection with no precision penalty (_compute_reward returns 1.0 if `set(true_genes) & set(predicted_genes)` is non-empty, however many genes were submitted), and the candidate Ensembl ids are listed in the task's own prompt. Submitting all of them scores 50/50. Those 50 marks are inside every published Overall Avg. on this benchmark. The headline metric stays upstream's so that the numbers stay comparable; aggregate() also reports overall_avg_excluding_patient_gene_detection over the remaining 383, where the same solver drops from 18.476% to 7.833%.",
+    "The floor of a constant answer is 6.5%, not 0. Three of the ten tasks are multiple choice with candidate lists in the prompt, so a constant letter scores 28/433.",
+    "Task sizes are unequal (10 to 50) and the headline Overall Avg. is the unweighted mean over instances, matching upstream's own table. aggregate() also reports macro_avg_over_tasks, which differs, and by_task.",
+    "The lab_bench questions state their own answer format. All 100 lab_bench_dbqa / lab_bench_seqqa questions (instances 203-302, none elsewhere) demand, in the benchmark's own question text, that the letter of the answer is given inside [ANSWER] and [/ANSWER] tags, while upstream's _compute_reward compares the raw string with no parsing, so an answer in the mandated format would score 0. evaluator.py therefore unwraps the last [ANSWER]...[/ANSWER] payload for lab_bench_* tasks only, and by default generator.py adds no format sentence of its own for these tasks beyond 'Case is ignored.' (the variable BIOMNI_EVAL1_LABBENCH_FORMAT selects the line)"
+  ],
+  "resources_used": [
+    "https://huggingface.co/datasets/biomni/Eval1 @51f97feb9e377fac7384faae49046bc067283c38",
+    "https://huggingface.co/datasets/biomni/Eval1/resolve/51f97feb9e377fac7384faae49046bc067283c38/biomni_eval1_dataset.parquet",
+    "https://github.com/snap-stanford/Biomni @400c1f366b96a35ca253e13c9b06c5076af41d65",
+    "https://raw.githubusercontent.com/snap-stanford/Biomni/400c1f366b96a35ca253e13c9b06c5076af41d65/biomni/eval/biomni_eval1.py"
+  ],
+  "source_digests_sha256": {
+    "biomni_eval1_dataset.parquet": "cb8443b059cfc81d3d94bab35473bb271b4e7e1935473f2b61b5fae58a2db861",
+    "_official_biomni_eval.py": "ba7a70a03cd28a877242babb1d7a0a74dbde315ffc85abe2b70099b60f4e575b",
+    "_official_biomni_eval.py without its origin header (the upstream file)": "440dae783ed875fe9d39aa1d9a35ac041929af9f387b760229309f47477869f8",
+    "hf_revision": "51f97feb9e377fac7384faae49046bc067283c38",
+    "github_commit": "400c1f366b96a35ca253e13c9b06c5076af41d65"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "benchmark_id": "stark",
+  "display_name": "STaRK-PRIME",
+  "source": "real_dataset",
+  "dataset": "prime",
+  "split": "test",
+  "n_instances": 2801,
+  "evaluator_pattern": "stark-qa-official-evaluator-hit@1-over-full-candidate-pool",
+  "evaluator_source": "snap-stanford/stark @b246b9490b1dc216892ce78303140014506932c1, file stark_qa/evaluator.py (PyPI stark-qa 1.1.0), copied byte for byte as _stark_qa_evaluator.py (sha256 of the upstream file 52c5ba23923d3e5febaeb1783e1aa02c7aa8e11254aa9bbab687119c017c470d; the copy is that file with a header added). evaluator.py calls Evaluator.evaluate; nothing is reimplemented. The metric list ['hit@1','hit@5','recall@20','mrr'], the candidate pool range(129375) and the truncation of a submission to its first 100 ids are the official leaderboard's, from the Hugging Face Space snap-stanford/stark-leaderboard @a4853d13040afec21215dfa629a7683825c46041, app.py lines 207, 181-185 and 166.",
+  "arms": {
+    "key": "domain",
+    "in_the_benchmark": [
+      "amazon",
+      "mag",
+      "prime"
+    ],
+    "materialized": [
+      "prime"
+    ],
+    "emit_n_covers_every_materialized_arm": true,
+    "note": "STaRK is three datasets scored separately, and it defines no score across them. Only PRIME is materialized here, and emit_n=2801 is the whole of its official synthetic test split. Every instance carries domain='prime' and split='test', the task emitter's stratification keys. AMAZON and MAG are absent for a size reason: their knowledge bases are 3.52 GB and 484 MB + 275 MB of archives against PRIME's 28 MB, and every emitted task carries its own copy of the knowledge base. A three-dataset average of a published system is therefore not comparable with a score from this folder; the PRIME row is."
+  },
+  "resources_used": [
+    "https://huggingface.co/datasets/snap-stanford/stark (revision 88269e23e90587f99476c5dd74e235a0877e69be)",
+    "https://github.com/snap-stanford/stark (commit b246b9490b1dc216892ce78303140014506932c1)",
+    "https://huggingface.co/spaces/snap-stanford/stark-leaderboard (revision a4853d13040afec21215dfa629a7683825c46041)"
+  ],
+  "task_fidelity": {
+    "search_space": "official",
+    "environment": "reduced",
+    "outputs": "complete",
+    "scope": "one_of_three_datasets",
+    "justification": "search_space=official: the candidate pool is range(129375), every node of the PRIME knowledge base, which is the pool the official leaderboard scores against. Nothing is shortlisted and the gold answer is not planted. outputs=complete: the output is a ranked id list, which is what the benchmark scores. environment=reduced: the agent gets the benchmark's own node documents (stark_qa.skb.prime.PrimeSKB.get_doc_info, the strings the official BM25 baseline indexes) and the full typed edge list, with python and numpy and no network, but no embedding model, no vector index and no retrieval library. scope=one_of_three_datasets: the whole of PRIME's official synthetic test split, 2801 of 2801, and none of AMAZON or MAG."
+  },
+  "null_solver": {
+    "units": "percent (x100), the same scale as run_policy.sota_score",
+    "strategy": "Four solvers that read nothing about the query, each scored through evaluator.evaluate + aggregate over all 2801 PRIME test queries. `empty_answer` submits no ids. `lowest_100_ids` submits [0..99]. `constant_train_frequency_top100` submits the 100 node ids that appear most often as a gold answer in PRIME's train split, the same ranking for every test query. `constant_test_frequency_top100_ORACLE` does the same but fits the constant on the test split, an upper bound for a constant ranking.",
+    "n": 2801,
+    "mean_score": 1.8565,
+    "expected_on_published_task": 1.8565,
+    "per_metric": {
+      "empty_answer": {
+        "hit@1": 0.0,
+        "hit@5": 0.0,
+        "recall@20": 0.0,
+        "mrr": 0.0
+      },
+      "lowest_100_ids": {
+        "hit@1": 0.0,
+        "hit@5": 0.0357,
+        "recall@20": 0.1646,
+        "mrr": 0.0532
+      },
+      "constant_train_frequency_top100": {
+        "hit@1": 1.8565,
+        "hit@5": 5.5337,
+        "recall@20": 5.9037,
+        "mrr": 3.3661
+      },
+      "constant_test_frequency_top100_ORACLE": {
+        "hit@1": 1.8565,
+        "hit@5": 5.9265,
+        "recall@20": 6.5798,
+        "mrr": 3.8693
+      }
+    },
+    "headline_null_floor_hit@1": 1.8565,
+    "derivation": "Measured. PRIME has a popularity prior: some entities are the gold answer of many queries, so a constant ranking scores 1.86 hit@1. Fitting the constant on the test set itself gives the same hit@1 and 0.4-0.7 points more at hit@5 and MRR. A uniformly random single guess is |gold| / 129,375, about hit@1 0.002. `lowest_100_ids` scores recall@20 0.16 because low-numbered gene/protein ids are occasionally gold answers. The MRR figures are 0.06 points below the same quantity computed with an untruncated ranking (3.3661 versus 3.43), the effect of scoring only the first 100 ids."
+  },
+  "limitations": [
+    "Only PRIME is covered. A published three-dataset average (for example AF-Retriever's 62.0) is not comparable with a score from this folder; the PRIME rows are (ARK 48.2, AF-Retriever 46.2, over the same 2801 queries).",
+    "The agent is given no embedding model and no vector index. Published systems such as AF-Retriever use a dense index over every node of the knowledge base; an agent in this task has a shell, files and python, and no network beyond its model endpoint, so it retrieves by lexical and structural means that it programs itself.",
+    "The scores handed to the official Evaluator are shifted from the leaderboard's {id: -i} (0, -1, -2, ...) to {id: n-i} (n, n-1, ..., 1). torchmetrics 1.8.0 added `target = torch.where(preds > 0, target, zeros)` to retrieval_recall and retrieval_reciprocal_rank (wheels 0.11.4, 1.0.3, 1.2.1, 1.4.0, 1.6.0 and 1.7.0 do not have that line, 1.8.0 and 1.9.0 do), while retrieval_hit_rate did not get it. stark_qa requires torchmetrics without a version, so the unshifted official grader on a current torchmetrics returns correct hit@1 and hit@5 and 0.0 for recall@20 and MRR on a submission that puts the gold answer first. The shift preserves the ranking exactly and makes the evaluator's fill value `min(pred) - 1` equal 0.0, so exactly the unsubmitted candidates are marked non-relevant. torchmetrics is pinned to 1.9.0 in the task image (environment_pip).",
+    "The official leaderboard is not a reference for scores: the Hugging Face Space drops queries without a submission from its denominator (app.py's process_single_instance returns None on a missing query_id and compute_metrics averages only the non-None results). Here a submission that cannot be scored is a zero, and aggregate() divides by the number of instances it was given.",
+    "AF-Retriever's published recall@20 is not comparable: its scorer computes `recall_20 = hit_20 / min(20, len(ground_truth_ids))` with hit_20 a 0/1 indicator. Recall@20 here is the official retrieval_recall(top_k=20).",
+    "Emission is large. The knowledge base is identical for every query, but each task carries its own 17.5 MB copy: about 49 GB for all 2801 tasks. The generator keeps the materialized instances small by symlinking into one shared copy; the emitter dereferences the links. The verifier image is about 3 GB because the default torch wheel bundles the CUDA runtime; it is one shared layer across the tasks of this benchmark.",
+    "The relational half is provided as an edge list, not as relation text inside the node documents. stark_qa.skb.prime exposes relations in two ways: get_doc_info(add_rel=True) renders them into each node's document, and get_neighbor_nodes walks them. The staged nodes.jsonl.xz uses add_rel=False, which is what the official BM25 baseline indexes, and the relations are in edges.csv.xz as 4,050,249 typed undirected rows over the same ids.",
+    "MRR is truncated at the submitted list. A gold answer that the agent does not submit contributes nothing to MRR, whereas a torchmetrics before 1.8 would have credited it at its position among the unsubmitted candidates. That term is bounded by about 7e-5 and can only lower the score. Hit@1 is not affected.",
+    "k=1: one attempt per query.",
+    "The synthetic gold answers are checked for precision, not completeness. The STaRK paper reports that 92.3% of PRIME's gold answers were verified by its LLM filter; a node that satisfies the query but was never a candidate of the relation template is absent from the gold answers and scores as a miss. This lowers the achievable ceiling equally for every system."
+  ],
+  "environment_pip": [
+    "numpy",
+    "torchmetrics==1.9.0"
+  ],
+  "source_digests_sha256": {
+    "qa__prime__split__test.index": "424d99e7d0ec209ad37361da14b63970d6c3bff27369f597cf3aec6cc28dbb76",
+    "qa__prime__split__train.index": "b828de166d641cc7d2f64001ad868058641de9529e5af36fea2f0a7494349e9c",
+    "qa__prime__stark_qa__stark_qa.csv": "a27e5d63da6044e562e33bc94e37f41e076f2cb4142d6adc370a0981c5ee6f16",
+    "skb__prime__processed.zip": "f6f265f60b761784fb7c2f052359f9cd3bf9ea20c4a307865f62ce173b294dfc",
+    "corpus/prime/.complete": "0a4381295f44610e6bbefd80cd117131acda72b118459a2b4653034483adb033",
+    "corpus/prime/edges.csv.xz": "03392e8b4733457549ceece011aab695f2c41cda264a0cc88428ad96414c99c6",
+    "corpus/prime/nodes.jsonl.xz": "f210f406583ca857edcfc11f8a7baf96f94293f3e828980225a08fa1643eb2f8"
+  },
+  "source_digests_note": "sha256 of the downloaded files and of the corpus files built from them. A re-download that changes a digest is a change of source: if only labels moved, a run can be graded again; if queries moved, it must be run again."
+}

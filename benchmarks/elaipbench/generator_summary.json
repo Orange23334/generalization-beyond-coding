@@ -1,0 +1,43 @@
+{
+  "benchmark_id": "elaipbench",
+  "source": "real_dataset",
+  "evaluator_pattern": "official-parse-exact-match",
+  "evaluator_source": "ScaleML/AgentSPEX @b36677cee53eb5f2557f13bdf25dfb906b862fd1 src/benchmarks/elaipbench/evaluate.py::parse_answer, copied verbatim and called; the parser is not widened.",
+  "n_instances": 403,
+  "split": "test",
+  "resources_used": [
+    "https://huggingface.co/datasets/KangKang625/ELAIPBench",
+    "https://github.com/ScaleML/AgentSPEX"
+  ],
+  "task_fidelity": {
+    "search_space": "official",
+    "environment": "complete",
+    "outputs": "complete",
+    "scope": "whole_task",
+    "justification": "search_space=official: each instance carries the full paper (median about 61k characters, maximum about 156k) and the agent must locate its own evidence in it. The row's `relevant_passage`, the span of about 1.9k characters the question was written from, is withheld and is not written into the instance at all. The official AgentSPEX workflow passes {{paper_content}} and instructs 'Locate the most relevant evidence in the paper', which confirms that the full paper is the search space. Exposing question_type is not a shortcut: the cardinality hint is in the benchmark's own prompts (SA-MCQ 'only1 correct option', MA-MCQ '2-3 correct options'). environment=complete: text in, text out, standard-library grader. outputs=complete: the official scorer consumes one final-answer string. scope=whole_task."
+  },
+  "null_solver": {
+    "strategy": "Strongest constant: answer 'The correct answer is (B)' on every SA-MCQ and 'The correct answers are (A, C)' on every MA-MCQ, in the official carrier format so the answer parses, without reading the paper.",
+    "n": 403,
+    "mean_score": 0.1861,
+    "expected_on_published_task": 0.1315,
+    "per_metric": {
+      "exact_match": [
+        0.1861,
+        0.1315
+      ]
+    },
+    "derivation": "expected_on_published_task = 0.1315 is a uniform random solver that honours the benchmark's own cardinality hints (one letter for SA-MCQ, two or three for MA-MCQ), simulated 200 times over all 403 (measured: 0.1316). The strongest constant reaches 0.1861 because the distribution of gold answers is skewed.\nCoupling to the parser, measured: an answer that is only the bare gold string scores 313/403 = 0.7767 (SA 0/88, MA 313/315), because _parse_single_answer requires a carrier phrase while _parse_multi_answer falls back to a bare run of letters. The same answer in the official carrier format scores 403/403. That is why the task asks for the raw final-answer text and why answer_prompt is a variable."
+  },
+  "limitations": [
+    "AgentSPEX's published 43.70 is not expressible as k/403 (176/403 = 43.67, 177/403 = 43.92), which is consistent with a denominator of completed questions only or with loose rounding. aggregate() reports both the accuracy over all 403 and the accuracy over the parsed answers.",
+    "k=1, as in AgentSPEX's run. The benchmark's own paper reports the mean of 3 independent calls.",
+    "Two other published rankings are not comparable: the Tianchi CCKS-2025 ranking uses a subset of ELAIPBench, and Lean4Agent (arXiv:2606.06523) reports results on a random 100-question subset.",
+    "The upstream SA-MCQ prompt contains a run-together 'only1 correct option' (a line-continuation backslash). It is reproduced verbatim, because the parser's expectations are set by these exact strings."
+  ],
+  "source_digests_sha256": {
+    "dataset_info.json": "9e46c632afff4db69b3ada7236a0b91930957be8d9a5890467c537ebf575804e",
+    "elabench.jsonl": "a92c7ad68c802e38c2637ee47b4f2fdf24454faf417c88b5e66b099e9d8507fa"
+  },
+  "source_digests_note": "sha256 of the downloaded files. A re-download that changes a digest is a change of source: if only labels moved, a run can be graded again; if questions moved, it must be run again."
+}

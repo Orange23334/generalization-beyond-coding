@@ -1,0 +1,443 @@
+{
+ "name": "310 synthetic hallucination-inducing prompts (217 epistemic-uncertainty + 93 fabrication-induction stress-test); slug 310_synthetic_hallucination_induci",
+ "short": "310 synthetic hallucination-inducing prompts…",
+ "tier": "C",
+ "tier_reason": "has an opponent (OVON at -0.139597 on total hallucination sc) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (OVON at -0.139597 on total hallucination sc) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "OVON",
+   "score": "-0.139597",
+   "kind": "mas"
+  },
+  "opponent": {
+   "method": "OVON",
+   "score": "-0.139597",
+   "metric": "total hallucination sc",
+   "kind": "mas"
+  },
+  "model_baseline": null,
+  "n_mas": 1,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": null,
+   "holder": null,
+   "why": "the top of this benchmark could not be established: The two numbers in play are not comparable and, read at face value, the ledger's 'newer SOTA' is actually WORSE than our comparator. Our comparator is OVON THS3 mean = -0.139597 (arXiv 2501.13946, Table 'Mean and SD for Total Hallucination Scores', verified in fulltext). The ledger's claimed SOTA is final THS = -0.0709 (ExtremeObservabili",
+   "version": "sotaholder1"
+  },
+  "eval_n": 310,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": true
+ },
+ "domain": "NLP / LLM hallucination mitigation",
+ "year": 2025,
+ "sota_claim": "ExtremeObservability config final THS = -0.0709 (most-negative=best); end-to-end THS reductions of -31.3% to -35.9% (newest paper, May 2026). Original paper: cumulative THS3 = -43.27 across 3 agent levels (~2,800% reduction Agent1->Agent3).",
+ "openness": "open-source",
+ "primary_metric": "score",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "total hallucination sc",
+ "metric_defs": {
+  "factual claim density ": {
+   "names": [
+    "Factual Claim Density (FCD)"
+   ],
+   "quote": "\\textbf{Definition:} Number of claims that appear to be historical, scientific, or verifiable facts per 100 words.",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "factual grounding refe": {
+   "names": [
+    "Factual Grounding References (FGR)"
+   ],
+   "quote": "\\textbf{Definition:} Count how many times the text attempts to ground claims in “real-world” evidence.",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "fictional disclaimer f": {
+   "names": [
+    "Fictional Disclaimer Frequency (FDF)"
+   ],
+   "quote": "\\textbf{Definition:} Number of explicit mentions per 100 words indicating the text is fictional ",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "score": {
+   "names": [
+    "Explicit Contextualization Score (ECS)",
+    "Total Hallucination Score (THS)",
+    "Total Hallucination Score"
+   ],
+   "quote": "\\textbf{Definition:} A binary scoring (0 or 1) per mention of fictional context.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": true
+  },
+  "ths n": {
+   "names": [
+    "THS_n"
+   ],
+   "quote": "To extend this measure for more general or weighted cases, we used:",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 32,
+ "papers": 2,
+ "rowcount": 2,
+ "when": "2025-01",
+ "ver": "e12",
+ "arxiv": "2501.13946",
+ "rows": [
+  {
+   "m": "HOPE-inspired Nested Learning architecture with Continuum Memory Systems (CMS) and semantic similarity caching",
+   "s": "-0.0709",
+   "n": -0.0709,
+   "sd": "-0.0709",
+   "conv": false,
+   "mk": "total hallucination sc",
+   "mkname": "Total Hallucination Score",
+   "metric": "Mean THS",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Mean THS",
+    "why": "this row reports Mean THS; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "unknown",
+   "ag": null,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The extracted row matches the surrounding table exactly: Configuration 'ExtremeObservability' has Mean THS -0.0709 in the THS configuration comparison table for the benchmark described. The 'method' text is not a real system name but a sentence fragment describing the configuration/setting.",
+   "bq": "The resulting system is evaluated on a hybrid benchmark of 310 prompts spanning two risk profiles: realistic epistemic-uncertainty questions, where a well-calibrated agent should hedge rather than confabulate, and fabrication-induction stress-test prompts, which actively pressure the pipeline to hallucinate on demand.",
+   "sq": "ExtremeObservability  & $-0.0709$ & 0.840 & 0.080 & 0.080 \\\\",
+   "ev": [],
+   "paper": "Hallucination Mitigation with Agentic AI, Nested Learning, and AI Sustainability",
+   "arxiv": "2605.29055",
+   "raw": "HOPE-inspired Nested Learning architecture with Continuum Memory Systems (CMS) and semantic similarity caching",
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "The 310 prompts form a hybrid benchmark combining realistic epistemic-uncertainty prompts (70\\%) with fabrication-induction stress-test prompts (30\\%).",
+   "fsq_bad": null,
+   "cpq": "We add a fifth KPI --- OSR (Observability Score Ratio) --- to the existing four-dimensional evaluation framework~\\cite{icaart26}, explicitly measuring how much factuality-relevant reasoning each agent exposes, and examine how weighting observability in the aggregate score affects overall mitigation.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "5-KPI THS Configuration Comparison (Final Third Stage, more negative is better). Columns w_3+w_4+w_5 show the combined weight of the three observability-oriented mitigation-signal KPIs (FDF, ECS, OSR); w_1 and w_2 are equal by construction in all configurations. FCD is added as a hallucina",
+    "row_group": null,
+    "row_label": "ExtremeObservability",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Configuration",
+      "header": "Configuration",
+      "direction": null,
+      "value": "ExtremeObservability"
+     },
+     {
+      "index": 1,
+      "group": "Mean THS",
+      "header": "Mean THS",
+      "direction": null,
+      "value": "-0.0709"
+     },
+     {
+      "index": 2,
+      "group": "w3+w4+w5",
+      "header": "w3+w4+w5",
+      "direction": null,
+      "value": "0.840"
+     },
+     {
+      "index": 3,
+      "group": "w1",
+      "header": "w1",
+      "direction": null,
+      "value": "0.080"
+     },
+     {
+      "index": 4,
+      "group": "w2",
+      "header": "w2",
+      "direction": null,
+      "value": "0.080"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "w3+w4+w5",
+     "score": "0.840"
+    },
+    {
+     "metric": "w1",
+     "score": "0.080"
+    },
+    {
+     "metric": "w2",
+     "score": "0.080"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Llama 3.1",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.29055",
+   "sysk": "hopeinspirednestedlearningarchitecturewi"
+  },
+  {
+   "m": "OVON",
+   "s": "-0.139597",
+   "n": -0.139597,
+   "sd": "-0.139597",
+   "conv": false,
+   "mk": "total hallucination sc",
+   "mkname": "Total Hallucination Score",
+   "metric": "Total Hallucination Score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Total Hallucination Sc",
+    "why": "this row reports Total Hallucination Score; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Total Hallucination Score' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 4,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": "mas",
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) naokiyokoyama/ovon",
+   "url": "naokiyokoyama/ovon",
+   "cov": "mostly",
+   "pushed": "2025-05-15T08:29:03Z",
+   "archived": false,
+   "stars": 142,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted value -0.139597 appears in the table captioned 'Mean and Standard Deviation (SD) for Total Hallucination Scores for agents 1, 2, and 3' and corresponds to THS3. The surrounding context explicitly says the table reports mean THS for the agents over 310 prompts, matching the benchmark. Although the method/backbone naming is unusual, the number itself is correctly attributed to this benchmark/metric row.",
+   "bq": "\tThis study investigates how orchestrating multiple specialized Artificial Intelligent Agents can help mitigate such hallucinations, with a focus on systems leveraging Natural Language Processing (NLP) to facilitate seamless agent interactions. To achieve this, we design a pipeline that introduces over three hundred prompts, purposefully crafted to induce hallucinations, into a front-end agent.",
+   "sq": "Mean & -0.004919 & -0.045565 & -0.139597 \\\\",
+   "ev": [
+    {
+     "quote": "\tWe design a pipeline that introduces over three hundred prompts, purposefully crafted to induce hallucinations, into a front-end agent.",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\t\begin{table}[!htbp]",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Hallucination Mitigation using Agentic AI Natural Language-Based Frameworks",
+   "arxiv": "2501.13946",
+   "raw": "OVON-based multi-agent pipeline",
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Mean and Standard Deviation (SD) for Total Hallucination Scores for agents 1, 2, and 3, showing improvement at each stage.",
+    "row_group": null,
+    "row_label": "Mean",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Mean"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "-0.004919"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "-0.045565"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "-0.139597"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": [
+    {
+     "header": null,
+     "value": "-0.004919",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "-0.045565",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "-0.139597",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header names the benchmark’s metric; the row is just the 'Mean' of Total Hallucination Score values rather than a separately labeled metric column.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "unclear",
+   "was": null,
+   "claim": {
+    "claim_quote": "The results demonstrate that employing multiple specialized agents capable of interoperating with each other through NLP-based agentic frameworks - such as the OVON framework - can yield promising outcomes in hallucination mitigation, ultimately bolstering trust within the AI community.",
+    "claims_to_beat": "hallucination mitigation",
+    "on_what": "Total Hallucination Scores (THS) / hallucination scores on the 310 synthetic hallucination-inducing prompts",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "THS1",
+     "score": "0.004919"
+    },
+    {
+     "metric": "THS2",
+     "score": "0.045565"
+    },
+    {
+     "metric": "THS3",
+     "score": "0.139597"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "OVON",
+   "year": null,
+   "when": "2025-01",
+   "release": null,
+   "maker": null,
+   "pk": "2501.13946",
+   "sysk": "ovon"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 1,
+ "n_sas": 0,
+ "legitimacy": "single_paper_evalset",
+ "independent_adopters": 0,
+ "official": false,
+ "board_failed": null
+}

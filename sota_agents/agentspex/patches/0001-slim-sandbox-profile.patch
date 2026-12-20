@@ -1,0 +1,62 @@
+Patch against AgentSPEX, https://github.com/ScaleML/AgentSPEX, commit
+b36677cee53eb5f2557f13bdf25dfb906b862fd1. AgentSPEX is licensed under the Apache License, Version 2.0 (licenses/Apache-2.0.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/src/sandbox_vm/mcp/server.py b/src/sandbox_vm/mcp/server.py
+index 319ee26..2288b8e 100644
+--- a/src/sandbox_vm/mcp/server.py
++++ b/src/sandbox_vm/mcp/server.py
+@@ -106,8 +106,21 @@ if __name__ == "__main__":
+             .get(vm_profile, {})
+             .get("enabled_categories", [])
+         )
++        # `enabled_modules` narrows a profile below category granularity, and is added for the
++        # comparison with a coding agent rather than being upstream. A category is all-or-
++        # nothing upstream, so enabling app_control to reach terminal/file/text_edit also
++        # imports browser, which needs playwright and therefore the whole desktop image. The
++        # profile writing_min names four modules, which keeps the sandbox at 247 MB instead of
++        # several gigabytes.
++        enabled_modules = (
++            config.get("vm_profiles", {}).get(vm_profile, {}).get("enabled_modules")
++        )
+         for category, tools in config["tool_mappings"].items():
+-            if category in enabled_categories:
++            if enabled_modules is not None:
++                for tool, alias in tools.items():
++                    if f"{category}.{tool}" in enabled_modules:
++                        tool_entries.append((f"{category}.{tool}", alias))
++            elif category in enabled_categories:
+                 for tool, alias in tools.items():
+                     tool_entries.append((f"{category}.{tool}", alias))
+ 
+@@ -125,6 +138,9 @@ if __name__ == "__main__":
+     ###    ("app_control.file", "filesystem"),
+     ### )
+ 
+-    tool_registry_helper()
++    # Added for the comparison with a coding agent, not upstream: upstream hard-codes the
++    # "default" profile, which imports every category and so requires the full desktop image.
++    # VM_PROFILE=writing_min registers only the four modules that profile names.
++    tool_registry_helper(os.environ.get("VM_PROFILE", "default"))
+ 
+     mcp.run(transport=transport, host=host, port=port, path=path)
+diff --git a/src/sandbox_vm/tools/mcp_server_tool_config.yaml b/src/sandbox_vm/tools/mcp_server_tool_config.yaml
+index 1be108b..bb5e78f 100644
+--- a/src/sandbox_vm/tools/mcp_server_tool_config.yaml
++++ b/src/sandbox_vm/tools/mcp_server_tool_config.yaml
+@@ -48,5 +48,13 @@ vm_profiles:
+     enabled_categories: ["chemistry"]
+   chemistry_full:
+     enabled_categories: ["app_control", "web", "parser", "code", "memory", "chemistry"]
++  # Added for the comparison with a coding agent, not upstream. The profile registers only
++  # app_control.{terminal,file,text_edit} and web.web_search, which hold shell_run, fs_read,
++  # fs_write, string_replace and firecrawl_search. The other modules of these two categories
++  # drag in dependencies -- playwright via app_control.browser, which web.utils imports too,
++  # and PIL via som_annotator -- that need upstream's desktop image.
++  writing_min:
++    enabled_categories: []
++    enabled_modules: ["app_control.terminal", "app_control.file", "app_control.text_edit", "web.web_search"]
+   computer_use:
+     enabled_categories: ["app_control", "web", "parser", "code", "memory"]
+\ No newline at end of file

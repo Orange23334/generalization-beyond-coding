@@ -1,0 +1,710 @@
+{
+ "name": "QuantAgent multi-asset OHLC high-frequency trading benchmark (1-hour and 4-hour segments)",
+ "short": "QuantAgent multi-asset OHLC high-frequency…",
+ "tier": "D2",
+ "tier_reason": "2 agent row(s) here, none of which passed the evidence gates. Re-extracting them is what would decide this benchmark",
+ "run_value": {
+  "tier": "D2",
+  "reason": "2 agent row(s) here, none of which passed the evidence gates. Re-extracting them is what would decide this benchmark",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": 9,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "finance",
+ "year": 2025,
+ "sota_claim": "55.8% mean Acc α on 4-hour Table 1; best single asset 63.7% on SPX; 1-hour results are plotted but not exposed as raw table cells",
+ "openness": "closed-API",
+ "primary_metric": "accuracy",
+ "primary_metric_source": "the benchmark's recorded metric",
+ "primary_metric_group": "unspecified",
+ "metric_defs": {
+  "accuracy": {
+   "names": [
+    "Acc \\(\\alpha\\)"
+   ],
+   "quote": "\\textbf{Evaluation Metrics.}\nTo evaluate prediction accuracy, we compare the LLM’s directional forecast to the next three candlesticks.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "delta alpha": {
+   "names": [
+    "\\(\\Delta\\alpha\\%\\)"
+   ],
+   "quote": "\\texttt{Asset} & \\texttt{Method} & \\texttt{Acc $\\alpha$ ↑} &\n\\texttt{$\\Delta\\alpha\\%$ ↑} &\n\\texttt{$\\mathcal{R}_{cc}$ ↑} &\n\\texttt{$\\mathcal{R}_{\\text{max}}$ ↑} &\n\\texttt{$\\mathcal{R}_{\\text{min}}$ ↑} \\\\",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "r cc": {
+   "names": [
+    "\\(\\mathcal{R}_{cc}\\)"
+   ],
+   "quote": "In addition, we evaluate trade outcomes based on multiple Rate of Return (RoR) estimators~\\citep{fama1973} commonly used in HFT, each is to quantify the profitability of a trade by measuring the relative gain or loss between the entry price and exit.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "r max": {
+   "names": [
+    "\\(\\mathcal{R}_{\\text{max}}\\)"
+   ],
+   "quote": "\\( \\mathcal{R}_{\\text{max}} \\) represents the best-case rate of return (RoR) achievable over the next three candlesticks under the current LLM-issued trading decision (either LONG or SHORT).",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "r min": {
+   "names": [
+    "\\(\\mathcal{R}_{\\text{min}}\\)"
+   ],
+   "quote": "Conversely, \\( \\mathcal{R}_{\\text{min}} \\) captures the most adverse price movement during the same interval.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 11,
+ "papers": 1,
+ "rowcount": 4,
+ "when": "2025-09",
+ "ver": "e12",
+ "arxiv": "2509.09995",
+ "rows": [
+  {
+   "m": "QuantAgent",
+   "s": "50.7",
+   "n": 50.7,
+   "sd": "50.7",
+   "conv": false,
+   "mk": "unspecified",
+   "mkname": null,
+   "metric": "Acc α ↑",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Acc α ↑",
+    "why": "this row reports Acc α ↑; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "stated in the row's own metric string: 'Acc α ↑'",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 4,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The excerpt is from a table comparing assets BTC, CL, DJI, ES, VIX, an",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) Y-Research-SBU/QuantAgent",
+   "url": "Y-Research-SBU/QuantAgent",
+   "cov": "mostly",
+   "pushed": "2026-05-08T05:31:06Z",
+   "archived": false,
+   "stars": 2800,
+   "official": "yes",
+   "attr": "wrong_benchmark",
+   "anote": "The excerpt is from a table comparing assets BTC, CL, DJI, ES, VIX, and NQ with methods Baseline/LR/XGBoost/Our. The 50.7 score is the 'Our' result for BTC, not a QuantAgent benchmark result. The claimed benchmark about QuantAgent multi-asset OHLC high-frequency trading (1-hour and 4-hour segments) is unrelated to this table.",
+   "bq": "\\caption{\\textbf{Performance comparison across trading symbols.} Results are shown for random(Baseline), Linear Regression(LR), XGBoost, and our QuantAgent. Bold values indicate the best performance for each metric across methods. Upward arrows (↑) denote metrics where higher values are better. }",
+   "sq": "& \\ourg{{Our}} & \\ourg{\\textbf{50.7}} & \\ourg{\\textbf{+12.7\\%}}",
+   "ev": [
+    {
+     "quote": "\\label{tab:performance_comparison}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\caption{\\textbf{Performance comparison across trading symbols.} Results are shown for random(Baseline), Linear Regression(LR), XGBoost, and our QuantAgent. Bold values indicate the best performance for each metric across methods. Upward arrows (↑) denote metrics where higher values are better. }",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "QuantAgent: Price-Driven Multi-Agent LLMs for High-Frequency Trading",
+   "arxiv": "2509.09995",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison across trading symbols. Results are shown for random(Baseline), Linear Regression(LR), XGBoost, and our QuantAgent. Bold values indicate the best performance for each metric across methods. Upward arrows (↑) denote metrics where higher values are better. -0.",
+    "row_group": "BTC",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Asset",
+      "header": "Asset",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "Our"
+     },
+     {
+      "index": 2,
+      "group": "Acc ↑",
+      "header": "Acc ↑",
+      "direction": "higher_is_better",
+      "value": "50.7"
+     },
+     {
+      "index": 3,
+      "group": "\\% ↑",
+      "header": "\\% ↑",
+      "direction": "higher_is_better",
+      "value": "+12.7\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "BTC",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Acc ↑",
+     "score": "50.7"
+    },
+    {
+     "metric": "% ↑",
+     "score": "12.7"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-09",
+   "release": null,
+   "maker": null,
+   "pk": "2509.09995",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "QuantAgent",
+   "s": "50.7",
+   "n": 50.7,
+   "sd": "50.7",
+   "conv": false,
+   "mk": "unspecified",
+   "mkname": null,
+   "metric": "Acc α ↑",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Acc α ↑",
+    "why": "this row reports Acc α ↑; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "stated in the row's own metric string: 'Acc α ↑'",
+   "review": {
+    "problem": "score belongs to a different method (the random Baseline row), not to QuantAgent",
+    "why": "Confirmed in 2509.09995 lines 488-503. Table header is \"\\texttt{Asset} & \\texttt{Method} & \\texttt{Acc $\\alpha$} ...\" and the BTC block reads \"\\multirow{5}{*}{BTC} & Baseline & 45.0 & -- & -0.009 & 1.220 & -1.245 \\\\ & LR & 46.0 ... & XGBoost & 45.3 ... & \\ourg{{Our}} & \\ourg{\\textbf{50.7}} & \\ourg{\\textbf{+12.7\\%}} ...\". The caption states results are for \"random(Baseline), Linear Regression(LR), XGBoost, and our QuantAgent\". So 45.0 is the random baseline's BTC accuracy; QuantAgent's own BTC accuracy is 50.7. The row's method label does not match the row's number. Note the problem class is mi",
+    "correct_value": "50.7 (QuantAgent, BTC, Acc alpha); the table is per-asset with no aggregate row",
+    "was_score": "45.0",
+    "was_method": "QuantAgent",
+    "version": "cmprev1"
+   },
+   "reviewed": {
+    "was": "45.0",
+    "value": "50.7",
+    "metric": "Acc α ↑ (directional accuracy over the next three candlesticks)",
+    "quote": "& \\ourg{{Our}} & \\ourg{\\textbf{50.7}} & \\ourg{\\textbf{+12.7\\%}}",
+    "why": "Paper 2509.09995 (QuantAgent), Table tab:4hour_comparison 'Performance comparison across trading symbols'. Rows are grouped per asset (BTC, CL, DJI, ES, VIX, NQ, QQQ, SPX) with methods Baseline/LR/XGBoost/Our; in the BTC group 'Our' (= QuantAgent) scores 50.7 in the Acc α column, bold-best. The old 45.0 was the 'Baseline' (random) row of that same BTC group — a different method. Asset choice: BTC, because the row's prior value sat in the BTC block; the table is strictly per-asset with no aggregate row (other assets: CL 55.0, DJI 52.3, ES 55.0, VIX 54.7, NQ 55.3, QQQ 59.7, SPX 63.7), so any sin",
+    "version": "revscore1"
+   },
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 4,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The excerpt is from a table comparing assets BTC, CL, DJI, ES, VIX, an",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) Y-Research-SBU/QuantAgent",
+   "url": "Y-Research-SBU/QuantAgent",
+   "cov": "mostly",
+   "pushed": "2026-05-08T05:31:06Z",
+   "archived": false,
+   "stars": 2800,
+   "official": "yes",
+   "attr": "wrong_benchmark",
+   "anote": "The excerpt is from a table comparing assets BTC, CL, DJI, ES, VIX, and NQ with methods Baseline/LR/XGBoost/Our. The 50.7 score is the 'Our' result for BTC, not a QuantAgent benchmark result. The claimed benchmark about QuantAgent multi-asset OHLC high-frequency trading (1-hour and 4-hour segments) is unrelated to this table.",
+   "bq": "& Baseline & 45.0 & -- & -0.009 & 1.220 & -1.245 \\\\",
+   "sq": "& \\ourg{{Our}} & \\ourg{\\textbf{50.7}} & \\ourg{\\textbf{+12.7\\%}}",
+   "ev": [],
+   "paper": "QuantAgent: Price-Driven Multi-Agent LLMs for High-Frequency Trading",
+   "arxiv": "2509.09995",
+   "raw": "Baseline",
+   "renamed": "title",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison across trading symbols. Results are shown for random(Baseline), Linear Regression(LR), XGBoost, and our QuantAgent. Bold values indicate the best performance for each metric across methods. Upward arrows (↑) denote metrics where higher values are better. -0.",
+    "row_group": "BTC",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Asset",
+      "header": "Asset",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "Baseline"
+     },
+     {
+      "index": 2,
+      "group": "Acc ↑",
+      "header": "Acc ↑",
+      "direction": "higher_is_better",
+      "value": "45.0"
+     },
+     {
+      "index": 3,
+      "group": "\\% ↑",
+      "header": "\\% ↑",
+      "direction": "higher_is_better",
+      "value": "--"
+     },
+     {
+      "index": 4,
+      "group": "R_cc ↑",
+      "header": "R_cc ↑",
+      "direction": "higher_is_better",
+      "value": "-0.009"
+     },
+     {
+      "index": 5,
+      "group": "R_max ↑",
+      "header": "R_max ↑",
+      "direction": "higher_is_better",
+      "value": "1.220"
+     },
+     {
+      "index": 6,
+      "group": "R_min ↑",
+      "header": "R_min ↑",
+      "direction": "higher_is_better",
+      "value": "-1.245"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "BTC",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Acc ↑",
+     "score": "45.0"
+    },
+    {
+     "metric": "R_max ↑",
+     "score": "1.220"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-09",
+   "release": null,
+   "maker": null,
+   "pk": "2509.09995",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "LR",
+   "s": "46.0",
+   "n": 46.0,
+   "sd": "46.0",
+   "conv": false,
+   "mk": "unspecified",
+   "mkname": null,
+   "metric": "Acc α ↑",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "stated in the row's own metric string: 'Acc α ↑'",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "goodfeli/dlbook_notation",
+   "cov": "unrelated",
+   "pushed": "2023-05-08T16:32:31Z",
+   "archived": false,
+   "stars": 1896,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted row appears in the table for the QuantAgent benchmark. It is the BTC asset row for method LR, and the extracted score 46.0 matches Acc α ↑ exactly.",
+   "bq": "& LR & 46.0 & +2.2\\% & -0.066 & \\textbf{1.245} & \\textbf{-1.210} \\\\",
+   "sq": "& LR & 46.0 & +2.2\\% & -0.066 & \\textbf{1.245} & \\textbf{-1.210} \\\\",
+   "ev": [],
+   "paper": "QuantAgent: Price-Driven Multi-Agent LLMs for High-Frequency Trading",
+   "arxiv": "2509.09995",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison across trading symbols. Results are shown for random(Baseline), Linear Regression(LR), XGBoost, and our QuantAgent. Bold values indicate the best performance for each metric across methods. Upward arrows (↑) denote metrics where higher values are better. -0.",
+    "row_group": "BTC",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Asset",
+      "header": "Asset",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "LR"
+     },
+     {
+      "index": 2,
+      "group": "Acc ↑",
+      "header": "Acc ↑",
+      "direction": "higher_is_better",
+      "value": "46.0"
+     },
+     {
+      "index": 3,
+      "group": "\\% ↑",
+      "header": "\\% ↑",
+      "direction": "higher_is_better",
+      "value": "+2.2\\%"
+     },
+     {
+      "index": 4,
+      "group": "R_cc ↑",
+      "header": "R_cc ↑",
+      "direction": "higher_is_better",
+      "value": "-0.066"
+     },
+     {
+      "index": 5,
+      "group": "R_max ↑",
+      "header": "R_max ↑",
+      "direction": "higher_is_better",
+      "value": "1.245"
+     },
+     {
+      "index": 6,
+      "group": "R_min ↑",
+      "header": "R_min ↑",
+      "direction": "higher_is_better",
+      "value": "-1.210"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "BTC",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Acc ↑",
+     "score": "46.0"
+    },
+    {
+     "metric": "R_max ↑",
+     "score": "1.245"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-09",
+   "release": null,
+   "maker": null,
+   "pk": "2509.09995",
+   "sysk": "lr"
+  },
+  {
+   "m": "XGBoost",
+   "s": "45.3",
+   "n": 45.3,
+   "sd": "45.3",
+   "conv": false,
+   "mk": "unspecified",
+   "mkname": null,
+   "metric": "Acc α ↑",
+   "sub": "task_specific",
+   "sub_why": "Paper says XGBoost is a tree-based supervised learning model.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "stated in the row's own metric string: 'Acc α ↑'",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R1",
+   "rwhy": "R1 (full) dmlc/xgboost",
+   "url": "dmlc/xgboost",
+   "cov": "full",
+   "pushed": "2026-07-22T21:01:12Z",
+   "archived": false,
+   "stars": 28591,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The table header shows Acc α ↑ as the third column, and the XGBoost row under BTC lists 45.3 in that position. The surrounding context is the QuantAgent multi-asset OHLC benchmark table, so the score matches the claimed method and metric.",
+   "bq": "& XGBoost & 45.3 & +0.7\\% & -0.050 & 1.218 & -1.331\\\\",
+   "sq": "& XGBoost & 45.3 & +0.7\\% & -0.050 & 1.218 & -1.331\\\\",
+   "ev": [],
+   "paper": "QuantAgent: Price-Driven Multi-Agent LLMs for High-Frequency Trading",
+   "arxiv": "2509.09995",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison across trading symbols. Results are shown for random(Baseline), Linear Regression(LR), XGBoost, and our QuantAgent. Bold values indicate the best performance for each metric across methods. Upward arrows (↑) denote metrics where higher values are better. -0.",
+    "row_group": "BTC",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Asset",
+      "header": "Asset",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "XGBoost"
+     },
+     {
+      "index": 2,
+      "group": "Acc ↑",
+      "header": "Acc ↑",
+      "direction": "higher_is_better",
+      "value": "45.3"
+     },
+     {
+      "index": 3,
+      "group": "\\% ↑",
+      "header": "\\% ↑",
+      "direction": "higher_is_better",
+      "value": "+0.7\\%"
+     },
+     {
+      "index": 4,
+      "group": "R_cc ↑",
+      "header": "R_cc ↑",
+      "direction": "higher_is_better",
+      "value": "-0.050"
+     },
+     {
+      "index": 5,
+      "group": "R_max ↑",
+      "header": "R_max ↑",
+      "direction": "higher_is_better",
+      "value": "1.218"
+     },
+     {
+      "index": 6,
+      "group": "R_min ↑",
+      "header": "R_min ↑",
+      "direction": "higher_is_better",
+      "value": "-1.331"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "BTC",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Acc ↑",
+     "score": "45.3"
+    },
+    {
+     "metric": "R_max ↑",
+     "score": "1.218"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-09",
+   "release": null,
+   "maker": null,
+   "pk": "2509.09995",
+   "sysk": "xgboost"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "single_paper_evalset",
+ "independent_adopters": 0,
+ "official": false,
+ "board_failed": null
+}

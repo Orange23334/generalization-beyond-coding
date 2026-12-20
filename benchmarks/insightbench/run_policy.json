@@ -1,0 +1,24 @@
+{
+  "benchmark": "InsightBench (100 business-analytics datasets; goal + table(s) -> insights + summary)",
+  "web_mode": "open_web",
+  "k": 1,
+  "budget_turns": 20,
+  "eval_n": 100,
+  "eval_scope": "full_official_set",
+  "metric": "Insight-level G-Eval soft score, gpt-4o judge, top_logprobs=5: for each gold insight the best-matching prediction (Eq. 1, recall-only, no precision penalty), averaged over that dataset's golds, then macro-averaged over the datasets, x100. aggregate() returns exactly that column and reports alongside it: the same run truncated to the baseline's 12-insight budget, the 415-non-empty-gold variant, the table-weighted variant over the 48 distinct CSVs, per-domain means, a native summary-level column, and a cluster-robust paired interval against DataSTORM's published per-instance scores.",
+  "sota_score": 61.9,
+  "sota_system": "DataSTORM (gpt-5-2025-08-07 exploration backbone, run with --no_warm_start --skip_final_article), insight-level recall under the gpt-4o judge, arXiv:2604.06474v2 Table 1; code stanford-oval/DataSTORM @29ba2031290e40a388ce548582d4e43bbac05d72, whose 100 released per-instance files average to 0.618670 (61.9). The same table's baseline row, AgentPoirot on a gpt-5 backbone, is 47.1.",
+  "post_cutoff": false,
+  "tools_required": [
+    "code-execution (python with pandas and numpy preinstalled)"
+  ],
+  "needs_env": true,
+  "needs_env_note": "The official metric is an LLM judge. The verifier phase needs OPENAI_API_KEY (and OPENAI_BASE_URL when the judge is served by another OpenAI-compatible endpoint); the agent phase needs nothing but its own model endpoint. Without a key the evaluator returns stage=preflight rather than a 0.0 that would read as a wrong answer.",
+  "emit_n": 100,
+  "web_mode_source": "Open web for both agents. DataSTORM's planner routes internet questions to a web search service whenever its key is present, and the released InsightBench driver passes the environment through, so the SOTA agent can search the web; the coding agent is given the open web as well. The benchmark itself does not forbid the web: its agent analyses a provided table locally.",
+  "comparator_repo": {
+    "system": "DataSTORM",
+    "url": "https://github.com/stanford-oval/DataSTORM",
+    "commit": "29ba2031290e"
+  }
+}

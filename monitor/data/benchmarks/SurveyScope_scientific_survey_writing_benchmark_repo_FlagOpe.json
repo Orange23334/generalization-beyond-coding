@@ -1,0 +1,871 @@
+{
+ "name": "SurveyScope (scientific survey writing benchmark; repo FlagOpen/SciSage, dataset BAAI/SurveyScope)",
+ "short": "SurveyScope (scientific survey writing…)",
+ "tier": "C",
+ "tier_reason": "has an opponent (SciSage at 85.65 on content quality struct) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (SciSage at 85.65 on content quality struct) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "SciSage",
+   "score": "85.65",
+   "kind": "mas"
+  },
+  "opponent": {
+   "method": "SciSage",
+   "score": "85.65",
+   "metric": "content quality struct",
+   "kind": "mas"
+  },
+  "model_baseline": null,
+  "n_mas": 1,
+  "n_sas": 1,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "LLMxMapReduce-V2 (entropy-driven convolutional survey-generation pipeline)",
+   "score": "86.14 Language (vs SciSage 85.65)",
+   "source": "arXiv 2506.12689 (SciSage), automatic-evaluation table on SurveyScope — row 'LLM×MapReduce-V2 & \\textbf{86.14} & 76.93 & 100 & 100 & 78.64 & 0.017 & 130'",
+   "correction": "LLMxMapReduce-V2 86.14 Language (SciSage 85.65) — but SciSage leads Critical 77.58, Document 80.37, citation F1 0.46, TP 1510, ties Relevance/Section at 100. There is no single-number SOTA here.",
+   "why": "UPHELD, narrowly. I read the row myself in the audit record's verified score_cell for 2506.12689: the automatic-evaluation table's Language column is OpenScholar 68.09 / AutoSurvey 72.13 / LLM×MapReduce-V2 **86.14** (bolded) / SciSage 85.65 (not bolded), and the audit's score_cell parse independently maps column index 1 = group 'Content Quality', header 'Language' for every row. The record's prima",
+   "frame_note": "Multi-metric benchmark with no single headline score: SciSage leads 4 of 7 columns, LLMxMapReduce-V2 leads Language. Calling either 'the SOTA' requires first fixing the metric — on the recorded metric (language) SciSage ",
+   "version": "sotaholder1"
+  },
+  "eval_n": 46,
+  "needs_env": [
+   "a live web environment"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": true
+ },
+ "domain": "Scientific/academic survey generation (computer science literature reviews)",
+ "year": 2025,
+ "sota_claim": "SciSage: Content Quality Language 85.65 / Critical 77.58 / Relevance 100; Structural Coherence Section 100 / Document 80.37; Reference citation F1 0.46, TP 1510 (best on Critical, Document structure, citation F1)",
+ "openness": "open-source",
+ "primary_metric": "language",
+ "primary_metric_source": "the defining paper",
+ "primary_metric_group": "language",
+ "metric_defs": {
+  "language fluency and s": {
+   "names": [
+    "Language Fluency and Style"
+   ],
+   "quote": "This metric assesses the linguistic quality of generated content, emphasizing academic formality, clarity, and fluency.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "critical thinking and ": {
+   "names": [
+    "Critical Thinking and Originality"
+   ],
+   "quote": "This dimension evaluates the depth of analysis, the originality of perspectives, and the articulation of forward-looking insights.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "topical relevance": {
+   "names": [
+    "Topical Relevance"
+   ],
+   "quote": "We evaluated how well generated content aligns with the target research topic, following the approach in \\textsc{AutoSurvey}~\\cite{wang2024autosurvey}.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "section level structur": {
+   "names": [
+    "Section-Level Structure"
+   ],
+   "quote": "This dimension assesses the internal coherence and logical flow of individual sections and subsections, following the rubric proposed in \\textsc{AutoSurvey}.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "document level structu": {
+   "names": [
+    "Document-Level Structure"
+   ],
+   "quote": "This dimension evaluates the overall structural coherence, thematic completeness, and scholarly depth of the document structure.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "f1": {
+   "names": [
+    "F1 Score"
+   ],
+   "quote": "The F1 score provides a harmonic mean of these two metrics, offering an overall measure of citation alignment.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "true positives tp": {
+   "names": [
+    "True Positives (TP)"
+   ],
+   "quote": "This metric reflects the absolute count of overlapping references between the model and the human-written baseline.",
+   "hib": true,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "language": {
+   "names": [
+    "Language"
+   ],
+   "quote": "null",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  }
+ },
+ "own_metric_mix": [
+  [
+   "language",
+   3
+  ],
+  [
+   "unspecified",
+   1
+  ]
+ ],
+ "citers": 12,
+ "papers": 1,
+ "rowcount": 4,
+ "when": "2025-06",
+ "ver": "e12",
+ "arxiv": "2506.12689",
+ "rows": [
+  {
+   "m": "SciSage",
+   "s": "85.65",
+   "n": 85.65,
+   "sd": "85.65",
+   "conv": false,
+   "mk": "content quality struct",
+   "mkname": "Content Quality / Structural Coherence / Reference",
+   "metric": "Content Quality / Structural Coherence / Reference",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Content Quality / Stru",
+    "why": "this row reports Content Quality / Structural Coherence / Reference; this benchmark is scored on language"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 6,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": "mas",
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) FlagOpen/SciSage",
+   "url": "FlagOpen/SciSage",
+   "cov": "mostly",
+   "pushed": "2025-08-18T07:02:13Z",
+   "archived": false,
+   "stars": 9,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt is from the SurveyScope/BAAI-SurveyScope automatic evaluation table. The row explicitly lists SciSage with Language = 85.65, Critical = 77.58, Relevance = 100, Section = 100, Document = 80.37, F1 = 0.46, TP = 1510. The claimed score matches SciSage's Language metric, so the number belongs to this method on this benchmark. SciSage is a real system mentioned in the paper/repo.",
+   "bq": "\n\\begin{table*}[ht]\n    \\centering\n    \\begin{tabular}{c|ccc|cc|cc}\n    \\toprule\n    \\multirow{2}{*}{\\textbf{Method}} & \\multicolumn{3}{c|}{\\textbf{Content Quality}} & \\multicolumn{2}{c|}{\\textbf{Structural Coherence}} & \\multicolumn{2}{c}{\\textbf{Reference}} \\\\ \\cline{2-8}\n    & Language & Critical & Relevance & Section & Document & F1 & TP  \\\\ \\hline\n    OpenScholar (w/ SciSage) & 68.09 & 53.55 & 99 & - & - & 0.061 & 156 \\\\\n    AutoSurvey & 72.13 & 60.90 & 99 & 85 & 65.33 & 0.14 & 392  \\\\\n    LLM~$\\times$~MapReduce-V2 & \\textbf{86.14} & 76.93 & \\textbf{100} & \\textbf{100} & 78.64 & 0.017 & 130  \\\\\n    \\hline\n    SciSage & 85.65 & \\textbf{77.58} & \\textbf{100} & \\textbf{100} & \\textbf{80.37} & \\textbf{0.46} & \\textbf{1510} \\\\ ",
+   "sq": "SciSage & 85.65 & \\textbf{77.58} & \\textbf{100} & \\textbf{100} & \\textbf{80.37} & \\textbf{0.46} & \\textbf{1510} \\\\",
+   "ev": [
+    {
+     "quote": "Metrics of Automatic Evaluation.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "OpenScholar (w/ SciSage) & 68.09 & 53.55 & 99 & - & - & 0.061 & 156 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "AutoSurvey & 72.13 & 60.90 & 99 & 85 & 65.33 & 0.14 & 392  \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "LLM~$\\times$~MapReduce-V2 & \\textbf{86.14} & 76.93 & \\textbf{100} & \\textbf{100} & 78.64 & 0.017 & 130  \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "SciSage & 85.65 & \\textbf{77.58} & \\textbf{100} & \\textbf{100} & \\textbf{80.37} & \\textbf{0.46} & \\textbf{1510} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "SciSage: A Multi-Agent Framework for High-Quality Scientific Survey Generation",
+   "arxiv": "2506.12689",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Metrics of Automatic Evaluation.",
+    "row_group": null,
+    "row_label": "SciSage",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "2-8",
+      "direction": null,
+      "value": "SciSage"
+     },
+     {
+      "index": 1,
+      "group": "Content Quality",
+      "header": "Language",
+      "direction": null,
+      "value": "85.65"
+     },
+     {
+      "index": 2,
+      "group": "Content Quality",
+      "header": "Critical",
+      "direction": null,
+      "value": "77.58"
+     },
+     {
+      "index": 3,
+      "group": "Content Quality",
+      "header": "Relevance",
+      "direction": null,
+      "value": "100"
+     },
+     {
+      "index": 4,
+      "group": "Structural Coherence",
+      "header": "Section",
+      "direction": null,
+      "value": "100"
+     },
+     {
+      "index": 5,
+      "group": "Structural Coherence",
+      "header": "Document",
+      "direction": null,
+      "value": "80.37"
+     },
+     {
+      "index": 6,
+      "group": "Reference",
+      "header": "F1",
+      "direction": null,
+      "value": "0.46"
+     },
+     {
+      "index": 7,
+      "group": "Reference",
+      "header": "TP",
+      "direction": null,
+      "value": "1510"
+     }
+    ]
+   },
+   "col": "Language",
+   "col_dir": null,
+   "group": "Content Quality & 2c|Structural Coherence & 2cReference",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Language",
+     "value": "85.65",
+     "group": "Content Quality",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Critical",
+     "value": "77.58",
+     "group": "Content Quality",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Relevance",
+     "value": "100",
+     "group": "Content Quality",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Section",
+     "value": "100",
+     "group": "Structural Coherence",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Document",
+     "value": "80.37",
+     "group": "Structural Coherence",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "0.46",
+     "group": "Reference",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "TP",
+     "value": "1510",
+     "group": "Reference",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"Language\" matches the benchmark's own metric, while the other columns are standard sub-scores or counts rather than paper-defined composite metrics.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "LLM-based multi-agent framework",
+   "year": null,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.12689",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "OpenScholar (w/ SciSage)",
+   "s": "68.09",
+   "n": 68.09,
+   "sd": "68.09",
+   "conv": false,
+   "mk": "language",
+   "mkname": "Language",
+   "metric": "Language",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 6,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table exactly: OpenScholar (w/ SciSage) has Language=68.09 on the SurveyScope/SciSage automatic evaluation table. The surrounding header confirms Language is the first content-quality metric.",
+   "bq": "OpenScholar (w/ SciSage) & 68.09 & 53.55 & 99 & - & - & 0.061 & 156 \\\\",
+   "sq": "OpenScholar (w/ SciSage) & 68.09 & 53.55 & 99 & - & - & 0.061 & 156 \\\\",
+   "ev": [],
+   "paper": "SciSage: A Multi-Agent Framework for High-Quality Scientific Survey Generation",
+   "arxiv": "2506.12689",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Metrics of Automatic Evaluation.",
+    "row_group": null,
+    "row_label": "OpenScholar (w/ SciSage)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "2-8",
+      "direction": null,
+      "value": "OpenScholar (w/ SciSage)"
+     },
+     {
+      "index": 1,
+      "group": "Content Quality",
+      "header": "Language",
+      "direction": null,
+      "value": "68.09"
+     },
+     {
+      "index": 2,
+      "group": "Content Quality",
+      "header": "Critical",
+      "direction": null,
+      "value": "53.55"
+     },
+     {
+      "index": 3,
+      "group": "Content Quality",
+      "header": "Relevance",
+      "direction": null,
+      "value": "99"
+     },
+     {
+      "index": 4,
+      "group": "Structural Coherence",
+      "header": "Section",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 5,
+      "group": "Structural Coherence",
+      "header": "Document",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 6,
+      "group": "Reference",
+      "header": "F1",
+      "direction": null,
+      "value": "0.061"
+     },
+     {
+      "index": 7,
+      "group": "Reference",
+      "header": "TP",
+      "direction": null,
+      "value": "156"
+     }
+    ]
+   },
+   "col": "Language",
+   "col_dir": null,
+   "group": "Content Quality & 2c|Structural Coherence & 2cReference",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Language",
+     "value": "68.09",
+     "group": "Content Quality",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Critical",
+     "value": "53.55",
+     "group": "Content Quality",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Relevance",
+     "value": "99",
+     "group": "Content Quality",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "0.061",
+     "group": "Reference",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "TP",
+     "value": "156",
+     "group": "Reference",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s own metric is Language, which matches the column header \"Language\" under Content Quality.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.12689",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "AutoSurvey",
+   "s": "72.13",
+   "n": 72.13,
+   "sd": "72.13",
+   "conv": false,
+   "mk": "language",
+   "mkname": "Language",
+   "metric": "Language",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": "sas",
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R2",
+   "rwhy": "R2 (full) AutoSurveys/AutoSurvey",
+   "url": "AutoSurveys/AutoSurvey",
+   "cov": "full",
+   "pushed": "2025-02-07T01:56:15Z",
+   "archived": false,
+   "stars": 471,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted table row matches AutoSurvey on the SurveyScope/SciSage benchmark; 72.13 is the Language metric in the Content Quality section, with the same surrounding columns and row entries shown in the paper.",
+   "bq": "AutoSurvey & 72.13 & 60.90 & 99 & 85 & 65.33 & 0.14 & 392  \\\\",
+   "sq": "AutoSurvey & 72.13 & 60.90 & 99 & 85 & 65.33 & 0.14 & 392  \\\\",
+   "ev": [],
+   "paper": "SciSage: A Multi-Agent Framework for High-Quality Scientific Survey Generation",
+   "arxiv": "2506.12689",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Metrics of Automatic Evaluation.",
+    "row_group": null,
+    "row_label": "AutoSurvey",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "2-8",
+      "direction": null,
+      "value": "AutoSurvey"
+     },
+     {
+      "index": 1,
+      "group": "Content Quality",
+      "header": "Language",
+      "direction": null,
+      "value": "72.13"
+     },
+     {
+      "index": 2,
+      "group": "Content Quality",
+      "header": "Critical",
+      "direction": null,
+      "value": "60.90"
+     },
+     {
+      "index": 3,
+      "group": "Content Quality",
+      "header": "Relevance",
+      "direction": null,
+      "value": "99"
+     },
+     {
+      "index": 4,
+      "group": "Structural Coherence",
+      "header": "Section",
+      "direction": null,
+      "value": "85"
+     },
+     {
+      "index": 5,
+      "group": "Structural Coherence",
+      "header": "Document",
+      "direction": null,
+      "value": "65.33"
+     },
+     {
+      "index": 6,
+      "group": "Reference",
+      "header": "F1",
+      "direction": null,
+      "value": "0.14"
+     },
+     {
+      "index": 7,
+      "group": "Reference",
+      "header": "TP",
+      "direction": null,
+      "value": "392"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Content Quality & 2c|Structural Coherence & 2cReference",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.12689",
+   "sysk": "autosurvey"
+  },
+  {
+   "m": "LLM~$\\times$~MapReduce-V2",
+   "s": "86.14",
+   "n": 86.14,
+   "sd": "86.14",
+   "conv": false,
+   "mk": "language",
+   "mkname": "Language",
+   "metric": "Language",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": null,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — unresolved macro in the name",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for LLM×MapReduce-V2 on the SurveyScope/SciSage benchmark, and 86.14 is the Language metric in that row.",
+   "bq": "LLM~$\\times$~MapReduce-V2 & \\textbf{86.14} & 76.93 & \\textbf{100} & \\textbf{100} & 78.64 & 0.017 & 130  \\\\",
+   "sq": "LLM~$\\times$~MapReduce-V2 & \\textbf{86.14} & 76.93 & \\textbf{100} & \\textbf{100} & 78.64 & 0.017 & 130  \\\\",
+   "ev": [],
+   "paper": "SciSage: A Multi-Agent Framework for High-Quality Scientific Survey Generation",
+   "arxiv": "2506.12689",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Metrics of Automatic Evaluation.",
+    "row_group": null,
+    "row_label": "LLM~~MapReduce-V2",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "2-8",
+      "direction": null,
+      "value": "LLM~~MapReduce-V2"
+     },
+     {
+      "index": 1,
+      "group": "Content Quality",
+      "header": "Language",
+      "direction": null,
+      "value": "86.14"
+     },
+     {
+      "index": 2,
+      "group": "Content Quality",
+      "header": "Critical",
+      "direction": null,
+      "value": "76.93"
+     },
+     {
+      "index": 3,
+      "group": "Content Quality",
+      "header": "Relevance",
+      "direction": null,
+      "value": "100"
+     },
+     {
+      "index": 4,
+      "group": "Structural Coherence",
+      "header": "Section",
+      "direction": null,
+      "value": "100"
+     },
+     {
+      "index": 5,
+      "group": "Structural Coherence",
+      "header": "Document",
+      "direction": null,
+      "value": "78.64"
+     },
+     {
+      "index": 6,
+      "group": "Reference",
+      "header": "F1",
+      "direction": null,
+      "value": "0.017"
+     },
+     {
+      "index": 7,
+      "group": "Reference",
+      "header": "TP",
+      "direction": null,
+      "value": "130"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Content Quality & 2c|Structural Coherence & 2cReference",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.12689",
+   "sysk": "llmtimesmapreducev2"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 1,
+ "n_sas": 1,
+ "legitimacy": "single_paper_evalset",
+ "independent_adopters": 0,
+ "official": false,
+ "board_failed": null
+}

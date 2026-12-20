@@ -1,0 +1,40 @@
+{
+ "benchmark": "frontierscience_research",
+ "name": "FrontierScience",
+ "n": 15,
+ "population": 60,
+ "sample": "25%, stratified by subject; one leaked question replaced by a seeded draw",
+ "how": "draw with one instance replaced",
+ "draws": [
+  {
+   "n": 15,
+   "seed": 20260917,
+   "strata": "subject (physics, chemistry, biology; 20 questions each)",
+   "allocation": "5 per subject",
+   "counts": {
+    "biology": 5,
+    "chemistry": 5,
+    "physics": 5
+   },
+   "generator": "one random.Random(20260917), sample() from the sorted ids of each stratum, strata in sorted order"
+  },
+  {
+   "n": 1,
+   "seed": 20260923,
+   "strata": "the subject of the replaced question",
+   "allocation": "one question among the 14 eligible ones: same subject, not in the first draw, no task group shared with a drawn question",
+   "generator": "random.Random(20260923).choice() among the eligible ids in ascending order"
+  }
+ ],
+ "replaced": [
+  {
+   "id": 26,
+   "by": 28,
+   "reason": "the question was leaked; it is replaced on both sides of the comparison"
+  }
+ ],
+ "id_space": "0-based instance index of this benchmark's adapter (benchmarks/frontierscience_research/dataset_adapter.py): the position of the instance in the adapter's order",
+ "order": "ids are listed in the order the statistics read them",
+ "ids": [0, 6, 11, 12, 15, 20, 24, 28, 30, 31, 44, 47, 48, 49, 59],
+ "emit_options": []
+}

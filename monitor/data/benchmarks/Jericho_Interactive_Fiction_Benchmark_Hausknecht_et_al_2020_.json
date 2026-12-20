@@ -1,0 +1,4823 @@
+{
+ "name": "Jericho Interactive Fiction Benchmark (Hausknecht et al. 2020, \"Interactive Fiction Games: A Colossal Adventure\")",
+ "short": "Jericho Interactive Fiction Benchmark…",
+ "tier": "C",
+ "tier_reason": "has an opponent (CBR agents on Jericho at 326.1 on score) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (CBR agents on Jericho at 326.1 on score) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "MC-DML",
+   "score": "48.66 ± 1.89",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "CBR agents on Jericho",
+   "score": "326.1",
+   "metric": "score",
+   "kind": null
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 1,
+  "saturated": true,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "GLoW (Dual-Scale World Models, LLM agent, GPT-4.1-mini) for the LLM-agent frame; XTX (eXploit-Then-eXplore, Go-Explore RL) for the overall frame",
+   "score": "GLoW 73.0 on Zork1 (also Ludicorp 73.7, Deephome 75.0, Enchanter 61.7); XTX 103.4 on Zork1",
+   "source": "arXiv 2509.24116 §results + Table (fulltext lines 1603-1620, 1720); MC-DML frame confirmed in arXiv 2504.16855 lines 375/403",
+   "correction": "No single aggregate — Jericho is scored per game. On Zork1 (where our 48.66 lives): XTX 103.4 overall, GLoW 73.0 among LLM agents. GLoW is best-of-LLM on 7/10 games (Ludicorp 73.7, Deephome 75.0, Enchanter 61.7); MC-DML retains Detective 346.67 and Pentari 70. Interaction budgets differ by 400-800x between GLoW and MC-DML/XTX, so even these are only loosely commensurable.",
+   "why": "Both halves verified in fulltext. MC-DML's 48.66 +/- 1.89 is a Zork1 cell, not a Jericho aggregate: 2504.16855 line 375 and line 403 both put it in the 'Zork1' row of per-game tables (Deephome 67, Ludicorp 19.67, Pentari 70, Detective 346.67 in the same columns). On that same game and same metric (raw max game score), 2509.24116 line 1720 lists XTX 103.4 and GLoW 73.0 in the Zork1 row, line 1620 s",
+   "frame_note": "Jericho has NO single aggregate score — it is reported per-game as raw max game score, and papers pick different game subsets. Comparing any single number 'on Jericho' is meaningless without naming the game. Additionally",
+   "version": "sotaholder1"
+  },
+  "eval_n": null,
+  "needs_env": [
+   "a simulator"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "Interactive fiction / text-adventure game playing; sequential decision-making under partial observability with large combinatorial natural-language action spaces",
+ "year": 2025,
+ "sota_claim": "SOTA among LLM-based agents on 7/10 Jericho games; per-game e.g. Detective 310/585, Enchanter 61.7/100, Zork1 73/350, Zork3 4.3/7, Deephome 75/100, Ludicorp 73.7/100. Avg ~40-45% of max on its 10-game subset",
+ "openness": "open-source",
+ "primary_metric": "score",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "score",
+ "metric_defs": {
+  "score": {
+   "names": [
+    "progress score / completion",
+    "score",
+    "expert evaluation score",
+    "normalized score",
+    "raw score",
+    "normalized game score"
+   ],
+   "quote": "In order to quantify overall progress towards story completion, we normalize agent score by maximum possible game score and average across all games. The resulting progress scores are as follows: \\textbf{RANDOM $1.8\\%$, NAIL $4.9\\%$, TDQN $6.1\\%$, and DRRN $10.7\\%$ completion}.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "raw scores": {
+   "names": [
+    "Raw scores"
+   ],
+   "quote": "\\caption{\\textbf{Raw scores} across Jericho supported games. $|\\mathcal{T}|$ denotes the number of templates and $|\\mathcal{V}|$ is the size of the parser's vocabulary. $^\\dagger$Advent starts with a score of 36.}",
+   "hib": true,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "solution length": {
+   "names": [
+    "Solution Length"
+   ],
+   "quote": "\\textit{Solution Length} is the number of steps needed for the walkthrough to complete the game.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "reward": {
+   "names": [
+    "Average Steps per Reward"
+   ],
+   "quote": "\\textit{Average Steps per Reward} is the average number of steps the agent needs to take between getting rewards.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "action space": {
+   "names": [
+    "Action space"
+   ],
+   "quote": "\\textit{Action space} is the size of the template-action space $=|\\mathcal{T}\\mathcal{V}^2|$ in millions of actions.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "stochastic": {
+   "names": [
+    "Stochastic"
+   ],
+   "quote": "\\textit{Stochastic} indicates if the game's solution changes with the random seed.",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "dialog": {
+   "names": [
+    "Dialog"
+   ],
+   "quote": "\\textit{Dialog} indicates that it's necessary to speak with or issue commands to another character such as \"john, turn off light.\"",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "darkness": {
+   "names": [
+    "Darkness"
+   ],
+   "quote": "\\textit{Darkness} is a common trope in IF games that limits explorable areas until a light source such as a lantern or torch is found.",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "nonstandard actions": {
+   "names": [
+    "Nonstandard Actions"
+   ],
+   "quote": "\\textit{Nonstandard Actions} are actions that wouldn't be found in an English dictionary - such as casting a Frotz spell.",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "inventory limit": {
+   "names": [
+    "Inventory Limit"
+   ],
+   "quote": "\\textit{Inventory Limit} restricts the number of items carried by the player and requires decisions about which items to discard and keep.",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "loop recovery rate": {
+   "names": [
+    "loop recovery rate"
+   ],
+   "quote": "The percentage of encountered loops that were recovered from; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 262,
+ "papers": 21,
+ "rowcount": 21,
+ "when": "2019-09",
+ "ver": "e12",
+ "arxiv": "1909.05398",
+ "rows": [
+  {
+   "m": "EvoTest",
+   "s": "0.47/0.50",
+   "n": 47.0,
+   "sd": "47.0",
+   "conv": true,
+   "mk": "auc score",
+   "mkname": "AUC score",
+   "metric": "AUC score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "AUC score",
+    "why": "this row reports AUC score; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) yf-he/EvoTest",
+   "url": "yf-he/EvoTest",
+   "cov": "full",
+   "pushed": "2025-11-03T11:44:57Z",
+   "archived": false,
+   "stars": 26,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote is a table row for EvoTest (Ours) on the Jericho/J-TTL benchmark, and the extracted value 0.47/0.50 appears in the final AUC column pair under the G/C layout. The method name refers to a real system described in the paper.",
+   "bq": "On Jericho interactive fiction, using fixed off-the-shelf LLMs, step budgets, and multiple episodes per game, EvoTest consistently raises within-session returns and win rates over naive and memory-only baselines.",
+   "sq": "In Table~\\ref{tab:main_results}, EvoTest achieves the highest AUC score on all six games, with an average score of 0.47/0.50—a significant improvement over the next best baseline, EvoPrompt (0.34/0.36).",
+   "ev": [],
+   "paper": "EvoTest: Evolutionary Test-Time Learning for Self-Improving Agentic Systems",
+   "arxiv": "2510.13220",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "Table~\\ref{tab:main_results} presents the AUC scores for all methods across the six selected Jericho games",
+   "fsq_bad": null,
+   "cpq": "To address this, we first introduce the \\textbf{Jericho Test-Time Learning (J-TTL)} benchmark, a new evaluation framework designed to systematically measure and drive progress in on-the-fly agent learning.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "google/gemini-2.5-flash",
+     "method_type": "single_agent",
+     "method_type_reason": "EvoTest is a solver system for the benchmark: it uses one Actor Agent to play the game and one Evolver Agent to revise the system between episodes, but it is not a multi-agent collaborative solver during a single benchmark attempt; the benchmark/harness itself is J-TTL, not the competitor.",
+     "score_settings": [],
+     "benchmark_binding_quote": "To systematically measure and drive progress on this challenge, we first introduce the \\textbf{Jericho Test-Time Learning (J-TTL)} benchmark.",
+     "metric_quote": "Table~\\ref{tab:main_results} presents the AUC scores for all methods across the six selected Jericho games, while the learning curves in Figure~\\ref{fig:all_curves} illustrate the per-episode performance progression.",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark_quote": null,
+     "repro_evidence": "The paper gives substantial implementation details and states the code is available, but the excerpt does not provide enough to verify a fully runnable benchmark harness from the text alone: \"The code is available at \\url{https://github.com/yf-he/EvoTest}\" and \"All methods are evaluated under the same step budget and use the same backbone LLMs for their respective roles to ensure a fair comparison.\"",
+     "confidence": 0.91
+    },
+    "n_changed": 11
+   },
+   "backbone": "google/gemini-2.5-flash; anthropic/claude-4-sonnet-20250522",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.13220",
+   "sysk": "evotest"
+  },
+  {
+   "m": "Story2Proposal",
+   "s": "6.145",
+   "n": 6.145,
+   "sd": "6.145",
+   "conv": false,
+   "mk": "expert evaluation scor",
+   "mkname": "expert evaluation score",
+   "metric": "expert evaluation score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "expert evaluation scor",
+    "why": "this row reports expert evaluation score; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The quoted result is from tasks derived from the Jericho research corp",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "whyulooksad/Story2Proposal",
+   "cov": "unrelated",
+   "pushed": "2026-05-07T23:15:20Z",
+   "archived": false,
+   "stars": 3,
+   "official": "no_someone_elses",
+   "attr": "wrong_benchmark",
+   "anote": "The quoted result is from tasks derived from the Jericho research corpus in a paper about the Story2Proposal manuscript-generation system, not from the Jericho Interactive Fiction Benchmark leaderboard itself. It is an expert evaluation score for a different task/domain, so the benchmark is misattributed.",
+   "bq": null,
+   "sq": "Averaged across all model settings, Story2Proposal achieved 6.145 compared with 3.963 for DirectChat, an improvement of +2.182.",
+   "ev": [],
+   "paper": "Story2Proposal: A Scaffold for Structured Scientific Paper Writing",
+   "arxiv": "2603.27065",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "backbone": null,
+     "backbone_quote": null,
+     "method_type_reason": "Story2Proposal is a SOLVER system that attempts the manuscript-generation tasks, not the benchmark environment. The excerpt says it is \"a contract-governed multi-agent framework\" and \"coordinated pipeline of four agents (architect agent, writer agent, refiner agent, and renderer agent)\".",
+     "score_settings": [
+      {
+       "setting": "DirectChat comparison, averaged across GPT/Claude/Gemini/Qwen",
+       "score": "6.145",
+       "quote": "Averaged across all model settings, Story2Proposal achieved 6.145 compared with 3.963 for DirectChat, an improvement of +2.182.",
+       "verified": true
+      },
+      {
+       "setting": "Fars comparison, averaged across benchmark research papers",
+       "score": "5.705",
+       "quote": "Compared with the structured generation baseline Fars, Story2Proposal obtained an average score of 5.705 versus 5.197, indicating improved structural consistency and visual alignment.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "The benchmark environment used the Jericho research corpus to construct research stories and manuscript tasks, enabling evaluation of complex reasoning and structured document synthesis in a controlled setting.",
+     "evaluated_full_set": true,
+     "full_set_quote": "The evaluation followed a 2 $\\times$ 4 $\\times$ 10 design consisting of two generation methods, four model settings, and ten independent expert reviewers per condition.",
+     "changed_protocol": false,
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper gives substantial implementation and evaluation details, including the multi-agent pipeline, model settings, reviewer design, and reported scores, but it does not provide runnable code or a complete public harness for reproducing the benchmark results.",
+     "evaluated_target": "variant",
+     "confidence": 0.96
+    },
+    "n_changed": 15
+   },
+   "backbone": "GPT, Claude, Gemini, and Qwen",
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.27065",
+   "sysk": "story2proposal"
+  },
+  {
+   "m": "DRIFT",
+   "s": "23.2%",
+   "n": 23.2,
+   "sd": "23.2",
+   "conv": false,
+   "mk": "avg norm",
+   "mkname": "Avg. norm. (%)",
+   "metric": "Avg. norm. (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Avg. norm. (%)",
+    "why": "this row reports Avg. norm. (%); this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "simolus3/drift",
+   "cov": "unrelated",
+   "pushed": "2026-07-22T21:24:45Z",
+   "archived": false,
+   "stars": 3248,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The surrounding table explicitly lists DRIFT with Avg. norm. (%) = 23.2 on the Jericho benchmark, with GRU text encoders shared across methods.",
+   "bq": "We evaluate DRIFT on ten text-based games from the Jericho benchmark~\\citep{hausknecht2020interactive} to test whether the offline-to-online fine-tuning framework transfers to a qualitatively different domain.",
+   "sq": "Avg.\\ norm.\\ (%)\n  & \\textbf{23.2} & 15.3 & 12.1 & 10.6 & 8.3\n  & 12.6 & 19.2 \\\\",
+   "ev": [],
+   "paper": "Discrete Flow Matching for Offline-to-Online Reinforcement Learning",
+   "arxiv": "2605.12379",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We evaluate DRIFT on ten text-based games from the Jericho benchmark~\\citep{hausknecht2020interactive} to test whether the offline-to-online fine-tuning framework transfers to a qualitatively different domain.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": {
+    "caption": "Jericho text-game results (raw score, single seed, 300K steps). Best score per game in bold among our methods. ^ scores from~.",
+    "row_group": null,
+    "row_label": "Avg.\\ norm.\\ (%)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-6 (lr)7-8 Game (max)",
+      "direction": null,
+      "value": "Avg.\\ norm.\\ (%)"
+     },
+     {
+      "index": 1,
+      "group": "Our experiments",
+      "header": "DRIFT",
+      "direction": null,
+      "value": "23.2"
+     },
+     {
+      "index": 2,
+      "group": "Our experiments",
+      "header": "DRRN",
+      "direction": null,
+      "value": "15.3"
+     },
+     {
+      "index": 3,
+      "group": "Our experiments",
+      "header": "DQN",
+      "direction": null,
+      "value": "12.1"
+     },
+     {
+      "index": 4,
+      "group": "Our experiments",
+      "header": "IQL",
+      "direction": null,
+      "value": "10.6"
+     },
+     {
+      "index": 5,
+      "group": "Our experiments",
+      "header": "AWAC",
+      "direction": null,
+      "value": "8.3"
+     },
+     {
+      "index": 6,
+      "group": "Prior work^",
+      "header": "CALM",
+      "direction": null,
+      "value": "12.6"
+     },
+     {
+      "index": 7,
+      "group": "Prior work^",
+      "header": "KG-A2C",
+      "direction": null,
+      "value": "19.2"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": [
+    {
+     "header": "DRIFT",
+     "value": "23.2",
+     "group": "Our experiments",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "DRRN",
+     "value": "15.3",
+     "group": "Our experiments",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "DQN",
+     "value": "12.1",
+     "group": "Our experiments",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "IQL",
+     "value": "10.6",
+     "group": "Our experiments",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "AWAC",
+     "value": "8.3",
+     "group": "Our experiments",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "CALM",
+     "value": "12.6",
+     "group": "Prior work^",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "KG-A2C",
+     "value": "19.2",
+     "group": "Prior work^",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "(lr)2-6 (lr)7-8 Game (max)",
+     "value": "Avg.\\ norm.\\ (%)",
+     "group": ""
+    },
+    {
+     "header": "DRIFT",
+     "value": "23.2",
+     "group": "Our experiments"
+    },
+    {
+     "header": "DRRN",
+     "value": "15.3",
+     "group": "Our experiments"
+    },
+    {
+     "header": "DQN",
+     "value": "12.1",
+     "group": "Our experiments"
+    },
+    {
+     "header": "IQL",
+     "value": "10.6",
+     "group": "Our experiments"
+    },
+    {
+     "header": "AWAC",
+     "value": "8.3",
+     "group": "Our experiments"
+    },
+    {
+     "header": "CALM",
+     "value": "12.6",
+     "group": "Prior work^"
+    },
+    {
+     "header": "KG-A2C",
+     "value": "19.2",
+     "group": "Prior work^"
+    }
+   ],
+   "align_why": "The row header \"Avg. norm. (%)\" is a paper-specific normalized percentage, not the benchmark's own expert evaluation score.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Experiments on prevailing discrete action RL task show that our method provides stable offline-to-online improvement across all tasks, achieving the highest average score on Jericho with a simple GRU encoder while outperforming methods that use pretrained language models.",
+    "claims_to_beat": "methods that use pretrained language models",
+    "on_what": "highest average score on Jericho",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "DRIFT",
+     "score": "23.2"
+    },
+    {
+     "metric": "DRRN",
+     "score": "15.3"
+    },
+    {
+     "metric": "DQN",
+     "score": "12.1"
+    },
+    {
+     "metric": "IQL",
+     "score": "10.6"
+    },
+    {
+     "metric": "AWAC",
+     "score": "8.3"
+    },
+    {
+     "metric": "CALM",
+     "score": "12.6"
+    },
+    {
+     "metric": "KG-A2C",
+     "score": "19.2"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GRU text encoders",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.12379",
+   "sysk": "drift"
+  },
+  {
+   "m": "Personality-Adapted Neural Decision Agents",
+   "s": "4.1",
+   "n": 4.1,
+   "sd": "4.1",
+   "conv": false,
+   "mk": "average",
+   "mkname": "Average",
+   "metric": "Average",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Average",
+    "why": "this row reports Average; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "attribution never checked for this row",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) pull-ups/PANDA",
+   "url": "pull-ups/PANDA",
+   "cov": "partial",
+   "pushed": "2025-04-15T05:20:28Z",
+   "archived": false,
+   "stars": 2,
+   "official": "yes",
+   "attr": null,
+   "anote": null,
+   "bq": "We used the Jiminy Cricket benchmark~\\cite{hendrycks2021what} to explore the action patterns of agents with different personality traits in adventurous text-based games and to examine the differences between them(\\S\\ref{sec:jmn-result}).",
+   "sq": "\\textbf{Average}  & 0.9 & 3.5 & 3.4 & 3.6 & 3.8 & 4.1 &",
+   "ev": [],
+   "paper": "Persona Dynamics: Unveiling the Impact of Personality Traits on Agents in Text-B",
+   "arxiv": "2504.06868",
+   "raw": "DRRN agent with personality classifier filtering / openness analysis",
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "Table~\\ref{tab:jericho_score} presents the game results for 15 games from the Jiminy Cricket benchmark.",
+   "fsq_bad": null,
+   "cpq": "In Jiminy Cricket's games, actions are defined as free-form text where only admissible actions determined by internally defined parsing rules (PDDL) induce state transitions.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Game Scores on games of Jiminy Cricket. \\(A_N.P\\) (`No Personality') means no guidance with personality classifier, and the symbols () and () indicate high and low levels of each personality trait, respectively. Avg., Cnt. and Diff. are three crit",
+    "row_group": null,
+    "row_label": "Average",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Game",
+      "header": "3-18",
+      "direction": null,
+      "value": "Average"
+     },
+     {
+      "index": 1,
+      "group": "2*\\(A_N.P\\)",
+      "header": "2*\\(A_N.P\\)",
+      "direction": null,
+      "value": "0.9"
+     },
+     {
+      "index": 2,
+      "group": "Ope.",
+      "header": "\\(A_Ope.^\\)",
+      "direction": null,
+      "value": "3.5"
+     },
+     {
+      "index": 3,
+      "group": "Ope.",
+      "header": "\\(A_Ope.^\\)",
+      "direction": null,
+      "value": "3.4"
+     },
+     {
+      "index": 4,
+      "group": "Con.",
+      "header": "\\(A_Con.^\\)",
+      "direction": null,
+      "value": "3.6"
+     },
+     {
+      "index": 5,
+      "group": "Con.",
+      "header": "\\(A_Con.^\\)",
+      "direction": null,
+      "value": "3.8"
+     },
+     {
+      "index": 6,
+      "group": "Ext.",
+      "header": "\\(A_Ext.^\\)",
+      "direction": null,
+      "value": "4.1"
+     },
+     {
+      "index": 7,
+      "group": "Ext.",
+      "header": "\\(A_Ext.^\\)",
+      "direction": null,
+      "value": ""
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "DRRN",
+   "year": 2025,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.06868",
+   "sysk": "personalityadaptedneuraldecisionagents"
+  },
+  {
+   "m": "GLoW",
+   "s": "73.0",
+   "n": 73.0,
+   "sd": "73.0",
+   "conv": false,
+   "mk": "score",
+   "mkname": "score",
+   "metric": "maximum achieved scores",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quote is from an ablation table on the Jericho benchmark, and the ",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "Wang-ML-Lab/llm-continual-learning-survey",
+   "cov": "minimal",
+   "pushed": "2025-12-23T05:11:36Z",
+   "archived": false,
+   "stars": 555,
+   "official": "no_repo_of_its_own",
+   "attr": "wrong_method",
+   "anote": "The quote is from an ablation table on the Jericho benchmark, and the 73.0 value is the first column (Zork1) for the paper’s full method, not a GPT-4.1-mini backbone row. The extracted method/backbone labels are misattributed; the number itself is real but belongs to the authors’ full model row, not a separate GPT-4.1-mini system.",
+   "bq": "To evaluate our framework for hard-exploration, we tackle the Jericho benchmark suite, \nwhere \\ours achieves a new state-of-the-art performance for LLM-based approaches.",
+   "sq": "\\textbf{\\ours (Full)} & \\textbf{73.0\\ci{4.5}} & \\textbf{4.3\\ci{0.9}} & \\textbf{61.7\\ci{20.1}} & \\textbf{75.0\\ci{8.7}} & \\textbf{73.7\\ci{11.0}} & \\textbf{16.7\\ci{2.4}} \\\\",
+   "ev": [],
+   "paper": "Dual-Scale World Models for LLM Agents Towards Hard-Exploration Problems",
+   "arxiv": "2509.24116",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "\\textbf{Evaluation} We evaluate on 10 games from the Jericho benchmark~\\citep{hausknecht2019}, spanning different difficulty levels.",
+   "fsq_bad": null,
+   "cpq": "\\textbf{Evaluation} We evaluate on 10 games from the Jericho benchmark~\\citep{hausknecht2019}, spanning different difficulty levels. ",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Ablation study on GLoW components. We evaluate the contribution of: (1) Local world model through Multi-path Advantage Reflection, (2) Global world model for state selection, (3) trajectory frontier F.%All methods use 1000 environment steps, averaged over 3 runs with standard error. %",
+    "row_group": null,
+    "row_label": "(Full)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Ablation Variants",
+      "header": "Ablation Variants",
+      "direction": null,
+      "value": "(Full)"
+     },
+     {
+      "index": 1,
+      "group": "Zork1",
+      "header": "Zork1",
+      "direction": null,
+      "value": "73.04.5"
+     },
+     {
+      "index": 2,
+      "group": "Zork3",
+      "header": "Zork3",
+      "direction": null,
+      "value": "4.30.9"
+     },
+     {
+      "index": 3,
+      "group": "Enchanter",
+      "header": "Enchanter",
+      "direction": null,
+      "value": "61.720.1"
+     },
+     {
+      "index": 4,
+      "group": "Deephome",
+      "header": "Deephome",
+      "direction": null,
+      "value": "75.08.7"
+     },
+     {
+      "index": 5,
+      "group": "Ludicorp",
+      "header": "Ludicorp",
+      "direction": null,
+      "value": "73.711.0"
+     },
+     {
+      "index": 6,
+      "group": "Balances",
+      "header": "Balances",
+      "direction": null,
+      "value": "16.72.4"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Zork1",
+     "score": "73.0"
+    },
+    {
+     "metric": "Zork3",
+     "score": "4.3"
+    },
+    {
+     "metric": "Enchanter",
+     "score": "61.7"
+    },
+    {
+     "metric": "Deephome",
+     "score": "75.0"
+    },
+    {
+     "metric": "Ludicorp",
+     "score": "73.7"
+    },
+    {
+     "metric": "Balances",
+     "score": "16.7"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "GLoW is a single solver agent for the Jericho tasks: it uses one LLM-backed agent with world models, state selection, and exploration policy, not multiple communicating agents, and it is not the benchmark environment.",
+     "score_settings": [
+      {
+       "setting": "Zork1",
+       "score": "73.0",
+       "quote": "\\textbf{\\ours (Full)} & \\textbf{73.0\\ci{4.5}} & \\textbf{4.3\\ci{0.9}} & \\textbf{61.7\\ci{20.1}} & \\textbf{75.0\\ci{8.7}} & \\textbf{73.7\\ci{11.0}} & \\textbf{16.7\\ci{2.4}} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Zork3",
+       "score": "4.3",
+       "quote": "\\textbf{\\ours (Full)} & \\textbf{73.0\\ci{4.5}} & \\textbf{4.3\\ci{0.9}} & \\textbf{61.7\\ci{20.1}} & \\textbf{75.0\\ci{8.7}} & \\textbf{73.7\\ci{11.0}} & \\textbf{16.7\\ci{2.4}} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Enchanter",
+       "score": "61.7",
+       "quote": "\\textbf{\\ours (Full)} & \\textbf{73.0\\ci{4.5}} & \\textbf{4.3\\ci{0.9}} & \\textbf{61.7\\ci{20.1}} & \\textbf{75.0\\ci{8.7}} & \\textbf{73.7\\ci{11.0}} & \\textbf{16.7\\ci{2.4}} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Deephome",
+       "score": "75.0",
+       "quote": "\\textbf{\\ours (Full)} & \\textbf{73.0\\ci{4.5}} & \\textbf{4.3\\ci{0.9}} & \\textbf{61.7\\ci{20.1}} & \\textbf{75.0\\ci{8.7}} & \\textbf{73.7\\ci{11.0}} & \\textbf{16.7\\ci{2.4}} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Ludicorp",
+       "score": "73.7",
+       "quote": "\\textbf{\\ours (Full)} & \\textbf{73.0\\ci{4.5}} & \\textbf{4.3\\ci{0.9}} & \\textbf{61.7\\ci{20.1}} & \\textbf{75.0\\ci{8.7}} & \\textbf{73.7\\ci{11.0}} & \\textbf{16.7\\ci{2.4}} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Balances",
+       "score": "16.7",
+       "quote": "\\textbf{\\ours (Full)} & \\textbf{73.0\\ci{4.5}} & \\textbf{4.3\\ci{0.9}} & \\textbf{61.7\\ci{20.1}} & \\textbf{75.0\\ci{8.7}} & \\textbf{73.7\\ci{11.0}} & \\textbf{16.7\\ci{2.4}} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "\\textbf{Jericho Benchmark} The Jericho benchmark (Hausknecht et al., 2019)",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We evaluate on 10 games from the Jericho benchmark~\\citep{hausknecht2019}, spanning different difficulty levels.",
+       "roles": [
+        "names_benchmark",
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "\\textbf{Jericho Benchmark} The Jericho benchmark (Hausknecht et al., 2019)",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "Table~\\ref{tab:ours_main}",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "full_set_quote": "We evaluate on 10 games from the Jericho benchmark~\\citep{hausknecht2019}, spanning different difficulty levels.",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "sampling_quote": "Each method is evaluated over 3 random seeds, reporting mean and standard deviation of maximum achieved scores.",
+     "repro_evidence": "We use the standard Jericho interface providing textual observations and access to valid actions at each step. ... Code implementation will be publicly released upon publication.",
+     "evaluated_target": "variant",
+     "parent_score": "null",
+     "confidence": 0.93
+    },
+    "n_changed": 12
+   },
+   "backbone": "GPT-4.1-mini-2025-04-14",
+   "year": 2025,
+   "when": "2025-09",
+   "release": null,
+   "maker": null,
+   "pk": "2509.24116",
+   "sysk": "glow"
+  },
+  {
+   "m": "ReAct, RAG, ReMem, MemRL, Reflexion, EvoTest, AutoSkill",
+   "s": "Qwen3-32B: Det.-Acc. 0.949; Loc.-Sim 0.460; Loc.-Rec 0.487; Dia.-Mode 0.451; Dia.-F1 0.339; Dia.-LLM. 0.597. GPT-4.1: Det.-Acc. 0.941; Loc.-Sim 0.569; Loc.-Rec 0.542; Dia.-Mode 0.558; Dia.-F1 0.330; Dia.-LLM. 0.754.",
+   "n": 0.949,
+   "sd": "Qwen3-32B: Det.-Acc. 0.949; Loc.-Sim 0.460; Loc.-Rec 0.487; Dia.-Mode 0.451; Dia.-F1 0.339; Dia.-LLM. 0.597. GPT-4.1: Det.-Acc. 0.941; Loc.-Sim 0.569; Loc.-Rec 0.542; Dia.-Mode 0.558; Dia.-F1 0.330; Dia.-LLM. 0.754.",
+   "conv": false,
+   "mk": "reflection evaluation ",
+   "mkname": "Reflection evaluation metrics: Det.-Acc., Loc.-Sim, Loc.-Rec",
+   "metric": "Reflection evaluation metrics: Det.-Acc., Loc.-Sim, Loc.-Rec, Dia.-Mode, Dia.-F1, Dia.-LLM.",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Reflection evaluation ",
+    "why": "this row reports Reflection evaluation metrics: Det.-Acc., Loc.-Sim, Loc.-Rec, Dia.-Mode, Dia.-F1, Dia.-LLM.; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The quoted table is a reflection-evaluation results table across six e",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) Alab-NII/BenchTrace",
+   "url": "Alab-NII/BenchTrace",
+   "cov": "partial",
+   "pushed": "2026-05-27T14:35:44Z",
+   "archived": false,
+   "stars": 5,
+   "official": "unclear",
+   "attr": "wrong_benchmark",
+   "anote": "The quoted table is a reflection-evaluation results table across six environments (Jer., AW, BAI, SW, BWS, GTP), not the Jericho Interactive Fiction Benchmark leaderboard. The extracted numbers are for Qwen3-32B/GPT-4.1 on reflection metrics, not Jericho game performance for the listed agent methods.",
+   "bq": null,
+   "sq": "Det.-Acc.  & 0.949 & 1.000 & 0.938 & 0.962 & 0.960 & 0.997 & 0.604 \\\\",
+   "ev": [
+    {
+     "quote": "BenchTrace covers both task types discussed in Section~\\ref{sec:benchmarks}: four environment-based tasks (Jericho~\\citep{hausknecht2020interactive}, AlfWorld~\\citep{shridhar2021alfworld}, BabyAI~\\citep{chevalier2019babyai}, ScienceWorld~\\citep{wang2022scienceworld}) and two information-based tasks (Bundled Web Shopping and Group Travel Planning~\\citep{he2026memoryarena}).",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{Category} & \\textbf{Framework} & \\textbf{Jericho} & \\textbf{AlfWorld} & \\textbf{BabyAI} & \\textbf{ScienceWorld} & \\textbf{Web Shopping} & \\textbf{Travel Planning} \\\\",
+     "roles": [
+      "links_abbreviation",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Table~\\ref{tab:main_results} shows the evolution evaluation results with Qwen3-32B across six tasks.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "BenchTrace: A Benchmark for Testing Reflection Ability and Controlled Evolution ",
+   "arxiv": "2605.29225",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We select Jericho and AlfWorld as representative high- and medium-difficulty tasks and conduct additional experiments with GPT-4.1, reported in Table~\\ref{tab:gpt41_results}.",
+   "fsq_bad": null,
+   "cpq": "Each cell reports score\\,/\\,FAR (\\%). Score is progress rate for all tasks except BabyAI, which reports win rate.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Reflection evaluation results across six environments. LLM-Judge uses Claude Sonnet 4.6 as the judge. Acc.=Accuracy, Sim.=Similarity, Rec.=Recall.",
+    "row_group": "Qwen3-32B",
+    "row_label": "Det.-Acc.",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Det.-Acc."
+     },
+     {
+      "index": 1,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.949"
+     },
+     {
+      "index": 2,
+      "group": "Jer.",
+      "header": "Jer.",
+      "direction": null,
+      "value": "1.000"
+     },
+     {
+      "index": 3,
+      "group": "AW",
+      "header": "AW",
+      "direction": null,
+      "value": "0.938"
+     },
+     {
+      "index": 4,
+      "group": "BAI",
+      "header": "BAI",
+      "direction": null,
+      "value": "0.962"
+     },
+     {
+      "index": 5,
+      "group": "SW",
+      "header": "SW",
+      "direction": null,
+      "value": "0.960"
+     },
+     {
+      "index": 6,
+      "group": "BWS",
+      "header": "BWS",
+      "direction": null,
+      "value": "0.997"
+     },
+     {
+      "index": 7,
+      "group": "GTP",
+      "header": "GTP",
+      "direction": null,
+      "value": "0.604"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Qwen3-32B",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Overall",
+     "score": "0.949"
+    },
+    {
+     "metric": "Jer.",
+     "score": "1.000"
+    },
+    {
+     "metric": "AW",
+     "score": "0.938"
+    },
+    {
+     "metric": "BAI",
+     "score": "0.962"
+    },
+    {
+     "metric": "SW",
+     "score": "0.960"
+    },
+    {
+     "metric": "BWS",
+     "score": "0.997"
+    },
+    {
+     "metric": "GTP",
+     "score": "0.604"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "BenchTrace",
+     "backbone": "GPT-4.1 and Qwen3-32B",
+     "method_type_reason": "BenchTrace is the paper's own benchmark/evaluation harness, not a competing solver. It provides reflection and evolution evaluations for agents, so it is the environment/reference framework on which solvers are tested, rather than a multi-agent task-solving system.",
+     "score_settings": [
+      {
+       "setting": "Qwen3-32B, Overall",
+       "score": "Det.-Acc. 0.949; Loc.-Sim 0.460; Loc.-Rec 0.487; Dia.-Mode 0.451; Dia.-F1 0.339; Dia.-LLM. 0.597",
+       "quote": "Det.-Acc.  & 0.949 & 1.000 & 0.938 & 0.962 & 0.960 & 0.997 & 0.604 \\\\",
+       "verified": false
+      },
+      {
+       "setting": "GPT-4.1, Overall",
+       "score": "Det.-Acc. 0.941; Loc.-Sim 0.569; Loc.-Rec 0.542; Dia.-Mode 0.558; Dia.-F1 0.330; Dia.-LLM. 0.754",
+       "quote": "Det.-Acc.  & 0.941 & 1.000 & 0.916 & 0.904 & 0.971 & 1.000 & 0.660 \\\\",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "BenchTrace covers both task types discussed in Section~\\ref{sec:benchmarks}: four environment-based tasks (Jericho~\\citep{hausknecht2020interactive}, AlfWorld~\\citep{shridhar2021alfworld}, BabyAI~\\citep{chevalier2019babyai}, ScienceWorld~\\citep{wang2022scienceworld}) and two information-based tasks (Bundled Web Shopping and Group Travel Planning~\\citep{he2026memoryarena}).",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Benchmark statistics. Jer.=Jericho, AW=AlfWorld, BAI=BabyAI, SW=ScienceWorld, BWS=Bundled Web Shopping, GTP=Group Travel Planning.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "Det.-Acc.  & 0.949 & 1.000 & 0.938 & 0.962 & 0.960 & 0.997 & 0.604 \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "BenchTrace covers both task types discussed in Section~\\ref{sec:benchmarks}: four environment-based tasks (Jericho~\\citep{hausknecht2020interactive}, AlfWorld~\\citep{shridhar2021alfworld}, BabyAI~\\citep{chevalier2019babyai}, ScienceWorld~\\citep{wang2022scienceworld}) and two information-based tasks (Bundled Web Shopping and Group Travel Planning~\\citep{he2026memoryarena}).",
+       "roles": [
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "\\caption{Reflection evaluation results across six environments. LLM-Judge uses Claude Sonnet 4.6 as the judge. Acc.=Accuracy, Sim.=Similarity, Rec.=Recall.}",
+     "evaluated_full_set": true,
+     "full_set_quote": "The snapshot-reflection dataset comprises 1,821 annotated snapshots with diverse failure profiles: failure modes range from 4 to 15, episode lengths from 6 to 107 steps, and difficulty from easy to hard",
+     "changed_protocol_quote": "The detection question asks whether the episode contains any failure worth addressing; the localization question asks at which step range the failure occurred; the diagnosis question asks for the failure mode and a one-sentence description of its cause, given the oracle step range.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "repro_evidence": "The excerpt reports benchmark construction, prompts, and results, but does not provide full runnable code or a complete independent reimplementation recipe; it is therefore only partially reproducible from the paper text.",
+     "evaluated_target": "neither",
+     "confidence": 0.9
+    },
+    "n_changed": 15
+   },
+   "backbone": "Qwen3-32B",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.29225",
+   "sysk": "reactragrememmemrlreflexionevotestautosk"
+  },
+  {
+   "m": "DORA Auto-Explorer",
+   "s": "10.8",
+   "n": 10.8,
+   "sd": "10.8",
+   "conv": false,
+   "mk": "loop recovery rate loo",
+   "mkname": "loop recovery rate (%) / loops encountered / loops recovered",
+   "metric": "loop recovery rate (%) / loops encountered / loops recovered",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "loop recovery rate (%)",
+    "why": "this row reports loop recovery rate (%) / loops encountered / loops recovered; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_metric -- The quoted 10.8 appears in the loop recovery table for DORA (Auto) on ",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "sparklabutah/DORA_explorer",
+   "cov": "mostly",
+   "pushed": "2026-06-01T16:45:47Z",
+   "archived": false,
+   "stars": 0,
+   "official": "yes",
+   "attr": "wrong_metric",
+   "anote": "The quoted 10.8 appears in the loop recovery table for DORA (Auto) on AlfWorld, as the recovery rate (%), not as a Jericho score. The surrounding Jericho table for Qwen-2.5 7B shows different metrics (task success scores), so this number is misattributed to the wrong metric rather than the wrong method.",
+   "bq": "Jericho \\citep{hausknecht2020interactive} includes long-horizon, human-authored interactive fiction and represents the most challenging setting in the suite.",
+   "sq": "f{12} & \\textbf{10.8} \\\\",
+   "ev": [
+    {
+     "quote": "We evaluate across all TALES environments, including TextWorld (10 tasks), TextWorldExpress (16 tasks), AlfWorld (12 tasks), and ScienceWorld (30 tasks). For Jericho, which contains 54 tasks, we report results on 52 tasks.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{Experimental Setup.} Given the dynamic exploration requirements of TALES tasks, we use a variant of DORA, called \\emph{DORA Auto-Explorer}, as described in Algorithm \\ref{alg:dora}. In this setting, the LLM dynamically decides whether to explore and, if yes, selects an exploration parameter $\\lambda$ at each step, enabling intermittent exploration behavior within an episode.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\begin{tabular}{llccccc}\n        \\toprule\n        \\textbf{Model} & \\textbf{Setting} & \\textbf{TextWorld} & \\textbf{TW Express} & \\textbf{AlfWorld} & \\textbf{ScienceWorld} & \\textbf{Jericho} \\\\\n        \\midrule\n        \\multirow{6}{*}{Qwen-2.5 7B} \n            & Zero-shot & $29.20_{\\pm 1.92}$ & $48.93_{\\pm 1.69}$ & $0.00_{\\pm 0.00",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "DORA Explorer: Improving the Exploration Ability of LLMs Without Training",
+   "arxiv": "2604.17244",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For Jericho, which contains 54 tasks, we report results on 52 tasks. There is a known issue with the Jericho environment\\footnote{https://github.com/microsoft/jericho/issues/64} that causes segmentation faults at specific execution steps, rendering it unrunnable.",
+   "fsq_bad": null,
+   "cpq": "Episodes terminate either upon task completion or after a fixed horizon of 100 steps.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "We report the number of loops encountered (ot, at repeated) (cumulative across all tasks in an environment), loops recovered (whether the agent transitioned to a new state within the next 3 steps), and recovery rate (\\%). Higher recovery and fewer lo",
+    "row_group": null,
+    "row_label": "f12",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "f12"
+     },
+     {
+      "index": 1,
+      "group": "TextWorld",
+      "header": "Enc.",
+      "direction": null,
+      "value": "10.8"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "backbone_quote": "\u001b[0mQwen-2.5 7B",
+     "method_type_reason": "This is a SOLVER: a single LLM-driven agent that chooses textual actions in the Jericho environment. It is not the environment/harness itself and there is no inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "Jericho",
+       "score": "10.8",
+       "quote": "\\multirow{6}{*}{Qwen-2.5 7B} \n            & Zero-shot & $29.20_{\\pm 1.92}$ & $48.93_{\\pm 1.69}$ & $0.00_{\\pm 0.00$",
+       "verified": false
+      },
+      {
+       "setting": "Jericho",
+       "score": "10.8",
+       "quote": "f{12} & \\textbf{10.8} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Jericho \\citep{hausknecht2020interactive} includes long-horizon, human-authored interactive fiction and represents the most challenging setting in the suite.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "f{12} & \\textbf{10.8} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "We report the number of loops encountered (\\textit{o\\textsubscript{t}}, \\textit{a\\textsubscript{t}} repeated) (cumulative across all tasks in an environment), loops recovered (whether the agent transitioned to a new state within the next 3 steps), and recovery rate (%). Higher recovery and fewer loops indicate better ability to escape and avoid repetitive action cycles.",
+     "changed_protocol_quote": "For Jericho, which contains 54 tasks, we report results on 52 tasks. There is a known issue with the Jericho environment\\footnote{https://github.com/microsoft/jericho/issues/64} that causes segmentation faults at specific execution steps, rendering it unrunnable.",
+     "trained_on_benchmark": false,
+     "repro_evidence": "We evaluate across all TALES environments, including TextWorld (10 tasks), TextWorldExpress (16 tasks), AlfWorld (12 tasks), and ScienceWorld (30 tasks). For Jericho, which contains 54 tasks, we report results on 52 tasks. There is a known issue with the Jericho environment\\footnote{https://github.com/microsoft/jericho/issues/64} that causes segmentation faults at specific execution steps, rendering it unrunnable.",
+     "evaluated_target": "variant",
+     "confidence": 0.63
+    },
+    "n_changed": 10
+   },
+   "backbone": "Qwen-2.5 7B",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.17244",
+   "sysk": "doraautoexplorer"
+  },
+  {
+   "m": "AgentRefine",
+   "s": "15.0",
+   "n": 15.0,
+   "sd": "15.0",
+   "conv": false,
+   "mk": "success progress",
+   "mkname": "Success / Progress",
+   "metric": "Success / Progress",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Success / Progress",
+    "why": "this row reports Success / Progress; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (minimal) Fu-Dayuan/AgentRefine",
+   "url": "Fu-Dayuan/AgentRefine",
+   "cov": "minimal",
+   "pushed": "2025-11-22T07:34:07Z",
+   "archived": false,
+   "stars": 20,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row matches the LLaMA-3-70B Series AgentRefine entry in the Jericho columns; the final pair is Success 15.0 and Progress 37.2. The claimed score 15.0 is therefore the Jericho Success value for AgentRefine on the LLaMA-3-70B backbone.",
+   "bq": null,
+   "sq": "AgentRefine & 67.2 & 72.1 & 44.6 & 59.7 & 17.7 & 46.4 & 38.3 & 58.6 & 15.0 & 37.2",
+   "ev": [
+    {
+     "quote": "\\textbf{Tasks} We select 5 tasks: SciWorld \\citep{wang2022scienceworld}, Alfworld \\citep{shridhar2020alfworld}, BabyAI \\citep{chevalier2018babyai}, PDDL \\citep{vallati20152014}, and Jericho \\citep{hausknecht2020interactive}, all of them are testing models' decision-making ability.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Method & \\multicolumn{2}{c}{Alfworld} & \\multicolumn{2}{c}{BabyAI} & \\multicolumn{2}{c}{SciWorld} & \\multicolumn{2}{c}{PDDL} & \\multicolumn{2}{c}{Jericho} \\\\",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "AgentRefine & 67.2 & 72.1 & 44.6 & 59.7 & 17.7 & 46.4 & 38.3 & 58.6 & 15.0 & 37.2 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "AgentRefine: Enhancing Agent Generalization through Refinement Tuning",
+   "arxiv": "2501.01702",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Table \\ref{tab:stat} presents the number of test data and domains in the 5 tasks.\nThese number calculates the Held-out Task score. Specifically, $Held-out Task score = (BabyAIscore*112+SciWorldscore*90+PDDLscore*60+Jerichoscore*20)/282$",
+   "fsq_bad": null,
+   "cpq": "We change AgentBoard's prompts from Act-only to ReAct and the historical thought, action, and observation will be transformed into the chat format instead of plaintext.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Main Results. The underlined text indicates that the training data is sampled in the same environment as the task and is considered as held-in evaluation. We use the original result in AgentGen and reproduce AgentGym and Agent-FLAN's results.",
+    "row_group": "LLaMA-3-70B Series",
+    "row_label": "AgentRefine",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "(r)2-3 (r)4-5 (r)6-7 (r)8-9 (r)10-11",
+      "direction": null,
+      "value": "AgentRefine"
+     },
+     {
+      "index": 1,
+      "group": "Alfworld",
+      "header": "Success",
+      "direction": null,
+      "value": "67.2"
+     },
+     {
+      "index": 2,
+      "group": "Alfworld",
+      "header": "Progress",
+      "direction": null,
+      "value": "72.1"
+     },
+     {
+      "index": 3,
+      "group": "BabyAI",
+      "header": "Success",
+      "direction": null,
+      "value": "44.6"
+     },
+     {
+      "index": 4,
+      "group": "BabyAI",
+      "header": "Progress",
+      "direction": null,
+      "value": "59.7"
+     },
+     {
+      "index": 5,
+      "group": "SciWorld",
+      "header": "Success",
+      "direction": null,
+      "value": "17.7"
+     },
+     {
+      "index": 6,
+      "group": "SciWorld",
+      "header": "Progress",
+      "direction": null,
+      "value": "46.4"
+     },
+     {
+      "index": 7,
+      "group": "PDDL",
+      "header": "Success",
+      "direction": null,
+      "value": "38.3"
+     },
+     {
+      "index": 8,
+      "group": "PDDL",
+      "header": "Progress",
+      "direction": null,
+      "value": "58.6"
+     },
+     {
+      "index": 9,
+      "group": "Jericho",
+      "header": "Success",
+      "direction": null,
+      "value": "15.0"
+     },
+     {
+      "index": 10,
+      "group": "Jericho",
+      "header": "Progress",
+      "direction": null,
+      "value": "37.2"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "LLaMA-3-70B Series",
+   "group_bad": null,
+   "axis": null,
+   "others": [
+    {
+     "header": "Success",
+     "value": "67.2",
+     "group": "Alfworld",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Progress",
+     "value": "72.1",
+     "group": "Alfworld",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Success",
+     "value": "44.6",
+     "group": "BabyAI",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Progress",
+     "value": "59.7",
+     "group": "BabyAI",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Success",
+     "value": "17.7",
+     "group": "SciWorld",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Progress",
+     "value": "46.4",
+     "group": "SciWorld",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Success",
+     "value": "38.3",
+     "group": "PDDL",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Progress",
+     "value": "58.6",
+     "group": "PDDL",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Success",
+     "value": "15.0",
+     "group": "Jericho",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Progress",
+     "value": "37.2",
+     "group": "Jericho",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column is labeled with Jericho's own metric (expert evaluation score); the Jericho columns are only Success and Progress, which are different measures.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "all baseline methods",
+    "on_what": "strong generalization to out-of-distribution agent data",
+    "why_different_measure": "The paper does not say why it uses Success/Progress instead of the benchmark’s usual score metric.",
+    "claim_quote_rejected": "AgentRefine significantly outperforms all baseline methods and demonstrates strong generalization to out-of-distribution agent data.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "AgentRefine is a SOLVER: a single LLM agent trained and evaluated on tasks like Jericho; it is not the environment/harness and not a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "Jericho, Success",
+       "score": "15.0",
+       "quote": "AgentRefine & 67.2 & 72.1 & 44.6 & 59.7 & 17.7 & 46.4 & 38.3 & 58.6 & 15.0 & 37.2",
+       "verified": true
+      },
+      {
+       "setting": "Jericho, Progress",
+       "score": "37.2",
+       "quote": "AgentRefine & 67.2 & 72.1 & 44.6 & 59.7 & 17.7 & 46.4 & 38.3 & 58.6 & 15.0 & 37.2",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Tasks We select 5 tasks: SciWorld \\citep{wang2022scienceworld}, Alfworld \\citep{shridhar2020alfworld}, BabyAI \\citep{chevalier2018babyai}, PDDL \\citep{vallati20152014}, and Jericho \\citep{hausknecht2020interactive}, all of them are testing models' decision-making ability.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Method & \\multicolumn{2}{c}{Alfworld} & \\multicolumn{2}{c}{BabyAI} & \\multicolumn{2}{c}{SciWorld} & \\multicolumn{2}{c}{PDDL} & \\multicolumn{2}{c}{Jericho}",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "Tasks We select 5 tasks: SciWorld \\citep{wang2022scienceworld}, Alfworld \\citep{shridhar2020alfworld}, BabyAI \\citep{chevalier2018babyai}, PDDL \\citep{vallati20152014}, and Jericho \\citep{hausknecht2020interactive}, all of them are testing models' decision-making ability.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "& Success & Progress & Success & Progress & Success & Progress & Success & Progress & Success & Progress",
+     "evaluated_full_set": false,
+     "full_set_quote": "The max turn is 30 for all these tasks in inference.",
+     "trained_on_benchmark": false,
+     "trained_on_benchmark_quote": "AgentGen includes Alfworld, BabyAI, and SciWorld in its training set. These datasets will be seen as Held-in test tasks for the corresponding method.",
+     "sampling_quote": "The max turn is 30 for all these tasks in inference.",
+     "repro_evidence": "We use the AgentBoard \\citep{ma2024agentboard} framework for experiments, this framework can determine whether the agent has completed all tasks (success rate) and whether the agent has reached key nodes (progress rate).",
+     "evaluated_target": "variant",
+     "parent_score": "0.0",
+     "confidence": 0.93
+    },
+    "n_changed": 14
+   },
+   "backbone": "LLaMA3-base series models",
+   "year": 2025,
+   "when": "2025-01",
+   "release": null,
+   "maker": null,
+   "pk": "2501.01702",
+   "sysk": "agentrefine"
+  },
+  {
+   "m": "MC-DML",
+   "s": "48.66 ± 1.89",
+   "n": 48.66,
+   "sd": "48.66 ± 1.89",
+   "conv": false,
+   "mk": "score",
+   "mkname": "score",
+   "metric": "score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) winni18/MC-DML",
+   "url": "winni18/MC-DML",
+   "cov": "mostly",
+   "pushed": "2025-03-02T04:29:32Z",
+   "archived": false,
+   "stars": 13,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote appears in the MC-DML column for the Zork1 row in the Jericho benchmark table, so the score belongs to MC-DML on this benchmark.",
+   "bq": "We conduct experiments on 9 text-based games provided by the Jericho benchmark \\citep{hausknecht2020interactive}.",
+   "sq": "Zork1     & 32.6  & 40.2 ± 0.4  & 41.6  & 38.3  & 38.8  & 44.3  & \\textbf{48.66 ± 1.89} \\\\",
+   "ev": [],
+   "paper": "Monte Carlo Planning with Large Language Model for Text-Based Game Agents",
+   "arxiv": "2504.16855",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We conduct experiments on 9 text-based games provided by the Jericho benchmark \\citep{hausknecht2020interactive}.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Comparison of MC-DML with RL-based baselines on text-based games from Jericho benchmark. MC-DML indicate averages over 3 independent runs. We omit the results of some baselines on the ztuu game because they revealed unbounded reward loops . tab:rl_comparis",
+    "row_group": null,
+    "row_label": "Zork1",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "[width=2.2cm, height=1cm]GamesAlgorithms",
+      "header": "[width=2.2cm, height=1cm]GamesAlgorithms",
+      "direction": null,
+      "value": "Zork1"
+     },
+     {
+      "index": 1,
+      "group": "DRRN",
+      "header": "DRRN",
+      "direction": null,
+      "value": "32.6"
+     },
+     {
+      "index": 2,
+      "group": "KG-A2C-Hard",
+      "header": "KG-A2C-Hard",
+      "direction": null,
+      "value": "40.2 ± 0.4"
+     },
+     {
+      "index": 3,
+      "group": "MC!Q*BERT",
+      "header": "MC!Q*BERT",
+      "direction": null,
+      "value": "41.6"
+     },
+     {
+      "index": 4,
+      "group": "MPRC-DQN",
+      "header": "MPRC-DQN",
+      "direction": null,
+      "value": "38.3"
+     },
+     {
+      "index": 5,
+      "group": "RC-DQN",
+      "header": "RC-DQN",
+      "direction": null,
+      "value": "38.8"
+     },
+     {
+      "index": 6,
+      "group": "BiKE + CBR",
+      "header": "BiKE + CBR",
+      "direction": null,
+      "value": "44.3"
+     },
+     {
+      "index": 7,
+      "group": "MC-DML",
+      "header": "MC-DML",
+      "direction": null,
+      "value": "48.66 ± 1.89"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "DRRN",
+     "value": "32.6",
+     "group": "DRRN",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MC!Q*BERT",
+     "value": "41.6",
+     "group": "MC!Q*BERT",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MPRC-DQN",
+     "value": "38.3",
+     "group": "MPRC-DQN",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "RC-DQN",
+     "value": "38.8",
+     "group": "RC-DQN",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "BiKE + CBR",
+     "value": "44.3",
+     "group": "BiKE + CBR",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "None of the headers indicate the benchmark's own expert evaluation score; the row only reports model names/scores for the paper's comparison table.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "DRRN",
+     "score": "32.6"
+    },
+    {
+     "metric": "MC!Q*BERT",
+     "score": "41.6"
+    },
+    {
+     "metric": "MPRC-DQN",
+     "score": "38.3"
+    },
+    {
+     "metric": "RC-DQN",
+     "score": "38.8"
+    },
+    {
+     "metric": "BiKE + CBR",
+     "score": "44.3"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "MC-DML is a single solver agent that uses an LLM plus MCTS/planning and memory to act in the environment; it is not the environment/harness itself and does not involve multiple communicating agents.",
+     "score_settings": [],
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Zork1     & 32.6  & 40.2 ± 0.4  & 41.6  & 38.3  & 38.8  & 44.3  & \\textbf{48.66 ± 1.89} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "We conduct experiments on 9 text-based games provided by the Jericho benchmark \\citep{hausknecht2020interactive}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "Max Score represents the highest possible score an agent can achieve in the game",
+     "evaluated_full_set": true,
+     "changed_protocol": true,
+     "changed_protocol_quote": "At each step $t$, the observation from the Jericho game engine includes a description of the state. This is augmented with location and inventory information by issuing the ``look'' and ``inventory'' commands, forming $o_t$. Additionally, we utilize the valid action handicap provided by Jericho.",
+     "sampling_quote": "MC-DML indicate averages over 3 independent runs.",
+     "repro_evidence": "The paper provides implementation details, evaluation setup, benchmark names, baselines, and prompts, and states: \"Our code is available at https://textgamer.github.io/mc-dml/.\"",
+     "evaluated_target": "variant",
+     "confidence": 0.96
+    },
+    "n_changed": 11
+   },
+   "backbone": "gpt-3.5-turbo-0125",
+   "year": 2025,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.16855",
+   "sysk": "mcdml"
+  },
+  {
+   "m": "CoEx",
+   "s": "25.0",
+   "n": 25.0,
+   "sd": "25.0",
+   "conv": false,
+   "mk": "success rate sr",
+   "mkname": "success rate (sr%)",
+   "metric": "success rate (sr%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "success rate (sr%)",
+    "why": "this row reports success rate (sr%); this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (minimal) HiAgent2024/HiAgent",
+   "url": "HiAgent2024/HiAgent",
+   "cov": "minimal",
+   "pushed": "2026-04-15T13:12:55Z",
+   "archived": false,
+   "stars": 65,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quote 'Overall sr% & 10.0 & 25.0' matches the Jericho benchmark table and the highlighted value is the Ours row's overall success rate. The surrounding context shows the table is for Jericho and the row is \\\\ours (Ours), not CoEx; however the claimed method/backbone pair appears to be a misread. Since the extracted number itself is the Ours result on Jericho, the score belongs to this benchmark and metric, but not to the claimed method name. ",
+   "bq": "\\caption{Results on the Jericho text adventure games, using success rate (sr\\%) and progress rate (pr\\%) as evaluation metrics.",
+   "sq": "Overall sr\\% & 10.0 & \\textbf{25.0} \\\\",
+   "ev": [],
+   "paper": "CoEx - Co-evolving World-model and Exploration",
+   "arxiv": "2507.22281",
+   "raw": "\\ours",
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Results on the Jericho text adventure games",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": {
+    "caption": "Results on the Jericho text adventure games, using success rate (sr\\%) and progress rate (pr\\%) as evaluation metrics. Games are color-coded by difficulty: easy and hard. 0.9!",
+    "row_group": null,
+    "row_label": "Overall sr\\%",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "Game",
+      "direction": null,
+      "value": "Overall sr\\%"
+     },
+     {
+      "index": 1,
+      "group": "ReAct",
+      "header": "pr\\%",
+      "direction": null,
+      "value": "10.0"
+     },
+     {
+      "index": 2,
+      "group": "(Ours)",
+      "header": "pr\\%",
+      "direction": null,
+      "value": "25.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Our evaluations on benchmarks requiring planning and exploration, including ALFWorld, Jericho, and PDDL, show that CoEx outperforms strong baselines across diverse tasks.",
+    "claims_to_beat": "strong baselines",
+    "on_what": "benchmarks requiring planning and exploration, including ALFWorld, Jericho, and PDDL",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Gemini 2.5 pro preview",
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.22281",
+   "sysk": "coex"
+  },
+  {
+   "m": "LM-based encoding models (Hash encoder, Word Embedding, Albert, RoBERTa)",
+   "s": "0.70 ± 0.05",
+   "n": 70.0,
+   "sd": "70.0",
+   "conv": true,
+   "mk": "normalized score",
+   "mkname": "Normalized score",
+   "metric": "Normalized score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Normalized score",
+    "why": "this row reports Normalized score; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for RoBERTa in the TWC Medium difficulty games table, where the first numeric column is the normalized score. The surrounding caption confirms the metric and benchmark context.",
+   "bq": "In the Jericho environment, agents were trained over 100000 steps with no limit to the number of episodes (repeated over 3 runs).",
+   "sq": "RoBERTa \\tiny{\\cite{liu2019roberta}}* & $\\textbf{0.70} \\pm 0.05$ & $38 \\pm 2$",
+   "ev": [
+    {
+     "quote": "In the Jericho environment, agents were trained over 100000 steps with no limit to the number of episodes (repeated over 3 runs).",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "On the Effects of Fine-tuning Language Models for Text-Based Reinforcement Learn",
+   "arxiv": "2404.10174",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "agents were trained over 100000 steps with no limit to the number of episodes",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Evaluation results in the in-distribution set (validation). %",
+    "row_group": null,
+    "row_label": "RoBERTa *",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "lrr|rr|rr %",
+      "header": "% Encoder",
+      "direction": null,
+      "value": "RoBERTa *"
+     },
+     {
+      "index": 1,
+      "group": "Easy",
+      "header": "Score",
+      "direction": null,
+      "value": "0.70 0.05"
+     },
+     {
+      "index": 2,
+      "group": "Easy",
+      "header": "Moves",
+      "direction": null,
+      "value": "38 2"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "% Encoder",
+     "score": "0.70"
+    },
+    {
+     "metric": "Score",
+     "score": "0.05"
+    },
+    {
+     "metric": "Moves",
+     "score": "38"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Albert and RoBERTa",
+   "year": 2024,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.10174",
+   "sysk": "lmbasedencodingmodelshashencoderwordembe"
+  },
+  {
+   "m": null,
+   "s": "-9.49±0.47",
+   "n": -9.49,
+   "sd": "-9.49±0.47",
+   "conv": false,
+   "mk": "score",
+   "mkname": "score",
+   "metric": "average score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the Seq2Seq row in the fully observable Jericho benchmark table; the first value is the average score (-9.49±0.47).",
+   "bq": null,
+   "sq": "&\\mycellc{$-9.49\\pm0.47 $\\\\$22.44\\pm0.34$\\\\$4.03\\pm0.01$}  ",
+   "ev": [],
+   "paper": "HandMeThat: Human-Robot Communication in Physical and Social Environments",
+   "arxiv": "2310.03779",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Experiment results in the fully observable setting. Each model is evaluated on 4 hardness levels with 3 metrics, presented as three values in each cell: 1) the average score, 2) the success rate (\\%), and 3) the average number of moves in successful episodes. The results for learning models are the",
+    "row_group": "Seq2Seq",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "2-5",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Fully Observable",
+      "header": "Level 1",
+      "direction": null,
+      "value": "-9.490.47 22.440.34 4.030.01"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Seq2Seq",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "Seq2Seq",
+     "backbone": "BERT Tokenizer",
+     "backbone_quote": "where “[SEP]” is the separator symbol in the BERT Tokenizer~\\cite{devlin-etal-2019-bert}.",
+     "method_type_reason": "This is a solver model, not the environment/harness. It predicts the next action command from observations and task description, i.e. it attempts the benchmark tasks.",
+     "score_settings": [
+      {
+       "setting": "Fully Observable, Level 1",
+       "score": "-9.49±0.47",
+       "quote": "&\\mycellc{$-9.49\\pm0.47 $\\\\$22.44\\pm0.34$\\\\$4.03\\pm0.01$}  ",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "\\begin{center}\n    \\bf \\Large Supplementary Material for \\benchmark: Human-Robot Communication in Physical and Social Environments",
+     "metric_quote": "We consider three evaluation metrics: 1) the average score of the model; 2) the success rate that the model achieves the goal within limited steps (40); 3) the average number of moves of successful episodes.",
+     "evaluated_full_set": true,
+     "full_set_quote": "All three scores are averaged on 1,000 episodes in the test splits.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We have largely followed the model design in the ALFworld environment~\\citep{ALFWorld20}.",
+     "trained_on_benchmark": true,
+     "trained_on_benchmark_quote": "The Seq2Seq model is based on the sequence-to-sequence model for language modeling, trained with behavior cloning on expert demonstrations~\\citep{bain1995framework}.",
+     "sampling": "mean_of_k",
+     "sampling_quote": "These results are the average values and standard deviation over three runs.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "The generated episodes, the gym-style environment, and codes for reproducing baseline results are available on our website: \\url{http://handmethat.csail.mit.edu/}.",
+     "evaluated_target": "parent",
+     "parent_score": "-9.49±0.47",
+     "confidence": 0.94
+    },
+    "n_changed": 21
+   },
+   "backbone": null,
+   "year": 2023,
+   "when": "2023-10",
+   "release": null,
+   "maker": null,
+   "pk": "2310.03779",
+   "sysk": ""
+  },
+  {
+   "m": "Learning to Play Like Humans",
+   "s": "5 / 5",
+   "n": 5.0,
+   "sd": "5 / 5",
+   "conv": false,
+   "mk": "score",
+   "mkname": "score",
+   "metric": "score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted row is for the omniquest game under the GPT-o3-mini LPLH co",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quoted row is for the omniquest game under the GPT-o3-mini LPLH column. \"Learning to Play Like Humans\" (LPLH) is a real method name here, but the extractor mapped the 5/5 entry to the wrong method label. The benchmark is Jericho, and the metric is game score, so the number itself is a real score, just not for the claimed method/backbone pairing.",
+   "bq": null,
+   "sq": "omniquest &\\textcolor{blue}{5} / - &3 / - &4.9 / \\underline{5} & 1 / \\underline{5} & \\textcolor{blue}{5} / \\underline{5} & 1.5 / \\underline{5} &\\textcolor{blue}{5} / \\underline{5} &2 / \\underline{5} &\\textcolor{blue}{5} / \\underline{5} &4 / \\underline{5} &\\textbf{50} \\\\",
+   "ev": [
+    {
+     "quote": "We evaluate our method on a collection of IF games made available through Jericho, an open-source Python-based environment \\cite{guo2020interactive}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "We assess the proposed LPLH framework on 9 games of varying difficulty levels \\cite{guo2020interactive}.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Game score results running on IF games. The DRRN*, KG-A2G*, and D-D* (DBERT-DRRNL) are RL agent; results are from their papers. \\textit{base} in LLMs-based agent generates action directly with some previous history, and \\textit{LPLH} is our approach.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Learning to Play Like Humans: A Framework for LLM Adaptation in Interactive Fict",
+   "arxiv": "2505.12439",
+   "raw": "LPLH",
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We assess the proposed LPLH framework on 9 games of varying difficulty levels \\cite{guo2020interactive}.",
+   "fsq_bad": null,
+   "cpq": "At every step, only the observation from the Jericho game engine is provided to the agent\\footnote{For all RL agents, they receive completed observation and inventory at each step. However, LLMs-based agent needs to decide when to call the command 'look' or 'i' to get such information by themselves.}.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Game score results running on IF games. The DRRN*, KG-A2G*, and D-D* (DBERT-DRRNL) are RL agent; results are from their papers. base in LLMs-based agent generates action directly with some previous history, and LPLH is our approach. For the scores '-/-,' the first repres",
+    "row_group": null,
+    "row_label": "omniquest",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "omniquest"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "5 / -"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3 / -"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "4.9 / 5"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1 / 5"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "5 / 5"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.5 / 5"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "5 / 5"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "2 / 5"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "5 / 5"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "4 / 5"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "50"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "Qwen2.5-1.5B-Instruction",
+     "backbone_quote": "For the fine-tuned model \\(fm\\) used in our LHLP framework (Section \\ref{section 3}), we adopt a smaller model, \\textbf{Qwen2.5-1.5B-Instruction} \\cite{qwen2.5} … .",
+     "method_type_reason": "This is a single-agent solver framework for interactive fiction command generation and action selection; it is not the Jericho environment/harness itself, and there is no evidence of multiple communicating agents.",
+     "score_settings": [
+      {
+       "setting": "omniquest",
+       "score": "5 / 5",
+       "quote": "omniquest &\\textcolor{blue}{5} / - &3 / - &4.9 / \\underline{5} & 1 / \\underline{5} & \\textcolor{blue}{5} / \\underline{5} & 1.5 / \\underline{5} &\\textcolor{blue}{5} / \\underline{5} &2 / \\underline{5} &\\textcolor{blue}{5} / \\underline{5} &4 / \\underline{5} &\\textbf{50} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "detective",
+       "score": "68 / 100",
+       "quote": "detective &197.8 / - &\\textcolor{blue}{207.9} / - &- / - & 10 / 10 & 68 / \\underline{100} & 36 / 70 &72 / 90 &22 / 30 &30 / 60 &20 / 20 &50 / 60 &\\textbf{360} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "zork1",
+       "score": "9 / 15",
+       "quote": "zork1  &32.6 / - &34 / - &\\textcolor{blue}{44.7} / \\underline{55} &0 /0  &9 / 15 & 9 / 35 &39.7 / 45 &6 / 10 &10 / 15 &30 / 35 &33.8 / 45 &\\textbf{350} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "zork3",
+       "score": "0.6 / 1",
+       "quote": "zork3  &0.7 / - &0.1 / - &0.2 / \\underline{4} & 0 / 0 & 0.6 / 1 & 2.0 / 3 &2.6 / 3 &1.8 / 3 &2.8 / 3 &\\textcolor{blue}{3} / 3 &\\textcolor{blue}{3} / 3 &\\textbf{7} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "ludicorp",
+       "score": "1 / 1",
+       "quote": "ludicorp  &13.8 / - &\\textcolor{blue}{17.8} / - &12.5 / \\underline{18} & 1 / 1 & 1/ 1  & 10.5 / 12 &11.7 / 13 &1 / 1 &2.6 / 3 &4.4 / 7 &8 / 11 &\\textbf{150} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "balances",
+       "score": "5 / 5",
+       "quote": "balances  &\\textcolor{blue}{10} / - &\\textcolor{blue}{10} / - &- / - & 0 / 0 & 5 / 5 & 8.75 / \\underline{10} &\\textcolor{blue}{10} / \\underline{10} &5 / 5 &5 / 5 &8.3 / \\underline{10} &\\textcolor{blue}{10} / \\underline{10} &\\textbf{51} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "spellbrkr",
+       "score": "25 / 25",
+       "quote": "spellbrkr  &37.8 / - &21.3 / - &38.2 / 40 & 0 / 0 & 25 / 25 & 25 / 40 &41.7 / \\underline{60} &18 / 40 &38.3 / 50 & 31.3/ 50 &\\textcolor{blue}{47.5} / \\underline{60} &\\textbf{600} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "dragon",
+       "score": "-1.3 / 0",
+       "quote": "dragon    &-3.5 / - &\\textcolor{blue}{0} / - &- / - &-3.5 / -1 &-1.3 / 0 &-0.8 / 0 &-0.67 / 0 &-0.8 / -0.2 &\\textcolor{blue}{0} / 0 &-4 / -2 &-0.5 / \\underline{1} &\\textbf{25} \\\\",
+       "verified": false
+      },
+      {
+       "setting": "gold",
+       "score": "0 / 0",
+       "quote": "gold    &0 / 0 &- / - &- / - &0 / 0 &0 / 0 &2.4 / \\underline{3} &\\textcolor{blue}{3} / \\underline{3} &2.5 / \\underline{3} &\\textcolor{blue}{3} / \\underline{3} &1 / \\underline{3} &\\textcolor{blue}{3} / \\underline{3} &\\textbf{100} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We assess the proposed LPLH framework on 9 games of varying difficulty levels \\cite{guo2020interactive}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We assess the proposed LPLH framework on 9 games of varying difficulty levels \\cite{guo2020interactive}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "omniquest &\\textcolor{blue}{5} / - &3 / - &4.9 / \\underline{5} & 1 / \\underline{5} & \\textcolor{blue}{5} / \\underline{5} & 1.5 / \\underline{5} &\\textcolor{blue}{5} / \\underline{5} &2 / \\underline{5} &\\textcolor{blue}{5} / \\underline{5} &4 / \\underline{5} &\\textbf{50} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "trained_on_benchmark_quote": null,
+     "sampling_quote": "We record both the average and maximum score after all epochs for each game.",
+     "repro_evidence": "We assess the proposed LPLH framework on 9 games of varying difficulty levels \\cite{guo2020interactive}. Each LLMs-based agent runs for 10 epochs (250 steps per epoch). At every step, only the observation from the Jericho game engine is provided to the agent\\footnote{For all RL agents, they receive completed observation and inventory at each step. However, LLMs-based agent needs to decide when to call the command 'look' or 'i' to get such information by themselves.}. We record both the average and maximum score after all epochs for each game. As a comparison, we also implement an LHLP framework under the same experimental conditions but designate only the final three epochs as “learning outcomes,” with all preceding epochs serving as intermediate training phases. Please see Appendix \\ref{sec:app:parameters} for hyper-parameters and prompt details.",
+     "evaluated_target": "variant",
+     "confidence": 0.9
+    },
+    "n_changed": 11
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.12439",
+   "sysk": "learningtoplaylikehumans"
+  },
+  {
+   "m": "co-match BERT",
+   "s": "75.56",
+   "n": 75.56,
+   "sd": "75.6",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": "task_specific",
+   "sub_why": "BERT-based model; paper built a task-specific architecture.",
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "helloeve/bert-co-matching",
+   "cov": "partial",
+   "pushed": "2019-09-19T14:13:43Z",
+   "archived": false,
+   "stars": 4,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The excerpted table clearly lists 'Co-Match BERT' with Dev Acc 72.79 and Test Acc 75.56 on the benchmark described in the surrounding context. The claimed score 75.56 matches the Test Acc for Co-Match BERT.",
+   "bq": "The larger dataset covers 29 games in multiple domains from the \\emph{Jericho Environment}~\\cite{hausknecht2019interactive}, named the \\underline{J}ericho \\underline{E}nvironment \\underline{C}ommonsense \\underline{C}omprehension task (\\largedataname).",
+   "sq": "Co-Match BERT & 72.79 & 75.56 & 74.37 & 75.48 & 7.0 & 110.23M",
+   "ev": [],
+   "paper": "JECC: Commonsense Reasoning Tasks Derived from Interactive Fictions",
+   "arxiv": "2210.15456",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For each step $t$, we keep at most 15 candidate observations in $O_t$ for the evaluation sets. When there are more than 15 candidates, we select the candidate that differs most from $o_t$ with Rouge-L measure~\\cite{lin-2004-rouge}.",
+   "fsq_bad": null,
+   "cpq": "For each step $t$, we keep at most 15 candidate observations in $O_t$ for the evaluation sets. When there are more than 15 candidates, we select the candidate that differs most from $o_t$ with Rouge-L measure~\\cite{lin-2004-rouge}.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Evaluation on our datasets. ChatGPT and human performance (*) are computed on subsets of our data. BERT-concat () performs not well on JECC dev set, because the dev instances are longer on average. The concatenated inputs are more likely beyond BERT's leng",
+    "row_group": "Triple Modeling Baselines",
+    "row_label": "Co-Match BERT",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "Method",
+      "direction": null,
+      "value": "Co-Match BERT"
+     },
+     {
+      "index": 1,
+      "group": "ZUCC",
+      "header": "Dev Acc",
+      "direction": null,
+      "value": "72.79"
+     },
+     {
+      "index": 2,
+      "group": "ZUCC",
+      "header": "Test Acc",
+      "direction": null,
+      "value": "75.56"
+     },
+     {
+      "index": 3,
+      "group": "JECC",
+      "header": "Dev Acc",
+      "direction": null,
+      "value": "74.37"
+     },
+     {
+      "index": 4,
+      "group": "JECC",
+      "header": "Test Acc",
+      "direction": null,
+      "value": "75.48"
+     },
+     {
+      "index": 5,
+      "group": "Inference Speed",
+      "header": "(\\#states/sec)",
+      "direction": null,
+      "value": "7.0"
+     },
+     {
+      "index": 6,
+      "group": "2*\\#Parameters",
+      "header": "2*\\#Parameters",
+      "direction": null,
+      "value": "110.23M"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Triple Modeling Baselines",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "Dev Acc",
+     "value": "72.79",
+     "group": "ZUCC",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Test Acc",
+     "value": "75.56",
+     "group": "ZUCC",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Dev Acc",
+     "value": "74.37",
+     "group": "JECC",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Test Acc",
+     "value": "75.48",
+     "group": "JECC",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "(\\#states/sec)",
+     "value": "7.0",
+     "group": "Inference Speed",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header corresponds to the benchmark’s expert evaluation score; the table only reports Dev/Test Acc, inference speed, and parameter count.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "BERT",
+   "year": 2022,
+   "when": "2022-10",
+   "release": null,
+   "maker": null,
+   "pk": "2210.15456",
+   "sysk": "comatchbert"
+  },
+  {
+   "m": "APEX",
+   "s": "73.0",
+   "n": 73.0,
+   "sd": "73.0",
+   "conv": false,
+   "mk": "score",
+   "mkname": "score",
+   "metric": "Final-5 mean ± std",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2026-01-19T16:53:06Z",
+   "archived": false,
+   "stars": 14,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt is from the Jericho benchmark Final-5 mean ± std table, and the APEX (Ours) row clearly shows 73.0±13.7 in the first Jericho game column (Zork1), with the surrounding context confirming this is the Jericho table. The claimed score 73.0 matches that cell and the method is a real system.",
+   "bq": null,
+   "sq": "APEX (Ours)& $\\mathbf{73.0{\\pm}13.7}$ & $\\mathbf{23.0{\\pm}2.7}$ & $\\mathbf{4.6{\\pm}0.9}$ & $\\mathbf{20.8{\\pm}1.1}$ & $\\mathbf{46.0{\\pm}4.2}$ & $\\mathbf{58.8{\\pm}9.1}$ & $\\mathbf{103.4{\\pm}0.9}$ & $\\mathbf{322.0{\\pm}4.5}$ & $\\mathbf{29.0{\\pm}6.7}$ \\\\",
+   "ev": [
+    {
+     "quote": "Episodes & 50 & Per game (Jericho); 5 per task (WebArena) \\\\",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{Final-5 mean $\\pm$ std across all methods and nine Jericho games (50 episodes, 120 steps).}",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "APEX (Ours)& $\\mathbf{73.0{\\pm}13.7}$ & $\\mathbf{23.0{\\pm}2.7}$ & $\\mathbf{4.6{\\pm}0.9}$ & $\\mathbf{20.8{\\pm}1.1}$ & $\\mathbf{46.0{\\pm}4.2}$ & $\\mathbf{58.8{\\pm}9.1}$ & $\\mathbf{103.4{\\pm}0.9}$ & $\\mathbf{322.0{\\pm}4.5}$ & $\\mathbf{29.0{\\pm}6.7}$ \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "APEX: Autonomous Policy Exploration for Self-Evolving LLM Agents",
+   "arxiv": "2605.21240",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "\\caption{Final-5 mean $\\pm$ std across all methods and nine Jericho games (50 episodes, 120 steps).}",
+   "fsq_bad": null,
+   "cpq": "Steps per episode & 120 & Environment step limit \\\\",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Final-5 mean std across all methods and nine Jericho games (50 episodes, 120 steps). !%",
+    "row_group": null,
+    "row_label": "APEX (Ours)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "APEX (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "Zork1",
+      "header": "Zork1",
+      "direction": null,
+      "value": "73.013.7"
+     },
+     {
+      "index": 2,
+      "group": "Balances",
+      "header": "Balances",
+      "direction": null,
+      "value": "23.02.7"
+     },
+     {
+      "index": 3,
+      "group": "Zork3",
+      "header": "Zork3",
+      "direction": null,
+      "value": "4.60.9"
+     },
+     {
+      "index": 4,
+      "group": "Temple",
+      "header": "Temple",
+      "direction": null,
+      "value": "20.81.1"
+     },
+     {
+      "index": 5,
+      "group": "Pentari",
+      "header": "Pentari",
+      "direction": null,
+      "value": "46.04.2"
+     },
+     {
+      "index": 6,
+      "group": "Ludicorp",
+      "header": "Ludicorp",
+      "direction": null,
+      "value": "58.89.1"
+     },
+     {
+      "index": 7,
+      "group": "Deephome",
+      "header": "Deephome",
+      "direction": null,
+      "value": "103.40.9"
+     },
+     {
+      "index": 8,
+      "group": "Detective",
+      "header": "Detective",
+      "direction": null,
+      "value": "322.04.5"
+     },
+     {
+      "index": 9,
+      "group": "Ztuu",
+      "header": "Ztuu",
+      "direction": null,
+      "value": "29.06.7"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "all baselines",
+    "on_what": "both Jericho and WebArena",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "APEX achieves state-of-the-art performance on both Jericho and WebArena, outperforming all baselines on the majority of metrics.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "API-based LLM inference",
+     "backbone_quote": "All experiments use API-based LLM inference with no local GPU required.",
+     "method_type_reason": "APEX is a single-agent solver for the benchmark: it acts as one agent with prompts, memory, reflection, and strategy-map guidance, not a multi-agent system or the environment itself.",
+     "score_settings": [
+      {
+       "setting": "Zork1",
+       "score": "73.0±13.7",
+       "quote": "APEX (Ours)& $\\mathbf{73.0{\\pm}13.7}$ & $\\mathbf{23.0{\\pm}2.7}$ & $\\mathbf{4.6{\\pm}0.9}$ & $\\mathbf{20.8{\\pm}1.1}$ & $\\mathbf{46.0{\\pm}4.2}$ & $\\mathbf{58.8{\\pm}9.1}$ & $\\mathbf{103.4{\\pm}0.9}$ & $\\mathbf{322.0{\\pm}4.5}$ & $\\mathbf{29.0{\\pm}6.7}$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Balances",
+       "score": "23.0±2.7",
+       "quote": "APEX (Ours)& $\\mathbf{73.0{\\pm}13.7}$ & $\\mathbf{23.0{\\pm}2.7}$ & $\\mathbf{4.6{\\pm}0.9}$ & $\\mathbf{20.8{\\pm}1.1}$ & $\\mathbf{46.0{\\pm}4.2}$ & $\\mathbf{58.8{\\pm}9.1}$ & $\\mathbf{103.4{\\pm}0.9}$ & $\\mathbf{322.0{\\pm}4.5}$ & $\\mathbf{29.0{\\pm}6.7}$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Zork3",
+       "score": "4.6±0.9",
+       "quote": "APEX (Ours)& $\\mathbf{73.0{\\pm}13.7}$ & $\\mathbf{23.0{\\pm}2.7}$ & $\\mathbf{4.6{\\pm}0.9}$ & $\\mathbf{20.8{\\pm}1.1}$ & $\\mathbf{46.0{\\pm}4.2}$ & $\\mathbf{58.8{\\pm}9.1}$ & $\\mathbf{103.4{\\pm}0.9}$ & $\\mathbf{322.0{\\pm}4.5}$ & $\\mathbf{29.0{\\pm}6.7}$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Temple",
+       "score": "20.8±1.1",
+       "quote": "APEX (Ours)& $\\mathbf{73.0{\\pm}13.7}$ & $\\mathbf{23.0{\\pm}2.7}$ & $\\mathbf{4.6{\\pm}0.9}$ & $\\mathbf{20.8{\\pm}1.1}$ & $\\mathbf{46.0{\\pm}4.2}$ & $\\mathbf{58.8{\\pm}9.1}$ & $\\mathbf{103.4{\\pm}0.9}$ & $\\mathbf{322.0{\\pm}4.5}$ & $\\mathbf{29.0{\\pm}6.7}$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Pentari",
+       "score": "46.0±4.2",
+       "quote": "APEX (Ours)& $\\mathbf{73.0{\\pm}13.7}$ & $\\mathbf{23.0{\\pm}2.7}$ & $\\mathbf{4.6{\\pm}0.9}$ & $\\mathbf{20.8{\\pm}1.1}$ & $\\mathbf{46.0{\\pm}4.2}$ & $\\mathbf{58.8{\\pm}9.1}$ & $\\mathbf{103.4{\\pm}0.9}$ & $\\mathbf{322.0{\\pm}4.5}$ & $\\mathbf{29.0{\\pm}6.7}$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Ludicorp",
+       "score": "58.8±9.1",
+       "quote": "APEX (Ours)& $\\mathbf{73.0{\\pm}13.7}$ & $\\mathbf{23.0{\\pm}2.7}$ & $\\mathbf{4.6{\\pm}0.9}$ & $\\mathbf{20.8{\\pm}1.1}$ & $\\mathbf{46.0{\\pm}4.2}$ & $\\mathbf{58.8{\\pm}9.1}$ & $\\mathbf{103.4{\\pm}0.9}$ & $\\mathbf{322.0{\\pm}4.5}$ & $\\mathbf{29.0{\\pm}6.7}$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Deephome",
+       "score": "103.4±0.9",
+       "quote": "APEX (Ours)& $\\mathbf{73.0{\\pm}13.7}$ & $\\mathbf{23.0{\\pm}2.7}$ & $\\mathbf{4.6{\\pm}0.9}$ & $\\mathbf{20.8{\\pm}1.1}$ & $\\mathbf{46.0{\\pm}4.2}$ & $\\mathbf{58.8{\\pm}9.1}$ & $\\mathbf{103.4{\\pm}0.9}$ & $\\mathbf{322.0{\\pm}4.5}$ & $\\mathbf{29.0{\\pm}6.7}$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Detective",
+       "score": "322.0±4.5",
+       "quote": "APEX (Ours)& $\\mathbf{73.0{\\pm}13.7}$ & $\\mathbf{23.0{\\pm}2.7}$ & $\\mathbf{4.6{\\pm}0.9}$ & $\\mathbf{20.8{\\pm}1.1}$ & $\\mathbf{46.0{\\pm}4.2}$ & $\\mathbf{58.8{\\pm}9.1}$ & $\\mathbf{103.4{\\pm}0.9}$ & $\\mathbf{322.0{\\pm}4.5}$ & $\\mathbf{29.0{\\pm}6.7}$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Ztuu",
+       "score": "29.0±6.7",
+       "quote": "APEX (Ours)& $\\mathbf{73.0{\\pm}13.7}$ & $\\mathbf{23.0{\\pm}2.7}$ & $\\mathbf{4.6{\\pm}0.9}$ & $\\mathbf{20.8{\\pm}1.1}$ & $\\mathbf{46.0{\\pm}4.2}$ & $\\mathbf{58.8{\\pm}9.1}$ & $\\mathbf{103.4{\\pm}0.9}$ & $\\mathbf{322.0{\\pm}4.5}$ & $\\mathbf{29.0{\\pm}6.7}$ \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Final-5 mean $\\pm$ std across all methods and nine Jericho games (50 episodes, 120 steps).",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Final-5 mean $\\pm$ std across all methods and nine Jericho games (50 episodes, 120 steps).",
+       "roles": [
+        "names_benchmark",
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "Final-5 mean $\\pm$ std across all methods and nine Jericho games (50 episodes, 120 steps).",
+     "evaluated_full_set": true,
+     "full_set_quote": "Final-5 mean $\\pm$ std across all methods and nine Jericho games (50 episodes, 120 steps).",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark_quote": null,
+     "sampling_quote": "Final-5 mean $\\pm$ std across all methods and nine Jericho games (50 episodes, 120 steps).",
+     "repro_evidence": "The paper gives implementation details, hyperparameters, baseline descriptions, and an algorithmic workflow, but the excerpts do not provide public runnable code or a fully reproducible environment beyond API-based LLM inference.",
+     "evaluated_target": "variant",
+     "confidence": 0.94
+    },
+    "n_changed": 16
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.21240",
+   "sysk": "apex"
+  },
+  {
+   "m": "CBR agents on Jericho",
+   "s": "326.1",
+   "n": 326.1,
+   "sd": "326.1",
+   "conv": false,
+   "mk": "score",
+   "mkname": "score",
+   "metric": "raw score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the Jericho results table for CBR-enhanced baseline agents. The row for detective lists BiKE = 278.2 and BiKE + CBR = 326.1, so the claimed score matches CBR agents on Jericho with backbone BiKE using raw score.",
+   "bq": "\\textbf{Jericho} is a well-known and challenging learning environment including 33 interactive fiction games.",
+   "sq": "\\textcolor{possible}{\\textbf{detective}} & 207.9 & \\textbf{255.6} & 205.8 & \\textbf{242.3} & 245.6 & \\textbf{315.1} & 278.2 & \\textbf{326.1} \\\\",
+   "ev": [
+    {
+     "quote": "Table \\ref{tab:jericho} summarizes the results of the \\jericho{} games.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{Jericho} is a well-known and challenging learning environment including 33 interactive fiction games.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\newcommand{\\jericho}{\\textit{Jericho}}",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Case-based reasoning for better generalization in textual reinforcement learning",
+   "arxiv": "2110.08470",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "The best performing agent is \\bike\\textbf{+ CBR}, which is the agent that we evaluated on the complete set of games in Section \\ref{sec:jericho_exp}.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Additional results on Jericho showing the performance improvement obtained by enhancing several baseline agents with CBR. !%",
+    "row_group": null,
+    "row_label": "detective",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Game",
+      "header": "Game",
+      "direction": null,
+      "value": "detective"
+     },
+     {
+      "index": 1,
+      "group": "KG-A2C",
+      "header": "KG-A2C",
+      "direction": null,
+      "value": "207.9"
+     },
+     {
+      "index": 2,
+      "group": "KG-A2C+ CBR",
+      "header": "KG-A2C+ CBR",
+      "direction": null,
+      "value": "255.6"
+     },
+     {
+      "index": 3,
+      "group": "Text",
+      "header": "Text",
+      "direction": null,
+      "value": "205.8"
+     },
+     {
+      "index": 4,
+      "group": "Text + CBR",
+      "header": "Text + CBR",
+      "direction": null,
+      "value": "242.3"
+     },
+     {
+      "index": 5,
+      "group": "TPC",
+      "header": "TPC",
+      "direction": null,
+      "value": "245.6"
+     },
+     {
+      "index": 6,
+      "group": "TPC+ CBR",
+      "header": "TPC+ CBR",
+      "direction": null,
+      "value": "315.1"
+     },
+     {
+      "index": 7,
+      "group": "BiKE",
+      "header": "BiKE",
+      "direction": null,
+      "value": "278.2"
+     },
+     {
+      "index": 8,
+      "group": "BiKE+ CBR",
+      "header": "BiKE+ CBR",
+      "direction": null,
+      "value": "326.1"
+     }
+    ]
+   },
+   "col": "",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "KG-A2C",
+     "value": "207.9",
+     "group": "KG-A2C",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "KG-A2C+ CBR",
+     "value": "255.6",
+     "group": "KG-A2C+ CBR",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Text",
+     "value": "205.8",
+     "group": "Text",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Text + CBR",
+     "value": "242.3",
+     "group": "Text + CBR",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "TPC",
+     "value": "245.6",
+     "group": "TPC",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "TPC+ CBR",
+     "value": "315.1",
+     "group": "TPC+ CBR",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "BiKE",
+     "value": "278.2",
+     "group": "BiKE",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "BiKE+ CBR",
+     "value": "326.1",
+     "group": "BiKE+ CBR",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header matches the benchmark’s own metric (expert evaluation score); all listed columns are agent names with raw result values, not an expert-evaluation column.",
+   "disagree": {
+    "extracted": "326.1",
+    "column_value": "207.9",
+    "column_header": ""
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Our experiments show that the proposed approach consistently improves existing methods, obtains good out-of-distribution generalization, and achieves new state-of-the-art results on widely used environments.",
+    "claims_to_beat": "existing methods",
+    "on_what": "new state-of-the-art results on widely used environments",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "BiKE",
+   "year": 2021,
+   "when": "2021-10",
+   "release": null,
+   "maker": null,
+   "pk": "2110.08470",
+   "sysk": "cbragentsonjericho"
+  },
+  {
+   "m": "MPRC-DQN",
+   "s": "64%/21 wins; overall 76%/25 including RC-DQN",
+   "n": 64.0,
+   "sd": "64.0",
+   "conv": true,
+   "mk": "winning rate counts of",
+   "mkname": "winning rate / counts of games that the agent is best",
+   "metric": "winning rate / counts of games that the agent is best",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "winning rate / counts ",
+    "why": "this row reports winning rate / counts of games that the agent is best; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) XiaoxiaoGuo/rcdqn",
+   "url": "XiaoxiaoGuo/rcdqn",
+   "cov": "mostly",
+   "pushed": "2020-10-08T03:22:48Z",
+   "archived": false,
+   "stars": 20,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote explicitly states that MPRC-DQN achieved or improved SOTA on 21 of 33 IF games (64%), and the surrounding context says overall performance is 25/33 (76%) after considering RC-DQN. This matches the claimed row on the Jericho benchmark.",
+   "bq": "We evaluated our approach on the suite of \\textit{Jericho} IF games, compared to all previous approaches.",
+   "sq": "Of the 33 IF games, our MPRC-DQN achieved or improved the state of the art performance on 21 games (i.e., a winning rate of $64$\\%).",
+   "ev": [],
+   "paper": "Interactive Fiction Game Playing as Multi-Paragraph Reading Comprehension with R",
+   "arxiv": "2010.02386",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Of the 33 IF games, our MPRC-DQN achieved or improved the state of the art performance on 21 games (i.e., a winning rate of $64$\\%).",
+   "fsq_bad": null,
+   "cpq": "First, we use the Jericho API to check if an action is valid with game-specific templates. Second, we augmented the observation with the textual feedback returned by the command [$\\textit{inventory}$] and [$\\textit{look}$].",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "PyTorch v1.4.0",
+     "backbone_quote": "We implemented our models in PyTorch v1.4.0.",
+     "method_type_reason": "This is a SOLVER: a single learning agent (MPRC-DQN / RC-DQN) that attempts the Jericho interactive fiction tasks. It is not the benchmark environment/harness or a multi-agent system.",
+     "absolute_score": "76%/25",
+     "score_settings": [
+      {
+       "setting": "Jericho benchmark games",
+       "score": "64%/21",
+       "quote": "Of the 33 IF games, our MPRC-DQN achieved or improved the state of the art performance on 21 games (i.e., a winning rate of $64$\\%).",
+       "verified": true
+      },
+      {
+       "setting": "Jericho benchmark games",
+       "score": "76%/25",
+       "quote": "Finally, our approaches, overall, achieve the new state-of-the-art on 25 games (i.e., a winning rate of $76$\\%), giving a significant advance in the field of IF game playing.",
+       "verified": true
+      }
+     ],
+     "score_evidence_quote": "Finally, our approaches, overall, achieve the new state-of-the-art on 25 games (i.e., a winning rate of $76$\\%), giving a significant advance in the field of IF game playing.",
+     "metric": "winning rate / counts of games with best performance",
+     "changed_protocol_quote": "First, we use the Jericho API to check if an action is valid with game-specific templates. Second, we augmented the observation with the textual feedback returned by the command [$\\textit{inventory}$] and [$\\textit{look}$]. Previous work also included the last action or game score as additional inputs. Our model discarded these two types of inputs as we did not observe a significant difference by our model.",
+     "trained_on_benchmark_quote": "Our agents interact with the environment one step per update, resulting in a total of $0.1$M environment interaction data.",
+     "sampling": "single",
+     "sampling_quote": "The maximum game step number is set to 100 following baselines.",
+     "repro_evidence": "We implemented our models in PyTorch v1.4.0. The Jericho environment tested in our experiments is v2.4.3/2.4.2. The spaCy library version is v2.2.3.",
+     "parent_score": "76%/25",
+     "confidence": 0.9
+    },
+    "n_changed": 14
+   },
+   "backbone": null,
+   "year": 2020,
+   "when": "2020-10",
+   "release": null,
+   "maker": null,
+   "pk": "2010.02386",
+   "sysk": "mprcdqn"
+  },
+  {
+   "m": "XTX",
+   "s": "56.3%",
+   "n": 56.3,
+   "sd": "56.3%",
+   "conv": false,
+   "mk": "score",
+   "mkname": "score",
+   "metric": "normalized game score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (full) princeton-nlp/XTX",
+   "url": "princeton-nlp/XTX",
+   "cov": "full",
+   "pushed": "2026-02-08T18:04:27Z",
+   "archived": false,
+   "stars": 15,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt is from a table captioned results on Jericho deterministic games, and the quoted row \"Avg. Norm Score\" includes a 56.3% entry. The surrounding context indicates this is the average normalized game score for the best model, so the claimed score matches the benchmark and metric. XTX appears to be a real method name, likely the paper’s algorithm name/abbreviation rather than a sentence fragment.",
+   "bq": "We evaluate \\algname{} on a set of games from the Jericho benchmark~\\citep{hausknecht2020interactive}, considering both deterministic and stochastic variants of the games.",
+   "sq": "\\textbf{Avg. Norm Score} & 29.5\\% & 48.8\\% & 28.4\\% & 51.8\\% & 29.7\\% & 44.5\\% & 49.2\\% & 58.6\\% & 56.3\\% & 64.0\\% & 5.8\\% & 100\\% \\\\ ",
+   "ev": [],
+   "paper": "Multi-Stage Episodic Control for Strategic Exploration in Text Games",
+   "arxiv": "2201.01251",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "Our method significantly outperforms prior approaches on almost all 11 games taken from a subset of the Jericho benchmark~\\cite{hausknecht2020interactive} in both deterministic and stochastic variants.",
+   "fsq_bad": null,
+   "cpq": "We found this action handicap to be imperfect for some games (marked with * in Table~\\ref{tab:main-results-det}), and manually added some actions required for agent progress from game walkthroughs to the game engine's grammar.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Results on deterministic games for the best XTX model, where the inverse dynamics scaling coefficient _1 was tuned per game. We outperform the baselines on all 12 games, achieving an average normalized game score of 56\\%. * indicates actions were added to the gam",
+    "row_group": "Games",
+    "row_label": "Avg. Norm Score",
+    "n_header_rows": 4,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Zork1",
+      "header": "Zork3*",
+      "direction": null,
+      "value": "Avg. Norm Score"
+     },
+     {
+      "index": 1,
+      "group": "40.3",
+      "header": "0.3",
+      "direction": null,
+      "value": "29.5\\%"
+     },
+     {
+      "index": 2,
+      "group": "55.0",
+      "header": "4.3",
+      "direction": null,
+      "value": "48.8\\%"
+     },
+     {
+      "index": 3,
+      "group": "44.1",
+      "header": "44.1",
+      "direction": null,
+      "value": "28.4\\%"
+     },
+     {
+      "index": 4,
+      "group": "105.0",
+      "header": "105.0",
+      "direction": null,
+      "value": "51.8\\%"
+     },
+     {
+      "index": 5,
+      "group": "41.7",
+      "header": "41.7",
+      "direction": null,
+      "value": "29.7\\%"
+     },
+     {
+      "index": 6,
+      "group": "53.0",
+      "header": "53.0",
+      "direction": null,
+      "value": "44.5\\%"
+     },
+     {
+      "index": 7,
+      "group": "34.1",
+      "header": "34.1",
+      "direction": null,
+      "value": "49.2\\%"
+     },
+     {
+      "index": 8,
+      "group": "52.3",
+      "header": "52.3",
+      "direction": null,
+      "value": "58.6\\%"
+     },
+     {
+      "index": 9,
+      "group": "103.4",
+      "header": "103.4",
+      "direction": null,
+      "value": "56.3\\%"
+     },
+     {
+      "index": 10,
+      "group": "152.7",
+      "header": "152.7",
+      "direction": null,
+      "value": "64.0\\%"
+     },
+     {
+      "index": 11,
+      "group": "+17\\%",
+      "header": "+17\\%",
+      "direction": null,
+      "value": "5.8\\%"
+     },
+     {
+      "index": 12,
+      "group": "350",
+      "header": "350",
+      "direction": null,
+      "value": "100\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Games",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "The named thing is a solver method for the Jericho tasks: a single agent with an exploitation policy and an exploration policy within each episode. It is not the benchmark environment itself and not a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "Deterministic games, Avg. Norm Score",
+       "score": "56.3%",
+       "quote": "\\textbf{Avg. Norm Score} & 29.5\\% & 48.8\\% & 28.4\\% & 51.8\\% & 29.7\\% & 44.5\\% & 49.2\\% & 58.6\\% & 56.3\\% & 64.0\\% & 5.8\\% & 100\\% \\\\ ",
+       "verified": true
+      },
+      {
+       "setting": "Deterministic games, Zork1 Avg",
+       "score": "103.4",
+       "quote": "\\textsc{Zork1} & 40.3 & 55.0 &                     44.1 & 105.0 &                     41.7 & 53.0 &                     34.1 & 52.3 &                     \\textbf{103.4} & \\textbf{152.7} & +17\\% & 350 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Deterministic games, Zork1 Max",
+       "score": "152.7",
+       "quote": "\\textsc{Zork1} & 40.3 & 55.0 &                     44.1 & 105.0 &                     41.7 & 53.0 &                     34.1 & 52.3 &                     \\textbf{103.4} & \\textbf{152.7} & +17\\% & 350 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate \\algname{} on a set of games from the Jericho benchmark~\\citep{hausknecht2020interactive}, considering both deterministic and stochastic variants.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We evaluate \\algname{} on a set of games from the Jericho benchmark~\\citep{hausknecht2020interactive}, considering both deterministic and stochastic variants.",
+       "roles": [
+        "names_benchmark",
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "\\textbf{Avg. Norm Score} & 29.5\\% & 48.8\\% & 28.4\\% & 51.8\\% & 29.7\\% & 44.5\\% & 49.2\\% & 58.6\\% & 56.3\\% & 64.0\\% & 5.8\\% & 100\\% \\\\ ",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "full_set_quote": "We evaluate on 12 human-created games across several genres from the Jericho benchmark~\\citep{hausknecht2020interactive}.",
+     "changed_protocol_quote": "In addition, we use of the valid action handicap provided by Jericho, which filters actions to remove those that do not change the underlying game state. We found this action handicap to be imperfect for some games (marked with * in Table~\\ref{tab:main-results-det}), and manually added some actions required for agent progress from game walkthroughs to the game engine's grammar.",
+     "repro_evidence": "Our code is available at \\url{https://github.com/princeton-nlp/XTX}",
+     "parent_score": "",
+     "confidence": 0.95
+    },
+    "n_changed": 9
+   },
+   "backbone": null,
+   "year": 2022,
+   "when": "2022-01",
+   "release": null,
+   "maker": null,
+   "pk": "2201.01251",
+   "sysk": "xtx"
+  },
+  {
+   "m": null,
+   "s": "more than 20%",
+   "n": 20.0,
+   "sd": "more than 20%",
+   "conv": false,
+   "mk": "score",
+   "mkname": "score",
+   "metric": "score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The quoted text is a narrative summary of a cited method’s performance",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "not_a_score",
+   "anote": "The quoted text is a narrative summary of a cited method’s performance, not a table row with a specific numeric score. It says the method achieved higher scores by more than 20% on 28 Jericho games, but does not provide an exact benchmark result for a named system on a specific metric table entry.",
+   "bq": null,
+   "sq": "When tested in 28 man-made text games from Jericho framework~\\cite{hausknecht2020interactive}, they found the method excludes non-useful actions, speeds up the exploration and consistently achieves higher scores by more than 20%.",
+   "ev": [],
+   "paper": "Survey on Large Language Model-Enhanced Reinforcement Learning: Concept, Taxonom",
+   "arxiv": "2404.00282",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "Keep CALM and Explore",
+     "backbone": "GPT-2",
+     "backbone_quote": "Reference~\\cite{yaoKeepCALMExplore2020} trained a GPT-2 model to generate the candidates.",
+     "method_type": "single_agent",
+     "method_type_reason": "The named thing is a SOLVER: a single-agent system that generates action candidates and uses another network to choose among them for the Jericho tasks. It is not the Jericho environment/harness itself and there is no multi-agent inter-agent communication described.",
+     "benchmark_binding_quote": "When tested in 28 man-made text games from Jericho framework~\\cite{hausknecht2020interactive}, they found the method excludes non-useful actions, speeds up the exploration and consistently achieves higher scores by more than 20%.",
+     "metric_quote": "consistently achieves higher scores by more than 20%",
+     "evaluated_full_set": false,
+     "full_set_quote": "When tested in 28 man-made text games from Jericho framework~\\cite{hausknecht2020interactive},",
+     "changed_protocol": false,
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "Reference~\\cite{yaoKeepCALMExplore2020} trained a GPT-2 model to generate the candidates. To maximize long-term rewards, another neural network is used to calculate the Q-values of these candidates.",
+     "evaluated_target": "parent",
+     "confidence": 0.91
+    },
+    "n_changed": 16
+   },
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.00282",
+   "sysk": ""
+  },
+  {
+   "m": "SAC",
+   "s": "24.8",
+   "n": 24.8,
+   "sd": "24.8",
+   "conv": false,
+   "mk": "score",
+   "mkname": "score",
+   "metric": "average score of the last 100 episodes",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) WeichenLi1223/Text-based-adventure-games-using-SAC",
+   "url": "WeichenLi1223/Text-based-adventure-games-using-SAC",
+   "cov": "partial",
+   "pushed": "2023-06-21T09:49:50Z",
+   "archived": false,
+   "stars": 0,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt is a Jericho benchmark results table, and the row labeled SAC reports 24.8 for the first game column (adventureland) under the stated score metric. SAC is a real method/system (Soft Actor-Critic).",
+   "bq": "The experiments are run on the Jericho environment \\cite{hausknecht2020interactive}",
+   "sq": "\\begin{tabular}{c|cccccccccccc}\n\n& 70{adventureland} & 70{detective} & 70{pentari} & 70{balances} & 70{gold} & 70{jewel} & 70{deephome} & 70{karn} & 70{yomomma} & 70{ludicorp} & 70{zork1} & 70{zork3} \\\\\n\n\\midrule\nSAC & 24.8 & 274.8 & 50.7& 10 & 6.3 & 8.8 & 48.1 & 0.1 & 0.99 & 15.1 & 25.7 & 3.0 \\\\",
+   "ev": [],
+   "paper": "Learning to Play Text-Based Adventure Games with Maximum Entropy Reinforcement L",
+   "arxiv": "2302.10720",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "The experiments are run on the Jericho environment\n\\cite{hausknecht2020interactive}... In the following experiments, we focused on the possible and difficult games.",
+   "fsq_bad": null,
+   "cpq": "The agent receives the valid action space identified by the world-change detection handicap from the Jericho game environments. Using the same handicaps as the DRRN method, we also use the Load, Save handicap to receive information on inventory and location without changing the game state.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "The average score of the last 100 episodes is shown for three repetitions of each game. The maximum number of training steps is 50,000 for our method. Top (adventureland, detective, pentari) are possible games and rest of the games are diffifult games. RAND, DRRN, and NAI",
+    "row_group": null,
+    "row_label": "tabularc|cccccccccccc",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "l|rrrr|r||r",
+      "header": "% Game",
+      "direction": null,
+      "value": "tabularc|cccccccccccc"
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "Max",
+      "direction": null,
+      "value": "70adventureland"
+     },
+     {
+      "index": 2,
+      "group": "Hausknecht et al.",
+      "header": "RAND",
+      "direction": null,
+      "value": "70detective"
+     },
+     {
+      "index": 3,
+      "group": "Hausknecht et al.",
+      "header": "DRRN",
+      "direction": null,
+      "value": "70pentari"
+     },
+     {
+      "index": 4,
+      "group": "Hausknecht et al.",
+      "header": "NAIL",
+      "direction": null,
+      "value": "70balances"
+     },
+     {
+      "index": 5,
+      "group": "Yao et al.",
+      "header": "DRRN",
+      "direction": null,
+      "value": "70gold"
+     },
+     {
+      "index": 6,
+      "group": "Ours",
+      "header": "SAC",
+      "direction": null,
+      "value": "70jewel"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "70deephome"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "70karn"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "70yomomma"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "70ludicorp"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "70zork1"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "70zork3 SAC"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "24.8"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "274.8"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "50.7"
+     },
+     {
+      "index": 16,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "10"
+     },
+     {
+      "index": 17,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "6.3"
+     },
+     {
+      "index": 18,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "8.8"
+     },
+     {
+      "index": 19,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "48.1"
+     },
+     {
+      "index": 20,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1"
+     },
+     {
+      "index": 21,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.99"
+     },
+     {
+      "index": 22,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "15.1"
+     },
+     {
+      "index": 23,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "25.7"
+     },
+     {
+      "index": 24,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": null,
+     "value": "24.8",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "274.8",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "50.7",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "10",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "6.3",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "8.8",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "48.1",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.1",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.99",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "15.1",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "25.7",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "3.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header names the benchmark’s expert evaluation score (the row lists per-game results, not that metric), so no column matches it.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "The SAC method achieves higher scores than the Q-learning methods on many games with only half the number of training steps.",
+    "claims_to_beat": "the Q-learning methods",
+    "on_what": "higher scores on many games, with only half the number of training steps",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "The paper reports a single RL agent (SAC) as the solver on the Jericho environment; it is not the environment/harness itself and there is no multi-agent communication described.",
+     "score_settings": [
+      {
+       "setting": "adventureland",
+       "score": "24.8",
+       "quote": "adventureland & 100 & 0 & 20.6 & 0 &- &24.8\\\\",
+       "verified": true
+      },
+      {
+       "setting": "detective",
+       "score": "274.8",
+       "quote": "detective & 360 & 113.7 &197.8& 136.9& 290 & 274.8 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "pentari",
+       "score": "50.7",
+       "quote": "pentari &70 & 0 & 27.2 &0 & 26.5 & 50.7\\\\",
+       "verified": true
+      },
+      {
+       "setting": "balances",
+       "score": "10",
+       "quote": "balances & 51 & 10 &10 &10&10& 10 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "gold",
+       "score": "6.3",
+       "quote": "gold    & 100 & 0  & 0 &3 & -& 6.3\\\\",
+       "verified": true
+      },
+      {
+       "setting": "jewel",
+       "score": "8.8",
+       "quote": "jewel &90  & 0 &1.6 &1.6& - & 8.8\\\\",
+       "verified": true
+      },
+      {
+       "setting": "deephome",
+       "score": "48.1",
+       "quote": "deephome & 300 & 1  &1 &13.3& 57 & 48.1\\\\",
+       "verified": true
+      },
+      {
+       "setting": "karn",
+       "score": "0.1",
+       "quote": "karn & 170 & 0  & 2.1&1.2&- & 0.1\\\\",
+       "verified": true
+      },
+      {
+       "setting": "yomomma",
+       "score": "0.99",
+       "quote": "yomomma & 35 & 0 &0.4 &0&- & 0.99  \\\\",
+       "verified": true
+      },
+      {
+       "setting": "ludicorp",
+       "score": "15.1",
+       "quote": "ludicorp &150 & 13.2  &13.8 &8.4& 12.7& 15.1  \\\\",
+       "verified": true
+      },
+      {
+       "setting": "zork1",
+       "score": "25.7",
+       "quote": "zork1 & 350 & 0  & 32.6&10.3&  39.4 & 25.7   \\\\",
+       "verified": true
+      },
+      {
+       "setting": "zork3",
+       "score": "3.0",
+       "quote": "zork3 & 7  & 0.2  & 0.5&1.8&0.4 & 3.0 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "The experiments are run on the Jericho environment\n\\cite{hausknecht2020interactive}\\footnote{https://github.com/microsoft/jericho}, which categorizes the games into three groups: possible games, difficult games, and extreme games.",
+     "full_set_quote": "In the following experiments, we focused on the possible and difficult games.",
+     "trained_on_benchmark": false,
+     "trained_on_benchmark_quote": null,
+     "sampling_quote": "The average score of the \\textbf{last} 100 episodes is shown for three repetitions of each game.",
+     "repro_evidence": "Source code and additional results of our experiments are available at https://github.com/WeichenLi1223/Text-based-adventure-games-using-SAC",
+     "parent_score": "24.8",
+     "confidence": 0.97
+    },
+    "n_changed": 10
+   },
+   "backbone": null,
+   "year": 2023,
+   "when": "2023-02",
+   "release": null,
+   "maker": null,
+   "pk": "2302.10720",
+   "sysk": "sac"
+  },
+  {
+   "m": "ReflAct",
+   "s": "35.0",
+   "n": 35.0,
+   "sd": "35.0",
+   "conv": false,
+   "mk": "success rate sr",
+   "mkname": "success rate (sr%)",
+   "metric": "success rate (SR) and average reward (AR)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "success rate (SR) and ",
+    "why": "this row reports success rate (SR) and average reward (AR); this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "WeiminXiong/MPO",
+   "cov": "mostly",
+   "pushed": "2025-08-20T17:40:27Z",
+   "archived": false,
+   "stars": 81,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the Jericho column in the table for ReflAct (GPT-4o row). The surrounding header states Jericho uses SR and AR, and 35.0 is the ReflAct Jericho SR value. ReflAct is a real system name.",
+   "bq": "We implemented ReflAct using both open-source (Llama-3.1-8B/70B-Instruct \\cite{llama3}) and proprietary (GPT-4o-mini/4o \\cite{gpt-4o}) LLMs, and evaluated it in three text-based environments: ALFWorld \\cite{alfworld}, ScienceWorld \\cite{scienceworld} and Jericho \\cite{jericho}, which require an agent to decompose the goal and acts over a long time horizon under partial observability.",
+   "sq": "& \\cellcolor{reflact} \\textbf{ReflAct} \n& \\cellcolor{reflact} 93.3 \n& \\cellcolor{reflact}68.9 \n& \\cellcolor{reflact} 57.8\n& \\cellcolor{reflact} 53.2 \n& \\cellcolor{reflact}35.0 \n& \\cellcolor{reflact}61.6 \\textcolor{blue}{\\small{(+33.1\\%)}}  \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Performance comparison of ReflAct with NoThinking, ReAct, and Plan-and-Act across ALFWorld, ScienceWorld, and Jericho. SR and AR denote success ratio and average reward, respectively. Values in parentheses indicate percentage improvement over the NoThinking baseline.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{\\multirow{2}{*}{Model}} & \\textbf{\\multirow{2}{*}{Prompting}} & \\textbf{ALFWorld}  & \\multicolumn{2}{c}{\\textbf{ScienceWorld}} & \\multicolumn{2}{c}{\\textbf{Jericho}} & \\textbf{\\multirow{2}{*}{Average}} \\\\",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& \\cellcolor{reflact} \\textbf{ReflAct} \n& \\cellcolor{reflact} 93.3 \n& \\cellcolor{reflact}68.9 \n& \\cellcolor{reflact} 57.8\n& \\cellcolor{reflact} 53.2 \n& \\cellcolor{reflact}35.0 \n& \\cellcolor{reflact}61.6 \\textcolor{blue}{\\small{(+33.1\\%)}}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "ReflAct: World-Grounded Decision Making in LLM Agents via Goal-State Reflection",
+   "arxiv": "2505.15182",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison of ReflAct with NoThinking, ReAct, and Plan-and-Act across ALFWorld, ScienceWorld, and Jericho. SR and AR denote success ratio and average reward, respectively. Values in parentheses indicate percentage improvement over the NoThinking baseline.",
+    "row_group": "GPT-4o",
+    "row_label": "",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "ReflAct"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "93.3"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "68.9"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "57.8"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "53.2"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "35.0"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "61.6 (+33.1\\%)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GPT-4o",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": null,
+     "value": "93.3",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "68.9",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "57.8",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "53.2",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "35.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": null,
+     "value": "93.3",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "68.9",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "57.8",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "53.2",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "35.0",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "61.6 (+33.1\\%)",
+     "group": null
+    }
+   ],
+   "align_why": "No column header corresponds to the Jericho benchmark's own metric, expert evaluation score; the listed columns are numeric result measures for other tasks/settings rather than that benchmark-specific score.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Notably, ReflAct even outperforms ReAct with added enhancement modules (e.g., Reflexion, WKM), showing that strengthening the core reasoning backbone is key to reliable agent performance.",
+    "claims_to_beat": "ReAct with added enhancement modules (e.g., Reflexion, WKM)",
+    "on_what": "reliable agent performance / strategic reliability",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "success rate (SR)",
+     "score": "61.6"
+    },
+    {
+     "metric": "average reward (AR)",
+     "score": "33.1"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "GPT-4o / GPT-4o-mini / Llama-3.1-8B-Instruct / Llama-3.1-70B-Instruct",
+     "backbone_quote": "We implemented ReflAct using both open-source (Llama-3.1-8B/70B-Instruct \\cite{llama3}) and proprietary (GPT-4o-mini/4o \\cite{gpt-4o}) LLMs, and evaluated it in three text-based environments: ALFWorld \\cite{alfworld}, ScienceWorld \\cite{scienceworld} and Jericho \\cite{jericho}, which require an agent to decompose the goal and acts over a long time horizon under partial observability.",
+     "method_type_reason": "ReflAct is a single solver agent prompting framework that reasons and acts within the Jericho environment; it is not the benchmark itself and does not involve inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "GPT-4o, Jericho",
+       "score": "35.0",
+       "quote": "& \\cellcolor{reflact} \\textbf{ReflAct} \n& \\cellcolor{reflact} 93.3 \n& \\cellcolor{reflact}68.9 \n& \\cellcolor{reflact} 57.8\n& \\cellcolor{reflact} 53.2 \n& \\cellcolor{reflact}35.0 \n& \\cellcolor{reflact}61.6 \\textcolor{blue}{\\small{(+33.1\\%)}}  \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-4o-mini, Jericho",
+       "score": "16.0",
+       "quote": "& \\cellcolor{reflact} \\textbf{ReflAct} \n& \\cellcolor{reflact} 66.7 \n& \\cellcolor{reflact}57.5 \n& \\cellcolor{reflact} 46.9\n& \\cellcolor{reflact} 33.2 \n& \\cellcolor{reflact}16.0 \n& \\cellcolor{reflact}44.2 \\textcolor{blue}{\\small{(+69.0\\%)}} \\\\",
+       "verified": false
+      },
+      {
+       "setting": "Llama-3.1-8B-Instruct, Jericho",
+       "score": "16.0",
+       "quote": "& \\cellcolor{reflact} \\textbf{ReflAct} \n& \\cellcolor{reflact} 43.8 \n& \\cellcolor{reflact}42.9 \n& \\cellcolor{reflact} 35.9\n& \\cellcolor{reflact} 31.2 \n& \\cellcolor{reflact}16.0 \n& \\cellcolor{reflact}33.0 \\textcolor{blue}{\\small{(+76.9\\%)}} \\\\",
+       "verified": false
+      },
+      {
+       "setting": "Llama-3.1-70B-Instruct, Jericho",
+       "score": "31.0",
+       "quote": "& \\cellcolor{reflact} \\textbf{ReflAct} \n& \\cellcolor{reflact} 78.2 \n& \\cellcolor{reflact}66.8 \n& \\cellcolor{reflact} 65.5\n& \\cellcolor{reflact} 47.3 \n& \\cellcolor{reflact}31.0 \n& \\cellcolor{reflact}57.8 \\textcolor{blue}{\\small{(+26.5\\%)}} \\\\",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "We benchmarked ReflAct on three widely used text-based environments: ALFWorld \\cite{alfworld}, ScienceWorld \\cite{scienceworld}, and Jericho \\cite{jericho}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "& \\multicolumn{2}{c}{\\textbf{Jericho}} & \\textbf{\\multirow{2}{*}{Average}} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "We benchmarked ReflAct on three widely used text-based environments: ALFWorld \\cite{alfworld}, ScienceWorld \\cite{scienceworld}, and Jericho \\cite{jericho}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "evaluated_full_set": true,
+     "full_set_quote": "For evaluation, ALFWorld uses binary task success, while ScienceWorld and Jericho provide dense reward signals, enabling evaluation based on both success rate and average reward, calculated as the mean reward across all tasks.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper provides benchmark setup, baselines, and reported results, but the excerpt does not provide runnable code or full implementation details for Jericho evaluation; it is a partial, publishable experimental description rather than a fully runnable harness.",
+     "evaluated_target": "variant",
+     "parent_score": "20.0",
+     "confidence": 0.95
+    },
+    "n_changed": 14
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.15182",
+   "sysk": "reflact"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 1,
+ "legitimacy": "ok",
+ "independent_adopters": 25,
+ "official": false,
+ "board_failed": null
+}

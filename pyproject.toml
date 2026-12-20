@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beyond-coding-compare"
+version = "0.1.0"
+description = "Compare a coding agent with a purpose-built agent on the same benchmark instances: code of the paper \"Generalization Beyond Coding\"."
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "DATA_LICENSE"]
+dependencies = [
+    "numpy>=1.21",
+    "PyYAML>=5.4",
+    "jsonschema>=4.0",
+    "litellm",
+    "openai>=1.0",
+]
+
+[project.optional-dependencies]
+# The benchmark monitor (monitor/audit).
+audit = [
+    "litellm",
+    "pypdf",
+    "openpyxl",
+]
+# The offline tests (tests/run_offline.sh also runs with the standard library alone).
+test = [
+    "pytest",
+]
+
+# The repository is used from a checkout (`pip install -e .`): the benchmark folders, the agent
+# recipes and the scripts that are started by path are found relative to the `compare` package.
+[tool.setuptools.packages.find]
+include = ["compare*", "explain*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "monitor/web/tests"]
+python_files = ["test_*.py"]

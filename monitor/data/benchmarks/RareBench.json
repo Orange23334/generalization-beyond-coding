@@ -1,0 +1,3020 @@
+{
+ "name": "RareBench",
+ "short": "RareBench",
+ "tier": "D1",
+ "tier_reason": "7 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+ "run_value": {
+  "tier": "D1",
+  "reason": "7 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": 4,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "Medical / clinical diagnosis (rare disease differential diagnosis)",
+ "year": 2024,
+ "sota_claim": "57.18% average Recall@1 (HPO-wise, across 8 datasets incl. RareBench splits); RareBench-MME split 78% Recall@1 / 85% Recall@3; 69.1% Recall@1 in multimodal HPO+gene setting. Second-best method (Claude-3.7-Sonnet-thinking) only 33.39%.",
+ "openness": "open-source",
+ "primary_metric": "f1",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "f1": {
+   "names": [
+    "F1-score"
+   ],
+   "quote": "Task 1 is evaluated using precision, recall, and \\textbf{F1-score}.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "precision": {
+   "names": [
+    "precision"
+   ],
+   "quote": "Task 1 is evaluated using precision, recall, and \\textbf{F1-score}.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "recall": {
+   "names": [
+    "recall",
+    "top-k recall (hit@k, where k=1, 3, 10)",
+    "Recall@1, Recall@3, Recall@5, and Recall@10",
+    "Recall@1"
+   ],
+   "quote": "Task 1 is evaluated using precision, recall, and \\textbf{F1-score}.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "median rank mr": {
+   "names": [
+    "median rank (MR)"
+   ],
+   "quote": "Task 3 employs two key metrics: \\textbf{top-k recall (hit@k, where k=1, 3, 10)} and \\textbf{median rank (MR)}.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": true
+  },
+  "hit k and mrr": {
+   "names": [
+    "Hit@k and MRR"
+   ],
+   "quote": "A combined reporting label for ranking metrics, including hit rate at k and mean reciprocal rank; higher is better for both.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "hit 1": {
+   "names": [
+    "Hit@1"
+   ],
+   "quote": "The fraction of cases where the correct item appears in the top 1 ranked result; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 74,
+ "papers": 10,
+ "rowcount": 14,
+ "when": "2024-02",
+ "ver": "e12",
+ "arxiv": "2402.06341",
+ "rows": [
+  {
+   "m": "MATTRL",
+   "s": "0.39",
+   "n": 39.0,
+   "sd": "39.0",
+   "conv": true,
+   "mk": "hit k and mrr",
+   "mkname": "Hit@k and MRR",
+   "metric": "Hit@k and MRR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Hit@k and MRR",
+    "why": "this row reports Hit@k and MRR; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (minimal) zhiyuanhubj/MATTRL",
+   "url": "zhiyuanhubj/MATTRL",
+   "cov": "minimal",
+   "pushed": "2026-01-15T17:05:03Z",
+   "archived": false,
+   "stars": 11,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The surrounding table is explicitly for the medicine benchmark in RareBench, and the MATTRL row lists Hit@1=0.39 with Hit@3/5/10 and MRR also shown. The claimed score 0.39 matches MATTRL's Hit@1 in this table.",
+   "bq": null,
+   "sq": "MATTRL  & \\textbf{0.39} & \\textbf{0.51} & \\textbf{0.61} & \\textbf{0.75} & \\textbf{0.51}",
+   "ev": [
+    {
+     "quote": "In \\textbf{Medicine} setting, RareBench~\\cite{chen2024rarebench} evaluates LLMs as rare-disease specialists across four tasks. We focus on Task 4 (differential diagnosis among universal rare diseases) with 2,185 cases covering 421 diseases, and cast the task as a multi-agent consultation: an attending agent orchestrates domain specialists to independently propose and justify differential diagnoses from the patient record, critique peers’ evidence, and iteratively refine toward a consensus shortlist.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{Experimental Results on Baselines and MATTRL for medicine benchmark}",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "MATTRL  & \\textbf{0.39} & \\textbf{0.51} & \\textbf{0.61} & \\textbf{0.75} & \\textbf{0.51}\\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Collaborative Multi-Agent Test-Time Reinforcement Learning for Reasoning",
+   "arxiv": "2601.09667",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We focus on Task 4 (differential diagnosis among universal rare diseases) with 2,185 cases covering 421 diseases",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Experimental Results on Baselines and MATTRL for medicine benchmark",
+    "row_group": null,
+    "row_label": "MATTRL",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "MATTRL"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.39"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.51"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.61"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.75"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.51"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": null,
+     "value": "0.39",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.51",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.61",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.75",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.51",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "Column 1 is the only metric column shown for MATTRL and corresponds to the benchmark score (hit@1), while the remaining numeric columns are other reported results rather than paper-defined composite metrics.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Across challenging benchmarks in medicine, math, and education, MATTRL improves accuracy by an average of 3.67\\% over a multi-agent baseline, and by 8.67\\% over comparable single-agent baselines.",
+    "claims_to_beat": "a multi-agent baseline, and comparable single-agent baselines",
+    "on_what": "accuracy across challenging benchmarks in medicine, math, and education",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Hit@k",
+     "score": "0.75"
+    },
+    {
+     "metric": "MRR",
+     "score": "0.51"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-5",
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.09667",
+   "sysk": "mattrl"
+  },
+  {
+   "m": "RareBench",
+   "s": "62.7",
+   "n": 62.7,
+   "sd": "62.7",
+   "conv": false,
+   "mk": "hit 1",
+   "mkname": "hit@1",
+   "metric": "hit@1",
+   "sub": "prompting",
+   "sub_why": "paper says it uses a fundamental zero-shot prompt",
+   "mnote": {
+    "kind": "other",
+    "label": "hit@1",
+    "why": "this row reports hit@1; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) chenxz1111/RareBench",
+   "url": "chenxz1111/RareBench",
+   "cov": "full",
+   "pushed": "2025-11-28T12:37:53Z",
+   "archived": false,
+   "stars": 41,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row matches the table row for \"dynamic 3-shot (ours)\" on the 6-LLM RareBench evaluation, and 62.7 is the hit@1 value under Gemini Pro. The extracted \"method: RareBench\" is not a real method name; it is the benchmark name, but the number itself is correctly attributed to the dynamic 3-shot method on this benchmark.",
+   "bq": "Comparison of various prompts' performance across 6 LLMs on 75 high-quality patient cases from PUMCH.",
+   "sq": "dynamic 3-shot (ours) & \\textbf{62.7} & \\textbf{74.7} & \\textbf{82.7} & \\textbf{1.0} & \\textbf{62.7} & \\textbf{70.7} & \\textbf{76.0} & \\textbf{1.0} & \\textbf{72.0} & \\textbf{77.3} & \\textbf{84.0} & \\textbf{1.0} & \\textbf{38.7} & \\textbf{52.0} & \\textbf{64.0} & \\textbf{3.0} & \\textbf{66.7} & \\underline{73.3} & \\underline{80.0} & \\textbf{1.0} & \\textbf{34.7} & \\underline{41.3} & \\underline{48.0} & >10 \\",
+   "ev": [],
+   "paper": "RareBench: Can LLMs Serve as Rare Diseases Specialists?",
+   "arxiv": "2402.06341",
+   "raw": "dynamic 3-shot (ours)",
+   "renamed": "title",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of various prompts' performance across 6 LLMs on 75 high-quality patient cases from PUMCH.",
+    "row_group": "Mistral-7B & 4c|Llama2-7B & 4cChatGLM3-6B",
+    "row_label": "dynamic 3-shot (ours)",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "dynamic 3-shot (ours)"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "62.7"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "74.7"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "82.7"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "62.7"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "70.7"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "76.0"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "72.0"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "77.3"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "84.0"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "38.7"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "52.0"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "64.0"
+     },
+     {
+      "index": 16,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3.0"
+     },
+     {
+      "index": 17,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "66.7"
+     },
+     {
+      "index": 18,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "73.3"
+     },
+     {
+      "index": 19,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "80.0"
+     },
+     {
+      "index": 20,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0"
+     },
+     {
+      "index": 21,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "34.7"
+     },
+     {
+      "index": 22,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "41.3"
+     },
+     {
+      "index": 23,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "48.0"
+     },
+     {
+      "index": 24,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ">10 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Mistral-7B & 4c|Llama2-7B & 4cChatGLM3-6B",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "6 LLMs (Gemini Pro, GLM4, GLM3-Turbo, Mistral-7B, Llama2-7B, ChatGLM3-6B)",
+   "year": null,
+   "when": "2024-02",
+   "release": null,
+   "maker": null,
+   "pk": "2402.06341",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "Doubao",
+   "s": "46.79",
+   "n": 46.79,
+   "sd": "46.79",
+   "conv": false,
+   "mk": "unspecified",
+   "mkname": null,
+   "metric": null,
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "unknown",
+    "label": "metric not recorded",
+    "why": "no metric was recorded for this row, so it cannot be placed on or off f1 -- it is shown apart from the ranked rows"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "LauZzL/doubao-downloader",
+   "cov": "unrelated",
+   "pushed": "2026-07-11T01:44:45Z",
+   "archived": false,
+   "stars": 1380,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted row is for the RareBench benchmark, and the 46.79 value is the bolded score in the Doubao column for that row.",
+   "bq": " & RareBench\\citep{Chen2024RareBench} & \\underline{42.19} & 41.00 & 36.01 & \\textbf{46.79} \\\\",
+   "sq": " & RareBench\\citep{Chen2024RareBench} & \\underline{42.19} & 41.00 & 36.01 & \\textbf{46.79} \\\\",
+   "ev": [],
+   "paper": "MedXIAOHE: A Comprehensive Recipe for Building Medical MLLMs",
+   "arxiv": "2602.12705",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "医学模型评测性能对比表。粗体数字表示最佳性能。",
+    "row_group": "Diagnosis",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Capability",
+      "header": "Capability",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Benchmark",
+      "header": "Benchmark",
+      "direction": null,
+      "value": "RareBench"
+     },
+     {
+      "index": 2,
+      "group": "GPT-5.2 Thinking",
+      "header": "GPT-5.2 Thinking",
+      "direction": null,
+      "value": "42.19"
+     },
+     {
+      "index": 3,
+      "group": "Gemini3.0 Pro",
+      "header": "Gemini3.0 Pro",
+      "direction": null,
+      "value": "41.00"
+     },
+     {
+      "index": 4,
+      "group": "Gemini2.5 Pro",
+      "header": "Gemini2.5 Pro",
+      "direction": null,
+      "value": "36.01"
+     },
+     {
+      "index": 5,
+      "group": "MedXIAOHE",
+      "header": "MedXIAOHE",
+      "direction": null,
+      "value": "46.79"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Diagnosis",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "GPT-5.2 Thinking",
+     "value": "42.19",
+     "group": "GPT-5.2 Thinking",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Gemini3.0 Pro",
+     "value": "41.00",
+     "group": "Gemini3.0 Pro",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Gemini2.5 Pro",
+     "value": "36.01",
+     "group": "Gemini2.5 Pro",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MedXIAOHE",
+     "value": "46.79",
+     "group": "MedXIAOHE",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No header in this row is an explicit RareBench hit@1 (the table only shows the benchmark name and model scores), so none reports the benchmark’s own metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "\\doubao{} achieves state-of-the-art performance across diverse medical benchmarks and surpasses leading closed-source multimodal systems on multiple capabilities.",
+    "claims_to_beat": "leading closed-source multimodal systems",
+    "on_what": "diverse medical benchmarks / multiple capabilities",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "GPT-5.2 Thinking",
+     "score": "42.19"
+    },
+    {
+     "metric": "Gemini3.0 Pro",
+     "score": "41.00"
+    },
+    {
+     "metric": "Gemini2.5 Pro",
+     "score": "36.01"
+    },
+    {
+     "metric": "MedXIAOHE",
+     "score": "46.79"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.12705",
+   "sysk": "doubao"
+  },
+  {
+   "m": "Reranker / reranking correction",
+   "s": "85.6",
+   "n": 85.6,
+   "sd": "85.6",
+   "conv": false,
+   "mk": "hit 1",
+   "mkname": "hit@1",
+   "metric": "Hit@1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Hit@1",
+    "why": "this row reports Hit@1; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 0,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the RareBench row for REPAIR (Ours) under Qwen-0.8B text, with Hit@1 = 85.6±4.2. The claimed 'Reranker / reranking correction' is a descriptive fragment for the method, but REPAIR is a real named system.",
+   "bq": "For RareBench,\\footnote{\\url{https://github.com/chenxz1111/RareBench}} the same GMDB-trained checkpoint is evaluated in a text-only setting: HPO phenotype terms are formatted as a clinical prompt with a blank 224$\\times$224 image placeholder, bypassing the visual modality entirely.",
+   "sq": "& & \\cellcolor{red!10} REPAIR (Ours)\n   & \\cellcolor{red!10} $\\mathbf{85.6}${\\tiny$\\pm 4.2$}",
+   "ev": [],
+   "paper": "Beyond Logit Adjustment: A Residual Decomposition Framework for Long-Tailed Rera",
+   "arxiv": "2604.01506",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For RareBench, the GMDB-trained Qwen3.5-0.8B checkpoint is applied out-of-distribution to text-only clinical phenotype descriptions: HPO terms are formatted as a clinical prompt with a blank image placeholder, and the model outputs 508-dim logits over the GMDB disease label space.\nOf 1{,}122 RareBench cases, 195 map to 67 GMDB diseases; the remaining cases involve diseases outside the GMDB label set.",
+   "fsq_bad": null,
+   "cpq": "For RareBench,\\footnote{\\url{https://github.com/chenxz1111/RareBench}} the same GMDB-trained checkpoint is evaluated in a text-only setting: HPO phenotype terms are formatted as a clinical prompt with a blank 224$\\times$224 image placeholder, bypassing the visual modality entirely.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Reranking results on three visual recognition and two rare-disease diagnosis benchmarks (shortlist size k=10). All metrics are conditioned on the true label appearing in the shortlist; arrows indicate higher is better. Rare and Frequent denote the bottom 80\\% and top 20\\% of classes by trainin",
+    "row_group": "[l]RareBench [-1pt](Qwen-0.8B, text)",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)4-6 (lr)7-8 Task",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "Dataset",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "",
+      "header": "Method",
+      "direction": null,
+      "value": "REPAIR (Ours)"
+     },
+     {
+      "index": 3,
+      "group": "Overall",
+      "header": "Hit@1",
+      "direction": "higher_is_better",
+      "value": "85.6 4.2"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "[l]RareBench [-1pt](Qwen-0.8B, text)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3.5-0.8B",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.01506",
+   "sysk": "rerankerrerankingcorrection"
+  },
+  {
+   "m": "Mixed-Vendor MAC",
+   "s": "39.31% Recall@1 on Combined RareBench",
+   "n": 39.31,
+   "sd": "39.3",
+   "conv": true,
+   "mk": "recall 1 recall 3 reca",
+   "mkname": "Recall@1, Recall@3, Recall@5, and Recall@10",
+   "metric": "Recall@1, Recall@3, Recall@5, and Recall@10",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Recall@1, Recall@3, Re",
+    "why": "this row reports Recall@1, Recall@3, Recall@5, and Recall@10; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "multi_agent",
+   "ag": 4,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (full) rajpurkarlab/mixed-vendor-mac",
+   "url": "rajpurkarlab/mixed-vendor-mac",
+   "cov": "full",
+   "pushed": "2026-03-14T19:22:50Z",
+   "archived": false,
+   "stars": 1,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row matches the claimed method and contains four recall metrics; 39.31 is the first entry, Recall@1, for Mixed-Vendor MAC on the RareBench Combined column.",
+   "bq": "Using three doctor agents instantiated with o4-mini, Gemini-2.5-Pro, and Claude-4.5-Sonnet, we evaluate performance on RareBench and DiagnosisArena.",
+   "sq": "Mixed-Vendor MAC & \\textbf{39.31} & \\textbf{49.82} & \\textbf{55.05} & \\textbf{61.35} \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Performance on \\textbf{Combined RareBench}. Note: OpenAI refers to o4-mini, Gemini refers to Gemini-2.5-Pro, and Claude refers to Claude-4.5-Sonnet.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{Mixed-Vendor MAC} & \\textbf{39.31} & \\textbf{49.82} & \\textbf{55.05} & \\textbf{61.35} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Do Mixed-Vendor Multi-Agent LLMs Improve Clinical Diagnosis?",
+   "arxiv": "2603.04421",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We utilize \\textbf{MME} (40 cases across 17 diseases), \\textbf{HMS} (88 cases covering 39 diseases), and \\textbf{LIRICAL} (370 cases spanning 252 diseases).\n% These three subsets were selected to provide a representative cross-section of case complexity while remaining computationally tractable for iterative multi-agent experiments. \n% We exclude the RAMEDIS (624 cases) due to its substantially larger size, and PUMCH (1,650 cases) as it is not publicly available.",
+   "fsq_bad": null,
+   "cpq": " \\paragraph{Evaluation Protocols} Our primary evaluation uses o4-mini as an LLM judge, scoring free-text differential diagnoses against reference labels. To reduce potential self-preference bias, we also implement a vendor-neutral, retrieval-based judge: BioLORD (FRemyCompany/BioLORD-2023) \\citep{remy2024biolord}. In this secondary evaluation, we embed the predicted diagnoses and match them to the closest standardized code before comparing with the gold code.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance on MME subset (n=40). Model versions consistent with Table . ! tabularlrrrr Setup & R@1 & R@3 & R@5 & R@",
+    "row_group": null,
+    "row_label": "Mixed-Vendor MAC",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Setup",
+      "header": "Setup",
+      "direction": null,
+      "value": "Mixed-Vendor MAC"
+     },
+     {
+      "index": 1,
+      "group": "R@1",
+      "header": "R@1",
+      "direction": null,
+      "value": "39.31"
+     },
+     {
+      "index": 2,
+      "group": "R@3",
+      "header": "R@3",
+      "direction": null,
+      "value": "49.82"
+     },
+     {
+      "index": 3,
+      "group": "R@5",
+      "header": "R@5",
+      "direction": null,
+      "value": "55.05"
+     },
+     {
+      "index": 4,
+      "group": "R@10",
+      "header": "R@10",
+      "direction": null,
+      "value": "61.35"
+     }
+    ]
+   },
+   "col": "R@1",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "R@1",
+     "value": "39.31",
+     "group": "R@1",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R@3",
+     "value": "49.82",
+     "group": "R@3",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R@5",
+     "value": "55.05",
+     "group": "R@5",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R@10",
+     "value": "61.35",
+     "group": "R@10",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark metric hit@1 corresponds to the table header R@1 (top-1 recall).",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Our results demonstrate that \\textbf{mixed-vendor configurations deliver superior overall performance compared to their single-vendor counterparts}, achieving state-of-the-art recall and accuracy across both benchmarks.",
+    "claims_to_beat": "their single-vendor counterparts",
+    "on_what": "overall performance across both benchmarks, specifically recall and accuracy",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "R@1",
+     "score": "39.31"
+    },
+    {
+     "metric": "R@3",
+     "score": "49.82"
+    },
+    {
+     "metric": "R@5",
+     "score": "55.05"
+    },
+    {
+     "metric": "R@10",
+     "score": "61.35"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "o4-mini, Gemini-2.5-Pro, and Claude-4.5-Sonnet",
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.04421",
+   "sysk": "mixedvendormac"
+  },
+  {
+   "m": "QuarkMed",
+   "s": "57.98%",
+   "n": 57.98,
+   "sd": "58.0",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) Quark-Medical/QuarkMed",
+   "url": "Quark-Medical/QuarkMed",
+   "cov": "partial",
+   "pushed": "2025-09-16T05:08:55Z",
+   "archived": false,
+   "stars": 11,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is in the RareBench section, and the value 57.98% appears in the QuarkMed column of that row. It is an accuracy score on RareBench.",
+   "bq": "\\item \\textbf{RareBench} is used to systematically evaluate the capabilities of large language models across four key dimensions within the rare disease domain. We used only the differential diagnosis section.",
+   "sq": "RareBench       & 55.86\\% & 55.97\\% & 57.56\\% & 50.25\\% & \\textbf{57.98\\%} & 49.24\\% & 55.06\\% & 50.51\\% & \\textbf{56.46\\%} & 52.90\\% \\\\",
+   "ev": [
+    {
+     "quote": "\\item \\textbf{RareBench} is used to systematically evaluate the capabilities of large language models across four key dimensions within the rare disease domain. We used only the differential diagnosis section.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "    RareBench       & 55.86\\% & 55.97\\% & 57.56\\% & 50.25\\% & \\textbf{57.98\\%} & 49.24\\% & 55.06\\% & 50.51\\% & \\textbf{56.46\\%} & 52.90\\% \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "QuarkMed Medical Foundation Model Technical Report",
+   "arxiv": "2508.11894",
+   "raw": null,
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For datasets with an excessively large number of test samples, such as RareBench \\cite{10.1145/3637528.3671576}, we performed uniform sampling, using a maximum of 1,000 samples per test set.",
+   "fsq_bad": null,
+   "cpq": "For datasets with an excessively large number of test samples, such as RareBench \\cite{10.1145/3637528.3671576}, we performed uniform sampling, using a maximum of 1,000 samples per test set.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance on Open Benchmarks. % % ! %",
+    "row_group": null,
+    "row_label": "RareBench",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% Dataset",
+      "header": "% Dataset",
+      "direction": null,
+      "value": "RareBench"
+     },
+     {
+      "index": 1,
+      "group": "Gemini-2.5-pro-0617",
+      "header": "Gemini-2.5-pro-0617",
+      "direction": null,
+      "value": "55.86\\%"
+     },
+     {
+      "index": 2,
+      "group": "o3-mini",
+      "header": "o3-mini",
+      "direction": null,
+      "value": "55.97\\%"
+     },
+     {
+      "index": 3,
+      "group": "gpt-4o-2024-08-06",
+      "header": "gpt-4o-2024-08-06",
+      "direction": null,
+      "value": "57.56\\%"
+     },
+     {
+      "index": 4,
+      "group": "DeepSeek-R1-0528",
+      "header": "DeepSeek-R1-0528",
+      "direction": null,
+      "value": "50.25\\%"
+     },
+     {
+      "index": 5,
+      "group": "Kimi-k2",
+      "header": "Kimi-k2",
+      "direction": null,
+      "value": "57.98\\%"
+     },
+     {
+      "index": 6,
+      "group": "Qwen3-235B-A22B-Instruct-2507",
+      "header": "Qwen3-235B-A22B-Instruct-2507",
+      "direction": null,
+      "value": "49.24\\%"
+     },
+     {
+      "index": 7,
+      "group": "Qwen3-235B-A22B",
+      "header": "Qwen3-235B-A22B",
+      "direction": null,
+      "value": "55.06\\%"
+     },
+     {
+      "index": 8,
+      "group": "Qwen3-32B",
+      "header": "Qwen3-32B",
+      "direction": null,
+      "value": "50.51\\%"
+     },
+     {
+      "index": 9,
+      "group": "Baichuan-M1-14B",
+      "header": "Baichuan-M1-14B",
+      "direction": null,
+      "value": "56.46\\%"
+     },
+     {
+      "index": 10,
+      "group": "QuarkMed (Ours)",
+      "header": "QuarkMed (Ours)",
+      "direction": null,
+      "value": "52.90\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Gemini-2.5-pro-0617",
+     "score": "55.86"
+    },
+    {
+     "metric": "o3-mini",
+     "score": "55.97"
+    },
+    {
+     "metric": "gpt-4o-2024-08-06",
+     "score": "57.56"
+    },
+    {
+     "metric": "DeepSeek-R1-0528",
+     "score": "50.25"
+    },
+    {
+     "metric": "Kimi-k2",
+     "score": "57.98"
+    },
+    {
+     "metric": "Qwen3-235B-A22B-Instruct-2507",
+     "score": "49.24"
+    },
+    {
+     "metric": "Qwen3-235B-A22B",
+     "score": "55.06"
+    },
+    {
+     "metric": "Qwen3-32B",
+     "score": "50.51"
+    },
+    {
+     "metric": "Baichuan-M1-14B",
+     "score": "56.46"
+    },
+    {
+     "metric": "QuarkMed (Ours)",
+     "score": "52.90"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.11894",
+   "sysk": "quarkmed"
+  },
+  {
+   "m": "Deep-DxSearch",
+   "s": "52.5% top-1 accuracy",
+   "n": 52.5,
+   "sd": "52.5",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "top-1 accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "top-1 accuracy",
+    "why": "this row reports top-1 accuracy; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (full) MAGIC-AI4Med/Deep-DxSearch",
+   "url": "MAGIC-AI4Med/Deep-DxSearch",
+   "cov": "full",
+   "pushed": "2026-02-27T03:56:29Z",
+   "archived": false,
+   "stars": 103,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote explicitly says that “ModelName” (Deep-DxSearch in the prompt) attained 52.5% top-1 accuracy for rare diseases under the MedGemma-27B backbone, matching the claimed row. The surrounding context confirms this is the in-distribution rare-disease result.",
+   "bq": null,
+   "sq": "For rare diseases—a critical stress test for diagnostic AI—\\ModelName{} attained 52.5\\% top-1 accuracy, widening the gap against DeepSeek-R1 (34.0\\%) and GPT-4o (29.4\\%).",
+   "ev": [],
+   "paper": "End-to-End Agentic RAG System Training for Traceable Diagnostic Reasoning",
+   "arxiv": "2508.15746",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "MedGemma-27B",
+   "year": 2025,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.15746",
+   "sysk": "deepdxsearch"
+  },
+  {
+   "m": "RareDxR1-D-14B",
+   "s": "37.00",
+   "n": 37.0,
+   "sd": "37.0",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Zero-shot accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Zero-shot accuracy",
+    "why": "this row reports Zero-shot accuracy; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2026-04-06T03:59:36Z",
+   "archived": false,
+   "stars": 0,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quoted row appears in the table of zero-shot accuracy on RareBench-Public, and the method RareDxR1-D-14B is listed with score 37.00 under that benchmark. The surrounding text confirms this is the RareBench/RareBench-Public generalization table, not a different metric or dataset.",
+   "bq": "Finally, we test generalization on common diseases  on \\textbf{DiagnosisArena}\\cite{zhu2025diagnosisarena} and diagnosis from structured phenotype inputs on \\textbf{RareBench-Public}~\\cite{chen2024rarebench}.",
+   "sq": "\\textbf{RareDxR1-D-14B (Ours)} & \\textbf{37.00} & \\textbf{35.73} \\\\",
+   "ev": [],
+   "paper": "RareDxR1: Autonomous Medical Reasoning for Rare Disease Diagnosis Beyond Human A",
+   "arxiv": "2607.00147",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Zero-shot accuracy of RareDxR1 on auxiliary tasks, demonstrating strong generalization across different data modalities (notes vs. phenotypes) and disease domains",
+    "row_group": "Comparable-sized LLMs (Open-domain)",
+    "row_label": "RareDxR1-D-14B (Ours)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)2-2 (lr)3-3",
+      "direction": null,
+      "value": "RareDxR1-D-14B (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "RareBench-Public",
+      "header": "Phenotypes, Rare",
+      "direction": null,
+      "value": "37.00"
+     },
+     {
+      "index": 2,
+      "group": "DiagnosisArena",
+      "header": "Notes, Common",
+      "direction": null,
+      "value": "35.73"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Comparable-sized LLMs (Open-domain)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Phenotypes, Rare",
+     "score": "37.00"
+    },
+    {
+     "metric": "Notes, Common",
+     "score": "35.73"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "DeepSeek-Distill-14B",
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.00147",
+   "sysk": "raredxr1d14b"
+  },
+  {
+   "m": "PRISM",
+   "s": "22.0%",
+   "n": 22.0,
+   "sd": "22.0",
+   "conv": false,
+   "mk": "recall 1 recall 3 reca",
+   "mkname": "Recall@1, Recall@3, Recall@5, and Recall@10",
+   "metric": "Recall@1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Recall@1",
+    "why": "this row reports Recall@1; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "prisma/prisma",
+   "cov": "unrelated",
+   "pushed": "2026-07-22T19:24:47Z",
+   "archived": false,
+   "stars": 47372,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted table row explicitly shows PRISM (Expert) on RareBench with Recall@1 = 22.0%. The method name refers to a real system (PRISM), not a fragment.",
+   "bq": "We move from the expansive exploration of \\textit{NoveltyBench} to the RAMEDIS subset of RareBench \\citep{chen2024rarebench}.",
+   "sq": "\\rowcolor[rgb]{ .867, .922, .969} \\textbf{PRISM (Expert)} & \\textbf{Graph + Expert Intent} & \\textbf{22.0\\%} & \\textbf{52.0\\%} & \\textbf{2.92}",
+   "ev": [
+    {
+     "quote": "Moreover, on RareBench~\\cite{chen2024rarebench}, we show that this divergence is not unconstrained gibberish but meaningful exploration; by enforcing graph-mediated reasoning, PRISM succeeds in identifying long-tail diagnostic paths that base LLM misses.",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "We move from the expansive exploration of \\textit{NoveltyBench} to the RAMEDIS subset of RareBench \\citep{chen2024rarebench}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Shared Nature, Unique Nurture: PRISM for Pluralistic Reasoning via In-context St",
+   "arxiv": "2602.21317",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We move from the expansive exploration of \\textit{NoveltyBench} to the RAMEDIS subset of RareBench \\citep{chen2024rarebench}.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Diagnostic performance on RareBench (RAMEDIS). While Flat RAG degrades performance due to noise, introducing the PRISM graph structure (Syntactic) improves recall. Furthermore, equipping PRISM with Expert Intent (Semantic Seeds) strengthens the Epistemic Evolution framework, significantly e",
+    "row_group": null,
+    "row_label": "PRISM (Expert)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Strategy",
+      "header": "Strategy",
+      "direction": null,
+      "value": "PRISM (Expert)"
+     },
+     {
+      "index": 1,
+      "group": "Mechanism",
+      "header": "Mechanism",
+      "direction": null,
+      "value": "Graph + Expert Intent"
+     },
+     {
+      "index": 2,
+      "group": "Recall@1 ()",
+      "header": "Recall@1 ()",
+      "direction": "higher_is_better",
+      "value": "22.0\\%"
+     },
+     {
+      "index": 3,
+      "group": "Recall@10 ()",
+      "header": "Recall@10 ()",
+      "direction": "higher_is_better",
+      "value": "52.0\\%"
+     },
+     {
+      "index": 4,
+      "group": "Mean Rank ()",
+      "header": "Mean Rank ()",
+      "direction": "lower_is_better",
+      "value": "2.92"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "On three creativity benchmarks, PRISM achieves state-of-the-art novelty and significantly expands distributional diversity.",
+    "claims_to_beat": "state-of-the-art",
+    "on_what": "novelty and distributional diversity on three creativity benchmarks",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Recall@1 ()",
+     "score": "22.0"
+    },
+    {
+     "metric": "Recall@10 ()",
+     "score": "52.0"
+    },
+    {
+     "metric": "Mean Rank ()",
+     "score": "2.92"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.21317",
+   "sysk": "prism"
+  },
+  {
+   "m": "gpt-4o",
+   "s": "62.80",
+   "n": 62.8,
+   "sd": "62.80",
+   "conv": false,
+   "mk": "unspecified",
+   "mkname": null,
+   "metric": null,
+   "sub": "frontier",
+   "sub_why": "Plain model name; paper says similar to Llama, not built",
+   "mnote": {
+    "kind": "unknown",
+    "label": "metric not recorded",
+    "why": "no metric was recorded for this row, so it cannot be placed on or off f1 -- it is shown apart from the ranked rows"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is a table row for RareBench, and the last column is GPT-4o. The surrounding header shows the last column is indeed gpt-4o, so 62.80 belongs to this method on this benchmark.",
+   "bq": "\\item RareBench covers patient electronic health records (EHRs), symptoms, and confirmed diagnosis information, involving numerous rare diseases and some common diseases.",
+   "sq": "\\makecell[l]{RareBench}            & 59.60                        & 52.80 & 60.60 & 65.30 & 62.80 \\\\",
+   "ev": [
+    {
+     "quote": "The medical practice tier focuses on real consultations, including CMBClin \\citep{wang2023cmb}, ClinicalBench \\citep{yan2024clinicalbench}, RareArena \\citep{RareArena}, RareBench \\citep{chen2024rarebench} and NEJMQA.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\makecell[l]{RareBench}            & 59.60                        & 52.80 & 60.60 & 65.30 & 62.80 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Baichuan-M1: Pushing the Medical Capability of Large Language Models",
+   "arxiv": "2502.12671",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For each benchmark, we randomly select at most 1000 samples in our evaluation.",
+   "fsq_bad": null,
+   "cpq": "For each benchmark, we randomly select at most 1000 samples in our evaluation.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Results of Baichuan-M1-14B-Instruct, compared with strong baselines. center",
+    "row_group": null,
+    "row_label": "RareBench",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "RareBench"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "59.60"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "52.80"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "60.60"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "65.30"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "62.80"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": null,
+     "value": "59.60",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "52.80",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "60.60",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "65.30",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "62.80",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "None of the headers are a metric for RareBench itself; the row only shows the benchmark name in column 0 and numeric results without a matching hit@1-labeled column.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "As a result, Baichuan-M1 not only performs strongly across general domains such as mathematics and coding but also excels in specialized medical fields.",
+    "claims_to_beat": "general domains such as mathematics and coding",
+    "on_what": "specialized medical fields",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "gpt-4o",
+   "year": 2025,
+   "when": "2025-02",
+   "release": null,
+   "maker": null,
+   "pk": "2502.12671",
+   "sysk": "gpt4o"
+  },
+  {
+   "m": "zero-shot",
+   "s": "36.0",
+   "n": 36.0,
+   "sd": "36.0",
+   "conv": false,
+   "mk": "hit 1",
+   "mkname": "hit@1",
+   "metric": "hit@1",
+   "sub": "prompting",
+   "sub_why": "paper says it used the most fundamental zero-shot prompt",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table's zero-shot prompt on RareBench/PUMCH high-quality patient cases, and the first hit@1 value is 36.0. However, 'zero-shot' is a prompt setting rather than a named system.",
+   "bq": "zero-shot & 36.0 & 56.0 & 65.3 & 2.0 & 37.3 & 53.3 & 62.7 & 3.0 & 21.3 & 41.3 & 60.0 & 6.0 & 16.0 & 24.0 & 36.0 & >10 & 21.3 & 37.3 & 49.4 & >10 & 9.3 & 16.0 & 22.7 & >10 \\",
+   "sq": "zero-shot & 36.0 & 56.0 & 65.3 & 2.0 & 37.3 & 53.3 & 62.7 & 3.0 & 21.3 & 41.3 & 60.0 & 6.0 & 16.0 & 24.0 & 36.0 & >10 & 21.3 & 37.3 & 49.4 & >10 & 9.3 & 16.0 & 22.7 & >10 \\",
+   "ev": [],
+   "paper": "RareBench: Can LLMs Serve as Rare Diseases Specialists?",
+   "arxiv": "2402.06341",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of various prompts' performance across 6 LLMs on 75 high-quality patient cases from PUMCH.",
+    "row_group": "Mistral-7B & 4c|Llama2-7B & 4cChatGLM3-6B",
+    "row_label": "zero-shot",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "zero-shot"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "36.0"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "56.0"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "65.3"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "2.0"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "37.3"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "53.3"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "62.7"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3.0"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "21.3"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "41.3"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "60.0"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "6.0"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "16.0"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "24.0"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "36.0"
+     },
+     {
+      "index": 16,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ">10"
+     },
+     {
+      "index": 17,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "21.3"
+     },
+     {
+      "index": 18,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "37.3"
+     },
+     {
+      "index": 19,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "49.4"
+     },
+     {
+      "index": 20,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ">10"
+     },
+     {
+      "index": 21,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "9.3"
+     },
+     {
+      "index": 22,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "16.0"
+     },
+     {
+      "index": 23,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "22.7"
+     },
+     {
+      "index": 24,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ">10 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Mistral-7B & 4c|Llama2-7B & 4cChatGLM3-6B",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-02",
+   "release": null,
+   "maker": null,
+   "pk": "2402.06341",
+   "sysk": "zeroshot"
+  },
+  {
+   "m": "random 3-shot",
+   "s": "37.3",
+   "n": 37.3,
+   "sd": "37.3",
+   "conv": false,
+   "mk": "hit 1",
+   "mkname": "hit@1",
+   "metric": "hit@1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is exactly the table row for 'random 3-shot' on the RareBench-related rare disease diagnosis benchmark, with hit@1 = 37.3 in the first model block (Gemini Pro). The method label is a prompt setting, not a real standalone system.",
+   "bq": "random 3-shot & 37.3 & 53.3 & 73.3 & 3.0 & 40.0 & 52.0 & 65.3 & 2.0 & 25.3 & 41.3 & 54.7 & 7.0 & 9.3 & 18.7 & 33.3 & >10 & 16.0 & 25.3 & 38.7 & >10 & 9.3 & 13.3 & 17.3 & >10 \\",
+   "sq": "random 3-shot & 37.3 & 53.3 & 73.3 & 3.0 & 40.0 & 52.0 & 65.3 & 2.0 & 25.3 & 41.3 & 54.7 & 7.0 & 9.3 & 18.7 & 33.3 & >10 & 16.0 & 25.3 & 38.7 & >10 & 9.3 & 13.3 & 17.3 & >10 \\",
+   "ev": [],
+   "paper": "RareBench: Can LLMs Serve as Rare Diseases Specialists?",
+   "arxiv": "2402.06341",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of various prompts' performance across 6 LLMs on 75 high-quality patient cases from PUMCH.",
+    "row_group": "Mistral-7B & 4c|Llama2-7B & 4cChatGLM3-6B",
+    "row_label": "random 3-shot",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "random 3-shot"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "37.3"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "53.3"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "73.3"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3.0"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "40.0"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "52.0"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "65.3"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "2.0"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "25.3"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "41.3"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "54.7"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "7.0"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "9.3"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "18.7"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "33.3"
+     },
+     {
+      "index": 16,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ">10"
+     },
+     {
+      "index": 17,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "16.0"
+     },
+     {
+      "index": 18,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "25.3"
+     },
+     {
+      "index": 19,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "38.7"
+     },
+     {
+      "index": 20,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ">10"
+     },
+     {
+      "index": 21,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "9.3"
+     },
+     {
+      "index": 22,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "13.3"
+     },
+     {
+      "index": 23,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "17.3"
+     },
+     {
+      "index": 24,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ">10 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Mistral-7B & 4c|Llama2-7B & 4cChatGLM3-6B",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-02",
+   "release": null,
+   "maker": null,
+   "pk": "2402.06341",
+   "sysk": "random3shot"
+  },
+  {
+   "m": "MedPrompt (3-shot)",
+   "s": "61.3",
+   "n": 61.3,
+   "sd": "61.3",
+   "conv": false,
+   "mk": "hit 1",
+   "mkname": "hit@1",
+   "metric": "hit@1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "ga4gh/mme-apis",
+   "cov": "unrelated",
+   "pushed": "2026-02-24T14:59:21Z",
+   "archived": false,
+   "stars": 34,
+   "official": "no_repo_of_its_own",
+   "attr": "ok",
+   "anote": "The quote is from the table on rare disease patient cases from PUMCH; the MedPrompt (3-shot) row shows hit@1 = 61.3 under the Llama2-7B block. The claimed score and metric match exactly.",
+   "bq": "MedPrompt (3-shot) & 56.0 & 66.7 & 73.3 & 1.0 & 52.0 & 64.0 & 72.0 & 1.0 & 40.0 & 60.0 & 74.7 & 3.0 & 38.7 & 52.0 & 52.0 & 3.0 & 61.3 & \\textbf{78.7} & \\textbf{81.3} & 1.0 & 30.7 & \\textbf{42.7} & \\textbf{49.3} & >10 \\",
+   "sq": "MedPrompt (3-shot) & 56.0 & 66.7 & 73.3 & 1.0 & 52.0 & 64.0 & 72.0 & 1.0 & 40.0 & 60.0 & 74.7 & 3.0 & 38.7 & 52.0 & 52.0 & 3.0 & 61.3 & \\textbf{78.7} & \\textbf{81.3} & 1.0 & 30.7 & \\textbf{42.7} & \\textbf{49.3} & >10 \\",
+   "ev": [],
+   "paper": "RareBench: Can LLMs Serve as Rare Diseases Specialists?",
+   "arxiv": "2402.06341",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of various prompts' performance across 6 LLMs on 75 high-quality patient cases from PUMCH.",
+    "row_group": "Mistral-7B & 4c|Llama2-7B & 4cChatGLM3-6B",
+    "row_label": "MedPrompt (3-shot)",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "MedPrompt (3-shot)"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "56.0"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "66.7"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "73.3"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "52.0"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "64.0"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "72.0"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "40.0"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "60.0"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "74.7"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3.0"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "38.7"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "52.0"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "52.0"
+     },
+     {
+      "index": 16,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3.0"
+     },
+     {
+      "index": 17,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "61.3"
+     },
+     {
+      "index": 18,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "78.7"
+     },
+     {
+      "index": 19,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "81.3"
+     },
+     {
+      "index": 20,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.0"
+     },
+     {
+      "index": 21,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "30.7"
+     },
+     {
+      "index": 22,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "42.7"
+     },
+     {
+      "index": 23,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "49.3"
+     },
+     {
+      "index": 24,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ">10 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Mistral-7B & 4c|Llama2-7B & 4cChatGLM3-6B",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-02",
+   "release": null,
+   "maker": null,
+   "pk": "2402.06341",
+   "sysk": "medprompt3shot"
+  },
+  {
+   "m": "Auto-CoT (3 clusters)",
+   "s": "40.0",
+   "n": 40.0,
+   "sd": "40.0",
+   "conv": false,
+   "mk": "hit 1",
+   "mkname": "hit@1",
+   "metric": "hit@1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The table row explicitly lists Auto-CoT (3 clusters) with hit@1 = 40.0 under the benchmark table shown in the context. This is a real prompt/method variant, not a fragment.",
+   "bq": "Auto-CoT (3 clusters) & 40.0 & 61.3 & 76.0 & 2.0 & 36.0 & 50.7 & 66.7 & 3.0 & 36.0 & 42.7 & 54.7 & 6.0 & 13.3 & 30.7 & 38.7 & >10 & 20.0 & 30.7 & 40.0 & >10 & 9.3 & 12.0 & 24.0 & >10 \\",
+   "sq": "Auto-CoT (3 clusters) & 40.0 & 61.3 & 76.0 & 2.0 & 36.0 & 50.7 & 66.7 & 3.0 & 36.0 & 42.7 & 54.7 & 6.0 & 13.3 & 30.7 & 38.7 & >10 & 20.0 & 30.7 & 40.0 & >10 & 9.3 & 12.0 & 24.0 & >10 \\",
+   "ev": [],
+   "paper": "RareBench: Can LLMs Serve as Rare Diseases Specialists?",
+   "arxiv": "2402.06341",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of various prompts' performance across 6 LLMs on 75 high-quality patient cases from PUMCH.",
+    "row_group": "Mistral-7B & 4c|Llama2-7B & 4cChatGLM3-6B",
+    "row_label": "Auto-CoT (3 clusters)",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Auto-CoT (3 clusters)"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "40.0"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "61.3"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "76.0"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "2.0"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "36.0"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "50.7"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "66.7"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3.0"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "36.0"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "42.7"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "54.7"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "6.0"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "13.3"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "30.7"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "38.7"
+     },
+     {
+      "index": 16,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ">10"
+     },
+     {
+      "index": 17,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "20.0"
+     },
+     {
+      "index": 18,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "30.7"
+     },
+     {
+      "index": 19,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "40.0"
+     },
+     {
+      "index": 20,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ">10"
+     },
+     {
+      "index": 21,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "9.3"
+     },
+     {
+      "index": 22,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "12.0"
+     },
+     {
+      "index": 23,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "24.0"
+     },
+     {
+      "index": 24,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ">10 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Mistral-7B & 4c|Llama2-7B & 4cChatGLM3-6B",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-02",
+   "release": null,
+   "maker": null,
+   "pk": "2402.06341",
+   "sysk": "autocot3clusters"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "ok",
+ "independent_adopters": 14,
+ "official": false,
+ "board_failed": null
+}

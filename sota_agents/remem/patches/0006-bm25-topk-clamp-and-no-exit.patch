@@ -1,0 +1,36 @@
+Patch against REMem, https://github.com/intuit-ai-research/REMem, commit
+d87840be922c9815a3c97ec24d9c25e4af5c295a (upstream license: Apache-2.0). The context and removed
+lines are upstream code; the added lines are modifications made for the paper's comparison.
+
+diff --git a/src/remem/utils/retrieval_api.py b/src/remem/utils/retrieval_api.py
+index 9d17abe..3dbda2e 100644
+--- a/src/remem/utils/retrieval_api.py
++++ b/src/remem/utils/retrieval_api.py
+@@ -189,12 +189,26 @@ class BM25SparseRetriever(TextRetriever):
+                 if return_scores:
+                     return [], []
+                 return []
++            # bm25s raises when k exceeds the corpus size, and this row's corpus is whatever
++            # temporal facts the sample happens to carry -- some samples hold fewer than
++            # the beam's default k=10. Clamp instead of asking for more than exists; for every
++            # row with >= k facts this is a no-op and the retrieved set is unchanged.
++            k = min(k, len(self.corpus))
++            if k <= 0:
++                if return_scores:
++                    return [], []
++                return []
+             results, scores = self.retriever.retrieve(query_tokens, k=k)
+         except Exception as e:
++            # Upstream called exit(1) here, which raises SystemExit and kills the whole
++            # sequential run mid-sweep with no traceback. Degrade the way the sibling
++            # get_top_k_sentences already does 25 lines below: report and return empty.
+             print("get top-k indices exception", e)
+             print("query:", query)
+             print("#corpus:", len(self.corpus))
+-            exit(1)
++            if return_scores:
++                return [], []
++            return []
+ 
+         # for each result, get the index of the passage
+         indices = []

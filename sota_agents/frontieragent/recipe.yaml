@@ -1,0 +1,77 @@
+id: frontieragent
+name: FrontierAgent
+benchmarks: [frontierscience_research]
+upstream:
+  url: https://github.com/ApodexAI/FrontierAgent
+  commit: 9e533db6f6c34d16037ee5ec964c479d0eb51cde
+  license: Apache-2.0
+python: "3.12"
+lock: requirements.lock
+patches:
+  - 0001-omit-rejected-sampling-params.patch
+  - 0002-egress-through-operator-proxy.patch
+  - 0003-summariser-reasoning-effort-medium.patch
+  - 0004-gateway-responses-profile.patch
+  - 0005-vet-without-resolving-behind-the-egress-proxy.patch
+  - 0006-judge-effort-survives-the-gateway-prefix.patch
+  - 0007-judge-preflight-names-the-benchmarks-own-pin.patch
+  - 0008-reader-must-not-launder-a-denied-host.patch
+patches_included: true
+entry:
+  prepare: prepare.sh
+  run: run.sh
+  score: score.py
+after_run: [remove_host_dir]
+backbone:
+  api: responses
+  env:
+    OPENAI_BASE_URL: OPENAI_BASE_URL
+    OPENAI_API_KEY: OPENAI_API_KEY
+    OPENAI_MODEL: BACKBONE_MODEL
+    SUMMARY_LLM_BASE_URL: OPENAI_BASE_URL
+    SUMMARY_LLM_API_KEY: OPENAI_API_KEY
+    SUMMARY_LLM_MODEL: SMALL_MODEL
+    JUDGE_BASE_URL: OPENAI_BASE_URL
+    JUDGE_API_KEY: OPENAI_API_KEY
+    JUDGE_MODEL: JUDGE_MODEL
+  reasoning_effort: medium
+  small_model_roles:
+    - web-page condenser of the web_fetch tool (chat completions, effort medium)
+services:
+  - kind: search
+    what: Serper web search (google.serper.dev), the agent's published search backend
+    start: hosted service; set SERPER_API_KEY
+  - kind: search
+    what: Jina reader (r.jina.ai), the agent's published page reader behind web_fetch
+    start: hosted service; set JINA_API_KEY (prepare.sh passes it into the sandbox as a file)
+  - kind: docker_image
+    what: python:3.12-slim, the image the sandbox runs the agent in; the agent's Python environment and the per-question tool environment are mounted, not baked
+    start: docker pull python:3.12-slim (once); the sandbox itself is started by compare/metering
+secrets: [OPENAI_API_KEY, SERPER_API_KEY, JINA_API_KEY]
+network:
+  extra_allow: [ALL]
+  deny: []
+sandbox: sidecar
+sandbox_entry: runner
+mounts: {file: mounts.txt}
+instance_selection: one_per_sandbox
+order_dependent: false
+operating_point:
+  - pipeline agent_team (Agent Team mode, the mode of the published 63.3; the benchmark's registered default pipeline is the single-agent one, published at 55.0)
+  - open book (--web); the agent's release marks this benchmark as not closed-book, so its published score is open book
+  - --fs-mode on (the repository's own FrontierScience guide for the coordinator; the runner's default is off, and the agent's paper does not say which was used)
+  - profile values of upstream's benchmark profile (200 coordinator turns, 100 sub-agent turns, team_effort max, web_search_impl original, web_fetch_impl aligned)
+  - one question per sandbox (--limit 1 --no-shuffle --offset <id>, --concurrency 1), the agent's container sandbox backend
+deviations:
+  - The published score uses Apodex 1.1, whose weights are not released; here the released scaffold runs on the shared backbone.
+  - Model calls of the coordinator and the sub-agents use the Responses API instead of chat completions (profile gateway_responses.yaml, patch 0004), because the backbone's endpoint refuses function tools together with reasoning effort on chat completions.
+  - The profile's sampling settings (temperature 1.0, top_p 0.95, top_k 20; reporter temperature 0.0) are not sent; the endpoint serves the backbone at its default sampling only (patch 0001).
+  - Reasoning effort medium is sent on every coordinator, sub-agent and page-condenser call; upstream sends none on the agent calls and "minimal" with service_tier flex on the condenser (patches 0003, 0004).
+  - The page condenser runs on the small model; upstream leaves it unset, which means the primary model, and its documentation recommends a small fast model.
+  - web_fetch and download_file send their requests through the operator's egress proxy by host name and skip the local DNS check there; upstream resolves and connects directly (patches 0002, 0005).
+  - Sandbox backend "container" inside the comparison's network sandbox; upstream's evaluation compose file runs the benchmark under bubblewrap. In container mode the coordinator and all sub-agents share one /workspace.
+  - No separate unprivileged tool user; model-written commands run under the uid of the harness (upstream's image drops to a tool account).
+  - The run image has no LibreOffice, so .doc conversion and LibreOffice-built deliverables are unavailable; upstream's image installs it.
+  - The image reader (READDOC_VISION_*) is unset, as in upstream's default.
+  - The in-run judge is gpt-5 at reasoning effort high on the agent's own prompt, reached under the endpoint's model name (patches 0006, 0007); the paper's score comes from score.py, which applies the benchmark's evaluator to the same answers.
+  - One attempt per question; the agent's runner supports averaging over several runs.

@@ -1,0 +1,2282 @@
+{
+ "name": "CRUD-RAG / CRUD",
+ "short": "CRUD-RAG / CRUD",
+ "tier": "C",
+ "tier_reason": "has an opponent (Meta-Chunking at 0.2963 on bleu rouge l bertscore) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (Meta-Chunking at 0.2963 on bleu rouge l bertscore) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "Meta-Chunking",
+   "score": "0.2963",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "Meta-Chunking",
+   "score": "0.2963",
+   "metric": "bleu rouge l bertscore",
+   "kind": "sas"
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 1,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "our recorded comparator",
+   "why": "a claim that something beats it did not survive checking: Cross-protocol comparison — the most common real error, and it is present here. The two CRUD tables do not share a scale: the identical shared baselines differ by ~0.15 absolute. 'Original' chunking is BLEU-1 0.3515 / ROUGE-L 0.4213 in Meta-Chunking (2410.12788 line 299) but 0.5022 / 0.5654 in MemReader (2510.14252 lin",
+   "version": "sotaholder1"
+  },
+  "eval_n": null,
+  "needs_env": [
+   "a live web environment"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "NLP / RAG / Chinese news-domain long-answer generation and document chunking",
+ "year": 2026,
+ "sota_claim": "0.6152 ROUGE-L",
+ "openness": "open-source",
+ "primary_metric": "ragquesteval",
+ "primary_metric_source": "the defining paper",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "correctness": {
+   "names": [
+    "correctness"
+   ],
+   "quote": "A correctness score measures whether the output is correct according to the benchmark’s criteria; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "ragquesteval": {
+   "names": [
+    "RAGQuestEval"
+   ],
+   "quote": "RAGQuestEval is a benchmark-specific composite for evaluating retrieval-augmented generation quality; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 130,
+ "papers": 6,
+ "rowcount": 12,
+ "when": "2024-01",
+ "ver": "e12",
+ "arxiv": "2401.17043",
+ "rows": [
+  {
+   "m": "Joint",
+   "s": "0.9489",
+   "n": 0.9489,
+   "sd": "0.9489",
+   "conv": false,
+   "mk": "correctness score",
+   "mkname": "correctness score",
+   "metric": "correctness score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "correctness score",
+    "why": "this row reports correctness score; this benchmark is scored on ragquesteval"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — named only `Ours`",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the CRUD column in the table: Joint has correctness score 0.9489 with count 86 on the CRUD dataset. This is exactly the claimed row/metric/backbone context from the surrounding table.",
+   "bq": "To this end, we additionally assess our model on the open-domain CRUD dataset~\\citep{lyu2025crud}, a Chinese-language dataset comprising queries, supporting documents, and reference answers.",
+   "sq": "Joint   & \\textbf{86} & \\textbf{0.9489} & \\textbf{85} …",
+   "ev": [
+    {
+     "quote": "To this end, we additionally assess our model on the open-domain CRUD dataset~\\citep{lyu2025crud}, a Chinese-language dataset comprising queries, supporting documents, and reference answers.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{Evaluation results on the Tencent and CRUD datasets. The best results are in bold.}",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Joint   & \\textbf{59} & \\textbf{0.9158} & \\textbf{43} & \\textbf{20} & 31  & \\textbf{86} & \\textbf{0.9489} & \\textbf{85}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "From Faithfulness to Correctness: Generative Reward Models that Think Critically",
+   "arxiv": "2509.25409",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "Specifically, we utilize 8618 query-answer pairs for training and reserve 100 pairs for testing.",
+   "fsq_bad": null,
+   "cpq": "For correctness, we employ GPT-4.1 ~\\citep{openai2024gpt41} to assess the correctness of each sentence within every answer. Specifically, we calculate the proportion of correct sentences as the answer's score and report the average across all test samples as the final correctness metric.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Evaluation results on the Tencent and CRUD datasets. The best results are in bold.",
+    "row_group": "Metrics",
+    "row_label": "Joint",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Data",
+      "header": "Data",
+      "direction": null,
+      "value": "Joint"
+     },
+     {
+      "index": 1,
+      "group": "Tencent",
+      "header": "Tencent",
+      "direction": null,
+      "value": "86"
+     },
+     {
+      "index": 2,
+      "group": "Tencent",
+      "header": "Tencent",
+      "direction": null,
+      "value": "0.9489"
+     },
+     {
+      "index": 3,
+      "group": "Tencent",
+      "header": "Tencent",
+      "direction": null,
+      "value": "85 …"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Metrics",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Notably, TRM variants achieve better overall performance than ORM and PRM.",
+    "claims_to_beat": "ORM and PRM",
+    "on_what": "overall performance on the reward-model evaluation metrics reported in Table 2, including F1 (overall), F1 (correct), Recall, and NDCG",
+    "why_different_measure": "The paper does not say; it reports a different evaluation for the reward model (correctness/F1/recall/NDCG) rather than the benchmark’s usual BLEU/ROUGE/BERTScore, but it does not explain this as a new capability, proxy, or alternate task.",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-32B-Instruct",
+   "year": 2025,
+   "when": "2025-09",
+   "release": null,
+   "maker": null,
+   "pk": "2509.25409",
+   "sysk": "joint"
+  },
+  {
+   "m": "MemReader",
+   "s": "0.5565",
+   "n": 0.5565,
+   "sd": "0.5565",
+   "conv": false,
+   "mk": "bleu 1 bleu avg rouge ",
+   "mkname": "BLEU-1 / BLEU-AVG / ROUGE-L / METEOR",
+   "metric": "BLEU-1 / BLEU-AVG / ROUGE-L / METEOR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "BLEU-1 / BLEU-AVG / RO",
+    "why": "this row reports BLEU-1 / BLEU-AVG / ROUGE-L / METEOR; this benchmark is scored on ragquesteval"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "memodb-io/memobase",
+   "cov": "minimal",
+   "pushed": "2026-01-11T03:51:40Z",
+   "archived": false,
+   "stars": 2820,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quoted table row is explicitly for MemReader-7B under the CRUD column, and 0.5565 is the BLEU-1 (B-1) score for that row. The surrounding header confirms the metric mapping.",
+   "bq": null,
+   "sq": "MemReader-7B& \\textbf{0.5565} & \\textbf{0.4372} & \\textbf{0.6152} & \\textbf{0.7669} & \\textbf{0.2056} & 0.1123 & \\textbf{0.2500} & \\textbf{0.4229} & \\textbf{0.2000} & 0.0837 & \\textbf{0.2637} &\\textbf{ 0.4043}",
+   "ev": [
+    {
+     "quote": "The experiment primarily select CRUD \\citep{lyu2024crud} in the news domain, OmniEval \\citep{wang2024omnieval} in the financial domain, and MultiFieldQA\\_zh \\citep{bai2023longbench} across multiple domains as the evaluation benchmarks for domain document question answering.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\multirow{2}{*}{\\textbf{Chunking Methods}} & \\multicolumn{4}{c}{\\textbf{CRUD}} & \\multicolumn{4}{c}{\\textbf{OmniEval}}  & \\multicolumn{4}{c}{\\textbf{MultiFieldQA}}  \\\\",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\rowcolor[rgb]{0.94,0.94,0.94} MemReader-7B& \\textbf{0.5565} & \\textbf{0.4372} & \\textbf{0.6152} & \\textbf{0.7669} & \\textbf{0.2056} & 0.1123 & \\textbf{0.2500} & \\textbf{0.4229} & \\textbf{0.2000} & 0.0837 & \\textbf{0.2637} &\\textbf{ 0.4043}\\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "MoM: Mixtures of Scenario-Aware Document Memories for Retrieval-Augmented Genera",
+   "arxiv": "2510.14252",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main experimental results are presented in three domain QA datasets. B-1, B-Avg, ROU., and MET. represent BLEU-1, BLEU-AVG, ROUGE-L, and METEOR, respectively. The best result is in bold, and the second best result is underlined. !%",
+    "row_group": null,
+    "row_label": "MemReader-7B",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Chunking Methods",
+      "header": "2*Chunking Methods",
+      "direction": null,
+      "value": "MemReader-7B"
+     },
+     {
+      "index": 1,
+      "group": "CRUD",
+      "header": "B-1",
+      "direction": null,
+      "value": "0.5565"
+     },
+     {
+      "index": 2,
+      "group": "CRUD",
+      "header": "B-Avg",
+      "direction": null,
+      "value": "0.4372"
+     },
+     {
+      "index": 3,
+      "group": "CRUD",
+      "header": "ROU.",
+      "direction": null,
+      "value": "0.6152"
+     },
+     {
+      "index": 4,
+      "group": "CRUD",
+      "header": "MET.",
+      "direction": null,
+      "value": "0.7669"
+     },
+     {
+      "index": 5,
+      "group": "OmniEval",
+      "header": "B-1",
+      "direction": null,
+      "value": "0.2056"
+     },
+     {
+      "index": 6,
+      "group": "OmniEval",
+      "header": "B-Avg",
+      "direction": null,
+      "value": "0.1123"
+     },
+     {
+      "index": 7,
+      "group": "OmniEval",
+      "header": "ROU.",
+      "direction": null,
+      "value": "0.2500"
+     },
+     {
+      "index": 8,
+      "group": "OmniEval",
+      "header": "MET.",
+      "direction": null,
+      "value": "0.4229"
+     },
+     {
+      "index": 9,
+      "group": "MultiFieldQA",
+      "header": "B-1",
+      "direction": null,
+      "value": "0.2000"
+     },
+     {
+      "index": 10,
+      "group": "MultiFieldQA",
+      "header": "B-Avg",
+      "direction": null,
+      "value": "0.0837"
+     },
+     {
+      "index": 11,
+      "group": "MultiFieldQA",
+      "header": "ROU.",
+      "direction": null,
+      "value": "0.2637"
+     },
+     {
+      "index": 12,
+      "group": "MultiFieldQA",
+      "header": "MET.",
+      "direction": null,
+      "value": "0.4043"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "CRUD & 4cOmniEval & 4cMultiFieldQA",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "B-1",
+     "value": "0.5565",
+     "group": "CRUD",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "B-Avg",
+     "value": "0.4372",
+     "group": "CRUD",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ROU.",
+     "value": "0.6152",
+     "group": "CRUD",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MET.",
+     "value": "0.7669",
+     "group": "CRUD",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "B-1",
+     "value": "0.2056",
+     "group": "OmniEval",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "B-Avg",
+     "value": "0.1123",
+     "group": "OmniEval",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ROU.",
+     "value": "0.2500",
+     "group": "OmniEval",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MET.",
+     "value": "0.4229",
+     "group": "OmniEval",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "B-1",
+     "value": "0.2000",
+     "group": "MultiFieldQA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "B-Avg",
+     "value": "0.0837",
+     "group": "MultiFieldQA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ROU.",
+     "value": "0.2637",
+     "group": "MultiFieldQA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MET.",
+     "value": "0.4043",
+     "group": "MultiFieldQA",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "None of the headers matches CRUD-RAG/CRUD's own metric (BLEU, ROUGE-L, BERTScore, or RAGQuestEval); the table only reports BLEU-1, BLEU-AVG, ROUGE, and METEOR, which are different measures.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "The results indicate that MoM can adaptively process texts with different structures and domains, generate high-quality document memory, and also demonstrate the feasibility of achieving human-centered high-quality text processing through SLMs.",
+    "claims_to_beat": "the results indicate that MoM can adaptively process texts with different structures and domains",
+    "on_what": "generate high-quality document memory",
+    "why_different_measure": "the paper says it is evaluating a different capability—document memory quality / human-centered text processing rather than the benchmark’s usual CRUD-RAG / CRUD score—but it does not explicitly justify using BLEU-1 / BLEU-AVG / ROUGE-L / METEOR instead of the benchmark’s standard measure",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-1.5B / Qwen2.5-3B / Qwen2.5-7B",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.14252",
+   "sysk": "memreader"
+  },
+  {
+   "m": "PG-RAG",
+   "s": "55.73",
+   "n": 55.73,
+   "sd": "55.73",
+   "conv": false,
+   "mk": "bertscore and f1 qe",
+   "mkname": "BERTScore and F1_QE",
+   "metric": "BERTScore and F1_QE",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "BERTScore and F1_QE",
+    "why": "this row reports BERTScore and F1_QE; this benchmark is scored on ragquesteval"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quote clearly starts with the method name PG-RAG followed by a seq",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) IAAR-Shanghai/PGRAG",
+   "url": "IAAR-Shanghai/PGRAG",
+   "cov": "full",
+   "pushed": "2024-07-16T09:57:57Z",
+   "archived": false,
+   "stars": 53,
+   "official": "yes",
+   "attr": "wrong_method",
+   "anote": "The quote clearly starts with the method name PG-RAG followed by a sequence of scores, so 55.73 belongs to PG-RAG, not a different method. However, the extracted claim says backbone GPT-3.5, and the surrounding paper context is for the PG-RAG paper on its own benchmark tables, with multiple metrics listed; the first value 55.73 is likely one metric value in the PG-RAG row, but the requested method/backbone/metric alignment cannot be verified from the snippet alone. Since the quoted row is PG-RAG's row, the method name is a real system.",
+   "bq": "In this experiment, we selected three Question Answering (QA) datasets from the CRUD-RAG benchmark [24] to assess the performance of the RAG system in knowledge-intensive applications.",
+   "sq": "\\begin{tabular}[c]{@{}c@{}}\\textbf{PG-RAG}\\end{tabular}           & \\textbf{55.73} & \\textbf{69.68} & \\textbf{89.78} & \\textbf{79.66} & \\textbf{29.19} & \\textbf{43.08} & \\textbf{88.09} & \\textbf{55.71}    & \\textbf{26.97} & \\textbf{39.19} & \\underline{88.31} & \\textbf{52.83} \\\\bottomrule",
+   "ev": [
+    {
+     "quote": "In this experiment, we selected three Question Answering (QA) datasets from the CRUD-RAG benchmark [24] to assess the performance of the RAG system in knowledge-intensive applications.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\begin{tabular}[c]{@{}c@{}}\\textbf{PG-RAG}\\\\ \\end{tabular}           & \\textbf{55.73} & \\textbf{69.68} & \\textbf{89.78} & \\textbf{79.66} & \\textbf{29.19} & \\textbf{43.08} & \\textbf{88.09} & \\textbf{55.71}    & \\textbf{26.97} & \\textbf{39.19} & \\underline{88.31} & \\textbf{52.83} \\\\\\bottomrule",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Empowering Large Language Models to Set up a Knowledge Retrieval Indexer via Sel",
+   "arxiv": "2405.16933",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "In this experiment, we selected three Question Answering (QA) datasets from the CRUD-RAG benchmark [24]",
+   "fsq_bad": null,
+   "cpq": "we selected three Question Answering (QA) datasets from the CRUD-RAG benchmark [24]",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "BERTScore",
+     "score": "88.31"
+    },
+    {
+     "metric": "F1_QE",
+     "score": "52.83"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-3.5",
+   "year": 2024,
+   "when": "2024-05",
+   "release": null,
+   "maker": null,
+   "pk": "2405.16933",
+   "sysk": "pgrag"
+  },
+  {
+   "m": "Meta-Chunking",
+   "s": "0.2963",
+   "n": 0.2963,
+   "sd": "0.2963",
+   "conv": false,
+   "mk": "bleu rouge l bertscore",
+   "mkname": "BLEU / ROUGE-L / BERTScore / RAGQuestEval",
+   "metric": "BLEU series, ROUGE-L, and BERTScore",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "BLEU series, ROUGE-L, ",
+    "why": "this row reports BLEU series, ROUGE-L, and BERTScore; this benchmark is scored on ragquesteval"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) IAAR-Shanghai/Meta-Chunking",
+   "url": "IAAR-Shanghai/Meta-Chunking",
+   "cov": "mostly",
+   "pushed": "2025-09-25T14:41:04Z",
+   "archived": false,
+   "stars": 277,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The surrounding table is for CRUD benchmark semantic completion, with columns BLEU-1/2/3/4, BLEU-Avg, ROUGE-L, and BERTScore. The quoted row for Meta-Chunking matches exactly, and 0.2963 is the BLEU-Avg score for Meta-Chunking on Qwen2.5-3B in that table.",
+   "bq": null,
+   "sq": "Meta-Chunking & \\textbf{0.3924} & \\textbf{0.3207} & \\textbf{0.2744} & \\textbf{0.2378} & \\textbf{0.2963} & \\textbf{0.4614} & \\textbf{0.8657} \\\\ ",
+   "ev": [
+    {
+     "quote": "The CRUD \\cite{lyu2024crud} is a novel benchmark designed for evaluating RAG systems, employing BLEU series, ROUGE-L, and BERTScore metrics for assessment.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{Effectiveness of Semantic Completion.}\\quad To validate the effectiveness of our proposed meta-chunking framework, experiments are conducted on the CRUD benchmark.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\rowcolor[rgb]{0.85, 0.92, 0.99} Meta-Chunking & \\textbf{0.3924} & \\textbf{0.3207} & \\textbf{0.2744} & \\textbf{0.2378} & \\textbf{0.2963} & \\textbf{0.4614} & \\textbf{0.8657} \\\\ ",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Meta-Chunking: Learning Text Segmentation and Semantic Completion via Logical Pe",
+   "arxiv": "2410.12788",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance of global information compensation mechanism via text chunk rewriting and summary generation based on chunking results. !%",
+    "row_group": null,
+    "row_label": "Meta-Chunking",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Chunking Method",
+      "header": "Chunking Method",
+      "direction": null,
+      "value": "Meta-Chunking"
+     },
+     {
+      "index": 1,
+      "group": "BLEU-1",
+      "header": "BLEU-1",
+      "direction": null,
+      "value": "0.3924"
+     },
+     {
+      "index": 2,
+      "group": "BLEU-2",
+      "header": "BLEU-2",
+      "direction": null,
+      "value": "0.3207"
+     },
+     {
+      "index": 3,
+      "group": "BLEU-3",
+      "header": "BLEU-3",
+      "direction": null,
+      "value": "0.2744"
+     },
+     {
+      "index": 4,
+      "group": "BLEU-4",
+      "header": "BLEU-4",
+      "direction": null,
+      "value": "0.2378"
+     },
+     {
+      "index": 5,
+      "group": "BLEU-Avg",
+      "header": "BLEU-Avg",
+      "direction": null,
+      "value": "0.2963"
+     },
+     {
+      "index": 6,
+      "group": "ROUGE-L",
+      "header": "ROUGE-L",
+      "direction": null,
+      "value": "0.4614"
+     },
+     {
+      "index": 7,
+      "group": "BERTScore",
+      "header": "BERTScore",
+      "direction": null,
+      "value": "0.8657"
+     }
+    ]
+   },
+   "col": "ROUGE-L",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "BLEU-1",
+     "value": "0.3924",
+     "group": "BLEU-1",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "BLEU-2",
+     "value": "0.3207",
+     "group": "BLEU-2",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "BLEU-3",
+     "value": "0.2744",
+     "group": "BLEU-3",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "BLEU-4",
+     "value": "0.2378",
+     "group": "BLEU-4",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "BLEU-Avg",
+     "value": "0.2963",
+     "group": "BLEU-Avg",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ROUGE-L",
+     "value": "0.4614",
+     "group": "ROUGE-L",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "BERTScore",
+     "value": "0.8657",
+     "group": "BERTScore",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s own metric is ROUGE-L, which matches the column header \"ROUGE-L\".",
+   "disagree": {
+    "extracted": "0.2963",
+    "column_value": "0.4614",
+    "column_header": "ROUGE-L"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Extensive experiments demonstrate that Meta-Chunking effectively addresses challenges of the chunking task within the RAG system, providing LLMs with more logically coherent text chunks.",
+    "claims_to_beat": "the challenges of the chunking task within the RAG system",
+    "on_what": "logically coherent text chunks",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "BLEU-1",
+     "score": "0.3924"
+    },
+    {
+     "metric": "BLEU-2",
+     "score": "0.3207"
+    },
+    {
+     "metric": "BLEU-3",
+     "score": "0.2744"
+    },
+    {
+     "metric": "BLEU-4",
+     "score": "0.2378"
+    },
+    {
+     "metric": "BLEU-Avg",
+     "score": "0.2963"
+    },
+    {
+     "metric": "ROUGE-L",
+     "score": "0.4614"
+    },
+    {
+     "metric": "BERTScore",
+     "score": "0.8657"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-3B",
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.12788",
+   "sysk": "metachunking"
+  },
+  {
+   "m": "KG-Retriever",
+   "s": "0.449",
+   "n": 0.449,
+   "sd": "0.449",
+   "conv": false,
+   "mk": "bleu 1 bleu avg rouge ",
+   "mkname": "BLEU-1 / BLEU-AVG / ROUGE-L / METEOR",
+   "metric": "BLEU",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "BLEU",
+    "why": "this row reports BLEU; this benchmark is scored on ragquesteval"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) BAI-LAB/KG-Retriever",
+   "url": "BAI-LAB/KG-Retriever",
+   "cov": "partial",
+   "pushed": "2025-05-26T09:49:53Z",
+   "archived": false,
+   "stars": 10,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row matches KG-Retriever on the CRUD benchmark table. In the CRUD-QA1 column, KG-Retriever has BLEU = 0.449, so the claimed score and metric align with the paper context.",
+   "bq": "five open-domain question-answering datasets are used in our experiments, including HotpotQA~\\cite{yang2018hotpotqa}, MuSiQue~\\cite{trivedi-etal-2022-musique}, 2WikiMultilHopQA~\\cite{ho-etal-2020-constructing}, CRUD-QA1, and CRUD-QA2~\\cite{lyu2024crud}.",
+   "sq": "\\textbf{KG-Retriever}            & \\textbf{0.328} & \\textbf{0.93s} & \\textbf{0.210} & \\textbf{1.21s} & \\textbf{0.350}    & \\textbf{0.74s}   & \\textbf{0.449} & \\textbf{0.611} & \\textbf{0.95s} & \\textbf{0.233} & \\textbf{0.353} & \\textbf{1.46s}",
+   "ev": [
+    {
+     "quote": "CRUD-QA1 \\& CRUD-QA2: The CRUD datasets were constructed by crawling the latest high-quality news data from the mainstream news websites in China.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Specifically, CRUD-QA1 is a single-hop QA dataset, while CRUD-QA2 is a multi-hop QA dataset.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "KG-Retriever: Efficient Knowledge Indexing for Retrieval-Augmented Large Languag",
+   "arxiv": "2412.05547",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "CRUD-QA1 is a single-hop QA dataset, while CRUD-QA2 is a multi-hop QA dataset. Both datasets contain a collection of related news context and question-answer pairs, where the answer is long-form texts.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": {
+    "caption": "Performance comparison on five datasets. The metric 'Time' represents the average running time for generating the response in LLMs. !",
+    "row_group": "Datasets",
+    "row_label": "KG-Retriever",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "KG-Retriever"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.328"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.93s"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.210"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.21s"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.350"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.74s"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.449"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.611"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.95s"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.233"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.353"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.46s"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Datasets",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen-7B",
+   "year": 2024,
+   "when": "2024-12",
+   "release": null,
+   "maker": null,
+   "pk": "2412.05547",
+   "sysk": "kgretriever"
+  },
+  {
+   "m": "CRUD-RAG (benchmark baseline system; dense retrieval + GPT-3.5-turbo, as represented by the paper’s tables)",
+   "s": "GPT-4-0613 is the strongest fully reported baseline in the main comparison table; no single overall aggregate across all settings is given.",
+   "n": null,
+   "sd": null,
+   "conv": false,
+   "mk": "bleu rouge l bertscore",
+   "mkname": "BLEU / ROUGE-L / BERTScore / RAGQuestEval",
+   "metric": "bleu / rouge-L / bertScore / RAGQuestEval",
+   "sub": "retrieval",
+   "sub_why": "Dense retrieval + GPT-3 indicates a retrieval pipeline",
+   "mnote": {
+    "kind": "other",
+    "label": "bleu / rouge-L / bertS",
+    "why": "this row reports bleu / rouge-L / bertScore / RAGQuestEval; this benchmark is scored on ragquesteval"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) IAAR-Shanghai/CRUD_RAG",
+   "url": "IAAR-Shanghai/CRUD_RAG",
+   "cov": "mostly",
+   "pushed": "2025-05-20T08:38:28Z",
+   "archived": false,
+   "stars": 398,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt is from a table comparing LLMs on the benchmark tasks. The quoted row is explicitly for GPT-3.5-turbo and the numbers match that row in the text continuation task table. The method name CRUD-RAG appears to be the benchmark/system being discussed in the paper, but the extracted score itself belongs to GPT-3.5-turbo as listed in the table.",
+   "bq": "The experimental results for evaluating different large language models in our benchmark.",
+   "sq": "& GPT-3.5-turbo & $3.66$ & $17.78$ & $83.99$ & $26.96$ & $24.68$ & 367.6 \\\\",
+   "ev": [
+    {
+     "quote": "The experimental results for evaluating different large language models in our benchmark.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "The experimental results for evaluating different retrievers in our benchmark.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "The experimental results for evaluating different embedding models in our benchmark.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "The experimental results for evaluating different chunk sizes in our benchmark.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "The experimental results for evaluating different chunk overlap values in our benchmark.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "The experimental results for evaluating different top-k values in our benchmark.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "CRUD-RAG: A Comprehensive Chinese Benchmark for Retrieval-Augmented Generation o",
+   "arxiv": "2401.17043",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "The experimental results for evaluating different large language models in our benchmark. 0.86!",
+    "row_group": "text continuation",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "[1pt] 2*task name",
+      "header": "(lr)6-7",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*model name",
+      "header": "2*model name",
+      "direction": null,
+      "value": "GPT-3.5-turbo"
+     },
+     {
+      "index": 2,
+      "group": "2*bleu",
+      "header": "2*bleu",
+      "direction": null,
+      "value": "3.66"
+     },
+     {
+      "index": 3,
+      "group": "2*rouge-L",
+      "header": "2*rouge-L",
+      "direction": null,
+      "value": "17.78"
+     },
+     {
+      "index": 4,
+      "group": "2*bertScore",
+      "header": "2*bertScore",
+      "direction": null,
+      "value": "83.99"
+     },
+     {
+      "index": 5,
+      "group": "RAGQuestEval",
+      "header": "precision",
+      "direction": null,
+      "value": "26.96"
+     },
+     {
+      "index": 6,
+      "group": "RAGQuestEval",
+      "header": "recall",
+      "direction": null,
+      "value": "24.68"
+     },
+     {
+      "index": 7,
+      "group": "2*length",
+      "header": "2*length",
+      "direction": null,
+      "value": "367.6"
+     }
+    ]
+   },
+   "col": "2*bleu",
+   "col_dir": null,
+   "group": "text continuation",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "2*bleu",
+     "value": "3.66",
+     "group": "2*bleu",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "2*rouge-L",
+     "value": "17.78",
+     "group": "2*rouge-L",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "2*bertScore",
+     "value": "83.99",
+     "group": "2*bertScore",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "precision",
+     "value": "26.96",
+     "group": "RAGQuestEval",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "recall",
+     "value": "24.68",
+     "group": "RAGQuestEval",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "2*length",
+     "value": "367.6",
+     "group": "2*length",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark's metric is BLEU, and the table column with header \"bleu\" reports that same metric.",
+   "disagree": {
+    "extracted": "GPT-4-0613 is the strongest fully reported baseline in the main comparison table; no single overall aggregate across all settings is given.",
+    "column_value": "3.66",
+    "column_header": "2*bleu"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": {
+    "claim_quote": "the current RAG benchmarks only account for the LLM component in the RAG pipeline, or the retriever in the knowledge-intensive scenario, disregarding the vital roles of retrieval database construction and retrieval in non-knowledge-intensive scenarios.",
+    "claims_to_beat": "the current RAG benchmarks",
+    "on_what": "their evaluation scope covers more CRUD scenarios and components of the RAG pipeline, not just the benchmark's usual score-based QA metric",
+    "why_different_measure": "the paper says the old measure is too narrow because it only captures QA-style or limited pipeline components, so it introduces new CRUD tasks to evaluate broader RAG capabilities.",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-3.5-turbo / GPT-4-0613 / GPT-4o depending on the row",
+   "year": null,
+   "when": "2024-01",
+   "release": null,
+   "maker": null,
+   "pk": "2401.17043",
+   "sysk": "crudragbenchmarkbaselinesystemdenseretri"
+  },
+  {
+   "m": "ChatGLM2-6B",
+   "s": "varies by setting; best headline numbers include GPT-4-0613/GPT-4o shown for comparison",
+   "n": null,
+   "sd": null,
+   "conv": false,
+   "mk": "bleu rouge l bertscore",
+   "mkname": "BLEU / ROUGE-L / BERTScore / RAGQuestEval",
+   "metric": "bleu / rouge-L / bertScore / RAGQuestEval",
+   "sub": "frontier",
+   "sub_why": "Base LLMs list includes ChatGLM2-6B by plain model name",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for ChatGLM2-6B in the CRUD benchmark under the text continuation task, and the numbers align with bleu, rouge-L, bertScore, RAGQuestEval precision/recall, and length. The mention of GPT-4-0613/GPT-4o in the claimed row is just surrounding comparison context, not the row itself.",
+   "bq": "& ChatGLM2-6B & $2.06$ & $13.35$ & $68.51$ & $20.68$ & $15.44$ & 363.3 \\",
+   "sq": "& ChatGLM2-6B & $2.06$ & $13.35$ & $68.51$ & $20.68$ & $15.44$ & 363.3 \\",
+   "ev": [],
+   "paper": "CRUD-RAG: A Comprehensive Chinese Benchmark for Retrieval-Augmented Generation o",
+   "arxiv": "2401.17043",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "The experimental results for evaluating different large language models in our benchmark. 0.86!",
+    "row_group": "text continuation",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "[1pt] 2*task name",
+      "header": "(lr)6-7",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*model name",
+      "header": "2*model name",
+      "direction": null,
+      "value": "ChatGLM2-6B"
+     },
+     {
+      "index": 2,
+      "group": "2*bleu",
+      "header": "2*bleu",
+      "direction": null,
+      "value": "2.06"
+     },
+     {
+      "index": 3,
+      "group": "2*rouge-L",
+      "header": "2*rouge-L",
+      "direction": null,
+      "value": "13.35"
+     },
+     {
+      "index": 4,
+      "group": "2*bertScore",
+      "header": "2*bertScore",
+      "direction": null,
+      "value": "68.51"
+     },
+     {
+      "index": 5,
+      "group": "RAGQuestEval",
+      "header": "precision",
+      "direction": null,
+      "value": "20.68"
+     },
+     {
+      "index": 6,
+      "group": "RAGQuestEval",
+      "header": "recall",
+      "direction": null,
+      "value": "15.44"
+     },
+     {
+      "index": 7,
+      "group": "2*length",
+      "header": "2*length",
+      "direction": null,
+      "value": "363.3 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "text continuation",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": true,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-01",
+   "release": null,
+   "maker": null,
+   "pk": "2401.17043",
+   "sysk": "chat"
+  },
+  {
+   "m": "Qwen-7B",
+   "s": "varies by setting; best headline numbers include GPT-4-0613/GPT-4o shown for comparison",
+   "n": null,
+   "sd": null,
+   "conv": false,
+   "mk": "bleu rouge l bertscore",
+   "mkname": "BLEU / ROUGE-L / BERTScore / RAGQuestEval",
+   "metric": "bleu / rouge-L / bertScore / RAGQuestEval",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quote shows a row for Qwen-7B, but the claimed row looks like a co",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quote shows a row for Qwen-7B, but the claimed row looks like a comparison header mix-up. The surrounding text says base LLMs include Qwen-7B, and the table shown is about varying chunk sizes; the extracted numbers do not clearly map to the claimed metrics/row without the full table context. This is likely a real score for Qwen-7B in the benchmark, but not enough to verify it belongs to the claimed row as stated.",
+   "bq": "& Qwen-7B & $7.10$ & $15.31$ & $77.94$ & $28.06$ & $18.44$ & 159.6 \\",
+   "sq": "& Qwen-7B & $7.10$ & $15.31$ & $77.94$ & $28.06$ & $18.44$ & 159.6 \\",
+   "ev": [],
+   "paper": "CRUD-RAG: A Comprehensive Chinese Benchmark for Retrieval-Augmented Generation o",
+   "arxiv": "2401.17043",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "The experimental results for evaluating different large language models in our benchmark. 0.86!",
+    "row_group": "text continuation",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "[1pt] 2*task name",
+      "header": "(lr)6-7",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*model name",
+      "header": "2*model name",
+      "direction": null,
+      "value": "Qwen-7B"
+     },
+     {
+      "index": 2,
+      "group": "2*bleu",
+      "header": "2*bleu",
+      "direction": null,
+      "value": "7.10"
+     },
+     {
+      "index": 3,
+      "group": "2*rouge-L",
+      "header": "2*rouge-L",
+      "direction": null,
+      "value": "15.31"
+     },
+     {
+      "index": 4,
+      "group": "2*bertScore",
+      "header": "2*bertScore",
+      "direction": null,
+      "value": "77.94"
+     },
+     {
+      "index": 5,
+      "group": "RAGQuestEval",
+      "header": "precision",
+      "direction": null,
+      "value": "28.06"
+     },
+     {
+      "index": 6,
+      "group": "RAGQuestEval",
+      "header": "recall",
+      "direction": null,
+      "value": "18.44"
+     },
+     {
+      "index": 7,
+      "group": "2*length",
+      "header": "2*length",
+      "direction": null,
+      "value": "159.6 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "text continuation",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": true,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-01",
+   "release": null,
+   "maker": null,
+   "pk": "2401.17043",
+   "sysk": "qwen7b"
+  },
+  {
+   "m": "Baichuan2-13B",
+   "s": "varies by setting; best headline numbers include GPT-4-0613/GPT-4o shown for comparison",
+   "n": null,
+   "sd": null,
+   "conv": false,
+   "mk": "bleu rouge l bertscore",
+   "mkname": "BLEU / ROUGE-L / BERTScore / RAGQuestEval",
+   "metric": "bleu / rouge-L / bertScore / RAGQuestEval",
+   "sub": "frontier",
+   "sub_why": "Plain model name with size; no wrapping or adaptation described",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The evidence quote exactly matches the Baichuan2-13B row in the benchmark table for the text continuation task, with metrics bleu, rouge-L, bertScore, RAGQuestEval precision, RAGQuestEval recall, and length. The claimed score description refers to the same row and the surrounding context confirms this is the CRUD-RAG benchmark table.",
+   "bq": "& Baichuan2-13B & $3.97$ & $14.21$ & $71.75$ & $28.62$ & $22.95$ & 358.4 \\",
+   "sq": "& Baichuan2-13B & $3.97$ & $14.21$ & $71.75$ & $28.62$ & $22.95$ & 358.4 \\",
+   "ev": [],
+   "paper": "CRUD-RAG: A Comprehensive Chinese Benchmark for Retrieval-Augmented Generation o",
+   "arxiv": "2401.17043",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "The experimental results for evaluating different large language models in our benchmark. 0.86!",
+    "row_group": "text continuation",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "[1pt] 2*task name",
+      "header": "(lr)6-7",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*model name",
+      "header": "2*model name",
+      "direction": null,
+      "value": "Baichuan2-13B"
+     },
+     {
+      "index": 2,
+      "group": "2*bleu",
+      "header": "2*bleu",
+      "direction": null,
+      "value": "3.97"
+     },
+     {
+      "index": 3,
+      "group": "2*rouge-L",
+      "header": "2*rouge-L",
+      "direction": null,
+      "value": "14.21"
+     },
+     {
+      "index": 4,
+      "group": "2*bertScore",
+      "header": "2*bertScore",
+      "direction": null,
+      "value": "71.75"
+     },
+     {
+      "index": 5,
+      "group": "RAGQuestEval",
+      "header": "precision",
+      "direction": null,
+      "value": "28.62"
+     },
+     {
+      "index": 6,
+      "group": "RAGQuestEval",
+      "header": "recall",
+      "direction": null,
+      "value": "22.95"
+     },
+     {
+      "index": 7,
+      "group": "2*length",
+      "header": "2*length",
+      "direction": null,
+      "value": "358.4 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "text continuation",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": true,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-01",
+   "release": null,
+   "maker": null,
+   "pk": "2401.17043",
+   "sysk": "baichuan213b"
+  },
+  {
+   "m": "Qwen-14B",
+   "s": "varies by setting; best headline numbers include GPT-4-0613/GPT-4o shown for comparison",
+   "n": null,
+   "sd": null,
+   "conv": false,
+   "mk": "bleu rouge l bertscore",
+   "mkname": "BLEU / ROUGE-L / BERTScore / RAGQuestEval",
+   "metric": "bleu / rouge-L / bertScore / RAGQuestEval",
+   "sub": "frontier",
+   "sub_why": "Plain Qwen-14B model, not built or adapted by paper",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table entry for Qwen-14B in the CRUD benchmark's evaluation table. The surrounding header shows the metrics bleu, rouge-L, bertScore, RAGQuestEval precision/recall, and length; the extracted numbers align with Qwen-14B on the text continuation task. The note about GPT-4-0613/GPT-4o being shown for comparison is consistent with nearby rows, not the Qwen-14B row itself.",
+   "bq": "& Qwen-14B & $5.70$ & $18.48$ & $82.97$ & $27.89$ & $21.68$ & 240.1 \\",
+   "sq": "& Qwen-14B & $5.70$ & $18.48$ & $82.97$ & $27.89$ & $21.68$ & 240.1 \\",
+   "ev": [],
+   "paper": "CRUD-RAG: A Comprehensive Chinese Benchmark for Retrieval-Augmented Generation o",
+   "arxiv": "2401.17043",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "The experimental results for evaluating different large language models in our benchmark. 0.86!",
+    "row_group": "text continuation",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "[1pt] 2*task name",
+      "header": "(lr)6-7",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*model name",
+      "header": "2*model name",
+      "direction": null,
+      "value": "Qwen-14B"
+     },
+     {
+      "index": 2,
+      "group": "2*bleu",
+      "header": "2*bleu",
+      "direction": null,
+      "value": "5.70"
+     },
+     {
+      "index": 3,
+      "group": "2*rouge-L",
+      "header": "2*rouge-L",
+      "direction": null,
+      "value": "18.48"
+     },
+     {
+      "index": 4,
+      "group": "2*bertScore",
+      "header": "2*bertScore",
+      "direction": null,
+      "value": "82.97"
+     },
+     {
+      "index": 5,
+      "group": "RAGQuestEval",
+      "header": "precision",
+      "direction": null,
+      "value": "27.89"
+     },
+     {
+      "index": 6,
+      "group": "RAGQuestEval",
+      "header": "recall",
+      "direction": null,
+      "value": "21.68"
+     },
+     {
+      "index": 7,
+      "group": "2*length",
+      "header": "2*length",
+      "direction": null,
+      "value": "240.1 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "text continuation",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": true,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-01",
+   "release": null,
+   "maker": null,
+   "pk": "2401.17043",
+   "sysk": "qwen14b"
+  },
+  {
+   "m": "GPT-4-0613",
+   "s": "best in several settings, e.g. text continuation rouge-L 19.47 and summarization precision 71.24",
+   "n": 19.47,
+   "sd": "best in several settings, e.g. text continuation rouge-L 19.47 and summarization precision 71.24",
+   "conv": false,
+   "mk": "bleu rouge l bertscore",
+   "mkname": "BLEU / ROUGE-L / BERTScore / RAGQuestEval",
+   "metric": "bleu / rouge-L / bertScore / RAGQuestEval",
+   "sub": "frontier",
+   "sub_why": "Plain named GPT-4-0613 model; no wrapper or tuning described",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The evidence quote matches the GPT-4-0613 row in the paper’s CRUD benchmark table. The cited values include text continuation rouge-L 19.47 and summarization RAGQuestEval precision 71.24, both appearing under GPT-4-0613 for this benchmark.",
+   "bq": "& GPT-4-0613 & $5.58$ & $\textbf{19.47}$ & $ \\textbf{84.91}$ & $30.34$ & $\\textbf{28.02}$ & 369.8 \\",
+   "sq": "& GPT-4-0613 & $5.58$ & $\textbf{19.47}$ & $ \\textbf{84.91}$ & $30.34$ & $\\textbf{28.02}$ & 369.8 \\",
+   "ev": [],
+   "paper": "CRUD-RAG: A Comprehensive Chinese Benchmark for Retrieval-Augmented Generation o",
+   "arxiv": "2401.17043",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "The experimental results for evaluating different large language models in our benchmark. 0.86!",
+    "row_group": "text continuation",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "[1pt] 2*task name",
+      "header": "(lr)6-7",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*model name",
+      "header": "2*model name",
+      "direction": null,
+      "value": "GPT-4-0613"
+     },
+     {
+      "index": 2,
+      "group": "2*bleu",
+      "header": "2*bleu",
+      "direction": null,
+      "value": "5.58"
+     },
+     {
+      "index": 3,
+      "group": "2*rouge-L",
+      "header": "2*rouge-L",
+      "direction": null,
+      "value": "extbf19.47"
+     },
+     {
+      "index": 4,
+      "group": "2*bertScore",
+      "header": "2*bertScore",
+      "direction": null,
+      "value": "84.91"
+     },
+     {
+      "index": 5,
+      "group": "RAGQuestEval",
+      "header": "precision",
+      "direction": null,
+      "value": "30.34"
+     },
+     {
+      "index": 6,
+      "group": "RAGQuestEval",
+      "header": "recall",
+      "direction": null,
+      "value": "28.02"
+     },
+     {
+      "index": 7,
+      "group": "2*length",
+      "header": "2*length",
+      "direction": null,
+      "value": "369.8 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "text continuation",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-01",
+   "release": null,
+   "maker": null,
+   "pk": "2401.17043",
+   "sysk": "gpt40613"
+  },
+  {
+   "m": "GPT-4o",
+   "s": "best in some settings, e.g. text continuation precision 30.89",
+   "n": 30.89,
+   "sd": "best in some settings, e.g. text continuation precision 30.89",
+   "conv": false,
+   "mk": "bleu rouge l bertscore",
+   "mkname": "BLEU / ROUGE-L / BERTScore / RAGQuestEval",
+   "metric": "bleu / rouge-L / bertScore / RAGQuestEval",
+   "sub": "frontier",
+   "sub_why": "GPT-4o is a model called by its plain name.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the GPT-4o row in the CRUD benchmark table. The bold 30.89 is the RAGQuestEval precision for text continuation, and the other values align with the same row.",
+   "bq": "& GPT-4o & 4.48\t&18.85\t&84.45\t&\\textbf{30.89}\t&26.11 & 356.7 \\\\",
+   "sq": "& GPT-4o & 4.48\t&18.85\t&84.45\t&\\textbf{30.89}\t&26.11 & 356.7 \\\\",
+   "ev": [],
+   "paper": "CRUD-RAG: A Comprehensive Chinese Benchmark for Retrieval-Augmented Generation o",
+   "arxiv": "2401.17043",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "The experimental results for evaluating different large language models in our benchmark. 0.86!",
+    "row_group": "text continuation",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "[1pt] 2*task name",
+      "header": "(lr)6-7",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*model name",
+      "header": "2*model name",
+      "direction": null,
+      "value": "GPT-4o"
+     },
+     {
+      "index": 2,
+      "group": "2*bleu",
+      "header": "2*bleu",
+      "direction": null,
+      "value": "4.48"
+     },
+     {
+      "index": 3,
+      "group": "2*rouge-L",
+      "header": "2*rouge-L",
+      "direction": null,
+      "value": "18.85"
+     },
+     {
+      "index": 4,
+      "group": "2*bertScore",
+      "header": "2*bertScore",
+      "direction": null,
+      "value": "84.45"
+     },
+     {
+      "index": 5,
+      "group": "RAGQuestEval",
+      "header": "precision",
+      "direction": null,
+      "value": "30.89"
+     },
+     {
+      "index": 6,
+      "group": "RAGQuestEval",
+      "header": "recall",
+      "direction": null,
+      "value": "26.11"
+     },
+     {
+      "index": 7,
+      "group": "2*length",
+      "header": "2*length",
+      "direction": null,
+      "value": "356.7"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "text continuation",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-01",
+   "release": null,
+   "maker": null,
+   "pk": "2401.17043",
+   "sysk": "gpt4o"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 1,
+ "legitimacy": "ok",
+ "independent_adopters": 3,
+ "official": false,
+ "board_failed": null
+}

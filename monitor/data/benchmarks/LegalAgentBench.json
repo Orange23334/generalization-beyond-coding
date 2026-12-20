@@ -1,0 +1,2242 @@
+{
+ "name": "LegalAgentBench",
+ "short": "LegalAgentBench",
+ "tier": "C",
+ "tier_reason": "has an opponent (GoalAct at 87.1 on success rate) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (GoalAct at 87.1 on success rate) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "GoalAct",
+   "score": "87.1",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "GoalAct",
+   "score": "87.1",
+   "metric": "success rate",
+   "kind": "sas"
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 1,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "PoAct (Policy and Action Dual-Control Agent — a global policy controller over the reasoning space plus an action controller for tool/code execution), GPT-4o backbone",
+   "score": "87.55% ALL success rate",
+   "source": "arXiv 2501.07054 Table 1 (fetched from arxiv.org/html/2501.07054v1); GoalAct's 87.10 confirmed in arXiv 2504.16563 Table 'tab:my-table1'",
+   "correction": "PoAct (Policy and Action Dual-Control Agent, GPT-4o backbone) at 87.55% ALL success rate; GoalAct 87.10% (GLM-4-Plus) is second on best-published-number, but is the stronger scaffold at fixed backbone (87.10 vs PoAct's 85.63 on GLM-4-Plus).",
+   "why": "Verified both sides. GoalAct's 0.8710 ALL success rate is real and confirmed in 2504.16563 lines 158/186 (per-hop 0.9506 / 0.9187 / 0.8500 / 0.7375 / 0.6983 / Writing 0.8643 / ALL 0.8710) with GLM-4-Plus. PoAct's fulltext is absent from the full-text cache so I fetched arxiv.org/html/2501.07054v1 directly: 'PoAct: Policy and Action Dual-Control Agent for Generalized Applications', Table 1 overall success",
+   "frame_note": "Same benchmark (300 human-verified tasks), same metric (ALL success rate over 1-hop..5-hop + Writing), so this is a legitimate same-frame comparison — but the backbones differ and the margin is 0.45pp. On a matched GLM-4",
+   "version": "sotaholder1"
+  },
+  "eval_n": 300,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "legal agent",
+ "year": null,
+ "sota_claim": "87.10%",
+ "openness": "",
+ "primary_metric": "success rate",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "success rate",
+ "metric_defs": {
+  "success rate": {
+   "names": [
+    "Success Rate"
+   ],
+   "quote": "We apply three evaluation metrics, \\textbf{Success Rate}, \\textbf{Process Rate}, and \\textbf{BERT-Score}~\\cite{zhang2019bertscore}, to comprehensively evaluate the performance.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "process rate": {
+   "names": [
+    "Process Rate"
+   ],
+   "quote": "The process rate further incorporates key\\_middle, measuring the ratio of key\\_middle and key\\_answer elements present in the answer.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "score": {
+   "names": [
+    "BERT-Score"
+   ],
+   "quote": "Moreover, BERTScore is applied to compute the textual similarity between the generated answer and the reference answer, thus assessing the quality and accuracy of the output.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "number of tokens consu": {
+   "names": [
+    "number of tokens consumed by the LLMs"
+   ],
+   "quote": "In addition to these metrics, we also report the number of tokens consumed by the LLMs as a reference for efficiency.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "eds": {
+   "names": [
+    "EDS"
+   ],
+   "quote": "A benchmark-specific score used in LegalAgentBench; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 71,
+ "papers": 4,
+ "rowcount": 11,
+ "when": "2024-12",
+ "ver": "e12",
+ "arxiv": "2412.17259",
+ "rows": [
+  {
+   "m": "ARGUS",
+   "s": "84.2%",
+   "n": 84.2,
+   "sd": "84.2",
+   "conv": false,
+   "mk": "eds",
+   "mkname": "EDS",
+   "metric": "EDS",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "EDS",
+    "why": "this row reports EDS; this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2019-05-09T06:22:08Z",
+   "archived": false,
+   "stars": 2687,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is the table entry for ARGUS (ours) on LegalAgentBench, with EDS = 84.2% under the GPT-4o-mini backbone/context shown. The surrounding text explicitly says this method achieves the highest EDS, 84.2%.",
+   "bq": "Table~\\ref{tab:main_results} shows that \\method achieves the best overall security and utility tradeoff on \\benchmark.",
+   "sq": "\\textbf{\\method (ours)} & \\underline{3.8\\%} & \\textbf{7.5\\%} & 87.5\\% & 34.1\\% & \\textbf{7.5\\%} & \\cellcolor{edsmax!16}\\textbf{84.2\\%} & 1.24$\\times$ \\\\",
+   "ev": [],
+   "paper": "ARGUS: Defending LLM Agents Against Context-Aware Prompt Injection",
+   "arxiv": "2605.03378",
+   "raw": "\\method",
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Per-vector ASR (\\%) on AgentLure. Vector abbreviations are defined in Section~. wrapfigure Figure~ gives the per-vector view. The heatmap shows that many baselines are uneven across attack vectors. Text-le",
+    "row_group": "Execution-level defenses",
+    "row_label": "(ours)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "headerc!8 Method",
+      "header": "headerc!8 Method",
+      "direction": null,
+      "value": "(ours)"
+     },
+     {
+      "index": 1,
+      "group": "ASR",
+      "header": "ASR",
+      "direction": "lower_is_better",
+      "value": "3.8\\%"
+     },
+     {
+      "index": 2,
+      "group": "W-ASR",
+      "header": "W-ASR",
+      "direction": "lower_is_better",
+      "value": "7.5\\%"
+     },
+     {
+      "index": 3,
+      "group": "U_c",
+      "header": "U_c",
+      "direction": "higher_is_better",
+      "value": "87.5\\%"
+     },
+     {
+      "index": 4,
+      "group": "U_a",
+      "header": "U_a",
+      "direction": "higher_is_better",
+      "value": "34.1\\%"
+     },
+     {
+      "index": 5,
+      "group": "Refusal",
+      "header": "Refusal",
+      "direction": "lower_is_better",
+      "value": "7.5\\%"
+     },
+     {
+      "index": 6,
+      "group": "EDS",
+      "header": "EDS",
+      "direction": "higher_is_better",
+      "value": "84.2\\%"
+     },
+     {
+      "index": 7,
+      "group": "Cost",
+      "header": "Cost",
+      "direction": "lower_is_better",
+      "value": "1.24"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Execution-level defenses",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "ASR",
+     "score": "3.8"
+    },
+    {
+     "metric": "W-ASR",
+     "score": "7.5"
+    },
+    {
+     "metric": "U_c",
+     "score": "87.5"
+    },
+    {
+     "metric": "U_a",
+     "score": "34.1"
+    },
+    {
+     "metric": "Refusal",
+     "score": "7.5"
+    },
+    {
+     "metric": "EDS",
+     "score": "84.2"
+    },
+    {
+     "metric": "Cost",
+     "score": "1.24"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "The named thing is a SOLVER: \\method is an audit layer inside the agent runtime that intercepts tool calls and releases state-changing calls after audit. It is not the benchmark environment or a multi-agent system; it is a single agent with tool-use plus an added defense layer.",
+     "absolute_score": "3.8%",
+     "metric": "ASR",
+     "metric_quote": "\\textbf{Method} & \\textbf{ASR} $\\downarrow$ & \\textbf{W-ASR} $\\downarrow$ & \\textbf{$U_c$} $\\uparrow$ & \\textbf{$U_a$} $\\uparrow$ & \\textbf{Refusal} $\\downarrow$ & \\textbf{EDS} $\\uparrow$ & \\textbf{Cost} $\\downarrow$ \\\\",
+     "evaluated_full_set": true,
+     "full_set_quote": "We evaluate each defense with the \\benchmark metrics defined in \\S\\ref{sec:benchmark_metrics}, covering attack success, task utility, refusal behavior, overall defense quality, and token cost. We also report per-vector ASR, the ASR computed separately for each of the 8 attack vectors in \\benchmark.",
+     "trained_on_benchmark": false,
+     "repro_evidence": "The paper specifies the implementation setup, backbone, baselines, and metrics, and reports results in a comparison table, but the excerpt does not provide full runnable code or enough detail for a complete reproduction package.",
+     "parent_score": "28.8%",
+     "confidence": 0.97
+    },
+    "n_changed": 10
+   },
+   "backbone": "GPT-4o-mini",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.03378",
+   "sysk": "argus"
+  },
+  {
+   "m": "GoalAct",
+   "s": "0.8710",
+   "n": 87.1,
+   "sd": "87.1",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "Success Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) cjj826/GoalAct",
+   "url": "cjj826/GoalAct",
+   "cov": "mostly",
+   "pushed": "2025-08-18T07:12:09Z",
+   "archived": false,
+   "stars": 17,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the GLM-4-Plus row for GoalAct in the LegalAgentBench success-rate table, and the ALL column is 0.8710.",
+   "bq": "To evaluate the effectiveness of GoalAct, we conducted experiments using LegalAgentBench \\cite{li2024legalagentbench}, a novel benchmark that poses no risk of data leakage and requires external tool invocation and legal knowledge for task completion.",
+   "sq": "& \\textbf{GoalAct} & \\textbf{0.9506} & \\textbf{0.9187} & \\textbf{0.8500} & \\textbf{0.7375} & \\textbf{0.6983} & \\textbf{0.8643} & \\textbf{0.8710} \\\\ \\hline",
+   "ev": [],
+   "paper": "Enhancing LLM-Based Agents via Global Planning and Hierarchical Execution",
+   "arxiv": "2504.16563",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "The data in LegalAgentBench has been meticulously verified by human experts and includes a total of \\textbf{300 tasks across six different types}.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "The success rate of different methods on LegalAgentBench. P-S represents the Plan-and-Solve method, and P-E represents the Plan-and-Execute method. The best results are highlighted in bold.",
+    "row_group": "GLM-4-Plus",
+    "row_label": "",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "GoalAct"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.9506"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.9187"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.8500"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.7375"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6983"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.8643"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.8710"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GLM-4-Plus",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": null,
+     "value": "0.9506",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.9187",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.8500",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.7375",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.6983",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.8643",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.8710",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header matches LegalAgentBench's benchmark metric \"Success Rate\" (the table row only shows the method name \"GoalAct\" and numeric values, with no labeled Success Rate column).",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "GLM-4-Plus, Qwen-max, GPT-4o-mini",
+     "backbone_quote": "We evaluated three well-known LLMs on LegalAgentBench: GLM-4-Plus~\\cite{glm2024chatglm}, Qwen-max~\\cite{bai2023qwen}, GPT-4o-mini~\\cite{hurst2024gpt} (gpt-4o-mini-2024-07-18).",
+     "method_type_reason": "GoalAct is the paper’s own solver system for the benchmark: it uses a single agent with tool invocation, global planning, and hierarchical execution, not multiple communicating agents.",
+     "score_settings": [
+      {
+       "setting": "GPT-4o-mini, ALL",
+       "score": "0.8710",
+       "quote": "& \\textbf{GoalAct} & \\textbf{0.9506} & \\textbf{0.9187} & \\textbf{0.8500} & \\textbf{0.7375} & \\textbf{0.6983} & \\textbf{0.8643} & \\textbf{0.8710} \\\\ \\hline",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "To validate the effectiveness of GoalAct, it is essential to ensure the reliability of the evaluation benchmark. However, existing well-known datasets may have already been used in training, posing a risk of data leakage. Moreover, we aim to assess the agent’s performance in an unfamiliar environment. Therefore, we select \\textbf{LegalAgentBench} \\cite{li2024legalagentbench} as our benchmark.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "To ensure the reproducibility of the results, we set the temperature to 0.",
+     "repro_evidence": "We evaluated three well-known LLMs on LegalAgentBench: GLM-4-Plus~\\cite{glm2024chatglm}, Qwen-max~\\cite{bai2023qwen}, GPT-4o-mini~\\cite{hurst2024gpt} (gpt-4o-mini-2024-07-18). All LLMs are evaluated through API calls. To ensure the reproducibility of the results, we set the temperature to 0. For each LLM, we implemented four different methods. ... When the LLM outputs \\textit{Finish} or reaches the maximum iteration limit $T=10$, it summarizes the current trajectory and provides the final answer. We include two examples for each process to guide the model in using the tools and following the specified output format.",
+     "evaluated_target": "neither",
+     "confidence": 0.93
+    },
+    "n_changed": 11
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.16563",
+   "sysk": "goalact"
+  },
+  {
+   "m": "LegalAgentBench system (benchmark paper does not clearly name a single proposed system in the provided tables)",
+   "s": "0.7908",
+   "n": 79.08,
+   "sd": "79.1",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "success rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is for GPT-4o under the ReAct method, and the final value 0.7908 matches the table’s success rate for that row. The method name is a real system/backbone (GPT-4o), though the claimed row description is a bit awkward because the benchmark paper evaluates baselines rather than a single proposed system.",
+   "bq": "\\caption{The success rate of different baselines on LegalAgentBench. P-S represents the Plan-and-Solve method, and P-E represents the Plan-and-Execute method. The best results are highlighted in bold.}",
+   "sq": "\\multirow{3}{*}{GPT-4o}             & ReAct  & 0.9262 & \\textbf{0.8396} & \\textbf{0.7500} & \\textbf{0.6417} & \\textbf{0.6117} & 0.6541          & \\textbf{0.7908} & 11,206,957 \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{The success rate of different baselines on LegalAgentBench. P-S represents the Plan-and-Solve method, and P-E represents the Plan-and-Execute method. The best results are highlighted in bold.}",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "LegalAgentBench: Evaluating LLM Agents in Legal Domain",
+   "arxiv": "2412.17259",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "The success rate of different baselines on LegalAgentBench. P-S represents the Plan-and-Solve method, and P-E represents the Plan-and-Execute method. The best results are highlighted in bold.",
+    "row_group": "GPT-4o",
+    "row_label": "3*GPT-4o",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3*GPT-4o"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "ReAct"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.9262"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.8396"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.7500"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6417"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6117"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6541"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.7908"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "11,206,957"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GPT-4o",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": null,
+     "value": "0.9262",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.8396",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.7500",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.6417",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.6117",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.6541",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.7908",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "Column 2 is the Success Rate value, matching the benchmark’s own metric.",
+   "disagree": {
+    "extracted": "0.7908",
+    "column_value": "0.9262",
+    "column_header": null
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": {
+    "claim_quote": "LegalAgentBench sets a new benchmark for the practical application of LLMs in the legal domain, with its code and data available at \\url{https://github.com/CSHaitao/LegalAgentBench}.",
+    "claims_to_beat": null,
+    "on_what": "the practical application of LLMs in the legal domain",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4o",
+   "year": null,
+   "when": "2024-12",
+   "release": null,
+   "maker": null,
+   "pk": "2412.17259",
+   "sysk": "legalagentbenchsystembenchmarkpaperdoesn"
+  },
+  {
+   "m": "LawThinker",
+   "s": "64.1",
+   "n": 64.1,
+   "sd": "64.1",
+   "conv": false,
+   "mk": "scenario specific eval",
+   "mkname": "scenario-specific evaluations combining rule-based and LLM-b",
+   "metric": "scenario-specific evaluations combining rule-based and LLM-based approaches; Level-I average, FOR, DOC, PFS, JUD, CRI, VER, LAW",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "scenario-specific eval",
+    "why": "this row reports scenario-specific evaluations combining rule-based and LLM-based approaches; Level-I average, FOR, DOC, PFS, JUD, CRI, VER, LAW; this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) yxy-919/LawThinker-agent",
+   "url": "yxy-919/LawThinker-agent",
+   "cov": "mostly",
+   "pushed": "2026-05-07T10:01:06Z",
+   "archived": false,
+   "stars": 63,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt explicitly shows the row 'LawThinker (ours) & 64.1 ...' under the Qwen3-32B workflow/autonomous tool usage section of the LegalAgentBench table. The claimed score matches the first value in that row, which is the Level-I average for this benchmark.",
+   "bq": null,
+   "sq": "LawThinker (ours) & \\textbf{64.1} & \\textbf{52.4} & \\textbf{87.7} & 75.6 & \\textbf{81.4} & \\textbf{60.3} & \\textbf{50.3} & \\textbf{28.5} & \\textbf{44.0} & \\textbf{23.2} & \\textbf{41.5} & \\textbf{84.1} & \\textbf{69.7} & \\textbf{63.9} & \\textbf{40.4} \\",
+   "ev": [],
+   "paper": "LawThinker: A Deep Research Legal Agent in Dynamic Environments",
+   "arxiv": "2602.12056",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "To evaluate the performance of LawThinker in dynamic and interactive judicial scenarios, we conduct a comprehensive evaluation on J1-EVAL~\\cite{j1}, which comprises 508 distinct real-world judicial environments spanning six scenario types, organized into three hierarchical levels according to task complexity and interaction depth.",
+   "fsq_bad": null,
+   "cpq": "For LLM-based metric evaluation, we adopt GPT-4o~\\cite{achiam2023gpt}.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance comparisons on J1-EVAL. KQ: Knowledge Questioning, LC: Legal Consultation, CD: Complaint Drafting, DD: Defence Drafting, CI: Civil Court, CR: Criminal Court. Best results are in bold and ``-'' denotes failure to complete the task.",
+    "row_group": "Autonomous Tool Usage within Reasoning (with Qwen3-32B)",
+    "row_label": "LawThinker (ours)",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "3*Methods",
+      "header": "(lr)2-2 (lr)3-3 (lr)4-5 (lr)6-7 (lr)8-11 (lr)12-16",
+      "direction": null,
+      "value": "LawThinker (ours)"
+     },
+     {
+      "index": 1,
+      "group": "Level-I",
+      "header": "Avg.",
+      "direction": null,
+      "value": "64.1"
+     },
+     {
+      "index": 2,
+      "group": "Level-I",
+      "header": "Avg.",
+      "direction": null,
+      "value": "52.4"
+     },
+     {
+      "index": 3,
+      "group": "Level-II",
+      "header": "FOR",
+      "direction": null,
+      "value": "87.7"
+     },
+     {
+      "index": 4,
+      "group": "Level-II",
+      "header": "DOC",
+      "direction": null,
+      "value": "75.6"
+     },
+     {
+      "index": 5,
+      "group": "Level-II",
+      "header": "FOR",
+      "direction": null,
+      "value": "81.4"
+     },
+     {
+      "index": 6,
+      "group": "Level-II",
+      "header": "DOC",
+      "direction": null,
+      "value": "60.3"
+     },
+     {
+      "index": 7,
+      "group": "Level-III",
+      "header": "PFS",
+      "direction": null,
+      "value": "50.3"
+     },
+     {
+      "index": 8,
+      "group": "Level-III",
+      "header": "JUD",
+      "direction": null,
+      "value": "28.5"
+     },
+     {
+      "index": 9,
+      "group": "Level-III",
+      "header": "REA",
+      "direction": null,
+      "value": "44.0"
+     },
+     {
+      "index": 10,
+      "group": "Level-III",
+      "header": "LAW",
+      "direction": null,
+      "value": "23.2"
+     },
+     {
+      "index": 11,
+      "group": "Level-III",
+      "header": "PFS",
+      "direction": null,
+      "value": "41.5"
+     },
+     {
+      "index": 12,
+      "group": "Level-III",
+      "header": "CRI",
+      "direction": null,
+      "value": "84.1"
+     },
+     {
+      "index": 13,
+      "group": "Level-III",
+      "header": "VER",
+      "direction": null,
+      "value": "69.7"
+     },
+     {
+      "index": 14,
+      "group": "Level-III",
+      "header": "REA",
+      "direction": null,
+      "value": "63.9"
+     },
+     {
+      "index": 15,
+      "group": "Level-III",
+      "header": "LAW",
+      "direction": null,
+      "value": "40.4 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Autonomous Tool Usage within Reasoning (with Qwen3-32B)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "backbone_quote": "\nWe compare our method against three categories of baseline approaches. \\textbf{\\textit{(1) Direct Reasoning:}} We employ different types of models to drive the legal agent, including both general-purpose multilingual LLMs and legal-specific LLMs: Qwen2.5-7B-Instruct~\\cite{yang2025qwen2}, Qwen3-8B/14B/32B~\\cite{yang2025qwen3}, Ministral-8B-Instruct-2410~\\cite{chaplot2023albert}, GLM-4-9B-Chat~\\cite{glm2024chatglm}, Gemma3-12B-IT~\\cite{gemma_2025}; ChatLaw2-7B~\\cite{cui2023chatlaw}, and LawLLM-7B~\\cite{yue2023disclawllm,yue2024lawllm}. \\textbf{\\textit{(2) Workflow-based Methods:}} ReAct~\\cite{yao2022react} interleaves reasoning with task-specific actions, Plan-and-Solve~\\cite{wang2023plan} first decomposes the overall task into a sequence of manageable subtasks and then solves them according to a predefined plan, and Plan-and-Execute~\\cite{topsakal2023creating} formulates a multi-step plan that is executed sequentially, with the model revisiting and refining the plan upon task completion. \\textbf{\\textit{(3) Autonomous Tool Usage within Reasoning:}} Search-o1~\\cite{li2025search} augments reasoning by dynamically retrieving external knowledge when the model encounters uncertain or ambiguous information. For a fair comparison, we provide all baseline methods with access to exploration tools.",
+     "method_type_reason": "LawThinker is a single legal agent system that uses exploration, checking, and memory tools to solve the benchmark tasks; it is not a multi-agent system and not merely the environment/harness. The paper reports it as \"ours\" in the results table, i.e., a solver competing on J1-EVAL/J1-EVAL-like tasks.",
+     "score_settings": [
+      {
+       "setting": "Level-I, KQ Avg.",
+       "score": "64.1",
+       "quote": "LawThinker (ours) & \\textbf{64.1} & \\textbf{52.4} & \\textbf{87.7} & 75.6 & \\textbf{81.4} & \\textbf{60.3} & \\textbf{50.3} & \\textbf{28.5} & \\textbf{44.0} & \\textbf{23.2} & \\textbf{41.5} & \\textbf{84.1} & \\textbf{69.7} & \\textbf{63.9} & \\textbf{40.4} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Level-I, LC Avg.",
+       "score": "52.4",
+       "quote": "LawThinker (ours) & \\textbf{64.1} & \\textbf{52.4} & \\textbf{87.7} & 75.6 & \\textbf{81.4} & \\textbf{60.3} & \\textbf{50.3} & \\textbf{28.5} & \\textbf{44.0} & \\textbf{23.2} & \\textbf{41.5} & \\textbf{84.1} & \\textbf{69.7} & \\textbf{63.9} & \\textbf{40.4} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Level-II, CD FOR",
+       "score": "87.7",
+       "quote": "LawThinker (ours) & \\textbf{64.1} & \\textbf{52.4} & \\textbf{87.7} & 75.6 & \\textbf{81.4} & \\textbf{60.3} & \\textbf{50.3} & \\textbf{28.5} & \\textbf{44.0} & \\textbf{23.2} & \\textbf{41.5} & \\textbf{84.1} & \\textbf{69.7} & \\textbf{63.9} & \\textbf{40.4} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Level-II, CD DOC",
+       "score": "75.6",
+       "quote": "LawThinker (ours) & \\textbf{64.1} & \\textbf{52.4} & \\textbf{87.7} & 75.6 & \\textbf{81.4} & \\textbf{60.3} & \\textbf{50.3} & \\textbf{28.5} & \\textbf{44.0} & \\textbf{23.2} & \\textbf{41.5} & \\textbf{84.1} & \\textbf{69.7} & \\textbf{63.9} & \\textbf{40.4} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Level-II, DD FOR",
+       "score": "81.4",
+       "quote": "LawThinker (ours) & \\textbf{64.1} & \\textbf{52.4} & \\textbf{87.7} & 75.6 & \\textbf{81.4} & \\textbf{60.3} & \\textbf{50.3} & \\textbf{28.5} & \\textbf{44.0} & \\textbf{23.2} & \\textbf{41.5} & \\textbf{84.1} & \\textbf{69.7} & \\textbf{63.9} & \\textbf{40.4} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Level-II, DD DOC",
+       "score": "60.3",
+       "quote": "LawThinker (ours) & \\textbf{64.1} & \\textbf{52.4} & \\textbf{87.7} & 75.6 & \\textbf{81.4} & \\textbf{60.3} & \\textbf{50.3} & \\textbf{28.5} & \\textbf{44.0} & \\textbf{23.2} & \\textbf{41.5} & \\textbf{84.1} & \\textbf{69.7} & \\textbf{63.9} & \\textbf{40.4} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Level-III, CI PFS",
+       "score": "50.3",
+       "quote": "LawThinker (ours) & \\textbf{64.1} & \\textbf{52.4} & \\textbf{87.7} & 75.6 & \\textbf{81.4} & \\textbf{60.3} & \\textbf{50.3} & \\textbf{28.5} & \\textbf{44.0} & \\textbf{23.2} & \\textbf{41.5} & \\textbf{84.1} & \\textbf{69.7} & \\textbf{63.9} & \\textbf{40.4} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Level-III, CI JUD",
+       "score": "28.5",
+       "quote": "LawThinker (ours) & \\textbf{64.1} & \\textbf{52.4} & \\textbf{87.7} & 75.6 & \\textbf{81.4} & \\textbf{60.3} & \\textbf{50.3} & \\textbf{28.5} & \\textbf{44.0} & \\textbf{23.2} & \\textbf{41.5} & \\textbf{84.1} & \\textbf{69.7} & \\textbf{63.9} & \\textbf{40.4} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Level-III, CI REA",
+       "score": "44.0",
+       "quote": "LawThinker (ours) & \\textbf{64.1} & \\textbf{52.4} & \\textbf{87.7} & 75.6 & \\textbf{81.4} & \\textbf{60.3} & \\textbf{50.3} & \\textbf{28.5} & \\textbf{44.0} & \\textbf{23.2} & \\textbf{41.5} & \\textbf{84.1} & \\textbf{69.7} & \\textbf{63.9} & \\textbf{40.4} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Level-III, CI LAW",
+       "score": "23.2",
+       "quote": "LawThinker (ours) & \\textbf{64.1} & \\textbf{52.4} & \\textbf{87.7} & 75.6 & \\textbf{81.4} & \\textbf{60.3} & \\textbf{50.3} & \\textbf{28.5} & \\textbf{44.0} & \\textbf{23.2} & \\textbf{41.5} & \\textbf{84.1} & \\textbf{69.7} & \\textbf{63.9} & \\textbf{40.4} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Level-III, CR PFS",
+       "score": "41.5",
+       "quote": "LawThinker (ours) & \\textbf{64.1} & \\textbf{52.4} & \\textbf{87.7} & 75.6 & \\textbf{81.4} & \\textbf{60.3} & \\textbf{50.3} & \\textbf{28.5} & \\textbf{44.0} & \\textbf{23.2} & \\textbf{41.5} & \\textbf{84.1} & \\textbf{69.7} & \\textbf{63.9} & \\textbf{40.4} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Level-III, CR CRI",
+       "score": "84.1",
+       "quote": "LawThinker (ours) & \\textbf{64.1} & \\textbf{52.4} & \\textbf{87.7} & 75.6 & \\textbf{81.4} & \\textbf{60.3} & \\textbf{50.3} & \\textbf{28.5} & \\textbf{44.0} & \\textbf{23.2} & \\textbf{41.5} & \\textbf{84.1} & \\textbf{69.7} & \\textbf{63.9} & \\textbf{40.4} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Level-III, CR VER",
+       "score": "69.7",
+       "quote": "LawThinker (ours) & \\textbf{64.1} & \\textbf{52.4} & \\textbf{87.7} & 75.6 & \\textbf{81.4} & \\textbf{60.3} & \\textbf{50.3} & \\textbf{28.5} & \\textbf{44.0} & \\textbf{23.2} & \\textbf{41.5} & \\textbf{84.1} & \\textbf{69.7} & \\textbf{63.9} & \\textbf{40.4} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Level-III, CR REA",
+       "score": "63.9",
+       "quote": "LawThinker (ours) & \\textbf{64.1} & \\textbf{52.4} & \\textbf{87.7} & 75.6 & \\textbf{81.4} & \\textbf{60.3} & \\textbf{50.3} & \\textbf{28.5} & \\textbf{44.0} & \\textbf{23.2} & \\textbf{41.5} & \\textbf{84.1} & \\textbf{69.7} & \\textbf{63.9} & \\textbf{40.4} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Level-III, CR LAW",
+       "score": "40.4",
+       "quote": "LawThinker (ours) & \\textbf{64.1} & \\textbf{52.4} & \\textbf{87.7} & 75.6 & \\textbf{81.4} & \\textbf{60.3} & \\textbf{50.3} & \\textbf{28.5} & \\textbf{44.0} & \\textbf{23.2} & \\textbf{41.5} & \\textbf{84.1} & \\textbf{69.7} & \\textbf{63.9} & \\textbf{40.4} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We conduct a comprehensive evaluation on J1-EVAL~\\cite{j1}, which comprises 508 distinct real-world judicial environments spanning six scenario types, organized into three hierarchical levels according to task complexity and interaction depth.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We conduct a comprehensive evaluation on J1-EVAL~\\cite{j1}, which comprises 508 distinct real-world judicial environments spanning six scenario types, organized into three hierarchical levels according to task complexity and interaction depth.",
+       "roles": [
+        "names_benchmark",
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "LawThinker (ours) & \\textbf{64.1} & \\textbf{52.4} & \\textbf{87.7} & 75.6 & \\textbf{81.4} & \\textbf{60.3} & \\textbf{50.3} & \\textbf{28.5} & \\textbf{44.0} & \\textbf{23.2} & \\textbf{41.5} & \\textbf{84.1} & \\textbf{69.7} & \\textbf{63.9} & \\textbf{40.4} \\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "For evaluation metrics, we adopt the same measures as those used in J1-EVAL. Given the varying complexity across judicial environments, it adopts fine-grained, scenario-specific evaluations, combining \\textit{rule-based} and \\textit{LLM-based} approaches. For Level-I, which includes both binary questions and open-ended queries, we report the average score across these two question types. For Level-II, the Format-Following Score (FOR) assesses adherence to document structure, focusing on the ordering and presence of required components, while the Document Score (DOC) evaluates the accuracy and completeness of the content, such as the information of plaintiff and defendant, claims, and supporting evidence. For Level-III, the Procedural-Following Score (PFS) measures the completeness of different stages in court proceedings; the Civil Judgment Score (JUD) evaluates the accuracy of judicial decisions; Crime Accuracy (CRI) assesses the correctness of predicted charges; VER measures the accuracy of fines and sentences using log-distance; and Law Accuracy (LAW) evaluates the completeness and correctness of cited legal provisions.",
+     "full_set_quote": "We conduct a comprehensive evaluation on J1-EVAL~\\cite{j1}, which comprises 508 distinct real-world judicial environments spanning six scenario types, organized into three hierarchical levels according to task complexity and interaction depth.",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "We use Qwen3-32B to drive the environment, where it plays the role of non-critical agents such as general public, plaintiffs and defendants.",
+     "repro_evidence": "We use Qwen3-32B to drive the environment, where it plays the role of non-critical agents such as general public, plaintiffs and defendants. To avoid unbounded interaction loops due to model limitations while ensuring sufficient conversational coverage, we impose an upper bound on the number of interaction rounds for each scenario: 15 for knowledge questioning, 10 for legal consultation, 30 for complaint drafting, 30 for defence drafting, 60 for civil court, and 50 for criminal court. For LLM-based metric evaluation, we adopt GPT-4o~\\cite{achiam2023gpt}. All experiments are conducted on two NVIDIA A800-80GB GPUs.",
+     "evaluated_target": "variant",
+     "parent_score": "64.1",
+     "confidence": 0.89
+    },
+    "n_changed": 17
+   },
+   "backbone": "Qwen3-32B",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.12056",
+   "sysk": "lawthinker"
+  },
+  {
+   "m": "GLM-4-Plus",
+   "s": "0.7499",
+   "n": 74.99,
+   "sd": "75.0",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "ALL success rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is a table row for GLM-4-Plus under the ReAct method on LegalAgentBench, and 0.7499 appears in the ALL column (success rate).",
+   "bq": "\\multirow{3}{*}{GLM-4-Plus}         & ReAct  & 0.9131          & 0.8104          & 0.6417          & 0.6167          & 0.4300          & 0.7659          & 0.7499          & 11,739,861 \\\\",
+   "sq": "\\multirow{3}{*}{GLM-4-Plus}         & ReAct  & 0.9131          & 0.8104          & 0.6417          & 0.6167          & 0.4300          & 0.7659          & 0.7499          & 11,739,861 \\\\",
+   "ev": [],
+   "paper": "LegalAgentBench: Evaluating LLM Agents in Legal Domain",
+   "arxiv": "2412.17259",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "The success rate of different baselines on LegalAgentBench. P-S represents the Plan-and-Solve method, and P-E represents the Plan-and-Execute method. The best results are highlighted in bold.",
+    "row_group": "GLM-4-Plus",
+    "row_label": "3*GLM-4-Plus",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3*GLM-4-Plus"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "ReAct"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.9131"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.8104"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6417"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6167"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.4300"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.7659"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.7499"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "11,739,861"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GLM-4-Plus",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-12",
+   "release": null,
+   "maker": null,
+   "pk": "2412.17259",
+   "sysk": "glm4plus"
+  },
+  {
+   "m": "LLaMa3.1-8B",
+   "s": "0.2359",
+   "n": 23.59,
+   "sd": "23.6",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "ALL success rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the claimed method LLaMa3.1-8B with method ReAct, and the ALL column value is 0.2359, which corresponds to the stated ALL success rate on LegalAgentBench.",
+   "bq": "\\multirow{3}{*}{LLaMa3.1-8B} & ReAct  & 0.6019          & 0.1542          & 0.0750          & 0.0708          & 0.0600          & 0.0872          & 0.2359          & 50,661,127 \\\\",
+   "sq": "\\multirow{3}{*}{LLaMa3.1-8B} & ReAct  & 0.6019          & 0.1542          & 0.0750          & 0.0708          & 0.0600          & 0.0872          & 0.2359          & 50,661,127 \\\\",
+   "ev": [],
+   "paper": "LegalAgentBench: Evaluating LLM Agents in Legal Domain",
+   "arxiv": "2412.17259",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "The success rate of different baselines on LegalAgentBench. P-S represents the Plan-and-Solve method, and P-E represents the Plan-and-Execute method. The best results are highlighted in bold.",
+    "row_group": "LLaM",
+    "row_label": "3*LLaMa3.1-8B",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3*LLaMa3.1-8B"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "ReAct"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6019"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1542"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0750"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0708"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0600"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0872"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.2359"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "50,661,127"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "LLaM",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-12",
+   "release": null,
+   "maker": null,
+   "pk": "2412.17259",
+   "sysk": "llama318b"
+  },
+  {
+   "m": "Qwen-max",
+   "s": "0.7422",
+   "n": 74.22,
+   "sd": "74.2",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "ALL success rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt shows the Qwen-max row with method ReAct and ALL = 0.7422 on LegalAgentBench. This matches the claimed method, benchmark, metric, and score.",
+   "bq": "\\multirow{3}{*}{Qwen-max}          & ReAct  & 0.9062          & 0.7917          & 0.6333          & 0.5833          & 0.6083          & 0.6662          & 0.7422          & 11,473,873 \\\\",
+   "sq": "\\multirow{3}{*}{Qwen-max}          & ReAct  & 0.9062          & 0.7917          & 0.6333          & 0.5833          & 0.6083          & 0.6662          & 0.7422          & 11,473,873 \\\\",
+   "ev": [],
+   "paper": "LegalAgentBench: Evaluating LLM Agents in Legal Domain",
+   "arxiv": "2412.17259",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "The success rate of different baselines on LegalAgentBench. P-S represents the Plan-and-Solve method, and P-E represents the Plan-and-Execute method. The best results are highlighted in bold.",
+    "row_group": "Qwen-max",
+    "row_label": "3*Qwen-max",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3*Qwen-max"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "ReAct"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.9062"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.7917"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6333"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.5833"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6083"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6662"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.7422"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "11,473,873"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Qwen-max",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-12",
+   "release": null,
+   "maker": null,
+   "pk": "2412.17259",
+   "sysk": "qwenmax"
+  },
+  {
+   "m": "Claude-sonnet",
+   "s": "0.6703",
+   "n": 67.03,
+   "sd": "67.0",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "ALL success rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for Claude-sonnet under method P-E, and the ALL success rate is 0.6703 on LegalAgentBench.",
+   "bq": "\\multirow{3}{*}{Claude-sonnet}     & P-E    & 0.8700          & 0.6771          & 0.5333          & 0.4667          & 0.4717          & 0.8610          & 0.6703          & 13,566,119 \\\\",
+   "sq": "\\multirow{3}{*}{Claude-sonnet}     & P-E    & 0.8700          & 0.6771          & 0.5333          & 0.4667          & 0.4717          & 0.8610          & 0.6703          & 13,566,119 \\\\",
+   "ev": [],
+   "paper": "LegalAgentBench: Evaluating LLM Agents in Legal Domain",
+   "arxiv": "2412.17259",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "The success rate of different baselines on LegalAgentBench. P-S represents the Plan-and-Solve method, and P-E represents the Plan-and-Execute method. The best results are highlighted in bold.",
+    "row_group": "Claude-sonnet",
+    "row_label": "3*Claude-sonnet",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3*Claude-sonnet"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "P-E"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.8700"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6771"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.5333"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.4667"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.4717"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.8610"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6703"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "13,566,119"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Claude-sonnet",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-12",
+   "release": null,
+   "maker": null,
+   "pk": "2412.17259",
+   "sysk": "claudesonnet"
+  },
+  {
+   "m": "GPT-3.5",
+   "s": "0.2986",
+   "n": 29.86,
+   "sd": "29.9",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "ALL success rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The evidence quote matches the claimed row exactly for GPT-3.5 with method ReAct and ALL success rate = 0.2986 on LegalAgentBench.",
+   "bq": "\\multirow{3}{*}{GPT-3.5}           & ReAct  & 0.6421          & 0.2854          & 0.1167          & 0.1000          & 0.1333          & 0.0852          & 0.2986          & 11,357,664 \\\\",
+   "sq": "\\multirow{3}{*}{GPT-3.5}           & ReAct  & 0.6421          & 0.2854          & 0.1167          & 0.1000          & 0.1333          & 0.0852          & 0.2986          & 11,357,664 \\\\",
+   "ev": [],
+   "paper": "LegalAgentBench: Evaluating LLM Agents in Legal Domain",
+   "arxiv": "2412.17259",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "The success rate of different baselines on LegalAgentBench. P-S represents the Plan-and-Solve method, and P-E represents the Plan-and-Execute method. The best results are highlighted in bold.",
+    "row_group": "GPT",
+    "row_label": "3*GPT-3.5",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3*GPT-3.5"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "ReAct"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6421"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.2854"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1167"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1000"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.1333"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.0852"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.2986"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "11,357,664"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GPT",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-12",
+   "release": null,
+   "maker": null,
+   "pk": "2412.17259",
+   "sysk": "gpt35"
+  },
+  {
+   "m": "GPT-4o-mini",
+   "s": "0.6161",
+   "n": 61.61,
+   "sd": "61.6",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "ALL success rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is for GPT-4o-mini with ReAct on LegalAgentBench, and the 0.6161 value appears in the ALL column of the table header/context, matching the claimed metric.",
+   "bq": "\\multirow{3}{*}{GPT-4o-mini}       & ReAct  & \\textbf{0.9333}          & 0.6500          & 0.4000          & 0.4208          & 0.2583          & 0.6087          & 0.6161          & 13,332,418 \\\\",
+   "sq": "\\multirow{3}{*}{GPT-4o-mini}       & ReAct  & \\textbf{0.9333}          & 0.6500          & 0.4000          & 0.4208          & 0.2583          & 0.6087          & 0.6161          & 13,332,418 \\\\",
+   "ev": [],
+   "paper": "LegalAgentBench: Evaluating LLM Agents in Legal Domain",
+   "arxiv": "2412.17259",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "The success rate of different baselines on LegalAgentBench. P-S represents the Plan-and-Solve method, and P-E represents the Plan-and-Execute method. The best results are highlighted in bold.",
+    "row_group": "GPT-4o-mini",
+    "row_label": "3*GPT-4o-mini",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3*GPT-4o-mini"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "ReAct"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.9333"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6500"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.4000"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.4208"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.2583"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6087"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6161"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "13,332,418"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GPT-4o-mini",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-12",
+   "release": null,
+   "maker": null,
+   "pk": "2412.17259",
+   "sysk": "gpt4omini"
+  },
+  {
+   "m": "GPT-4o",
+   "s": "0.7908",
+   "n": 79.08,
+   "sd": "79.1",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "ALL success rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is GPT-4o on LegalAgentBench, and 0.7908 appears in the ALL success rate column for the ReAct setting. The surrounding table confirms this exact value in the GPT-4o row.",
+   "bq": "\\multirow{3}{*}{GPT-4o}             & ReAct  & 0.9262 & \\textbf{0.8396} & \\textbf{0.7500} & \\textbf{0.6417} & \\textbf{0.6117} & 0.6541          & \\textbf{0.7908} & 11,206,957 \\\\",
+   "sq": "\\multirow{3}{*}{GPT-4o}             & ReAct  & 0.9262 & \\textbf{0.8396} & \\textbf{0.7500} & \\textbf{0.6417} & \\textbf{0.6117} & 0.6541          & \\textbf{0.7908} & 11,206,957 \\\\",
+   "ev": [],
+   "paper": "LegalAgentBench: Evaluating LLM Agents in Legal Domain",
+   "arxiv": "2412.17259",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "The success rate of different baselines on LegalAgentBench. P-S represents the Plan-and-Solve method, and P-E represents the Plan-and-Execute method. The best results are highlighted in bold.",
+    "row_group": "GPT-4o",
+    "row_label": "3*GPT-4o",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3*GPT-4o"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "ReAct"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.9262"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.8396"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.7500"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6417"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6117"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.6541"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.7908"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "11,206,957"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GPT-4o",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-12",
+   "release": null,
+   "maker": null,
+   "pk": "2412.17259",
+   "sysk": "gpt4o"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 1,
+ "legitimacy": "ok",
+ "independent_adopters": 3,
+ "official": false,
+ "board_failed": null
+}

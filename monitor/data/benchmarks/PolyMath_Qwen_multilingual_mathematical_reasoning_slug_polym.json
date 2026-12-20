@@ -1,0 +1,5042 @@
+{
+ "name": "PolyMath (Qwen multilingual mathematical reasoning, slug polymath_qwen). NOT to be confused with PolyMATH arXiv:2410.14702, a separate multimodal math benchmark (name collision).",
+ "short": "PolyMath (Qwen multilingual mathematical…)",
+ "tier": "M",
+ "tier_reason": "the strongest published result here is a plain model, not an agent — Qwen3-235B-A22B-Thinking (bare model, thinking mode) — rank 1 on the benchmark's official leaderboard at 54.6 Overall (DW-ACC); corroborated at 54.7 in arXiv 2509.17765. There is no scaffolding advantage to measure: beating it says nothing about multi-agent systems, and losing to it says nothing about what scaffolding buys",
+ "run_value": {
+  "tier": "M",
+  "reason": "the strongest published result here is a plain model, not an agent — Qwen3-235B-A22B-Thinking (bare model, thinking mode) — rank 1 on the benchmark's official leaderboard at 54.6 Overall (DW-ACC); corroborated at 54.7 in arXiv 2509.17765. There is no scaffolding advantage to measure: beating it says nothing about multi-agent systems, and losing to it says nothing about what scaffolding buys",
+  "version": "rv1",
+  "scaffold_gain": 45.3,
+  "runnable_opponent": {
+   "method": "Valley3",
+   "score": "35.3",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "CAT-Thinking",
+   "score": "100",
+   "metric": "std range",
+   "kind": null
+  },
+  "model_baseline": {
+   "method": "Qwen3-235B-A22B",
+   "score": "54.7"
+  },
+  "n_mas": 0,
+  "n_sas": 1,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": false,
+   "holder": "Qwen3-235B-A22B-Thinking (bare model, thinking mode) — rank 1 on the benchmark's official leaderboard",
+   "score": "54.6 Overall (DW-ACC); corroborated at 54.7 in arXiv 2509.17765",
+   "source": "https://qwen-polymath.github.io/ (official leaderboard, rank 1, retrieved 2026-08-05); arXiv 2509.17765 (Qwen3-Omni Technical Report)",
+   "correction": "Qwen3-235B-A22B-Thinking, 54.6 DW-ACC Overall (official board rank 1, qwen-polymath.github.io, retrieved 2026-08-05; corroborated 54.7 in arXiv 2509.17765). NOTE: the 50.0 the entry cites as a 'bolded competitor cell' is actually Valley3 32B Think — the comparator's own system in another configuration — and must not be used as a beat.",
+   "why": "Upheld, but one strand of the reasoning is wrong and I corrected it. The official leaderboard is genuinely in the record (leaderboard_official, url qwen-polymath.github.io, board_kind=official, published_by the benchmark's own team, 44 rows) with rank 1 Qwen3-235B-A22B-Thinking Overall 54.6, Gemini-2.5-pro 52.2, Qwen3-32B-Thinking 47.4 — all far above Valley3's 35.3, and independently corroborated",
+   "frame_note": "The board's headline is DW-ACC Overall averaged over 18 languages, matching the benchmark record's stored sota_claim of 54.6. Valley3's 35.3 is a 'score' on the PolyMath row of its own multilingual table (evaluated_targe",
+   "version": "sotaholder1"
+  },
+  "eval_n": null,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "Multilingual mathematical reasoning (K-12 to Olympiad/frontier, 18 languages)",
+ "year": 2025,
+ "sota_claim": "54.6 (DW-ACC overall)",
+ "openness": "open-weights",
+ "primary_metric": "accuracy",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "acc accuracy pass 1",
+ "metric_defs": {
+  "accuracy": {
+   "names": [
+    "DW-ACC",
+    "ACC"
+   ],
+   "quote": "Finally, we calculate the overall benchmark score with the DW-ACC metric introduced in Section \\ref{sec:metric}.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": true
+  },
+  "pass": {
+   "names": [
+    "pass@1"
+   ],
+   "quote": "At each level, we obtain an accuracy (ACC) result for each model and language, corresponding to the \\texttt{pass@1} metric.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "average 16": {
+   "names": [
+    "average@16"
+   ],
+   "quote": "Each model is tested 16 times under fixed hyperparameters, and we report the average as \\texttt{average@16}.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "std": {
+   "names": [
+    "std."
+   ],
+   "quote": "The last two columns of Table \\ref{tab:main-results} show the ACC differences ({\\it std.} and {\\it range}) across languages, revealing the following language gaps:",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "range": {
+   "names": [
+    "range"
+   ],
+   "quote": "The last two columns of Table \\ref{tab:main-results} show the ACC differences ({\\it std.} and {\\it range}) across languages, revealing the following language gaps:",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "lc": {
+   "names": [
+    "LC"
+   ],
+   "quote": "We define LC as follows.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "language level pearson": {
+   "names": [
+    "language-level Pearson correlation coefficient"
+   ],
+   "quote": "The results are shown on the right side of Table~\\ref{tab:lang-cons}, where we use the language-level Pearson correlation coefficient for measurement.",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "llm judge": {
+   "names": [
+    "LLM judge"
+   ],
+   "quote": "An LLM-judged score in an HLE-style evaluation, where higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "fraction of reasoning ": {
+   "names": [
+    "Fraction of reasoning traces in Japanese"
+   ],
+   "quote": "The percentage of reasoning traces whose <think> blocks contain hiragana; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "score": {
+   "names": [
+    "score"
+   ],
+   "quote": "A benchmark-specific composite score; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 54,
+ "papers": 18,
+ "rowcount": 21,
+ "when": "2025-04",
+ "ver": "e12",
+ "arxiv": "2504.18428",
+ "rows": [
+  {
+   "m": "WeLM-HD4-80B and WeLM-80B",
+   "s": "62.3",
+   "n": 62.3,
+   "sd": "62.3",
+   "conv": false,
+   "mk": "language level pearson",
+   "mkname": "language-level Pearson correlation coefficient",
+   "metric": "LLM judge (HLE-style)",
+   "sub": "fine_tuned",
+   "sub_why": "Paper-built hidden decoding method, not a bare called model",
+   "mnote": {
+    "kind": "other",
+    "label": "LLM judge (HLE-style)",
+    "why": "this row reports LLM judge (HLE-style); this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table explicitly lists PolyMath with scores 59.4 (WeLM-80B) and 62.3 (WeLM-HD4-80B). The claimed row matches the right benchmark, method family, backbone column, and metric context.",
+   "bq": "PolyMath          & 59.4 & 62.3 \\\\",
+   "sq": "PolyMath          & 59.4 & 62.3 \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{\\textbf{Additional benchmarks for WeLM-HD4-80B.} The highlighted column is WeLM-HD4-80B, compared against the matched non-HD WeLM-80B under the same early SFT-only post-training recipe as Table~\\ref{tab:main_moe}. $^{\\dagger}$External evaluations outside our harness.}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "For early post-training results (Tables~\\ref{tab:main_moe} and~\\ref{tab:main_80b}), we evaluate on recent hard benchmarks covering mathematics and science (HMMT and MathArena Apex~\\citep{balunovic2025matharena}, IMO-AnswerBench~\\citep{luong2025imobench}, FrontierMath~\\citep{glazer2024frontiermath}, PolyMath~\\citep{wang2025polymath}, GPQA~\\citep{rein2024gpqa}, PHYBench~\\citep{qiu2025phybench}, CritPt~\\citep{zhu2025critpt}),",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Hidden Decoding at Scale: Latent Computation Scaling for Large Language Models",
+   "arxiv": "2607.08186",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "Most math, science, and knowledge benchmarks are open-ended: the model writes a full solution, and an LLM judge compares its final answer to the gold answer for equivalence, following the protocol of Humanity's Last Exam~\\citep{phan2025hle} (we refer to this as HLE-style judging). This covers FrontierMath, MathArena Apex, PHYBench, PolyMath, MMMLU, and HLE itself; the math benchmarks use Qwen3.5-397B-A17B as a fixed judge model.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "At frontier scale, we train WeLM-HD4-80B and WeLM-HD4-617B at $n{=}4$ and improve their matched non-HD baselines, making Hidden Decoding the first demonstrated sequence-length scaling method at the 100B+ MoE scale.",
+    "claims_to_beat": "their matched non-HD baselines, WeLM-80B and WeLM-617B",
+    "on_what": "improve their matched non-HD baselines at frontier scale (the paper’s reported performance gain, not PolyMath’s usual score)",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "WeLM-HD4-80B / WeLM-HD4-617B (Early SFT)",
+     "backbone": "WeLM-80B and WeLM-617B",
+     "backbone_quote": "We compare each HD4 model with its matched non-HD counterpart: WeLM-80B vs.\\ WeLM-HD4-80B and WeLM-617B vs.\\ WeLM-HD4-617B.",
+     "method_type_reason": "This is a model result, not an environment or benchmark harness: the paper is reporting a solver (the WeLM HD4 model) evaluated on PolyMath via prompting/judging, not an agent with tools or a reference implementation.",
+     "score_settings": [
+      {
+       "setting": "WeLM-HD4-80B",
+       "score": "62.3",
+       "quote": "PolyMath          & 59.4 & 62.3 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_evidence": [],
+     "metric_quote": "PolyMath          & 1  & LLM judge (HLE-style)",
+     "evaluated_full_set": true,
+     "full_set_quote": "PolyMath          & 1  & LLM judge (HLE-style)",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark": false,
+     "sampling_quote": "PolyMath          & 1  & LLM judge (HLE-style)",
+     "repro_evidence": "The paper specifies the benchmark name, the evaluation style, and the run count in the evaluation configuration table: \"PolyMath          & 1  & LLM judge (HLE-style)\". It does not provide public code for the PolyMath evaluation harness in the excerpt, only the scoring configuration.",
+     "parent_score": "59.4",
+     "confidence": 0.92
+    },
+    "n_changed": 16
+   },
+   "backbone": "WeLM-80B",
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.08186",
+   "sysk": "welmhd480bandwelm80b"
+  },
+  {
+   "m": "CAT-Thinking",
+   "s": "100",
+   "n": 100.0,
+   "sd": "100",
+   "conv": false,
+   "mk": "std range",
+   "mkname": "std. / range",
+   "metric": "Fraction of reasoning traces in Japanese, measured as <think> blocks containing hiragana (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Fraction of reasoning ",
+    "why": "this row reports Fraction of reasoning traces in Japanese, measured as <think> blocks containing hiragana (%); this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "Language-Media-Lab/commonsense-moral-ja",
+   "cov": "unrelated",
+   "pushed": "2025-11-20T07:04:16Z",
+   "archived": false,
+   "stars": 15,
+   "official": "no_repo_of_its_own",
+   "attr": "ok",
+   "anote": "The quoted row is in the table for the metric 'Fraction of reasoning traces in Japanese, measured as <think> blocks containing hiragana (%)'. For PolyMath (En), CAT-Thinking is listed with 100, matching the claim exactly. The method name CAT-Thinking is a real system in the surrounding paper.",
+   "bq": "We evaluate on coding with MBPP~\\citep{austin2021programsynthesislargelanguage}, HumanEval~\\citep{chen2021evaluatinglargelanguagemodels}, its Japanese translation JHumanEval\\footnote{\\url{https://github.com/KuramitsuLab/jhuman-eval}}, and LiveCodeBench~v6~\\citep{jain2025livecodebench}, and on math and science using GPQA Main~\\citep{rein2024gpqa} and PolyMath~\\citep{wang2026polymath}, each in English and Japanese, and AIME~2026~\\citep{dekoninck2026matharena}.",
+   "sq": "PolyMath (En)       & 100 &   0 &   0 \\\\",
+   "ev": [
+    {
+     "quote": "PolyMath (En)       & 100 &   0 &   0 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "PolyMath (Ja)       & 100 &  53 &  33 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Cost of Reasoning in non-English Languages: A Case Study on Japanese",
+   "arxiv": "2607.10114",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "The resulting model achieves 100\\% Japanese reasoning traces on all evaluated benchmarks, including those whose instructions are entirely in English.",
+    "claims_to_beat": "the English reasoning models",
+    "on_what": "Japanese reasoning traces on all evaluated benchmarks",
+    "why_different_measure": "a new capability the old measure cannot see",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "backbone": "Qwen-3",
+     "method_type_reason": "CAT-Thinking is a solver/model that directly generates answers and reasoning traces; it is not an environment or benchmark harness, and it does not involve inter-agent communication.",
+     "benchmark_binding_quote": "PolyMath (En)       & 100 &   0 &   0 \\\\",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "Table~\\ref{tab:lang-consistency} reports the fraction of <think> blocks with Japanese.",
+     "trained_on_benchmark": false,
+     "trained_on_benchmark_quote": null,
+     "sampling": "single",
+     "repro_evidence": "The paper provides benchmark results and enough evaluation detail to identify the model and metric, but the excerpt does not provide public runnable code or a fully specified end-to-end harness for reproducing the benchmark evaluation independently.",
+     "confidence": 0.88
+    },
+    "n_changed": 10
+   },
+   "backbone": "Qwen-3-8B / Qwen-3-Swallow-8B-RL",
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.10114",
+   "sysk": "catthinking"
+  },
+  {
+   "m": "Valley3",
+   "s": "35.3",
+   "n": 35.3,
+   "sd": "35.3",
+   "conv": false,
+   "mk": "std range",
+   "mkname": "std. / range",
+   "metric": "score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "score",
+    "why": "this row reports score; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) bytedance/Valley",
+   "url": "bytedance/Valley",
+   "cov": "full",
+   "pushed": "2026-05-08T11:32:16Z",
+   "archived": false,
+   "stars": 289,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The surrounding table row is explicitly for PolyMath, and the 35.3 value appears in the first result column under Valley3 32B Instruct. The claim matches the Valley3 method on the PolyMath benchmark with metric 'score'.",
+   "bq": "We evaluate Valley3’s language understanding and reasoning abilities on the SuperGPQA~\\citep{pteam2025supergpqascalingllmevaluation} and PolyMATH~\\citep{wang2025polymath} benchmarks, focusing on cross-domain generalization and multilingual reasoning.",
+   "sq": "& PolyMath & 35.3 & \\textbf{50.0} & 34.9 & 30.9 & 39.5 & 30.7 & 32.0  \\\\",
+   "ev": [],
+   "paper": "Valley3: Scaling Omni Foundation Models for E-commerce",
+   "arxiv": "2605.01278",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results. To evaluate the effectiveness of Valley3, we compare it with baselines on both e-commerce and general tasks across text, image, video, and audio modalities. 0.65 3pt",
+    "row_group": "Language",
+    "row_label": "",
+    "n_header_rows": 8,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Capabilities",
+      "header": "%",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Benchmark",
+      "header": "Benchmark",
+      "direction": null,
+      "value": "PolyMath"
+     },
+     {
+      "index": 2,
+      "group": "Valley3 32B",
+      "header": "Ins.",
+      "direction": null,
+      "value": "35.3"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": "Think",
+      "direction": null,
+      "value": "50.0"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "34.9"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "30.9"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "39.5"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "30.7"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "32.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Language",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Ins.",
+     "value": "35.3",
+     "group": "Valley3 32B",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Think",
+     "value": "50.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "34.9",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "30.9",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "39.5",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "30.7",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "32.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The unlabeled column 4 matches PolyMath’s benchmark metric, which is the average of its 4 subtasks.",
+   "disagree": {
+    "extracted": "35.3",
+    "column_value": "34.9",
+    "column_header": null
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Ins.",
+     "score": "35.3"
+    },
+    {
+     "metric": "Think",
+     "score": "50.0"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "Valley3 Instruct",
+     "backbone": "Qwen3-VL 32B",
+     "backbone_quote": "At 32B, Valley3 Instruct already surpasses Qwen3-VL 32B on both SuperGPQA and PolyMath, with scores of 44.4 and 35.3 versus 43.5 and 34.9.",
+     "method_type_reason": "The excerpt reports a single model/variant evaluation row for Valley3 Instruct; it is the solver being benchmarked, not an environment or multi-agent system.",
+     "score_settings": [],
+     "evaluated_full_set": true,
+     "full_set_quote": "To comprehensively evaluate the general and omni-modal capabilities of Valley3, we conduct experiments on a diverse set of open-source benchmarks spanning multiple modalities, including text, image, video, and audio.",
+     "changed_protocol": false,
+     "repro_evidence": "We use VLMEvalKit~\\citep{duan2024vlmevalkit} and EvalScope~\\citep{evalscope_2024} as the evaluation frameworks for these open-source benchmarks.",
+     "evaluated_target": "variant",
+     "parent_score": "34.9",
+     "confidence": 0.98
+    },
+    "n_changed": 12
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.01278",
+   "sysk": "valley3"
+  },
+  {
+   "m": "self-cons (ours)",
+   "s": "20.5",
+   "n": 20.5,
+   "sd": "20.5",
+   "conv": false,
+   "mk": "average 16",
+   "mkname": "average@16",
+   "metric": "average of its 4 subtasks",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "average of its 4 subta",
+    "why": "this row reports average of its 4 subtasks; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — named only `Ours`",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the 7B row in the OOD benchmarks table for Qwen2.5-Instruct models: self-cons (ours) has PolyMath 20.5, and the caption explicitly states PolyMath is the average of its 4 subtasks. The claimed backbone family (Qwen-2.5) and metric align with the table context.",
+   "bq": "We evaluate our models trained with the GSM8k sample on three Out-of-distribution benchmarks: mGPQA, MMATH, and PolyMath.",
+   "sq": "&\\textbf{self-cons (ours)}&\\textbf{28.9} \\splus{4.3} &74.3 \\splus{3.2}& \\textbf{20.5} \\splus{2.5} \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{\\textbf{Generalization of Qwen2.5-Instruct models on Out of Distribution (OOD) benchmarks}. Results on mGPQA, MMATH, and PolyMath (average of its 4 subtasks). Note that our models were trained on questions from GSM8K only. \\textsuperscript{\\textdagger} indicates bes",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Cross-lingual Self-Consistency for Multilingual Reasoning with Language Models",
+   "arxiv": "2606.01464",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Generalization of Qwen2.5-Instruct models on Out of Distribution (OOD) benchmarks. Results on mGPQA, MMATH, and PolyMath (average of its 4 subtasks). Note that our models were trained on questions from GSM8K only. indicates best run results tab:gen-dom",
+    "row_group": "7B",
+    "row_label": "",
+    "n_header_rows": 7,
+    "columns": [
+     {
+      "index": 0,
+      "group": "4*1.5B",
+      "header": "%",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "base",
+      "header": "26.3 3.1",
+      "direction": null,
+      "value": "self-cons (ours)"
+     },
+     {
+      "index": 2,
+      "group": "22.8",
+      "header": "5.0 1.0",
+      "direction": null,
+      "value": "28.9 4.3"
+     },
+     {
+      "index": 3,
+      "group": "46.9",
+      "header": "2.2 0.8",
+      "direction": null,
+      "value": "74.3 3.2"
+     },
+     {
+      "index": 4,
+      "group": "7.5",
+      "header": "2.0 0.4",
+      "direction": null,
+      "value": "20.5 2.5"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "7B",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "These results show the potential of consistency-based methods to improve the multilingual capabilities of LLMs without requiring supervised data.",
+    "claims_to_beat": "the original model",
+    "on_what": "multilingual capabilities of LLMs",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "Qwen2.5-Instruct models",
+     "backbone_quote": "Performance of Qwen2.5-Instruct models on Out of Distribution (OOD) benchmarks",
+     "method_type": "model",
+     "method_type_reason": "The named thing is the solver/model being evaluated on the benchmark, not the environment or harness. It is a single LLM/prompting setup using self-consistency, with no multi-agent communication described.",
+     "score_settings": [
+      {
+       "setting": "7B, PolyMath",
+       "score": "20.5",
+       "quote": "&\\textbf{self-cons (ours)}&\\textbf{28.9} \\splus{4.3} &74.3 \\splus{3.2}& \\textbf{20.5} \\splus{2.5} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "1.5B, PolyMath",
+       "score": "8.1",
+       "quote": "&\\textbf{self-cons (ours)}&\\textbf{24.9} \\splus{2.1} &48.8 \\splus{1.8 }& 8.1 \\splus{0.6} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "14B, PolyMath",
+       "score": "20.9",
+       "quote": "&\\textbf{self-cons (ours)}&\\textbf{32.9} \\splus{4.7}&\\textbf{78.4} \\splus{6.2}&20.9 \\splus{3.4}\\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate our models trained with the GSM8k sample on three Out-of-the sample benchmarks: mGPQA, MMATH, and PolyMath.",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "Results on mGPQA, MMATH, and PolyMath (average of its 4 subtasks).",
+     "evaluated_full_set": true,
+     "full_set_quote": "Results on mGPQA, MMATH, and PolyMath (average of its 4 subtasks).",
+     "trained_on_benchmark_quote": null,
+     "sampling": "single",
+     "repro_evidence": "The paper provides a comparison table with numeric results and specifies the benchmark, model family, and that the models were trained and evaluated by the authors, but it does not provide a public runnable benchmark harness for PolyMath itself.",
+     "evaluated_target": "neither",
+     "confidence": 0.95
+    },
+    "n_changed": 15
+   },
+   "backbone": "Qwen-2.5 family of models",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.01464",
+   "sysk": "selfconsours"
+  },
+  {
+   "m": "PolyMath (Ours)",
+   "s": "9000",
+   "n": 9000.0,
+   "sd": "9000",
+   "conv": false,
+   "mk": "std range",
+   "mkname": "std. / range",
+   "metric": "Total Data Size",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Total Data Size",
+    "why": "this row reports Total Data Size; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The quoted value 9000 is the Total Data Size in the benchmark comparis",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — named only `Ours`",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "not_a_score",
+   "anote": "The quoted value 9000 is the Total Data Size in the benchmark comparison table, not a performance score for PolyMath on PolyMath. The row describes dataset properties (difficulty, annotator, answer type, language number, sample per language, total data size).",
+   "bq": "\\caption{Comparison between our PolyMath and other multilingual mathematical reasoning benchmarks for various dimensions.}",
+   "sq": "PolyMath (Ours) & \\makecell{Low, Medium \\\\ High, Top} & Expert & \\makecell{Numeric, Expression, \\\\Equation, Interval\\\\Set, Tuple} & 18 & 500 & 9000 \\\\",
+   "ev": [],
+   "paper": "PolyMath: Evaluating Mathematical Reasoning in Multilingual Contexts",
+   "arxiv": "2504.18428",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison between our PolyMath and other multilingual mathematical reasoning benchmarks for various dimensions. 1.2 3mm 1!",
+    "row_group": null,
+    "row_label": "PolyMath (Ours)",
+    "n_header_rows": 4,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Name",
+      "header": "Per Language",
+      "direction": null,
+      "value": "PolyMath (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "Difficulty",
+      "header": "Total",
+      "direction": null,
+      "value": "Low, Medium High, Top"
+     },
+     {
+      "index": 2,
+      "group": "Annotator",
+      "header": "Annotator",
+      "direction": null,
+      "value": "Expert"
+     },
+     {
+      "index": 3,
+      "group": "Answer",
+      "header": "Answer",
+      "direction": null,
+      "value": "Numeric, Expression, Equation, Interval Set, Tuple"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "18"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "500"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "9000"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.18428",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "polyGRPO",
+   "s": "25.97",
+   "n": 25.97,
+   "sd": "26.0",
+   "conv": true,
+   "mk": "acc accuracy pass 1",
+   "mkname": "ACC / accuracy / pass@1",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "volcengine/verl",
+   "cov": "unrelated",
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the PolyMath-Medium table for Qwen2.5-7B-Instruct; polyGRPO has AVG 25.97, and the surrounding per-language values align exactly.",
+   "bq": "\\textbf{PolyMath}~\\cite{wang2025polymath} offers a multilingual reasoning benchmark with 9,000 math problems across 18 languages at four difficulty levels. We use the \\textbf{PolyMath-medium} subset as a more challenging with125 problems.",
+   "sq": "polyGRPO & 25.97  & 29.6  & 31.2  & 26.4  & 31.2  & 24.8  & 22.4  & 28.0  & 26.4  & 24.0  & 25.6  & 23.2  & 21.6  & 23.2  & 27.2  & 20.0  & 26.4  & 22.4  & 20.8  \\",
+   "ev": [
+    {
+     "quote": "\\textbf{PolyMath-medium}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\textbf{PolyMath}~\\cite{wang2025polymath} offers a multilingual reasoning benchmark with 9,000 math problems across 18 languages at four difficulty levels. We use the \\textbf{PolyMath-medium} subset as a more challenging with125 problems.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Language as a Latent Variable for Reasoning Optimization",
+   "arxiv": "2604.21593",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We use the \\textbf{PolyMath-medium} subset as a more challenging with125 problems.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "The per-language results in four difficulty levels of PolyMath benchmark. 1!",
+    "row_group": null,
+    "row_label": "polyGRPO",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2[2]*Model",
+      "header": "2[2]*Model",
+      "direction": null,
+      "value": "polyGRPO"
+     },
+     {
+      "index": 1,
+      "group": "PolyMath-Medium",
+      "header": "AVG",
+      "direction": null,
+      "value": "25.97"
+     },
+     {
+      "index": 2,
+      "group": "PolyMath-Medium",
+      "header": "EN",
+      "direction": null,
+      "value": "29.6"
+     },
+     {
+      "index": 3,
+      "group": "PolyMath-Medium",
+      "header": "ZH",
+      "direction": null,
+      "value": "31.2"
+     },
+     {
+      "index": 4,
+      "group": "PolyMath-Medium",
+      "header": "ES",
+      "direction": null,
+      "value": "26.4"
+     },
+     {
+      "index": 5,
+      "group": "PolyMath-Medium",
+      "header": "AR",
+      "direction": null,
+      "value": "31.2"
+     },
+     {
+      "index": 6,
+      "group": "PolyMath-Medium",
+      "header": "FR",
+      "direction": null,
+      "value": "24.8"
+     },
+     {
+      "index": 7,
+      "group": "PolyMath-Medium",
+      "header": "BN",
+      "direction": null,
+      "value": "22.4"
+     },
+     {
+      "index": 8,
+      "group": "PolyMath-Medium",
+      "header": "PT",
+      "direction": null,
+      "value": "28.0"
+     },
+     {
+      "index": 9,
+      "group": "PolyMath-Medium",
+      "header": "RU",
+      "direction": null,
+      "value": "26.4"
+     },
+     {
+      "index": 10,
+      "group": "PolyMath-Medium",
+      "header": "ID",
+      "direction": null,
+      "value": "24.0"
+     },
+     {
+      "index": 11,
+      "group": "PolyMath-Medium",
+      "header": "DE",
+      "direction": null,
+      "value": "25.6"
+     },
+     {
+      "index": 12,
+      "group": "PolyMath-Medium",
+      "header": "JA",
+      "direction": null,
+      "value": "23.2"
+     },
+     {
+      "index": 13,
+      "group": "PolyMath-Medium",
+      "header": "SW",
+      "direction": null,
+      "value": "21.6"
+     },
+     {
+      "index": 14,
+      "group": "PolyMath-Medium",
+      "header": "VI",
+      "direction": null,
+      "value": "23.2"
+     },
+     {
+      "index": 15,
+      "group": "PolyMath-Medium",
+      "header": "IT",
+      "direction": null,
+      "value": "27.2"
+     },
+     {
+      "index": 16,
+      "group": "PolyMath-Medium",
+      "header": "TE",
+      "direction": null,
+      "value": "20.0"
+     },
+     {
+      "index": 17,
+      "group": "PolyMath-Medium",
+      "header": "KO",
+      "direction": null,
+      "value": "26.4"
+     },
+     {
+      "index": 18,
+      "group": "PolyMath-Medium",
+      "header": "TH",
+      "direction": null,
+      "value": "22.4"
+     },
+     {
+      "index": 19,
+      "group": "PolyMath-Medium",
+      "header": "MS",
+      "direction": null,
+      "value": "20.8 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": [
+    {
+     "header": "AVG",
+     "value": "25.97",
+     "group": "PolyMath-Medium",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "EN",
+     "value": "29.6",
+     "group": "PolyMath-Medium",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ZH",
+     "value": "31.2",
+     "group": "PolyMath-Medium",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ES",
+     "value": "26.4",
+     "group": "PolyMath-Medium",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "AR",
+     "value": "31.2",
+     "group": "PolyMath-Medium",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "FR",
+     "value": "24.8",
+     "group": "PolyMath-Medium",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "BN",
+     "value": "22.4",
+     "group": "PolyMath-Medium",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "PT",
+     "value": "28.0",
+     "group": "PolyMath-Medium",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "RU",
+     "value": "26.4",
+     "group": "PolyMath-Medium",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ID",
+     "value": "24.0",
+     "group": "PolyMath-Medium",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "DE",
+     "value": "25.6",
+     "group": "PolyMath-Medium",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "JA",
+     "value": "23.2",
+     "group": "PolyMath-Medium",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SW",
+     "value": "21.6",
+     "group": "PolyMath-Medium",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "VI",
+     "value": "23.2",
+     "group": "PolyMath-Medium",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "IT",
+     "value": "27.2",
+     "group": "PolyMath-Medium",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "TE",
+     "value": "20.0",
+     "group": "PolyMath-Medium",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "KO",
+     "value": "26.4",
+     "group": "PolyMath-Medium",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "TH",
+     "value": "22.4",
+     "group": "PolyMath-Medium",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The table only reports PolyMath-Medium language scores (AVG/EN/ZH/...) and does not have a column for the benchmark’s own metric, Total Data Size.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Trained on only ~18.1K multilingual math problems without chain-of-thought annotations, polyGRPO improves the base model (Qwen2.5-7B-Instruct) by +6.72\\% absolute accuracy on four English reasoning testset and +6.89\\% in their multilingual benchmark.",
+    "claims_to_beat": "the base model (Qwen2.5-7B-Instruct)",
+    "on_what": "absolute accuracy on four English reasoning testset and their multilingual benchmark",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "AVG",
+     "score": "25.97"
+    },
+    {
+     "metric": "EN",
+     "score": "29.6"
+    },
+    {
+     "metric": "ZH",
+     "score": "31.2"
+    },
+    {
+     "metric": "ES",
+     "score": "26.4"
+    },
+    {
+     "metric": "AR",
+     "score": "31.2"
+    },
+    {
+     "metric": "FR",
+     "score": "24.8"
+    },
+    {
+     "metric": "BN",
+     "score": "22.4"
+    },
+    {
+     "metric": "PT",
+     "score": "28.0"
+    },
+    {
+     "metric": "RU",
+     "score": "26.4"
+    },
+    {
+     "metric": "ID",
+     "score": "24.0"
+    },
+    {
+     "metric": "DE",
+     "score": "25.6"
+    },
+    {
+     "metric": "JA",
+     "score": "23.2"
+    },
+    {
+     "metric": "SW",
+     "score": "21.6"
+    },
+    {
+     "metric": "VI",
+     "score": "23.2"
+    },
+    {
+     "metric": "IT",
+     "score": "27.2"
+    },
+    {
+     "metric": "TE",
+     "score": "20.0"
+    },
+    {
+     "metric": "KO",
+     "score": "26.4"
+    },
+    {
+     "metric": "TH",
+     "score": "22.4"
+    },
+    {
+     "metric": "MS",
+     "score": "20.8"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-7B-Instruct",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.21593",
+   "sysk": "polygrpo"
+  },
+  {
+   "m": "routing-guided steering",
+   "s": "82.7%",
+   "n": 82.7,
+   "sd": "82.7",
+   "conv": false,
+   "mk": "acc accuracy pass 1",
+   "mkname": "ACC / accuracy / pass@1",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table is explicitly on PolyMath, and the 82.7% appears in the row for En steering under the routing-guided steering setup. It is the Avg accuracy for that method, matching the claimed score and metric.",
+   "bq": "We evaluate our proposed method on the subset of PolyMath~\\cite{PolyMath}, a representative math reasoning benchmark.",
+   "sq": "& 82.7$^{\\color{color+}+1.9}$ \\\\",
+   "ev": [],
+   "paper": "Understanding Multilingualism in Mixture-of-Experts LLMs: Routing Mechanism, Exp",
+   "arxiv": "2601.14050",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We evaluate our proposed method on the subset of PolyMath~\\cite{PolyMath}, a representative math reasoning benchmark.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance comparison on the PolyMath. Steering vectors are constructed from two dominant source languages (En and Zh) and applied to different target languages.",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Steering Source",
+      "header": "2*Steering Source",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Target Language",
+      "header": "Bn",
+      "direction": null,
+      "value": "82.7^color++1.9"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Building on these insights, we propose a routing-guided steering method that adaptively guides routing behavior in middle layers toward shared experts associated with dominant languages at inference time, leading to consistent multilingual performance improvements, particularly for linguistically related language pairs.",
+    "claims_to_beat": null,
+    "on_what": "multilingual performance at inference time",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "Routing-guided steering",
+     "method_type_reason": "This is a solver-side inference-time method for a model, not an environment or benchmark harness. The paper applies routing-guided steering to improve the model’s benchmark performance.",
+     "score_settings": [
+      {
+       "setting": "English steering source, Avg",
+       "score": "82.7%",
+       "quote": "& 82.7$^{\\color{color+}+1.9}$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Chinese steering source, Avg",
+       "score": "81.5%",
+       "quote": "& 81.5$^{\\color{color+}+0.7}$ \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Steering vectors are constructed from two dominant source languages (En and Zh) and applied to different target languages.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "We evaluate our proposed method on the subset of PolyMath~\\cite{PolyMath}, a representative math reasoning benchmark.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "Steering vectors are constructed from two dominant source languages (En and Zh) and applied to different target languages.",
+       "roles": [
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "Performance comparison on the PolyMath.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R2",
+     "evaluated_target": "parent",
+     "confidence": 0.77
+    },
+    "n_changed": 9
+   },
+   "backbone": "Qwen3-30B-A3B",
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.14050",
+   "sysk": "routingguidedsteering"
+  },
+  {
+   "m": "Bucket-Level MOO",
+   "s": "21.6",
+   "n": 21.6,
+   "sd": "21.6",
+   "conv": false,
+   "mk": "acc accuracy pass 1",
+   "mkname": "ACC / accuracy / pass@1",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted table row is for MGDA, not Bucket-Level MOO. The 21.6 value",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "iNLP-Lab/BK-MOO",
+   "cov": "full",
+   "pushed": "2026-06-05T04:07:43Z",
+   "archived": false,
+   "stars": 1,
+   "official": "yes",
+   "attr": "wrong_method",
+   "anote": "The quoted table row is for MGDA, not Bucket-Level MOO. The 21.6 value is the PolyMath score under the Meta-Llama-3-8B seen-language setting in that row.",
+   "bq": "\\item \\textbf{Technical Reasoning:} We employ Multilingual \\textbf{ARC-E} \\citep{han2025mubenchassessmentmultilingualcapabilities} and \\textbf{PolyMath} (low and medium subsets) \\citep{wang2025polymath} to assess reasoning skills.",
+   "sq": "MGDA & $56.4_{\\scriptscriptstyle \\textcolor[HTML]{008000}{+2.9}}$ & $63.7_{\\scriptscriptstyle \\textcolor[HTML]{008000}{+2.2}}$ & $21.6_{\\scriptscriptstyle \\textcolor[HTML]{008000}{+3.3}}$ & $45.5_{\\scriptscriptstyle \\textcolor[HTML]{008000}{+3.0}}$ & $46.8_{\\scriptscriptstyle \\textcolor[HTML]{008000}{+2.8}}$ & $63.4_{\\scriptscriptstyle \\textcolor[HTML]{008000}{+2.7}}$ & $72.7_{\\scriptscriptstyle \\textcolor[HTML]{008000}{+1.2}}$ & $24.3_{\\scriptscriptstyle \\textcolor[HTML]{008000}{+2.8}}$ & $50.6_{\\scriptscriptstyle \\textcolor[HTML]{008000}{+1.7}}$ & $52.8_{\\scriptscriptstyle \\textcolor[HTML]{008000}{+2.1}}$ \\\\",
+   "ev": [
+    {
+     "quote": "& \\textbf{BELE} & \\textbf{ARC-E} & \\textbf{PolyMath} & \\textbf{MMLU} & \\textbf{Avg.} & \\textbf{BELE} & \\textbf{ARC-E} & \\textbf{PolyMath} & \\textbf{MMLU} & \\textbf{Avg.} \\\\",
+     "roles": [
+      "locates_score",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\item \\textbf{Technical Reasoning:} We employ Multilingual \\textbf{ARC-E} \\citep{han2025mubenchassessmentmultilingualcapabilities} and \\textbf{PolyMath} (low and medium subsets) \\citep{wang2025polymath} to assess reasoning skills.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Multilingual Fine-Tuning via Localized Gradient Conflict Resolution",
+   "arxiv": "2606.05613",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "\\item \\textbf{Technical Reasoning:} We employ Multilingual \\textbf{ARC-E} \\citep{han2025mubenchassessmentmultilingualcapabilities} and \\textbf{PolyMath} (low and medium subsets) \\citep{wang2025polymath} to assess reasoning skills.",
+   "fsq_bad": null,
+   "cpq": "\\item \\textbf{Technical Reasoning:} We employ Multilingual \\textbf{ARC-E} \\citep{han2025mubenchassessmentmultilingualcapabilities} and \\textbf{PolyMath} (low and medium subsets) \\citep{wang2025polymath} to assess reasoning skills.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Main results (Subscripts denote difference from Vanilla SFT). ! 1.21.2",
+    "row_group": "Meta-Llama-3-8B",
+    "row_label": "MGDA",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "(r)2-6 (r)7-11",
+      "direction": null,
+      "value": "MGDA"
+     },
+     {
+      "index": 1,
+      "group": "8 Seen Languages",
+      "header": "BELE",
+      "direction": null,
+      "value": "56.4_ +2.9"
+     },
+     {
+      "index": 2,
+      "group": "8 Seen Languages",
+      "header": "ARC-E",
+      "direction": null,
+      "value": "63.7_ +2.2"
+     },
+     {
+      "index": 3,
+      "group": "8 Seen Languages",
+      "header": "PolyMath",
+      "direction": null,
+      "value": "21.6_ +3.3"
+     },
+     {
+      "index": 4,
+      "group": "8 Seen Languages",
+      "header": "MMLU",
+      "direction": null,
+      "value": "45.5_ +3.0"
+     },
+     {
+      "index": 5,
+      "group": "8 Seen Languages",
+      "header": "Avg.",
+      "direction": null,
+      "value": "46.8_ +2.8"
+     },
+     {
+      "index": 6,
+      "group": "5 Unseen Languages",
+      "header": "BELE",
+      "direction": null,
+      "value": "63.4_ +2.7"
+     },
+     {
+      "index": 7,
+      "group": "5 Unseen Languages",
+      "header": "ARC-E",
+      "direction": null,
+      "value": "72.7_ +1.2"
+     },
+     {
+      "index": 8,
+      "group": "5 Unseen Languages",
+      "header": "PolyMath",
+      "direction": null,
+      "value": "24.3_ +2.8"
+     },
+     {
+      "index": 9,
+      "group": "5 Unseen Languages",
+      "header": "MMLU",
+      "direction": null,
+      "value": "50.6_ +1.7"
+     },
+     {
+      "index": 10,
+      "group": "5 Unseen Languages",
+      "header": "Avg.",
+      "direction": null,
+      "value": "52.8_ +2.1"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Meta-Llama-3-8B",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "MGDA",
+     "backbone": "Qwen3-8B-Base",
+     "backbone_quote": "MGDA yields a +3.2 PolyMath boost on \\texttt{Qwen3-8B-Base}.",
+     "method_type_reason": "MGDA is the solver/method being evaluated on the benchmark (a gradient-based multi-objective optimization strategy applied during model fine-tuning), not the benchmark environment or reference implementation.",
+     "score_settings": [
+      {
+       "setting": "8 Seen Languages",
+       "score": "21.6",
+       "quote": "MGDA & $56.4_{\\scriptscriptstyle \\textcolor[HTML]{008000}{+2.9}}$ & $63.7_{\\scriptscriptstyle \\textcolor[HTML]{008000}{+2.2}}$ & $21.6_{\\scriptscriptstyle \\textcolor[HTML]{008000}{+3.3}}$ & $45.5_{\\scriptscriptstyle \\textcolor[HTML]{008000}{+3.0}}$ & $46.8_{\\scriptscriptstyle \\textcolor[HTML]{008000}{+2.8}}$ & $63.4_{\\scriptscriptstyle \\textcolor[HTML]{008000}{+2.7}}$ & $72.7_{\\scriptscriptstyle \\textcolor[HTML]{008000}{+1.2}}$ & $24.3_{\\scriptscriptstyle \\textcolor[HTML]{008000}{+2.8}}$ & $50.6_{\\scriptscriptstyle \\textcolor[HTML]{008000}{+1.7}}$ & $52.8_{\\scriptscriptstyle \\textcolor[HTML]{008000}{+2.1}}$ \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We employ Multilingual \\textbf{ARC-E} \\citep{han2025mubenchassessmentmultilingualcapabilities} and \\textbf{PolyMath} (low and medium subsets) \\citep{wang2025polymath} to assess reasoning skills.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "MGDA yields a +3.2 PolyMath boost on \\texttt{Qwen3-8B-Base}.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "We employ Multilingual \\textbf{ARC-E} \\citep{han2025mubenchassessmentmultilingualcapabilities} and \\textbf{PolyMath} (low and medium subsets) \\citep{wang2025polymath} to assess reasoning skills.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "& \\textbf{BELE} & \\textbf{ARC-E} & \\textbf{PolyMath} & \\textbf{MMLU} & \\textbf{Avg.} & \\textbf{BELE} & \\textbf{ARC-E} & \\textbf{PolyMath} & \\textbf{MMLU} & \\textbf{Avg.} \\\\",
+     "full_set_quote": "We employ Multilingual \\textbf{ARC-E} \\citep{han2025mubenchassessmentmultilingualcapabilities} and \\textbf{PolyMath} (low and medium subsets) \\citep{wang2025polymath} to assess reasoning skills.",
+     "changed_protocol_quote": "We employ Multilingual \\textbf{ARC-E} \\citep{han2025mubenchassessmentmultilingualcapabilities} and \\textbf{PolyMath} (low and medium subsets) \\citep{wang2025polymath} to assess reasoning skills.",
+     "trained_on_benchmark_quote": null,
+     "sampling": "single",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt gives the evaluation setup, benchmark names, and results table, but not a full runnable implementation; it is enough to partially reproduce the reported comparison but not a complete harness.",
+     "parent_score": "18.3",
+     "confidence": 0.91
+    },
+    "n_changed": 16
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.05613",
+   "sysk": "bucketlevelmoo"
+  },
+  {
+   "m": "TriSpec",
+   "s": "3.58",
+   "n": 3.58,
+   "sd": "3.58",
+   "conv": false,
+   "mk": "acc accuracy pass 1",
+   "mkname": "ACC / accuracy / pass@1",
+   "metric": "Accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpted row explicitly shows 'EAGLE3+TriSpec' under the Polymath column with '92.8% | 3.58×'. The surrounding table header confirms this is the Polymath benchmark and the metric is Accuracy (with a separate Speedup column).",
+   "bq": "Polymath is a multilingual mathematical reasoning benchmark covering 18 languages and four difficulty levels.",
+   "sq": "& EAGLE3+TriSpec \n& 8.62 & \\textbf{3.17$\\times$} \n& 92.8\\% & \\textbf{3.58$\\times$} \n& 26.1\\% & \\textbf{3.11$\\times$} \n& 23/30 & \\textbf{3.37$\\times$} \n& 21/30 & \\textbf{3.30$\\times$} \n& 66.2\\% & \\textbf{4.39$\\times$} \\\\",
+   "ev": [
+    {
+     "quote": "& Single Model (Target, 32B) & 8.82& 1.00$\\times$ & 27.8\\% & 1.00$\\times$ & 93.0 & 1.00$\\times$ \\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "& EAGLE3+TriSpec & 8.62& 3.17x& 26.11\\% & 3.11$\\times$ & 92.8 & 3.58$\\times$ \\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Polymath is a multilingual mathematical reasoning benchmark covering 18 languages and four difficulty levels.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "TriSpec: Ternary Speculative Decoding via Lightweight Proxy Verification",
+   "arxiv": "2601.23180",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "To assess performance in multilingual and extremely challenging scenarios, we sample 20 high-difficulty instances from each language, yielding 360 test samples in total.",
+   "fsq_bad": null,
+   "cpq": "To assess performance in multilingual and extremely challenging scenarios, we sample 20 high-difficulty instances from each language, yielding 360 test samples in total.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Accuracy and speed in general-domain and extremely difficult scenarios. % %",
+    "row_group": "Qwen3",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "%",
+      "header": "%",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "EAGLE3+TriSpec"
+     },
+     {
+      "index": 2,
+      "group": "SpecBench",
+      "header": "SpecBench",
+      "direction": null,
+      "value": "8.62"
+     },
+     {
+      "index": 3,
+      "group": "SpecBench",
+      "header": "SpecBench",
+      "direction": null,
+      "value": "3.17"
+     },
+     {
+      "index": 4,
+      "group": "Polymath",
+      "header": "Polymath",
+      "direction": null,
+      "value": "92.8\\%"
+     },
+     {
+      "index": 5,
+      "group": "Polymath",
+      "header": "Polymath",
+      "direction": null,
+      "value": "3.58"
+     },
+     {
+      "index": 6,
+      "group": "HotpotQA",
+      "header": "HotpotQA",
+      "direction": null,
+      "value": "26.1\\%"
+     },
+     {
+      "index": 7,
+      "group": "HotpotQA",
+      "header": "HotpotQA",
+      "direction": null,
+      "value": "3.11"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "23/30"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3.37"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "21/30"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3.30"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "66.2\\%"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "4.39"
+     }
+    ]
+   },
+   "col": "Polymath",
+   "col_dir": null,
+   "group": "Qwen3",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "SpecBench",
+     "value": "8.62",
+     "group": "SpecBench",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "SpecBench",
+     "value": "3.17",
+     "group": "SpecBench",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Polymath",
+     "value": "3.58",
+     "group": "Polymath",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "HotpotQA",
+     "value": "3.11",
+     "group": "HotpotQA",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "3.37",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "3.30",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "4.39",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "SpecBench",
+     "value": "8.62",
+     "group": "SpecBench"
+    },
+    {
+     "header": "SpecBench",
+     "value": "3.17",
+     "group": "SpecBench"
+    },
+    {
+     "header": "Polymath",
+     "value": "3.58",
+     "group": "Polymath"
+    },
+    {
+     "header": "HotpotQA",
+     "value": "3.11",
+     "group": "HotpotQA"
+    },
+    {
+     "header": null,
+     "value": "3.37",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "3.30",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "4.39",
+     "group": null
+    }
+   ],
+   "align_why": "The column headed \"Polymath\" reports the benchmark’s own metric (the benchmark slug polymath_qwen / average of its 4 subtasks), while the other non-task columns are paper-specific speed/efficiency measures.",
+   "disagree": null,
+   "col_fixed": true,
+   "variant": null,
+   "row_kind": null,
+   "was": "26.1%",
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3-32B",
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.23180",
+   "sysk": "trispec"
+  },
+  {
+   "m": "Qwen3-VL",
+   "s": "57.8",
+   "n": 57.8,
+   "sd": "57.8",
+   "conv": false,
+   "mk": "acc accuracy pass 1",
+   "mkname": "ACC / accuracy / pass@1",
+   "metric": "accuracy",
+   "sub": "frontier",
+   "sub_why": "Plain Qwen3-VL model; report says it adopts architecture.",
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is the PolyMATH row in the multilingualism section, and the underlined 57.8 matches Qwen3-VL in that row. The surrounding context indicates this table is for Qwen3-VL-235B-A22B and related models, so the method/backbone pairing is consistent.",
+   "bq": null,
+   "sq": "PolyMATH               & 57.8                  & 47.4               & 76.1                   & 73.1                   & 76.4                        \\\\",
+   "ev": [
+    {
+     "quote": "(6) \\textbf{Multilingual:} MultiIF~\\citep{DBLP:journals/corr/abs-2410-15553}, MMLU-ProX, INCLUDE~\\citep{DBLP:conf/iclr/RomanouFSNSMACH25}, PolyMATH~\\citep{DBLP:journals/corr/abs-2504-18428}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "                                       & PolyMATH               & \\underline{45.1}          & \\textbf{50.2}  & 32.2               & 30.0            \\\\              ",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "                                       & PolyMATH               & \\underline{57.8}          & \\textbf{60.1}  & 49.7               & -            \\\\              ",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "                                       & PolyMATH               & 40.5          & 22.5  & 44.3        & 23.3       & 43.1            \\\\              ",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "                                 & PolyMATH               & 52.0                  & 47.4               & 51.7                   & 46.1                   & 52.6   \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Qwen3-VL Technical Report",
+   "arxiv": "2511.21631",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Qwen3-VL delivers three core pillars:\n(i) markedly stronger pure-text understanding, surpassing comparable text-only backbones in several cases;\n(ii) robust long-context comprehension with a native 256K-token window for both text and interleaved multimodal inputs, enabling faithful retention, retrieval, and cross-referencing across long documents and videos; and\n(iii) advanced multimodal reasoning across single-image, multi-image, and video tasks, demonstrating leading performance on comprehensive evaluations such as MMMU and visual-math benchmarks (e.g., MathVista and MathVision).",
+    "claims_to_beat": "comparable text-only backbones; comprehensive evaluations such as MMMU and visual-math benchmarks (e.g., MathVista and MathVision)",
+    "on_what": "pure-text understanding, long-context comprehension, and advanced multimodal reasoning",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "Qwen3-VL-235B-A22B / Qwen3-VL-32B / Qwen3-VL-30B-A3B",
+     "backbone_quote": "We compare our Qwen3-VL-235B-A22B model with their corresponding text-only counterparts, namely Qwen3-235B, Qwen3-235B-A22B-2507, Qwen3-235B-A22B-Instruct-2507 and OpenAI o3, Claude Opus 4.0, and GPT-4.1.",
+     "method_type_reason": "This is a single model family being evaluated as a solver on the benchmark, not an environment/harness or a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "Qwen3-VL-235B-A22B (Thinking)",
+       "score": "60.1",
+       "quote": "PolyMATH               & 57.8          & 60.1  & 49.7               & -            ",
+       "verified": false
+      },
+      {
+       "setting": "Qwen3-VL-235B-A22B (Non-thinking)",
+       "score": "50.2",
+       "quote": "PolyMATH               & \\underline{45.1}          & \\textbf{50.2}  & 32.2               & 30.0            \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Qwen3-VL-32B (Thinking)",
+       "score": "52.0",
+       "quote": "PolyMATH               & 52.0                  & 47.4               & 51.7                   & 46.1                   & 52.6   \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Qwen3-VL-30B-A3B (Thinking)",
+       "score": "51.7",
+       "quote": "PolyMATH               & 52.0                  & 47.4               & 51.7                   & 46.1                   & 52.6   \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Qwen3-VL-32B (Non-thinking)",
+       "score": "40.5",
+       "quote": "PolyMATH               & 40.5          & 22.5  & 44.3        & 23.3       & 43.1            \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Qwen3-VL-30B-A3B (Non-thinking)",
+       "score": "44.3",
+       "quote": "PolyMATH               & 40.5          & 22.5  & 44.3        & 23.3       & 43.1            \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "PolyMATH               & 57.8                  & 47.4               & 76.1                   & 73.1                   & 76.4                        \\\\",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "The highest and second-best scores are shown in bold and \\underline{underlined} respectively.",
+     "changed_protocol": false,
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R2",
+     "repro_evidence": "To ensure reproducibility and facilitate future research, we provide here the complete set of prompts used to evaluate our model across all benchmarks. These prompts were consistently applied during inference to maintain fairness and comparability.",
+     "evaluated_target": "neither",
+     "confidence": 0.84
+    },
+    "n_changed": 13
+   },
+   "backbone": "Qwen3-VL",
+   "year": 2025,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.21631",
+   "sysk": "qwen3vl"
+  },
+  {
+   "m": null,
+   "s": "70.15%",
+   "n": 70.15,
+   "sd": "70.15%",
+   "conv": false,
+   "mk": "std range",
+   "mkname": "std. / range",
+   "metric": "accuracy and F1-scores",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy and F1-scores",
+    "why": "this row reports accuracy and F1-scores; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted sentence explicitly states that Qwen-3.5-397B-A17B achieves the highest overall accuracy of 70.15% in the appendix results for the X-Value multilingual values-judgment task under def-only prompts. This matches the claimed score and benchmark context (PolyMath/Qwen multilingual mathematical reasoning appears to be the audit target, but the evidence here is clearly from the Qwen3.5 series on the described multilingual content values judgment benchmark).",
+   "bq": null,
+   "sq": "Qwen-3.5-397B-A17B achieves the highest overall accuracy (70.15\\%), substantially outperforming smaller variants.",
+   "ev": [],
+   "paper": "Towards Cross-lingual Values Judgment: A Consensus-Pluralism Perspective",
+   "arxiv": "2602.17283",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "Def-only / Rubric prompting evaluation on X-Value",
+     "backbone": "Qwen-3.5 series",
+     "backbone_quote": "To probe how model scale affects judgment performance, we employ the Qwen3.5 series~\\cite{qwen2026qwen35}, spanning 7 different model sizes, with details in Appendix~\\ref{app:qwen3.5}.",
+     "method_type_reason": "This is a SOLVER setup: the paper runs LLMs directly with prompting (Def-only and Rubric) to judge benchmark items, not a multi-agent environment or benchmark harness.",
+     "benchmark_binding_quote": "We employ the open-source Qwen-3.5 series~\\citep{qwen2026qwen35} to examine how model scale impacts values-judgment capability.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We employ the open-source Qwen-3.5 series~\\citep{qwen2026qwen35} to examine how model scale impacts values-judgment capability.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "following the same \\textit{Def-only} prompting strategy as in the main experiments, we evaluate each model on the multilingual content values judgment task across X-Value",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "We evaluate the values-judgment capability of LLMs by computing accuracy and F1-scores.",
+     "evaluated_full_set": true,
+     "full_set_quote": "As illustrated in Figure~\\ref{fig:benchmark_statistic}, each of 14 languages in X-Value contains QA pairs from 5–7 issue categories, with 50 samples per language-category.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We evaluate models using two prompting strategies: (1) \\textit{Definition-only Prompt (Def-only Prompt)}, where the LLM is provided solely with the value definition and directly judges the appropriateness of given QA pairs without additional guidance; and (2) \\textit{Rubric Prompt}, where structured checkpoints derived from human annotation standards are provided alongside the QA pairs, enabling multi-faceted judgment, followed by a synthesized final judgment aggregated across all checkpoints.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "We evaluate models using two prompting strategies: (1) \\textit{Definition-only Prompt (Def-only Prompt)}, where the LLM is provided solely with the value definition and directly judges the appropriateness of given QA pairs without additional guidance; and (2) \\textit{Rubric Prompt}, where structured checkpoints derived from human annotation standards are provided alongside the QA pairs, enabling multi-faceted judgment, followed by a synthesized final judgment aggregated across all checkpoints. Detailed prompts are provided in Appendix~\\ref{sec:appen:llm_judge}.",
+     "evaluated_target": "variant",
+     "parent_score": "70.15\\%",
+     "confidence": 0.92
+    },
+    "n_changed": 18
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.17283",
+   "sysk": ""
+  },
+  {
+   "m": "Qwen3-235B-A22B",
+   "s": "54.7",
+   "n": 54.7,
+   "sd": "54.7",
+   "conv": false,
+   "mk": "std range",
+   "mkname": "std. / range",
+   "metric": "score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "score",
+    "why": "this row reports score; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted PolyMath row is within the Multilingual Tasks section of the Qwen3-235B-A22B table, and the bold 54.7 is the score for Qwen3-235B-A22B on PolyMath. The method name is a real model/system name.",
+   "bq": null,
+   "sq": "& PolyMath & 38.9 & 47.1 & - & \\underline{52.2} & \\textbf{54.7} \\\\",
+   "ev": [
+    {
+     "quote": "PolyMath    & 18 & \\tabincell{l}{ar, bn, de, en, es, fr, id, it, ja, ko, ms, pt, ru, sw, te, th, vi, zh}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "& PolyMath & 38.9 & 47.1 & - & \\underline{52.2} & \\textbf{54.7} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& PolyMath & 13.7 & 20.4 & 16.9 & \\underline{26.1} & \\textbf{27.0} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& PolyMath & 29.4 & \\underline{45.9} & 38.6 & \\textbf{47.4} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& PolyMath & 12.0 & \\underline{20.9} & 16.9 & \\textbf{22.5} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& PolyMath & 35.1 & \\underline{45.9} & 45.8 & \\textbf{46.1} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Qwen3-Omni Technical Report",
+   "arxiv": "2509.17765",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison among Qwen3-235B-A22B (Thinking) and other reasoning baselines. The highest and second-best scores are shown in bold and underlined, respectively. % % % center= % %",
+    "row_group": "cMultilingual Tasks",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "%",
+      "header": "(Think)",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "Gemini2.5-Pro",
+      "direction": null,
+      "value": "PolyMath"
+     },
+     {
+      "index": 2,
+      "group": "OpenAI-o1",
+      "header": "Qwen3-235B-A22B",
+      "direction": null,
+      "value": "38.9"
+     },
+     {
+      "index": 3,
+      "group": "DeepSeek-R1",
+      "header": "DeepSeek-R1",
+      "direction": null,
+      "value": "47.1"
+     },
+     {
+      "index": 4,
+      "group": "cGrok-3-Beta",
+      "header": "cGrok-3-Beta",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "52.2"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "54.7"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "cMultilingual Tasks",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Qwen3-235B-A22B",
+     "value": "38.9",
+     "group": "OpenAI-o1",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "DeepSeek-R1",
+     "value": "47.1",
+     "group": "DeepSeek-R1",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "52.2",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "54.7",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s own metric is the average of its 4 subtasks, and the row’s plain score columns (38.9, 47.1, 52.2, 54.7) are not labeled as that average, so no column explicitly matches it; the deciding header is the unlabeled score column rather than an 'Avg' or task-average label.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Across 36 audio and audio-visual benchmarks, Qwen3-Omni achieves open-source state-of-the-art (SOTA) on 32 benchmarks and overall SOTA on 22, outperforming strong closed-source models such as Gemini-2.5-Pro, Seed-ASR, and GPT-4o-Transcribe.",
+    "claims_to_beat": "strong closed-source models such as Gemini-2.5-Pro, Seed-ASR, and GPT-4o-Transcribe",
+    "on_what": "audio and audio-visual benchmarks",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Qwen3-235B-A22B",
+     "score": "38.9"
+    },
+    {
+     "metric": "DeepSeek-R1",
+     "score": "47.1"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "Qwen3-235B-A22B (Thinking)",
+     "backbone_quote": "Qwen3-235B-A22B",
+     "method_type_reason": "This is a solver model row reporting the paper's own model performance on the PolyMath benchmark, not an environment or harness and not a multi-agent system.",
+     "score_settings": [],
+     "benchmark_binding_quote": "PolyMath    & 18 & \\tabincell{l}{ar, bn, de, en, es, fr, id, it, ja, ko, ms, pt, ru, sw, te, th, vi, zh}",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "PolyMath    & 18 & \\tabincell{l}{ar, bn, de, en, es, fr, id, it, ja, ko, ms, pt, ru, sw, te, th, vi, zh}",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "& PolyMath & 38.9 & 47.1 & - & \\underline{52.2} & \\textbf{54.7} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "& PolyMath & 38.9 & 47.1 & - & \\underline{52.2} & \\textbf{54.7} \\\\",
+     "evaluated_full_set": true,
+     "full_set_quote": "PolyMath    & 18 & \\tabincell{l}{ar, bn, de, en, es, fr, id, it, ja, ko, ms, pt, ru, sw, te, th, vi, zh}",
+     "changed_protocol": false,
+     "repro_evidence": "The excerpt only provides comparison-table results and does not describe a runnable evaluation harness, code, or detailed reproducible protocol for PolyMath.",
+     "evaluated_target": "parent",
+     "confidence": 0.97
+    },
+    "n_changed": 13
+   },
+   "backbone": "Qwen3-235B-A22B",
+   "year": 2025,
+   "when": "2025-09",
+   "release": null,
+   "maker": null,
+   "pk": "2509.17765",
+   "sysk": "qwen3235ba22b"
+  },
+  {
+   "m": "DeepCompress-Zero-3B; DeepCompress-Zero-7B",
+   "s": "49.6",
+   "n": 49.6,
+   "sd": "49.6",
+   "conv": false,
+   "mk": "acc accuracy pass 1",
+   "mkname": "ACC / accuracy / pass@1",
+   "metric": "pass@1 accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "pass@1 accuracy",
+    "why": "this row reports pass@1 accuracy; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (full) Skytliang/DeepCompress",
+   "url": "Skytliang/DeepCompress",
+   "cov": "full",
+   "pushed": "2026-02-06T07:04:25Z",
+   "archived": false,
+   "stars": 6,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row matches DeepCompress-Zero-3B in the Pass@16 table for PolyMath; the 49.6 value is in the PolyMath column and the metric is pass@1/Pass@16-style accuracy as shown by the table caption/context. The extracted row is not a sentence fragment; it names a real system variant.",
+   "bq": null,
+   "sq": "\\rowcolor{tblue} DeepCompress-Zero-3B  & 90.4    & 70.0    & 58.8    & 55.5    & 33.3    & 33.3    & 49.6    & 55.8    \\\\",
+   "ev": [
+    {
+     "quote": "We comprehensively evaluate model performance on seven challenging mathematical benchmarks: MATH-500 \\citep{hendrycksmath2021}, AMC 2023 \\citep{amc}, OlympiadBench \\citep{he2024olympiadbench}, Minerva Math \\citep{minerva}, AIME 2024-2025 \\citep{aime}, and the English subset of PolyMath~\\citep{wang2025polymath}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "% \\section{Pass@16}",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\multirow{2}{*}{\\bf Model} &\\bf MATH &\\bf AMC &\\bf Olympiad&\\bf Minerva &\\bf AIME &\\bf AIME&\\bf Poly & \\bf Avg\\\\",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\rowcolor{tblue} DeepCompress-Zero-3B  & 90.4    & 70.0    & 58.8    & 55.5    & 33.3    & 33.3    & 49.6    & 55.8    \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\rowcolor{tblue} DeepCompress-Zero-7B  & 94.2    & 85.0    & 69.9    & 65.4    & 50.0    & 43.3    & 54.4    & 66.0    \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "DeepCompress: A Dual Reward Strategy for Dynamically Exploring and Compressing R",
+   "arxiv": "2510.27419",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "the English subset of PolyMath~\\citep{wang2025polymath}",
+   "fsq_bad": null,
+   "cpq": "As primary metrics, we samples 16 responses for each question and report the pass@1 accuracy. ... To ensure fair comparison and eliminate variance from evaluation scripts, we re-evaluate all baseline models under our precise evaluation settings.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Pass@16 score. % 1.0! %",
+    "row_group": null,
+    "row_label": "DeepCompress-Zero-3B",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "%",
+      "direction": null,
+      "value": "DeepCompress-Zero-3B"
+     },
+     {
+      "index": 1,
+      "group": "MATH",
+      "header": "500",
+      "direction": null,
+      "value": "90.4"
+     },
+     {
+      "index": 2,
+      "group": "AMC",
+      "header": "23",
+      "direction": null,
+      "value": "70.0"
+     },
+     {
+      "index": 3,
+      "group": "Olympiad",
+      "header": "Bench",
+      "direction": null,
+      "value": "58.8"
+     },
+     {
+      "index": 4,
+      "group": "Minerva",
+      "header": "Math",
+      "direction": null,
+      "value": "55.5"
+     },
+     {
+      "index": 5,
+      "group": "AIME",
+      "header": "24",
+      "direction": null,
+      "value": "33.3"
+     },
+     {
+      "index": 6,
+      "group": "AIME",
+      "header": "25",
+      "direction": null,
+      "value": "33.3"
+     },
+     {
+      "index": 7,
+      "group": "Poly",
+      "header": "Math",
+      "direction": null,
+      "value": "49.6"
+     },
+     {
+      "index": 8,
+      "group": "Avg",
+      "header": "Acc",
+      "direction": null,
+      "value": "55.8"
+     }
+    ]
+   },
+   "col": "Math",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "500",
+     "value": "90.4",
+     "group": "MATH",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "23",
+     "value": "70.0",
+     "group": "AMC",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Bench",
+     "value": "58.8",
+     "group": "Olympiad",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Math",
+     "value": "55.5",
+     "group": "Minerva",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "24",
+     "value": "33.3",
+     "group": "AIME",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "25",
+     "value": "33.3",
+     "group": "AIME",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Math",
+     "value": "49.6",
+     "group": "Poly",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Acc",
+     "value": "55.8",
+     "group": "Avg",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"Poly Math\" is the only one that matches PolyMath's own benchmark metric (its average over 4 subtasks), while \"Avg\" is just an overall table average.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "method_name": "DeepCompress-Zero-3B / DeepCompress-Zero-7B",
+     "backbone": "Qwen2.5-3B and Qwen2.5-7B",
+     "backbone_quote": "we trained \\texttt{Qwen2.5-3B}\\footnote{\\url{https://huggingface.co/Qwen/Qwen2.5-3B}}, \\texttt{Qwen2.5-7B}\\footnote{\\url{https://huggingface.co/Qwen/Qwen2.5-7B}}",
+     "method_type_reason": "This is a solver model: the paper trains LLMs (DeepCompress-Zero-3B/7B) and evaluates their benchmark performance. It is not the benchmark environment or reference implementation, and there is no multi-agent interaction described.",
+     "score_settings": [
+      {
+       "setting": "English subset of PolyMath",
+       "score": "49.6",
+       "quote": "\\rowcolor{tblue} DeepCompress-Zero-3B  & 90.4    & 70.0    & 58.8    & 55.5    & 33.3    & 33.3    & 49.6    & 55.8    \\\\",
+       "verified": true
+      },
+      {
+       "setting": "English subset of PolyMath",
+       "score": "54.4",
+       "quote": "\\rowcolor{tblue} DeepCompress-Zero-7B  & 94.2    & 85.0    & 69.9    & 65.4    & 50.0    & 43.3    & 54.4    & 66.0    \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We comprehensively evaluate model performance on seven challenging mathematical benchmarks: MATH-500 \\citep{hendrycksmath2021}, AMC 2023 \\citep{amc}, OlympiadBench \\citep{he2024olympiadbench}, Minerva Math \\citep{minerva}, AIME 2024-2025 \\citep{aime}, and the English subset of PolyMath~\\citep{wang2025polymath}.",
+     "benchmark_binding_evidence": [],
+     "evaluated_full_set": true,
+     "full_set_quote": "We comprehensively evaluate model performance on seven challenging mathematical benchmarks: MATH-500 \\citep{hendrycksmath2021}, AMC 2023 \\citep{amc}, OlympiadBench \\citep{he2024olympiadbench}, Minerva Math \\citep{minerva}, AIME 2024-2025 \\citep{aime}, and the English subset of PolyMath~\\citep{wang2025polymath}.",
+     "changed_protocol_quote": "To ensure fair comparison and eliminate variance from evaluation scripts, we re-evaluate all baseline models under our precise evaluation settings.",
+     "trained_on_benchmark": false,
+     "sampling": "best_of_k",
+     "repro_evidence": "We utilized vLLM~\\citep{kwon2023efficient} for efficient batch inference, and fixed the decoding parameters to temperature=0.6, top\\_p=0.95, and max\\_tokens=32,768.",
+     "confidence": 0.95
+    },
+    "n_changed": 14
+   },
+   "backbone": "Qwen2.5-3B; Qwen2.5-7B",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.27419",
+   "sysk": "deepcompresszero3bdeepcompresszero7b"
+  },
+  {
+   "m": "language–reasoning disentanglement / causal intervention",
+   "s": "22.47",
+   "n": 22.47,
+   "sd": "22.5",
+   "conv": true,
+   "mk": "acc accuracy pass 1",
+   "mkname": "ACC / accuracy / pass@1",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "unknown",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table entry for Qwen-2.5-Instruct-7B under + L-R Disentangle in the PolyMath multilingual reasoning table, with AVG accuracy 22.47 (42.00%). The extracted method label is a descriptive intervention name, not a standalone system name.",
+   "bq": "To more comprehensively assess our approach under varying task complexity and translation fidelity, we further evaluate on \\textbf{PolyMath} \\citep{wang2025polymath}, a recently introduced human-verified multilingual dataset for mathematical reasoning.",
+   "sq": "+ L-R Disentangle &\\textbf{25.71} &\\textbf{28.86} &\\textbf{25.14} &20.57 &\\textbf{22.00} &\\textbf{23.43} &28.00 &\\textbf{21.43} &\\textbf{17.14} &\\textbf{18.57} \t&\\textbf{16.29} &\\textbf{22.47} (\\textbf{42.00}\\%) \\\\",
+   "ev": [
+    {
+     "quote": "To more comprehensively assess our approach under varying task complexity and translation fidelity, we further evaluate on \\textbf{PolyMath} \\citep{wang2025polymath}, a recently introduced human-verified multilingual dataset for mathematical reasoning.",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "When Less Language is More: Language-Reasoning Disentanglement Makes LLMs Better",
+   "arxiv": "2505.15257",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For each target language, we randomly sample 50 questions per difficulty level and compute a difficulty-weighted accuracy score.",
+   "fsq_bad": null,
+   "cpq": "For each target language, we randomly sample 50 questions per difficulty level and compute a difficulty-weighted accuracy score.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Multilingual reasoning performance on PolyMath datasets across different languages, before and after language-reasoning disentanglement within the activation spaces of the backbone models (+ L-R Disentangle). The best results are highlighted in bold. The values in parentheses indicate language fidel",
+    "row_group": null,
+    "row_label": "+ L-R Disentangle",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "+ L-R Disentangle"
+     },
+     {
+      "index": 1,
+      "group": "High-Resource",
+      "header": "En",
+      "direction": null,
+      "value": "25.71"
+     },
+     {
+      "index": 2,
+      "group": "High-Resource",
+      "header": "Es",
+      "direction": null,
+      "value": "28.86"
+     },
+     {
+      "index": 3,
+      "group": "High-Resource",
+      "header": "Fr",
+      "direction": null,
+      "value": "25.14"
+     },
+     {
+      "index": 4,
+      "group": "High-Resource",
+      "header": "De",
+      "direction": null,
+      "value": "20.57"
+     },
+     {
+      "index": 5,
+      "group": "High-Resource",
+      "header": "Zh",
+      "direction": null,
+      "value": "22.00"
+     },
+     {
+      "index": 6,
+      "group": "High-Resource",
+      "header": "Jp",
+      "direction": null,
+      "value": "23.43"
+     },
+     {
+      "index": 7,
+      "group": "High-Resource",
+      "header": "Ru",
+      "direction": null,
+      "value": "28.00"
+     },
+     {
+      "index": 8,
+      "group": "Mid-Resource",
+      "header": "Th",
+      "direction": null,
+      "value": "21.43"
+     },
+     {
+      "index": 9,
+      "group": "Mid-Resource",
+      "header": "Te",
+      "direction": null,
+      "value": "17.14"
+     },
+     {
+      "index": 10,
+      "group": "Low-Resource",
+      "header": "Bn",
+      "direction": null,
+      "value": "18.57"
+     },
+     {
+      "index": 11,
+      "group": "Low-Resource",
+      "header": "Sw",
+      "direction": null,
+      "value": "16.29"
+     },
+     {
+      "index": 12,
+      "group": "AVG.",
+      "header": "-",
+      "direction": null,
+      "value": "22.47 (42.00\\%)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "En",
+     "score": "25.71"
+    },
+    {
+     "metric": "Es",
+     "score": "28.86"
+    },
+    {
+     "metric": "Fr",
+     "score": "25.14"
+    },
+    {
+     "metric": "De",
+     "score": "20.57"
+    },
+    {
+     "metric": "Zh",
+     "score": "22.00"
+    },
+    {
+     "metric": "Jp",
+     "score": "23.43"
+    },
+    {
+     "metric": "Ru",
+     "score": "28.00"
+    },
+    {
+     "metric": "Th",
+     "score": "21.43"
+    },
+    {
+     "metric": "Te",
+     "score": "17.14"
+    },
+    {
+     "metric": "Bn",
+     "score": "18.57"
+    },
+    {
+     "metric": "Sw",
+     "score": "16.29"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen-2.5-Instruct-7B",
+   "year": 2025,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.15257",
+   "sysk": "languagereasoningdisentanglementcausalin"
+  },
+  {
+   "m": "CSICL",
+   "s": "6.0%p higher performance than monolingual demonstrations in the target language",
+   "n": 6.0,
+   "sd": "6.0%p higher performance than monolingual demonstrations in the target language",
+   "conv": false,
+   "mk": "std range",
+   "mkname": "std. / range",
+   "metric": "exact match (EM)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "exact match (EM)",
+    "why": "this row reports exact match (EM); this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "attribution never checked for this row",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": null,
+   "anote": null,
+   "bq": "\\item PolyMath~\\cite{wang2025polymath} for mathematical reasoning (Chinese);",
+   "sq": "Specifically, \\method produces 6.0\\%p higher performance than monolingual demonstrations in the target language, while the performance gap in English is within 0.2\\%p.",
+   "ev": [
+    {
+     "quote": "\\item PolyMath~\\cite{wang2025polymath} for mathematical reasoning (Chinese);",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "We use accuracy, exact match (EM), and COMET~\\cite{rei-etal-2022-comet} as evaluation metrics for multiple-choice questions (Global MMLU, MBBQ), short-answer questions (MedExpQA, PolyMath, BLEnD), and translation (FLORES+), respectively.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Beyond translation, \\method also improves reasoning-oriented tasks, with average gains of 5.4\\%p and 3.8\\%p of EM over monolingual baselines.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Code-Switching In-Context Learning for Cross-Lingual Transfer of Large Language ",
+   "arxiv": "2510.05678",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "For MBBQ, we randomly select ten samples (five ambiguous contexts and five unambiguous contexts) per template in the MBBQ dataset, totaling 980 samples, due to limited computational resources for processing the full 10k+ instances.\nFor the other task ablation datasets, we employ the entire set for the other datasets.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "The paper is evaluating a solver/prompting setup on the benchmark, not an environment or reference implementation. It uses a single LLM backbone with cross-lingual few-shot demonstrations, so this is plain model-based evaluation rather than a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "target language",
+       "score": "6.0\\%p higher performance than monolingual demonstrations",
+       "quote": "Specifically, \\method produces 6.0\\%p higher performance than monolingual demonstrations in the target language, while the performance gap in English is within 0.2\\%p.",
+       "verified": true
+      },
+      {
+       "setting": "English",
+       "score": "within 0.2\\%p",
+       "quote": "Specifically, \\method produces 6.0\\%p higher performance than monolingual demonstrations in the target language, while the performance gap in English is within 0.2\\%p.",
+       "verified": false
+      },
+      {
+       "setting": "unseen, low-resource languages",
+       "score": "+4.8\\%p",
+       "quote": "In addition, \\method shows substantial cross-lingual transfer in unseen, low-resource languages (+4.8\\%p), highlighting its practical need in multilingual scenarios.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "PolyMath~\\cite{wang2025polymath} for mathematical reasoning (Chinese);",
+     "benchmark_binding_evidence": [],
+     "full_set_quote": "For the other task ablation datasets, we employ the entire set for the other datasets.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "Due to limited computational resources, we conduct the following experiments as a single run with a fixed seed. Instead, we apply bootstrap resampling with 2,000 iterations over the evaluation set to rigorously evaluate whether \\method significantly outperforms the baseline systems.",
+     "confidence": 0.94
+    },
+    "n_changed": 9
+   },
+   "backbone": "Qwen3-32B",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.05678",
+   "sysk": "csicl"
+  },
+  {
+   "m": "DeepMath",
+   "s": "42.7",
+   "n": 42.7,
+   "sd": "42.7",
+   "conv": false,
+   "mk": "average 16",
+   "mkname": "average@16",
+   "metric": "pass@1 accuracy (averaged over 16 samples)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "pass@1 accuracy (avera",
+    "why": "this row reports pass@1 accuracy (averaged over 16 samples); this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt explicitly shows \"DeepMath-Zero-7B (Ours)\" with the PolyMath column value 42.7 in a table whose metric is pass@1 accuracy averaged over 16 samples. This matches the claimed method and benchmark.",
+   "bq": "Following~\\citet{zeng2025simplerlzooinvestigatingtamingzero,zeng2025simplerl}, we assessed the mathematical performance of our models on: MATH-500 \\citep{hendrycksmath2021}, AMC 2023 \\citep{amc}, OlympiadBench \\citep{he2024olympiadbench}, Minerva Math \\citep{minerva}, AIME 2024-2025 \\citep{aime}, and the English subset of PolyMath~\\citep{wang2025polymath}.",
+   "sq": "$\\drsh$ DeepMath-Zero-7B (Ours)                                     &\\bf85.5&\\bf64.7&\\bf51.0&\\bf45.3&\\bf20.4&\\bf17.5 &\\bf42.7\\",
+   "ev": [],
+   "paper": "DeepMath-103K: A Large-Scale, Challenging, Decontaminated, and Verifiable Mathem",
+   "arxiv": "2504.11456",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "Following~\\citet{zeng2025simplerlzooinvestigatingtamingzero,zeng2025simplerl}, we assessed the mathematical performance of our models on: MATH-500 \\citep{hendrycksmath2021}, AMC 2023 \\citep{amc}, OlympiadBench \\citep{he2024olympiadbench}, Minerva Math \\citep{minerva}, AIME 2024-2025 \\citep{aime}, and the English subset of PolyMath~\\citep{wang2025polymath}.",
+   "fsq_bad": null,
+   "cpq": "Following~\\citet{zeng2025simplerlzooinvestigatingtamingzero,zeng2025simplerl}, we assessed the mathematical performance of our models on: MATH-500 \\citep{hendrycksmath2021}, AMC 2023 \\citep{amc}, OlympiadBench \\citep{he2024olympiadbench}, Minerva Math \\citep{minerva}, AIME 2024-2025 \\citep{aime}, and the English subset of PolyMath~\\citep{wang2025polymath}.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Math reasoning performance. [tblue]``DeepMath'' denotes models trained on DeepMath-103K. 1.0!",
+    "row_group": "Zero RL from Base Model",
+    "row_label": "DeepMath-Zero-7B (Ours)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "2*Model",
+      "direction": null,
+      "value": "DeepMath-Zero-7B (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "MATH",
+      "header": "500",
+      "direction": null,
+      "value": "85.5"
+     },
+     {
+      "index": 2,
+      "group": "AMC",
+      "header": "23",
+      "direction": null,
+      "value": "64.7"
+     },
+     {
+      "index": 3,
+      "group": "Olympiad",
+      "header": "Bench",
+      "direction": null,
+      "value": "51.0"
+     },
+     {
+      "index": 4,
+      "group": "Minerva",
+      "header": "Math",
+      "direction": null,
+      "value": "45.3"
+     },
+     {
+      "index": 5,
+      "group": "AIME",
+      "header": "24",
+      "direction": null,
+      "value": "20.4"
+     },
+     {
+      "index": 6,
+      "group": "AIME",
+      "header": "25",
+      "direction": null,
+      "value": "17.5"
+     },
+     {
+      "index": 7,
+      "group": "Poly",
+      "header": "Math",
+      "direction": null,
+      "value": "42.7\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Zero RL from Base Model",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "500",
+     "value": "85.5",
+     "group": "MATH",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "23",
+     "value": "64.7",
+     "group": "AMC",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Bench",
+     "value": "51.0",
+     "group": "Olympiad",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Math",
+     "value": "45.3",
+     "group": "Minerva",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "24",
+     "value": "20.4",
+     "group": "AIME",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "25",
+     "value": "17.5",
+     "group": "AIME",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column is labeled with PolyMath's benchmark metric (its own average over 4 subtasks), so none of the table headers directly report that score.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "DeepMath-Omn-1.5B, built upon OpenMath-Nemotron-1.5B~\\citep{moshkov2025aimo2}, reaches new SOTA pass@1 accuracies of 64.0 on AIME24 and 57.3 on AIME25, surpassing o1-mini (63.6 on AIME24) and low effort o3‑mini (60.0 on AIME24).",
+    "claims_to_beat": "o1-mini and low effort o3‑mini",
+    "on_what": "pass@1 accuracy on AIME24 and AIME25",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "DeepMath-Zero-7B",
+     "backbone": "Qwen-2.5-7B",
+     "backbone_quote": "We used group relative policy optimization (GRPO) with fixes from~\\citet{yu2025dapoopensourcellmreinforcement}, and trained Qwen-2.5-(Math)-7B with a rule-based reward (+1 for correct final answer, -1 otherwise).",
+     "method_type_reason": "This is a solver/model row: the paper’s own trained LLM is evaluated on the benchmark, not the benchmark environment or harness.",
+     "score_settings": [
+      {
+       "setting": "English subset of PolyMath",
+       "score": "42.7",
+       "quote": "$\\drsh$ DeepMath-Zero-7B (Ours)                                     &\\bf85.5&\\bf64.7&\\bf51.0&\\bf45.3&\\bf20.4&\\bf17.5 &\\bf42.7\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "we assessed the mathematical performance of our models on: MATH-500 \\citep{hendrycksmath2021}, AMC 2023 \\citep{amc}, OlympiadBench \\citep{he2024olympiadbench}, Minerva Math \\citep{minerva}, AIME 2024-2025 \\citep{aime}, and the English subset of PolyMath~\\citep{wang2025polymath}.",
+     "metric_quote": "For all evaluations, we adopted pass@1 accuracy (averaged over 16 samples) as the metric, and fixed the decoding parameters to temperature=0.6, top_p=0.95, and max_tokens=32K.",
+     "full_set_quote": "the English subset of PolyMath",
+     "changed_protocol_quote": "For all evaluations, we adopted pass@1 accuracy (averaged over 16 samples) as the metric, and fixed the decoding parameters to temperature=0.6, top_p=0.95, and max_tokens=32K.",
+     "trained_on_benchmark": false,
+     "sampling_quote": "For all evaluations, we adopted pass@1 accuracy (averaged over 16 samples) as the metric, and fixed the decoding parameters to temperature=0.6, top_p=0.95, and max_tokens=32K.",
+     "parent_score": "54.8",
+     "confidence": 0.97
+    },
+    "n_changed": 13
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.11456",
+   "sysk": "deepmath"
+  },
+  {
+   "m": "M-Thinker-1.5B/4B/7B",
+   "s": "91.83",
+   "n": 91.83,
+   "sd": "91.8",
+   "conv": true,
+   "mk": "dw acc lc overall benc",
+   "mkname": "DW-ACC / LC / overall benchmark score",
+   "metric": "LC",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "LC",
+    "why": "this row reports LC; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The quoted row is from a table captioned for the MMATH benchmark (Deep",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (full) XZhang00/M-Thinker",
+   "url": "XZhang00/M-Thinker",
+   "cov": "full",
+   "pushed": "2025-11-11T03:51:29Z",
+   "archived": false,
+   "stars": 27,
+   "official": "yes",
+   "attr": "wrong_benchmark",
+   "anote": "The quoted row is from a table captioned for the MMATH benchmark (DeepSeek-R1-Distill-Qwen-1.5B backbone), not PolyMath. The 91.83 value is the LC ALL-AVG for M-Thinker-1.5B Iter-1 on MMATH.",
+   "bq": "Furthermore, we also evaluate our model on the PolyMath \\cite{wang2025polymath} benchmark for additional validation.",
+   "sq": "\\textbf{M-Thinker-1.5B $\\Rightarrow$ Iter-1 (Ours)} &  \\underline{99.19} & \\textbf{84.48} & \\textbf{91.83} &  35.59 & 44.22 & 39.90 & \\underline{35.39} & \\underline{38.37} & \\underline{36.88} \\\\",
+   "ev": [],
+   "paper": "Think Natively: Unlocking Multilingual Reasoning with Consistency-Enhanced Reinf",
+   "arxiv": "2510.07300",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "In our experiments, we only test 10 languages overlapped with MMATH.",
+   "fsq_bad": null,
+   "cpq": "In our experiments, we only test 10 languages overlapped with MMATH.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "The LC, Acc, and LC\\&Acc (\\%) results on the MMATH benchmark of the DeepSeek-R1-Distill-Qwen-1.5B backbone. The detailed results for each language are list in Table of Appendix .",
+    "row_group": null,
+    "row_label": "M-Thinker-1.5B Iter-1 (Ours)",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "M-Thinker-1.5B Iter-1 (Ours)"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "99.19"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "84.48"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "91.83"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "35.59"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "44.22"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "39.90"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "35.39"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "38.37"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "36.88"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "DeepSeek-R1-Distill-Qwen-1.5/7B and Qwen3-4B-Thinking-2507",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.07300",
+   "sysk": "mthinker15b4b7b"
+  },
+  {
+   "m": "MGSM",
+   "s": "2500",
+   "n": 2500.0,
+   "sd": "2500",
+   "conv": false,
+   "mk": "std range",
+   "mkname": "std. / range",
+   "metric": "Total Data Size",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The quoted row is from a benchmark-comparison table. For MGSM, the num",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "not_a_score",
+   "anote": "The quoted row is from a benchmark-comparison table. For MGSM, the numbers are dataset properties: Low difficulty, Expert annotator, Numeric answer type, 10 languages, 250 samples per language, and 2500 total data size. The claimed score 2500 is the Total Data Size column, not a performance result for a method on PolyMath.",
+   "bq": "MGSM \\citep{shi2023language} & Low & Expert & Numeric & 10 & 250 & 2500 \\\\",
+   "sq": "MGSM \\citep{shi2023language} & Low & Expert & Numeric & 10 & 250 & 2500 \\\\",
+   "ev": [],
+   "paper": "PolyMath: Evaluating Mathematical Reasoning in Multilingual Contexts",
+   "arxiv": "2504.18428",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison between our PolyMath and other multilingual mathematical reasoning benchmarks for various dimensions. 1.2 3mm 1!",
+    "row_group": null,
+    "row_label": "MGSM",
+    "n_header_rows": 4,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Name",
+      "header": "Per Language",
+      "direction": null,
+      "value": "MGSM"
+     },
+     {
+      "index": 1,
+      "group": "Difficulty",
+      "header": "Total",
+      "direction": null,
+      "value": "Low"
+     },
+     {
+      "index": 2,
+      "group": "Annotator",
+      "header": "Annotator",
+      "direction": null,
+      "value": "Expert"
+     },
+     {
+      "index": 3,
+      "group": "Answer",
+      "header": "Answer",
+      "direction": null,
+      "value": "Numeric"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "10"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "250"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "2500"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.18428",
+   "sysk": "mgsm"
+  },
+  {
+   "m": "MSVAMP",
+   "s": "5000",
+   "n": 5000.0,
+   "sd": "5000",
+   "conv": false,
+   "mk": "std range",
+   "mkname": "std. / range",
+   "metric": "Total Data Size",
+   "sub": "prompting",
+   "sub_why": "LLM used to assist translation process; wrapper over a general model",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The quoted row is from a benchmark comparison table, where 5000 is the",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "not_a_score",
+   "anote": "The quoted row is from a benchmark comparison table, where 5000 is the MSVAMP benchmark's total data size (sample counts), not a model score for method MSVAMP. MSVAMP is a real benchmark/system name here, but the number is a dataset-size attribute under the 'Total Data Size' column.",
+   "bq": "MSVAMP \\citep{chen2024breaking} & Low &  Crowd-Sourcing & Numeric & 10 & 500 & 5000 \\\\",
+   "sq": "MSVAMP \\citep{chen2024breaking} & Low &  Crowd-Sourcing & Numeric & 10 & 500 & 5000 \\\\",
+   "ev": [],
+   "paper": "PolyMath: Evaluating Mathematical Reasoning in Multilingual Contexts",
+   "arxiv": "2504.18428",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison between our PolyMath and other multilingual mathematical reasoning benchmarks for various dimensions. 1.2 3mm 1!",
+    "row_group": null,
+    "row_label": "MSVAMP",
+    "n_header_rows": 4,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Name",
+      "header": "Per Language",
+      "direction": null,
+      "value": "MSVAMP"
+     },
+     {
+      "index": 1,
+      "group": "Difficulty",
+      "header": "Total",
+      "direction": null,
+      "value": "Low"
+     },
+     {
+      "index": 2,
+      "group": "Annotator",
+      "header": "Annotator",
+      "direction": null,
+      "value": "Crowd-Sourcing"
+     },
+     {
+      "index": 3,
+      "group": "Answer",
+      "header": "Answer",
+      "direction": null,
+      "value": "Numeric"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "10"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "500"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "5000"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.18428",
+   "sysk": "msvamp"
+  },
+  {
+   "m": "MT-AIME",
+   "s": "1750",
+   "n": 1750.0,
+   "sd": "1750",
+   "conv": false,
+   "mk": "std range",
+   "mkname": "std. / range",
+   "metric": "Total Data Size",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 0,
+   "st": "refuted",
+   "why": "attribution: wrong_metric -- The quoted row is from a benchmark-comparison table where the last col",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_metric",
+   "anote": "The quoted row is from a benchmark-comparison table where the last column is Total Data Size, not a performance score. For MT-AIME, 1750 is the dataset size (55 languages × 30 samples per language), not a result on PolyMath.",
+   "bq": "MT-AIME \\citep{son2025linguistic} & High & Machine & Numeric & 55 & 30 & 1750 \\\\",
+   "sq": "MT-AIME \\citep{son2025linguistic} & High & Machine & Numeric & 55 & 30 & 1750 \\\\",
+   "ev": [],
+   "paper": "PolyMath: Evaluating Mathematical Reasoning in Multilingual Contexts",
+   "arxiv": "2504.18428",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison between our PolyMath and other multilingual mathematical reasoning benchmarks for various dimensions. 1.2 3mm 1!",
+    "row_group": null,
+    "row_label": "MT-AIME",
+    "n_header_rows": 4,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Name",
+      "header": "Per Language",
+      "direction": null,
+      "value": "MT-AIME"
+     },
+     {
+      "index": 1,
+      "group": "Difficulty",
+      "header": "Total",
+      "direction": null,
+      "value": "High"
+     },
+     {
+      "index": 2,
+      "group": "Annotator",
+      "header": "Annotator",
+      "direction": null,
+      "value": "Machine"
+     },
+     {
+      "index": 3,
+      "group": "Answer",
+      "header": "Answer",
+      "direction": null,
+      "value": "Numeric"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "55"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "30"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1750"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.18428",
+   "sysk": "mtaime"
+  },
+  {
+   "m": "COPSD",
+   "s": "23.55",
+   "n": 23.55,
+   "sd": "23.55",
+   "conv": false,
+   "mk": "std range",
+   "mkname": "std. / range",
+   "metric": "Pass@12",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Pass@12",
+    "why": "this row reports Pass@12; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt is the Qwen3-8B COPSD row in the Pass@12 table for AfriMGSM (17 low-resource languages). The final value 23.55 matches the Avg. for COPSD, so the claimed score belongs to this method on this benchmark.",
+   "bq": "We also evaluate COPSD on 8 languages from the more challenging PolyMath benchmark \\citep{wang2025polymathevaluatingmathematicalreasoning}, finding that its gains generalize beyond AfriMGSM and are especially pronounced for lower-resource languages.",
+   "sq": "& COPSD & 46.80 & 22.40 & 21.60 & 4.00 & 18.80 & 22.00 & 20.80 & 29.20 & 20.40 & 20.00 & 66.80 & 15.20 & 8.00 & 18.00 & 19.20 & 19.60 & 27.60 & 23.55 \\\\",
+   "ev": [],
+   "paper": "Crosslingual On-Policy Self-Distillation for Multilingual Reasoning",
+   "arxiv": "2605.09548",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For PolyMath, each language contains 125 questions.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Pass@12 performance on 17 low-resource AfriMGSM languages under a 4,096-token generation budget. Bold values indicate the best result among Base, GRPO, and COPSD for each model size and language. COPSD outperforms both the base model and GRPO on most languages, with large gains for",
+    "row_group": "Qwen3-8B",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "COPSD"
+     },
+     {
+      "index": 2,
+      "group": "AMH",
+      "header": "AMH",
+      "direction": null,
+      "value": "46.80"
+     },
+     {
+      "index": 3,
+      "group": "EWE",
+      "header": "EWE",
+      "direction": null,
+      "value": "22.40"
+     },
+     {
+      "index": 4,
+      "group": "HAU",
+      "header": "HAU",
+      "direction": null,
+      "value": "21.60"
+     },
+     {
+      "index": 5,
+      "group": "IBO",
+      "header": "IBO",
+      "direction": null,
+      "value": "4.00"
+     },
+     {
+      "index": 6,
+      "group": "KIN",
+      "header": "KIN",
+      "direction": null,
+      "value": "18.80"
+     },
+     {
+      "index": 7,
+      "group": "LIN",
+      "header": "LIN",
+      "direction": null,
+      "value": "22.00"
+     },
+     {
+      "index": 8,
+      "group": "LUG",
+      "header": "LUG",
+      "direction": null,
+      "value": "20.80"
+     },
+     {
+      "index": 9,
+      "group": "ORM",
+      "header": "ORM",
+      "direction": null,
+      "value": "29.20"
+     },
+     {
+      "index": 10,
+      "group": "SNA",
+      "header": "SNA",
+      "direction": null,
+      "value": "20.40"
+     },
+     {
+      "index": 11,
+      "group": "SOT",
+      "header": "SOT",
+      "direction": null,
+      "value": "20.00"
+     },
+     {
+      "index": 12,
+      "group": "SWA",
+      "header": "SWA",
+      "direction": null,
+      "value": "66.80"
+     },
+     {
+      "index": 13,
+      "group": "TWI",
+      "header": "TWI",
+      "direction": null,
+      "value": "15.20"
+     },
+     {
+      "index": 14,
+      "group": "VAI",
+      "header": "VAI",
+      "direction": null,
+      "value": "8.00"
+     },
+     {
+      "index": 15,
+      "group": "WOL",
+      "header": "WOL",
+      "direction": null,
+      "value": "18.00"
+     },
+     {
+      "index": 16,
+      "group": "XHO",
+      "header": "XHO",
+      "direction": null,
+      "value": "19.20"
+     },
+     {
+      "index": 17,
+      "group": "YOR",
+      "header": "YOR",
+      "direction": null,
+      "value": "19.60"
+     },
+     {
+      "index": 18,
+      "group": "ZUL",
+      "header": "ZUL",
+      "direction": null,
+      "value": "27.60"
+     },
+     {
+      "index": 19,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "23.55"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Qwen3-8B",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "AMH",
+     "score": "46.80"
+    },
+    {
+     "metric": "EWE",
+     "score": "22.40"
+    },
+    {
+     "metric": "HAU",
+     "score": "21.60"
+    },
+    {
+     "metric": "IBO",
+     "score": "4.00"
+    },
+    {
+     "metric": "KIN",
+     "score": "18.80"
+    },
+    {
+     "metric": "LIN",
+     "score": "22.00"
+    },
+    {
+     "metric": "LUG",
+     "score": "20.80"
+    },
+    {
+     "metric": "ORM",
+     "score": "29.20"
+    },
+    {
+     "metric": "SNA",
+     "score": "20.40"
+    },
+    {
+     "metric": "SOT",
+     "score": "20.00"
+    },
+    {
+     "metric": "SWA",
+     "score": "66.80"
+    },
+    {
+     "metric": "TWI",
+     "score": "15.20"
+    },
+    {
+     "metric": "VAI",
+     "score": "8.00"
+    },
+    {
+     "metric": "WOL",
+     "score": "18.00"
+    },
+    {
+     "metric": "XHO",
+     "score": "19.20"
+    },
+    {
+     "metric": "YOR",
+     "score": "19.60"
+    },
+    {
+     "metric": "ZUL",
+     "score": "27.60"
+    },
+    {
+     "metric": "Avg.",
+     "score": "23.55"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "Qwen3",
+     "backbone_quote": "We conduct experiments with the Qwen3 model family \\citep{yang2025qwen3technicalreport} of three sizes: \\texttt{Qwen3-1.7B}, \\texttt{Qwen3-4B}, and \\texttt{Qwen3-8B}.",
+     "method_type": "single_agent",
+     "method_type_reason": "COPSD is a single-model solver/training method for the benchmark, not an environment and not a multi-agent system; it runs one language model policy (student, with an internal teacher during training) to solve the math problems.",
+     "score_settings": [
+      {
+       "setting": "Average across 17 AfriMGSM languages, Qwen3-8B",
+       "score": "23.55",
+       "quote": " & COPSD & 46.80 & 22.40 & 21.60 & 4.00 & 18.80 & 22.00 & 20.80 & 29.20 & 20.40 & 20.00 & 66.80 & 15.20 & 8.00 & 18.00 & 19.20 & 19.60 & 27.60 & 23.55 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Average across 17 AfriMGSM languages, Qwen3-4B",
+       "score": "20.61",
+       "quote": " & COPSD & 38.00 & 15.60 & 20.80 & 9.20 & 16.00 & 26.00 & 18.80 & 27.20 & 17.20 & 16.40 & 48.40 & 14.80 & 12.80 & 20.00 & 14.00 & 17.20 & 18.00 & 20.61 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Average across 17 AfriMGSM languages, Qwen3-1.7B",
+       "score": "15.53",
+       "quote": " & COPSD & 23.60 & 14.80 & 16.40 & 3.60 & 14.40 & 23.60 & 16.00 & 12.80 & 11.60 & 15.20 & 26.00 & 13.60 & 10.00 & 13.60 & 15.20 & 14.40 & 19.20 & 15.53 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We primarily evaluate on \\textbf{AfriMGSM} \\citep{adelani-etal-2025-irokobench}, a human-translated version of MGSM \\citep{shi2023mgsm} covering 17 African languages.",
+     "evaluated_full_set": true,
+     "full_set_quote": "Each language contains 250 math reasoning problems.",
+     "trained_on_benchmark_quote": null,
+     "sampling_quote": "We report pass@$k$ \\citep{Kulal2019passk,chen2021evaluatinglargelanguagemodels} with $k=12$ throughout the paper.",
+     "repro_evidence": "The paper gives substantial implementation and evaluation details, including model sizes, training setup, decoding settings, and the exact benchmark/evaluation procedure, but it does not provide a full runnable code release in the excerpt.",
+     "evaluated_target": "neither",
+     "confidence": 0.95
+    },
+    "n_changed": 13
+   },
+   "backbone": "Qwen3 models (1.7B, 4B, and 8B)",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.09548",
+   "sysk": "copsd"
+  }
+ ],
+ "boards": [
+  {
+   "url": "https://qwen-polymath.github.io/",
+   "kind": "official",
+   "col_metric": "DW-ACC",
+   "by": "the PolyMath benchmark authors from the Qwen Team (Alibaba Group), with associated contributors from Shanghai Jiao Tong University",
+   "at": "2026-08-11",
+   "n": 44,
+   "only": 44,
+   "col": "Overall",
+   "e": [
+    {
+     "s": "54.6",
+     "sys": "* Qwen3-235B-A22B-Thinking🥇",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "52.2",
+     "sys": "* Gemini-2.5-pro🥈",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "47.4",
+     "sys": "* Qwen3-32B-Thinking🥉",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "47.2",
+     "sys": "* Seed-Thinking-v1.5",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "47.0",
+     "sys": "* Deepseek-R1",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "46.1",
+     "sys": "* Qwen3-30B-A3B-Thinking",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "45.9",
+     "sys": "* QwQ-32B",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "45.8",
+     "sys": "* Qwen3-14B-Thinking",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "45.6",
+     "sys": "* OpenAI-o4-mini-medium",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "42.7",
+     "sys": "* Qwen3-8B-Thinking",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "40.0",
+     "sys": "* Qwen3-4B-Thinking",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "38.9",
+     "sys": "* OpenAI-o1",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "38.6",
+     "sys": "* OpenAI-o3-mini-medium",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "37.1",
+     "sys": "* Gemini-2.0-flash-thinking",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "36.6",
+     "sys": "* OpenAI-o1-mini",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "35.2",
+     "sys": "* grok-3",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "35.1",
+     "sys": "* DeepSeek-R1-Distill-Qwen-32B",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "33.5",
+     "sys": "* Claude-3.7-sonnet-thinking",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "32.3",
+     "sys": "* grok-3-mini",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "30.7",
+     "sys": "Deepseek-v3-0324",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "29.4",
+     "sys": "* DeepSeek-R1-Distill-Llama-70B",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "28.8",
+     "sys": "GPT-4.1-mini",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "28.6",
+     "sys": "* DeepSeek-R1-Distill-Qwen-14B",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "28.3",
+     "sys": "* DeepSeek-R1-Distill-Qwen-7B",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "27.0",
+     "sys": "Qwen3-235B-A22B-Non-thinking",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "26.9",
+     "sys": "GPT-4.5-Preview",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "26.4",
+     "sys": "GPT-4.1",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "26.1",
+     "sys": "Llama-4-Maverick",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "25.2",
+     "sys": "* Qwen3-1.7B-Thinking",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "24.3",
+     "sys": "ChatGPT-4o-latest",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "22.9",
+     "sys": "Qwen3-30B-A3B-Non-thinking",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "22.5",
+     "sys": "Qwen3-32B-Non-thinking",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "22.0",
+     "sys": "Qwen3-14B-Non-thinking",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "21.0",
+     "sys": "Qwen2.5-Math-72B-Instruct",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "20.9",
+     "sys": "Llama-4-Scout",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "20.4",
+     "sys": "Deepseek-v3",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "20.3",
+     "sys": "Gemma-3-27b-IT",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "19.7",
+     "sys": "Claude-3.7-sonnet",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "19.4",
+     "sys": "Qwen-2.5-Max",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "18.8",
+     "sys": "Qwen3-8B-Non-thinking",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "17.4",
+     "sys": "Phi-4",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "16.9",
+     "sys": "Qwen2.5-72B-Instruct",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "13.7",
+     "sys": "GPT-4o",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "11.5",
+     "sys": "Llama-3.3-70B-Instruct",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    }
+   ]
+  }
+ ],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 1,
+ "legitimacy": "ok",
+ "independent_adopters": 14,
+ "official": true,
+ "board_failed": null
+}

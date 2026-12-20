@@ -1,0 +1,72 @@
+Patch against FrontierAgent, https://github.com/ApodexAI/FrontierAgent, commit
+9e533db6f6c34d16037ee5ec964c479d0eb51cde. FrontierAgent is licensed under the Apache License, Version 2.0 (licenses/Apache-2.0.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/frontier_agent/infra/summary_llm.py b/frontier_agent/infra/summary_llm.py
+index 0766ade..d30a13e 100644
+--- a/frontier_agent/infra/summary_llm.py
++++ b/frontier_agent/infra/summary_llm.py
+@@ -7,6 +7,23 @@ def _omit_llm_params() -> set[str]:
+     import os as _os
+     return {k.strip() for k in _os.environ.get("FRONTIERAGENT_OMIT_SAMPLING", "").split(",") if k.strip()}
+ 
++
++def summary_reasoning_effort() -> str | None:
++    """Reasoning effort the page summariser sends to a gpt-5-family model, or None to send none.
++
++    Added for the comparison with a coding agent (patch 0003), not upstream. Upstream hard-codes
++    ``reasoning_effort: "minimal"``, which the shared backbone's endpoint refuses; the comparison's
++    rule is that every agent sends ``medium`` explicitly. ``FRONTIERAGENT_SUMMARY_EFFORT`` selects it:
++    UNSET means ``medium`` (fail-closed, forgetting the variable still sends medium), an explicitly
++    EMPTY value sends no ``reasoning_effort`` at all, and ``minimal`` restores upstream's value.
++    ``FRONTIERAGENT_OMIT_SAMPLING`` does not control this key; it controls ``service_tier``.
++    Used by both page-condensing paths: ``_build_payload`` below (``web_fetch``) and
++    ``plugins/tools/web_fetch_aligned._extract_with_candidate`` (``web_fetch_impl: aligned``).
++    """
++    import os as _os
++    value = _os.environ.get("FRONTIERAGENT_SUMMARY_EFFORT", "medium").strip()
++    return value or None
++
+ import asyncio
+ import logging
+ from contextvars import ContextVar, Token
+@@ -250,12 +267,17 @@ def _build_payload(model: str, prompt: str) -> dict:
+     """
+     lowered = model.lower()
+     if "gpt-5" in lowered or "gpt5" in lowered:
+-        return {
++        payload_g: dict = {
+             "model": model,
+             "max_completion_tokens": 8192,
+             "messages": [{"role": "user", "content": prompt}],
+-            **({} if _omit_llm_params() & {"reasoning_effort", "service_tier"} else {"reasoning_effort": "minimal", "service_tier": "flex"}),
+         }
++        if "service_tier" not in _omit_llm_params():
++            payload_g["service_tier"] = "flex"
++        effort = summary_reasoning_effort()
++        if effort:
++            payload_g["reasoning_effort"] = effort
++        return payload_g
+     payload: dict = {
+         "model": model,
+         "max_tokens": 8192,
+diff --git a/plugins/tools/web_fetch_aligned.py b/plugins/tools/web_fetch_aligned.py
+index f37e940..6a197f9 100644
+--- a/plugins/tools/web_fetch_aligned.py
++++ b/plugins/tools/web_fetch_aligned.py
+@@ -451,8 +451,12 @@ async def _extract_with_candidate(
+             _om = {k.strip() for k in _os.environ.get("FRONTIERAGENT_OMIT_SAMPLING", "").split(",") if k.strip()}
+             if "service_tier" not in _om:
+                 payload["service_tier"] = "flex"
+-            if "reasoning_effort" not in _om:
+-                payload["reasoning_effort"] = "minimal"
++            # Patch 0003: upstream's "minimal" becomes FRONTIERAGENT_SUMMARY_EFFORT (default medium,
++            # explicitly empty = send none); see frontier_agent.infra.summary_llm.summary_reasoning_effort.
++            from frontier_agent.infra.summary_llm import summary_reasoning_effort as _summary_effort
++            _effort = _summary_effort()
++            if _effort:
++                payload["reasoning_effort"] = _effort
+     # Self-hosted reasoning models behind SGLang: extraction is an
+     # auxiliary call — disable thinking so the reasoning prefix doesn't
+     # eat the whole budget and return content=None. These keys match the

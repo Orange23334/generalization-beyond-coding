@@ -1,0 +1,69 @@
+id: remem
+name: REMem-I
+benchmarks: [test_of_time]
+upstream:
+  url: https://github.com/intuit-ai-research/REMem
+  commit: d87840be922c9815a3c97ec24d9c25e4af5c295a
+  license: Apache-2.0
+python: "3.12"
+lock: requirements.lock
+patches:
+  - 0001-embedding-base-url-from-env.patch
+  - 0002-drop-unsupported-params-and-fail-loudly.patch
+  - 0003-tot-base-url-and-extract-model.patch
+  - 0004-index-keyed-by-dataset-row.patch
+  - 0005-reasoning-effort-medium.patch
+  - 0006-bm25-topk-clamp-and-no-exit.patch
+patches_included: true
+entry:
+  run: run.sh
+  score: score.py
+  prepare: prepare.sh
+after_run: [prepare_stop]
+backbone:
+  api: chat
+  env:
+    "--llm_base_url": OPENAI_BASE_URL
+    OPENAI_API_KEY: OPENAI_API_KEY
+    "--llm_name": BACKBONE_MODEL
+    REMEM_EXTRACT_MODEL: SMALL_MODEL
+    REMEM_REASONING_EFFORT: "=medium"       # fixed by run.sh; read by patch 0005 for both roles
+    REMEM_DROP_PARAMS: "=temperature"       # fixed by run.sh; the strip list of patch 0002
+  reasoning_effort: medium
+  small_model_roles: [fact extraction]
+services:
+  - kind: embedding
+    what: nvidia/NV-Embed-v2 behind an OpenAI-compatible embeddings endpoint on the host (REMEM_EMBEDDING_SERVICE, default 127.0.0.1:8900)
+    start: the shared embedding service of the comparison system (compare/services); prepare.sh checks that it serves the model and starts the host half of the relay
+  - kind: gpu
+    what: one GPU with about 31 GB of memory for NV-Embed-v2
+    start: used by the embedding service
+  - kind: docker_image
+    what: the egress-control sidecar image and python:3.12-slim, used by the sidecar sandbox
+    start: provided by the comparison system (compare/metering)
+secrets: [OPENAI_API_KEY]
+network:
+  extra_allow: [127.0.0.2]                  # the host relay's bind address (REMEM_RELAY_BIND of prepare.sh), every port of it
+  deny: []
+sandbox: sidecar
+sandbox_entry: runner
+mounts: {file: mounts.txt}
+order_dependent: false
+operating_point:
+  - REMem-I, the iterative variant, at most 5 agent steps (--agent_max_steps 5), as in the paper's Test of Time result
+  - temporal fact extraction (--extract_method temporal) through the ToT runner examples/tot_semantic.py
+  - NV-Embed-v2 as the embedding model, as in the paper
+  - the dataset copy that ships with the release (reproduce/dataset/tot/tot_semantic.json, 2,800 rows)
+  - no answer-format sentence is added to the agent's prompts
+deviations:
+  - question answering on gpt-5.6-sol and fact extraction on gpt-5.6-luna (paper GPT-4.1-mini for both roles)
+  - reasoning effort medium is sent with every call and is part of the reply cache key (upstream sends none)
+  - temperature is not sent (upstream sends 0; the backbone accepts only its default temperature)
+  - an API failure is raised instead of being logged and swallowed
+  - "--llm_base_url is passed to both model clients (upstream accepts the flag and drops it)"
+  - the per-sample memory index is keyed by the dataset row, so a run on selected rows cannot answer from another row's index
+  - BM25 top-k is clamped to the number of facts of the sample and a retrieval error returns an empty result instead of ending the process
+  - the embedding endpoint address is read from REMEM_EMBEDDING_BASE_URL (upstream hard-codes its own local server)
+  - every run starts from an empty outputs tree with the three force flags, so no reply is read from an earlier run
+  - one attempt per question (the paper reports means with bootstrap confidence intervals)
+  - the agent runs on 280 of the 2,800 questions, one per question type, graph generator and ordering

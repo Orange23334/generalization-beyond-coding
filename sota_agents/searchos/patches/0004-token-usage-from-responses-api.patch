@@ -1,0 +1,37 @@
+Patch against SearchOS, https://github.com/antins-labs/SearchOS, commit
+31d9e4248f0256347f208a67346a0e7931553e81. SearchOS is licensed under the MIT License, Copyright (c) 2026 SearchOS contributors
+(licenses/MIT-SearchOS.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/searchos/util/token_tracker.py b/searchos/util/token_tracker.py
+index cad1db0..7cc5871 100644
+--- a/searchos/util/token_tracker.py
++++ b/searchos/util/token_tracker.py
+@@ -156,6 +156,26 @@ def extract_token_usage(response: LLMResult) -> tuple[int, int, int, int]:
+             if token_usage:
+                 break
+     if not token_usage:
++        # Responses-API fallback, added for the comparison with a coding agent, not upstream.
++        # Binding tools on gpt-5.6-sol requires /v1/responses, and on that path langchain-openai
++        # puts usage on `AIMessage.usage_metadata` -- `llm_output["token_usage"]` is present but
++        # EMPTY and `generation_info` is None, so both branches above fall through and, without
++        # this fallback, the function returns zeros for every call and the whole run reports
++        # "tokens=0 (0 calls)".
++        #
++        # Note the direction of that failure: zero cost reads as FREE, so cost_gate.py opens
++        # instead of closing and an expensive benchmark passes the gate unmeasured. A metering
++        # bug that under-reports is worse than one that over-reports.
++        for gen_list in (response.generations or []):
++            for gen in gen_list:
++                um = getattr(getattr(gen, "message", None), "usage_metadata", None) or {}
++                if um:
++                    prompt = int(um.get("input_tokens") or 0)
++                    completion = int(um.get("output_tokens") or 0)
++                    total = int(um.get("total_tokens") or (prompt + completion))
++                    details = um.get("input_token_details") or {}
++                    cached = int(details.get("cache_read") or 0)
++                    return prompt, completion, total, cached
+         return 0, 0, 0, 0
+     prompt = (token_usage.get("prompt_tokens")
+               or token_usage.get("input_tokens") or 0)

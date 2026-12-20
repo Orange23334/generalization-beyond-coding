@@ -1,0 +1,49 @@
+{
+  "benchmark_id": "industryor",
+  "source": "real_dataset",
+  "evaluator_pattern": "reloop-pass-check-1e-6",
+  "evaluator_source": "junbolian/ReLoop @176a79072312db335aaab5169301d98d118a2380 run_ablation.py::pass_check, with the epsilon that file selects for IndustryOR: `CROSS_BENCHMARK_DATASETS = {\"IndustryOR\", \"MAMO_ComplexLP\", \"MAMO_EasyLP\"}` -> `TOL_STRICT = 1e-6`. IndustryOR's own paper (ORLM, arXiv:2405.17743) ships no executable checker for the released benchmark, so ReLoop's checker is the runnable one, and its rule is reproduced exactly: at 1e-4 versus 1e-6 a two-decimal rounding difference flips the verdict on an objective value in the tens of thousands.",
+  "n_instances": 100,
+  "split": "test",
+  "resources_used": [
+    "https://github.com/junbolian/ReLoop",
+    "https://huggingface.co/datasets/CardinalOperations/IndustryOR"
+  ],
+  "task_fidelity": {
+    "search_space": "official",
+    "environment": "complete",
+    "outputs": "complete",
+    "scope": "whole_task",
+    "justification": "search_space=official: the benchmark's own en_question string is passed through unchanged (identical across the upstream revisions). The answer is a free-form real number with no candidate list. environment=complete: ReLoop's protocol is model -> mathematical formulation -> self-contained solver code -> execute -> read the printed objective, and every step of that is reachable in the task container, where pulp (with the CBC solver) and gurobipy (licence-free, size-limited build) are installed. outputs=complete: ReLoop's chain-of-thought prompt asks for the mathematical model and the Gurobi program and takes the objective from executing that program, and the signature collects all three: math_model, python_code, objective. Only the objective is scored, as ReLoop scores it. scope=whole_task: all 100 published problems, in upstream id order 1-100."
+  },
+  "null_solver": {
+    "strategy": "A solver that does not attempt the task: emit no objective, or a number not derived from the problem. Scored with pass_check at 1e-6 over all 100.",
+    "n": 100,
+    "mean_score": 0.0,
+    "expected_on_published_task": 0.0,
+    "per_metric": {
+      "execution_accuracy_at_1e-6": [
+        0.0,
+        0.0
+      ]
+    },
+    "derivation": "The answer is an unbounded real number checked to a relative 1e-6, so a solver that does not attempt the task cannot land on a gold and scores 0.0. An empty answer scores 0/100 (all 100 unparseable). Solvers that guess without solving were run as diagnostics: a sweep of 20 round magnitudes (0, 1, 2, 10, 50, 100, 500, 1000, 5000, 10000, 50000, 100000, 1e6, -1, 0.5, 3.14, 42, 60, 24, 7) means 0.0015 with a ceiling of 0.02; the best single constant chosen with knowledge of the label distribution scores 0.02; and three prompt-copying heuristics (echo the first, last, or largest number in the problem statement) each score 0.00, which shows that the objective value is never simply present in the text. Oracle check: returning the gold scores 100/100, a value inside the tolerance (gold x 1.0000005) scores 100/100, and a value outside it (gold x 1.000005) scores 0/100."
+  },
+  "limitations": [
+    "The solver is preinstalled in the task image, not installed by the agent. The agent phase runs under an allowlist that reaches only the model endpoint, so apt and PyPI are unreachable; an agent without a solver spends its budget writing its own simplex and branch-and-bound code, which measures something other than operations-research modelling. pulp (CBC) and gurobipy are therefore installed at build time, and the instruction says so and says there is no network.",
+    "The answer key changed after ReLoop was evaluated, and both keys are carried. CardinalOperations/IndustryOR commit b0081192 (2026-05-03, 'Upload IndustryOR.json') rewrote 10 of the 100 en_answer values relative to e1bb617 (2025-10-11); ids 1, 7, 17, 22, 29, 40, 47, 85, 91, 98. The 100 en_question strings are identical across both revisions, so this is a re-solve of the answer key and not a change of task. ReLoop's data/IndustryOR_fixedV2.jsonl agrees with e1bb617 on 100/100 and with b0081192 on 90/100. Because all 10 differences exceed 1e-6, the choice of key is worth up to 10 points. The primary key is e1bb617, the key ReLoop's published score was measured against; aggregate() additionally reports accuracy_vs_current_release against b0081192, which is not comparable to ReLoop's published score.",
+    "The objective is self-reported, not executed by the harness. ReLoop's executor.py runs the generated program itself in a 60 s subprocess and reads the line it prints; here the agent runs its own program and reports the number. Both end at a value a program produced, but nothing forces the reported number to be the one the submitted code prints. The evaluator records has_math_model and has_code per instance so that a divergence can be audited afterwards; it cannot detect a hand-computed figure passed off as an execution result.",
+    "Gurobi's licence-free build is size-limited: a 2,500-variable LP raises 'Model too large for size-limited license'. IndustryOR problems are natural-language descriptions of small real-world OR instances and are not expected to approach that cap, and the instruction names pulp/CBC as an uncapped alternative, so that no instance is lost to a licence limit.",
+    "k=1 follows ReLoop: greedy decoding, pass@1, single attempt. The benchmark's own paper reports higher sampled numbers for the same system (ORLM-LLaMA-3-8B is 38.0 at pass@1 but 44.0 at pass@4), so a multi-attempt run would not be comparable to ReLoop's published score.",
+    "ReLoop's published 68.0 is on a Claude Opus 4.6 backbone. Its own table shows the scaffold adding 2.0 points there (66.0 Base / 66.0 CoT / 68.0 +ReLoop) against 12.0 on DeepSeek-V3.2 (50.0 / 54.0 / 62.0), so the published gap depends on the backbone."
+  ],
+  "environment_pip": [
+    "pulp",
+    "gurobipy"
+  ],
+  "source_digests_sha256": {
+    "IndustryOR_fixedV2.jsonl": "e9f80eb43f074b79922430f4266739d69abcb68e5b50263da84506ba302bb426",
+    "IndustryOR_hf_main.json": "5b889e49d9aa64ae5b368bc80a05ee71a1daf20d126f54efc6207c98f9095f36"
+  },
+  "source_digests_note": "SHA-256 digests of the two downloaded source files used for the paper (`IndustryOR_hf_main.json` is the cached copy of the pinned later release). A download whose digest differs is a different source: if only labels changed, a run can be graded again; if questions changed, it must be run again."
+}

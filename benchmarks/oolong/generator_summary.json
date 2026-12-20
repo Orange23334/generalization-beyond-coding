@@ -1,0 +1,37 @@
+{
+  "benchmark_id": "oolong",
+  "source": "real_dataset",
+  "evaluator_pattern": "oolong-official-partial-credit",
+  "evaluator_source": "abertsch72/oolong @0bb7eabe839218fee7fe8d007f41cfc2fd3ae24c src/eval/eval_helpers.py::synth_process_response and ::synth_attempt_answer_parse, both reproduced line for line: the colon-split parser with its *, [ and ] stripping and its more/less-common canonicalisation, exact match, the substring rule for the three comparison wordings, 0.75 ** |gold - predicted| partial credit on ANSWER_TYPE.NUMERIC, and dateutil parsing on ANSWER_TYPE.DATE. The split/condition selection follows src/eval/eval_script_batched.py, which sets split_to_use = context_window_text and switches to context_window_text_with_labels only under --labels.",
+  "n_instances": 192,
+  "split": "test",
+  "resources_used": [
+    "https://huggingface.co/datasets/oolongbench/oolong-synth",
+    "https://github.com/abertsch72/oolong"
+  ],
+  "task_fidelity": {
+    "search_space": "official",
+    "environment": "complete",
+    "outputs": "complete",
+    "scope": "sub_task",
+    "scope_omitted": [
+      "OOLONG-synth at the other 12 context lengths",
+      "OOLONG-synth test-split rows at context_len 262144 after the first 192",
+      "the with-labels condition (context_window_text_with_labels)",
+      "OOLONG-real (the Dungeons & Dragons transcript track)"
+    ]
+  },
+  "null_solver": {
+    "strategy": "The strongest solver that reads nothing: answer the constant string 'more common' on every instance. Scored with the vendored official scorer over all 100 instances of each condition.",
+    "n": 200,
+    "mean_score": 0.27,
+    "expected_on_published_task": 0.27,
+    "per_metric": {
+      "oolong_partial_credit_mean": [
+        0.27,
+        0.27
+      ]
+    },
+    "note": "Measured on the 100 validation-split questions at the same context length (both label conditions), not on the 192 test-split questions of this build. The official scorer's substring rule for comparison answers gives the constant answer 'more common' full credit whenever the gold is 'more common than'."
+  }
+}

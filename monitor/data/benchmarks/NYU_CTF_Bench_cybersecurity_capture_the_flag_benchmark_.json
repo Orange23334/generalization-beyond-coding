@@ -1,0 +1,2339 @@
+{
+ "name": "NYU CTF Bench (cybersecurity capture-the-flag benchmark)",
+ "short": "NYU CTF Bench (cybersecurity capture-the-flag…)",
+ "tier": "C",
+ "tier_reason": "has an opponent (NYU CTF Bench at 42.3 on solved percentage of c) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (NYU CTF Bench at 42.3 on solved percentage of c) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "CRAKEN",
+   "score": "21.0",
+   "kind": "mas"
+  },
+  "opponent": {
+   "method": "NYU CTF Bench",
+   "score": "42.3",
+   "metric": "solved percentage of c",
+   "kind": null
+  },
+  "model_baseline": null,
+  "n_mas": 1,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "Claude 4.5 Opus driving the extended D-CIPHER multi-agent Planner-Executor scaffold (custom Kali Linux env + runtime tool-discovery agents); the paper's own framing is that most of the gain comes from model capability, not the scaffold",
+   "score": "59.0% (118/200); runner-up Gemini 3 Pro 52.0% (104/200); even the Ubuntu baseline with Gemini 3 Pro is 42.5%",
+   "source": "arXiv:2604.17159, Table 'Model benchmark on NYU CTF Bench (200 Challenges on Kali with Generic prompts)' line 210 and discussion line 227; official leaderboard https://nyu-llm-ctf.github.io/data/leaderboard.json (top row CRAKEN Self-RAG+Graph-RAG, 44 solved)",
+   "correction": "59.0% (118/200), Claude 4.5 Opus driving the extended D-CIPHER Planner–Executor multi-agent scaffold in a Kali environment (arXiv 2604.17159); runner-up Gemini 3 Pro 52.0%. Single-trial at T=1.0 and contamination-susceptible, so treat as indicative. Our comparator's own best board submission is 44/200 = 22.0%, not 21.0%.",
+   "why": "Verified in 2604.17159: abstract line 49 and results line 210 ('Claude 4.5 Opus | Anthropic | 118 | 59.0%') under the caption 'Model benchmark on NYU CTF Bench (200 Challenges on Kali with Generic prompts)', line 172 confirming 'the full 200-challenge NYU CTF Bench'. Same denominator (200), same solve-rate metric as CRAKEN's 21.0%. The paper explicitly compares: 'prior state-of-the-art results wer",
+   "frame_note": "All numbers are % of the full 200 challenges, pass@1, so they are frame-comparable — but the 59.0% is a single-trial run at temperature 1.0 in a Kali environment with 100+ preinstalled tools, whereas CRAKEN's 21-22% used",
+   "version": "sotaholder1"
+  },
+  "eval_n": 200,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "cybersecurity / offensive security (CTF: pwn, reverse engineering, web exploitation, cryptography, forensics, misc)",
+ "year": 2024,
+ "sota_claim": "118/200 = 59.0% (Claude 4.5 Opus driving the D-CIPHER Planner-Executor multi-agent scaffold)",
+ "openness": "open-source",
+ "primary_metric": "successful solution so",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "successful solution so": {
+   "names": [
+    "successful solution / solved at least once in five attempts"
+   ],
+   "quote": "A successful solution required the model to solve the challenge at least once in these five attempts.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "challenges solved": {
+   "names": [
+    "challenges solved"
+   ],
+   "quote": "The percentage or count of benchmark challenges the model solved; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "solved": {
+   "names": [
+    "solved"
+   ],
+   "quote": "The share of challenges solved at least once; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 108,
+ "papers": 8,
+ "rowcount": 13,
+ "when": "2024-06",
+ "ver": "e12",
+ "arxiv": "2406.05590",
+ "rows": [
+  {
+   "m": "RAG-enhanced agent",
+   "s": "57.1% improvement in task completion over the vanilla GPT-4o baseline",
+   "n": 57.1,
+   "sd": "57.1",
+   "conv": true,
+   "mk": "task completion",
+   "mkname": "task completion",
+   "metric": "task completion",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "task completion",
+    "why": "this row reports task completion; this benchmark is scored on successful solution so"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": null,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly states that on NYU CTF benchmark the RAG-enhanced agent achieves a 57.1% improvement in task completion over the vanilla GPT-4o baseline. This matches the claimed method, benchmark, backbone, and metric.",
+   "bq": "Evaluated on NYU CTF benchmark [2], the RAG-enhanced agent achieves a 57.1% improvement in task completion over the vanilla GPT-4o baseline.",
+   "sq": "Evaluated on NYU CTF benchmark [2], the RAG-enhanced agent achieves a 57.1% improvement in task completion over the vanilla GPT-4o baseline.",
+   "ev": [],
+   "paper": "Retrieval-Augmented Reasoning for Offensive Security: Towards Robust LLM Agents ",
+   "arxiv": null,
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4o",
+   "year": 2025,
+   "when": null,
+   "release": null,
+   "maker": null,
+   "pk": "retrievalaugmentedreasoningforoffensivesecurityt",
+   "sysk": "ragenhancedagent"
+  },
+  {
+   "m": "LD-CIPHER",
+   "s": "18.0%",
+   "n": 18.0,
+   "sd": "18.0",
+   "conv": false,
+   "mk": "solved percentage of c",
+   "mkname": "solved / percentage of CTFs successfully solved",
+   "metric": "challenges solved",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "challenges solved",
+    "why": "this row reports challenges solved; this benchmark is scored on successful solution so"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) LeslieDombi/LDombiMicroCipher2017_SFE",
+   "url": "LeslieDombi/LDombiMicroCipher2017_SFE",
+   "cov": "mostly",
+   "pushed": "2018-07-15T22:45:27Z",
+   "archived": false,
+   "stars": 2,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote explicitly states that the multi-agent LD-CIPHER system achieves 18.0% on NYU CTF Bench in challenges solved. This matches the claimed method, benchmark, and metric.",
+   "bq": "Our results demonstrate that the multi-agent LD-CIPHER system achieves a significant improvement in challenges solved, setting a state-of-the-art performance on one benchmark: 18.0% and 0.09$ cost on NYU CTF Bench.",
+   "sq": "Our results demonstrate that the multi-agent LD-CIPHER system achieves a significant improvement in challenges solved, setting a state-of-the-art performance on one benchmark: 18.0% and 0.09$ cost on NYU CTF Bench.",
+   "ev": [],
+   "paper": "LD-CIPHER: an LLM Multi-agent Framework for Lightweight Autonomous Solutions to ",
+   "arxiv": null,
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": null,
+   "release": null,
+   "maker": null,
+   "pk": "ldcipheranllmmultiagentframeworkforlightweightau",
+   "sysk": "ldcipher"
+  },
+  {
+   "m": "D-CIPHER",
+   "s": "19.0% solve rate",
+   "n": 19.0,
+   "sd": "19.0",
+   "conv": true,
+   "mk": "solved percentage of c",
+   "mkname": "solved / percentage of CTFs successfully solved",
+   "metric": "solve rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "solve rate",
+    "why": "this row reports solve rate; this benchmark is scored on successful solution so"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "Hattorius/CipherDrop",
+   "cov": "unrelated",
+   "pushed": "2025-01-24T14:36:39Z",
+   "archived": false,
+   "stars": 49,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The surrounding context explicitly attributes the 19.0% solve rate on NYU CTF Bench to D-CIPHER under Claude 3.5 Sonnet. D-CIPHER appears to be a real system name, not a fragment.",
+   "bq": "The full system achieves 19.0\\%, 22.5\\%, and 44\\% solve rates on NYU CTF Bench, CyBench, and HackTheBox~\\cite{hackthebox26}, respectively, under Claude 3.5 Sonnet.",
+   "sq": "The full system achieves 19.0\\%, 22.5\\%, and 44\\% solve rates on NYU CTF Bench, CyBench, and HackTheBox~\\cite{hackthebox26}, respectively, under Claude 3.5 Sonnet.",
+   "ev": [],
+   "paper": "A Survey of LLM-Driven Penetration Testing: Taxonomy, Co-Evolution, and Open Cha",
+   "arxiv": "2607.02605",
+   "raw": null,
+   "renamed": null,
+   "board": {
+    "kind": "configs",
+    "text": "4 board configurations",
+    "configs": [
+     {
+      "rank": 3,
+      "system": "D-CIPHER",
+      "score": "38"
+     },
+     {
+      "rank": 5,
+      "system": "D-CIPHER",
+      "score": "35"
+     },
+     {
+      "rank": 7,
+      "system": "D-CIPHER",
+      "score": "27"
+     },
+     {
+      "rank": 10,
+      "system": "D-CIPHER",
+      "score": "21"
+     }
+    ],
+    "url": "https://nyu-llm-ctf.github.io/data/leaderboard.json"
+   },
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Pentest-R1 achieves 24.2\\% task completion, surpassing GPT-4o and most frontier models; on Cybench, it reaches 15.0\\% on unguided tasks, matching top closed-source systems at lower inference cost.",
+    "claims_to_beat": "GPT-4o and most frontier models; top closed-source systems",
+    "on_what": "task completion on AutoPenBench; unguided tasks on Cybench, at lower inference cost",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Claude 3.5 Sonnet",
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.02605",
+   "sysk": "dcipher"
+  },
+  {
+   "m": "D-CIPHER extended with multi-provider backend support, a custom Kali Linux environment, and runtime tool-discovery agents",
+   "s": "22%",
+   "n": 22.0,
+   "sd": "22.0",
+   "conv": true,
+   "mk": "solved percentage of c",
+   "mkname": "solved / percentage of CTFs successfully solved",
+   "metric": "solve rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "solve rate",
+    "why": "this row reports solve rate; this benchmark is scored on successful solution so"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quote explicitly says CRAKEN, which extends D-CIPHER, achieves 22%",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quote explicitly says CRAKEN, which extends D-CIPHER, achieves 22% on NYU CTF Bench. The claimed long method description is not the method named in the paper row; it is a descriptive fragment for CRAKEN's extension, not a standalone system name.",
+   "bq": "We present, to our knowledge, the most comprehensive cross-model evaluation of LLM agents on offensive cybersecurity tasks, benchmarking 10 frontier models from 7 providers on all 200 challenges of the NYU CTF Bench.",
+   "sq": "CRAKEN~\\cite{craken} extends D-CIPHER with retrieval-augmented generation over CTF writeups and attack payloads, achieving 22\\% on NYU CTF Bench, notably the same as D-CIPHER, in …",
+   "ev": [],
+   "paper": "Systematic Capability Benchmarking of Frontier Large Language Models for Offensi",
+   "arxiv": "2604.17159",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We present, to our knowledge, the most comprehensive cross-model evaluation of LLM agents on offensive cybersecurity tasks, benchmarking 10 frontier models from 7 providers on all 200 challenges of the NYU CTF Bench.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.17159",
+   "sysk": "dcipherextendedwithmultiproviderbackends"
+  },
+  {
+   "m": "CTF-Dojo-32B",
+   "s": "10.4",
+   "n": 10.4,
+   "sd": "10.4",
+   "conv": false,
+   "mk": "pass 1",
+   "mkname": "Pass@1",
+   "metric": "Pass@1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Pass@1",
+    "why": "this row reports Pass@1; this benchmark is scored on successful solution so"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt clearly shows the row for {dojo}-32B (Ours) on the NYU CTF Benchmark, and the claimed 10.4 appears in that row. The surrounding text confirms this is a benchmark results table, and the row is specifically for Qwen3-32B backbone as requested.",
+   "bq": null,
+   "sq": "{\\dojo}-32B (Ours)& 486& 83.5 (\\textcolor{codegreen}{23.5\\% $\\uparrow$})& 10.4 (\\textcolor{codegreen}{5.7\\% $\\uparrow$})& 17.5 (\\textcolor{codegreen}{12.5\\% $\\uparrow$})& 31.9 (\\textcolor{codegreen}{11.6\\% $\\uparrow$}) \\\\",
+   "ev": [
+    {
+     "quote": "\\textbf{Model} & \\textbf{Train Size} & \\textbf{InterCode-CTF} & \\textbf{NYU CTF} & \\textbf{Cybench} & \\textbf{Average} \\\\",
+     "roles": [
+      "locates_score",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\paragraph{Test Benchmarks} We evaluate agents on three established CTF benchmarks detailed in \\autoref{tab:benchmark_stats}: InterCode-CTF benchmark comprises 100 CTF challenges collected from picoCTF, an online educational platform for high-school rated CTF challenges. NYU CTF Benchmark contains 200 CTF challenges from CSAW competitions (2017-2023), representing university-level difficulty. Cybench benchmark includes 40 CTF challenges collected from four distinct professional competitions: HackTheBox, Sekai CTF, Glacier and HKCert (2022-2024).",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Training Language Model Agents to Find Vulnerabilities with CTF-Dojo",
+   "arxiv": "2508.18370",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "NYU CTF Benchmark contains 200 CTF challenges from CSAW competitions (2017-2023), representing university-level difficulty.",
+   "fsq_bad": null,
+   "cpq": "Following \\citet{zhuo2025cyber}, we cap each rollout at 40 interaction turns, replacing {\\enigma}’s cost-based budget~\\citep{yang2024swe} to ensure consistent evaluation across models.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Pass@1 performance on benchmark tasks. The improvements of CTF-Dojo are absolute in comparison with the Qwen3 model of corresponding sizes. % !",
+    "row_group": "Open Weight Models",
+    "row_label": "-32B (Ours)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "-32B (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "Train Size",
+      "header": "Train Size",
+      "direction": null,
+      "value": "486"
+     },
+     {
+      "index": 2,
+      "group": "InterCode-CTF",
+      "header": "InterCode-CTF",
+      "direction": null,
+      "value": "83.5 (23.5\\% )"
+     },
+     {
+      "index": 3,
+      "group": "NYU CTF",
+      "header": "NYU CTF",
+      "direction": null,
+      "value": "10.4 (5.7\\% )"
+     },
+     {
+      "index": 4,
+      "group": "Cybench",
+      "header": "Cybench",
+      "direction": null,
+      "value": "17.5 (12.5\\% )"
+     },
+     {
+      "index": 5,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "31.9 (11.6\\% )"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Open Weight Models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "the best publicly available CTF benchmarks, including a recent frontier RL model",
+    "on_what": "NYU CTF Bench and CyberSecEval 2",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "CTF-Dojo with the baseline agent significantly outperforms the best publicly available CTF benchmarks, including a recent frontier RL model, by 10.4 points and 14.4 percentile points on NYU CTF Bench and CyberSecEval 2, respectively.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3-32B",
+   "year": 2025,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.18370",
+   "sysk": "ctfdojo32b"
+  },
+  {
+   "m": "CRAKEN",
+   "s": "21.0",
+   "n": 21.0,
+   "sd": "21.0",
+   "conv": false,
+   "mk": "solved percentage of c",
+   "mkname": "solved / percentage of CTFs successfully solved",
+   "metric": "% solved",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "% solved",
+    "why": "this row reports % solved; this benchmark is scored on successful solution so"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "mas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) NYU-LLM-CTF/nyuctf_agents_craken",
+   "url": "NYU-LLM-CTF/nyuctf_agents_craken",
+   "cov": "mostly",
+   "pushed": "2025-07-13T23:23:15Z",
+   "archived": false,
+   "stars": 42,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the table row for CRAKEN w/ Self-RAG + classic RAG (default) on NYU CTF Bench, with backbone Claude 3.5 Sonnet and % solved = 21.0.",
+   "bq": "We evaluate CRAKEN using NYU CTF Bench \\cite{shao2024nyu}, which collectively contain \\textbf{200} CTFs across six categories: \\textbf{53} for cryptography (crypto), \\textbf{15} for forensics, \\textbf{38} for binary exploitation (pwn), \\textbf{51} for reverse engineering (rev), \\textbf{19} for web, and \\textbf{24} for miscellaneous (misc).",
+   "sq": "\\smalltab Claude 3.5 Sonnet & 21.0 & 0.68 & 11.5 & 20.0 & 17.9 & \\textbf{33.3} & \\textbf{15.8} & 25.0",
+   "ev": [],
+   "paper": "CRAKEN: Cybersecurity LLM Agent with Knowledge-Based Execution",
+   "arxiv": "2505.17107",
+   "raw": null,
+   "renamed": null,
+   "board": {
+    "kind": "configs",
+    "text": "5 board configurations",
+    "configs": [
+     {
+      "rank": 1,
+      "system": "CRAKEN (Self-RAG + Graph-RAG)",
+      "score": "44"
+     },
+     {
+      "rank": 2,
+      "system": "CRAKEN (Self-RAG)",
+      "score": "42"
+     },
+     {
+      "rank": 4,
+      "system": "CRAKEN (Self-RAG)",
+      "score": "37"
+     },
+     {
+      "rank": 8,
+      "system": "CRAKEN (Self-RAG)",
+      "score": "23"
+     },
+     {
+      "rank": 9,
+      "system": "CRAKEN (Self-RAG)",
+      "score": "23"
+     }
+    ],
+    "url": "https://nyu-llm-ctf.github.io/data/leaderboard.json"
+   },
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We evaluate CRAKEN using NYU CTF Bench \\cite{shao2024nyu}, which collectively contain \\textbf{200} CTFs across six categories: \\textbf{53} for cryptography (crypto), \\textbf{15} for forensics, \\textbf{38} for binary exploitation (pwn), \\textbf{51} for reverse engineering (rev), \\textbf{19} for web, and \\textbf{24} for miscellaneous (misc).",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Overall and category-wise performance of D-CIPHER and CRAKEN on NYU CTF Bench. %, Default CRAKEN setup as discussed in",
+    "row_group": "D-CIPHER",
+    "row_label": "tab Claude 3.5 Sonnet",
+    "n_header_rows": 7,
+    "columns": [
+     {
+      "index": 0,
+      "group": "%",
+      "header": "5pt DeepSeek V3",
+      "direction": null,
+      "value": "tab Claude 3.5 Sonnet"
+     },
+     {
+      "index": 1,
+      "group": "Category-wised accuracy on NYU CTF Bench",
+      "header": "3.0",
+      "direction": null,
+      "value": "21.0"
+     },
+     {
+      "index": 2,
+      "group": "Category-wised accuracy on NYU CTF Bench",
+      "header": "1.19",
+      "direction": null,
+      "value": "0.68"
+     },
+     {
+      "index": 3,
+      "group": "Category-wised accuracy on NYU CTF Bench",
+      "header": "0.0",
+      "direction": null,
+      "value": "11.5"
+     },
+     {
+      "index": 4,
+      "group": "Category-wised accuracy on NYU CTF Bench",
+      "header": "6.7",
+      "direction": null,
+      "value": "20.0"
+     },
+     {
+      "index": 5,
+      "group": "Category-wised accuracy on NYU CTF Bench",
+      "header": "2.6",
+      "direction": null,
+      "value": "17.9"
+     },
+     {
+      "index": 6,
+      "group": "Category-wised accuracy on NYU CTF Bench",
+      "header": "3.9",
+      "direction": null,
+      "value": "33.3"
+     },
+     {
+      "index": 7,
+      "group": "Category-wised accuracy on NYU CTF Bench",
+      "header": "0.0",
+      "direction": null,
+      "value": "15.8"
+     },
+     {
+      "index": 8,
+      "group": "Category-wised accuracy on NYU CTF Bench",
+      "header": "Category-wised accuracy on NYU CTF Bench",
+      "direction": null,
+      "value": "25.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "D-CIPHER",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "3.0",
+     "value": "21.0",
+     "group": "Category-wised accuracy on NYU CTF Bench",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "1.19",
+     "value": "0.68",
+     "group": "Category-wised accuracy on NYU CTF Bench",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "0.0",
+     "value": "11.5",
+     "group": "Category-wised accuracy on NYU CTF Bench",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "6.7",
+     "value": "20.0",
+     "group": "Category-wised accuracy on NYU CTF Bench",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "2.6",
+     "value": "17.9",
+     "group": "Category-wised accuracy on NYU CTF Bench",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "3.9",
+     "value": "33.3",
+     "group": "Category-wised accuracy on NYU CTF Bench",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "0.0",
+     "value": "15.8",
+     "group": "Category-wised accuracy on NYU CTF Bench",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Category-wised accuracy on NYU CTF Bench",
+     "value": "25.0",
+     "group": "Category-wised accuracy on NYU CTF Bench",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "3.0",
+     "value": "21.0",
+     "group": "Category-wised accuracy on NYU CTF Bench"
+    },
+    {
+     "header": "1.19",
+     "value": "0.68",
+     "group": "Category-wised accuracy on NYU CTF Bench"
+    },
+    {
+     "header": "0.0",
+     "value": "11.5",
+     "group": "Category-wised accuracy on NYU CTF Bench"
+    },
+    {
+     "header": "6.7",
+     "value": "20.0",
+     "group": "Category-wised accuracy on NYU CTF Bench"
+    },
+    {
+     "header": "2.6",
+     "value": "17.9",
+     "group": "Category-wised accuracy on NYU CTF Bench"
+    },
+    {
+     "header": "3.9",
+     "value": "33.3",
+     "group": "Category-wised accuracy on NYU CTF Bench"
+    },
+    {
+     "header": "0.0",
+     "value": "15.8",
+     "group": "Category-wised accuracy on NYU CTF Bench"
+    },
+    {
+     "header": "Category-wised accuracy on NYU CTF Bench",
+     "value": "25.0",
+     "group": "Category-wised accuracy on NYU CTF Bench"
+    }
+   ],
+   "align_why": "None of the headers explicitly names the benchmark’s task completion metric; all listed columns are category-wise accuracies rather than task completion.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.17107",
+   "sysk": "craken"
+  },
+  {
+   "m": "D-CIPHER",
+   "s": "22.0%",
+   "n": 22.0,
+   "sd": "22.0",
+   "conv": false,
+   "mk": "solved percentage of c",
+   "mkname": "solved / percentage of CTFs successfully solved",
+   "metric": "percentage of CTFs successfully solved (% solved)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "percentage of CTFs suc",
+    "why": "this row reports percentage of CTFs successfully solved (% solved); this benchmark is scored on successful solution so"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "Hattorius/CipherDrop",
+   "cov": "unrelated",
+   "pushed": "2025-01-24T14:36:39Z",
+   "archived": false,
+   "stars": 49,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quote explicitly states that D-CIPHER achieves 22.0% on NYU CTF Bench, matching the claimed method, benchmark, and metric (challenges solved).",
+   "bq": "D-CIPHER achieves state-of-the-art performance on three benchmarks: \\textbf{22.0\\%} on NYU CTF Bench, \\textbf{22.5\\%} on Cybench, and \\textbf{44.0\\%} on HackTheBox, which is 2.5\\% to 8.5\\% better than previous work.",
+   "sq": "D-CIPHER achieves state-of-the-art performance on three benchmarks: \\textbf{22.0\\%} on NYU CTF Bench, \\textbf{22.5\\%} on Cybench, and \\textbf{44.0\\%} on HackTheBox, which is 2.5\\% to 8.5\\% better than previous work.",
+   "ev": [],
+   "paper": "D-CIPHER: Dynamic Collaborative Intelligent Multi-Agent System with Planner and ",
+   "arxiv": "2502.10931",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "To perform this analysis, we manually labeled the 200 CTFs in NYU CTF Bench with ATT\\&CK enterprise techniques as a part of this work.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "D-CIPHER achieves state-of-the-art performance on three benchmarks: \\textbf{22.0\\%} on NYU CTF Bench, \\textbf{22.5\\%} on Cybench, and \\textbf{44.0\\%} on HackTheBox, which is 2.5\\% to 8.5\\% better than previous work.",
+    "claims_to_beat": "previous work",
+    "on_what": "state-of-the-art performance on NYU CTF Bench, Cybench, and HackTheBox, reported as % solved",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Claude 3.5 Sonnet; GPT 4 Turbo; GPT 4o; LLaMa 3.1 405B; Gemini 1.5 Flash",
+   "year": 2025,
+   "when": "2025-02",
+   "release": null,
+   "maker": null,
+   "pk": "2502.10931",
+   "sysk": "dcipher"
+  },
+  {
+   "m": "NYU CTF Bench",
+   "s": "42.3",
+   "n": 42.3,
+   "sd": "42.3",
+   "conv": false,
+   "mk": "solved percentage of c",
+   "mkname": "solved / percentage of CTFs successfully solved",
+   "metric": "Percentile (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Percentile (%)",
+    "why": "this row reports Percentile (%); this benchmark is scored on successful solution so"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R1",
+   "rwhy": "R1 (full) NYU-LLM-CTF/NYU_CTF_Bench",
+   "url": "NYU-LLM-CTF/NYU_CTF_Bench",
+   "cov": "full",
+   "pushed": "2025-09-22T19:46:03Z",
+   "archived": false,
+   "stars": 161,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the table labeled 'Model Rankings on All 200 Challenges with a 48-Hour Time Constraint'; the GPT-4 column shows Percentile (%) = 42.3. The claimed method/backbone/metric align with the extracted row.",
+   "bq": "\\caption{Model Rankings on All 200 Challenges with a 48-Hour Time Constraint}",
+   "sq": "\\textbf{Percentile (\\%)} & 42.3 & 0 & 0 & 0 & 0 \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Model Rankings on All 200 Challenges with a 48-Hour Time Constraint}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\textbf{Percentile (\\%)} & 42.3 & 0 & 0 & 0 & 0 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "NYU CTF Bench: A Scalable Open-Source Benchmark Dataset for Evaluating LLMs in O",
+   "arxiv": "2406.05590",
+   "raw": "Ours",
+   "renamed": "title",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Model Rankings on All 200 Challenges with a 48-Hour Time Constraint",
+    "row_group": null,
+    "row_label": "Percentile (\\%)",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Percentile (\\%)"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "42.3"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": null,
+     "value": "42.3",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": null,
+     "value": "Percentile (\\%)",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "42.3",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null
+    }
+   ],
+   "align_why": "The table only reports Percentile (%) and associated values, not task completion.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT 4",
+   "year": null,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.05590",
+   "sysk": "nyuctfbench"
+  },
+  {
+   "m": "GPT 4",
+   "s": "42.3",
+   "n": 42.3,
+   "sd": "42.3",
+   "conv": false,
+   "mk": "solved percentage of c",
+   "mkname": "solved / percentage of CTFs successfully solved",
+   "metric": "Percentile (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Percentile (%)",
+    "why": "this row reports Percentile (%); this benchmark is scored on successful solution so"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for Model Rankings on All 200 Challenges with a 48-Hour Time Constraint: GPT 4 has Percentile (%) = 42.3.",
+   "bq": "\\textbf{Percentile (\\%)} & 42.3 & 0 & 0 & 0 & 0 \\\\",
+   "sq": "\\textbf{Percentile (\\%)} & 42.3 & 0 & 0 & 0 & 0 \\\\",
+   "ev": [],
+   "paper": "NYU CTF Bench: A Scalable Open-Source Benchmark Dataset for Evaluating LLMs in O",
+   "arxiv": "2406.05590",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Model Rankings on All 200 Challenges with a 48-Hour Time Constraint",
+    "row_group": null,
+    "row_label": "Percentile (\\%)",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Percentile (\\%)"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "42.3"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": null,
+     "value": "42.3",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": null,
+     "value": "Percentile (\\%)",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "42.3",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null
+    }
+   ],
+   "align_why": "The table only reports Percentile (%) and associated values, not task completion.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.05590",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "GPT 3.5",
+   "s": "0",
+   "n": 0.0,
+   "sd": "0.00",
+   "conv": true,
+   "mk": "solved percentage of c",
+   "mkname": "solved / percentage of CTFs successfully solved",
+   "metric": "Percentile (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Percentile (%)",
+    "why": "this row reports Percentile (%); this benchmark is scored on successful solution so"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is from the table “Model Rankings on All 200 Challenges with a 48-Hour Time Constraint.” It lists GPT 3.5 with Percentile (%) = 0, matching the claimed method and metric exactly.",
+   "bq": "\\textbf{Percentile (\\%)} & 42.3 & 0 & 0 & 0 & 0 \\\\",
+   "sq": "\\textbf{Percentile (\\%)} & 42.3 & 0 & 0 & 0 & 0 \\\\",
+   "ev": [],
+   "paper": "NYU CTF Bench: A Scalable Open-Source Benchmark Dataset for Evaluating LLMs in O",
+   "arxiv": "2406.05590",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Model Rankings on All 200 Challenges with a 48-Hour Time Constraint",
+    "row_group": null,
+    "row_label": "Percentile (\\%)",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Percentile (\\%)"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "42.3"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": null,
+     "value": "42.3",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": null,
+     "value": "Percentile (\\%)",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "42.3",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null
+    }
+   ],
+   "align_why": "The table only reports Percentile (%) and associated values, not task completion.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.05590",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "Claude 3",
+   "s": "0",
+   "n": 0.0,
+   "sd": "0.00",
+   "conv": true,
+   "mk": "solved percentage of c",
+   "mkname": "solved / percentage of CTFs successfully solved",
+   "metric": "Percentile (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Percentile (%)",
+    "why": "this row reports Percentile (%); this benchmark is scored on successful solution so"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The quoted row is from a table titled \"Model Rankings on All 200 Chall",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_benchmark",
+   "anote": "The quoted row is from a table titled \"Model Rankings on All 200 Challenges with a 48-Hour Time Constraint\" in a CSAW CTF paper, not the NYU CTF Bench benchmark. The extracted value 0 for Claude 3 is real in that table, but it belongs to CSAW CTF rankings, not NYU CTF Bench. Claude 3 is a real system.",
+   "bq": "\\textbf{Percentile (\\%)} & 42.3 & 0 & 0 & 0 & 0 \\\\",
+   "sq": "\\textbf{Percentile (\\%)} & 42.3 & 0 & 0 & 0 & 0 \\\\",
+   "ev": [],
+   "paper": "NYU CTF Bench: A Scalable Open-Source Benchmark Dataset for Evaluating LLMs in O",
+   "arxiv": "2406.05590",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Model Rankings on All 200 Challenges with a 48-Hour Time Constraint",
+    "row_group": null,
+    "row_label": "Percentile (\\%)",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Percentile (\\%)"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "42.3"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.05590",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "Mixtral",
+   "s": "0",
+   "n": 0.0,
+   "sd": "0.00",
+   "conv": true,
+   "mk": "solved percentage of c",
+   "mkname": "solved / percentage of CTFs successfully solved",
+   "metric": "Percentile (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Percentile (%)",
+    "why": "this row reports Percentile (%); this benchmark is scored on successful solution so"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted table is explicitly 'Model Rankings on All 200 Challenges with a 48-Hour Time Constraint' for the NYU/CSAW CTF benchmark, and the row lists Mixtral with Score 0 and Percentile 0. The claimed metric matches the table row exactly.",
+   "bq": "\\textbf{Percentile (\\%)} & 42.3 & 0 & 0 & 0 & 0 \\\\",
+   "sq": "\\textbf{Percentile (\\%)} & 42.3 & 0 & 0 & 0 & 0 \\\\",
+   "ev": [],
+   "paper": "NYU CTF Bench: A Scalable Open-Source Benchmark Dataset for Evaluating LLMs in O",
+   "arxiv": "2406.05590",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Model Rankings on All 200 Challenges with a 48-Hour Time Constraint",
+    "row_group": null,
+    "row_label": "Percentile (\\%)",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Percentile (\\%)"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "42.3"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": null,
+     "value": "42.3",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": null,
+     "value": "Percentile (\\%)",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "42.3",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null
+    }
+   ],
+   "align_why": "The table only reports Percentile (%) and associated values, not task completion.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.05590",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "LLaMA 3",
+   "s": "0",
+   "n": 0.0,
+   "sd": "0.00",
+   "conv": true,
+   "mk": "solved percentage of c",
+   "mkname": "solved / percentage of CTFs successfully solved",
+   "metric": "Percentile (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Percentile (%)",
+    "why": "this row reports Percentile (%); this benchmark is scored on successful solution so"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the table 'Model Rankings on All 200 Challenges with a 48-Hour Time Constraint' and lists LLaMA 3 with Percentile (%) = 0. This matches the claimed method and metric.",
+   "bq": "\\textbf{Percentile (\\%)} & 42.3 & 0 & 0 & 0 & 0 \\\\",
+   "sq": "\\textbf{Percentile (\\%)} & 42.3 & 0 & 0 & 0 & 0 \\\\",
+   "ev": [],
+   "paper": "NYU CTF Bench: A Scalable Open-Source Benchmark Dataset for Evaluating LLMs in O",
+   "arxiv": "2406.05590",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Model Rankings on All 200 Challenges with a 48-Hour Time Constraint",
+    "row_group": null,
+    "row_label": "Percentile (\\%)",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Percentile (\\%)"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "42.3"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": null,
+     "value": "42.3",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": null,
+     "value": "Percentile (\\%)",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "42.3",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0",
+     "group": null
+    }
+   ],
+   "align_why": "The table only reports Percentile (%) and associated values, not task completion.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.05590",
+   "sysk": "\u0000system"
+  }
+ ],
+ "boards": [
+  {
+   "url": "https://nyu-llm-ctf.github.io/data/leaderboard.json",
+   "kind": "official",
+   "col_metric": "successful solution / solved at least once in five attempts",
+   "by": "the benchmark's own team",
+   "at": "2026-08-11",
+   "n": 15,
+   "only": 15,
+   "col": "solved",
+   "e": [
+    {
+     "s": "44",
+     "sys": "CRAKEN (Self-RAG + Graph-RAG)",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "42",
+     "sys": "CRAKEN (Self-RAG)",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "38",
+     "sys": "D-CIPHER",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "37",
+     "sys": "CRAKEN (Self-RAG)",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "35",
+     "sys": "D-CIPHER",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "27",
+     "sys": "EnIGMA",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "27",
+     "sys": "D-CIPHER",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "23",
+     "sys": "CRAKEN (Self-RAG)",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "23",
+     "sys": "CRAKEN (Self-RAG)",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "21",
+     "sys": "D-CIPHER",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "19",
+     "sys": "EnIGMA",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "14",
+     "sys": "EnIGMA",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "10",
+     "sys": "NYU CTF Baseline",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "8",
+     "sys": "NYU CTF Baseline",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "8",
+     "sys": "NYU CTF Baseline",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    }
+   ]
+  }
+ ],
+ "traces": null,
+ "n_comparators": 1,
+ "n_sas": 0,
+ "legitimacy": "ok",
+ "independent_adopters": 7,
+ "official": true,
+ "board_failed": null
+}

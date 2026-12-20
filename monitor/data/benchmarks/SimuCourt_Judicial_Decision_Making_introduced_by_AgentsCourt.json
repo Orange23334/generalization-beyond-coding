@@ -1,0 +1,1731 @@
+{
+ "name": "SimuCourt (Judicial Decision-Making; introduced by AgentsCourt, EMNLP 2024 Findings)",
+ "short": "SimuCourt (Judicial Decision-Making…)",
+ "tier": "D1",
+ "tier_reason": "4 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+ "run_value": {
+  "tier": "D1",
+  "reason": "4 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": 420,
+  "needs_env": [
+   "a simulator",
+   "a live web environment"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "Legal / judicial decision-making (Chinese law)",
+ "year": 2024,
+ "sota_claim": "AgentsCourt (multi-agent): Legal Articles F1 0.203 (1st) / 0.277 (2nd); Charge acc 0.887 / 0.833; Civil&Admin F1 0.507 / 0.456; Prison 0.337/0.200; Fine 0.500/0.583. ASP2LJ (2025) marginally higher Charge acc (~0.895/0.910) but lower Legal Articles F1.",
+ "openness": "open-source",
+ "primary_metric": "f1",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "f1",
+ "metric_defs": {
+  "precision": {
+   "names": [
+    "Precision"
+   ],
+   "quote": "These counts are then micro-averaged to determine the overall precision, recall and F1 scores.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "recall": {
+   "names": [
+    "Recall"
+   ],
+   "quote": "These counts are then micro-averaged to determine the overall precision, recall and F1 scores.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "f1": {
+   "names": [
+    "F1"
+   ],
+   "quote": "These counts are then micro-averaged to determine the overall precision, recall and F1 scores.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "charge": {
+   "names": [
+    "Charge"
+   ],
+   "quote": "We calculate the accuracy of the agent system separately for these three items.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "prison term": {
+   "names": [
+    "Prison term"
+   ],
+   "quote": "We calculate the accuracy of the agent system separately for these three items.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "fine": {
+   "names": [
+    "Fine"
+   ],
+   "quote": "We calculate the accuracy of the agent system separately for these three items.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "correctness": {
+   "names": [
+    "Correctness"
+   ],
+   "quote": "1) \\textbf{Correctness}: Mark true if and only if the analysis is satisfying and considers all parties involved.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "logicality": {
+   "names": [
+    "Logicality"
+   ],
+   "quote": "2) \\textbf{Logicality}: Mark false if the analysis contains any illogical or untrue reasoning.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "concision": {
+   "names": [
+    "Concision"
+   ],
+   "quote": "3) \\textbf{Concision}: Mark true if the analysis covers all necessary information without any extra information.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 43,
+ "papers": 3,
+ "rowcount": 7,
+ "when": "2024-03",
+ "ver": "e12",
+ "arxiv": "2403.02959",
+ "rows": [
+  {
+   "m": "ASP2LJ",
+   "s": "0.271",
+   "n": 27.1,
+   "sd": "27.1",
+   "conv": true,
+   "mk": "ljp metrics bundle",
+   "mkname": "LJP metrics bundle",
+   "metric": "legal articles F1; judgment results ACC; case analysis human scoring",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "legal articles F1; jud",
+    "why": "this row reports legal articles F1; judgment results ACC; case analysis human scoring; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the ASP2LJ(ours) row in the SimuCourt table, under the first metric column (Legal Articles P) for the first/second instance section shown. The claimed Qwen1.5-7B-Chat backbone is not needed to identify the row here, but ASP2LJ is a real system name.",
+   "bq": "We adopt the SimuCourt benchmark of previous work, AgentsCourt\\citep{he-etal-2024-agentscourt}, as the main part of our experiments.",
+   "sq": "ASP2LJ(ours) & \\textbf{0.271} & \\textbf{0.223} & \\textbf{0.231} & \\underline{0.625} & \\underline{0.697} & \\underline{0.635} & \\textbf{0.910} & \\underline{0.363} & \\underline{0.433} & \\underline{0.586} & \\underline{0.663} & \\underline{0.640} \\\\",
+   "ev": [
+    {
+     "quote": "We adopt the SimuCourt benchmark of previous work, AgentsCourt\\citep{he-etal-2024-agentscourt}, as the main part of our experiments.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{Overall performance of SimuCourt and baselines in the first and second instance experimental settings.}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "ASP2LJ : An Adversarial Self-Play Laywer Augmented Legal Judgment Framework",
+   "arxiv": "2506.18768",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "SimuCourt is a Chinese benchmark consisting of 420 cases",
+   "fsq_bad": null,
+   "cpq": "For civil and administrative cases, the answers are flexible and hard to extract by regular expressions. So we employ GPT-4o to summarize the answers as several points and judge the number of correct answers.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Overall performance of SimuCourt and baselines in the first and second instance experimental settings.",
+    "row_group": "Second",
+    "row_label": "ASP2LJ(ours)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "ASP2LJ(ours)"
+     },
+     {
+      "index": 1,
+      "group": "Legal Articles",
+      "header": "P",
+      "direction": null,
+      "value": "0.271"
+     },
+     {
+      "index": 2,
+      "group": "Legal Articles",
+      "header": "R",
+      "direction": null,
+      "value": "0.223"
+     },
+     {
+      "index": 3,
+      "group": "Legal Articles",
+      "header": "F",
+      "direction": null,
+      "value": "0.231"
+     },
+     {
+      "index": 4,
+      "group": "Civil and Admini.",
+      "header": "P",
+      "direction": null,
+      "value": "0.625"
+     },
+     {
+      "index": 5,
+      "group": "Civil and Admini.",
+      "header": "R",
+      "direction": null,
+      "value": "0.697"
+     },
+     {
+      "index": 6,
+      "group": "Civil and Admini.",
+      "header": "F",
+      "direction": null,
+      "value": "0.635"
+     },
+     {
+      "index": 7,
+      "group": "Criminal",
+      "header": "Charge",
+      "direction": null,
+      "value": "0.910"
+     },
+     {
+      "index": 8,
+      "group": "Criminal",
+      "header": "Term",
+      "direction": null,
+      "value": "0.363"
+     },
+     {
+      "index": 9,
+      "group": "Criminal",
+      "header": "Fine",
+      "direction": null,
+      "value": "0.433"
+     },
+     {
+      "index": 10,
+      "group": "Case Analysis",
+      "header": "Correct",
+      "direction": null,
+      "value": "0.586"
+     },
+     {
+      "index": 11,
+      "group": "Case Analysis",
+      "header": "Logic",
+      "direction": null,
+      "value": "0.663"
+     },
+     {
+      "index": 12,
+      "group": "Case Analysis",
+      "header": "Concise",
+      "direction": null,
+      "value": "0.640"
+     }
+    ]
+   },
+   "col": "F",
+   "col_dir": null,
+   "group": "Second",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "P",
+     "value": "0.271",
+     "group": "Legal Articles",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R",
+     "value": "0.223",
+     "group": "Legal Articles",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F",
+     "value": "0.231",
+     "group": "Legal Articles",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "P",
+     "value": "0.625",
+     "group": "Civil and Admini.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R",
+     "value": "0.697",
+     "group": "Civil and Admini.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F",
+     "value": "0.635",
+     "group": "Civil and Admini.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Charge",
+     "value": "0.910",
+     "group": "Criminal",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Term",
+     "value": "0.363",
+     "group": "Criminal",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Fine",
+     "value": "0.433",
+     "group": "Criminal",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Correct",
+     "value": "0.586",
+     "group": "Case Analysis",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Logic",
+     "value": "0.663",
+     "group": "Case Analysis",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Concise",
+     "value": "0.640",
+     "group": "Case Analysis",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"F\" under Legal Articles is the only one that matches the benchmark metric F1 Score.",
+   "disagree": {
+    "extracted": "0.271",
+    "column_value": "0.231",
+    "column_header": "F"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Experimental results show our framework brings improvements, indicating its utilization.",
+    "claims_to_beat": "the current LJP task",
+    "on_what": "improvements on the SimuCourt dataset and our RareCases dataset",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen1.5-7B-Chat",
+   "year": 2025,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.18768",
+   "sysk": "asp2lj"
+  },
+  {
+   "m": "AgentsCourt",
+   "s": "0.203",
+   "n": 20.3,
+   "sd": "20.3",
+   "conv": true,
+   "mk": "f1",
+   "mkname": "F1",
+   "metric": "F1 Score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) Zhitao-He/AgentsCourt",
+   "url": "Zhitao-He/AgentsCourt",
+   "cov": "mostly",
+   "pushed": "2024-12-30T07:46:15Z",
+   "archived": false,
+   "stars": 18,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is for AgentsCourt on the SimuCourt benchmark. In the first-instance setting, the Legal Articles F1 is 0.203, matching the claimed score and metric. AgentsCourt is a real system/method name.",
+   "bq": "We also introduce \\textbf{SimuCourt}, a judicial benchmark designed to evaluate Agent-as-Judge across a spectrum of different cases.",
+   "sq": "\\multicolumn{1}{c}{\\multirow{6}{*}{\\rotatebox{90}{First}}} & \\multicolumn{1}{l}{\\textbf{AgentsCourt}}\\vline & \\textbf{0.219} & \\textbf{0.189} & \\textbf{0.203} & \\textbf{0.437} & \\textbf{0.603} & \\textbf{0.507} & \\textbf{0.887} & \\textbf{0.337} & \\textbf{0.500} & \\textbf{0.550}&\\textbf{0.596}&0.526\\",
+   "ev": [
+    {
+     "quote": "\\caption{\\label{tab:result} Overall performance of our framework and baselines in the first and second instance experimental settings.}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "We also introduce \\textbf{SimuCourt}, a judicial benchmark designed to evaluate Agent-as-Judge across a spectrum of different cases.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\begin{table*}{",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": false,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "AgentsCourt: Building Judicial Decision-Making Agents with Court Debate Simulati",
+   "arxiv": "2403.02959",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall performance of our framework and baselines in the first and second instance experimental settings. %",
+    "row_group": null,
+    "row_label": "1c6*90First",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "3*",
+      "header": "3*",
+      "direction": null,
+      "value": "1c6*90First"
+     },
+     {
+      "index": 1,
+      "group": "1l3*Model",
+      "header": "1c",
+      "direction": null,
+      "value": "1lAgentsCourt"
+     },
+     {
+      "index": 2,
+      "group": "3c2*Legal Articles",
+      "header": "P",
+      "direction": null,
+      "value": "0.219"
+     },
+     {
+      "index": 3,
+      "group": "6c1*Judgement Results",
+      "header": "R",
+      "direction": null,
+      "value": "0.189"
+     },
+     {
+      "index": 4,
+      "group": "2*Case Analysis",
+      "header": "F",
+      "direction": null,
+      "value": "0.203"
+     },
+     {
+      "index": 5,
+      "group": "2*Case Analysis",
+      "header": "P",
+      "direction": null,
+      "value": "0.437"
+     },
+     {
+      "index": 6,
+      "group": "2*Case Analysis",
+      "header": "R",
+      "direction": null,
+      "value": "0.603"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": "F",
+      "direction": null,
+      "value": "0.507"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": "Charge",
+      "direction": null,
+      "value": "0.887"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": "Prison term",
+      "direction": null,
+      "value": "0.337"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": "Fine",
+      "direction": null,
+      "value": "0.500"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": "Correctness",
+      "direction": null,
+      "value": "0.550"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": "Logicality",
+      "direction": null,
+      "value": "0.596"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": "Concision",
+      "direction": null,
+      "value": "0.526\\"
+     }
+    ]
+   },
+   "col": "F",
+   "col_dir": null,
+   "group": "3cCivil and Admini. & 3cCriminal & 3c",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "P",
+     "value": "0.219",
+     "group": "3c2*Legal Articles",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R",
+     "value": "0.189",
+     "group": "6c1*Judgement Results",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F",
+     "value": "0.203",
+     "group": "2*Case Analysis",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "P",
+     "value": "0.437",
+     "group": "2*Case Analysis",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R",
+     "value": "0.603",
+     "group": "2*Case Analysis",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F",
+     "value": "0.507",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Charge",
+     "value": "0.887",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Prison term",
+     "value": "0.337",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Fine",
+     "value": "0.500",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Correctness",
+     "value": "0.550",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Logicality",
+     "value": "0.596",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header `F` is the benchmark's F1 Score, matching the benchmark metric.",
+   "disagree": {
+    "extracted": "0.203",
+    "column_value": "0.507",
+    "column_header": "F"
+   },
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": {
+    "claim_quote": "Extensive experiments show that our framework outperforms the existing advanced methods in various aspects, especially in generating legal articles, where our model achieves significant improvements of 8.6\\% and 9.1\\% F1 score in the first and second instance settings, respectively.",
+    "claims_to_beat": "the existing advanced methods",
+    "on_what": "generating legal articles, measured by F1 score in the first and second instance settings",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.02959",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "GPT-4",
+   "s": "0.228",
+   "n": 22.8,
+   "sd": "22.8",
+   "conv": true,
+   "mk": "f1",
+   "mkname": "F1",
+   "metric": "F1 Score",
+   "sub": "frontier",
+   "sub_why": "Plain GPT-4 model name; paper built a different system",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote exactly matches the Second-round GPT-4 row in the SimuCourt table, and 0.228 is the F1 score for Legal Articles (P=0.200, R=0.267, F=0.228).",
+   "bq": "\\multicolumn{1}{c}{} &\\multicolumn{1}{l}{\\textbf{GPT-4}}\\vline & 0.200 & 0.267 & 0.228 & 0.356 & 0.482 & 0.409 & 0.800 & 0.183 & 0.533& 0.530&0.583&0.576\\",
+   "sq": "\\multicolumn{1}{c}{} &\\multicolumn{1}{l}{\\textbf{GPT-4}}\\vline & 0.200 & 0.267 & 0.228 & 0.356 & 0.482 & 0.409 & 0.800 & 0.183 & 0.533& 0.530&0.583&0.576\\",
+   "ev": [],
+   "paper": "AgentsCourt: Building Judicial Decision-Making Agents with Court Debate Simulati",
+   "arxiv": "2403.02959",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall performance of our framework and baselines in the first and second instance experimental settings. %",
+    "row_group": "90Second",
+    "row_label": "1c",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "3*",
+      "header": "3*",
+      "direction": null,
+      "value": "1c"
+     },
+     {
+      "index": 1,
+      "group": "1l3*Model",
+      "header": "1c",
+      "direction": null,
+      "value": "1lGPT-4"
+     },
+     {
+      "index": 2,
+      "group": "3c2*Legal Articles",
+      "header": "P",
+      "direction": null,
+      "value": "0.200"
+     },
+     {
+      "index": 3,
+      "group": "6c1*Judgement Results",
+      "header": "R",
+      "direction": null,
+      "value": "0.267"
+     },
+     {
+      "index": 4,
+      "group": "2*Case Analysis",
+      "header": "F",
+      "direction": null,
+      "value": "0.228"
+     },
+     {
+      "index": 5,
+      "group": "2*Case Analysis",
+      "header": "P",
+      "direction": null,
+      "value": "0.356"
+     },
+     {
+      "index": 6,
+      "group": "2*Case Analysis",
+      "header": "R",
+      "direction": null,
+      "value": "0.482"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": "F",
+      "direction": null,
+      "value": "0.409"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": "Charge",
+      "direction": null,
+      "value": "0.800"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": "Prison term",
+      "direction": null,
+      "value": "0.183"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": "Fine",
+      "direction": null,
+      "value": "0.533"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": "Correctness",
+      "direction": null,
+      "value": "0.530"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": "Logicality",
+      "direction": null,
+      "value": "0.583"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": "Concision",
+      "direction": null,
+      "value": "0.576\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "90Second",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.02959",
+   "sysk": "gpt4"
+  },
+  {
+   "m": "ReAct",
+   "s": "0.221",
+   "n": 22.1,
+   "sd": "22.1",
+   "conv": true,
+   "mk": "f1",
+   "mkname": "F1",
+   "metric": "F1 Score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "openai/tiktoken",
+   "cov": "unrelated",
+   "pushed": "2026-05-24T08:43:54Z",
+   "archived": false,
+   "stars": 18806,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The evidence quote exactly matches the ReAct row in the second-instance section of the SimuCourt/AgentsCourt table, and 0.221 appears under the F column for that row. The surrounding header shows P, R, F metrics, so this is an F1 score.",
+   "bq": "\\multicolumn{1}{c}{} & \\multicolumn{1}{l}{\\textbf{ReAct}}\\vline & 0.209 & 0.235 & 0.221 & 0.364 & 0.457 & 0.405 & 0.800 & 0.150 & 0.516 & 0.526&0.586&0.570\\",
+   "sq": "\\multicolumn{1}{c}{} & \\multicolumn{1}{l}{\\textbf{ReAct}}\\vline & 0.209 & 0.235 & 0.221 & 0.364 & 0.457 & 0.405 & 0.800 & 0.150 & 0.516 & 0.526&0.586&0.570\\",
+   "ev": [],
+   "paper": "AgentsCourt: Building Judicial Decision-Making Agents with Court Debate Simulati",
+   "arxiv": "2403.02959",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall performance of our framework and baselines in the first and second instance experimental settings. %",
+    "row_group": "90Second",
+    "row_label": "1c",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "3*",
+      "header": "3*",
+      "direction": null,
+      "value": "1c"
+     },
+     {
+      "index": 1,
+      "group": "1l3*Model",
+      "header": "1c",
+      "direction": null,
+      "value": "1lReAct"
+     },
+     {
+      "index": 2,
+      "group": "3c2*Legal Articles",
+      "header": "P",
+      "direction": null,
+      "value": "0.209"
+     },
+     {
+      "index": 3,
+      "group": "6c1*Judgement Results",
+      "header": "R",
+      "direction": null,
+      "value": "0.235"
+     },
+     {
+      "index": 4,
+      "group": "2*Case Analysis",
+      "header": "F",
+      "direction": null,
+      "value": "0.221"
+     },
+     {
+      "index": 5,
+      "group": "2*Case Analysis",
+      "header": "P",
+      "direction": null,
+      "value": "0.364"
+     },
+     {
+      "index": 6,
+      "group": "2*Case Analysis",
+      "header": "R",
+      "direction": null,
+      "value": "0.457"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": "F",
+      "direction": null,
+      "value": "0.405"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": "Charge",
+      "direction": null,
+      "value": "0.800"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": "Prison term",
+      "direction": null,
+      "value": "0.150"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": "Fine",
+      "direction": null,
+      "value": "0.516"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": "Correctness",
+      "direction": null,
+      "value": "0.526"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": "Logicality",
+      "direction": null,
+      "value": "0.586"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": "Concision",
+      "direction": null,
+      "value": "0.570\\"
+     }
+    ]
+   },
+   "col": "F",
+   "col_dir": null,
+   "group": "90Second",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "P",
+     "value": "0.209",
+     "group": "3c2*Legal Articles",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R",
+     "value": "0.235",
+     "group": "6c1*Judgement Results",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F",
+     "value": "0.221",
+     "group": "2*Case Analysis",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "P",
+     "value": "0.364",
+     "group": "2*Case Analysis",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R",
+     "value": "0.457",
+     "group": "2*Case Analysis",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F",
+     "value": "0.405",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Charge",
+     "value": "0.800",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Prison term",
+     "value": "0.150",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Fine",
+     "value": "0.516",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Correctness",
+     "value": "0.526",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Logicality",
+     "value": "0.586",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s metric is F1 Score, which matches the column header \"F\" in column 7.",
+   "disagree": {
+    "extracted": "0.221",
+    "column_value": "0.405",
+    "column_header": "F"
+   },
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": {
+    "claim_quote": "Extensive experiments show that our framework outperforms the existing advanced methods in various aspects, especially in generating legal articles, where our model achieves significant improvements of 8.6\\% and 9.1\\% F1 score in the first and second instance settings, respectively.",
+    "claims_to_beat": "the existing advanced methods",
+    "on_what": "generating legal articles; F1 score in the first and second instance settings",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.02959",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "AutoGPT",
+   "s": "0.231",
+   "n": 23.1,
+   "sd": "23.1",
+   "conv": true,
+   "mk": "f1",
+   "mkname": "F1",
+   "metric": "F1 Score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "pengxiao-song/LaWGPT",
+   "cov": "unrelated",
+   "pushed": "2024-06-11T07:20:19Z",
+   "archived": false,
+   "stars": 6051,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted row matches AutoGPT in the Second (二审) section of the SimuCourt table, and 0.231 is the F1 score under the first metric block (Legal Articles: F).",
+   "bq": "\\multicolumn{1}{c}{} &\\multicolumn{1}{l}{\\textbf{AutoGPT}}\\vline & 0.217 & 0.248 & 0.231 & 0.371 & 0.478 & 0.417 & 0.816 & 0.166 & 0.550 & 0.540&0.590&0.583\\",
+   "sq": "\\multicolumn{1}{c}{} &\\multicolumn{1}{l}{\\textbf{AutoGPT}}\\vline & 0.217 & 0.248 & 0.231 & 0.371 & 0.478 & 0.417 & 0.816 & 0.166 & 0.550 & 0.540&0.590&0.583\\",
+   "ev": [],
+   "paper": "AgentsCourt: Building Judicial Decision-Making Agents with Court Debate Simulati",
+   "arxiv": "2403.02959",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall performance of our framework and baselines in the first and second instance experimental settings. %",
+    "row_group": "90Second",
+    "row_label": "1c",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "3*",
+      "header": "3*",
+      "direction": null,
+      "value": "1c"
+     },
+     {
+      "index": 1,
+      "group": "1l3*Model",
+      "header": "1c",
+      "direction": null,
+      "value": "1lAutoGPT"
+     },
+     {
+      "index": 2,
+      "group": "3c2*Legal Articles",
+      "header": "P",
+      "direction": null,
+      "value": "0.217"
+     },
+     {
+      "index": 3,
+      "group": "6c1*Judgement Results",
+      "header": "R",
+      "direction": null,
+      "value": "0.248"
+     },
+     {
+      "index": 4,
+      "group": "2*Case Analysis",
+      "header": "F",
+      "direction": null,
+      "value": "0.231"
+     },
+     {
+      "index": 5,
+      "group": "2*Case Analysis",
+      "header": "P",
+      "direction": null,
+      "value": "0.371"
+     },
+     {
+      "index": 6,
+      "group": "2*Case Analysis",
+      "header": "R",
+      "direction": null,
+      "value": "0.478"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": "F",
+      "direction": null,
+      "value": "0.417"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": "Charge",
+      "direction": null,
+      "value": "0.816"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": "Prison term",
+      "direction": null,
+      "value": "0.166"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": "Fine",
+      "direction": null,
+      "value": "0.550"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": "Correctness",
+      "direction": null,
+      "value": "0.540"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": "Logicality",
+      "direction": null,
+      "value": "0.590"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": "Concision",
+      "direction": null,
+      "value": "0.583\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "90Second",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.02959",
+   "sysk": "auto"
+  },
+  {
+   "m": "LaWGPT",
+   "s": "0.227",
+   "n": 22.7,
+   "sd": "22.7",
+   "conv": true,
+   "mk": "f1",
+   "mkname": "F1",
+   "metric": "F1 Score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R1",
+   "rwhy": "R1 (partial) pengxiao-song/LaWGPT",
+   "url": "pengxiao-song/LaWGPT",
+   "cov": "partial",
+   "pushed": "2024-06-11T07:20:19Z",
+   "archived": false,
+   "stars": 6051,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The evidence quote exactly matches the LaWGPT row in the Second-instance section of the SimuCourt/AgentsCourt table, and 0.227 is the F1 score under Legal Articles for that row. LaWGPT is a real system/baseline.",
+   "bq": " \\multicolumn{1}{c}{} &\\multicolumn{1}{l}{\\textbf{LaWGPT}}\\vline & 0.225 & 0.231 & 0.227 & 0.382 & 0.472 & 0.422 & 0.850 & 0.133 & 0.483 & 0.503 & 0.553 & 0.566\\",
+   "sq": " \\multicolumn{1}{c}{} &\\multicolumn{1}{l}{\\textbf{LaWGPT}}\\vline & 0.225 & 0.231 & 0.227 & 0.382 & 0.472 & 0.422 & 0.850 & 0.133 & 0.483 & 0.503 & 0.553 & 0.566\\",
+   "ev": [],
+   "paper": "AgentsCourt: Building Judicial Decision-Making Agents with Court Debate Simulati",
+   "arxiv": "2403.02959",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall performance of our framework and baselines in the first and second instance experimental settings. %",
+    "row_group": "90Second",
+    "row_label": "1c",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "3*",
+      "header": "3*",
+      "direction": null,
+      "value": "1c"
+     },
+     {
+      "index": 1,
+      "group": "1l3*Model",
+      "header": "1c",
+      "direction": null,
+      "value": "1lLaWGPT"
+     },
+     {
+      "index": 2,
+      "group": "3c2*Legal Articles",
+      "header": "P",
+      "direction": null,
+      "value": "0.225"
+     },
+     {
+      "index": 3,
+      "group": "6c1*Judgement Results",
+      "header": "R",
+      "direction": null,
+      "value": "0.231"
+     },
+     {
+      "index": 4,
+      "group": "2*Case Analysis",
+      "header": "F",
+      "direction": null,
+      "value": "0.227"
+     },
+     {
+      "index": 5,
+      "group": "2*Case Analysis",
+      "header": "P",
+      "direction": null,
+      "value": "0.382"
+     },
+     {
+      "index": 6,
+      "group": "2*Case Analysis",
+      "header": "R",
+      "direction": null,
+      "value": "0.472"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": "F",
+      "direction": null,
+      "value": "0.422"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": "Charge",
+      "direction": null,
+      "value": "0.850"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": "Prison term",
+      "direction": null,
+      "value": "0.133"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": "Fine",
+      "direction": null,
+      "value": "0.483"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": "Correctness",
+      "direction": null,
+      "value": "0.503"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": "Logicality",
+      "direction": null,
+      "value": "0.553"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": "Concision",
+      "direction": null,
+      "value": "0.566\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "90Second",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.02959",
+   "sysk": "law"
+  },
+  {
+   "m": "SimCourt",
+   "s": "0.350±0.367",
+   "n": 0.35,
+   "sd": "0.350±0.367",
+   "conv": false,
+   "mk": "relative error",
+   "mkname": "Relative Error",
+   "metric": "Relative Error",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Relative Error",
+    "why": "this row reports Relative Error; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Relative Error' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 5,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) Miracle-2001/SimCourt",
+   "url": "Miracle-2001/SimCourt",
+   "cov": "mostly",
+   "pushed": "2026-04-21T17:47:14Z",
+   "archived": false,
+   "stars": 2,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpted row matches the surrounding table exactly: method SimCourt on the SimuCourt/AgentsCourt legal judgment prediction benchmark, with Relative Error for imprisonment reported as 0.350±0.367. The same value is also repeated in the ablation table for SimCourt, confirming it belongs to this method and metric.",
+   "bq": "\n\\paragraph*{Legal Judgment Prediction}\nThis section presents experiments on legal judgment prediction (LJP) tasks, focusing on the effectiveness of imprisonment, probation, and fine decisions in the predicted documents relative to the real ones.",
+   "sq": "SimCourt                         & \\hspace{0.2cm}\\textbf{0.350±0.367}                         & 0.880     & \\hspace{0.2cm}\\textbf{0.410±0.435}                         & 0.730     & \\hspace{0.2cm}\\textbf{0.770±1.210}                         & 0.835     \\\\ \\hline",
+   "ev": [],
+   "paper": "Chinese Court Simulation with LLM-Based Agent System",
+   "arxiv": "2508.17322",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Legal judgment prediction results comparing with baselines on imprisonment, probation and fine. Relative error (with standard deviation), hit rate and accuracy relative to the real documents are reported. The best-performing methods are highlighted with boldface. */** denotes that SimCourt performs",
+    "row_group": "Method",
+    "row_label": "SimCourt",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "SimCourt"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.350±0.367"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.880"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.410±0.435"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.730"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.770±1.210"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.835"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Method",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Deepseek-v3",
+   "year": 2025,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.17322",
+   "sysk": "simcourt"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "emerging",
+ "independent_adopters": 1,
+ "official": false,
+ "board_failed": null
+}

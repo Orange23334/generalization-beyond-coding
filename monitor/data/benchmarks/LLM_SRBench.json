@@ -1,0 +1,3913 @@
+{
+ "name": "LLM-SRBench",
+ "short": "LLM-SRBench",
+ "tier": "C",
+ "tier_reason": "has an opponent (FunctionEvolve at 82.9 on symbolic accuracy) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (FunctionEvolve at 82.9 on symbolic accuracy) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "LLM-SR",
+   "score": "31.5",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "FunctionEvolve",
+   "score": "82.9",
+   "metric": "symbolic accuracy",
+   "kind": null
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 2,
+  "saturated": true,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "FunctionEvolve (LLM-driven evolutionary/AST symbolic search framework, Claude Opus 4.6); secondarily SR-Scientist (autonomous code-writing SR agent, GPT-OSS-120B)",
+   "score": "FunctionEvolve 82.9% SA@50 / 55.8% SA@1 on the 129-task LSR-Synth subset; SR-Scientist 63.57% Acc(0.01) on the same subset",
+   "source": "arXiv 2606.07704 (abstract + Table 'main_results', fulltext lines 122-149, 327); arXiv 2510.11661 line 200 and Table line 1792",
+   "correction": "On the 129-task LSR-Synth split: FunctionEvolve (Claude Opus 4.6) 55.8% SA@1 / 82.9% SA@50, against LLM-SR at 13.2% SA@1 (17/129) and PiT-PO 20/129. No one reports a full-239-task LLM-SRBench number, so there is no clean benchmark-level SOTA; SA@50 is best-of-50 and must not be ranked against SA@1, and SR-Scientist's Acc(tau) 63.57 discards the worst 5% of eval points (a relaxed metric variant).",
+   "why": "The split break is real (2504.10415 line 118: 31.53 is the LSR-Transform SA cell for LLM-SR with GPT-4o-mini; line 1198 confirms 'LLM-SR with GPT-4o-mini outperforms other methods in symbolic accuracy (~31%)' on LSR-Transform). That alone would leave the beat cross-split, so I looked for a protocol-matched head-to-head and found one: FunctionEvolve's main table (2606.07704 lines 272-320) puts LLM-",
+   "frame_note": "Three separate frame breaks. (1) SPLIT: LLM-SRBench is 239 tasks = LSR-Transform (111) + LSR-Synth (128/129); our 31.53 is LSR-Transform only, the stronger numbers are LSR-Synth only. Nobody in the record reports a full-",
+   "version": "sotaholder1"
+  },
+  "eval_n": null,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": true
+ },
+ "domain": "science",
+ "year": null,
+ "sota_claim": null,
+ "openness": null,
+ "primary_metric": "accuracy",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "acc 0 1",
+ "metric_defs": {
+  "accuracy": {
+   "names": [
+    "symbolic accuracy",
+    "$\\mathrm{Acc}_{0.1}$",
+    "Acc_{\\tau}"
+   ],
+   "quote": "We observe that on LSR-Transform data group, LaSR achieves the highest numerical accuracy, leading in both $\\mathrm{Acc}_{0.1}$ and NMSE, while LLM-SR with GPT-4o-mini outperforms other methods in symbolic accuracy ($\\thicksim$31\\%).",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "nmse": {
+   "names": [
+    "NMSE"
+   ],
+   "quote": "We observe that on LSR-Transform data group, LaSR achieves the highest numerical accuracy, leading in both $\\mathrm{Acc}_{0.1}$ and NMSE, while LLM-SR with GPT-4o-mini outperforms other methods in symbolic accuracy ($\\thicksim$31\\%).",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": true
+  },
+  "time": {
+   "names": [
+    "Time"
+   ],
+   "quote": "null",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  },
+  "symbolic recovery rate": {
+   "names": [
+    "Symbolic Recovery Rate"
+   ],
+   "quote": "The fraction of recovered expressions that are symbolically correct; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "success rate": {
+   "names": [
+    "Post-SR² MSE"
+   ],
+   "quote": "The mean squared error after the SR² stage; lower is better.",
+   "hib": false,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "sa": {
+   "names": [
+    "SA"
+   ],
+   "quote": "null",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 53,
+ "papers": 18,
+ "rowcount": 21,
+ "when": "2025-04",
+ "ver": "e12",
+ "arxiv": "2504.10415",
+ "rows": [
+  {
+   "m": null,
+   "s": "173.28 s",
+   "n": 173.28,
+   "sd": "173.28 s",
+   "conv": false,
+   "mk": "time s",
+   "mkname": "Time (s)",
+   "metric": "Time (s)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Time (s)",
+    "why": "this row reports Time (s); this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Time (s)' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table explicitly lists models and their Time (s), including Claude 4 with 173.28, so the extracted score matches this row on the benchmark. 'Claude 4' is a real system name.",
+   "bq": null,
+   "sq": "Claude 4 & \\textbf{173.28} \\\\hline",
+   "ev": [],
+   "paper": "Progress over Points: Reframing LM Benchmarks Around Scientific Objectives",
+   "arxiv": "2512.11183",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "modified OpenEvolve system",
+     "backbone": "o3",
+     "backbone_quote": "For all the following experiments, we use a branching factor of 10, a database elite archive size of 20, and $N_\\text{fast} = 3$ fast retry attempts during evaluation.",
+     "method_type_reason": "The paper is reporting a SOLVER: a modified OpenEvolve system that attempts the benchmark's task of evolving programs in an environment. It is not the benchmark environment itself, and there is no evidence of multi-agent communication; it is one agent/system using frontier models as backbones.",
+     "score_settings": [
+      {
+       "setting": "Claude 4",
+       "score": "173.28",
+       "quote": "Claude 4 & \\textbf{173.28} \\\\hline",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Benchmark under audit: \"LLM-SRBench\" (aliases: LLM-SRBench)",
+     "metric_quote": "\\textbf{Model} & \\textbf{Time (s)}",
+     "changed_protocol": true,
+     "changed_protocol_quote": "Shifting to this new benchmarking paradigm still allows for the comparison of models and agents.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "We initialize each model environment in the same manner as the o3 prolonged run, except only for 50 iterations.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt gives substantial experimental setup and comparative results, including branching factor, archive size, retry attempts, model names, iteration counts, and a results table, but not a fully runnable public implementation or complete benchmark protocol.",
+     "evaluated_target": "variant",
+     "confidence": 0.74
+    },
+    "n_changed": 17
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.11183",
+   "sysk": ""
+  },
+  {
+   "m": "FELA",
+   "s": "0.235",
+   "n": 23.5,
+   "sd": "23.5",
+   "conv": true,
+   "mk": "f1",
+   "mkname": "F1",
+   "metric": "F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "F1",
+    "why": "this row reports F1; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 5,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2024-11-06T11:34:01Z",
+   "archived": false,
+   "stars": 2284,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row matches FELA (Ours) on the Dia dataset in the table. The F1 value is 0.235 and the table header confirms the columns are Acc, Prec, Recall, F1, AUC, with all LLM-based methods using DeepSeek-V3.",
+   "bq": null,
+   "sq": "& FELA (Ours) & 0.863 & 0.552 & 0.149 & 0.235 & \\textbf{0.812} \\\\",
+   "ev": [],
+   "paper": "FELA: A Multi-Agent Evolutionary System for Feature Engineering of Industrial Ev",
+   "arxiv": "2510.25223",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison on different datasets. % where the best performance is in bold and the runner up performance is underlined.",
+    "row_group": "Dia",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Dataset",
+      "header": "Dataset",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "FELA (Ours)"
+     },
+     {
+      "index": 2,
+      "group": "Acc",
+      "header": "Acc",
+      "direction": null,
+      "value": "0.863"
+     },
+     {
+      "index": 3,
+      "group": "Prec",
+      "header": "Prec",
+      "direction": null,
+      "value": "0.552"
+     },
+     {
+      "index": 4,
+      "group": "Recall",
+      "header": "Recall",
+      "direction": null,
+      "value": "0.149"
+     },
+     {
+      "index": 5,
+      "group": "F1",
+      "header": "F1",
+      "direction": null,
+      "value": "0.235"
+     },
+     {
+      "index": 6,
+      "group": "AUC",
+      "header": "AUC",
+      "direction": null,
+      "value": "0.812"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Dia",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Acc",
+     "score": "0.863"
+    },
+    {
+     "metric": "Prec",
+     "score": "0.552"
+    },
+    {
+     "metric": "Recall",
+     "score": "0.149"
+    },
+    {
+     "metric": "F1",
+     "score": "0.235"
+    },
+    {
+     "metric": "AUC",
+     "score": "0.812"
+    }
+   ],
+   "noff": false,
+   "leadbad": {
+    "extracted": "0.812",
+    "should_lead": "0.235",
+    "column": "F1",
+    "why": "F1 summarises the precision and recall beside it",
+    "applied": true
+   },
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_type_reason": "The named thing is a SOLVER: FELA is described as a \"multi-agent collaborative system\" that automatically extracts features and is evaluated against baselines on the benchmark.",
+     "score_settings": [
+      {
+       "setting": "Dia",
+       "score": "0.812",
+       "quote": "& FELA (Ours) & 0.863 & 0.552 & 0.149 & 0.235 & \\textbf{0.812} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Taobao",
+       "score": "0.653",
+       "quote": "& FELA (Ours) & 0.678 & 0.0294 & 0.551 & 0.0558 & \\textbf{0.653} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Tencent",
+       "score": "0.701",
+       "quote": "& FELA (Ours) & 0.680 & 0.604 & 0.387 & 0.472 & \\textbf{0.701} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "In the experiment, three real-world datasets are adopted for evaluation, including Diabetes Health Indicator Dataset (Dia) \\cite{teboul2022diabetes}, Tabao Conversion Prediction Data (Taobao) \\cite{taobao2022ad}, and the User Churn Data in Tencent Game Platform (Tencent).",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "In the experiment, three real-world datasets are adopted for evaluation, including Diabetes Health Indicator Dataset (Dia) \\cite{teboul2022diabetes}, Tabao Conversion Prediction Data (Taobao) \\cite{taobao2022ad}, and the User Churn Data in Tencent Game Platform (Tencent).",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "& FELA (Ours) & 0.863 & 0.552 & 0.149 & 0.235 & \\textbf{0.812} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "The feature engineering for FELA and the LLM-FE baseline is optimized using the AUC-score, which we denote as the target metric \\(\\mathcal{R}\\) in Equation~\\eqref{equ: target}.",
+     "evaluated_full_set": true,
+     "full_set_quote": "The basic information of the three datasets is summarized in Table~\\ref{tab:datasets}, where Dia is standard tabular data while the others are event log data with real industrial complexity.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "The feature engineering for FELA and the LLM-FE baseline is optimized using the AUC-score, which we denote as the target metric \\(\\mathcal{R}\\) in Equation~\\eqref{equ: target}.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "repro_evidence": "The paper provides benchmark-specific setup details and a comparison table, but the excerpt does not show public runnable code for the full method, so this is partial reproducibility.",
+     "evaluated_target": "parent",
+     "parent_score": "0.812",
+     "confidence": 0.91
+    },
+    "n_changed": 16
+   },
+   "backbone": "DeepSeek-V3",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.25223",
+   "sysk": "fela"
+  },
+  {
+   "m": null,
+   "s": "0.59–0.85 depending on model and paraphrase setting",
+   "n": 0.59,
+   "sd": "0.59–0.85 depending on model and paraphrase setting",
+   "conv": false,
+   "mk": "mixed evaluation metri",
+   "mkname": "mixed evaluation metrics",
+   "metric": "accuracy; precision and recall for detecting unanswerable questions; Krippendorff's Alpha for paraphrase agreement",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy; precision an",
+    "why": "this row reports accuracy; precision and recall for detecting unanswerable questions; Krippendorff's Alpha for paraphrase agreement; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is a row from the paraphrase-agreement table on the LLM-SRBench paper. It matches the evaluated model Claude Opus 4.6 with Krippendorff's Alpha scores across paraphrase models; 0.59 is the first cell in that row. The surrounding caption confirms the metric and benchmark.",
+   "bq": null,
+   "sq": "Claude Opus 4.6 & 0.59 & 0.48 & 0.49 \\\\",
+   "ev": [],
+   "paper": "InfiniteScienceGym: An Unbounded, Procedurally-Generated Benchmark for Scientifi",
+   "arxiv": "2604.13201",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "A comparison of different models' paraphrased questions and the templated version. For each evaluated model, we measure Krippendorff's Alpha agreement for whether the evaluated model's per-question correctness agrees between the paraphrased and templated variants. The red color-coded cells indicate",
+    "row_group": null,
+    "row_label": "Claude Opus 4.6",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "Evaluated Model",
+      "direction": null,
+      "value": "Claude Opus 4.6"
+     },
+     {
+      "index": 1,
+      "group": "Paraphrase Model",
+      "header": "GPT-OSS 20B",
+      "direction": null,
+      "value": "0.59"
+     },
+     {
+      "index": 2,
+      "group": "Paraphrase Model",
+      "header": "Gemma 3 27B it",
+      "direction": null,
+      "value": "0.48"
+     },
+     {
+      "index": 3,
+      "group": "Paraphrase Model",
+      "header": "Qwen3 4B Instruct",
+      "direction": null,
+      "value": "0.49"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "GPT-OSS 20B",
+     "score": "0.59"
+    },
+    {
+     "metric": "Gemma 3 27B it",
+     "score": "0.48"
+    },
+    {
+     "metric": "Qwen3 4B Instruct",
+     "score": "0.49"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "OpenAI GPT-5.4, Anthropic Claude Opus 4.6, Gemma 3 27B it, GPT-OSS 20B, and Qwen3 4B Instruct",
+     "method_type_reason": "The excerpts report benchmark results for standalone LLMs evaluated directly on the QA tasks; this is a solver/result table, not an environment or multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "Claude Opus 4.6 vs GPT-OSS 20B paraphrase model",
+       "score": "0.59",
+       "quote": "Claude Opus 4.6 & 0.59 & 0.48 & 0.49 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Claude Opus 4.6 vs Gemma 3 27B it paraphrase model",
+       "score": "0.48",
+       "quote": "Claude Opus 4.6 & 0.59 & 0.48 & 0.49 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Claude Opus 4.6 vs Qwen3 4B Instruct paraphrase model",
+       "score": "0.49",
+       "quote": "Claude Opus 4.6 & 0.59 & 0.48 & 0.49 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-5.4 vs GPT-OSS 20B paraphrase model",
+       "score": "0.74",
+       "quote": "GPT-5.4 & 0.74 & 0.58 & 0.66 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-5.4 vs Gemma 3 27B it paraphrase model",
+       "score": "0.58",
+       "quote": "GPT-5.4 & 0.74 & 0.58 & 0.66 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-5.4 vs Qwen3 4B Instruct paraphrase model",
+       "score": "0.66",
+       "quote": "GPT-5.4 & 0.74 & 0.58 & 0.66 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-OSS 20B vs GPT-OSS 20B paraphrase model",
+       "score": "0.72",
+       "quote": "GPT-OSS 20B & \\cellcolor{red!15} 0.72 & 0.67 & 0.69 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-OSS 20B vs Gemma 3 27B it paraphrase model",
+       "score": "0.67",
+       "quote": "GPT-OSS 20B & \\cellcolor{red!15} 0.72 & 0.67 & 0.69 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-OSS 20B vs Qwen3 4B Instruct paraphrase model",
+       "score": "0.69",
+       "quote": "GPT-OSS 20B & \\cellcolor{red!15} 0.72 & 0.67 & 0.69 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Gemma 3 27B it vs GPT-OSS 20B paraphrase model",
+       "score": "0.81",
+       "quote": "Gemma 3 27B it & 0.81 & \\cellcolor{red!15} 0.85 & 0.83 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Gemma 3 27B it vs Gemma 3 27B it paraphrase model",
+       "score": "0.85",
+       "quote": "Gemma 3 27B it & 0.81 & \\cellcolor{red!15} 0.85 & 0.83 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Gemma 3 27B it vs Qwen3 4B Instruct paraphrase model",
+       "score": "0.83",
+       "quote": "Gemma 3 27B it & 0.81 & \\cellcolor{red!15} 0.85 & 0.83 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Qwen3 4B Instruct vs GPT-OSS 20B paraphrase model",
+       "score": "0.76",
+       "quote": "Qwen3 4B Instruct & 0.76 & 0.83 & \\cellcolor{red!15} 0.80 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Qwen3 4B Instruct vs Gemma 3 27B it paraphrase model",
+       "score": "0.83",
+       "quote": "Qwen3 4B Instruct & 0.76 & 0.83 & \\cellcolor{red!15} 0.80 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Qwen3 4B Instruct vs Qwen3 4B Instruct paraphrase model",
+       "score": "0.80",
+       "quote": "Qwen3 4B Instruct & 0.76 & 0.83 & \\cellcolor{red!15} 0.80 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "LLM-SRBench~\\citep{shojaee2025llmsrbench} focuses on scientific equation discovery.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "LLM-SRBench~\\citep{shojaee2025llmsrbench} focuses on scientific equation discovery.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "We conduct two experiments using \\InfiniteScienceGym.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "We aggregate over templated/paraphrased variants of a question, and compare models' overall performance (accuracy), their ability to detect unanswerable questions (precision and recall), and how they use both tokens and tools.",
+     "evaluated_full_set": false,
+     "full_set_quote": "We sample 500 questions from the 15,988 questions corresponding to the first 500 repositories, to encourage diversity across scientific domains and simulated projects.",
+     "changed_protocol": false,
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "We sample 500 questions from the 15,988 questions corresponding to the first 500 repositories, to encourage diversity across scientific domains and simulated projects.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt describes an evaluation on sampled questions and reports results, but does not provide public runnable code for reproducing the benchmark run; it gives enough methodological detail to partially reproduce the setup.",
+     "evaluated_target": "variant",
+     "confidence": 0.89
+    },
+    "n_changed": 17
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.13201",
+   "sysk": ""
+  },
+  {
+   "m": null,
+   "s": "0.29±0.04",
+   "n": 0.29,
+   "sd": "0.29±0.04",
+   "conv": false,
+   "mk": "mixed evaluation metri",
+   "mkname": "mixed evaluation metrics",
+   "metric": "Symbolic Recovery Rate; Jaccard Index (JI); Tree Edit Distance (TED)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Symbolic Recovery Rate",
+    "why": "this row reports Symbolic Recovery Rate; Jaccard Index (JI); Tree Edit Distance (TED); this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Symbolic Recovery Rate; Jaccard Index (JI); Tree Edit Distance (TED)' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted table row is the Recovery row for ERBench, and the 0.29±0.04 value is under the PySR column. Although the extracted method field is None, the number clearly belongs to PySR on this benchmark; the benchmark text and surrounding table confirm it is the Symbolic Recovery Rate.",
+   "bq": null,
+   "sq": "Recovery&$0.29\\pm0.04$&$0.0\\pm0.0$&$0.0\\pm0.0$&$0.0\\pm0.0$&$0.05\\pm0.01$&$0.0\\pm0.0$",
+   "ev": [],
+   "paper": "ERBench: A Benchmark and Testsuite for Equation Discovery Algorithms",
+   "arxiv": "2606.09276",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Aggregate performance of state-of-the-art symbolic regression algorithms on ERBench. Values represent the mean standard deviation over five independent runs. Recovery is the fraction of problems where the ground-truth expression was recovered exactl",
+    "row_group": null,
+    "row_label": "Recovery",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Recovery",
+      "header": "TED",
+      "direction": null,
+      "value": "Recovery"
+     },
+     {
+      "index": 1,
+      "group": "0.290.04",
+      "header": "13.40.7",
+      "direction": null,
+      "value": "0.290.04"
+     },
+     {
+      "index": 2,
+      "group": "0.00.0",
+      "header": "17.60.4",
+      "direction": null,
+      "value": "0.00.0"
+     },
+     {
+      "index": 3,
+      "group": "0.00.0",
+      "header": "30.40.2",
+      "direction": null,
+      "value": "0.00.0"
+     },
+     {
+      "index": 4,
+      "group": "0.00.0",
+      "header": "37.00.6",
+      "direction": null,
+      "value": "0.00.0"
+     },
+     {
+      "index": 5,
+      "group": "0.050.01",
+      "header": "45.22.1",
+      "direction": null,
+      "value": "0.050.01"
+     },
+     {
+      "index": 6,
+      "group": "0.00.0",
+      "header": "14.60.0",
+      "direction": null,
+      "value": "0.00.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "PySR",
+     "method_type": "single_agent",
+     "method_type_reason": "PySR is a single symbolic regression solver being benchmarked on the task; it is not an environment or benchmark harness, and there is no evidence of multiple communicating agents.",
+     "score_settings": [
+      {
+       "setting": "Recovery",
+       "score": "0.29±0.04",
+       "quote": "Recovery&$0.29\\pm0.04$&$0.0\\pm0.0$&$0.0\\pm0.0$&$0.0\\pm0.0$&$0.05\\pm0.01$&$0.0\\pm0.0$",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "\n\\noindent Proposed extensions to SRBench have been made in the form of SRDS~\\citep{matsubara2024srds}, which attempt to align the numerical constants in formulas and sampling domains used in SRBench with values more common in real world physics. LLM-SRBench~\\citep{shojaee2025llm} is designed to mitigate the risk of training data leakage when evaluating LLMs by employing novel and adapted equations to create a benchmark that is less likely to have been seen during pre-training.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "The results of this analysis are visualized in Figure~\\ref{fig:diagnostic_analysis}.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "LLM-SRBench~\\citep{shojaee2025llm} is designed to mitigate the risk of training data leakage when evaluating LLMs by employing novel and adapted equations to create a benchmark that is less likely to have been seen during pre-training.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "As defined in Section~\\ref{sec:equation_recovery_task}, our primary metrics are the \\emph{Symbolic Recovery Rate}, \\emph{Jaccard Index (JI)}, and the \\emph{Tree Edit Distance (TED)}.",
+     "evaluated_full_set": false,
+     "full_set_quote": "For the Feynman Problems, both methods achieved 100\\% accuracy on the created dataset, which means that the numeric version is very accurate.",
+     "changed_protocol": false,
+     "trained_on_benchmark": false,
+     "sampling": "mean_of_k",
+     "sampling_quote": "Values represent the mean $\\pm$ standard deviation over five independent runs.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "The complete code base for our evaluation and for reproducing all results is publicly available.\\footnote{URL: \\url{https://huggingface.co/datasets/EquationDiscovery/Equation_Recovery_Benchmark}}",
+     "confidence": 0.74
+    },
+    "n_changed": 17
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.09276",
+   "sysk": ""
+  },
+  {
+   "m": "VIPER-R1",
+   "s": "0.081",
+   "n": 0.081,
+   "sd": "0.081",
+   "conv": false,
+   "mk": "mixed evaluation metri",
+   "mkname": "mixed evaluation metrics",
+   "metric": "Post-SR² MSE",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Post-SR² MSE",
+    "why": "this row reports Post-SR² MSE; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Post-SR² MSE' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) Jiaaqiliu/VIPER-R1",
+   "url": "Jiaaqiliu/VIPER-R1",
+   "cov": "mostly",
+   "pushed": "2026-01-27T14:34:02Z",
+   "archived": false,
+   "stars": 12,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt is from the PhysSymbol benchmark table, and the row explicitly lists VIPER-R1-3B with Post-SR² MSE = 0.081. The claimed backbone combination refers to the VIPER-R1 family, and the surrounding text also confirms the 3B model's final MSE is 0.081.",
+   "bq": null,
+   "sq": "& VIPER-R1-3B & 0.728 & \\textbf{0.488} & 0.081 \\\\",
+   "ev": [],
+   "paper": "Mimicking the Physicist's Eye:A VLM-centric Approach for Physics Formula Discove",
+   "arxiv": "2508.17380",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results comparing VIPER-R1 against SOTA VLMs on the PhysSymbol test set. Our method achieves the highest structural and accuracy scores, leading to the lowest final error. % after refinement !%",
+    "row_group": "Ours",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Category",
+      "header": "Category",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "VIPER-R1-3B"
+     },
+     {
+      "index": 2,
+      "group": "Structural Score (S_struct)",
+      "header": "Structural Score (S_struct)",
+      "direction": "higher_is_better",
+      "value": "0.728"
+     },
+     {
+      "index": 3,
+      "group": "Accuracy Score (S_acc)",
+      "header": "Accuracy Score (S_acc)",
+      "direction": "higher_is_better",
+      "value": "0.488"
+     },
+     {
+      "index": 4,
+      "group": "Post-SR² MSE",
+      "header": "Post-SR² MSE",
+      "direction": "lower_is_better",
+      "value": "0.081"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Ours",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Structural Score (S_struct)",
+     "score": "0.728"
+    },
+    {
+     "metric": "Accuracy Score (S_acc)",
+     "score": "0.488"
+    },
+    {
+     "metric": "Post-SR² MSE",
+     "score": "0.081"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "VIPER-R1-3B",
+     "backbone": "Qwen2.5-VL-3B",
+     "method_type_reason": "VIPER-R1 is a single solver model that takes multimodal inputs and produces equations; the excerpts describe one model with staged prompting/training, not multiple communicating agents or merely an environment.",
+     "benchmark_binding_quote": "Benchmark under audit: \"LLM-SRBench\" (aliases: LLM-SRBench)",
+     "metric_quote": "\\item \\textbf{Post-SR² MSE:} The final Mean Squared Error of the complete, realigned formula after the \\textbf{SR²} stage. This measures the end-to-end performance of the entire framework. A lower value is better.",
+     "changed_protocol": false,
+     "trained_on_benchmark": false,
+     "repro_evidence": "The excerpts give the benchmarked result table and enough model/training details to identify the system, but not a fully runnable public implementation or complete protocol for reproducing the benchmark exactly.",
+     "evaluated_target": "variant",
+     "confidence": 0.62
+    },
+    "n_changed": 11
+   },
+   "backbone": "Qwen-VL-2.5 3B and Qwen-VL-2.5 7B",
+   "year": 2025,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.17380",
+   "sysk": "viperr1"
+  },
+  {
+   "m": "LLM-SR",
+   "s": "31.53",
+   "n": 31.53,
+   "sd": "31.5",
+   "conv": true,
+   "mk": "symbolic accuracy",
+   "mkname": "symbolic accuracy",
+   "metric": "SA",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "SA",
+    "why": "this row reports SA; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": "sas",
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) deep-symbolic-mathematics/LLM-SR",
+   "url": "deep-symbolic-mathematics/LLM-SR",
+   "cov": "full",
+   "pushed": "2025-07-31T23:16:40Z",
+   "archived": false,
+   "stars": 266,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is explicitly under the LLM-SR method section, with GPT-4o-mini as the backbone, and the 31.53 value appears in the first metric column of that row. The surrounding LLM-SR rows confirm this is the intended method-backbone pairing on the same benchmark table.",
+   "bq": "Comparison of different LLM-based scientific equation discovery methods on \\benchname.",
+   "sq": "GPT-4o-mini                  &   \\cellcolor{gray!15}\\cellcolor{blue!15}\\underline{\\textbf{31.53}}    & \\textbf{39.64}     & \\textbf{0.0091}          &   \\cellcolor{gray!15}\\underline{\\textbf{11.11}}    & 52.77     & \\underline{\\textbf{4.12e-6}}    &   \\cellcolor{gray!15}16.66    & 29.16     & 3.06e-6    &   \\cellcolor{gray!15}\\underline{\\textbf{9.91}}    & \\underline{\\textbf{36.36}}     & \\underline{\\textbf{7.62e-5}}    &   \\cellcolor{gray!15}\\textbf{20.24} & \\underline{\\textbf{88.28}} & \\underline{\\textbf{3.21e-9}}  \\\\",
+   "ev": [
+    {
+     "quote": "Comparison of different LLM-based scientific equation discovery methods on \\benchname.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "GPT-4o-mini                  &   \\cellcolor{gray!15}\\cellcolor{blue!15}\\underline{\\textbf{31.53}}    & \\textbf{39.64}     & \\textbf{0.0091}          &   \\cellcolor{gray!15}\\underline{\\textbf{11.11}}    & 52.77     & \\underline{\\textbf{4.12e-6}}    &   \\cellcolor{gray!15}16.66    & 29.16     & 3.06e-6    &   \\cellcolor{gray!15}\\underline{\\textbf{9.91}}    & \\underline{\\textbf{36.36}}     & \\underline{\\textbf{7.62e-5}}    &   \\cellcolor{gray!15}\\textbf{20.24} & \\underline{\\textbf{88.28}} & \\underline{\\textbf{3.21e-9}}  \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "LLM-SRBench: A New Benchmark for Scientific Equation Discovery with Large Langua",
+   "arxiv": "2504.10415",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of different LLM-based scientific equation discovery methods on LLM-SRBench. Performance metrics include symbolic accuracy (SA), numeric precision (Acc_0.1), and normalized mean squared error (NMSE). Bold values indicate best performance within each method, and und",
+    "row_group": "2025 LLM-SR~",
+    "row_label": "GPT-4o-mini",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "3* 2022 Models",
+      "header": "(lr)2-4 (lr)5-7 (lr)8-10 (lr)11-13 (lr)14-16",
+      "direction": null,
+      "value": "GPT-4o-mini"
+     },
+     {
+      "index": 1,
+      "group": "2* 2022 LSR-Transform",
+      "header": "SA (\\%) \\ \\",
+      "direction": "higher_is_better",
+      "value": "31.53"
+     },
+     {
+      "index": 2,
+      "group": "2* 2022 LSR-Transform",
+      "header": "Acc_0.1(\\%) \\ \\",
+      "direction": "higher_is_better",
+      "value": "39.64"
+     },
+     {
+      "index": 3,
+      "group": "2* 2022 LSR-Transform",
+      "header": "NMSE \\ \\ \\",
+      "direction": "lower_is_better",
+      "value": "0.0091"
+     },
+     {
+      "index": 4,
+      "group": "2022 LSR-Synth",
+      "header": "SA (\\%)",
+      "direction": "higher_is_better",
+      "value": "11.11"
+     },
+     {
+      "index": 5,
+      "group": "2022 LSR-Synth",
+      "header": "Acc_0.1(\\%)",
+      "direction": "higher_is_better",
+      "value": "52.77"
+     },
+     {
+      "index": 6,
+      "group": "2022 LSR-Synth",
+      "header": "NMSE \\ \\",
+      "direction": "lower_is_better",
+      "value": "4.12e-6"
+     },
+     {
+      "index": 7,
+      "group": "2022 LSR-Synth",
+      "header": "SA (\\%)",
+      "direction": "higher_is_better",
+      "value": "16.66"
+     },
+     {
+      "index": 8,
+      "group": "2022 LSR-Synth",
+      "header": "Acc_0.1(\\%)",
+      "direction": "higher_is_better",
+      "value": "29.16"
+     },
+     {
+      "index": 9,
+      "group": "2022 LSR-Synth",
+      "header": "NMSE",
+      "direction": "lower_is_better",
+      "value": "3.06e-6"
+     },
+     {
+      "index": 10,
+      "group": "2022 LSR-Synth",
+      "header": "SA (\\%)",
+      "direction": "higher_is_better",
+      "value": "9.91"
+     },
+     {
+      "index": 11,
+      "group": "2022 LSR-Synth",
+      "header": "Acc_0.1(\\%)",
+      "direction": "higher_is_better",
+      "value": "36.36"
+     },
+     {
+      "index": 12,
+      "group": "2022 LSR-Synth",
+      "header": "NMSE \\ \\",
+      "direction": "lower_is_better",
+      "value": "7.62e-5"
+     },
+     {
+      "index": 13,
+      "group": "2022 LSR-Synth",
+      "header": "SA (\\%)",
+      "direction": "higher_is_better",
+      "value": "20.24"
+     },
+     {
+      "index": 14,
+      "group": "2022 LSR-Synth",
+      "header": "Acc_0.1(\\%)",
+      "direction": "higher_is_better",
+      "value": "88.28"
+     },
+     {
+      "index": 15,
+      "group": "2022 LSR-Synth",
+      "header": "NMSE",
+      "direction": "lower_is_better",
+      "value": "3.21e-9"
+     }
+    ]
+   },
+   "col": "SA (\\%) \\ \\",
+   "col_dir": "higher_is_better",
+   "group": "2025 LLM-SR~",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "SA (\\%) \\ \\",
+     "value": "31.53",
+     "group": "2* 2022 LSR-Transform",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Acc_0.1(\\%) \\ \\",
+     "value": "39.64",
+     "group": "2* 2022 LSR-Transform",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "NMSE \\ \\ \\",
+     "value": "0.0091",
+     "group": "2* 2022 LSR-Transform",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "SA (\\%)",
+     "value": "11.11",
+     "group": "2022 LSR-Synth",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Acc_0.1(\\%)",
+     "value": "52.77",
+     "group": "2022 LSR-Synth",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "SA (\\%)",
+     "value": "16.66",
+     "group": "2022 LSR-Synth",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Acc_0.1(\\%)",
+     "value": "29.16",
+     "group": "2022 LSR-Synth",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "SA (\\%)",
+     "value": "9.91",
+     "group": "2022 LSR-Synth",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Acc_0.1(\\%)",
+     "value": "36.36",
+     "group": "2022 LSR-Synth",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "SA (\\%)",
+     "value": "20.24",
+     "group": "2022 LSR-Synth",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Acc_0.1(\\%)",
+     "value": "88.28",
+     "group": "2022 LSR-Synth",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark's metric is SA, which matches the column header \"SA (\\%)\".",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4o-mini",
+   "year": 2025,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.10415",
+   "sysk": "llmsr"
+  },
+  {
+   "m": "SR-Scientist",
+   "s": "63.57%",
+   "n": 63.57,
+   "sd": "63.6",
+   "conv": true,
+   "mk": "acc 0 1",
+   "mkname": "Acc_{0.1}",
+   "metric": "accuracy-to-tolerance; Acc_{\\tau}",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy-to-tolerance;",
+    "why": "this row reports accuracy-to-tolerance; Acc_{\\tau}; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "attribution never checked for this row",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (full) GAIR-NLP/SR-Scientist",
+   "url": "GAIR-NLP/SR-Scientist",
+   "cov": "full",
+   "pushed": "2026-01-27T05:37:16Z",
+   "archived": false,
+   "stars": 53,
+   "official": "yes",
+   "attr": null,
+   "anote": null,
+   "bq": "We evaluate our methods on the synthetic part of the LLM-SRBench~\\citep{shojaee2025llmsrbenchnewbenchmarkscientific}, denoted as LSR-Synth",
+   "sq": "Notably, when using GPT-OSS-120B as a backbone, \\modelname\\ achieves the highest overall performance, with an $Acc_{0.01}$ of 63.57\\% and an $Acc_{0.001}$ of 49.35\\%.",
+   "ev": [],
+   "paper": "SR-Scientist: Scientific Equation Discovery With Agentic AI",
+   "arxiv": "2510.11661",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "It contains 129 problems, spanning four scientific domains: chemistry (36), biology (24), physics (44), and material science (25).",
+   "fsq_bad": null,
+   "cpq": "We evaluate our methods on the synthetic part of the LLM-SRBench~\\citep{shojaee2025llmsrbenchnewbenchmarkscientific}, denoted as LSR-Synth",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "The tool call behaviors of different models. figure Tool Call Analysis We analyzed the distribution of tool call types and instructed LLMs to classify the data analyzer behaviors, presenting the results in Figure~. Overall, the",
+    "row_group": null,
+    "row_label": "Notably, when using GPT-OSS-120B as a backbone, \\ achieves the highest overall performance, with an Acc_0.01 of 63.57\\% and an Acc_0.001 of 49.35\\%.",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "Notably, when using GPT-OSS-120B as a backbone, \\ achieves the highest overall performance, with an Acc_0.01 of 63.57\\% and an Acc_0.001 of 49.35\\%."
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "Qwen3-Coder-480B-A35B, GLM-4.5-Air, GPT-OSS-120B, GPT-OSS-20B, and Qwen3-Coder-30B-A3B",
+     "backbone_quote": "We evaluate our method with different models as backbone LLMs, including Qwen3-Coder-480B-A35B~\\citep{qwen3technicalreport}, GLM-4.5-Air~\\citep{5team2025glm45agenticreasoningcoding}, GPT-OSS-120B~\\citep{openai2025gptoss120bgptoss20bmodel}, GPT-OSS-20B, and Qwen3-Coder-30B-A3B.",
+     "method_type_reason": "\\modelname is the paper's own solver/harness for scientific equation discovery: a single agent with an LLM backbone, tool use, and RL training. It is not an environment or benchmark reference implementation, and the excerpt does not describe inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "overall, Acc_{0.01} with GPT-OSS-120B backbone",
+       "score": "63.57\\%",
+       "quote": "Notably, when using GPT-OSS-120B as a backbone, \\modelname\\ achieves the highest overall performance, with an $Acc_{0.01}$ of 63.57\\% and an $Acc_{0.001}$ of 49.35\\%.",
+       "verified": true
+      },
+      {
+       "setting": "overall, Acc_{0.001} with GPT-OSS-120B backbone",
+       "score": "49.35\\%",
+       "quote": "Notably, when using GPT-OSS-120B as a backbone, \\modelname\\ achieves the highest overall performance, with an $Acc_{0.01}$ of 63.57\\% and an $Acc_{0.001}$ of 49.35\\%.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate our methods on the synthetic part of the LLM-SRBench~\\citep{shojaee2025llmsrbenchnewbenchmarkscientific}, denoted as LSR-Synth\\footnote{We also considered LSR-Transform~\\citep{shojaee2025llmsrbenchnewbenchmarkscientific} as a candidate for the evaluation dataset. However, we found that it might still have memorization issues, as nearly 50\\% of the problems achieved a sufficiently small error after the first iteration.}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "It contains 129 problems, spanning four scientific domains: chemistry (36), biology (24), physics (44), and material science (25).",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "We evaluate our methods on the synthetic part of the LLM-SRBench~\\citep{shojaee2025llmsrbenchnewbenchmarkscientific}, denoted as LSR-Synth\\footnote{We also considered LSR-Transform~\\citep{shojaee2025llmsrbenchnewbenchmarkscientific} as a candidate for the evaluation dataset. However, we found that it might still have memorization issues, as nearly 50\\% of the problems achieved a sufficiently small error after the first iteration.}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "We use accuracy-to-tolerance as our main metric.",
+     "evaluated_full_set": false,
+     "full_set_quote": "It contains 129 problems, spanning four scientific domains: chemistry (36), biology (24), physics (44), and material science (25). For each problem, it has three types of datasets: a training set accessible to the SR method, an in-domain (ID) test set, and an out-of-domain (OOD) test set.",
+     "changed_protocol_quote": "We use accuracy-to-tolerance as our main metric.",
+     "trained_on_benchmark_quote": null,
+     "repro_evidence": "We implement it using the \\texttt{llm-srbench}\\footnote{\\url{https://github.com/deep-symbolic-mathematics/llm-srbench}} repository with its default configuration and set the maximum number of LLM calls to 1,000 for each problem.",
+     "confidence": 0.92
+    },
+    "n_changed": 13
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.11661",
+   "sysk": "srscientist"
+  },
+  {
+   "m": "LLM-SRBench",
+   "s": "1.33e-17",
+   "n": 1.33,
+   "sd": "1.33e-17",
+   "conv": false,
+   "mk": "nmse",
+   "mkname": "NMSE",
+   "metric": "median NMSE",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "median NMSE",
+    "why": "this row reports median NMSE; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) deep-symbolic-mathematics/llm-srbench",
+   "url": "deep-symbolic-mathematics/llm-srbench",
+   "cov": "full",
+   "pushed": "2025-07-31T23:16:14Z",
+   "archived": false,
+   "stars": 117,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The evidence quote matches the claimed row for the ODEBench results table. The method is \\modelname (GPT), and the first reported metric in the row is Recon. NMSE = 1.33e-17; the surrounding caption confirms the table reports NMSE metrics across reconstruction/generalization/OOD. Although the claimed metric says median NMSE, the row clearly contains the corresponding NMSE score for this benchmark entry.",
+   "bq": "LLM-SRBench: A New Benchmark for Scientific Equation Discovery with Large Language Models",
+   "sq": "\\rowcolor{blue!10}\\textbf{\\modelname \\texttt{(GPT)}}\n& \\textbf{1.33e-17}\n& \\textbf{8.28e-17}\n& \\textbf{2.46e-16}\n& \\underline{17.1}\n& \\textbf{46.2}\\\\",
+   "ev": [],
+   "paper": "LLM-ACES: Closed-Loop Discovery of Dynamical Systems with LLM-Guided Adaptive Se",
+   "arxiv": "2606.25039",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance across ODEBench datasets. We report the median NMSE (lower is better) across reconstruction, generalization and out-of-distribution, mean symbolic accuracy (higher is better), and mean expression complexity (ODEBench mean=19.3). Best results are in bold, and s",
+    "row_group": "Active Symbolic Discovery",
+    "row_label": "(GPT)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "(GPT)"
+     },
+     {
+      "index": 1,
+      "group": "Recon. NMSE",
+      "header": "Recon. NMSE",
+      "direction": "lower_is_better",
+      "value": "1.33e-17"
+     },
+     {
+      "index": 2,
+      "group": "Gen. NMSE",
+      "header": "Gen. NMSE",
+      "direction": "lower_is_better",
+      "value": "8.28e-17"
+     },
+     {
+      "index": 3,
+      "group": "OOD NMSE",
+      "header": "OOD NMSE",
+      "direction": "lower_is_better",
+      "value": "2.46e-16"
+     },
+     {
+      "index": 4,
+      "group": "Complexity",
+      "header": "Complexity",
+      "direction": null,
+      "value": "17.1"
+     },
+     {
+      "index": 5,
+      "group": "Sym. Acc (\\%)",
+      "header": "Sym. Acc (\\%)",
+      "direction": "higher_is_better",
+      "value": "46.2"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Active Symbolic Discovery",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Complexity",
+     "score": "17.1"
+    },
+    {
+     "metric": "Sym. Acc (%)",
+     "score": "46.2"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.25039",
+   "sysk": "llmsrbench"
+  },
+  {
+   "m": null,
+   "s": "PySR achieves a recovery rate of slightly more than 45%; NeSymReS has an IPD recovery rate of 31%; SymFormer has a recovery rate of 12%; TF4SR and E2E are close to zero.",
+   "n": 45.0,
+   "sd": "PySR achieves a recovery rate of slightly more than 45%; NeSymReS has an IPD recovery rate of 31%; SymFormer has a recovery rate of 12%; TF4SR and E2E are close to zero.",
+   "conv": false,
+   "mk": "mixed evaluation metri",
+   "mkname": "mixed evaluation metrics",
+   "metric": "recovery rate; accuracy ($R^2$)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "recovery rate; accurac",
+    "why": "this row reports recovery rate; accuracy ($R^2$); this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The claimed row is not a method/system entry; it is a sentence fragmen",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "not_a_score",
+   "anote": "The claimed row is not a method/system entry; it is a sentence fragment summarizing several systems' recovery rates from the surrounding text. The extracted quote and context indicate multiple benchmark results on SRBench, not a single method's score.",
+   "bq": null,
+   "sq": "All five transformer-based methods show significantly lower recovery performance than the search-based baseline PySR, which achieves a recovery rate of slightly more than $45\\%$.",
+   "ev": [],
+   "paper": "Analyzing Generalization in Pre-Trained Symbolic Regression",
+   "arxiv": "2509.19849",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "PySR, NeSymReS, E2E, TF4SR, SymFormer, TPSR",
+     "method_type_reason": "These are solver methods being evaluated on the benchmark, not the benchmark environment itself. The excerpt says the paper benchmarks pre-trained symbolic regression methods against PySR on SRBench.",
+     "score_settings": [
+      {
+       "setting": "PySR recovery on SRBench",
+       "score": "slightly more than 45%",
+       "quote": "All five transformer-based methods show significantly lower recovery performance than the search-based baseline PySR, which achieves a recovery rate of slightly more than $45\\%$.",
+       "verified": false
+      },
+      {
+       "setting": "NeSymReS, IPD recovery on SRBench",
+       "score": "31%",
+       "quote": "Among the pre-trained methods, NeSymReS has an IPD recovery rate of $31\\%$ and SymFormer a recovery rate of $12\\%$.",
+       "verified": true
+      },
+      {
+       "setting": "SymFormer recovery on SRBench",
+       "score": "12%",
+       "quote": "Among the pre-trained methods, NeSymReS has an IPD recovery rate of $31\\%$ and SymFormer a recovery rate of $12\\%$.",
+       "verified": true
+      },
+      {
+       "setting": "TF4SR recovery on SRBench",
+       "score": "close to zero",
+       "quote": "The IPD recovery rates of TF4SR and E2E are close to zero.",
+       "verified": false
+      },
+      {
+       "setting": "E2E recovery on SRBench",
+       "score": "close to zero",
+       "quote": "The IPD recovery rates of TF4SR and E2E are close to zero.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "Our evaluation is performed on the $144$ ground-truth formulas from the SRBench benchmark~\\citep{srbench_lacava21}.",
+     "metric_quote": "We assess performance using two primary metrics. The first is \\textbf{recovery rate}, which measures the percentage of SRBench formulas for which a method returns a symbolically equivalent expression to the ground truth. ... The second metric is \\textbf{accuracy}, which we quantify using the coefficient of determination ($R^2$) on the generated symbolic expressions.",
+     "evaluated_full_set": false,
+     "full_set_quote": "For each problem in the benchmark, we train the given method using training data drawn from IPD, WIPD and OOPD. For each formula and regime, we sample 255 training data points using a uniform sampling strategy.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "For each problem in the benchmark, we train the given method using training data drawn from IPD, WIPD and OOPD. For each formula and regime, we sample 255 training data points using a uniform sampling strategy.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "reproducible_harness": "R1",
+     "repro_evidence": "We evaluate the in-pre-training domain (IPD), within-pre-training domain (WIPD), and out-of-pre-training domain (OOPD) performance of five pre-trained symbolic regression methods.",
+     "evaluated_target": "parent",
+     "parent_score": "PySR recovery rate of slightly more than 45%; NeSymReS IPD 31%; SymFormer 12%; TF4SR and E2E close to zero.",
+     "confidence": 0.84
+    },
+    "n_changed": 17
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-09",
+   "release": null,
+   "maker": null,
+   "pk": "2509.19849",
+   "sysk": ""
+  },
+  {
+   "m": "FunctionEvolve",
+   "s": "82.9% $\\mathrm{SA@50}$",
+   "n": 82.9,
+   "sd": "82.9",
+   "conv": true,
+   "mk": "symbolic accuracy",
+   "mkname": "symbolic accuracy",
+   "metric": "symbolic accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "symbolic accuracy",
+    "why": "this row reports symbolic accuracy; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 3,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) Phoinikas03/FunctionEvolve",
+   "url": "Phoinikas03/FunctionEvolve",
+   "cov": "full",
+   "pushed": "2026-06-14T06:16:40Z",
+   "archived": false,
+   "stars": 9,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote explicitly states that on the 129-task synthetic subset of LLM-SRBench, FunctionEvolve with Claude Opus 4.6 achieves 82.9% symbolic accuracy (SA@50) and 55.8% SA@1. This matches the claimed row.",
+   "bq": "On the 129-task synthetic subset of LLM-SRBench, FunctionEvolve with \\emph{Claude Opus 4.6} recovers 107 exact forms, reaching 82.9\\% $\\mathrm{SA@50}$ and 55.8\\% $\\mathrm{SA@1}$, 4.5x above same-backbone baselines, and 3.6x top-1 improvement over strongest published PiT-PO.",
+   "sq": "On the 129-task synthetic subset of LLM-SRBench, FunctionEvolve recovers 107 exact forms, reaching 82.9% $\\mathrm{SA@50}$, 4.5x above same-backbone baselines, and 55.8% $\\mathrm{SA@1}$, 3.6x above the strongest previously published top-1 result.",
+   "ev": [],
+   "paper": "FunctionEvolve: Structure-Guided Symbolic Regression with LLMs",
+   "arxiv": "2606.07704",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "The main LLM-SRBench evaluation uses the 129-task synthetic subset, covering four scientific domains: biology/population growth, chemistry/reaction kinetics, physics/oscillation, and materials science.",
+   "fsq_bad": null,
+   "cpq": "Symbolic matches are judged against the benchmark target expressions over the benchmark-specified variable domains. Thus, domain-restricted identities are counted as matches when the candidate and target agree throughout the stated domain; equivalence outside that domain is not required.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "On the 129-task synthetic subset of LLM-SRBench, FunctionEvolve with \\emph{Claude Opus 4.6} recovers 107 exact forms, reaching 82.9\\% $\\mathrm{SA@50}$, 4.5x above same-backbone baselines, and 55.8\\% $\\mathrm{SA@1}$, 3.6x above the strongest previously published top-1 result.",
+    "claims_to_beat": "same-backbone baselines; the strongest previously published top-1 result",
+    "on_what": "symbolic accuracy, reported as SA@50 and SA@1, on the 129-task synthetic subset of LLM-SRBench",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone_quote": "On the 129-task synthetic subset of LLM-SRBench, FunctionEvolve recovers 107 exact forms, reaching 82.9% $\\mathrm{SA@50}$, 4.5x above same-backbone baselines, and 55.8% $\\mathrm{SA@1}$, 3.6x above the strongest previously published top-1 result.",
+     "method_type": "single_agent",
+     "method_type_reason": "FunctionEvolve is a SOLVER: a single equation-discovery system that uses an LLM plus tools (selection, mutation, coefficient optimization) to attempt the benchmark tasks. It is not the benchmark environment or reference implementation, and there is no evidence of multiple agents communicating with each other.",
+     "score_settings": [
+      {
+       "setting": "129-task synthetic subset of LLM-SRBench",
+       "score": "82.9% $\\mathrm{SA@50}$",
+       "quote": "On the 129-task synthetic subset of LLM-SRBench, FunctionEvolve recovers 107 exact forms, reaching 82.9% $\\mathrm{SA@50}$, 4.5x above same-backbone baselines, and 55.8% $\\mathrm{SA@1}$, 3.6x above the strongest previously published top-1 result.",
+       "verified": true
+      },
+      {
+       "setting": "129-task synthetic subset of LLM-SRBench",
+       "score": "55.8% $\\mathrm{SA@1}$",
+       "quote": "On the 129-task synthetic subset of LLM-SRBench, FunctionEvolve recovers 107 exact forms, reaching 82.9% $\\mathrm{SA@50}$, 4.5x above same-backbone baselines, and 55.8% $\\mathrm{SA@1}$, 3.6x above the strongest previously published top-1 result.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "On the 129-task synthetic subset of LLM-SRBench, FunctionEvolve recovers 107 exact forms, reaching 82.9% $\\mathrm{SA@50}$, 4.5x above same-backbone baselines, and 55.8% $\\mathrm{SA@1}$, 3.6x above the strongest previously published top-1 result.",
+     "metric_quote": "Symbolic regression is commonly evaluated using three complementary metrics: (1) \\textbf{Symbolic accuracy at $k$ ($\\mathrm{SA@}k$)}, whether at least one of the top-$k$ candidates ranked by training NMSE matches the ground-truth symbolic structure, usually evaluated using an LLM-as-a-judge protocol;",
+     "full_set_quote": "The main comparison in this subsection is conducted on the synthetic benchmark set of LLM-SRBench \\citep{shojaee2025llmsrbenchnewbenchmarkscientific}.",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": null,
+     "confidence": 0.95
+    },
+    "n_changed": 13
+   },
+   "backbone": "Claude Opus 4.6",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.07704",
+   "sysk": "functionevolve"
+  },
+  {
+   "m": "LLM-SR",
+   "s": "0.09",
+   "n": 0.09,
+   "sd": "0.09",
+   "conv": false,
+   "mk": "nmse",
+   "mkname": "NMSE",
+   "metric": "NMSE",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "NMSE",
+    "why": "this row reports NMSE; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) deep-symbolic-mathematics/LLM-SR",
+   "url": "deep-symbolic-mathematics/LLM-SR",
+   "cov": "full",
+   "pushed": "2025-07-31T23:16:40Z",
+   "archived": false,
+   "stars": 266,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted table row is for LLM-SR on LSR-Transform using GPT-4o-mini, and the NMSE value shown is 0.09. The footnote says these SA/NMSE metrics are referred from LLM-SRBench, matching the claim.",
+   "bq": "We use two benchmarks for evaluation: LSR-Transform subset from LLM-SRBench \\citep{shojaee2025llm}, and a collection of ODE/PDE systems, which we will refer to as the \\texttt{DiffEq} datasets in the following subsections.",
+   "sq": "LLM-SR & 31.53 & \\textbf{0.09}\\footnotemark & 2118 & 209",
+   "ev": [],
+   "paper": "Think like a Scientist: Physics-guided LLM Agent for Equation Discovery",
+   "arxiv": "2602.12259",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For the LSR-Transform benchmark, we allow a maximum of 200 samples each dataset and record the wall-clock runtime and token usage.",
+   "fsq_bad": null,
+   "cpq": "For the LSR-Transform benchmark, we allow a maximum of 200 samples each dataset and record the wall-clock runtime and token usage.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Accuracy and efficiency metrics on LSR-Transform for PySR, LLM-SR, and KeplerAgent, using GPT-4o-mini as the base model. ``@k'' means the best result over k runs (sorted by NMSE) on each dataset. We report the averages of NMSEs across all datasets, scaled by 10^-1. Bo",
+    "row_group": null,
+    "row_label": "LLM-SR",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "LLM-SR"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "31.53"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.09"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "2118"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "209"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": null,
+     "value": "31.53",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.09",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "2118",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "209",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": null,
+     "value": "31.53",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.09",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "2118",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "209",
+     "group": null
+    }
+   ],
+   "align_why": "No column header is SA or an equivalent of the benchmark's metric; the row only shows accuracy/efficiency values and counts.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4o-mini",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.12259",
+   "sysk": "llmsr"
+  },
+  {
+   "m": "Symbolic-R1",
+   "s": "0.404",
+   "n": 40.400000000000006,
+   "sd": "40.4",
+   "conv": true,
+   "mk": "acc 0 1",
+   "mkname": "Acc_{0.1}",
+   "metric": "Acc_\\tau",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Acc_\\tau",
+    "why": "this row reports Acc_\\tau; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "goodfeli/dlbook_notation",
+   "cov": "unrelated",
+   "pushed": "2023-05-08T16:32:31Z",
+   "archived": false,
+   "stars": 1896,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The surrounding table is for SymbArena, and the row for \u001b[1mSymbolic-R1\u001b[0m lists Acc_\\tau = 0.404. The extracted quote matches the final column in that row. Symbolic-R1 appears to be a real system name, not a fragment.",
+   "bq": "Compared with the previous state-of-the-art LLM-based SR method, LLM-SR~\\cite{shojaee2024llm}, our model achieves at least 0.1 structure increases and brings about 2-fold $R^2$ gains, only with one-fourth of the inference time cost.",
+   "sq": "\\textbf{Symbolic-R1}   & LLM-based & \\bfseries 0.436 & \\bfseries 0.607 & \\bfseries 0.808 & \\bfseries 0.404 \\\\",
+   "ev": [
+    {
+     "quote": "LLM-SRbench & 239 & \\ding{56} & NMSE, Acc, Symbolic Accuracy & LLM-based only\\\\",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Finetuning Large Language Model as an Effective Symbolic Regressor",
+   "arxiv": "2508.09897",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For constructing all prompts and evaluating baseline methods, we consistently sample 200 input-output $(x, y)$ pairs from the dataset.",
+   "fsq_bad": null,
+   "cpq": "For constructing all prompts and evaluating baseline methods, we consistently sample 200 input-output $(x, y)$ pairs from the dataset.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Ablation study on Form-GRPO hyperparameter settings on model performance. Each row represents a different configuration of reward weights. % 使用较小的字体 3pt % 调整列间距 % 1.21.2 % 调整行间距",
+    "row_group": null,
+    "row_label": "Symbolic-R1",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Type",
+      "header": "Type",
+      "direction": null,
+      "value": "Symbolic-R1"
+     },
+     {
+      "index": 1,
+      "group": "R_format",
+      "header": "R_format",
+      "direction": null,
+      "value": "LLM-based"
+     },
+     {
+      "index": 2,
+      "group": "R_similarity",
+      "header": "R_similarity",
+      "direction": null,
+      "value": "series 0.436"
+     },
+     {
+      "index": 3,
+      "group": "R_numerical",
+      "header": "R_numerical",
+      "direction": null,
+      "value": "series 0.607"
+     },
+     {
+      "index": 4,
+      "group": "R_equiv",
+      "header": "R_equiv",
+      "direction": null,
+      "value": "series 0.808"
+     },
+     {
+      "index": 5,
+      "group": "S_struct (gpt-4o)",
+      "header": "S_struct (gpt-4o)",
+      "direction": null,
+      "value": "series 0.404"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Experimental results validate Symbolic-R1 as the first LLM to exceed traditional numerical methods in both numerical precision and symbolic form accuracy, outperforming  the second-best LLM baseline with improvements of 2-fold gains in $R^2$ score and 10.3\\% in form-level consistency score.",
+    "claims_to_beat": "traditional numerical methods and the second-best LLM baseline",
+    "on_what": "numerical precision ($R^2$ score) and symbolic form accuracy (form-level consistency score)",
+    "why_different_measure": "a new capability the old measure cannot see",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "R_similarity",
+     "score": "0.436"
+    },
+    {
+     "metric": "R_numerical",
+     "score": "0.607"
+    },
+    {
+     "metric": "R_equiv",
+     "score": "0.808"
+    },
+    {
+     "metric": "S_struct (gpt-4o)",
+     "score": "0.404"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-7B-Instruct",
+   "year": 2025,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.09897",
+   "sysk": "symbolicr1"
+  },
+  {
+   "m": "DeltaEvolve",
+   "s": "2.7297",
+   "n": 2.7297,
+   "sd": "2.7297",
+   "conv": false,
+   "mk": "mixed evaluation metri",
+   "mkname": "mixed evaluation metrics",
+   "metric": "Best Score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Best Score",
+    "why": "this row reports Best Score; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (minimal) kongwanbianjinyu/DeltaEvolve",
+   "url": "kongwanbianjinyu/DeltaEvolve",
+   "cov": "minimal",
+   "pushed": "2026-05-27T18:22:18Z",
+   "archived": false,
+   "stars": 0,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted table row explicitly lists DeltaEvolve (Ours) with Best Score 2.7297 under the GPT-5-mini + o3-mini backbone on the LLM-SRBench table. The surrounding header confirms the metric and backbone columns match the claim.",
+   "bq": "\\subsection{Setup}",
+   "sq": "& \\lorange \\textbf{DeltaEvolve (Ours)} & \\lorange \\textbf{2.7297} & \\lorange 1390709 & \\lorange \\textbf{3.9372} & \\lorange 1227388 \\\\",
+   "ev": [
+    {
+     "quote": "(3) \\texttt{SymbolicRegression}~\\citep{shojaee2025llm}: discover the mathematical expression that best fits a given dataset by uncovering latent relationships;",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "We present \\deltaevolve, a novel momentum-driven framework that addresses the context inefficiency and weak evolutionary signals of existing full-code self-evolving systems.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "DeltaEvolve: Accelerating Scientific Discovery through Momentum-Driven Evolution",
+   "arxiv": "2602.02919",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We evaluate open-ended problems across diverse domains: (1) \\texttt{BlackboxOptimization}~\\citep{bbob2019}: minimize the objective value of five standard black-box functions (e.g., Rosenbrock, Rastrigin) with input dimensions scaling from 3 to 40; (2) \\texttt{HexagonPacking}~\\citep{georgiev2025mathematical}: pack $N=11$ unit regular hexagons into the smallest possible outer regular hexagon without overlap; (3) \\texttt{SymbolicRegression}~\\citep{shojaee2025llm}: discover the mathematical expression that best fits a given dataset by uncovering latent relationships; (4) \\texttt{PDESolver}~\\citep{li2025codepde}: evolve numerically stable iterative linear solvers to minimize the residual norm of $Ax=b$ for large sparse systems; and (5) \\texttt{EfficienctConvolution}~\\citep{press2025algotune}: minimize the wall-clock execution time of 2D convolution kernels on dynamic problem scales ($30n \\times 30n$) subject to strict correctness verification.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Comprehensive evaluation on tasks across 5 domains. We compare DeltaEvolve against four distinct baselines: (1) Parallel Sampling (Best-of-N sampling), (2) Greedy Refine (Refinement top code), and (3) AlphaEvolve (Evolutionary search with full code). Best Score",
+    "row_group": "1. BlackBox Optimization",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2.5*Task Domain",
+      "header": "(l)3-6",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2.5*Method",
+      "header": "2.5*Method",
+      "direction": null,
+      "value": "DeltaEvolve (Ours)"
+     },
+     {
+      "index": 2,
+      "group": "GPT-5-mini + o3-mini",
+      "header": "Best Score()",
+      "direction": "higher_is_better",
+      "value": "2.7297"
+     },
+     {
+      "index": 3,
+      "group": "GPT-5-mini + o3-mini",
+      "header": "Token Consump.()",
+      "direction": "lower_is_better",
+      "value": "1390709"
+     },
+     {
+      "index": 4,
+      "group": "Gemini-2.5-flash-lite + Gemini-2.5-flash",
+      "header": "Best Score()",
+      "direction": "higher_is_better",
+      "value": "3.9372"
+     },
+     {
+      "index": 5,
+      "group": "Gemini-2.5-flash-lite + Gemini-2.5-flash",
+      "header": "Token Consump.()",
+      "direction": "lower_is_better",
+      "value": "1227388"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "1. BlackBox Optimization",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "Best Score()",
+     "value": "2.7297",
+     "group": "GPT-5-mini + o3-mini",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "Token Consump.()",
+     "value": "1390709",
+     "group": "GPT-5-mini + o3-mini",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Best Score()",
+     "value": "3.9372",
+     "group": "Gemini-2.5-flash-lite + Gemini-2.5-flash",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "Token Consump.()",
+     "value": "1227388",
+     "group": "Gemini-2.5-flash-lite + Gemini-2.5-flash",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Best Score()",
+     "value": "2.7297",
+     "group": "GPT-5-mini + o3-mini"
+    },
+    {
+     "header": "Best Score()",
+     "value": "3.9372",
+     "group": "Gemini-2.5-flash-lite + Gemini-2.5-flash"
+    }
+   ],
+   "align_why": "Neither 'Best Score()' column is labeled SA or an equivalent benchmark metric; they are paper-specific composite scores, not the benchmark's own metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Empirical evaluations on tasks across diverse scientific domains show that our framework can discover better solution with less token consumption over full-code-based evolutionary agents.",
+    "claims_to_beat": "full-code-based evolutionary agents",
+    "on_what": "better solution with less token consumption",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "gpt-5-mini and o3-mini; gemini-2.5-flash-lite and gemini-2.5-flash",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.02919",
+   "sysk": "deltaevolve"
+  },
+  {
+   "m": "Direct Prompting (DataBlind)",
+   "s": "7.21",
+   "n": 7.21,
+   "sd": "7.21",
+   "conv": false,
+   "mk": "symbolic accuracy",
+   "mkname": "symbolic accuracy",
+   "metric": "SA (%)",
+   "sub": "prompting",
+   "sub_why": "Direct prompting over a general model without data access",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is explicitly under the section “Direct Prompting (DataBlind)” and the GPT-4o-mini entry has SA (%) = 7.21 in the LSR-Transform column. This matches the claimed method/backbone/metric/score.",
+   "bq": "GPT-4o-mini                  &   \\cellcolor{gray!15}\\textbf{7.21}    & \\textbf{6.306}     & \\textbf{0.2631}         &   \\cellcolor{gray!15}0.0   & \\textbf{13.88}     & 0.0221    &   \\cellcolor{gray!15}0.0    & \\textbf{4.16}     & \\textbf{0.4648}    &   \\cellcolor{gray!15}4.54    & \\textbf{9.09}     & 0.0647    &   \\cellcolor{gray!15}0.0 & 0.0 & 0.0484  \\\\",
+   "sq": "GPT-4o-mini                  &   \\cellcolor{gray!15}\\textbf{7.21}    & \\textbf{6.306}     & \\textbf{0.2631}         &   \\cellcolor{gray!15}0.0   & \\textbf{13.88}     & 0.0221    &   \\cellcolor{gray!15}0.0    & \\textbf{4.16}     & \\textbf{0.4648}    &   \\cellcolor{gray!15}4.54    & \\textbf{9.09}     & 0.0647    &   \\cellcolor{gray!15}0.0 & 0.0 & 0.0484  \\\\",
+   "ev": [],
+   "paper": "LLM-SRBench: A New Benchmark for Scientific Equation Discovery with Large Langua",
+   "arxiv": "2504.10415",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of different LLM-based scientific equation discovery methods on LLM-SRBench. Performance metrics include symbolic accuracy (SA), numeric precision (Acc_0.1), and normalized mean squared error (NMSE). Bold values indicate best performance within each method, and und",
+    "row_group": "2022 Direct Prompting (DataBlind)",
+    "row_label": "GPT-4o-mini",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "3* 2022 Models",
+      "header": "(lr)2-4 (lr)5-7 (lr)8-10 (lr)11-13 (lr)14-16",
+      "direction": null,
+      "value": "GPT-4o-mini"
+     },
+     {
+      "index": 1,
+      "group": "2* 2022 LSR-Transform",
+      "header": "SA (\\%) \\ \\",
+      "direction": "higher_is_better",
+      "value": "7.21"
+     },
+     {
+      "index": 2,
+      "group": "2* 2022 LSR-Transform",
+      "header": "Acc_0.1(\\%) \\ \\",
+      "direction": "higher_is_better",
+      "value": "6.306"
+     },
+     {
+      "index": 3,
+      "group": "2* 2022 LSR-Transform",
+      "header": "NMSE \\ \\ \\",
+      "direction": "lower_is_better",
+      "value": "0.2631"
+     },
+     {
+      "index": 4,
+      "group": "2022 LSR-Synth",
+      "header": "SA (\\%)",
+      "direction": "higher_is_better",
+      "value": "0.0"
+     },
+     {
+      "index": 5,
+      "group": "2022 LSR-Synth",
+      "header": "Acc_0.1(\\%)",
+      "direction": "higher_is_better",
+      "value": "13.88"
+     },
+     {
+      "index": 6,
+      "group": "2022 LSR-Synth",
+      "header": "NMSE \\ \\",
+      "direction": "lower_is_better",
+      "value": "0.0221"
+     },
+     {
+      "index": 7,
+      "group": "2022 LSR-Synth",
+      "header": "SA (\\%)",
+      "direction": "higher_is_better",
+      "value": "0.0"
+     },
+     {
+      "index": 8,
+      "group": "2022 LSR-Synth",
+      "header": "Acc_0.1(\\%)",
+      "direction": "higher_is_better",
+      "value": "4.16"
+     },
+     {
+      "index": 9,
+      "group": "2022 LSR-Synth",
+      "header": "NMSE",
+      "direction": "lower_is_better",
+      "value": "0.4648"
+     },
+     {
+      "index": 10,
+      "group": "2022 LSR-Synth",
+      "header": "SA (\\%)",
+      "direction": "higher_is_better",
+      "value": "4.54"
+     },
+     {
+      "index": 11,
+      "group": "2022 LSR-Synth",
+      "header": "Acc_0.1(\\%)",
+      "direction": "higher_is_better",
+      "value": "9.09"
+     },
+     {
+      "index": 12,
+      "group": "2022 LSR-Synth",
+      "header": "NMSE \\ \\",
+      "direction": "lower_is_better",
+      "value": "0.0647"
+     },
+     {
+      "index": 13,
+      "group": "2022 LSR-Synth",
+      "header": "SA (\\%)",
+      "direction": "higher_is_better",
+      "value": "0.0"
+     },
+     {
+      "index": 14,
+      "group": "2022 LSR-Synth",
+      "header": "Acc_0.1(\\%)",
+      "direction": "higher_is_better",
+      "value": "0.0"
+     },
+     {
+      "index": 15,
+      "group": "2022 LSR-Synth",
+      "header": "NMSE",
+      "direction": "lower_is_better",
+      "value": "0.0484"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "2022 Direct Prompting (DataBlind)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.10415",
+   "sysk": "directpromptingdatablind"
+  },
+  {
+   "m": "SGA",
+   "s": "9.91",
+   "n": 9.91,
+   "sd": "9.91",
+   "conv": false,
+   "mk": "symbolic accuracy",
+   "mkname": "symbolic accuracy",
+   "metric": "SA (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": "sas",
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) PingchuanMa/SGA",
+   "url": "PingchuanMa/SGA",
+   "cov": "full",
+   "pushed": "2024-05-31T17:22:23Z",
+   "archived": false,
+   "stars": 85,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is explicitly under the SGA section, and the GPT-4o-mini entry there has SA (%) = 9.91 for the shown benchmark column. The surrounding table headers confirm this is the SA metric, not another quantity.",
+   "bq": "GPT-4o-mini                  &   \\cellcolor{gray!15}\\textbf{9.91}    & \\textbf{8.11}     & \\textbf{0.2321}          &   \\cellcolor{gray!15}0.0    & \\textbf{16.66}     & \\textbf{5.46e-4}    &   \\cellcolor{gray!15}\\textbf{4.16}    & \\textbf{12.51}     & \\textbf{0.0128}    &   \\cellcolor{gray!15}\\textbf{4.54}    & \\textbf{9.09}     & 0.0511    &   \\cellcolor{gray!15}0.0 & \\textbf{36.11} & \\textbf{6.02e-4}  \\\\",
+   "sq": "GPT-4o-mini                  &   \\cellcolor{gray!15}\\textbf{9.91}    & \\textbf{8.11}     & \\textbf{0.2321}          &   \\cellcolor{gray!15}0.0    & \\textbf{16.66}     & \\textbf{5.46e-4}    &   \\cellcolor{gray!15}\\textbf{4.16}    & \\textbf{12.51}     & \\textbf{0.0128}    &   \\cellcolor{gray!15}\\textbf{4.54}    & \\textbf{9.09}     & 0.0511    &   \\cellcolor{gray!15}0.0 & \\textbf{36.11} & \\textbf{6.02e-4}  \\\\",
+   "ev": [],
+   "paper": "LLM-SRBench: A New Benchmark for Scientific Equation Discovery with Large Langua",
+   "arxiv": "2504.10415",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of different LLM-based scientific equation discovery methods on LLM-SRBench. Performance metrics include symbolic accuracy (SA), numeric precision (Acc_0.1), and normalized mean squared error (NMSE). Bold values indicate best performance within each method, and und",
+    "row_group": "SGA~",
+    "row_label": "GPT-4o-mini",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "3* 2022 Models",
+      "header": "(lr)2-4 (lr)5-7 (lr)8-10 (lr)11-13 (lr)14-16",
+      "direction": null,
+      "value": "GPT-4o-mini"
+     },
+     {
+      "index": 1,
+      "group": "2* 2022 LSR-Transform",
+      "header": "SA (\\%) \\ \\",
+      "direction": "higher_is_better",
+      "value": "9.91"
+     },
+     {
+      "index": 2,
+      "group": "2* 2022 LSR-Transform",
+      "header": "Acc_0.1(\\%) \\ \\",
+      "direction": "higher_is_better",
+      "value": "8.11"
+     },
+     {
+      "index": 3,
+      "group": "2* 2022 LSR-Transform",
+      "header": "NMSE \\ \\ \\",
+      "direction": "lower_is_better",
+      "value": "0.2321"
+     },
+     {
+      "index": 4,
+      "group": "2022 LSR-Synth",
+      "header": "SA (\\%)",
+      "direction": "higher_is_better",
+      "value": "0.0"
+     },
+     {
+      "index": 5,
+      "group": "2022 LSR-Synth",
+      "header": "Acc_0.1(\\%)",
+      "direction": "higher_is_better",
+      "value": "16.66"
+     },
+     {
+      "index": 6,
+      "group": "2022 LSR-Synth",
+      "header": "NMSE \\ \\",
+      "direction": "lower_is_better",
+      "value": "5.46e-4"
+     },
+     {
+      "index": 7,
+      "group": "2022 LSR-Synth",
+      "header": "SA (\\%)",
+      "direction": "higher_is_better",
+      "value": "4.16"
+     },
+     {
+      "index": 8,
+      "group": "2022 LSR-Synth",
+      "header": "Acc_0.1(\\%)",
+      "direction": "higher_is_better",
+      "value": "12.51"
+     },
+     {
+      "index": 9,
+      "group": "2022 LSR-Synth",
+      "header": "NMSE",
+      "direction": "lower_is_better",
+      "value": "0.0128"
+     },
+     {
+      "index": 10,
+      "group": "2022 LSR-Synth",
+      "header": "SA (\\%)",
+      "direction": "higher_is_better",
+      "value": "4.54"
+     },
+     {
+      "index": 11,
+      "group": "2022 LSR-Synth",
+      "header": "Acc_0.1(\\%)",
+      "direction": "higher_is_better",
+      "value": "9.09"
+     },
+     {
+      "index": 12,
+      "group": "2022 LSR-Synth",
+      "header": "NMSE \\ \\",
+      "direction": "lower_is_better",
+      "value": "0.0511"
+     },
+     {
+      "index": 13,
+      "group": "2022 LSR-Synth",
+      "header": "SA (\\%)",
+      "direction": "higher_is_better",
+      "value": "0.0"
+     },
+     {
+      "index": 14,
+      "group": "2022 LSR-Synth",
+      "header": "Acc_0.1(\\%)",
+      "direction": "higher_is_better",
+      "value": "36.11"
+     },
+     {
+      "index": 15,
+      "group": "2022 LSR-Synth",
+      "header": "NMSE",
+      "direction": "lower_is_better",
+      "value": "6.02e-4"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "SGA~",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.10415",
+   "sysk": "sga"
+  },
+  {
+   "m": "LaSR",
+   "s": "28.12",
+   "n": 28.12,
+   "sd": "28.1",
+   "conv": true,
+   "mk": "symbolic accuracy",
+   "mkname": "symbolic accuracy",
+   "metric": "SA (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2024-05-31T17:22:23Z",
+   "archived": false,
+   "stars": 85,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt is from the LaSR section, and the highlighted 28.12 appears in the GPT-4o-mini row of that LaSR table. It is the first numeric entry in the row, matching the SA (%) column in the benchmark table layout.",
+   "bq": "GPT-4o-mini                  &   \\cellcolor{gray!15}\\cellcolor{blue!15}\\underline{\\textbf{28.12}}    & \\textbf{72.04}     & \\textbf{9.23e-6}  \\\\",
+   "sq": "GPT-4o-mini                  &   \\cellcolor{gray!15}\\cellcolor{blue!15}\\underline{\\textbf{28.12}}    & \\textbf{72.04}     & \\textbf{9.23e-6}  \\\\",
+   "ev": [],
+   "paper": "LLM-SRBench: A New Benchmark for Scientific Equation Discovery with Large Langua",
+   "arxiv": "2504.10415",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of different LLM-based scientific equation discovery methods on LLM-SRBench. Performance metrics include symbolic accuracy (SA), numeric precision (Acc_0.1), and normalized mean squared error (NMSE). Bold values indicate best performance within each method, and und",
+    "row_group": "2022 LaSR~",
+    "row_label": "GPT-4o-mini",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "3* 2022 Models",
+      "header": "(lr)2-4 (lr)5-7 (lr)8-10 (lr)11-13 (lr)14-16",
+      "direction": null,
+      "value": "GPT-4o-mini"
+     },
+     {
+      "index": 1,
+      "group": "2* 2022 LSR-Transform",
+      "header": "SA (\\%) \\ \\",
+      "direction": "higher_is_better",
+      "value": "28.12"
+     },
+     {
+      "index": 2,
+      "group": "2* 2022 LSR-Transform",
+      "header": "Acc_0.1(\\%) \\ \\",
+      "direction": "higher_is_better",
+      "value": "72.04"
+     },
+     {
+      "index": 3,
+      "group": "2* 2022 LSR-Transform",
+      "header": "NMSE \\ \\ \\",
+      "direction": "lower_is_better",
+      "value": "9.23e-6"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "2022 LaSR~",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "SA (%)",
+     "score": "28.12"
+    },
+    {
+     "metric": "Acc_0.1(%)",
+     "score": "72.04"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.10415",
+   "sysk": "lasr"
+  },
+  {
+   "m": "Evolution Fine-Tuning",
+   "s": "0.403585",
+   "n": 0.403585,
+   "sd": "0.403585",
+   "conv": false,
+   "mk": "score",
+   "mkname": null,
+   "metric": "task-specific score / c5_bound for Erdős overlap problem",
+   "sub": "fine_tuned",
+   "sub_why": "Paper-built mid-training paradigm converting trajectories into supervision",
+   "mnote": {
+    "kind": "other",
+    "label": "task-specific score / ",
+    "why": "this row reports task-specific score / c5_bound for Erdős overlap problem; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quote explicitly says Finch-4B achieves 0.386460 on Erdos, while 0",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quote explicitly says Finch-4B achieves 0.386460 on Erdos, while 0.403585 is attributed to Qwen3-8B. The extracted 'method: None' is not a real system name but a sentence fragment/no method label.",
+   "bq": null,
+   "sq": "for instance, Finch-4B achieves 0.386460 on Erdos, comparable to Qwen3-8B's 0.403585.",
+   "ev": [],
+   "paper": "Evolution Fine-Tuning: Learning to Discover Across 371 Optimization Tasks",
+   "arxiv": "2606.29082",
+   "raw": null,
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "Finch",
+     "backbone": "Qwen3-8B and Finch-9B/4B",
+     "backbone_quote": "for instance, Finch-4B achieves 0.386460 on Erdos, comparable to Qwen3-8B's 0.403585.",
+     "method_type": "single_agent",
+     "method_type_reason": "Finch is the solver being evaluated on optimization tasks via a test-time search scaffold; it is not an environment or benchmark reference implementation, and there is no evidence of multiple collaborating agents.",
+     "score_settings": [
+      {
+       "setting": "Erdos",
+       "score": "0.403585",
+       "quote": "for instance, Finch-4B achieves 0.386460 on Erdos, comparable to Qwen3-8B's 0.403585.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "LLM-SRBench~\\citep{shojaee2025llm}",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "In total, as shown in Figure~\\ref{main_fig:task_group_dist}, we collect 371 seed tasks from 10 benchmarks, spanning from mathematical discovery, competitive programming, heuristic optimization, numerical algorithm optimization, symbolic regression, GPU kernel optimization, constructive search, and biological denoising benchmarks.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "These include AlphaEvolve's mathematical discovery problems~\\citep{novikov2025alphaevolve}, FrontierCS~\\citep{mang2025frontiercs}, ALE-Bench~\\citep{imajuku2025ale}, AlgoTune~\\citep{press2025algotune}, GPU Mode~\\citep{gpumode}, LLM-SRBench~\\citep{shojaee2025llm}, Function Minimization and K-Module tasks from OpenEvolve~\\citep{openevolve}, scRNA-seq denoising~\\citep{luecken2025defining,yuksekgonul2026learning}, and variants of Erd\\H{o}s problems~\\citep{feng2026semi,erdosproblems}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "Each optimization task uses its own task-specific metric, such as the \\texttt{c5\\_bound} for the Erdős overlap problem.",
+     "evaluated_full_set": false,
+     "full_set_quote": "For each seed task $\\tau$, we run an evolutionary scaffold $\\mathcal{S}$ for a fixed budget of iterations.",
+     "changed_protocol": false,
+     "trained_on_benchmark": false,
+     "trained_on_benchmark_quote": null,
+     "sampling": "single",
+     "sampling_quote": "For each task, $N_\\tau$ trajectories are generated where $N_\\tau < T$, where trajectories flagged as errors are dis … rs)}",
+     "reproducible_harness": "R2",
+     "repro_evidence": "For the search-based scaffold, following prior work~\\citep{liu2026evox}, we set $T=100$ with a parallel evaluation size of 1, temperature 0.7, top-$p$ 0.95, and a maximum of 30K tokens. For the remaining scaffold-specific hyperparameters, such as the island size, we adopt the default settings specified for each task.",
+     "evaluated_target": "variant",
+     "confidence": 0.71
+    },
+    "n_changed": 21
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.29082",
+   "sysk": "evolutionfinetuning"
+  },
+  {
+   "m": "EvoDiverse",
+   "s": "0.416",
+   "n": 41.6,
+   "sd": "41.6",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": null,
+   "metric": "Best $\\text{Acc}_{0.1}$",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) anonymoussubmissionicml2026/EvoDiverse",
+   "url": "anonymoussubmissionicml2026/EvoDiverse",
+   "cov": "partial",
+   "pushed": "2026-02-11T07:53:03Z",
+   "archived": false,
+   "stars": 0,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quote matches the table row for EvoDiverse (MH swap) on LLM-SRBench equation discovery, and the 0.416 value is the Best Acc_{0.1} for the Physics domain under the DeepSeek-V3.2 backbone. The surrounding text confirms this exact ablation table and metric.",
+   "bq": "Results on the Physics and Materials domains of \\textsc{LLM-SRBench} using the DeepSeek-V3.2 backbone are shown in \\Cref{tab:mh_ablation_eq}.",
+   "sq": "& EvoDiverse (MH swap)     & $0.308$ & $0.416$ & $0.280$ \\\\",
+   "ev": [],
+   "paper": "Towards Diverse Scientific Hypothesis Search with Large Language Models",
+   "arxiv": "2606.10587",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We study the sensitivity of EvoDiverse~to the main PT hyperparameters on a subset of 10 Physics problems from \\textsc{LLM-SRBench} using the DeepSeek-V3.2 backbone.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "MH swap ablation on equation discovery. Results averaged over all datasets per domain and on the DeepSeek-V3.2 backbone.",
+    "row_group": "Physics",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Domain",
+      "header": "Domain",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "EvoDiverse (MH swap)"
+     },
+     {
+      "index": 2,
+      "group": "Diversity",
+      "header": "Diversity",
+      "direction": "higher_is_better",
+      "value": "0.308"
+     },
+     {
+      "index": 3,
+      "group": "Best Acc_0.1",
+      "header": "Best Acc_0.1",
+      "direction": "higher_is_better",
+      "value": "0.416"
+     },
+     {
+      "index": 4,
+      "group": "Top-10 Acc_0.1",
+      "header": "Top-10 Acc_0.1",
+      "direction": "higher_is_better",
+      "value": "0.280"
+     }
+    ]
+   },
+   "col": "Best Acc_0.1",
+   "col_dir": "higher_is_better",
+   "group": "Physics",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "Diversity",
+     "value": "0.308",
+     "group": "Diversity",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "Best Acc_0.1",
+     "value": "0.416",
+     "group": "Best Acc_0.1",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Top-10 Acc_0.1",
+     "value": "0.280",
+     "group": "Top-10 Acc_0.1",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Diversity",
+     "value": "0.308",
+     "group": "Diversity"
+    }
+   ],
+   "align_why": "No column reports LLM-SRBench’s SA metric; the only non-metric column is the paper-defined Diversity score, while Best Acc_0.1 and Top-10 Acc_0.1 are different accuracy measures.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Diversity",
+     "score": "0.308"
+    },
+    {
+     "metric": "Best Acc_0.1",
+     "score": "0.416"
+    },
+    {
+     "metric": "Top-10 Acc_0.1",
+     "score": "0.280"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "DeepSeek-V3.2",
+     "backbone_quote": "Results on the Physics and Materials domains of \\textsc{LLM-SRBench} using the DeepSeek-V3.2 backbone are shown in \\Cref{tab:mh_ablation_eq}.",
+     "method_type": "single_agent",
+     "method_type_reason": "EvoDiverse is a single solver pipeline for scientific hypothesis search: one LLM-based evolutionary search system with two pools and swap logic, not a multi-agent conversational system. It is the method being evaluated on the benchmark, not merely the environment.",
+     "score_settings": [
+      {
+       "setting": "Physics domain",
+       "score": "Best $\\text{Acc}_{0.1}$ = 0.416",
+       "quote": "& EvoDiverse (MH swap)     & $0.308$ & $0.416$ & $0.280$ \\\\",
+       "verified": false
+      },
+      {
+       "setting": "Materials domain",
+       "score": "Best $\\text{Acc}_{0.1}$ = 0.706",
+       "quote": "& EvoDiverse (MH swap)     & $0.229$ & $0.706$ & $0.700$ \\\\",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_evidence": [
+      {
+       "quote": "The resulting equation is then evaluated by executing the program and measuring prediction error via negative mean squared error (MSE).",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "Results on the Physics and Materials domains of \\textsc{LLM-SRBench} using the DeepSeek-V3.2 backbone are shown in \\Cref{tab:mh_ablation_eq}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "Results averaged over all datasets per domain",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "Domain & Method & Diversity $\\uparrow$ & Best $\\text{Acc}_{0.1}$ $\\uparrow$ & Top-10 $\\text{Acc}_{0.1}$ $\\uparrow$ \\\\",
+     "evaluated_full_set": true,
+     "full_set_quote": "Results averaged over all datasets per domain",
+     "trained_on_benchmark": false,
+     "sampling": "not_stated",
+     "sampling_quote": null,
+     "repro_evidence": "The excerpt provides substantial implementation details (temperatures, budget, swap schedule, acceptance rule, backbones, and baseline configurations), but it does not indicate public runnable code or a fully complete end-to-end harness for reproducing the benchmark results from the excerpt alone.",
+     "evaluated_target": "variant",
+     "parent_score": "0.333",
+     "confidence": 0.91
+    },
+    "n_changed": 16
+   },
+   "backbone": "DeepSeek-V3.2 and gpt-5",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.10587",
+   "sysk": "evodiverse"
+  },
+  {
+   "m": "BenchEvolver",
+   "s": "97.7%",
+   "n": 97.7,
+   "sd": "97.7%",
+   "conv": false,
+   "mk": "validity",
+   "mkname": null,
+   "metric": "Validity",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Validity",
+    "why": "this row reports Validity; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) thu-wyz/BenchEvolver",
+   "url": "thu-wyz/BenchEvolver",
+   "cov": "full",
+   "pushed": "2026-06-02T14:12:57Z",
+   "archived": false,
+   "stars": 12,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the LiveCodeBench table row for BenchEvolver with target tier Lightweight and evolver GPT-5.4-mini; the 97.7% value is the Validity (Avg.) score for that exact row.",
+   "bq": "We apply our framework to LiveCodeBench (LCB)~\\citep{jain2024livecodebench}, a competitive-programming benchmark, and SciCode~\\citep{tian2024scicode}, a research-oriented scientific coding benchmark.",
+   "sq": "BenchEvolver & Lightweight & GPT-5.4-mini\n& 17/22 (77.3\\%) & 16/23 (69.6\\%) & 12/20 (60.0\\%)\n& 97.7\\% \\\\",
+   "ev": [],
+   "paper": "BenchEvolver: Frontier Task Synthesis via Solution-Centric Evolution",
+   "arxiv": "2606.01286",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "LiveCodeBench-v6 evolution yield and validity by seed difficulty. Easy, Medium, and Hard report the fraction of completed seeds for which at least one accepted evolved problem is generated. Validity is the mean post-hoc validity rate of accepted evolved problems judged by Claude Code Opus 4.7. Prob",
+    "row_group": null,
+    "row_label": "BenchEvolver",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "(lr)4-6",
+      "direction": null,
+      "value": "BenchEvolver"
+     },
+     {
+      "index": 1,
+      "group": "Target Tier",
+      "header": "Target Tier",
+      "direction": null,
+      "value": "Lightweight"
+     },
+     {
+      "index": 2,
+      "group": "Evolver Model",
+      "header": "Evolver Model",
+      "direction": null,
+      "value": "GPT-5.4-mini"
+     },
+     {
+      "index": 3,
+      "group": "Evolved Seed Fraction",
+      "header": "Easy",
+      "direction": null,
+      "value": "17/22 (77.3\\%)"
+     },
+     {
+      "index": 4,
+      "group": "Evolved Seed Fraction",
+      "header": "Medium",
+      "direction": null,
+      "value": "16/23 (69.6\\%)"
+     },
+     {
+      "index": 5,
+      "group": "Evolved Seed Fraction",
+      "header": "Hard",
+      "direction": null,
+      "value": "12/20 (60.0\\%)"
+     },
+     {
+      "index": 6,
+      "group": "Validity",
+      "header": "Avg.",
+      "direction": null,
+      "value": "97.7\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "(lr)4-6",
+     "score": "16"
+    },
+    {
+     "metric": "Target Tier",
+     "score": "23"
+    },
+    {
+     "metric": "Evolver Model",
+     "score": "69.6"
+    },
+    {
+     "metric": "Easy",
+     "score": "12"
+    },
+    {
+     "metric": "Medium",
+     "score": "20"
+    },
+    {
+     "metric": "Hard",
+     "score": "60.0"
+    },
+    {
+     "metric": "Avg.",
+     "score": "97.7"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "gpt-oss-20b",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.01286",
+   "sysk": "benchevolver"
+  },
+  {
+   "m": "DrSR",
+   "s": "93.24%",
+   "n": 93.24,
+   "sd": "93.2",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": null,
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) scientific-intelligent-modelling/drsr",
+   "url": "scientific-intelligent-modelling/drsr",
+   "cov": "full",
+   "pushed": "2026-05-04T08:17:46Z",
+   "archived": false,
+   "stars": 7,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The surrounding table explicitly reports DrSR on the Oscillator1 noise evaluation, with accuracy (Acc_0.01) values including 93.24% for sigma=0.001 ID. The claimed row matches the evidence quote exactly.",
+   "bq": "We evaluate DrSR on six representative SR datasets spanning physics, biology, chemistry, and materials science. Four datasets are taken from LLM-SR~\\cite{shojaee2024llm}, and two from the LLM-SRBench suite~\\cite{shojaee2025llm}, including LSR-Transform and LSR-Synth.",
+   "sq": "\\textbf{DrSR}   & \\(6.46e-6\\) & \\(93.24\\%\\) & \\(0.0006\\) & \\(31.98\\%\\) & \\(2.03e-6\\) & \\(95.39\\%\\) & \\(0.0011\\) & \\(14.46\\%\\) \\\\",
+   "ev": [],
+   "paper": "DrSR: LLM based Scientific Equation Discovery with Dual Reasoning from Data and ",
+   "arxiv": "2506.04282",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "Due to computational constraints, we select two representative subsets---\\texttt{I.37.4\\_0\\_1} and \\texttt{III.4.33\\_3\\_0}---for experimentation.",
+   "fsq_bad": null,
+   "cpq": "For \\textit{Data-aware Insight} (\\(\\pi_{\\text{data}}\\)), 100 input-output pairs are sampled to estimate data structure (e.g., monotonicity, correlation), refreshed after every performance improvement.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Comparison of DrSR and LLM-SR on Oscillator1 under different Gaussian noise levels ( = \\0.001, 0.002\\), evaluated with NMSE and accuracy under ID and OOD settings. All results use LLaMA3.1 as backbone.",
+    "row_group": null,
+    "row_label": "DrSR",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "3*Model",
+      "header": "(lr)2-3 (lr)4-5 (lr)6-7 (lr)8-9",
+      "direction": null,
+      "value": "DrSR"
+     },
+     {
+      "index": 1,
+      "group": "\\( = 0.001\\)",
+      "header": "NMSE\\(\\)",
+      "direction": "lower_is_better",
+      "value": "\\(6.46e-6\\)"
+     },
+     {
+      "index": 2,
+      "group": "\\( = 0.001\\)",
+      "header": "Acc\\(_0.01\\)\\(\\)",
+      "direction": "higher_is_better",
+      "value": "\\(93.24\\%\\)"
+     },
+     {
+      "index": 3,
+      "group": "\\( = 0.001\\)",
+      "header": "NMSE\\(\\)",
+      "direction": "lower_is_better",
+      "value": "\\(0.0006\\)"
+     },
+     {
+      "index": 4,
+      "group": "\\( = 0.001\\)",
+      "header": "Acc\\(_0.01\\)\\(\\)",
+      "direction": "higher_is_better",
+      "value": "\\(31.98\\%\\)"
+     },
+     {
+      "index": 5,
+      "group": "\\( = 0.002\\)",
+      "header": "NMSE\\(\\)",
+      "direction": "lower_is_better",
+      "value": "\\(2.03e-6\\)"
+     },
+     {
+      "index": 6,
+      "group": "\\( = 0.002\\)",
+      "header": "Acc\\(_0.01\\)\\(\\)",
+      "direction": "higher_is_better",
+      "value": "\\(95.39\\%\\)"
+     },
+     {
+      "index": 7,
+      "group": "\\( = 0.002\\)",
+      "header": "NMSE\\(\\)",
+      "direction": "lower_is_better",
+      "value": "\\(0.0011\\)"
+     },
+     {
+      "index": 8,
+      "group": "\\( = 0.002\\)",
+      "header": "Acc\\(_0.01\\)\\(\\)",
+      "direction": "higher_is_better",
+      "value": "\\(14.46\\%\\)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "LLaMA-3.1-8B-Instruct and Mixtral-8x7B-Instruct-v0.1",
+   "year": 2025,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.04282",
+   "sysk": "drsr"
+  },
+  {
+   "m": "GAEvolve",
+   "s": "-6.87 (Mean)",
+   "n": -6.87,
+   "sd": "-6.87 (Mean)",
+   "conv": false,
+   "mk": "log10 nmse",
+   "mkname": null,
+   "metric": "log10 NMSE",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "log10 NMSE",
+    "why": "this row reports log10 NMSE; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "QwenLM/Qwen3",
+   "cov": "unrelated",
+   "pushed": "2026-01-09T03:05:47Z",
+   "archived": false,
+   "stars": 27420,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted row explicitly labels “GAE (ours)” with mean/best log10 NMSE values in the Nonlinear Oscillators table. The claimed method “GAEvolve” is a slight name distortion, but it clearly refers to the GAE method shown here. The benchmark and metric match the surrounding context and caption.",
+   "bq": "We use the \\texttt{phys\\_osc} (nonlinear harmonic oscillator) domain of the LSR-Synth subset of LLM-SRBench~\\cite{shojaee2025llm}, predicting the acceleration",
+   "sq": "\\textbf{GAE (ours)}       & \n\\makecell{$-6.87$ (Mean) \\\\ $-7.24$ (Best)}  &\n\\makecell{$-7.10$ (Mean) \\\\ $-7.45$ (Best)} \\\\",
+   "ev": [],
+   "paper": "GAE: Graph-Augmented Evolution for Scientific Discovery via Reinforcement Optimi",
+   "arxiv": "2607.10127",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Each task supplies three disjoint sets: a training\nset, an in-distribution (ID) test set, and an out-of-distribution (OOD) test set\nsampled from a different input time region.",
+   "fsq_bad": null,
+   "cpq": "For every candidate equation, the numeric\nconstants are optimized by BFGS to minimize the mean squared error (MSE) on the training set. The candidate is then scored by $-\\log_{10}(\\mathrm{NMSE})$\non the held-out ID test set, which serves as the evolutionary fitness.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Comparison among PACEvolve, OpenEvolve (both 1 run) and our method GAE (3 runs; mean and best reported) on the Nonlinear Oscillators task under our evaluation setting (150 iterations), reported as _10 NMSE () on in-distribution (ID) and out-of-distribution (OOD) test sets.",
+    "row_group": null,
+    "row_label": "GAE (ours)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "GAE (ours)"
+     },
+     {
+      "index": 1,
+      "group": "ID NMSE",
+      "header": "ID NMSE",
+      "direction": "lower_is_better",
+      "value": "-6.87 (Mean) -7.24 (Best)"
+     },
+     {
+      "index": 2,
+      "group": "OOD NMSE",
+      "header": "OOD NMSE",
+      "direction": "lower_is_better",
+      "value": "-7.10 (Mean) -7.45 (Best)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "GAE consistently outperforms vanilla OpenEvolve and prior evolution-based variants, achieving the lowest NMSE on oscillator recovery.",
+    "claims_to_beat": "vanilla OpenEvolve and prior evolution-based variants",
+    "on_what": "lowest NMSE on oscillator recovery",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.10127",
+   "sysk": "gaevolve"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 2,
+ "legitimacy": "ok",
+ "independent_adopters": 20,
+ "official": false,
+ "board_failed": null
+}

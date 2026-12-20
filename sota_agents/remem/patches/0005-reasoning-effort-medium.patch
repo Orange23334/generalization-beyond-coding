@@ -1,0 +1,55 @@
+Patch against REMem, https://github.com/intuit-ai-research/REMem, commit
+d87840be922c9815a3c97ec24d9c25e4af5c295a (upstream license: Apache-2.0). The context and removed
+lines are upstream code; the added lines are modifications made for the paper's comparison.
+
+diff --git a/src/remem/llm/openai_gpt.py b/src/remem/llm/openai_gpt.py
+index 1322dc6..42e3776 100644
+--- a/src/remem/llm/openai_gpt.py
++++ b/src/remem/llm/openai_gpt.py
+@@ -37,6 +37,12 @@ def cache_response(func):
+         seed = kwargs.get("seed", gen_params.get("seed"))
+         temperature = kwargs.get("temperature", gen_params.get("temperature"))
+         response_format = kwargs.get("response_format", gen_params.get("response_format"))
++        # The reasoning effort is part of the cache identity. A prompt
++        # answered at one reasoning effort is not the same measurement as the same prompt at
++        # another, and this cache is keyed by PROMPT with no force flag (a run starts from an
++        # empty outputs tree); without this line a cache filled with no effort sent
++        # would replay under a run that claims the setting.
++        reasoning_effort = kwargs.get("reasoning_effort", gen_params.get("reasoning_effort"))
+ 
+         # build key data, convert to JSON string and hash to generate key_hash
+         key_data = {
+@@ -45,6 +51,7 @@ def cache_response(func):
+             "seed": seed,
+             "temperature": temperature,
+             "response_format": response_format,
++            "reasoning_effort": reasoning_effort,
+         }
+         key_str = json.dumps(key_data, sort_keys=True, default=str)
+         key_hash = hashlib.sha256(key_str.encode("utf-8")).hexdigest()
+@@ -202,6 +209,25 @@ class CacheOpenAI(BaseLLM):
+                 "n": kwargs.get("num_gen_choices", 1),
+                 "seed": kwargs.get("seed", 0),
+                 "temperature": kwargs.get("temperature", 0.0),
++                # SEND the reasoning effort, default medium (a change for the comparison, not
++                # upstream). Upstream at d87840be sends no effort field at all, so
++                # every call runs at whatever the endpoint defaults to with nothing in the artifacts
++                # recording it. Medium is the setting of every agent in the comparison,
++                # the coding agent included.
++                #
++                # This is the ONE place both roles are configured: examples/tot_semantic.py builds
++                # the extraction client (REMEM_EXTRACT_MODEL) and the QA client (--llm_name)
++                # from this class, and every online call -- temporal_extraction_openai.py:40,
++                # agent/answer_generator.py:447, agent/tools/tool_selector.py:255 -- goes through
++                # infer(), which sends generate_params to chat.completions.create() less the
++                # REMEM_DROP_PARAMS list. No caller passes its own reasoning_effort, so this is
++                # the setting, not an override.
++                #
++                # Fail-closed: UNSET and explicitly EMPTY both mean "medium", which is sent unless
++                # REMEM_DROP_PARAMS names it. REMEM_REASONING_EFFORT=low|high changes it deliberately.
++                # It goes out as the top-level `reasoning_effort` field on /chat/completions, which
++                # a usage meter can record, so the setting is provable from the run's artifacts.
++                "reasoning_effort": os.environ.get("REMEM_REASONING_EFFORT", "medium").strip() or "medium",
+             },
+         }
+         self.llm_config = LLMConfig.from_dict(config_dict=config_dict)

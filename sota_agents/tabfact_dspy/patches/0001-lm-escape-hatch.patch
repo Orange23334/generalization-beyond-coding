@@ -1,0 +1,45 @@
+Patch against tabfact-prompt-optimization, https://github.com/xiaodu0123/tabfact-prompt-optimization, commit
+df4beb245b57846b85d451ef00d63872d352bf5c. tabfact-prompt-optimization is licensed under the MIT License, Copyright (c) 2026
+Xiaotang Du (licenses/MIT-tabfact-prompt-optimization.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/scripts/utils.py b/scripts/utils.py
+index 38357ae..342393c 100644
+--- a/scripts/utils.py
++++ b/scripts/utils.py
+@@ -1,5 +1,6 @@
+ from __future__ import annotations
+ 
++import os
+ import json
+ from datetime import datetime
+ from pathlib import Path
+@@ -121,6 +122,27 @@ def setup_tracking(tracking_type, experiment_name, config):
+ def create_lm(model_name: str, port: int, config: dict[str, Any]) -> dspy.LM:
+     openai_api_key = config["api_keys"]["openai_api_key"]
+ 
++    # An escape hatch for an arbitrary OpenAI-compatible endpoint. Added for the
++    # comparison with a coding agent, not upstream: every branch below hard-codes a model name,
++    # and the OpenAI ones hard-code api.openai.com through litellm's `openai/` prefix, so there is
++    # no way to name the backbone this study runs on. The branch is taken only when
++    # TABFACT_LM_BASE_URL is set.
++    #
++    # `temperature=1.0` is passed explicitly because DSPy's own default is 0.0 and gpt-5.6-sol
++    # serves only its default; `max_tokens` likewise has to clear DSPy's floor for reasoning
++    # models. Both are properties of the backbone, not choices.
++    _base = os.environ.get("TABFACT_LM_BASE_URL")
++    if _base:
++        return dspy.LM(
++            model=f"openai/{os.environ.get('TABFACT_LM_MODEL', model_name)}",
++            api_base=_base,
++            api_key=os.environ.get("TABFACT_LM_API_KEY", openai_api_key),
++            model_type="chat",
++            temperature=1.0,
++            max_tokens=int(os.environ.get("TABFACT_LM_MAX_TOKENS", "16000")),
++            cache=True,
++        )
++
+     if model_name == "gpt-4o":
+         return dspy.LM("openai/gpt-4o", api_key=openai_api_key, cache=True)
+ 

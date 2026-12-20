@@ -1,0 +1,30 @@
+{
+ "benchmark": "gisa",
+ "name": "GISA",
+ "n": 50,
+ "population": 100,
+ "sample": "50% of gisa_100, the 100-question evaluation subset of SearchOS: 15 questions from a 25% draw of GISA stratified by question type x answer type, and 35 drawn by answer type",
+ "how": "the instances of a 25% draw of GISA that fall in the subset, plus a draw from the rest of the subset",
+ "draws": [
+  {
+   "n": 15,
+   "seed": 20260917,
+   "strata": "question type x answer type",
+   "order_seed": 20260918,
+   "allocation": "the 15 questions of gisa_100 among the first 35, in run order, of a 25% draw of the 373 GISA questions (93 questions, proportional to the stratum sizes, largest remainder; run order = random.Random(20260918).shuffle of the drawn ids)"
+  },
+  {
+   "n": 35,
+   "seed": 20260924,
+   "strata": "answer type (table, item, list, set)",
+   "allocation": "quota per answer type for half of gisa_100 (table 30, item 3, list 7, set 10), less the 15 questions above",
+   "generator": "random.Random(20260924): per answer type, shuffle of the sorted remaining questions of gisa_100, take the quota"
+  }
+ ],
+ "instance_index": [8, 32, 45, 62, 76, 89, 95, 150, 163, 181, 219, 259, 304, 305, 361, 214, 9, 264, 282, 100, 319, 48, 123, 291, 101, 244, 79, 325, 132, 315, 236, 40, 74, 301, 297, 135, 28, 157, 243, 169, 296, 130, 59, 63, 98, 19, 75, 314, 357, 154],
+ "note": "ids are GISA's own question ids; instance_index gives, in the same order, the 0-based instance index of benchmarks/gisa.",
+ "id_space": "GISA's own question id; see instance_index for the adapter's index",
+ "order": "ids are listed in the order the statistics read them",
+ "ids": [9, 33, 46, 63, 77, 90, 99, 158, 171, 189, 230, 275, 325, 327, 389, 224, 10, 280, 299, 105, 343, 49, 130, 309, 106, 256, 80, 349, 140, 339, 247, 41, 75, 321, 316, 143, 29, 165, 255, 177, 315, 138, 60, 64, 103, 20, 76, 338, 384, 162],
+ "emit_options": []
+}

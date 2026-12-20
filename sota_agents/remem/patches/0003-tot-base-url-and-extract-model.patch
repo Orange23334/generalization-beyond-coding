@@ -1,0 +1,45 @@
+Patch against REMem, https://github.com/intuit-ai-research/REMem, commit
+d87840be922c9815a3c97ec24d9c25e4af5c295a (upstream license: Apache-2.0). The context and removed
+lines are upstream code; the added lines are modifications made for the paper's comparison.
+
+diff --git a/examples/tot_semantic.py b/examples/tot_semantic.py
+index 5d04850..a7ccce2 100644
+--- a/examples/tot_semantic.py
++++ b/examples/tot_semantic.py
+@@ -409,12 +409,32 @@ def main():
+     else:  # Online mode
+         from remem.llm import CacheOpenAI
+ 
+-        extract_llm_label = "gpt-4.1-mini-2025-04-14"
+-        extract_llm_client = CacheOpenAI("outputs/tot_semantic/extract_llm_cache", llm_name=extract_llm_label)
+-        config.extract_llm_label = extract_llm_label
++        # Two changes for the comparison, not upstream.
++        #
++        # 1. `llm_base_url` is passed. Upstream passes it in neither call, so both clients get None
++        #    and CacheOpenAI's own `assert self.llm_base_url is not None` fires -- upstream's ToT
++        #    runner cannot be pointed at any endpoint, and `--llm_base_url` is accepted on the
++        #    command line and then dropped.
++        #
++        # 2. The extraction model follows `--llm_name`. Upstream HARD-CODES
++        #    "gpt-4.1-mini-2025-04-14" here, which is the paper's backbone, so the flag changes the
++        #    QA model and silently leaves fact extraction on a different one. Against an endpoint
++        #    that does not serve that name it fails outright; against one that does, it would run a
++        #    two-backbone system while the command line claimed one.
++        #
++        #    THIS IS A DEVIATION FROM THE PUBLISHED CONFIGURATION: upstream's 93.1 had
++        #    GPT-4.1-mini doing extraction, and with this default extraction and QA both run on
++        #    the model named by --llm_name, the backbone of the comparison.
++        #    REMEM_EXTRACT_MODEL sets a separate extraction model.
++        extract_llm_label = os.environ.get("REMEM_EXTRACT_MODEL", args.llm_name)
++        extract_llm_client = CacheOpenAI("outputs/tot_semantic/extract_llm_cache",
++                                         llm_name=extract_llm_label,
++                                         llm_base_url=args.llm_base_url)
++        config.extract_llm_label = extract_llm_label.replace("/", "_")
+ 
+         qa_llm_label = args.llm_name.replace("/", "_")
+-        qa_llm_client = CacheOpenAI("outputs/tot_semantic/qa_llm_cache", llm_name=args.llm_name)
++        qa_llm_client = CacheOpenAI("outputs/tot_semantic/qa_llm_cache", llm_name=args.llm_name,
++                                    llm_base_url=args.llm_base_url)
+         config.qa_llm_label = qa_llm_label
+         llm_label = qa_llm_label  # Define llm_label for online mode
+ 

@@ -1,0 +1,32 @@
+Patch against Earth-Agent, https://github.com/opendatalab/Earth-Agent,
+commit ca1dfaef750654331308a434966d307f1728fd90. Earth-Agent is licensed under the MIT License,
+Copyright (c) 2026 OpenDataLab. The lines below marked + and - are modifications of Earth-Agent
+source files made for the paper "Generalization Beyond Coding": SM3Det calls are served from the shipped expert-model table.
+The unmarked lines are quoted from Earth-Agent for context.
+
+diff --git a/agent/tools/Perception.py b/agent/tools/Perception.py
+index d542cd5..e58fa8b 100644
+--- a/agent/tools/Perception.py
++++ b/agent/tools/Perception.py
+@@ -415,6 +415,21 @@ def get_model_output(model_name: str, input_image_path: str, **args):
+         elif model_name == 'SAM2':
+             result = results[(results['model'] == model_name) & (results['file_path'] == input_image_path)].values[0]
+             result = result[args['bbox']]
++        # detection (SM3Det) -- patch 0003. The pinned commit ships the SM3Det
++        # wrapper, 57 SM3Det rows in this table and a wrapper docstring whose example output is the
++        # table's own row for question235/P0173.png 'plane', but no branch here, so every SM3Det call
++        # returns 'Failed to call model'. Upstream's released gpt5_AP trajectories served SM3Det from
++        # this table (every value is a CSV row; every 'Failed' is a call with no row), with a branch no
++        # pushed commit carries. SM3Det rows are keyed on the prompt as well as the path (19 of the 22
++        # paths carry several prompts), so this filters on model AND file_path AND text_prompt -- not a
++        # path-only `.values[0]` -- and returns the row's `result` cell as the string the trajectories
++        # record (a bbox-list literal). Exact match only, as upstream's run behaved: no row, no value.
++        elif model_name == 'SM3Det':
++            rows = results[(results['model'] == model_name)
++                           & (results['file_path'] == input_image_path)
++                           & (results['text_prompt'] == args.get('text_prompt'))]
++            if len(rows) == 1 and pd.notna(rows['result'].iloc[0]):
++                result = str(rows['result'].iloc[0])
+     except:
+         pass
+     

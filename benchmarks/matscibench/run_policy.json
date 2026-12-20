@@ -1,0 +1,21 @@
+{
+  "web_mode": "open_web",
+  "emit_n": 1025,
+  "k": 1,
+  "benchmark": "MatSciBench (materials science reasoning) -- 1,025 text-only questions; scored by upstream's own rule judge.",
+  "metric": "Overall accuracy on the text-only surface, by upstream's rule judge (bare value, parenthesised tuple for multi-answer, LaTeX for FORMULA).",
+  "sota_score": 82.9,
+  "sota_system": "S1-NexusAgent (CASIA-LM/S1-NexusAgent), Table 3 row 'Ours (Claude-4.5-Sonnet)'.",
+  "eval_n": 1025,
+  "eval_scope": "full_text_only_surface",
+  "post_cutoff": false,
+  "web_mode_source": "The coding agent runs with the open web, as the SOTA agent does: web search is part of S1-NexusAgent's method. The field drives the network sentence of the prompt, the network mode of the emitted task (public) and the coding agent's built-in web search (live). The benchmark's own setting has no web access, and its problems are self-contained textbook problems. Because the reference answers and worked solutions are public (the dataset file on Hugging Face, the benchmark's GitHub repository, textbook solution pages), an open network is also a route to the answer key: the traces of both agents are scanned for such leaks, and an instance whose leak cannot be closed is removed from both agents.",
+  "comparator_repo": {
+    "system": "S1-NexusAgent",
+    "url": "https://github.com/CASIA-LM/S1-NexusAgent",
+    "commit": "be56be5e22b2"
+  },
+  "tool_surface_asymmetry": {
+    "statement": "Both agents can search the web. S1-NexusAgent additionally has its registry of 101 scientific tools and its own tool retriever, which the coding agent does not get."
+  }
+}

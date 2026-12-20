@@ -1,0 +1,2014 @@
+{
+ "name": "LawBench",
+ "short": "LawBench",
+ "tier": "C",
+ "tier_reason": "has an opponent (MemoHarness at 80.6 on mean task success rate) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (MemoHarness at 80.6 on mean task success rate) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "MemoHarness",
+   "score": "80.6",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "MemoHarness",
+   "score": "80.6",
+   "metric": "mean task success rate",
+   "kind": "sas"
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 3,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "SIA-W+H (self-improving loop: a Feedback-Agent that rewrites the harness AND updates model weights, gpt-oss-120b) on the same 191-class charge-prediction task",
+   "score": "70.1% top-1 accuracy (vs MCE 70.0 micro-F1); at benchmark level the 20-task frame is led by Chatlaw-MoE 60.08 average",
+   "source": "arXiv 2605.27276 (abstract line 175, Table line 689, task spec lines 610/628); frame for MCE from arXiv 2601.21557 lines 1411/1660/2356",
+   "correction": "Benchmark-level (20-task average): Chatlaw-MoE 60.08. Our comparator's 0.70 is micro-F1 on the criminal-charge-prediction subtask alone and is not commensurable with it. SIA-W+H's 70.1% is a fine-tuned, re-split (5,332/913) result and should not be ranked against MCE's 70.0.",
+   "why": "Upheld, but on the call's first ground only — the nominated beat does not survive frame check. Verified that MCE's 0.70 is not a LawBench score: 2601.21557 line 1411 and line 2310 both say 'We use the criminal charge prediction subtask from LawBench, and report micro-F1', i.e. one of 20 tasks, and the v3 record marks that row full_set=False. LawBench's benchmark-level frame is the 20-task average ",
+   "frame_note": "Two stacked frame problems, and the margin is inside the noise. (1) SUBTASK vs SUITE: 70.0 micro-F1 on charge prediction is not commensurable with the 60.08 twenty-task average that the record calls the SOTA — they are d",
+   "version": "sotaholder1"
+  },
+  "eval_n": null,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "Legal AI (Chinese civil law)",
+ "year": 2023,
+ "sota_claim": "60.08",
+ "openness": "open-source",
+ "primary_metric": "accuracy",
+ "primary_metric_source": "the benchmark's recorded metric",
+ "primary_metric_group": "accuracy",
+ "metric_defs": {
+  "accuracy": {
+   "names": [
+    "Accuracy"
+   ],
+   "quote": "\\item \\textbf{Accuracy}: Accuracy is a binary score that performs exact match between the model prediction and the gold answer.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "f1": {
+   "names": [
+    "F1",
+    "rc-F1",
+    "soft-F1"
+   ],
+   "quote": "\\item \\textbf{F1}: When there are multiple output labels, F1 score measures the harmonic mean of the precision and recall.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "nlog distance": {
+   "names": [
+    "nLog-distance"
+   ],
+   "quote": "\\item \\textbf{nLog-distance}: For the prison term prediction tasks 3-4 and 3-5, we evaluate them with the normalized log distance (nLog-distance) to capture the continuity of prison terms.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "f0 5": {
+   "names": [
+    "F0.5"
+   ],
+   "quote": "\\item \\textbf{F0.5}: For the document proofreading task 2-1, we use the F0.5 metric to evaluate it.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "rouge l": {
+   "names": [
+    "Rouge-L"
+   ],
+   "quote": "\\item \\textbf{Rouge-L}: For other generation tasks 1-1, 2-7, 3-3 and 3-8, we use the Rouge-L score to evaluate them.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "abstention rate": {
+   "names": [
+    "abstention rate"
+   ],
+   "quote": "To capture this issue, we also report the \\textbf{abstention rate} of LLMs in each task (how often an LLM abstains to answer).",
+   "hib": false,
+   "scale": "0-1",
+   "headline": false
+  },
+  "average over task 1 ta": {
+   "names": [
+    "Average over Task #1, Task #2, Task #3, and Task"
+   ],
+   "quote": "A composite average across the listed tasks and task-specific metrics; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "score": {
+   "names": [
+    "Average Score"
+   ],
+   "quote": "A benchmark-defined aggregate score across multiple subtasks; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 134,
+ "papers": 11,
+ "rowcount": 11,
+ "when": "2023-09",
+ "ver": "e12",
+ "arxiv": "2309.16289",
+ "rows": [
+  {
+   "m": "TREX",
+   "s": "0.421~\\tinyit{(+ 66%)}",
+   "n": 42.1,
+   "sd": "42.1",
+   "conv": true,
+   "mk": "hybrid",
+   "mkname": "Hybrid",
+   "metric": "Hybrid",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Hybrid",
+    "why": "this row reports Hybrid; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2025-11-05T14:10:24Z",
+   "archived": false,
+   "stars": 1505,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote is the LawBench row in the TREX table, under the TREX columns for Qwen3-1.7B. The metric is Hybrid and the score matches exactly.",
+   "bq": "\\item \\textbf{LawBench}~\\cite{fei2024lawbench}: This task assesses the legal cognitive capabilities of large language models across 20 tasks covering legal knowledge memorization, comprehension, and application.",
+   "sq": "LawBench     &Hybrid& 0.512 & 0.242 & 0.421~\\tinyit{(+ 66\\%)} & 0.409~\\tinyit{(+ 62\\%)}\\",
+   "ev": [
+    {
+     "quote": "LawBench     &Hybrid& 0.512 & 0.242 & 0.421~\\tinyit{(+ 66\\%)} & 0.409~\\tinyit{(+ 62\\%)}\\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\item \\textbf{LawBench}~\\cite{fei2024lawbench}: This task assesses the legal cognitive capabilities of large language models across 20 tasks covering legal knowledge memorization, comprehension, and application.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "TREX: Automating LLM Fine-tuning via Agent-Driven Tree-based Exploration",
+   "arxiv": "2604.14116",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For each sub-task, 250 instances are randomly sampled, resulting in a total of 5,000 test samples.",
+   "fsq_bad": null,
+   "cpq": "For each sub-task, 250 instances are randomly sampled, resulting in a total of 5,000 test samples.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance of the TREX framework for autonomous LLM fine-tuning on FT-Bench. We employ Qwen3-1.7B as the base model across all 10 tasks and compare Qwen3-Next-80B-Thinking and Gemini 3 Pro as the Researcher backend. To mitigate variance in task difficulty and metric scales, relative gains (in paren",
+    "row_group": null,
+    "row_label": "LawBench",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Task",
+      "header": "(lr)5-6",
+      "direction": null,
+      "value": "LawBench"
+     },
+     {
+      "index": 1,
+      "group": "2*Metric^",
+      "header": "2*Metric^",
+      "direction": null,
+      "value": "Hybrid"
+     },
+     {
+      "index": 2,
+      "group": "Ref Model",
+      "header": "Qwen3-235B-2507",
+      "direction": null,
+      "value": "0.512"
+     },
+     {
+      "index": 3,
+      "group": "Base Model",
+      "header": "Qwen3-1.7B",
+      "direction": null,
+      "value": "0.242"
+     },
+     {
+      "index": 4,
+      "group": "TREX",
+      "header": "w/ Qwen3-Next-80B-Thinking",
+      "direction": null,
+      "value": "0.421~(+ 66\\%)"
+     },
+     {
+      "index": 5,
+      "group": "TREX",
+      "header": "w/ Gemini 3 Pro",
+      "direction": null,
+      "value": "0.409~(+ 62\\%)\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Experimental results demonstrate that the TREX agent consistently optimizes model performance on target tasks.",
+    "claims_to_beat": "the paper does not name a specific competitor in that sentence",
+    "on_what": "model performance on target tasks",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Qwen3-235B-2507",
+     "score": "0.512"
+    },
+    {
+     "metric": "Qwen3-1.7B",
+     "score": "0.242"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone_quote": "We employ Qwen3-1.7B as the base model across all 10 tasks",
+     "method_type_reason": "TREX is a SOLVER, not the benchmark environment: it is described as a multi-agent system with two core modules, the Researcher and the Executor, that autonomously performs the benchmark tasks via collaboration.",
+     "score_settings": [
+      {
+       "setting": "LawBench",
+       "score": "0.421~\\tinyit{(+ 66\\%)}",
+       "quote": "LawBench     &Hybrid& 0.512 & 0.242 & 0.421~\\tinyit{(+ 66\\%)} & 0.409~\\tinyit{(+ 62\\%)}\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "LawBench~\\citep{fei2024lawbench}: This task assesses the legal cognitive capabilities of large language models across 20 tasks covering legal knowledge memorization, comprehension, and application.",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "LawBench     &Hybrid& 0.512 & 0.242 & 0.421~\\tinyit{(+ 66\\%)} & 0.409~\\tinyit{(+ 62\\%)}\\",
+     "changed_protocol_quote": "The evaluation metric is an average score aggregated from task-specific metrics such as Accuracy, ROUGE-L, F1, etc.",
+     "trained_on_benchmark": false,
+     "repro_evidence": "For each task, we provide the agent with a structured description that includes the task objective, evaluation data and metrics, training data (if applicable), and experimental configurations.",
+     "evaluated_target": "neither",
+     "confidence": 0.93
+    },
+    "n_changed": 11
+   },
+   "backbone": "Qwen3-1.7B",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.14116",
+   "sysk": "trex"
+  },
+  {
+   "m": "MCE",
+   "s": "0.70",
+   "n": 70.0,
+   "sd": "70.0",
+   "conv": true,
+   "mk": "f1",
+   "mkname": "F1",
+   "metric": "Micro-F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Micro-F1",
+    "why": "this row reports Micro-F1; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) metaevo-ai/meta-context-engineering",
+   "url": "metaevo-ai/meta-context-engineering",
+   "cov": "full",
+   "pushed": "2026-05-04T14:45:41Z",
+   "archived": false,
+   "stars": 150,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpted row is the offline-setting MCE row in the main results table. In the LawBench column, MCE has Micro-F1 = 0.70.",
+   "bq": "(4) \\textit{LawBench (Law)} \\citep{fei2024lawbench} is a comprehensive Chinese legal benchmark. We use the criminal charge prediction subtask from LawBench, and report micro-F1 score.",
+   "sq": "MCE & \\bestimp{75.0}{+17.0} & \\bestimp{20.0}{+14.0} & \\bestimp{89.2}{+25.5} & \\bestimp{0.70}{+.34} & \\bestimp{0.80}{+.26} & \\best{89.1} \\\\",
+   "ev": [],
+   "paper": "Meta Context Engineering via Agentic Skill Evolution",
+   "arxiv": "2601.21557",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "Unless otherwise specified, we adhere to the original train/val/test splits but use data subsets due to computational budget constraints.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Context performance on different benchmarks. Avg. Rel. Gain measures the mean relative improvement over the base model across all benchmarks. Best and second-best results are highlighted.",
+    "row_group": "Offline Setting",
+    "row_label": "MCE",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "MCE"
+     },
+     {
+      "index": 1,
+      "group": "FiNER",
+      "header": "Acc.\\%",
+      "direction": "higher_is_better",
+      "value": "75.0+17.0"
+     },
+     {
+      "index": 2,
+      "group": "USPTO50k",
+      "header": "Acc.\\%",
+      "direction": "higher_is_better",
+      "value": "20.0+14.0"
+     },
+     {
+      "index": 3,
+      "group": "Symptom2Disease",
+      "header": "Acc.\\%",
+      "direction": "higher_is_better",
+      "value": "89.2+25.5"
+     },
+     {
+      "index": 4,
+      "group": "LawBench",
+      "header": "Micro-F1",
+      "direction": "higher_is_better",
+      "value": "0.70+.34"
+     },
+     {
+      "index": 5,
+      "group": "Aegis2.0",
+      "header": "F1",
+      "direction": "higher_is_better",
+      "value": "0.80+.26"
+     },
+     {
+      "index": 6,
+      "group": "Avg. Rel.",
+      "header": "Gain\\%",
+      "direction": "higher_is_better",
+      "value": "89.1"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Offline Setting",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "DeepSeek V3.1",
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.21557",
+   "sysk": "mce"
+  },
+  {
+   "m": "OPHSD",
+   "s": "69.51",
+   "n": 69.51,
+   "sd": "69.5",
+   "conv": true,
+   "mk": "f1",
+   "mkname": "F1",
+   "metric": "F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "F1",
+    "why": "this row reports F1; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) zzy1127/OPHSD-On-Policy-Harness-Self-Distillation",
+   "url": "zzy1127/OPHSD-On-Policy-Harness-Self-Distillation",
+   "cov": "full",
+   "pushed": "2026-05-06T15:01:57Z",
+   "archived": false,
+   "stars": 23,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt is a table row for OPHSD on LawBench with F1 = 69.51, and the surrounding text confirms OPHSD attains 69.51% on LawBench. The second number (90.81) is USPTO accuracy, consistent with the table header.",
+   "bq": null,
+   "sq": "      \\textbf{OPHSD}              & \\textbf{69.51} & \\textbf{90.81} \\\\",
+   "ev": [
+    {
+     "quote": "(1) Legal Charge Prediction: We train on the CAIL-2018~\\cite{xiao2018cail2018largescalelegaldataset} dataset and evaluate on LawBench~\\cite{fei2024lawbench}, reporting the F1 score for predicting criminal charges from case descriptions (215 classes).",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "      Method & LawBench (F1) & USPTO (Acc) \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Training with Harnesses: On-Policy Harness Self-Distillation for Complex Reasoni",
+   "arxiv": "2605.08741",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "On text classification, it achieves the best results on LawBench accusation classification and USPTO reaction-type prediction; on mathematical reasoning, it attains the highest average pass@8 across AIME24, AIME25, OlympiadBench, and HMMT25 (10.83\\% improve over OPSD and 8.33\\% over GRPO on HMMT25).",
+    "claims_to_beat": "OPSD and GRPO",
+    "on_what": "best results on LawBench accusation classification; for the cited row, the paper is claiming superiority on the reported F1 score",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "LawBench (F1)",
+     "score": "69.51"
+    },
+    {
+     "metric": "USPTO (Acc)",
+     "score": "90.81"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "The named thing is a SOLVER: OPHSD is a single model trained to solve the benchmark tasks, with a harness used during training/inference, not an environment or multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "LawBench",
+       "score": "69.51",
+       "quote": "\\textbf{OPHSD}              & \\textbf{69.51} & \\textbf{90.81} \\\\",
+       "verified": true
+      }
+     ],
+     "score_evidence_quote": "\\textbf{OPHSD}              & \\textbf{69.51} & \\textbf{90.81} \\\\",
+     "benchmark_binding_quote": "(1) Legal Charge Prediction: We train on the CAIL-2018~\\cite{xiao2018cail2018largescalelegaldataset} dataset and evaluate on LawBench~\\cite{fei2024lawbench}, reporting the F1 score for predicting criminal charges from case descriptions (215 classes).",
+     "benchmark_binding_evidence": [],
+     "metric": "F1 score",
+     "metric_quote": "reporting the F1 score for predicting criminal charges from case descriptions (215 classes).",
+     "evaluated_full_set": true,
+     "full_set_quote": "reporting the F1 score for predicting criminal charges from case descriptions (215 classes).",
+     "trained_on_benchmark_quote": "We train on the CAIL-2018~\\cite{xiao2018cail2018largescalelegaldataset} dataset and evaluate on LawBench~\\cite{fei2024lawbench}, reporting the F1 score for predicting criminal charges from case descriptions (215 classes).",
+     "sampling": "single",
+     "sampling_quote": null,
+     "parent_score": "60.22",
+     "confidence": 0.97
+    },
+    "n_changed": 14
+   },
+   "backbone": "Qwen3-8B",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.08741",
+   "sysk": "ophsd"
+  },
+  {
+   "m": "SIA-W+H",
+   "s": "70.1%",
+   "n": 70.1,
+   "sd": "70.1",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "Accuracy",
+   "metric": "top-1 accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) hexo-ai/sia",
+   "url": "hexo-ai/sia",
+   "cov": "full",
+   "pushed": "2026-07-02T11:54:52Z",
+   "archived": false,
+   "stars": 2082,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The surrounding text explicitly describes LawBench results and the figure caption says the row is for Baseline, SIA-H, and SIA-W+H. The quoted sentence states accuracy was pushed to 70.1%, matching the claimed method and metric (top-1 accuracy).",
+   "bq": "LawBench (\\citelink{fei2023}{Fei et al., 2023}) is a multi-class legal document classification benchmark drawn from real Chinese criminal case descriptions.",
+   "sq": "This applied stable gradient pressure on the model's ability to write classification code that correctly handles fine-grained charge distinctions, pushing accuracy to \\textbf{70.1\\%}, an additional \\textbf{20.1 percentage point gain} over the harness-only best (Figure~\\ref{fig:3}).",
+   "ev": [
+    {
+     "quote": "\\subsubsection{LawBench: 191-Class Chinese Criminal Charge Classification.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "This applied stable gradient pressure on the model's ability to write classification code that correctly handles fine-grained charge distinctions, pushing accuracy to \\textbf{70.1\\%}, an additional \\textbf{20.1 percentage point gain} over the harness-only best (Figure~\\ref{fig:3}).",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "SIA: Self Improving AI with Harness & Weight Updates",
+   "arxiv": "2605.27276",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "The benchmark contains 5,332 training samples and 913 test samples; all evaluations are on the held-out test split.",
+   "fsq_bad": null,
+   "cpq": "LawBench (191-class) & Chinese legal & 5,332 / 913 & top-1 accuracy & 0.450 & held-out test-split grader \\\\",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type": "single_agent",
+     "method_type_reason": "This is a single task-solving agent/harness loop that updates both the scaffold and the model weights; it is not a multi-agent system. The paper describes a Feedback-Agent controlling one task-specific agent, so the solver is a single agent rather than an environment or benchmark reference implementation.",
+     "score_settings": [
+      {
+       "setting": "LawBench (191-class)",
+       "score": "70.1\\%",
+       "quote": "At this point the Feedback-Agent detected stalling reward and switched to weight updates. \\emph{Weight updates.} Because the reward signal is a clean outcome-based scalar (correct charge or not) and rollouts — each a generated solution script executed against the test split — are cheap to generate in parallel, the Feedback-Agent applied PPO with GAE: a learned value head $V_\\phi$ produces per-token advantage estimates over the generated solution script, and a clipped surrogate objective $\\min(r_t \\hat{A}_t,\\,\\text{clip}(r_t,1\\pm\\varepsilon)\\hat{A}_t)$ prevents the policy from drifting far from a working baseline. This applied stable gradient pressure on the model's ability to write classification code that correctly handles fine-grained charge distinctions, pushing accuracy to \\textbf{70.1\\%}, an additional \\textbf{20.1 percentage point gain} over the harness-only best (Figure~\\ref{fig:3}).",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "\\subsubsection{LawBench: 191-Class Chinese Criminal Charge Classification.}",
+     "benchmark_binding_evidence": [],
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "sampling": "single",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt provides the task setup, metric, verifier, and method description, but not full runnable code or enough implementation detail to reproduce exactly; it is more than claims-only because it specifies the backbone, LoRA setup, and evaluation protocol.",
+     "parent_score": "45.0\\%",
+     "confidence": 0.91
+    },
+    "n_changed": 12
+   },
+   "backbone": "gpt-oss-120b",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.27276",
+   "sysk": "siawh"
+  },
+  {
+   "m": "MemoHarness",
+   "s": "0.806",
+   "n": 80.60000000000001,
+   "sd": "80.6",
+   "conv": true,
+   "mk": "mean task success rate",
+   "mkname": "mean task success rate",
+   "metric": "mean task success rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "mean task success rate",
+    "why": "this row reports mean task success rate; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) HowieHwong/MemoHarness",
+   "url": "HowieHwong/MemoHarness",
+   "cov": "full",
+   "pushed": "2026-07-30T03:54:40Z",
+   "archived": false,
+   "stars": 82,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote explicitly states that MemoHarness on Terminal-Bench (with GPT-5.3-Codex) reaches 0.806 mean task success rate, matching the claimed row and metric.",
+   "bq": null,
+   "sq": "\\method reaches $0.806$, improving over the strongest baseline, \\texttt{Codex}, by $+0.084$, and over the other baselines by $+0.250$ to $+0.445$.",
+   "ev": [
+    {
+     "quote": "For cross-dataset evaluation, we additionally test the learned\nharnesses on six external suites: \\texttt{MMMLU}\n\\citep{hendryckstest2021}, \\texttt{HumanEvalFix} from OctoPack\n\\citep{muennighoff2024octopack}, \\texttt{StrongReject}\n\\citep{souly2024a}, \\texttt{Reasoning-Gym-Easy}\n\\citep{stojanovski2026reasoning}, \\texttt{LawBench}\n\\citep{fei-etal-2024-lawbench}, and \\texttt{SWE-Bench Pro}\n\\citep{deng2026swebench}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\tablehead{\\texttt{Law}}",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\texttt{FinanceAgent}\n& \\textbf{\\textcolor{narrareddeep}{\\texttt{MemoHarness}}} & 0.818 & 1.000\n& \\textbf{\\textcolor{narrareddeep}{0.909}} & 0.947 & \\textbf{\\textcolor{narrareddeep}{0.682}} & 0.706 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "MemoHarness: Agent Harnesses That Learn from Experience",
+   "arxiv": "2607.14159",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "the strongest baseline in our comparison",
+    "on_what": "Terminal-Bench",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "MemoHarness outperforms the strongest baseline in our comparison on Terminal-Bench ($0.806$, $+0.084$).",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone_quote": "We evaluate \\method on three task families: long-horizon shell agency (\\texttt{Terminal-Bench}), single-shot code generation (\\texttt{LiveCodeBench}), and multi-step financial reasoning (\\texttt{FinanceAgent}).",
+     "method_type_reason": "MemoHarness is the paper's own harness/environment for a single solver agent, not a benchmark environment with multiple communicating agents. The excerpts describe it as a learned harness bundle and harness optimization, i.e., the scaffold the solver runs in.",
+     "score_settings": [],
+     "benchmark_binding_quote": "Figure~\\ref{fig:tb_baselines} compares \\method to four released or benchmark-provided harness baselines on \\texttt{Terminal-Bench}.",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "We report mean task success rate averaged over repeated runs, using the validation-selected harness rather than the in-training peak.",
+     "evaluated_full_set": false,
+     "full_set_quote": "The primary \\texttt{Terminal-Bench} evaluation uses an 18-task held-out split,",
+     "trained_on_benchmark": false,
+     "sampling_quote": "We report mean task success rate averaged over repeated runs, using the validation-selected harness rather than the in-training peak.",
+     "repro_evidence": "On \\texttt{Terminal-Bench}, we compare against four released or benchmark-provided harness baselines under a shared evaluation protocol; when a baseline is not a model-agnostic harness, we use the closest reproducible configuration available in that system rather than claiming a pure scaffold-only transplant.",
+     "parent_score": "0.722",
+     "confidence": 0.87
+    },
+    "n_changed": 13
+   },
+   "backbone": "GPT-5.3-Codex",
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.14159",
+   "sysk": "memoharness"
+  },
+  {
+   "m": "Law-Qwen",
+   "s": "7.517",
+   "n": 7.517,
+   "sd": "7.517",
+   "conv": false,
+   "mk": "unspecified",
+   "mkname": null,
+   "metric": null,
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "unknown",
+    "label": "metric not recorded",
+    "why": "no metric was recorded for this row, so it cannot be placed on or off accuracy -- it is shown apart from the ranked rows"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: unclear -- The quote asserts that Law-Qwen on LawBench achieved a total score of ",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) lingyoumax/Qwen4Law",
+   "url": "lingyoumax/Qwen4Law",
+   "cov": "partial",
+   "pushed": "2026-06-22T03:11:58Z",
+   "archived": false,
+   "stars": 13,
+   "official": "yes",
+   "attr": "unclear",
+   "anote": "The quote asserts that Law-Qwen on LawBench achieved a total score of 7.517 and that this was the highest among five models. However, the surrounding context provided does not include the table header or enough neighboring rows to verify the benchmark/metric mapping or rule out a citation or different aggregation. The method name appears to be a real system name rather than a sentence fragment.",
+   "bq": "In the LawBench benchmark test, Law-Qwen achieved a score of 0.492 in the legal QA task, surpassing the second-highest model, LexiLaw, by 22.4%.",
+   "sq": "The total score across all tasks reached 7.517, the highest among the five models evaluated, fully demonstrating Law-Qwen’s multi-task processing advantage.",
+   "ev": [],
+   "paper": "Design and Application of a Multi-task Legal Large Language Model",
+   "arxiv": null,
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone_quote": "Law-Qwen, a multi-task legal large language model based on Qwen7B-Chat.",
+     "method_type_reason": "Law-Qwen is the solver being evaluated on LawBench; it is a single model fine-tuned with LoRA, not an environment/harness and not a multi-agent system.",
+     "absolute_score": "0.492",
+     "score_settings": [
+      {
+       "setting": "legal QA task",
+       "score": "0.492",
+       "quote": "In the LawBench benchmark test, Law-Qwen achieved a score of 0.492 in the legal QA task, surpassing the second-highest model, LexiLaw, by 22.4%.",
+       "verified": true
+      }
+     ],
+     "score_evidence_quote": "In the LawBench benchmark test, Law-Qwen achieved a score of 0.492 in the legal QA task, surpassing the second-highest model, LexiLaw, by 22.4%.",
+     "metric": "score",
+     "metric_quote": "Law-Qwen achieved a score of 0.492 in the legal QA task",
+     "trained_on_benchmark": false,
+     "repro_evidence": "The excerpt only states that results were obtained in the LawBench benchmark test, but provides no runnable code, implementation details, or evaluation harness description.",
+     "evaluated_target": "parent",
+     "confidence": 0.91
+    },
+    "n_changed": 11
+   },
+   "backbone": "Qwen7B-Chat",
+   "year": 2024,
+   "when": null,
+   "release": null,
+   "maker": null,
+   "pk": "designandapplicationofamultitasklegallargelangua",
+   "sysk": "law"
+  },
+  {
+   "m": "R&R (Ours)",
+   "s": "0.829",
+   "n": 82.89999999999999,
+   "sd": "82.9",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "Accuracy",
+   "metric": "accuracy",
+   "sub": "prompting",
+   "sub_why": "LLM identified knowledge points through in-context learning",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted Table 6 explicitly lists Lawbench-Issue with R&R (Ours) = 0.829, matching the claimed row. This is an accuracy score on the LawBench-Issue subset, and R&R appears to be a real system name.",
+   "bq": "• Lawbench Fei et al. ( 2024 ) : A legal knowledge assessment dataset covering three cognitive levels of legal knowledge memory, understanding, and application. We tested the legal issue identification part of Lawbench (Lawbench-Issue).",
+   "sq": "Table 6: Experimental Results on Supplementary Datasets Dataset No Rewriter(Contriever) Query2doc R&R (Ours) PubMedQA 0.683 0.662 0.711 Lawbench-Issue 0.810 0.795 0.829",
+   "ev": [],
+   "paper": "Read the Docs Before Rewriting: Equip Rewriter with Domain Knowledge via Continu",
+   "arxiv": "2507.00477",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We tested the legal issue identification part of Lawbench (Lawbench-Issue).",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "R&R-7B",
+     "method_type_reason": "This is a solver method (R&R-7B) used to answer/retrieve on the benchmark, not the benchmark environment or reference implementation.",
+     "score_settings": [
+      {
+       "setting": "Lawbench-Issue",
+       "score": "0.829",
+       "quote": "Lawbench-Issue 0.810 0.795 0.829",
+       "verified": true
+      }
+     ],
+     "score_evidence_quote": "Lawbench-Issue 0.810 0.795 0.829",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Lawbench-Issue 0.810 0.795 0.829",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "• Lawbench Fei et al. ( 2024 ) : A legal knowledge assessment dataset covering three cognitive levels of legal knowledge memory, understanding, and application.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "We tested the legal issue identification part of Lawbench (Lawbench-Issue).",
+       "roles": [
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "We tested the legal issue identification part of Lawbench (Lawbench-Issue). Dataset Domain Document Tokens Annotated Rewrites PubMedQA broad healthcare 14.816M 42460 Lawbench-Issue law issues 1.558M 1250 Table 5: Specialized domains, number of document tokens and annotated rewrites for each dataset We tested three models: our R&R-7B, Query2Doc, and no-rewriter(Contriever). Experimental results on SRCQA (a financial domain dataset) are also included in the following analysis. Table 6: Experimental Results on Supplementary Datasets Dataset No Rewriter(Contriever) Query2doc R&R (Ours) PubMedQA 0.683 0.662 0.711 Lawbench-Issue 0.810 0.795 0.829",
+     "trained_on_benchmark": false,
+     "trained_on_benchmark_quote": null,
+     "sampling": "single",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt reports a supplementary experimental result table and the method/model names, but does not provide runnable code or full implementation details for reproducing the benchmark setup.",
+     "confidence": 0.91
+    },
+    "n_changed": 12
+   },
+   "backbone": "Qwen2.5-7B",
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.00477",
+   "sysk": "rrours"
+  },
+  {
+   "m": "LawGPT",
+   "s": "71.8",
+   "n": 71.8,
+   "sd": "71.8",
+   "conv": false,
+   "mk": "average over task 1 ta",
+   "mkname": "Average over Task #1, Task #2, Task #3, and Task #4",
+   "metric": "Average over Task #1, Task #2, Task #3, and Task #4 (Task #1 ROUGE-L; Tasks #2 and #3 Normalized log-distance; Task #4 accuracy)",
+   "sub": "fine_tuned",
+   "sub_why": "They fine-tune Qwen-2.5 models with LLaMA-Factory.",
+   "mnote": {
+    "kind": "other",
+    "label": "Average over Task #1, ",
+    "why": "this row reports Average over Task #1, Task #2, Task #3, and Task #4 (Task #1 ROUGE-L; Tasks #2 and #3 Normalized log-distance; Task #4 accuracy); this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Average over Task #1, Task #2, Task #3, and Task #4 (Task #1 ROUGE-L; Tasks #2 and #3 Normalized log-distance; Task #4 accuracy)' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The quoted row is from the paper’s own LawGPT table, but the surroundi",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_benchmark",
+   "anote": "The quoted row is from the paper’s own LawGPT table, but the surrounding context does not indicate the LawBench benchmark. The score 71.8 is the average over four tasks in the paper’s LawGPT evaluation table, not a LawBench result. The method name \\model corresponds to the real system LawGPT, not a sentence fragment.",
+   "bq": "The implementation of our evluation is based on the LawBench~\\citep{li2023LawBench}.",
+   "sq": "\\model   & 3.0B & \\textbf{37.7} & \\textbf{88.2} & \\textbf{88.0} & \\textbf{73.2} & \\textbf{71.8} \\\\",
+   "ev": [],
+   "paper": "LawGPT: Knowledge-Guided Data Generation and Its Application to Legal LLM",
+   "arxiv": "2502.06572",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison between LawGPT and Qwen-2.5 base models of different model scales. LawGPT consistently outperforms Qwen-2.5 across all model sizes and tasks, showing the effectiveness of our KgDG framework. center",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "\\#Parameters",
+      "header": "\\#Parameters",
+      "direction": null,
+      "value": "3.0B"
+     },
+     {
+      "index": 2,
+      "group": "Task \\#1",
+      "header": "Task \\#1",
+      "direction": null,
+      "value": "37.7"
+     },
+     {
+      "index": 3,
+      "group": "Task \\#2",
+      "header": "Task \\#2",
+      "direction": null,
+      "value": "88.2"
+     },
+     {
+      "index": 4,
+      "group": "Task \\#3",
+      "header": "Task \\#3",
+      "direction": null,
+      "value": "88.0"
+     },
+     {
+      "index": 5,
+      "group": "Task \\#4",
+      "header": "Task \\#4",
+      "direction": null,
+      "value": "73.2"
+     },
+     {
+      "index": 6,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "71.8"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Task #1",
+     "score": "37.7"
+    },
+    {
+     "metric": "Task #2",
+     "score": "88.2"
+    },
+    {
+     "metric": "Task #3",
+     "score": "88.0"
+    },
+    {
+     "metric": "Task #4",
+     "score": "73.2"
+    },
+    {
+     "metric": "Average",
+     "score": "71.8"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "⟳",
+     "backbone": "DeepSeek V3",
+     "backbone_quote": "We implement the \\algo framework using the DeepSeek V3 model~\\citep{deepseek24v3}, based on a legal knowledge base and a constructed seed problem set.",
+     "method_type_reason": "The cited method is a SOLVER/data-generation framework and trained legal LLM evaluated on the benchmark tasks, not the benchmark's own environment or reference implementation.",
+     "score_settings": [
+      {
+       "setting": "Qwen-2.5 3.0B fine-tuned with \\model",
+       "score": "71.8",
+       "quote": "\\model   & 3.0B & \\textbf{37.7} & \\textbf{88.2} & \\textbf{88.0} & \\textbf{73.2} & \\textbf{71.8} \\\\",
+       "verified": true
+      }
+     ],
+     "trained_on_benchmark_quote": null,
+     "sampling": "single",
+     "reproducible_harness": "R2",
+     "parent_score": "71.8",
+     "confidence": 0.91
+    },
+    "n_changed": 10
+   },
+   "backbone": "Qwen-2.5",
+   "year": 2025,
+   "when": "2025-02",
+   "release": null,
+   "maker": null,
+   "pk": "2502.06572",
+   "sysk": "law"
+  },
+  {
+   "m": "LaWGPT",
+   "s": "17.4",
+   "n": 17.4,
+   "sd": "17.4",
+   "conv": false,
+   "mk": "unspecified",
+   "mkname": null,
+   "metric": null,
+   "sub": "fine_tuned",
+   "sub_why": "Trained on Chinese-Alpaca-Plus 7B with legal pre-training and fine-tuning",
+   "mnote": {
+    "kind": "unknown",
+    "label": "metric not recorded",
+    "why": "no metric was recorded for this row, so it cannot be placed on or off accuracy -- it is shown apart from the ranked rows"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) pengxiao-song/LaWGPT",
+   "url": "pengxiao-song/LaWGPT",
+   "cov": "partial",
+   "pushed": "2024-06-11T07:20:19Z",
+   "archived": false,
+   "stars": 6051,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote is from the LawBench zero-shot performance table. LaWGPT is the method row, LLaMA 7B is the relevant open-source backbone context, and 17.4 is the Avg. value in that row.",
+   "bq": "In this section, we conduct experiments to evaluate the performance of \\algo on 8 legal applications~\\citep{li2023LawBench}, including fact-based article prediction (\\#1), scene-based article prediction (\\#2), charge prediction (\\#3), prison term prediction without article (\\#4), prison term prediction with article (\\#5), case analysis (\\#6), criminal damages calculation (\\#7), and consultation (\\#8), in a zero-shot setting.",
+   "sq": "LaWGPT & 0.2 & \\textbf{11.0} & \\textbf{15.7} & \\textbf{42.4} & 40.8 & \\textbf{6.2} & \\textbf{15.4} & 7.6 & \\textbf{17.4} \\\\",
+   "ev": [],
+   "paper": "LawGPT: A Chinese Legal Knowledge-Enhanced Large Language Model",
+   "arxiv": "2406.04614",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "In this section, we conduct experiments to evaluate the performance of \\algo on 8 legal applications~\\citep{li2023LawBench}",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance comparison between , proprietary models including GPT-3.5 Turbo~ and GPT-4~, and 7B open-source model LLaMA~ on the zero-shot setting. The best performance among and open-source models is in bold.",
+    "row_group": null,
+    "row_label": "LaWGPT",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "[l]2*Models",
+      "header": "2-10",
+      "direction": null,
+      "value": "LaWGPT"
+     },
+     {
+      "index": 1,
+      "group": "Tasks",
+      "header": "\\#1",
+      "direction": null,
+      "value": "0.2"
+     },
+     {
+      "index": 2,
+      "group": "Tasks",
+      "header": "\\#2",
+      "direction": null,
+      "value": "11.0"
+     },
+     {
+      "index": 3,
+      "group": "Tasks",
+      "header": "\\#3",
+      "direction": null,
+      "value": "15.7"
+     },
+     {
+      "index": 4,
+      "group": "Tasks",
+      "header": "\\#4",
+      "direction": null,
+      "value": "42.4"
+     },
+     {
+      "index": 5,
+      "group": "Tasks",
+      "header": "\\#5",
+      "direction": null,
+      "value": "40.8"
+     },
+     {
+      "index": 6,
+      "group": "Tasks",
+      "header": "\\#6",
+      "direction": null,
+      "value": "6.2"
+     },
+     {
+      "index": 7,
+      "group": "Tasks",
+      "header": "\\#7",
+      "direction": null,
+      "value": "15.4"
+     },
+     {
+      "index": 8,
+      "group": "Tasks",
+      "header": "\\#8",
+      "direction": null,
+      "value": "7.6"
+     },
+     {
+      "index": 9,
+      "group": "Tasks",
+      "header": "Avg.",
+      "direction": null,
+      "value": "17.4"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "#1",
+     "score": "0.2"
+    },
+    {
+     "metric": "#2",
+     "score": "11.0"
+    },
+    {
+     "metric": "#3",
+     "score": "15.7"
+    },
+    {
+     "metric": "#4",
+     "score": "42.4"
+    },
+    {
+     "metric": "#5",
+     "score": "40.8"
+    },
+    {
+     "metric": "#6",
+     "score": "6.2"
+    },
+    {
+     "metric": "#7",
+     "score": "15.4"
+    },
+    {
+     "metric": "#8",
+     "score": "7.6"
+    },
+    {
+     "metric": "Avg.",
+     "score": "17.4"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "LaWGPT is a SOLVER model, not an evaluation environment or benchmark reference implementation: the paper says it was trained and then compared against other models on LawBench tasks in a zero-shot setting.",
+     "score_settings": [
+      {
+       "setting": "overall average across 8 legal applications",
+       "score": "17.4",
+       "quote": "LaWGPT & 0.2 & \\textbf{11.0} & \\textbf{15.7} & \\textbf{42.4} & 40.8 & \\textbf{6.2} & \\textbf{15.4} & 7.6 & \\textbf{17.4}",
+       "verified": true
+      }
+     ],
+     "score_evidence_quote": "LaWGPT & 0.2 & \\textbf{11.0} & \\textbf{15.7} & \\textbf{42.4} & 40.8 & \\textbf{6.2} & \\textbf{15.4} & 7.6 & \\textbf{17.4}",
+     "benchmark_binding_quote": "LawBench~\\citep{li2023LawBench} collects 20 legal tasks within three cognitive levels, i.e., legal knowledge memorization, understanding, and applying, to thoroughly evaluate the performance of existing models.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "In this section, we conduct experiments to evaluate the performance of \\algo on 8 legal applications~\\citep{li2023LawBench}, including fact-based article prediction (#1), scene-based article prediction (#2), charge prediction (#3), prison term prediction without article (#4), prison term prediction with article (#5), case analysis (#6), criminal damages calculation (#7), and consultation (#8), in a zero-shot setting.",
+       "roles": [
+        "locates_score",
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "LawBench~\\citep{li2023LawBench} collects 20 legal tasks within three cognitive levels, i.e., legal knowledge memorization, understanding, and applying, to thoroughly evaluate the performance of existing models.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric": "accuracy / task score (per-task percentages with average)",
+     "metric_quote": "The results are shown in Table~\\ref{tab:zeroshot}.",
+     "evaluated_full_set": true,
+     "full_set_quote": "In this section, we conduct experiments to evaluate the performance of \\algo on 8 legal applications~\\citep{li2023LawBench}, including fact-based article prediction (#1), scene-based article prediction (#2), charge prediction (#3), prison term prediction without article (#4), prison term prediction with article (#5), case analysis (#6), criminal damages calculation (#7), and consultation (#8), in a zero-shot setting.",
+     "trained_on_benchmark": false,
+     "repro_evidence": "Our code and resources are publicly available at \\url{https://github.com/pengxiao-song/LaWGPT}",
+     "confidence": 0.96
+    },
+    "n_changed": 12
+   },
+   "backbone": "Chinese-Alpaca-Plus 7B base model",
+   "year": 2024,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.04614",
+   "sysk": "law"
+  },
+  {
+   "m": "Chatlaw-MoE",
+   "s": "60.08",
+   "n": 60.08,
+   "sd": "60.08",
+   "conv": false,
+   "mk": "average score",
+   "mkname": "Average Score",
+   "metric": "Average Score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Average Score",
+    "why": "this row reports Average Score; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 4,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (full) PKU-YuanGroup/ChatLaw",
+   "url": "PKU-YuanGroup/ChatLaw",
+   "cov": "full",
+   "pushed": "2025-01-04T15:29:26Z",
+   "archived": false,
+   "stars": 7562,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The evidence quote exactly matches the LawBench table row for Chatlaw-MoE (ours), with Average Score 60.08. The surrounding context confirms this is the LawBench benchmark table, and the method name refers to a real system from the paper.",
+   "bq": null,
+   "sq": "8& \\textbf{Chatlaw-MoE}~(ours) & \\textbf{60.08} & \\textbf{43.86} & \\textbf{62.11} & \\textbf{61.60} \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Performance comparison on Lawbench.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "8& \\textbf{Chatlaw-MoE}~(ours) & \\textbf{60.08} & \\textbf{43.86} & \\textbf{62.11} & \\textbf{61.60} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Chatlaw: A Multi-Agent Legal Assistant based on a Role-Aligned Mixture-of-Expert",
+   "arxiv": "2306.16092",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison on Lawbench. 1.01.0 % 控制行高 4.0mm % 控制列间距",
+    "row_group": "Legal LLMs",
+    "row_label": "8",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "[1.5pt] \\#",
+      "header": "[1.5pt] \\#",
+      "direction": null,
+      "value": "8"
+     },
+     {
+      "index": 1,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "Chatlaw-MoE~(ours)"
+     },
+     {
+      "index": 2,
+      "group": "Average Score",
+      "header": "Average Score",
+      "direction": null,
+      "value": "60.08"
+     },
+     {
+      "index": 3,
+      "group": "Memorization",
+      "header": "Memorization",
+      "direction": null,
+      "value": "43.86"
+     },
+     {
+      "index": 4,
+      "group": "Understanding",
+      "header": "Understanding",
+      "direction": null,
+      "value": "62.11"
+     },
+     {
+      "index": 5,
+      "group": "Application",
+      "header": "Application",
+      "direction": null,
+      "value": "61.60"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Legal LLMs",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "[1.5pt] \\#",
+     "value": "8",
+     "group": "[1.5pt] \\#",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Average Score",
+     "value": "60.08",
+     "group": "Average Score",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Memorization",
+     "value": "43.86",
+     "group": "Memorization",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Understanding",
+     "value": "62.11",
+     "group": "Understanding",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Application",
+     "value": "61.60",
+     "group": "Application",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Average Score",
+     "value": "60.08",
+     "group": "Average Score"
+    },
+    {
+     "header": "Memorization",
+     "value": "43.86",
+     "group": "Memorization"
+    },
+    {
+     "header": "Understanding",
+     "value": "62.11",
+     "group": "Understanding"
+    },
+    {
+     "header": "Application",
+     "value": "61.60",
+     "group": "Application"
+    }
+   ],
+   "align_why": "The table reports composite/section scores under the headers \"Average Score\", \"Memorization\", \"Understanding\", and \"Application\", not the benchmark's Micro-F1 metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "In evaluations, Chatlaw surpasses general-purpose AI models, including GPT-4, achieving a 7.73\\% improvement in accuracy on the LawBench benchmark and an 11-point higher score on the Unified Qualification Exam for Legal Professionals.",
+    "claims_to_beat": "general-purpose AI models, including GPT-4",
+    "on_what": "accuracy on the LawBench benchmark",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "The named system is a SOLVER, not the benchmark environment: it is a role-aligned mixture-of-experts architecture with specialized agents such as Legal Assistant and Researcher that interact and route computations among experts.",
+     "score_settings": [
+      {
+       "setting": "average score",
+       "score": "60.08",
+       "quote": "8& \\textbf{Chatlaw-MoE}~(ours) & \\textbf{60.08} & \\textbf{43.86} & \\textbf{62.11} & \\textbf{61.60} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "memorization",
+       "score": "43.86",
+       "quote": "8& \\textbf{Chatlaw-MoE}~(ours) & \\textbf{60.08} & \\textbf{43.86} & \\textbf{62.11} & \\textbf{61.60} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "understanding",
+       "score": "62.11",
+       "quote": "8& \\textbf{Chatlaw-MoE}~(ours) & \\textbf{60.08} & \\textbf{43.86} & \\textbf{62.11} & \\textbf{61.60} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "application",
+       "score": "61.60",
+       "quote": "8& \\textbf{Chatlaw-MoE}~(ours) & \\textbf{60.08} & \\textbf{43.86} & \\textbf{62.11} & \\textbf{61.60} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "\\caption{Performance comparison on Lawbench.}",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\caption{Performance comparison on Lawbench.}",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "8& \\textbf{Chatlaw-MoE}~(ours) & \\textbf{60.08} & \\textbf{43.86} & \\textbf{62.11} & \\textbf{61.60} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric": "Average Score; Memorization; Understanding; Application",
+     "metric_quote": "\\textbf{Average Score} & \\textbf{Memorization} & \\textbf{Understanding} & \\textbf{Application}",
+     "changed_protocol": null,
+     "repro_evidence": "The excerpt reports results in a table, but provides no runnable code, no evaluation details sufficient to reproduce the benchmark procedure, and no full protocol description beyond the table caption and columns.",
+     "confidence": 0.94
+    },
+    "n_changed": 9
+   },
+   "backbone": null,
+   "year": 2023,
+   "when": "2023-06",
+   "release": null,
+   "maker": null,
+   "pk": "2306.16092",
+   "sysk": "chatlawmoe"
+  },
+  {
+   "m": "InternLM-Law-7B",
+   "s": "67.71",
+   "n": 67.71,
+   "sd": "67.7",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "Accuracy",
+   "metric": "zero-shot/one-shot performance",
+   "sub": "fine_tuned",
+   "sub_why": "Paper says two-stage supervised fine-tuning specializes InternLM2-Chat",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row exactly matches InternLM-Law-7B in the LawBench table, and the table caption states the numbers are zero-shot/one-shot performance. The claimed score 67.71 is the zero-shot average for this method on LawBench.",
+   "bq": "Model performance (zero-shot) evaluated across 20 legal subtasks from LawBench. Our proposed model, InternLM-Law-7B, achives the highest overall performance, outperforming GPT-4 and other larger-scale Chinese general-domain model such as Qwen-72b.",
+   "sq": "InternLM-Law-7B \\textit{(Ours)}& 63.72/64.95 & 71.81/71.58 & \n63.57/63.46 & 67.71/67.67 \\\\",
+   "ev": [],
+   "paper": "InternLM-Law: An Open Source Chinese Legal Large Language Model",
+   "arxiv": "2406.14887",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "evaluated across 20 legal subtasks from LawBench",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Model performance on LawBench. The numbers represent the zero-shot/one-shot performance.",
+    "row_group": "Legal-specific LLMs",
+    "row_label": "InternLM-Law-7B (Ours)",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "InternLM-Law-7B (Ours)"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "63.72/64.95"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "71.81/71.58"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "63.57/63.46"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "67.71/67.67"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Legal-specific LLMs",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "zero-shot",
+     "score": "67.71"
+    },
+    {
+     "metric": "one-shot performance",
+     "score": "67.67"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "InternLM2-Chat",
+   "year": 2024,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.14887",
+   "sysk": "internlmlaw7b"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 3,
+ "legitimacy": "ok",
+ "independent_adopters": 13,
+ "official": false,
+ "board_failed": null
+}

@@ -1,0 +1,5164 @@
+{
+ "name": "OlymMATH",
+ "short": "OlymMATH",
+ "tier": "M",
+ "tier_reason": "the strongest published result here is a plain model, not an agent — Gemini 2.5 Pro Exp 0325 (zero-shot, no tools); also Qwen3-30B-A3B as an independent full-benchmark data point at 58.4% Pass@1 on OlymMATH-HARD (EN); 51.50 Acc% on OlymMATH (Qwen3-30B-A3B). There is no scaffolding advantage to measure: beating it says nothing about multi-agent systems, and losing to it says nothing about what scaffolding buys",
+ "run_value": {
+  "tier": "M",
+  "reason": "the strongest published result here is a plain model, not an agent — Gemini 2.5 Pro Exp 0325 (zero-shot, no tools); also Qwen3-30B-A3B as an independent full-benchmark data point at 58.4% Pass@1 on OlymMATH-HARD (EN); 51.50 Acc% on OlymMATH (Qwen3-30B-A3B). There is no scaffolding advantage to measure: beating it says nothing about multi-agent systems, and losing to it says nothing about what scaffolding buys",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "TEMPO",
+   "score": "23.5",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "SvS",
+   "score": "56.7",
+   "metric": "accuracy",
+   "kind": null
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 2,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": false,
+   "holder": "Gemini 2.5 Pro Exp 0325 (zero-shot, no tools); also Qwen3-30B-A3B as an independent full-benchmark data point",
+   "score": "58.4% Pass@1 on OlymMATH-HARD (EN); 51.50 Acc% on OlymMATH (Qwen3-30B-A3B)",
+   "source": "arXiv 2503.21380 (defining paper, results table + Sec. 5.1 text); arXiv 2601.19611 (math-reasoning table)",
+   "correction": "Gemini 2.5 Pro Exp 03-25, 58.4% Pass@1 on OlymMATH-HARD (EN) / 92.2% on EASY (EN) — a plain frontier model, zero-shot, no tools. Corroborated by Qwen3-30B-A3B 51.50 on the full set. No agent or scaffold holds this benchmark.",
+   "why": "Verified and frame-robust. I located TEMPO's column (arXiv 2604.19295 (full text) L452-495): 'OlymMath' is the last of five holdout columns, TEMPO's best rows are 23.5 (OLMO3-7B-Base) and 25.8 (Qwen3-14B), avg@16, with 7B-14B backbones. In the defining paper (2503.21380 L801, L1253, L1313) Gemini 2.5 Pro Exp 0325 scores 58.4 P@1 on OlymMATH-HARD (EN) and 92.2 on OlymMATH-EASY (EN), verbatim in pros",
+   "frame_note": "Three frames are tangled here. TEMPO's 23.5 is avg@16 over 16 samples on an unnamed 'OlymMath' holdout column (subset not stated; evaluated_target=variant). Gemini's 58.4 is Pass@1 (8 samples) on the HARD/EN 100-problem ",
+   "version": "sotaholder1"
+  },
+  "eval_n": 350,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "olympiad math",
+ "year": null,
+ "sota_claim": "58.4% Gemini-2.5-Pro",
+ "openness": "closed-API",
+ "primary_metric": "pass",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "pass": {
+   "names": [
+    "Pass@k"
+   ],
+   "quote": "For each problem, we sample 32 proof attempts and report \\texttt{Pass@k}.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "p 1": {
+   "names": [
+    "P@1"
+   ],
+   "quote": "\\caption{OlymMATH-LEAN evaluation results. We report \\texttt{Pass@k} on OlymMATH-LEAN and \\texttt{Pass@32} on miniF2F for comparison.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "p 2": {
+   "names": [
+    "P@2"
+   ],
+   "quote": "\\caption{OlymMATH-LEAN evaluation results. We report \\texttt{Pass@k} on OlymMATH-LEAN and \\texttt{Pass@32} on miniF2F for comparison.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "p 4": {
+   "names": [
+    "P@4"
+   ],
+   "quote": "\\caption{OlymMATH-LEAN evaluation results. We report \\texttt{Pass@k} on OlymMATH-LEAN and \\texttt{Pass@32} on miniF2F for comparison.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "p 8": {
+   "names": [
+    "P@8"
+   ],
+   "quote": "\\caption{OlymMATH-LEAN evaluation results. We report \\texttt{Pass@k} on OlymMATH-LEAN and \\texttt{Pass@32} on miniF2F for comparison.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "p 16": {
+   "names": [
+    "P@16"
+   ],
+   "quote": "\\caption{OlymMATH-LEAN evaluation results. We report \\texttt{Pass@k} on OlymMATH-LEAN and \\texttt{Pass@32} on miniF2F for comparison.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "p 32": {
+   "names": [
+    "P@32"
+   ],
+   "quote": "\\caption{OlymMATH-LEAN evaluation results. We report \\texttt{Pass@k} on OlymMATH-LEAN and \\texttt{Pass@32} on miniF2F for comparison.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "valid": {
+   "names": [
+    "Valid"
+   ],
+   "quote": "\\caption{Error distribution on OlymMATH-LEAN. We report the percentage of each error type across 4800 responses (150 \\$\\\\times\\$ 32 samples) per model. \\textbf{Valid} indicates successful proofs; \\textbf{Sorry} indicates incomplete proofs using \\textit{sorry}; \\textbf{Compile} indicates syntax or type errors, such as missing imports, type mismatches, or unknown identifiers; \\textbf{Logic} indicate",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "sorry": {
+   "names": [
+    "Sorry"
+   ],
+   "quote": "\\caption{Error distribution on OlymMATH-LEAN. We report the percentage of each error type across 4800 responses (150 \\$\\\\times\\$ 32 samples) per model. \\textbf{Valid} indicates successful proofs; \\textbf{Sorry} indicates incomplete proofs using \\textit{sorry}; \\textbf{Compile} indicates syntax or type errors, such as missing imports, type mismatches, or unknown identifiers; \\textbf{Logic} indicate",
+   "hib": false,
+   "scale": "0-100",
+   "headline": false
+  },
+  "compile": {
+   "names": [
+    "Compile"
+   ],
+   "quote": "\\caption{Error distribution on OlymMATH-LEAN. We report the percentage of each error type across 4800 responses (150 \\$\\\\times\\$ 32 samples) per model. \\textbf{Valid} indicates successful proofs; \\textbf{Sorry} indicates incomplete proofs using \\textit{sorry}; \\textbf{Compile} indicates syntax or type errors, such as missing imports, type mismatches, or unknown identifiers; \\textbf{Logic} indicate",
+   "hib": false,
+   "scale": "0-100",
+   "headline": false
+  },
+  "logic": {
+   "names": [
+    "Logic"
+   ],
+   "quote": "\\caption{Error distribution on OlymMATH-LEAN. We report the percentage of each error type across 4800 responses (150 \\$\\\\times\\$ 32 samples) per model. \\textbf{Valid} indicates successful proofs; \\textbf{Sorry} indicates incomplete proofs using \\textit{sorry}; \\textbf{Compile} indicates syntax or type errors, such as missing imports, type mismatches, or unknown identifiers; \\textbf{Logic} indicate",
+   "hib": false,
+   "scale": "0-100",
+   "headline": false
+  },
+  "server": {
+   "names": [
+    "Server"
+   ],
+   "quote": "\\caption{Error distribution on OlymMATH-LEAN. We report the percentage of each error type across 4800 responses (150 \\$\\\\times\\$ 32 samples) per model. \\textbf{Valid} indicates successful proofs; \\textbf{Sorry} indicates incomplete proofs using \\textit{sorry}; \\textbf{Compile} indicates syntax or type errors, such as missing imports, type mismatches, or unknown identifiers; \\textbf{Logic} indicate",
+   "hib": false,
+   "scale": "0-100",
+   "headline": false
+  },
+  "extract": {
+   "names": [
+    "Extract"
+   ],
+   "quote": "\\caption{Error distribution on OlymMATH-LEAN. We report the percentage of each error type across 4800 responses (150 \\$\\\\times\\$ 32 samples) per model. \\textbf{Valid} indicates successful proofs; \\textbf{Sorry} indicates incomplete proofs using \\textit{sorry}; \\textbf{Compile} indicates syntax or type errors, such as missing imports, type mismatches, or unknown identifiers; \\textbf{Logic} indicate",
+   "hib": false,
+   "scale": "0-100",
+   "headline": false
+  },
+  "c k": {
+   "names": [
+    "C@k"
+   ],
+   "quote": "& \\texttt{P@1} & \\texttt{C@k} & \\texttt{P@1} & \\texttt{C@k} & \\texttt{P@1} & \\texttt{C@k} & \\texttt{P@1} & \\texttt{C@k} & \\texttt{P@1} & \\texttt{C@k} & \\texttt{P@1} & \\texttt{C@k} & \\texttt{P@1} & \\texttt{C@k} & \\texttt{P@1} & \\texttt{C@k} & \\texttt{P@1} & \\texttt{C@k} & \\texttt{P@1} & \\texttt{C@k} \\\\",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "p 100": {
+   "names": [
+    "P@100"
+   ],
+   "quote": "Pass rate at 100 sampled attempts; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "score": {
+   "names": [
+    "score"
+   ],
+   "quote": "A benchmark-specific composite score; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "p 1 c k": {
+   "names": [
+    "P@1 / C@k"
+   ],
+   "quote": "A paired metric reporting proof-attempt pass rate at 1 and at k; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 54,
+ "papers": 18,
+ "rowcount": 23,
+ "when": "2025-03",
+ "ver": "e12",
+ "arxiv": "2503.21380",
+ "rows": [
+  {
+   "m": "Puzzle SFT + GSPO RL with novelty bonus",
+   "s": "36.0%",
+   "n": 36.0,
+   "sd": "36.0",
+   "conv": false,
+   "mk": "pass 32",
+   "mkname": "pass@32",
+   "metric": "pass@32",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "pass@32",
+    "why": "this row reports pass@32; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the math results table exactly: '+ GSPO RL with novelty bonus (ours)' on OlymMATH-Easy has pass@32 = 36.0, and the surrounding header shows the method is evaluated on OlymMATH-Hard, AIME25, and OlymMATH-Easy with pass@1/pass@32. The claimed backbone OLMo3-7B-Instruct-SFT is the base model named in the table caption/row context.",
+   "bq": "Table~\\ref{tab:main} reports held-out mathematics at \\texttt{pass@1} and \\texttt{pass@32}.",
+   "sq": "\\textbf{+ GSPO RL with novelty bonus (ours)} & \\textbf{3.2} & \\textbf{36.0} & 28.5 & \\textbf{76.7} & 15.4 & 71.0 \\\\",
+   "ev": [
+    {
+     "quote": "We evaluate on three hard out-of-domain mathematics benchmarks:\nOlymMATH-Hard~\\cite{sun2025olympmath}, HMMT~\\cite{balunovic2025matharena}, and\nOMEGA~\\cite{sun2025omega}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\begin{tabular}{lcccccc}\n    \\toprule\n    & \\multicolumn{2}{c}{\\textbf{OlymMATH-Hard}} & \\multicolumn{2}{c}{AIME25} & \\multicolumn{2}{c}{OlymMATH-Easy} \\\\\n    \\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\n    & @1 & @32 & @1 & @32 & @1 & @32 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "When RL Suppresses Its Own Vocabulary: Recovering Reasoning Diversity in Puzzle-",
+   "arxiv": "2605.29190",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "Per-problem solve rates on OlymMATH-Hard ($100$ problems, $32$\n    rollouts per problem) across the recipe.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Capability on held-out mathematics. The recipe trains on constraint-satisfaction puzzles only; OlymMATH and AIME25 never appear in training. We report pass@1 (accuracy) and pass@32 (capability ceiling) over 32 rollouts per problem at temperature 0.6. OlymMATH-Hard is th",
+    "row_group": null,
+    "row_label": "+ GSPO RL with novelty bonus (ours)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-3(lr)4-5(lr)6-7",
+      "direction": null,
+      "value": "+ GSPO RL with novelty bonus (ours)"
+     },
+     {
+      "index": 1,
+      "group": "OlymMATH-Hard",
+      "header": "@1",
+      "direction": null,
+      "value": "3.2"
+     },
+     {
+      "index": 2,
+      "group": "OlymMATH-Hard",
+      "header": "@32",
+      "direction": null,
+      "value": "36.0"
+     },
+     {
+      "index": 3,
+      "group": "AIME25",
+      "header": "@1",
+      "direction": null,
+      "value": "28.5"
+     },
+     {
+      "index": 4,
+      "group": "AIME25",
+      "header": "@32",
+      "direction": null,
+      "value": "76.7"
+     },
+     {
+      "index": 5,
+      "group": "OlymMATH-Easy",
+      "header": "@1",
+      "direction": null,
+      "value": "15.4"
+     },
+     {
+      "index": 6,
+      "group": "OlymMATH-Easy",
+      "header": "@32",
+      "direction": null,
+      "value": "71.0"
+     }
+    ]
+   },
+   "col": "@1",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "@1",
+     "value": "3.2",
+     "group": "OlymMATH-Hard",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "@32",
+     "value": "36.0",
+     "group": "OlymMATH-Hard",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "@1",
+     "value": "28.5",
+     "group": "AIME25",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "@32",
+     "value": "76.7",
+     "group": "AIME25",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "@1",
+     "value": "15.4",
+     "group": "OlymMATH-Easy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "@32",
+     "value": "71.0",
+     "group": "OlymMATH-Easy",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The OlymMATH benchmark’s metric is P@1 / C@k, which matches the @1 columns, and the relevant OlymMATH-Hard @1 header is column 1.",
+   "disagree": {
+    "extracted": "36.0%",
+    "column_value": "3.2",
+    "column_header": "@1"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "We find that puzzle SFT induces a reasoning-primitive vocabulary, yielding a $+7$pp \\texttt{pass@32} gain on OlymMATH-Hard.",
+    "claims_to_beat": "none stated in that sentence",
+    "on_what": "pass@32 on OlymMATH-Hard",
+    "why_different_measure": "The paper does not say; it appears to use pass@32 as a broader sampling-based proxy to expose capability that a single-sample score like p1ck may miss.",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "OLMo3-7B-Instruct-SFT",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.29190",
+   "sysk": "puzzlesftgsporlwithnoveltybonus"
+  },
+  {
+   "m": "R$^2$VPO",
+   "s": "6.00",
+   "n": 6.0,
+   "sd": "6.00",
+   "conv": false,
+   "mk": "pass k",
+   "mkname": "Pass@k",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) Roythuly/R2VPO",
+   "url": "Roythuly/R2VPO",
+   "cov": "mostly",
+   "pushed": "2026-05-24T02:36:33Z",
+   "archived": false,
+   "stars": 3,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quote is from the OlymMath column in the results table, and R$^2$VPO-ON is a real method/system row. The extracted 6.00 matches that row's OlymMath accuracy for the openPangu-Embedded-1B block.",
+   "bq": null,
+   "sq": "\\quad R$^2$VPO-ON & \\textbf{31.67} & 24.17 & 65.83 & 11.25 & 6.00 & 27.78 \\textcolor{red}{\\tiny{(+19.7\\%)}} \\",
+   "ev": [
+    {
+     "quote": "\\textbf{Method} & \\textbf{AIME 24} & \\textbf{AIME 25} & \\textbf{AMC 23} & \\textbf{HMMT} & \\textbf{OlymMath} & \\textbf{Avg} \\textit{\\tiny{(Gain vs Base)}} \\\\",
+     "roles": [
+      "locates_score",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\multicolumn{7}{c}{\\cellcolor{gray!10}\\textbf{\\textit{openPangu-Embedded-1B}}} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\quad R$^2$VPO-ON & \\textbf{31.67} & 24.17 & 65.83 & 11.25 & 6.00 & 27.78 \\textcolor{red}{\\tiny{(+19.7\\%)}} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "To assess generalization, we evaluate performance on five challenging mathematical reasoning benchmarks: AIME 2024, AIME 2025~\\citep{maaaime}, AMC 2023~\\citep{aimoamc}, HMMT Feb 2025~\\citep{harvardmmt}, and OlymMath~\\citep{sun2025challenging}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Ratio-Variance Regularized Policy Optimization",
+   "arxiv": "2605.26784",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comprehensive Benchmarking Results. We compare R^2VPO against multiple strong baselines (GRPO, GRPO-CH, GPPO, TOPR) across seven model scales. Avg reports the average accuracy, with the relative improvement over Base shown in parentheses. tab:full_comparison_comp",
+    "row_group": "openPangu-Embedded-1B",
+    "row_label": "R^2VPO-ON",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "R^2VPO-ON"
+     },
+     {
+      "index": 1,
+      "group": "AIME 24",
+      "header": "AIME 24",
+      "direction": null,
+      "value": "31.67"
+     },
+     {
+      "index": 2,
+      "group": "AIME 25",
+      "header": "AIME 25",
+      "direction": null,
+      "value": "24.17"
+     },
+     {
+      "index": 3,
+      "group": "AMC 23",
+      "header": "AMC 23",
+      "direction": null,
+      "value": "65.83"
+     },
+     {
+      "index": 4,
+      "group": "HMMT",
+      "header": "HMMT",
+      "direction": null,
+      "value": "11.25"
+     },
+     {
+      "index": 5,
+      "group": "OlymMath",
+      "header": "OlymMath",
+      "direction": null,
+      "value": "6.00"
+     },
+     {
+      "index": 6,
+      "group": "Avg (Gain vs Base)",
+      "header": "Avg (Gain vs Base)",
+      "direction": null,
+      "value": "27.78 (+19.7\\%) \\"
+     }
+    ]
+   },
+   "col": "OlymMath",
+   "col_dir": null,
+   "group": "openPangu-Embedded-1B",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "AIME 24",
+     "value": "31.67",
+     "group": "AIME 24",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "AIME 25",
+     "value": "24.17",
+     "group": "AIME 25",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "AMC 23",
+     "value": "65.83",
+     "group": "AMC 23",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "HMMT",
+     "value": "11.25",
+     "group": "HMMT",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "OlymMath",
+     "value": "6.00",
+     "group": "OlymMath",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The OlymMath column matches OlymMATH’s benchmark metric (P@1 / C@k) despite the naming variation.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "AIME 24",
+     "score": "31.67"
+    },
+    {
+     "metric": "AIME 25",
+     "score": "24.17"
+    },
+    {
+     "metric": "AMC 23",
+     "score": "65.83"
+    },
+    {
+     "metric": "HMMT",
+     "score": "11.25"
+    },
+    {
+     "metric": "OlymMath",
+     "score": "6.00"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.26784",
+   "sysk": "r2vpo"
+  },
+  {
+   "m": "MiniMax Sparse Attention",
+   "s": "23.0",
+   "n": 23.0,
+   "sd": "23.0",
+   "conv": false,
+   "mk": "p 100",
+   "mkname": "P@100",
+   "metric": "P@100",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "P@100",
+    "why": "this row reports P@100; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The evidence quote exactly matches the table row for OlymMATH Easy P@100, where the Full baseline is 23.0 and the MiniMax Sparse Attention row corresponds to the method column; the claimed score aligns with the Full value only if the extractor misassigned the column, but the surrounding context shows this table row is within the representative evaluation results for the method comparison and the 23.0 entry is part of the table. MiniMax Sparse Attention is a real system name.",
+   "bq": null,
+   "sq": "& OlymMATH Easy P@100 & 23.0 & \\textbf{26.0} & 22.0 \\\\",
+   "ev": [
+    {
+     "quote": "For math and code, we use GSM8K~\\citep{cobbe2021trainingverifierssolvemath}, MGSM~\\citep{shi2022languagemodelsmultilingualchainofthought}, MathVista~\\citep{lu2024mathvista}, OlymMATH~\\citep{sun2025olymmath}, HumanEval~\\citep{chen2021evaluatinglargelanguagemodels}, EvalPlus~\\citep{NEURIPS2023_43e9d647}, BigCodeBench~\\citep{zhuo2025bigcodebench}, and MultiPL-E MBPP~\\citep{cassano2023multipl}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& OlymMATH Easy P@100 & 23.0 & \\textbf{26.0} & 22.0 \\\\",
+     "roles": [
+      "locates_score",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "MiniMax Sparse Attention",
+   "arxiv": "2606.13392",
+   "raw": "Full; \\method{}-PT; \\method{}-CPT",
+   "renamed": "title",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "& OlymMATH Easy P@100 & 23.0 & \\textbf{26.0} & 22.0 \\\\",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Representative evaluation results under the 3T-token training budget. Full denotes the Full-Attention baseline, MSA-PT denotes from-scratch sparse pretraining, and MSA-CPT denotes sparse continued pretraining. Best per-row results are bolded; lower is better for PPL and higher is better otherwise.",
+    "row_group": "Math",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Group",
+      "header": "Group",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Benchmark",
+      "header": "Benchmark",
+      "direction": null,
+      "value": "OlymMATH Easy P@100"
+     },
+     {
+      "index": 2,
+      "group": "Full",
+      "header": "Full",
+      "direction": null,
+      "value": "23.0"
+     },
+     {
+      "index": 3,
+      "group": "MSA-PT",
+      "header": "MSA-PT",
+      "direction": null,
+      "value": "26.0"
+     },
+     {
+      "index": 4,
+      "group": "MSA-CPT",
+      "header": "MSA-CPT",
+      "direction": null,
+      "value": "22.0"
+     }
+    ]
+   },
+   "col": "Benchmark",
+   "col_dir": null,
+   "group": "Math",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Full",
+     "value": "23.0",
+     "group": "Full",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MSA-PT",
+     "value": "26.0",
+     "group": "MSA-PT",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MSA-CPT",
+     "value": "22.0",
+     "group": "MSA-CPT",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"OlymMATH Easy P@100\" reports the benchmark's metric in the same family as P@1 / C@k, while the other columns are model results.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Full",
+     "score": "23.0"
+    },
+    {
+     "metric": "MSA-PT",
+     "score": "26.0"
+    },
+    {
+     "metric": "MSA-CPT",
+     "score": "22.0"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "a 10B-parameter pilot Transformer with the same architecture family as the main paper \\method{} model",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.13392",
+   "sysk": "minimaxsparseattention"
+  },
+  {
+   "m": "KACE",
+   "s": "44.4%",
+   "n": 44.4,
+   "sd": "44.4",
+   "conv": false,
+   "mk": "pass k",
+   "mkname": "Pass@k",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2026-01-21T00:53:05Z",
+   "archived": false,
+   "stars": 294,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt explicitly states that KACE on OlymMATH-EN obtains 44.4% accuracy, and the surrounding context ties this to the method's tiered self-consistency results in Table 1. Although the benchmark label in the claim says OlymMATH, the paper context refers to the verifiable subset / OlymMATH-EN variant of OlymMATH, and the quoted number matches the claimed method and metric.",
+   "bq": "on AIME 2025, MATH-HARD, and OlymMATH-EN it obtains $52.2\\%$, $73.3\\%$, and $44.4\\%$ accuracy, compared with $51.8\\%$, $72.7\\%$, and $40.7\\%$ for Best-of-$5$ (Table~\\ref{tab:tiered-vs-bo5}).",
+   "sq": "on AIME 2025, MATH-HARD, and OlymMATH-EN it obtains $52.2\\%$, $73.3\\%$, and $44.4\\%$ accuracy, compared with $51.8\\%$, $72.7\\%$, and $40.7\\%$ for Best-of-$5$ (Table~\\ref{tab:tiered-vs-bo5}).",
+   "ev": [],
+   "paper": "KACE: Knowledge-Adaptive Context Engineering for Mathematical Reasoning",
+   "arxiv": "2606.00532",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "\\textbf{OlymMATH-EN (verifiable subset).} OlymMATH \\citep{sun2025olymmath} contains 200 Olympiad-level mathematical reasoning problems with bilingual statements. We restrict to the English subset and to problems whose final answer is a single closed-form expression that can be checked automatically; this yields 97 problems, partitioned 30/40/27 into train/validation/test.",
+   "fsq_bad": null,
+   "cpq": "We restrict to the English subset and to problems whose final answer is a single closed-form expression that can be checked automatically; this yields 97 problems, partitioned 30/40/27 into train/validation/test.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "gpt-4.1-mini",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.00532",
+   "sysk": "kace"
+  },
+  {
+   "m": "ADv2",
+   "s": "53.69",
+   "n": 53.69,
+   "sd": "53.7",
+   "conv": true,
+   "mk": "pass k",
+   "mkname": "Pass@k",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The quoted number 53.69 appears in the ADv2 row, but in the table it i",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) TonySY2/AgentDropoutV2",
+   "url": "TonySY2/AgentDropoutV2",
+   "cov": "full",
+   "pushed": "2026-05-27T02:08:29Z",
+   "archived": false,
+   "stars": 28,
+   "official": "yes",
+   "attr": "wrong_benchmark",
+   "anote": "The quoted number 53.69 appears in the ADv2 row, but in the table it is the final 'All Avg' column, not an OlymMATH-specific single column score. The OlymMATH-related hard-task average for this row is 31.62, while the row also lists 52.44 for OlymB, 30.00 for AIME24, 26.67 for AIME25, 32.00 for OlymE, and 17.00 for OlymH. So 53.69 is a valid score for ADv2 here, but not the claimed benchmark cell.",
+   "bq": null,
+   "sq": "\\quad + \\textbf{ADv2}   & \\textbf{91.66} & \\textbf{79.60} & \\textbf{83.86} & \\textbf{70.00} & \\textbf{52.44} & \\textbf{32.00} & \\textbf{17.00} & \\textbf{30.00} & \\textbf{26.67} & \\textbf{53.69} \\\\",
+   "ev": [
+    {
+     "quote": "\\textbf{Method} & \\textbf{GSM8K} & \\textbf{MATH500} & \\textbf{AQuA} & \\textbf{AMC23} & \\textbf{OlymB} & \\textbf{OlymE} & \\textbf{OlymH} & \\textbf{AIME24} & \\textbf{AIME25} & \\textbf{Average} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "The caption{Performance comparison of our method against baseline reasoning techniques across mathematical domain benchmarks, conducted within the fixed and dynamic MAS frameworks. \n    The {\\setlength{\\fboxsep}{1.5pt}\\colorbox{softblue!8}{blue section (left)}} represents relatively easy tasks, while the {\\setlength{\\fboxsep}{1.5pt}\\colorbox{softorange!8}{orange section (right)}} indicates harder ones. Notably, ADv2 demonstrates the most significant performance improvements on these harder datasets. \n    ``OlymB'', ``OlymE'', and ``OlymH'' represent OlympiadBench, OlymMATH Easy, and OlymMATH Hard, respectively.}",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "For mathematical reasoning, we employ nine benchmarks spanning a spectrum of difficulty levels, including GSM8K \\citep{cobbe2021gsm8k}, MATH-500 \\cite{lightman2023let}, AQuA \\citep{patel-etal-2021-nlp}, AMC23\\footnote{https://huggingface.co/datasets/math-ai/amc23}, OlympiadBench \\citep{he2024olympiadbench}, OlymMATH Easy, OlymMATH Hard \\citep{sun2025challengingboundariesreasoningolympiadlevel}, AIME24 \\citep{aime24}, and AIME25 \\citep{aime25}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "AgentDropoutV2: Optimizing Information Flow in Multi-Agent Systems via Test-Time",
+   "arxiv": "2602.23258",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison of our method against baseline reasoning techniques across mathematical domain benchmarks, conducted within the fixed and dynamic MAS frameworks. The 1.5ptblue section (left) represents relatively easy tasks, while the",
+    "row_group": null,
+    "row_label": "+ ADv2",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "l *5> c *6> c c 0pt0pt 2.15*Method",
+      "header": "(lr)2-6 (lr)7-12",
+      "direction": null,
+      "value": "+ ADv2"
+     },
+     {
+      "index": 1,
+      "group": "5> cEasy Tasks",
+      "header": "GSM8K",
+      "direction": null,
+      "value": "91.66"
+     },
+     {
+      "index": 2,
+      "group": "6> cHard Tasks",
+      "header": "MATH500",
+      "direction": null,
+      "value": "79.60"
+     },
+     {
+      "index": 3,
+      "group": "2.15*All Avg",
+      "header": "AQuA",
+      "direction": null,
+      "value": "83.86"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": "AMC23",
+      "direction": null,
+      "value": "70.00"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": "Avg",
+      "direction": null,
+      "value": "52.44"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": "OlymB",
+      "direction": null,
+      "value": "32.00"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": "AIME24",
+      "direction": null,
+      "value": "17.00"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": "AIME25",
+      "direction": null,
+      "value": "30.00"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": "OlymE",
+      "direction": null,
+      "value": "26.67"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": "OlymH",
+      "direction": null,
+      "value": "53.69"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "GSM8K",
+     "score": "91.66"
+    },
+    {
+     "metric": "MATH500",
+     "score": "79.60"
+    },
+    {
+     "metric": "AQuA",
+     "score": "83.86"
+    },
+    {
+     "metric": "AMC23",
+     "score": "70.00"
+    },
+    {
+     "metric": "Avg",
+     "score": "52.44"
+    },
+    {
+     "metric": "OlymB",
+     "score": "32.00"
+    },
+    {
+     "metric": "AIME24",
+     "score": "17.00"
+    },
+    {
+     "metric": "AIME25",
+     "score": "30.00"
+    },
+    {
+     "metric": "OlymE",
+     "score": "26.67"
+    },
+    {
+     "metric": "OlymH",
+     "score": "53.69"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3-8B",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.23258",
+   "sysk": "adv2"
+  },
+  {
+   "m": "Qwen3-32B w/ SFT",
+   "s": "0.240",
+   "n": 0.24,
+   "sd": "0.240",
+   "conv": false,
+   "mk": "score",
+   "mkname": "score",
+   "metric": "score",
+   "sub": "fine_tuned",
+   "sub_why": "Name includes SFT, indicating supervised fine-tuning",
+   "mnote": {
+    "kind": "other",
+    "label": "score",
+    "why": "this row reports score; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly says they evaluated Qwen3-32B after SFT on OlymMATH-Zh-Hard and obtained 0.240. This matches the claimed method and benchmark, with score as the metric. Qwen3-32B w/ SFT is a real system description, not a fragment.",
+   "bq": "As shown in \\hyperref[tab_5]{Table 5}, we evaluated the Qwen3-32B after SFT on three benchmark datasets for mathematical reasoning capability, namely AIME 2025, MMLU-Pro-Math, and OlymMATH-Zh-Hard, achieving scores of 0.767, 0.918, and 0.240, respectively.",
+   "sq": "Notably, as shown in \\hyperref[tab_5]{Table 5}, we evaluated the Qwen3-32B after SFT on three benchmark datasets for mathematical reasoning capability, namely AIME 2025, MMLU-Pro-Math, and OlymMATH-Zh-Hard, achieving scores of 0.767, 0.918, and 0.240, respectively.",
+   "ev": [],
+   "paper": "A self-evolving multi-role collaborative framework with fine-grained difficulty ",
+   "arxiv": "2601.11792",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3-32B",
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.11792",
+   "sysk": "qwen332bwsft"
+  },
+  {
+   "m": "TEMPO",
+   "s": "23.5",
+   "n": 23.5,
+   "sd": "23.5",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Acc",
+    "why": "this row reports Acc; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) QingyangZhang/TEMPO",
+   "url": "QingyangZhang/TEMPO",
+   "cov": "full",
+   "pushed": "2026-04-14T09:33:41Z",
+   "archived": false,
+   "stars": 27,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote is from the OlymMath column in the main results table, and the row marked \\ours under the Qwen3/OLMO3 base-model section includes Acc = 23.5 for OlymMath. TEMPO appears to be the paper’s name for this method family, and the extracted value matches the claimed benchmark/metric.",
+   "bq": "For a more comprehensive evaluation, we introduce AIME 2026 and OlymMath~\\cite{zhang2025olymmath} as holdout test sets to assess generalization.",
+   "sq": "\\quad\\quad \\hookrightarrow$ \\ours    & 24.5 & 44.0 & 51.1 & 61.6 & 37.0 & 52.5 & 30.1 & 49.4 & 23.5 & 51.6 \\\\",
+   "ev": [],
+   "paper": "TEMPO: Scaling Test-time Training for Large Reasoning Models",
+   "arxiv": "2604.19295",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "For a more comprehensive evaluation, we introduce AIME 2026 and OlymMath~\\cite{zhang2025olymmath} as holdout test sets to assess generalization.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Main results on mathematical reasoning benchmarks. We report avg@16 accuracy and pass@8 over 16 independent samples across five benchmarks and the absolute Improvement via TTT of TEMPO over the Zero-RL baseline. 2.5pt",
+    "row_group": "Frontier Models",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "(lr)2-3 (lr)4-5 (lr)6-7 (lr)8-9 (lr)10-11",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Beyond AIME",
+      "header": "Acc",
+      "direction": null,
+      "value": "24.5"
+     },
+     {
+      "index": 2,
+      "group": "Beyond AIME",
+      "header": "Pass@K",
+      "direction": null,
+      "value": "44.0"
+     },
+     {
+      "index": 3,
+      "group": "AIME 24",
+      "header": "Acc",
+      "direction": null,
+      "value": "51.1"
+     },
+     {
+      "index": 4,
+      "group": "AIME 24",
+      "header": "Pass@K",
+      "direction": null,
+      "value": "61.6"
+     },
+     {
+      "index": 5,
+      "group": "AIME 25",
+      "header": "Acc",
+      "direction": null,
+      "value": "37.0"
+     },
+     {
+      "index": 6,
+      "group": "AIME 25",
+      "header": "Pass@K",
+      "direction": null,
+      "value": "52.5"
+     },
+     {
+      "index": 7,
+      "group": "AIME 26",
+      "header": "Acc",
+      "direction": null,
+      "value": "30.1"
+     },
+     {
+      "index": 8,
+      "group": "AIME 26",
+      "header": "Pass@K",
+      "direction": null,
+      "value": "49.4"
+     },
+     {
+      "index": 9,
+      "group": "OlymMath",
+      "header": "Acc",
+      "direction": null,
+      "value": "23.5"
+     },
+     {
+      "index": 10,
+      "group": "OlymMath",
+      "header": "Pass@K",
+      "direction": null,
+      "value": "51.6"
+     }
+    ]
+   },
+   "col": "Pass@K",
+   "col_dir": null,
+   "group": "Frontier Models",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Acc",
+     "value": "24.5",
+     "group": "Beyond AIME",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass@K",
+     "value": "44.0",
+     "group": "Beyond AIME",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Acc",
+     "value": "51.1",
+     "group": "AIME 24",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass@K",
+     "value": "61.6",
+     "group": "AIME 24",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Acc",
+     "value": "37.0",
+     "group": "AIME 25",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass@K",
+     "value": "52.5",
+     "group": "AIME 25",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Acc",
+     "value": "30.1",
+     "group": "AIME 26",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass@K",
+     "value": "49.4",
+     "group": "AIME 26",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Acc",
+     "value": "23.5",
+     "group": "OlymMath",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass@K",
+     "value": "51.6",
+     "group": "OlymMath",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s own metric is P@1 / C@k, which corresponds to the table’s OlymMath Pass@K column.",
+   "disagree": {
+    "extracted": "23.5",
+    "column_value": "51.6",
+    "column_header": "Pass@K"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Across diverse model families (Qwen3 and OLMO3) and reasoning tasks, \\ours improves OLMO3-7B on AIME 2024 from 33.0\\% to 51.1\\% and Qwen3-14B from 42.3\\% to 65.8\\%, while maintaining high diversity.",
+    "claims_to_beat": null,
+    "on_what": "AIME 2024",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3 and OLMO3 base models",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.19295",
+   "sysk": "tempo"
+  },
+  {
+   "m": "NExt",
+   "s": "6.5",
+   "n": 6.5,
+   "sd": "6.50",
+   "conv": true,
+   "mk": "pass k",
+   "mkname": "Pass@k",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The extracted row appears to be NExt (Ours) on the OlymMATH benchmark, with 6.5 as the reported accuracy in the row fragment. The surrounding context is sparse, but nothing indicates a different method, benchmark, or metric.",
+   "bq": null,
+   "sq": "+ NExt (Ours)  & 250 & 16.4 & 12.5 & 60.3 & 25.5 & 6.5 & \\textbf{24.2} & \\textbf{49.0} \\\\",
+   "ev": [
+    {
+     "quote": "For the evaluation process, we conduct the five mathematical tasks, \\ie AIME24~\\cite{aime24}, AIME25~\\cite{aime25}, AMC23~\\cite{amc23}, Minerva~\\cite{minerva}, and the easy version of OlymMATH~\\cite{olymmath}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{Methods} & \\textbf{\\#Steps} & \\textbf{AIME24} & \\textbf{AIME25} & \\textbf{AMC23} & \\textbf{Minerva} & \\textbf{OlymMATH} & \\textbf{Avg.} & \\textbf{ICER} ($\\downarrow$) \\\\",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "+ NExt (Ours)  & 250 & 16.4 & 12.5 & 60.3 & 25.5 & 6.5 & \\textbf{24.2} & \\textbf{49.0} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "+ NExt (Ours)  & 250 & 17.9 & 16.7 & 67.2 & 30.5 & 9.3 & \\textbf{28.3} & \\textbf{33.3} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Low-rank Optimization Trajectories Modeling for LLM RLVR Acceleration",
+   "arxiv": "2604.11446",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "& OlymMATH-Easy~\\cite{olymmath} & 100 \\\\",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Accuracy of LLMs with larger than 7B parameters trained through different methods on mathematical tasks. The best is in bold.",
+    "row_group": "Qwen2.5-7B-Instruct",
+    "row_label": "+ NExt (Ours)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Methods",
+      "header": "Methods",
+      "direction": null,
+      "value": "+ NExt (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "\\#Steps",
+      "header": "\\#Steps",
+      "direction": null,
+      "value": "250"
+     },
+     {
+      "index": 2,
+      "group": "AIME24",
+      "header": "AIME24",
+      "direction": null,
+      "value": "16.4"
+     },
+     {
+      "index": 3,
+      "group": "AIME25",
+      "header": "AIME25",
+      "direction": null,
+      "value": "12.5"
+     },
+     {
+      "index": 4,
+      "group": "AMC23",
+      "header": "AMC23",
+      "direction": null,
+      "value": "60.3"
+     },
+     {
+      "index": 5,
+      "group": "Minerva",
+      "header": "Minerva",
+      "direction": null,
+      "value": "25.5"
+     },
+     {
+      "index": 6,
+      "group": "OlymMATH",
+      "header": "OlymMATH",
+      "direction": null,
+      "value": "6.5"
+     },
+     {
+      "index": 7,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "24.2"
+     },
+     {
+      "index": 8,
+      "group": "ICER ()",
+      "header": "ICER ()",
+      "direction": "lower_is_better",
+      "value": "49.0"
+     }
+    ]
+   },
+   "col": "OlymMATH",
+   "col_dir": null,
+   "group": "Qwen2.5-7B-Instruct",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "\\#Steps",
+     "value": "250",
+     "group": "\\#Steps",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "AIME24",
+     "value": "16.4",
+     "group": "AIME24",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "AIME25",
+     "value": "12.5",
+     "group": "AIME25",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "AMC23",
+     "value": "60.3",
+     "group": "AMC23",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Minerva",
+     "value": "25.5",
+     "group": "Minerva",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "OlymMATH",
+     "value": "6.5",
+     "group": "OlymMATH",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg.",
+     "value": "24.2",
+     "group": "Avg.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ICER ()",
+     "value": "49.0",
+     "group": "ICER ()",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s own metric matches the OlymMATH column header, which directly reports the benchmark score.",
+   "disagree": null,
+   "col_fixed": true,
+   "variant": null,
+   "row_kind": null,
+   "was": "24.2",
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.11446",
+   "sysk": "next"
+  },
+  {
+   "m": "Qwen3-30B-A3B and its compression/CPT variants",
+   "s": "51.50",
+   "n": 51.5,
+   "sd": "51.5",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Acc%",
+   "sub": "frontier",
+   "sub_why": "Qwen3-30B-A3B is used as a base model for continued pretraining",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table is explicitly the mathematical reasoning benchmarks table, and the row for Qwen3-30B-A3B shows OlymMATH = 51.50 under Acc%.",
+   "bq": "These tasks span diverse reasoning categories: MMLU-Pro~\\citep{mmlu-pro2024}, GPQA Diamond~\\citep{rein2023gpqa}, and SuperGPQA~\\citep{liu2024supergpqa} for \\textit{knowledge reasoning}; ChemBench~\\citep{chen2024chembench}, ClimaQA~\\citep{wei2024climaqa}, and MedXpertQA~\\citep{wang2024medxpertqa} for \\textit{scientific reasoning}; and AIME 2025~\\citep{2023opencompass}, OlympiadBench~\\citep{liu2024olympiadbench}, LiveMathBench-Hard~\\citep{sun2024livemathbench}, and OlymMATH~\\citep{sun2025challengingboundariesreasoningolympiadlevel} for \\textit{mathematical reasoning}.",
+   "sq": "Qwen3-30B-A3B                & 80.00              & 73.40                  & 55.56                       & 51.50             & 65.12              \\",
+   "ev": [
+    {
+     "quote": "                             & \\textbf{AIME 2025} & \\textbf{OlympiadBench} & \\textbf{LiveMathBench-hard} & \\textbf{OlymMATH} & \\textbf{Math Avg.} \\\\",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Explicit Multi-head Attention for Inter-head Interaction in Large Language Model",
+   "arxiv": "2601.19611",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance (Acc\\%) on mathematical reasoning benchmarks.",
+    "row_group": null,
+    "row_label": "Qwen3-30B-A3B",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Qwen3-30B-A3B"
+     },
+     {
+      "index": 1,
+      "group": "AIME 2025",
+      "header": "AIME 2025",
+      "direction": null,
+      "value": "80.00"
+     },
+     {
+      "index": 2,
+      "group": "OlympiadBench",
+      "header": "OlympiadBench",
+      "direction": null,
+      "value": "73.40"
+     },
+     {
+      "index": 3,
+      "group": "LiveMathBench-hard",
+      "header": "LiveMathBench-hard",
+      "direction": null,
+      "value": "55.56"
+     },
+     {
+      "index": 4,
+      "group": "OlymMATH",
+      "header": "OlymMATH",
+      "direction": null,
+      "value": "51.50"
+     },
+     {
+      "index": 5,
+      "group": "Math Avg.",
+      "header": "Math Avg.",
+      "direction": null,
+      "value": "65.12 \\"
+     }
+    ]
+   },
+   "col": "OlymMATH",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "AIME 2025",
+     "value": "80.00",
+     "group": "AIME 2025",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "OlympiadBench",
+     "value": "73.40",
+     "group": "OlympiadBench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "LiveMathBench-hard",
+     "value": "55.56",
+     "group": "LiveMathBench-hard",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "OlymMATH",
+     "value": "51.50",
+     "group": "OlymMATH",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The OlymMATH column is the benchmark’s own metric column, matching the benchmark name and reporting its score.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "AIME 2025",
+     "score": "80.00"
+    },
+    {
+     "metric": "OlympiadBench",
+     "score": "73.40"
+    },
+    {
+     "metric": "LiveMathBench-hard",
+     "score": "55.56"
+    },
+    {
+     "metric": "OlymMATH",
+     "score": "51.50"
+    },
+    {
+     "metric": "Math Avg.",
+     "score": "65.12"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3-30B-A3B",
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.19611",
+   "sysk": "qwen330ba3banditscompressioncptvariants"
+  },
+  {
+   "m": "NuRL",
+   "s": "4.49",
+   "n": 4.49,
+   "sd": "4.49",
+   "conv": false,
+   "mk": "pass k",
+   "mkname": "Pass@k",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (full) SalesforceAIResearch/NuRL",
+   "url": "SalesforceAIResearch/NuRL",
+   "cov": "full",
+   "pushed": "2026-06-02T18:58:39Z",
+   "archived": false,
+   "stars": 10,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote is from the OlymMATH results table and the last value in the NuRL (Self) row is 4.49, which is the average accuracy across the listed harder benchmarks. It belongs to NuRL on this benchmark.",
+   "bq": null,
+   "sq": "NuRL (Self)        & 0.21 & \\textbf{8.13} & \\textbf{2.81} & \\textbf{2.50} / \\textbf{7.92} & \\textbf{7.19} / \\textbf{2.69} & \\textbf{4.49} \\\\",
+   "ev": [
+    {
+     "quote": "In \\cref{tab:new_results}, we compare \\method{} with GRPO on seven harder benchmarks from MathArena \\citep{balunovic2025matharena} and OlymMATH \\citep{sun2025challengingboundariesreasoningolympiadlevel}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\begin{tabular}{lccccccc}\n\\toprule\n & \\textbf{AIME} & \\textbf{Brumo} & \\textbf{CMIMC} & \\textbf{HMMT} & \\textbf{OlymMATH} & \\textbf{Avg.} \\\\\n &  &  &  & (Feb / Nov) & (Easy / Hard) &  \\\\\n\\midrule",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "NuRL (Self)        & 0.21 & \\textbf{8.13} & \\textbf{2.81} & \\textbf{2.50} / \\textbf{7.92} & \\textbf{7.19} / \\textbf{2.69} & \\textbf{4.49} \\\\\n\\rowcolor{gray!10} NuRL (GPT-o4-mini) & 1.67 & 7.08 & 2.03 & 0.83 / 7.08 & 6.94 / 2.38 & 4.00 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Nudging the Boundaries of LLM Reasoning",
+   "arxiv": "2509.25666",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Evaluation results on harder benchmarks. Similar to tab:main, NuRL shows superior performance compared to GRPO across models and benchmarks.",
+    "row_group": "Llama3.2-3B-Instruct",
+    "row_label": "NuRL (Self)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "NuRL (Self)"
+     },
+     {
+      "index": 1,
+      "group": "AIME",
+      "header": "AIME",
+      "direction": null,
+      "value": "0.21"
+     },
+     {
+      "index": 2,
+      "group": "Brumo",
+      "header": "Brumo",
+      "direction": null,
+      "value": "8.13"
+     },
+     {
+      "index": 3,
+      "group": "CMIMC",
+      "header": "CMIMC",
+      "direction": null,
+      "value": "2.81"
+     },
+     {
+      "index": 4,
+      "group": "HMMT",
+      "header": "(Feb / Nov)",
+      "direction": null,
+      "value": "2.50 / 7.92"
+     },
+     {
+      "index": 5,
+      "group": "OlymMATH",
+      "header": "(Easy / Hard)",
+      "direction": null,
+      "value": "7.19 / 2.69"
+     },
+     {
+      "index": 6,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "4.49"
+     }
+    ]
+   },
+   "col": "(Easy / Hard)",
+   "col_dir": null,
+   "group": "Llama3.2-3B-Instruct",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "AIME",
+     "value": "0.21",
+     "group": "AIME",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Brumo",
+     "value": "8.13",
+     "group": "Brumo",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "CMIMC",
+     "value": "2.81",
+     "group": "CMIMC",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg.",
+     "value": "4.49",
+     "group": "Avg.",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The OlymMATH benchmark’s own metric is reported under the header \"(Easy / Hard)\", which matches the benchmark’s P@1 / C@k-style split score.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "AIME",
+     "score": "0.21"
+    },
+    {
+     "metric": "Brumo",
+     "score": "8.13"
+    },
+    {
+     "metric": "CMIMC",
+     "score": "2.81"
+    },
+    {
+     "metric": "Avg.",
+     "score": "4.49"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-09",
+   "release": null,
+   "maker": null,
+   "pk": "2509.25666",
+   "sysk": "nurl"
+  },
+  {
+   "m": "Base$_{text}$",
+   "s": "31.6",
+   "n": 31.6,
+   "sd": "31.6",
+   "conv": false,
+   "mk": "pass k",
+   "mkname": "Pass@k",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — unresolved macro in the name",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is for CIR (Qwen2.5-M7), which the surrounding context identifies as the authors' method on the OlymMATH benchmark. The claimed method Base_text appears to be an extracted/garbled label for the same row; the score 31.6 is the OlymMATH accuracy in that table.",
+   "bq": "To investigate the impact of code-integrated reasoning on the model's capability boundaries, we test four baseline models, which are all derived from Qwen2.5-Math-7B, on the AIME2024, AIME2025, OlymMATH-Easy, and OlymMATH-Hard benchmarks, using the \\textsc{Pass@$k$} metric.",
+   "sq": "\\textsc{CIR~(Qwen2.5-M7)} & \\ding{52} & \\textbf{86.4} & \\textbf{74.2} & \\textbf{42.3} & \\textbf{29.2} & \\textbf{31.6} & \\textbf{52.4} \\\\",
+   "ev": [],
+   "paper": "Towards Effective Code-Integrated Reasoning",
+   "arxiv": "2505.24480",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance of CIR and other baselines. For MATH500 , we utilize greedy decoding strategy for evaluation. For the other four benchmarks, we sample 16 responses and report the avg@16 accuracy.",
+    "row_group": null,
+    "row_label": "CIR~(Qwen2.5-M7)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": "CIR~(Qwen2.5-M7)"
+     },
+     {
+      "index": 1,
+      "group": "Code",
+      "header": "Code",
+      "direction": null,
+      "value": "52"
+     },
+     {
+      "index": 2,
+      "group": "MATH500",
+      "header": "MATH500",
+      "direction": null,
+      "value": "86.4"
+     },
+     {
+      "index": 3,
+      "group": "AMC23",
+      "header": "AMC23",
+      "direction": null,
+      "value": "74.2"
+     },
+     {
+      "index": 4,
+      "group": "AIME24",
+      "header": "AIME24",
+      "direction": null,
+      "value": "42.3"
+     },
+     {
+      "index": 5,
+      "group": "AIME25",
+      "header": "AIME25",
+      "direction": null,
+      "value": "29.2"
+     },
+     {
+      "index": 6,
+      "group": "OlymMATH",
+      "header": "OlymMATH",
+      "direction": null,
+      "value": "31.6"
+     },
+     {
+      "index": 7,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "52.4"
+     }
+    ]
+   },
+   "col": "OlymMATH",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Code",
+     "value": "52",
+     "group": "Code",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MATH500",
+     "value": "86.4",
+     "group": "MATH500",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "AMC23",
+     "value": "74.2",
+     "group": "AMC23",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "AIME24",
+     "value": "42.3",
+     "group": "AIME24",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "AIME25",
+     "value": "29.2",
+     "group": "AIME25",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "OlymMATH",
+     "value": "31.6",
+     "group": "OlymMATH",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg.",
+     "value": "52.4",
+     "group": "Avg.",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The OlymMATH header is the benchmark’s own metric column (P@1 / C@k).",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Code",
+     "score": "52"
+    },
+    {
+     "metric": "MATH500",
+     "score": "86.4"
+    },
+    {
+     "metric": "AMC23",
+     "score": "74.2"
+    },
+    {
+     "metric": "AIME24",
+     "score": "42.3"
+    },
+    {
+     "metric": "AIME25",
+     "score": "29.2"
+    },
+    {
+     "metric": "OlymMATH",
+     "score": "31.6"
+    },
+    {
+     "metric": "Avg.",
+     "score": "52.4"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-Math-7B",
+   "year": 2025,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.24480",
+   "sysk": "basetext"
+  },
+  {
+   "m": "R$^2$VPO",
+   "s": "7.50",
+   "n": 7.5,
+   "sd": "7.50",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Pass@1 accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) Roythuly/R2VPO",
+   "url": "Roythuly/R2VPO",
+   "cov": "mostly",
+   "pushed": "2026-05-24T02:36:33Z",
+   "archived": false,
+   "stars": 3,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quoted table row is R$^2$VPO-OFF, and the OlymMath column for that row is 7.50 Pass@1 accuracy. The benchmark in the surrounding context is OlymMath, matching the claim.",
+   "bq": null,
+   "sq": "R$^2$VPO-OFF & \\textbf{40.42} & \\textbf{28.75} & \\textbf{82.08} & \\textbf{12.08} & \\textbf{7.50} & $\\mathbf{34.17_{\\color{red}{\\uparrow 119\\%}}}$",
+   "ev": [
+    {
+     "quote": "Methods & \\textbf{AIME 2024} & \\textbf{AIME 2025} & \\textbf{AMC 23} & \\textbf{HMMT Feb} & \\textbf{OlymMath} & \\textbf{Avg}\\\\",
+     "roles": [
+      "links_abbreviation",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "We empirically evaluate R$^2$VPO on a suite of challenging math reasoning benchmarks, including AIME 2024, AIME 2025~\\citep{maaaime}, AMC 2023~\\citep{aimoamc}, OlymMath~\\citep{sun2025challenging}, and HMMT 2025~\\citep{harvardmmt}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Ratio-Variance Regularized Policy Optimization for Efficient LLM Fine-tuning",
+   "arxiv": "2601.03320",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Experimental results on five reasoning benchmarks across different model scales. Both on-policy and off-policy variants of R^2VPO demonstrate competitive or superior performance compared to strong baselines. The relative improvement (red) is calculated with respect to the Base mo",
+    "row_group": "DeepSeek-Distill-Qwen-1.5B",
+    "row_label": "R^2VPO-OFF",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Methods",
+      "header": "Methods",
+      "direction": null,
+      "value": "R^2VPO-OFF"
+     },
+     {
+      "index": 1,
+      "group": "AIME 2024",
+      "header": "AIME 2024",
+      "direction": null,
+      "value": "40.42"
+     },
+     {
+      "index": 2,
+      "group": "AIME 2025",
+      "header": "AIME 2025",
+      "direction": null,
+      "value": "28.75"
+     },
+     {
+      "index": 3,
+      "group": "AMC 23",
+      "header": "AMC 23",
+      "direction": null,
+      "value": "82.08"
+     },
+     {
+      "index": 4,
+      "group": "HMMT Feb",
+      "header": "HMMT Feb",
+      "direction": null,
+      "value": "12.08"
+     },
+     {
+      "index": 5,
+      "group": "OlymMath",
+      "header": "OlymMath",
+      "direction": null,
+      "value": "7.50"
+     },
+     {
+      "index": 6,
+      "group": "Avg",
+      "header": "Avg",
+      "direction": null,
+      "value": "34.17_red 119\\%"
+     }
+    ]
+   },
+   "col": "OlymMath",
+   "col_dir": null,
+   "group": "DeepSeek-Distill-Qwen-1.5B",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "AIME 2024",
+     "value": "40.42",
+     "group": "AIME 2024",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "AIME 2025",
+     "value": "28.75",
+     "group": "AIME 2025",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "AMC 23",
+     "value": "82.08",
+     "group": "AMC 23",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "HMMT Feb",
+     "value": "12.08",
+     "group": "HMMT Feb",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "OlymMath",
+     "value": "7.50",
+     "group": "OlymMath",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The OlymMath/OlymMATH benchmark metric is reported under the header \"OlymMath\", which matches the benchmark name and not the aggregate \"Avg\".",
+   "disagree": null,
+   "col_fixed": true,
+   "variant": null,
+   "row_kind": null,
+   "was": "34.17",
+   "claim": null,
+   "mets": [
+    {
+     "metric": "AIME 2024",
+     "score": "40.42"
+    },
+    {
+     "metric": "AIME 2025",
+     "score": "28.75"
+    },
+    {
+     "metric": "AMC 23",
+     "score": "82.08"
+    },
+    {
+     "metric": "HMMT Feb",
+     "score": "12.08"
+    },
+    {
+     "metric": "OlymMath",
+     "score": "7.50"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.03320",
+   "sysk": "r2vpo"
+  },
+  {
+   "m": "A$^2$D (Ours)",
+   "s": "8.4",
+   "n": 8.4,
+   "sd": "8.40",
+   "conv": true,
+   "mk": "pass k",
+   "mkname": "Pass@k",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "RUCAIBox/xxx",
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is a table row for A^2D (Ours) in the OlymMATH results table. The 8.4 value appears under OMATH-E (OlymMATH-Easy), which is an accuracy metric, matching the claim.",
+   "bq": null,
+   "sq": "+ A$^2$D (Ours) & \\textbf{20.0} & \\textbf{17.1} & \\underline{53.4} & \\textbf{6.6} & \\textbf{75.6} & \\textbf{28.9} & \\textbf{8.4} & 1.8 & \\textbf{26.5} \\\\",
+   "ev": [
+    {
+     "quote": "To perform the evaluation, we adopt eight mathematical benchmarks as the downstream tasks, including AIME24~\\cite{aime24}, AIME25~\\cite{aime25}, AMC23~\\cite{amc23}, BeyondAIME~\\cite{beyondaime}, MATH500~\\cite{math500}, Minerva~\\cite{minerva}, OlymMATH-Easy~\\cite{olymmath}, and OlymMATH-Hard~\\cite{olymmath}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{Accuracy of different training approaches on mathematical tasks. BeAIME, OMATH-E, and OMATH-H denote BeyondAIME, OlymMATH-Easy, and OlymMATH-Hard, respectively. ``Avg.'' refers to the average accuracy of all tasks. The best is in bold and the second best is underlined.}",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "+ A$^2$D (Ours) & \\textbf{20.0} & \\textbf{17.1} & \\underline{53.4} & \\textbf{6.6} & \\textbf{75.6} & \\textbf{28.9} & \\textbf{8.4} & 1.8 & \\textbf{26.5} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "+ A$^2$D (Ours) & \\textbf{13.8} & \\textbf{2.1} & \\textbf{30.9} & \\textbf{2.0} & \\textbf{52.6} & \\textbf{15.3} & \\textbf{3.1} & \\textbf{1.6} & \\textbf{15.2} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "+ A$^2$D (Ours) & \\textbf{11.7} & \\textbf{11.3} & \\textbf{58.8} & \\textbf{9.0} & \\textbf{80.3} & \\textbf{25.6} & \\underline{8.4} & \\textbf{3.0} & \\textbf{26.0} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "+ A$^2$D (Ours) & \\textbf{8.3} & \\textbf{1.3} & \\textbf{30.6} & \\textbf{1.4} & \\textbf{50.6} & \\textbf{19.9} & \\textbf{1.6} & \\textbf{1.6} & \\textbf{14.4} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Adaptive Ability Decomposing for Unlocking Large Reasoning Model Effective Reinf",
+   "arxiv": "2602.00759",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Accuracy of different training approaches on mathematical tasks. BeAIME, OMATH-E, and OMATH-H denote BeyondAIME, OlymMATH-Easy, and OlymMATH-Hard, respectively. ``Avg.'' refers to the average accuracy of all tasks. The best is in bold and the second best is underlined.",
+    "row_group": "Qwen2.5-7B-Instruct",
+    "row_label": "+ A^2D (Ours)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "+ A^2D (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "AIME24",
+      "header": "AIME24",
+      "direction": null,
+      "value": "20.0"
+     },
+     {
+      "index": 2,
+      "group": "AIME25",
+      "header": "AIME25",
+      "direction": null,
+      "value": "17.1"
+     },
+     {
+      "index": 3,
+      "group": "AMC23",
+      "header": "AMC23",
+      "direction": null,
+      "value": "53.4"
+     },
+     {
+      "index": 4,
+      "group": "BeAIME",
+      "header": "BeAIME",
+      "direction": null,
+      "value": "6.6"
+     },
+     {
+      "index": 5,
+      "group": "MATH500",
+      "header": "MATH500",
+      "direction": null,
+      "value": "75.6"
+     },
+     {
+      "index": 6,
+      "group": "Minerva",
+      "header": "Minerva",
+      "direction": null,
+      "value": "28.9"
+     },
+     {
+      "index": 7,
+      "group": "OMATH-E",
+      "header": "OMATH-E",
+      "direction": null,
+      "value": "8.4"
+     },
+     {
+      "index": 8,
+      "group": "OMATH-H",
+      "header": "OMATH-H",
+      "direction": null,
+      "value": "1.8"
+     },
+     {
+      "index": 9,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "26.5"
+     }
+    ]
+   },
+   "col": "OMATH-E",
+   "col_dir": null,
+   "group": "Qwen2.5-7B-Instruct",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "AIME24",
+     "value": "20.0",
+     "group": "AIME24",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "AIME25",
+     "value": "17.1",
+     "group": "AIME25",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "AMC23",
+     "value": "53.4",
+     "group": "AMC23",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "BeAIME",
+     "value": "6.6",
+     "group": "BeAIME",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MATH500",
+     "value": "75.6",
+     "group": "MATH500",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Minerva",
+     "value": "28.9",
+     "group": "Minerva",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "OMATH-E",
+     "value": "8.4",
+     "group": "OMATH-E",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "OMATH-H",
+     "value": "1.8",
+     "group": "OMATH-H",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg.",
+     "value": "26.5",
+     "group": "Avg.",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The OMATH-E column is the only one matching OlymMATH’s metric family, as the benchmark’s own metric P@1 / C@k is reported on the OMATH-Easy/OlymMATH-Easy split rather than in Avg. or the other task columns.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "AIME24",
+     "score": "20.0"
+    },
+    {
+     "metric": "AIME25",
+     "score": "17.1"
+    },
+    {
+     "metric": "AMC23",
+     "score": "53.4"
+    },
+    {
+     "metric": "BeAIME",
+     "score": "6.6"
+    },
+    {
+     "metric": "MATH500",
+     "score": "75.6"
+    },
+    {
+     "metric": "Minerva",
+     "score": "28.9"
+    },
+    {
+     "metric": "OMATH-E",
+     "score": "8.4"
+    },
+    {
+     "metric": "OMATH-H",
+     "score": "1.8"
+    },
+    {
+     "metric": "Avg.",
+     "score": "26.5"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.00759",
+   "sysk": "a2dours"
+  },
+  {
+   "m": "Pass@k Training",
+   "s": "15.4",
+   "n": 15.4,
+   "sd": "15.4",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Pass@1/Pass@k",
+   "sub": "fine_tuned",
+   "sub_why": "Paper says it adapts Qwen2.5 models and trains with DAPO",
+   "mnote": {
+    "kind": "other",
+    "label": "Pass@1/Pass@k",
+    "why": "this row reports Pass@1/Pass@k; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the OlymMATH-Easy/OlymMATH-Hard table and the row labeled '+ P@k T.' under RLVR on LLaMA3.2-3B-Instruct. The last entry is '5.0/15.4', so 15.4 is the Pass@k value for this method. 'Pass@k Training' is a sentence fragment/abbreviation, not a standalone system name.",
+   "bq": "In this section, to further verify the effectiveness of Pass@k Training, we provide the performance of various LLMs trained through Pass@k Training on Mathematical Tasks (\\ie AIME 2024~\\cite{70:aime24}, AIME 2025~\\cite{33:aime25}, and OlymMATH~\\cite{71:journals/corr/abs-2503-21380}) and Synthetic Puzzle Task (\\ie Enigmata~\\cite{30:journals/corr/abs-2505-19914}).",
+   "sq": "+ P@k T. & 12.7/32.0 & 1.7/12.9 & 3.7/8.8 & 1.7/7.7 & 5.0/\\textbf{15.4} \\\\",
+   "ev": [],
+   "paper": "Pass@k Training for Adaptively Balancing Exploration and Exploitation of Large R",
+   "arxiv": "2508.10751",
+   "raw": "Pass@k Training",
+   "renamed": "title",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Pass@1/Pass@k Performance on mathematical tasks of LLaMA and DeepSeek-R1-Distill-Qwen models trained through different RLVR approaches. ``P@1 T.'' and ``P@k T.'' denote the Pass@1 Training and Pass@k Training with analytical derivation, respectively. ``(P@k T. + P@1 T.) 2'' refers to that t",
+    "row_group": "RLVR on LLaMA3.2-3B-Instruct (Pass@1/Pass@k)",
+    "row_label": "+ P@k T.",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "+ P@k T."
+     },
+     {
+      "index": 1,
+      "group": "AIME 2024",
+      "header": "AIME 2024",
+      "direction": null,
+      "value": "12.7/32.0"
+     },
+     {
+      "index": 2,
+      "group": "AIME 2025",
+      "header": "AIME 2025",
+      "direction": null,
+      "value": "1.7/12.9"
+     },
+     {
+      "index": 3,
+      "group": "OlymMATH-Easy",
+      "header": "OlymMATH-Easy",
+      "direction": null,
+      "value": "3.7/8.8"
+     },
+     {
+      "index": 4,
+      "group": "OlymMATH-Hard",
+      "header": "OlymMATH-Hard",
+      "direction": null,
+      "value": "1.7/7.7"
+     },
+     {
+      "index": 5,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "5.0/15.4"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "RLVR on LLaMA3.2-3B-Instruct (Pass@1/Pass@k)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "AIME 2024",
+     "score": "8.8"
+    },
+    {
+     "metric": "AIME 2025",
+     "score": "1.7"
+    },
+    {
+     "metric": "OlymMATH-Easy",
+     "score": "7.7"
+    },
+    {
+     "metric": "OlymMATH-Hard",
+     "score": "5.0"
+    },
+    {
+     "metric": "Avg.",
+     "score": "15.4"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.10751",
+   "sysk": "passktraining"
+  },
+  {
+   "m": "agent distillation (ours / agent distillation)",
+   "s": "4.5",
+   "n": 4.5,
+   "sd": "4.50",
+   "conv": true,
+   "mk": "exact match",
+   "mkname": "exact match",
+   "metric": "exact match",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "exact match",
+    "why": "this row reports exact match; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — unresolved macro in the name",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the table comparing teacher/student pairs on OlymMATH; the 32B teacher with 1.5B student row lists Olym-MATH = 4.5, matching the claimed agent distillation result in the surrounding context.",
+   "bq": "& Out-of-domain & OlymMath~\\citep{OlymMath} & Olympiad-level problems& 200 \\\\",
+   "sq": "32B & 1.5B & \\bc 45.6 & 50.6 & 9.2  & 33.6 & 33.6 & 60.6 & \\bc 6.7 & 4.5 & 30.55",
+   "ev": [
+    {
+     "quote": "\\caption{Effect of temperature on math reasoning performance after agent distillation. The experiments are done with \\texttt{Qwen2.5-1.5B-Instruct} with both \\FTP and \\SAG. Bold numbers indicate the best results in each column.}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\textbf{Temperature} & \\textbf{MATH500} & \\textbf{GSM-Hard} & \\textbf{AIME} & \\textbf{OlymMATH} & \\textbf{Avg (Math)} \\\\",
+     "roles": [
+      "locates_score",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& Out-of-domain & OlymMath~\\citep{OlymMath} & Olympiad-level problems& 200 \\\\",
+     "roles": [
+      "names_benchmark",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Distilling LLM Agent into Small Models with Retrieval and Code Tools",
+   "arxiv": "2505.17612",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "To reduce evaluation cost, we limit each test set to 500 examples, following~\\citet{MINT}.",
+   "fsq_bad": null,
+   "cpq": "To reduce evaluation cost, we limit each test set to 500 examples, following~\\citet{MINT}.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Agent distillation consistently improves the performance of smaller models across both domains by enabling them to perform code execution and retrieve information for tasks adaptively.",
+    "claims_to_beat": "smaller models",
+    "on_what": "the average accuracy of four factual reasoning tasks and four mathematical reasoning tasks",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-Instruct series (teacher: Qwen2.5-32B-Instruct; students: Qwen2.5-Instruct 0.5B, 1.5B, 3B, 7B)",
+   "year": 2025,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.17612",
+   "sysk": "agentdistillationoursagentdistillation"
+  },
+  {
+   "m": "SCoRe-RL",
+   "s": "16.0 (Qwen2.5-7B-Instruct), 11.0 (Qwen2.5-3B-Instruct)",
+   "n": 16.0,
+   "sd": "16.0",
+   "conv": true,
+   "mk": "exact match",
+   "mkname": "exact match",
+   "metric": "exact match",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "sy-shi/RLAIF_ScoreDiff",
+   "cov": "partial",
+   "pushed": "2024-10-03T02:17:19Z",
+   "archived": false,
+   "stars": 3,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quote matches the SCoRe-RL row in the OlymMATH table. The surrounding header shows OlymMATH is one of the benchmarks, and the table states all math tasks use exact match. The same row appears under Student: Qwen2.5-7B-Instruct and Student: Qwen2.5-3B-Instruct, with OlymMATH scores 16.0 and 11.0 respectively.",
+   "bq": null,
+   "sq": "\\emph{SCoRe-RL} & 80.2 & 79.7 & 21.2 & 16.0 & 49.3 \\\\",
+   "ev": [
+    {
+     "quote": "Method & MATH500 & GSM-Hard & AIME & OlymMATH & Avg. \\\\",
+     "roles": [
+      "locates_score",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& OlymMath~\\citep{sun2025challenging} & 200 problems & Olympiad-level mathematics to evaluate the model's abilities in hard cases. \\\\",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "From Correction to Mastery: Reinforced Distillation of Large Language Model Agen",
+   "arxiv": "2509.14257",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "& OlymMath~\\citep{sun2025challenging} & 200 problems & Olympiad-level mathematics to evaluate the model's abilities in hard cases. \\\\",
+   "fsq_bad": null,
+   "cpq": "while mathematical reasoning and deep search correctness are judged by \\texttt{Qwen2.5-72B-Instruct} under the \\emph{LLM-as-a-judge} paradigm~\\citep{zheng2023judging}.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Comparison with Agent Distillation~ on mathematical tasks. Results with a gray background are reported from the original paper. All math tasks are evaluated by exact match, consistent with the original paper. % The Agent Distillation model is trained using the BC algorithm",
+    "row_group": "Student: Qwen2.5-7B-Instruct",
+    "row_label": "SCoRe-RL",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "SCoRe-RL"
+     },
+     {
+      "index": 1,
+      "group": "MATH500",
+      "header": "MATH500",
+      "direction": null,
+      "value": "80.2"
+     },
+     {
+      "index": 2,
+      "group": "GSM-Hard",
+      "header": "GSM-Hard",
+      "direction": null,
+      "value": "79.7"
+     },
+     {
+      "index": 3,
+      "group": "AIME",
+      "header": "AIME",
+      "direction": null,
+      "value": "21.2"
+     },
+     {
+      "index": 4,
+      "group": "OlymMATH",
+      "header": "OlymMATH",
+      "direction": null,
+      "value": "16.0"
+     },
+     {
+      "index": 5,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "49.3"
+     }
+    ]
+   },
+   "col": "OlymMATH",
+   "col_dir": null,
+   "group": "Student: Qwen2.5-7B-Instruct",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "MATH500",
+     "value": "80.2",
+     "group": "MATH500",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "GSM-Hard",
+     "value": "79.7",
+     "group": "GSM-Hard",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "AIME",
+     "value": "21.2",
+     "group": "AIME",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "OlymMATH",
+     "value": "16.0",
+     "group": "OlymMATH",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg.",
+     "value": "49.3",
+     "group": "Avg.",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The OlymMATH column matches the benchmark’s own metric for OlymMATH.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MATH500",
+     "score": "80.2"
+    },
+    {
+     "metric": "GSM-Hard",
+     "score": "79.7"
+    },
+    {
+     "metric": "AIME",
+     "score": "21.2"
+    },
+    {
+     "metric": "OlymMATH",
+     "score": "16.0"
+    },
+    {
+     "metric": "Avg.",
+     "score": "49.3"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-7B-Instruct; Qwen2.5-3B-Instruct",
+   "year": 2025,
+   "when": "2025-09",
+   "release": null,
+   "maker": null,
+   "pk": "2509.14257",
+   "sysk": "scorerl"
+  },
+  {
+   "m": "Gemini 2.5 Pro Exp 0325",
+   "s": "HARD Avg. P@1 58.4 / C@k 67.0; EASY Avg. P@1 92.2 / C@k 97.0 (ZH table: HARD Avg. P@1 55.4 / C@k 63.0; EASY Avg. P@1 90.8 / C@k 93.0)",
+   "n": 58.4,
+   "sd": "58.4",
+   "conv": true,
+   "mk": "p 1 c k",
+   "mkname": "P@1 / C@k",
+   "metric": "P@1 / C@k",
+   "sub": "frontier",
+   "sub_why": "Plain named Gemini model; no added training or wrapper stated",
+   "mnote": {
+    "kind": "other",
+    "label": "P@1 / C@k",
+    "why": "this row reports P@1 / C@k; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the claimed method exactly in the OlymMATH EN table, with HARD Avg. P@1 58.4 / C@k 67.0 and EASY Avg. P@1 92.2 / C@k 97.0. The same method also appears in the ZH table with different language-specific scores, as noted in the claim.",
+   "bq": "\\caption{{Model performance on OlymMATH sorted by model size. The abbreviations ``Alg.'', ``Geo.'', etc. represent the four categories in OlymMATH. Models sampled only 8 times are marked in \\textcolor{gray}{gray} to indicate potential instability. For brevity, only representative models are shown; see Table~\\ref{performance-en-full} and Table~\\ref{performance-zh-full} in Appendix for complete results.}}",
+   "sq": "\\textcolor{gray} {Gemini 2.5 Pro Exp 0325} & 71.5 & 76.0 & 75.5 & 84.0 & 59.0 & 72.0 & 27.5 & 36.0 & \\textbf{{58.4}} & \\textbf{{67.0}} & 92.0 & 100.0 & 97.0 & 100.0 & 98.1 & 100.0 & 84.5 & 89.7 & \\textbf{{92.2}} & \\textbf{{97.0}} \\\\",
+   "ev": [],
+   "paper": "Challenging the Boundaries of Reasoning: An Olympiad-Level Math Benchmark for La",
+   "arxiv": "2503.21380",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "All models' performance on OlymMATH (EN). Models within each model size group are sorted by release time. The abbreviations ``Alg.'', ``Geo.'', ``Num.'', and ``Com.'' represent the four categories in OlymMATH. Highest accuracy per model size is bolded. The second highest accuracy per model size is",
+    "row_group": null,
+    "row_label": "Gemini 2.5 Pro Exp 0325",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% Headers remain the same as before 3.5*Model",
+      "header": "% Headers remain the same as before 3.5*Model",
+      "direction": null,
+      "value": "Gemini 2.5 Pro Exp 0325"
+     },
+     {
+      "index": 1,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "71.5"
+     },
+     {
+      "index": 2,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "76.0"
+     },
+     {
+      "index": 3,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "75.5"
+     },
+     {
+      "index": 4,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "84.0"
+     },
+     {
+      "index": 5,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "59.0"
+     },
+     {
+      "index": 6,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "72.0"
+     },
+     {
+      "index": 7,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "27.5"
+     },
+     {
+      "index": 8,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "36.0"
+     },
+     {
+      "index": 9,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "58.4"
+     },
+     {
+      "index": 10,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "67.0"
+     },
+     {
+      "index": 11,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "92.0"
+     },
+     {
+      "index": 12,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "100.0"
+     },
+     {
+      "index": 13,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "97.0"
+     },
+     {
+      "index": 14,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "100.0"
+     },
+     {
+      "index": 15,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "98.1"
+     },
+     {
+      "index": 16,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "100.0"
+     },
+     {
+      "index": 17,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "84.5"
+     },
+     {
+      "index": 18,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "89.7"
+     },
+     {
+      "index": 19,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "92.2"
+     },
+     {
+      "index": 20,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "97.0"
+     }
+    ]
+   },
+   "col": "P@1",
+   "col_dir": null,
+   "group": "OlymMATH-HARD (EN) & 10cOlymMATH-EASY (EN)",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "P@1",
+     "value": "71.5",
+     "group": "OlymMATH-HARD (EN)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "C@k",
+     "value": "76.0",
+     "group": "OlymMATH-HARD (EN)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "P@1",
+     "value": "75.5",
+     "group": "OlymMATH-HARD (EN)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "C@k",
+     "value": "84.0",
+     "group": "OlymMATH-HARD (EN)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "P@1",
+     "value": "59.0",
+     "group": "OlymMATH-HARD (EN)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "C@k",
+     "value": "72.0",
+     "group": "OlymMATH-HARD (EN)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "P@1",
+     "value": "27.5",
+     "group": "OlymMATH-HARD (EN)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "C@k",
+     "value": "36.0",
+     "group": "OlymMATH-HARD (EN)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "P@1",
+     "value": "58.4",
+     "group": "OlymMATH-HARD (EN)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "C@k",
+     "value": "67.0",
+     "group": "OlymMATH-HARD (EN)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "P@1",
+     "value": "92.0",
+     "group": "OlymMATH-EASY (EN)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "C@k",
+     "value": "100.0",
+     "group": "OlymMATH-EASY (EN)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "P@1",
+     "value": "97.0",
+     "group": "OlymMATH-EASY (EN)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "C@k",
+     "value": "100.0",
+     "group": "OlymMATH-EASY (EN)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "P@1",
+     "value": "98.1",
+     "group": "OlymMATH-EASY (EN)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "C@k",
+     "value": "100.0",
+     "group": "OlymMATH-EASY (EN)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "P@1",
+     "value": "84.5",
+     "group": "OlymMATH-EASY (EN)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "C@k",
+     "value": "89.7",
+     "group": "OlymMATH-EASY (EN)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "P@1",
+     "value": "92.2",
+     "group": "OlymMATH-EASY (EN)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "C@k",
+     "value": "97.0",
+     "group": "OlymMATH-EASY (EN)",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header `P@1` matches the benchmark’s own metric `P@1 / C@k`, so column 1 reports the benchmark metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Gemini 2.5 Pro Exp 0325",
+   "year": null,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.21380",
+   "sysk": "gemini25proexp0325"
+  },
+  {
+   "m": "Qwen3 (0.6B, Think)",
+   "s": "HARD Avg. P@1 36.5 / C@k 41.0; EASY Avg. P@1 90.5 / C@k 98.0 (ZH table: HARD Avg. P@1 55.4 / C@k 63.0; EASY Avg. P@1 90.8 / C@k 93.0)",
+   "n": 36.5,
+   "sd": "36.5",
+   "conv": true,
+   "mk": "p 1 c k",
+   "mkname": "P@1 / C@k",
+   "metric": "P@1 / C@k",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row exactly matches Qwen3 (235B-A22B, Think) in the EN table on OlymMATH. The claimed 0.6B size is inconsistent with the evidence, but the score itself belongs to this real system. The surrounding context also shows the row and the bolded values 36.5/41.0 and 90.5/98.0.",
+   "bq": "\\textcolor{gray} {Qwen3 (235B-A22B, Think)} & 48.0 & 52.0 & 49.5 & 60.0 & 38.0 & 36.0 & 10.5 & 16.0 & \\textbf{36.5} & \\textbf{41.0} & 93.5 & 100.0 & 92.4 & 100.0 & 99.0 & 100.0 & 81.9 & 93.1 & \\textbf{90.5} & \\textbf{98.0} \\\\",
+   "sq": "\\textcolor{gray} {Qwen3 (235B-A22B, Think)} & 48.0 & 52.0 & 49.5 & 60.0 & 38.0 & 36.0 & 10.5 & 16.0 & \\textbf{36.5} & \\textbf{41.0} & 93.5 & 100.0 & 92.4 & 100.0 & 99.0 & 100.0 & 81.9 & 93.1 & \\textbf{90.5} & \\textbf{98.0} \\\\",
+   "ev": [],
+   "paper": "Challenging the Boundaries of Reasoning: An Olympiad-Level Math Benchmark for La",
+   "arxiv": "2503.21380",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "All models' performance on OlymMATH (EN). Models within each model size group are sorted by release time. The abbreviations ``Alg.'', ``Geo.'', ``Num.'', and ``Com.'' represent the four categories in OlymMATH. Highest accuracy per model size is bolded. The second highest accuracy per model size is",
+    "row_group": null,
+    "row_label": "Qwen3 (235B-A22B, Think)",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% Headers remain the same as before 3.5*Model",
+      "header": "% Headers remain the same as before 3.5*Model",
+      "direction": null,
+      "value": "Qwen3 (235B-A22B, Think)"
+     },
+     {
+      "index": 1,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "48.0"
+     },
+     {
+      "index": 2,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "52.0"
+     },
+     {
+      "index": 3,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "49.5"
+     },
+     {
+      "index": 4,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "60.0"
+     },
+     {
+      "index": 5,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "38.0"
+     },
+     {
+      "index": 6,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "36.0"
+     },
+     {
+      "index": 7,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "10.5"
+     },
+     {
+      "index": 8,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "16.0"
+     },
+     {
+      "index": 9,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "36.5"
+     },
+     {
+      "index": 10,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "41.0"
+     },
+     {
+      "index": 11,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "93.5"
+     },
+     {
+      "index": 12,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "100.0"
+     },
+     {
+      "index": 13,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "92.4"
+     },
+     {
+      "index": 14,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "100.0"
+     },
+     {
+      "index": 15,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "99.0"
+     },
+     {
+      "index": 16,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "100.0"
+     },
+     {
+      "index": 17,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "81.9"
+     },
+     {
+      "index": 18,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "93.1"
+     },
+     {
+      "index": 19,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "90.5"
+     },
+     {
+      "index": 20,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "98.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "OlymMATH-HARD (EN) & 10cOlymMATH-EASY (EN)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.21380",
+   "sysk": "qwen306bthink"
+  },
+  {
+   "m": "Qwen3 (4B, Think)",
+   "s": "HARD Avg. P@1 13.9 / C@k 16.0; EASY Avg. P@1 72.8 / C@k 87.0 (ZH table: HARD Avg. P@1 8.3 / C@k 13.0; EASY Avg. P@1 59.7 / C@k 74.0)",
+   "n": 13.9,
+   "sd": "13.9",
+   "conv": true,
+   "mk": "p 1 c k",
+   "mkname": "P@1 / C@k",
+   "metric": "P@1 / C@k",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the claimed row exactly in the OlymMATH-HARD (EN) and OlymMATH-EASY (EN) columns for Qwen3 (4B, Think). The ZH values were not visible in the excerpt, but the EN values are clearly correct and the benchmark/table context matches.",
+   "bq": "Qwen3 (4B, Think) & 18.1 & 20.0 & 14.8 & 12.0 & 19.8 & 28.0 & 3.1 & 4.0 & \\textbf{13.9} & \\textbf{16.0} & 76.4 & 92.0 & 79.1 & 97.0 & 85.1 & 84.6 & 57.1 & 72.4 & \\textbf{72.8} & \\textbf{87.0} \\\\",
+   "sq": "Qwen3 (4B, Think) & 18.1 & 20.0 & 14.8 & 12.0 & 19.8 & 28.0 & 3.1 & 4.0 & \\textbf{13.9} & \\textbf{16.0} & 76.4 & 92.0 & 79.1 & 97.0 & 85.1 & 84.6 & 57.1 & 72.4 & \\textbf{72.8} & \\textbf{87.0} \\\\",
+   "ev": [],
+   "paper": "Challenging the Boundaries of Reasoning: An Olympiad-Level Math Benchmark for La",
+   "arxiv": "2503.21380",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "All models' performance on OlymMATH (EN). Models within each model size group are sorted by release time. The abbreviations ``Alg.'', ``Geo.'', ``Num.'', and ``Com.'' represent the four categories in OlymMATH. Highest accuracy per model size is bolded. The second highest accuracy per model size is",
+    "row_group": null,
+    "row_label": "Qwen3 (4B, Think)",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% Headers remain the same as before 3.5*Model",
+      "header": "% Headers remain the same as before 3.5*Model",
+      "direction": null,
+      "value": "Qwen3 (4B, Think)"
+     },
+     {
+      "index": 1,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "18.1"
+     },
+     {
+      "index": 2,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "20.0"
+     },
+     {
+      "index": 3,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "14.8"
+     },
+     {
+      "index": 4,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "12.0"
+     },
+     {
+      "index": 5,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "19.8"
+     },
+     {
+      "index": 6,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "28.0"
+     },
+     {
+      "index": 7,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "3.1"
+     },
+     {
+      "index": 8,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "4.0"
+     },
+     {
+      "index": 9,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "13.9"
+     },
+     {
+      "index": 10,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "16.0"
+     },
+     {
+      "index": 11,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "76.4"
+     },
+     {
+      "index": 12,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "92.0"
+     },
+     {
+      "index": 13,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "79.1"
+     },
+     {
+      "index": 14,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "97.0"
+     },
+     {
+      "index": 15,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "85.1"
+     },
+     {
+      "index": 16,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "84.6"
+     },
+     {
+      "index": 17,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "57.1"
+     },
+     {
+      "index": 18,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "72.4"
+     },
+     {
+      "index": 19,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "72.8"
+     },
+     {
+      "index": 20,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "87.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "OlymMATH-HARD (EN) & 10cOlymMATH-EASY (EN)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.21380",
+   "sysk": "qwen34bthink"
+  },
+  {
+   "m": "DS-R1-Distill (7B)",
+   "s": "HARD Avg. P@1 11.1 / C@k 22.0; EASY Avg. P@1 47.5 / C@k 77.0 (ZH table: HARD Avg. P@1 5.3 / C@k 7.0; EASY Avg. P@1 31.5 / C@k 49.0)",
+   "n": 11.1,
+   "sd": "11.1",
+   "conv": true,
+   "mk": "p 1 c k",
+   "mkname": "P@1 / C@k",
+   "metric": "P@1 / C@k",
+   "sub": "fine_tuned",
+   "sub_why": "Named Distill and reported as DS-R1-Distill (7B)",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The extracted row exactly matches the DS-R1-Distill (7B) entry in the OlymMATH table, including the HARD and EASY Avg. P@1/C@k values and the corresponding ZH table values in the surrounding context. DS-R1-Distill appears to be a real system name.",
+   "bq": "DS-R1-Distill (7B) & 15.6 & 36.0 & 12.6 & 24.0 & 13.1 & 24.0 & 3.1 & 4.0 & 11.1 & 22.0 & 52.8 & 84.0 & 49.6 & 84.8 & 62.5 & 84.6 & 33.9 & 58.6 & 47.5 & 77.0 \\\\",
+   "sq": "DS-R1-Distill (7B) & 15.6 & 36.0 & 12.6 & 24.0 & 13.1 & 24.0 & 3.1 & 4.0 & 11.1 & 22.0 & 52.8 & 84.0 & 49.6 & 84.8 & 62.5 & 84.6 & 33.9 & 58.6 & 47.5 & 77.0 \\\\",
+   "ev": [],
+   "paper": "Challenging the Boundaries of Reasoning: An Olympiad-Level Math Benchmark for La",
+   "arxiv": "2503.21380",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "All models' performance on OlymMATH (EN). Models within each model size group are sorted by release time. The abbreviations ``Alg.'', ``Geo.'', ``Num.'', and ``Com.'' represent the four categories in OlymMATH. Highest accuracy per model size is bolded. The second highest accuracy per model size is",
+    "row_group": null,
+    "row_label": "DS-R1-Distill (7B)",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% Headers remain the same as before 3.5*Model",
+      "header": "% Headers remain the same as before 3.5*Model",
+      "direction": null,
+      "value": "DS-R1-Distill (7B)"
+     },
+     {
+      "index": 1,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "15.6"
+     },
+     {
+      "index": 2,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "36.0"
+     },
+     {
+      "index": 3,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "12.6"
+     },
+     {
+      "index": 4,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "24.0"
+     },
+     {
+      "index": 5,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "13.1"
+     },
+     {
+      "index": 6,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "24.0"
+     },
+     {
+      "index": 7,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "3.1"
+     },
+     {
+      "index": 8,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "4.0"
+     },
+     {
+      "index": 9,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "11.1"
+     },
+     {
+      "index": 10,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "22.0"
+     },
+     {
+      "index": 11,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "52.8"
+     },
+     {
+      "index": 12,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "84.0"
+     },
+     {
+      "index": 13,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "49.6"
+     },
+     {
+      "index": 14,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "84.8"
+     },
+     {
+      "index": 15,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "62.5"
+     },
+     {
+      "index": 16,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "84.6"
+     },
+     {
+      "index": 17,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "33.9"
+     },
+     {
+      "index": 18,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "58.6"
+     },
+     {
+      "index": 19,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "47.5"
+     },
+     {
+      "index": 20,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "77.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "OlymMATH-HARD (EN) & 10cOlymMATH-EASY (EN)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.21380",
+   "sysk": "dsr1distill7b"
+  },
+  {
+   "m": "QwQ (32B)",
+   "s": "HARD Avg. P@1 23.1 / C@k 28.0; EASY Avg. P@1 84.0 / C@k 97.0 (ZH table: HARD Avg. P@1 14.1 / C@k 16.0; EASY Avg. P@1 74.3 / C@k 89.0)",
+   "n": 23.1,
+   "sd": "23.1",
+   "conv": true,
+   "mk": "p 1 c k",
+   "mkname": "P@1 / C@k",
+   "metric": "P@1 / C@k",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches QwQ (32B) in the OlymMATH table. The extractor’s values align with the row: HARD Avg. P@1 23.1 / C@k 28.0 and EASY Avg. P@1 84.0 / C@k 97.0. The surrounding context confirms this is the correct method and benchmark, including the ZH table values in the same row.",
+   "bq": "QwQ (32B) & 32.9 & 28.0 & 26.6 & 36.0 & 26.7 & 44.0 & 6.2 & 4.0 & \\underline{23.1} & 28.0 & 91.8 & 100.0 & 87.0 & 100.0 & 95.0 & 100.0 & 69.0 & 89.7 & \\textbf{84.0} & \\textbf{97.0} \\\\",
+   "sq": "QwQ (32B) & 32.9 & 28.0 & 26.6 & 36.0 & 26.7 & 44.0 & 6.2 & 4.0 & \\underline{23.1} & 28.0 & 91.8 & 100.0 & 87.0 & 100.0 & 95.0 & 100.0 & 69.0 & 89.7 & \\textbf{84.0} & \\textbf{97.0} \\\\",
+   "ev": [],
+   "paper": "Challenging the Boundaries of Reasoning: An Olympiad-Level Math Benchmark for La",
+   "arxiv": "2503.21380",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "All models' performance on OlymMATH (EN). Models within each model size group are sorted by release time. The abbreviations ``Alg.'', ``Geo.'', ``Num.'', and ``Com.'' represent the four categories in OlymMATH. Highest accuracy per model size is bolded. The second highest accuracy per model size is",
+    "row_group": null,
+    "row_label": "QwQ (32B)",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% Headers remain the same as before 3.5*Model",
+      "header": "% Headers remain the same as before 3.5*Model",
+      "direction": null,
+      "value": "QwQ (32B)"
+     },
+     {
+      "index": 1,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "32.9"
+     },
+     {
+      "index": 2,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "28.0"
+     },
+     {
+      "index": 3,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "26.6"
+     },
+     {
+      "index": 4,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "36.0"
+     },
+     {
+      "index": 5,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "26.7"
+     },
+     {
+      "index": 6,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "44.0"
+     },
+     {
+      "index": 7,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "6.2"
+     },
+     {
+      "index": 8,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "4.0"
+     },
+     {
+      "index": 9,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "23.1"
+     },
+     {
+      "index": 10,
+      "group": "OlymMATH-HARD (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "28.0"
+     },
+     {
+      "index": 11,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "91.8"
+     },
+     {
+      "index": 12,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "100.0"
+     },
+     {
+      "index": 13,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "87.0"
+     },
+     {
+      "index": 14,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "100.0"
+     },
+     {
+      "index": 15,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "95.0"
+     },
+     {
+      "index": 16,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "100.0"
+     },
+     {
+      "index": 17,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "69.0"
+     },
+     {
+      "index": 18,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "89.7"
+     },
+     {
+      "index": 19,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "P@1",
+      "direction": null,
+      "value": "84.0"
+     },
+     {
+      "index": 20,
+      "group": "OlymMATH-EASY (EN)",
+      "header": "C@k",
+      "direction": null,
+      "value": "97.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "OlymMATH-HARD (EN) & 10cOlymMATH-EASY (EN)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.21380",
+   "sysk": "qwq32b"
+  },
+  {
+   "m": "OpenAI o3-mini (high)",
+   "s": "HARD Avg. P@1 31.2 / C@k 39.0; EASY Avg. P@1 91.4 / C@k 97.0 (ZH table: HARD Avg. P@1 32.9 / C@k 42.0; EASY Avg. P@1 90.5 / C@k 97.0)",
+   "n": 31.2,
+   "sd": "31.2",
+   "conv": true,
+   "mk": "p 1 c k",
+   "mkname": "P@1 / C@k",
+   "metric": "P@1 / C@k",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row exactly matches OpenAI o3-mini (high) in the OlymMATH table. The highlighted values 31.2 / 39.0 for HARD Avg. P@1 / C@k and 91.4 / 97.0 for EASY Avg. P@1 / C@k appear in the row, with the ZH variants also present in the surrounding context.",
+   "bq": "\\textcolor{gray}{OpenAI o3-mini (high)} & 29.5 & 32.0 & 29.0 & 44.0 & 49.5 & 60.0 & 17.0 & 20.0 & {31.2} & {39.0} & 93.0 & 92.0 & 89.8 & 100.0 & 97.1 & 100.0 & 89.2 & 96.6 & {91.4} & \\textbf{97.0} \\\\",
+   "sq": "\\textcolor{gray}{OpenAI o3-mini (high)} & 29.5 & 32.0 & 29.0 & 44.0 & 49.5 & 60.0 & 17.0 & 20.0 & {31.2} & {39.0} & 93.0 & 92.0 & 89.8 & 100.0 & 97.1 & 100.0 & 89.2 & 96.6 & {91.4} & \\textbf{97.0} \\\\",
+   "ev": [],
+   "paper": "Challenging the Boundaries of Reasoning: An Olympiad-Level Math Benchmark for La",
+   "arxiv": "2503.21380",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Model performance on OlymMATH sorted by model size. The abbreviations ``Alg.'', ``Geo.'', etc. represent the four categories in OlymMATH. Models sampled only 8 times are marked in gray to indicate potential instability. For brevity, only representative models are shown; see Table~",
+    "row_group": "English (EN)",
+    "row_label": "OpenAI o3-mini (high)",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "3.5*Model",
+      "header": "3.5*Model",
+      "direction": null,
+      "value": "OpenAI o3-mini (high)"
+     },
+     {
+      "index": 1,
+      "group": "OlymMATH-HARD",
+      "header": "P@1",
+      "direction": null,
+      "value": "29.5"
+     },
+     {
+      "index": 2,
+      "group": "OlymMATH-HARD",
+      "header": "C@k",
+      "direction": null,
+      "value": "32.0"
+     },
+     {
+      "index": 3,
+      "group": "OlymMATH-HARD",
+      "header": "P@1",
+      "direction": null,
+      "value": "29.0"
+     },
+     {
+      "index": 4,
+      "group": "OlymMATH-HARD",
+      "header": "C@k",
+      "direction": null,
+      "value": "44.0"
+     },
+     {
+      "index": 5,
+      "group": "OlymMATH-HARD",
+      "header": "P@1",
+      "direction": null,
+      "value": "49.5"
+     },
+     {
+      "index": 6,
+      "group": "OlymMATH-HARD",
+      "header": "C@k",
+      "direction": null,
+      "value": "60.0"
+     },
+     {
+      "index": 7,
+      "group": "OlymMATH-HARD",
+      "header": "P@1",
+      "direction": null,
+      "value": "17.0"
+     },
+     {
+      "index": 8,
+      "group": "OlymMATH-HARD",
+      "header": "C@k",
+      "direction": null,
+      "value": "20.0"
+     },
+     {
+      "index": 9,
+      "group": "OlymMATH-HARD",
+      "header": "P@1",
+      "direction": null,
+      "value": "31.2"
+     },
+     {
+      "index": 10,
+      "group": "OlymMATH-HARD",
+      "header": "C@k",
+      "direction": null,
+      "value": "39.0"
+     },
+     {
+      "index": 11,
+      "group": "OlymMATH-EASY",
+      "header": "P@1",
+      "direction": null,
+      "value": "93.0"
+     },
+     {
+      "index": 12,
+      "group": "OlymMATH-EASY",
+      "header": "C@k",
+      "direction": null,
+      "value": "92.0"
+     },
+     {
+      "index": 13,
+      "group": "OlymMATH-EASY",
+      "header": "P@1",
+      "direction": null,
+      "value": "89.8"
+     },
+     {
+      "index": 14,
+      "group": "OlymMATH-EASY",
+      "header": "C@k",
+      "direction": null,
+      "value": "100.0"
+     },
+     {
+      "index": 15,
+      "group": "OlymMATH-EASY",
+      "header": "P@1",
+      "direction": null,
+      "value": "97.1"
+     },
+     {
+      "index": 16,
+      "group": "OlymMATH-EASY",
+      "header": "C@k",
+      "direction": null,
+      "value": "100.0"
+     },
+     {
+      "index": 17,
+      "group": "OlymMATH-EASY",
+      "header": "P@1",
+      "direction": null,
+      "value": "89.2"
+     },
+     {
+      "index": 18,
+      "group": "OlymMATH-EASY",
+      "header": "C@k",
+      "direction": null,
+      "value": "96.6"
+     },
+     {
+      "index": 19,
+      "group": "OlymMATH-EASY",
+      "header": "P@1",
+      "direction": null,
+      "value": "91.4"
+     },
+     {
+      "index": 20,
+      "group": "OlymMATH-EASY",
+      "header": "C@k",
+      "direction": null,
+      "value": "97.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "English (EN)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.21380",
+   "sysk": "openaio3minihigh"
+  },
+  {
+   "m": "SvS",
+   "s": "56.7",
+   "n": 56.7,
+   "sd": "56.7",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "performance / accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "performance / accuracy",
+    "why": "this row reports performance / accuracy; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "MasterVito/SvS",
+   "cov": "full",
+   "pushed": "2025-12-13T20:58:52Z",
+   "archived": false,
+   "stars": 55,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is SvS under Qwen2.5-32B-Instruct with training data M12k. The 56.7 value is the Olympiad Bench score in that row, which corresponds to the OlymMATH benchmark aliasing in the prompt context. This is a real system/method name, not a fragment.",
+   "bq": "To more comprehensively evaluate the models' advanced reasoning capabilities, we also evaluated their \\textit{Pass@k} and \\textit{Pass@1} (average 32 times) performance on additional challenging benchmarks, including OlymMATH~\\citep{sun2025challenging} and Math-24o~\\citep{math24o2024}.",
+   "sq": "\\rowcolor{blue!8}\n$\\drsh$~SvS & M12k & 96.1 & 87.2 & 46.0 & 56.7 & 78.7 & 80.0 & 30.0 & 26.7 & 14.0 &  57.3 \\\\",
+   "ev": [
+    {
+     "quote": "The \\cellblue{$\\boldsymbol{\\Delta}$} row shows the improvement of $SvS$~over standard RLVR.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "The BAIME, Math24o, OlymE, and OlymH benchmarks correspond to",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "the en-easy and en-hard subsets of",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\href{https://huggingface.co/datasets/RUC-AIBOX/OlymMATH}{OlymMATH}, respectively.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Beyond Pass@1: Self-Play with Variational Problem Synthesis Sustains RLVR",
+   "arxiv": "2508.14029",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "we also evaluated their \\textit{Pass@k} and \\textit{Pass@1} (average 32 times) performance on additional challenging benchmarks, including OlymMATH~\\citep{sun2025challenging} and Math-24o~\\citep{math24o2024}.",
+   "fsq_bad": null,
+   "cpq": "During evaluation, we use vLLM~\\citep{kwon2023efficient} with inference hyperparameters set to a temperature of 1.0, a top-p value of 0.7, and a max response length of 8,192, except in \\textit{Pass@k} scaling experiments, where the length is increased to 24,576. For \\textit{Pass@k} evaluation, we employ an unbiased estimation method~\\citep{chen2021evaluating} to reduce the high variance from single evaluations.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "performance",
+     "score": "14.0"
+    },
+    {
+     "metric": "accuracy",
+     "score": "57.3"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-32B-Instruct",
+   "year": 2025,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.14029",
+   "sysk": "svs"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 2,
+ "legitimacy": "ok",
+ "independent_adopters": 13,
+ "official": false,
+ "board_failed": null
+}

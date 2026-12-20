@@ -1,0 +1,33 @@
+{
+  "benchmark": "Test of Time - ToT-Semantic (2,800 questions)",
+  "web_mode": "none",
+  "k": 1,
+  "budget_turns": 8,
+  "eval_n": 2800,
+  "eval_scope": "full_tot_semantic_test",
+  "metric": "Exact Match, micro over 2,800, byte-for-byte and case-sensitive with the remove-spaces rule for entity ids; aggregate() also rebuilds EM per question_type (8 x 350) and per graph generator (7 x 400)",
+  "sota_score": 93.1,
+  "sota_system": "EchoMem-I (REMem-Iterative), GPT-4.1-mini-2025-04-14 + NV-Embed-v2, max 5 agentic steps, arXiv:2602.13530, code intuit-ai-research/REMem @d87840be922c9815a3c97ec24d9c25e4af5c295a",
+  "post_cutoff": false,
+  "tools_required": [],
+  "needs_env": false,
+  "emit_n": 2800,
+  "emit_n_note": "The number of instances to emit. eval_n records what the SOTA agent's paper evaluated; the two coincide here because the emitted set is the same 2,800 rows.",
+  "web_mode_source": "REMem-I (GPT-4.1-mini + NV-Embed-v2, at most 5 agentic steps) embeds and retrieves over the temporal context given in the prompt, not the web; NV-Embed-v2 is an embedding model over that context. Test of Time is synthetic temporal reasoning: there is no external source to consult.",
+  "metric_source": {
+    "scorer": "intuit-ai-research/REMem @d87840be922c9815a3c97ec24d9c25e4af5c295a examples/tot_semantic_overall_eval.py lines 116-126 (remove_spaces_from_prediction when the prediction starts with 'E', then `pred in gold_answers`, no strip). This is the code behind the published 93.1. Test of Time itself ships no executable harness: the paper announces an evaluation framework, but the dataset repository at the pinned revision holds data only and no companion code repository exists."
+  },
+  "k_source": {
+    "our_k": 1,
+    "published_protocol": "means with 95% bootstrap confidence intervals",
+    "quote": "The numbers are means with 95% bootstrap confidence intervals as subscripts and superscripts (arXiv:2602.13530, Table 3 caption).",
+    "note": "The REMem paper reports a mean with bootstrap confidence intervals and states neither k nor a temperature; this benchmark is run pass@1, one attempt per question. The paper reports 93.1 EM with GPT-4.1-mini-2025-04-14 and 99.0 EM with GPT-5-chat, so the published score depends strongly on the backbone model."
+  },
+  "eval_n_note": "The REMem paper describes 2,800 queries and evaluates 'all samples from its semantic part'. REMem's copy of the evaluation set has the same 2,800 rows in the same order as tot_semantic/test.json at the pinned revision.",
+  "eval_scope_note": "Test of Time ships three parts: ToT-Arithmetic, ToT-Semantic and ToT-Semantic-Large. This benchmark folder materializes the Semantic test file only: tot_semantic/test.json, 2,800 rows, 8 question types at exactly 350 each (before_after, event_at_time_t, event_at_what_time, first_last, event_at_the_time_of_another_event, number_of_events_in_time_interval, relation_duration, timeline) over 7 graph generators at 400 each. REMem uses the same file. The dataset card of baharef/ToT describes ToT-Semantic as 1,850 examples, which does not match the 2,800 rows of the test file; a re-download should be checked against source_digests_sha256 in generator_summary.json and not against the card.",
+  "comparator_repo": {
+    "system": "EchoMem-I (REMem-Iterative)",
+    "url": "https://github.com/intuit-ai-research/REMem",
+    "commit": "d87840be922c"
+  }
+}

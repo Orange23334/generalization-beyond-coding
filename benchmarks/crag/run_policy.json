@@ -1,0 +1,26 @@
+{
+  "benchmark": "CRAG -- Comprehensive RAG Benchmark (Meta), the dataset behind the KDD Cup 2024 challenge. Evaluation set: the KG-answerable questions of the public test split (split==1 and popularity in {head,torso,tail}), n=578 = 43.3% of the 1,335 official public test set. Task variant: Task 2 with the web input emptied (KG only), which exists in no official CRAG task; it is not \"CRAG Task 2\" and its number does not sit on an official CRAG axis.",
+  "web_mode": "corpus_retrieval",
+  "k": 1,
+  "budget_turns": 12,
+  "eval_n": 578,
+  "emit_n": 578,
+  "eval_scope": "comparator_subset: the KG-answerable 43.3% of the official public test split, the set CacheRAG scored. Reproduced from the pinned release by set equality against CacheRAG's own three files (symmetric difference 0 on all 578 interaction_ids).",
+  "metric": "Truthfulness, the metric the KDD Cup awarded on: (2*n_correct + n_miss)/n - 1, identically accuracy - hallucination, computed by the repaired official CRAG grader (facebookresearch/CRAG @ad15188 local_evaluation.py L261) driving the official judge prompt (prompts/templates.py, unchanged). Micro over all 578. aggregate() returns truthfulness as its headline score and reports accuracy, hallucination, missing, and breakdowns per popularity tier and per domain beside it. The per-instance score is accuracy (1.0/0.0) because Harbor reads the per-instance number as a reward and truthfulness is signed; the signed per-item value is carried in metrics.truthfulness.",
+  "sota_score": 71.1,
+  "sota_system": "CacheRAG (arXiv:2604.26176v4; code ysunbp/CacheRAG-code @db58ba5f5cfdde70ea64080f0a5fc3020d48449e). Published Table 1 row: 0.824 accuracy / 0.112 hallucination / 0.064 missing / 0.711 truthfulness (71.1 on the 0-100 scale of sota_score), produced by CacheRAG's own scorer and judge. That scorer counts an answer as correct when it contains the gold string, so the published number is not on the axis of this folder's grader.",
+  "post_cutoff": false,
+  "tools_required": [
+    "shell",
+    "files",
+    "python"
+  ],
+  "needs_env": true,
+  "needs_env_note": "The grader is an LLM judge. The verifier phase needs OPENAI_API_KEY and OPENAI_BASE_URL (pass with `--ve`), and public network so that it can reach the judge and fetch the pinned Llama-2 tokenizer for the official 75-token trim. The agent phase needs neither: it runs under the allowlist, with the model endpoint and, in the paper's setting, the relay of the benchmark's mock knowledge-graph API reachable (run option --extra-allow-host).",
+  "web_mode_source": "CRAG is a retrieval-augmented-generation benchmark and CacheRAG is a RAG system. The web is closed for both agents: the evaluation set is the knowledge-graph subset, with no web input. In the paper's setting the agent queries the benchmark's mock knowledge-graph API (tools/make_mockapi_tasks.py); the default emission stages the knowledge-graph results as a file instead.",
+  "comparator_repo": {
+    "system": "CacheRAG",
+    "url": "https://github.com/ysunbp/CacheRAG-code",
+    "commit": "db58ba5f5cfd"
+  }
+}

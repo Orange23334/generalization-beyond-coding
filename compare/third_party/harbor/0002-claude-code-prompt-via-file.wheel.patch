@@ -1,0 +1,88 @@
+Patch against Harbor (https://github.com/harbor-framework/harbor), Apache-2.0.
+Base commit: 66af0501016cb69dd1bb186010d7b02632c7f63b (Harbor 0.20.0).
+Modified file: harbor/agents/installed/claude_code.py of an INSTALLED harbor package (pip / uv tool).
+Run from the site-packages directory that holds harbor/ and apply with -p2:
+    patch -p2 -i 0002-claude-code-prompt-via-file.wheel.patch      (or: git apply -p2 ...)
+Same change as 0002-claude-code-prompt-via-file.patch without its tests/ files.
+It applies to the harbor-0.21.0 wheel and to the base commit above with patch 0001.
+
+diff --git a/src/harbor/agents/installed/claude_code.py b/src/harbor/agents/installed/claude_code.py
+index d4aabb7..84e0ea7 100644
+--- a/src/harbor/agents/installed/claude_code.py
++++ b/src/harbor/agents/installed/claude_code.py
+@@ -1742,17 +1742,60 @@ class ClaudeCode(BaseInstalledAgent):
+         try:
+             await self._upload_base_settings(environment)
+ 
+-            instruction_shell_var = f"harbor_claude_code_instruction_{uuid.uuid4().hex}"
+-            instruction_env_var = instruction_shell_var.upper()
+-            run_env = {**env, instruction_env_var: instruction}
++            # HOW THE PROMPT REACHES CLAUDE CODE (patch 0002).
++            #
++            # Upstream carries the whole instruction in ONE environment variable of the
++            # `exec` call and prints it into `claude --print`. Linux caps a single argv or
++            # environment string at MAX_ARG_STRLEN = 131072 bytes, so an instruction over
++            # that makes the exec fail before Claude Code starts: no transcript, and a trial
++            # that reads as the agent's failure rather than the harness's. Every OOLONG
++            # prompt (579-951 KB) and four ELAIPBench prompts (133-157 KB) are over it.
++            #
++            # The prompt is uploaded out of band as a file instead (a heredoc would not help:
++            # the shell command is itself one argument of the exec), opened, UNLINKED, and
++            # copied into a pipe by a subshell that exits when the copy is done:
++            #
++            #   { exec 3< FILE; rm -f FILE; cat <&3 3<&-; } | claude ... --print
++            #
++            # `cat` starts only after `rm` returned, so the file is gone before Claude Code
++            # receives its first byte, and once `cat` exits no process holds a descriptor on
++            # the deleted inode. Leaving the file on disk hands the agent a different task:
++            # the agent can find the prompt file and work from it, which turns an in-prompt
++            # task into a staged-file task.
++            #
++            # ONE TRANSPORT FOR EVERY PROMPT, whatever its size, unlike 0001's 125 KB
++            # threshold for Codex: a single code path means every trial of a run receives its
++            # prompt the same way. Everything after the pipe -- flags, `--print`, the tee
++            # into claude-code.txt -- is unchanged.
++            import tempfile
++
++            remote_prompt_path = "/tmp/claude_prompt.txt"
++            with tempfile.NamedTemporaryFile(
++                "wb", suffix=".txt", delete=False
++            ) as _prompt_file:
++                _prompt_file.write(instruction.encode("utf-8"))
++                _local_prompt = _prompt_file.name
++            try:
++                await environment.upload_file(_local_prompt, remote_prompt_path)
++            finally:
++                Path(_local_prompt).unlink(missing_ok=True)
++            # upload_file copies as root; the agent user has to be able to open it.
++            if environment.default_user is not None:
++                _owner = shlex.quote(str(environment.default_user))
++                await self.exec_as_root(
++                    environment,
++                    command=(
++                        f"chown {_owner} {remote_prompt_path} && "
++                        f"chmod 600 {remote_prompt_path}"
++                    ),
++                )
+ 
+             await self.exec_as_agent(
+                 environment,
+                 command=(
+                     'export PATH="$HOME/.local/bin:$PATH"; '
+-                    f'{instruction_shell_var}="${instruction_env_var}"; '
+-                    f"unset {instruction_env_var}; "
+-                    f'printf "%s" "${instruction_shell_var}" | '
++                    f"{{ exec 3< {remote_prompt_path}; rm -f {remote_prompt_path}; "
++                    f"cat <&3 3<&-; }} | "
+                     f"claude --verbose --output-format=stream-json "
+                     f"{settings_flag}"
+                     f"{extra_flags}"
+@@ -1760,7 +1803,7 @@ class ClaudeCode(BaseInstalledAgent):
+                     f"--print 2>&1 | tee "
+                     f"/logs/agent/claude-code.txt"
+                 ),
+-                env=run_env,
++                env=env,
+             )
+         finally:
+             if self.config_source is not None:

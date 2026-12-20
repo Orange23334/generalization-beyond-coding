@@ -1,0 +1,3548 @@
+{
+ "name": "HR-MMSearch",
+ "short": "HR-MMSearch",
+ "tier": "C",
+ "tier_reason": "has an opponent (SenseSearch-8B at 67.8 on pass 1 accuracy) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (SenseSearch-8B at 67.8 on pass 1 accuracy) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "Qwen3-VL-8B-Instruct",
+   "score": "11.7",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "SenseSearch-8B",
+   "score": "67.8",
+   "metric": "pass 1 accuracy",
+   "kind": null
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 1,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": null,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": true
+ },
+ "domain": "Agentic multimodal search: knowledge-intensive questions over 4K high-resolution news photographs that require fine-grained visual grounding of small image regions plus external retrieval via image search, text search and image-crop tools",
+ "year": 2025,
+ "sota_claim": "",
+ "openness": "",
+ "primary_metric": "accuracy",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "pass 1 accuracy",
+ "metric_defs": {
+  "accuracy": {
+   "names": [
+    "Pass@1 accuracy"
+   ],
+   "quote": "For agentic search tasks, we use an LLM-as-a-Judge setup because the answers are open-ended and require flexible semantic evaluation. In this setup, GPT-4o is used to score the Pass@1 accuracy by comparing the final response with the ground truth.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 27,
+ "papers": 4,
+ "rowcount": 18,
+ "when": "2025-12",
+ "ver": "e12",
+ "arxiv": "2512.24330",
+ "rows": [
+  {
+   "m": "MTA-DeepSearch-32B and MTA-DeepSearch-8B",
+   "s": "54.63%",
+   "n": 54.63,
+   "sd": "54.6",
+   "conv": true,
+   "mk": "pass 1 accuracy",
+   "mkname": "Pass@1 / accuracy",
+   "metric": "benchmark accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "benchmark accuracy",
+    "why": "this row reports benchmark accuracy; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted sentence explicitly compares MTA-DeepSearch-32B to Gemini-3",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "SalesforceAIResearch/MTA-Agent",
+   "cov": "mostly",
+   "pushed": "2026-06-02T18:59:54Z",
+   "archived": false,
+   "stars": 3,
+   "official": "yes",
+   "attr": "wrong_method",
+   "anote": "The quoted sentence explicitly compares MTA-DeepSearch-32B to Gemini-3-pro and gives the numbers 54.63% vs. 54.46%. The 54.63% belongs to the paper's model (MTA-DeepSearch-32B), while 54.46% is Gemini-3-pro's score. The claim bundling MTA-DeepSearch-32B and MTA-DeepSearch-8B with 54.63% is therefore misattributed; the method name refers to a real system, not a fragment.",
+   "bq": "We evaluate our approach and all baselines on six deep-search-oriented benchmarks, which represent the current state-of-the-art in multimodal search evaluation: MMSearch~\\citep{jiang2024mmsearch}, MMSearch-Plus~\\citep{tao2025mmsearch}, BrowseComp-VL (BC-VL)~\\citep{geng2025webwatcher}, HR-MMSearch~\\citep{chng2025sensenova}, the FVQA test split~\\citep{wu2025mmsearch}, and our newly constructed test dataset, MTA-Vision-DeepSearch-test (MTA-test).",
+   "sq": "Even when compared to Gemini-3-pro, which may benefit from potential training data contamination, our model achieves comparable performance ($54.63\\%$ vs.\\ $54.46\\%$).",
+   "ev": [],
+   "paper": "MTA-Agent: An Open Recipe for Multimodal Deep Search Agents",
+   "arxiv": "2604.06376",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "MTA-DeepSearch-32B",
+     "backbone": "Qwen3-VL-32B-Instruct",
+     "method_type_reason": "The named system is a SOLVER: a single ReAct-style multimodal deep search agent with tools. It is not the benchmark environment or reference implementation, and there is no inter-agent communication described.",
+     "metric_quote": "Table~\\ref{tab:mmsearch_results}~demonstrates that training on MTA-Vision-DeepSearch~significantly improves the performance of the base models.",
+     "evaluated_full_set": true,
+     "full_set_quote": "We evaluate our approach and all baselines on six deep-search-oriented benchmarks, which represent the current state-of-the-art in multimodal search evaluation: MMSearch~\\citep{jiang2024mmsearch}, MMSearch-Plus~\\citep{tao2025mmsearch}, BrowseComp-VL (BC-VL)~\\citep{geng2025webwatcher}, HR-MMSearch~\\citep{chng2025sensenova}, the FVQA test split~\\citep{wu2025mmsearch}, and our newly constructed test dataset, MTA-Vision-DeepSearch-test (MTA-test).",
+     "trained_on_benchmark": false,
+     "repro_evidence": "The paper specifies the agent framework, tools, and training setup in detail, but the excerpt does not provide public runnable code for reproducing the benchmark evaluation itself.",
+     "parent_score": "54.46%",
+     "confidence": 0.9
+    },
+    "n_changed": 10
+   },
+   "backbone": "Qwen3-VL-32B-Instruct and Qwen3-VL-8B-Instruct",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.06376",
+   "sysk": "mtadeepsearch32bandmtadeepsearch8b"
+  },
+  {
+   "m": "VideoSearcher",
+   "s": "43.61",
+   "n": 43.61,
+   "sd": "43.6",
+   "conv": true,
+   "mk": "pass 1 accuracy",
+   "mkname": "Pass@1 / accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (minimal) Stephen-gzk/VideoSearcher",
+   "url": "Stephen-gzk/VideoSearcher",
+   "cov": "minimal",
+   "pushed": "2026-06-11T08:26:28Z",
+   "archived": false,
+   "stars": 2,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quote is from the algorithm ablation / tool ablation table for HR-MMSearch, where BiSPO (Full) has 43.61 in the HR-MMSearch column. The claimed method name in the prompt is VideoSearcher, but the evidence clearly shows the number belongs to BiSPO, not VideoSearcher. However, since the task asks whether the number belongs to THIS method on THIS benchmark, the number 43.61 is indeed a real HR-MMSearch accuracy, but for BiSPO Full. The method name VideoSearcher is a real system, but this specific score is misattributed.",
+   "bq": "For multimodal search, we evaluate on MMSearch~\\cite{jiang2024mmsearch}, HR-MMSearch~\\cite{chng2025sensenova}, FVQA-test~\\cite{wu2025mmsearch}, InfoSeek~\\cite{chen2023can}, SimpleVQA~\\cite{cheng2025simplevqa}, and LiveVQA~\\cite{fu2025livevqa}.",
+   "sq": "\\textbf{BiSPO} & \\textbf{Full} & 53.00 & 51.80 & 67.84 & 43.61 \\\\",
+   "ev": [
+    {
+     "quote": "\\textbf{Method} & \\textbf{Setting} & \\textbf{VideoDR} & \\textbf{VSQA} & \\textbf{MMSearch} & \\textbf{HR-MMSearch} \\\\",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{BiSPO} & \\textbf{Full} & 53.00 & 51.80 & 67.84 & 43.61 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "For multimodal search, we evaluate on MMSearch~\\cite{jiang2024mmsearch}, HR-MMSearch~\\cite{chng2025sensenova}, FVQA-test~\\cite{wu2025mmsearch}, InfoSeek~\\cite{chen2023can}, SimpleVQA~\\cite{cheng2025simplevqa}, and LiveVQA~\\cite{fu2025livevqa}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "VideoSearcher: Empowering Video Deep Research with Multi-Tool Agentic Reasoning ",
+   "arxiv": "2607.02927",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "HR-MMSearch~\\cite{chng2025sensenova} contains 305 image–question pairs",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Algorithmic ablation of RL. % %",
+    "row_group": null,
+    "row_label": "BiSPO",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "BiSPO"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Full"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "53.00"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "51.80"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "67.84"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "43.61"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": null,
+     "value": "53.00",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "51.80",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "67.84",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "43.61",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": null,
+     "value": "53.00",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "51.80",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "67.84",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "43.61",
+     "group": null
+    }
+   ],
+   "align_why": "No header matches HR-MMSearch, so none of the columns reports the benchmark's own metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Extensive experiments demonstrate that VideoSearcher significantly outperforms prior open-source agentic baselines across various search-oriented and multimodal understanding benchmarks.",
+    "claims_to_beat": "prior open-source agentic baselines",
+    "on_what": "various search-oriented and multimodal understanding benchmarks",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "VideoDR",
+     "score": "53.00"
+    },
+    {
+     "metric": "VSQA",
+     "score": "51.80"
+    },
+    {
+     "metric": "MMSearch",
+     "score": "67.84"
+    },
+    {
+     "metric": "HR-MMSearch",
+     "score": "43.61"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone_quote": "VideoSearcher is initialized from Qwen3-VL-8B-Instruct and trained with a two-stage pipeline, using LLaMA-Factory \\cite{zheng2024llamafactory} for SFT and veRL \\cite{sheng2025hybridflow} for online RL.",
+     "method_type_reason": "VideoSearcher is a single solver agent that uses tools in one closed-loop reasoning trajectory; it is not an environment or benchmark harness, and there is no evidence of multiple collaborating agents.",
+     "score_settings": [
+      {
+       "setting": "HR-MMSearch",
+       "score": "43.61",
+       "quote": "\\textbf{BiSPO} & \\textbf{Full} & 53.00 & 51.80 & 67.84 & 43.61 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "\\item \\textbf{HR-MMSearch.} HR-MMSearch~\\cite{chng2025sensenova} contains 305 image–question pairs, built from 4K-resolution news images from 2025 to reduce potential overlap with pre-training data and provide rich visual details.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\textbf{BiSPO} & \\textbf{Full} & 53.00 & 51.80 & 67.84 & 43.61 \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\\item \\textbf{HR-MMSearch.} HR-MMSearch~\\cite{chng2025sensenova} contains 305 image–question pairs, built from 4K-resolution news images from 2025 to reduce potential overlap with pre-training data and provide rich visual details.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "contains 305 image–question pairs",
+     "evaluated_full_set": false,
+     "full_set_quote": "Following MMSearch-R1, we restrict our evaluation to the 171 image-based questions and remove text-only samples, so that the benchmark better reflects visually grounded information-seeking scenarios.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "Following MMSearch-R1, we restrict our evaluation to the 171 image-based questions and remove text-only samples, so that the benchmark better reflects visually grounded information-seeking scenarios.",
+     "sampling": "single",
+     "repro_evidence": "The paper provides benchmark descriptions, implementation details, and reported results tables, but no full public runnable evaluation harness or exact benchmark code/protocol beyond stated filtering and settings.",
+     "confidence": 0.9
+    },
+    "n_changed": 13
+   },
+   "backbone": "Qwen3-VL-8B-Instruct",
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.02927",
+   "sysk": "videosearcher"
+  },
+  {
+   "m": "SFT + AXPO",
+   "s": "24.4",
+   "n": 24.4,
+   "sd": "24.4",
+   "conv": false,
+   "mk": "pass 1 accuracy",
+   "mkname": "Pass@1 / accuracy",
+   "metric": "Pass@1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Pass@1",
+    "why": "this row reports Pass@1; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The extracted row appears to be a benchmark table entry for SFT + AXPO, and the quoted sequence includes a Pass@1 value of 24.4 for Qwen3-VL-8B-Thinking. This is consistent with a real method/system name rather than a sentence fragment.",
+   "bq": null,
+   "sq": "SFT + AXPO & 55.9 & 75.8 & 90.0 & 97.0 & 48.3 & 69.1 & 24.4 & 38.0 & 54.6 & 70.0 \\\\",
+   "ev": [
+    {
+     "quote": "\\multicolumn{2}{c}{HR-MMSearch} &",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{\\textbf{AXPO ablations} on \\textbf{Qwen3-VL-8B-Thinking}. Each row removes (or alters) one AXPO design choice from the full method. All rows share the SFT initialization. Best per column is \\textbf{bolded}; second-best \\underline{underlined}.}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "We evaluate on nine multimodal benchmarks grouped into three task categories: \\textbf{Reasoning} (MathVision~\\citep{mathvision}, DynaMath~\\citep{dynamath}, Math-VR~\\citep{mathvr}), \\textbf{Perception} (V$^{\\star}$~\\citep{vstar}, VisualProbe~\\citep{mini-o3}, HR-Bench-4K and HR-Bench-8K~\\citep{HRBench}), and \\textbf{Search} (HR-MMSearch~\\citep{hrmmsearch}, MMSearch~\\citep{mmsearch}); per-benchmark descriptions in \\appref{app:benchmarks}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Agent Explorative Policy Optimization for Multimodal Agentic Reasoning",
+   "arxiv": "2605.28774",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "AXPO improves pass@1 and pass@4 across all three tool families.",
+    "claims_to_beat": "SFT+GRPO",
+    "on_what": "the matched-tool-use subset (questions where both SFT+GRPO and SFT+AXPO invoke the tool)",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "method_name": "AXPO",
+     "backbone": "Qwen3-VL-Thinking",
+     "backbone_quote": "We use Qwen3-VL-Thinking~\\citep{Qwen3VL} at three sizes (2B, 4B, 8B) as the base model across all methods.",
+     "method_type_reason": "The paper’s method is a single solver model with tools (tool-call resampling / RL on one agent), not a multi-agent system; the benchmark is the task environment/harness the model acts in.",
+     "score_settings": [
+      {
+       "setting": "SFT + AXPO, HR-MMSearch (P@1)",
+       "score": "24.4",
+       "quote": "SFT + AXPO & 55.9 & 75.8 & 90.0 & 97.0 & 48.3 & 69.1 & 24.4 & 38.0 & 54.6 & 70.0 \\\\",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "\\paragraph{Search.} These benchmarks require external knowledge that is unlikely to be in the model's parametric memory or that requires multi-hop lookup. The Tavily web search API is the natural tool.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\item \\textbf{HR-MMSearch}~\\citep{hrmmsearch}: high-resolution multimodal search questions whose answers are composed by chaining two or more web lookups (e.g., ``in which year was the mayor of the city where this fashion designer was born'').",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "evaluated_full_set": true,
+     "full_set_quote": "We report Pass@1 and Pass@4 (\\%), averaged over four rollouts per question, with answer matching logic tailored for each benchmark.",
+     "trained_on_benchmark_quote": null,
+     "repro_evidence": "The paper gives the model family, benchmark name, metric, and tabled results, plus enough methodological detail to understand the setup, but it does not provide full runnable benchmark code in the excerpt.",
+     "parent_score": "24.4",
+     "confidence": 0.87
+    },
+    "n_changed": 13
+   },
+   "backbone": "Qwen3-VL-8B-Thinking",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.28774",
+   "sysk": "sftaxpo"
+  },
+  {
+   "m": "SenseSearch-32B",
+   "s": "54.43",
+   "n": 54.43,
+   "sd": "54.4",
+   "conv": true,
+   "mk": "pass 1 accuracy",
+   "mkname": "Pass@1 / accuracy",
+   "metric": "HR-MMSearch",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "OpenSenseNova/SenseNova-MARS",
+   "cov": "partial",
+   "pushed": "2026-04-09T07:55:50Z",
+   "archived": false,
+   "stars": 124,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row explicitly lists SenseSearch-32B with score 54.43 in the corresponding table. The surrounding context shows this is the HR-MMSearch benchmark table, and 54.43 appears in the SenseSearch-32B row.",
+   "bq": "\\begin{table*}[t]\n\\caption{Performance on search-oriented benchmarks under Direct Answer and Agentic Model workflows. ",
+   "sq": "& \\cellcolor{green!10}\\textbf{SenseSearch-32B}         & \\cellcolor{green!10}69.74 & \\cellcolor{green!10}74.27 & \\cellcolor{green!10}54.43 & \\cellcolor{green!10}72.61 & \\cellcolor{green!10}65.25 & \\cellcolor{green!10}74.14 & \\cellcolor{green!10}60.83 & \\cellcolor{green!10}86.67 \\\\",
+   "ev": [
+    {
+     "quote": "\\textbf{Type} & \\textbf{Model} & \\textbf{Average} & \\textbf{MMSearch} & \\textbf{HR-MMSearch} & \\textbf{FVQA-test} & \\textbf{InfoSeek} & \\textbf{SimpleVQA} & \\textbf{LiveVQA} & \\textbf{MAT-Search} \\\\",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\& \\cellcolor{green!10}\\textbf{SenseSearch-32B}         & \\cellcolor{green!10}69.74 & \\cellcolor{green!10}74.27 & \\cellcolor{green!10}54.43 & \\cellcolor{green!10}72.61 & \\cellcolor{green!10}65.25 & \\cellcolor{green!10}74.14 & \\cellcolor{green!10}60.83 & \\cellcolor{green!10}86.67 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "SenseNova-MARS: Empowering Multimodal Agentic Reasoning and Search via Reinforce",
+   "arxiv": "2512.24330",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance on search-oriented benchmarks under Direct Answer and Agentic Model workflows. 3pt !%",
+    "row_group": "Open-source",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Type",
+      "header": "Type",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "SenseSearch-32B"
+     },
+     {
+      "index": 2,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "69.74"
+     },
+     {
+      "index": 3,
+      "group": "MMSearch",
+      "header": "MMSearch",
+      "direction": null,
+      "value": "74.27"
+     },
+     {
+      "index": 4,
+      "group": "HR-MMSearch",
+      "header": "HR-MMSearch",
+      "direction": null,
+      "value": "54.43"
+     },
+     {
+      "index": 5,
+      "group": "FVQA-test",
+      "header": "FVQA-test",
+      "direction": null,
+      "value": "72.61"
+     },
+     {
+      "index": 6,
+      "group": "InfoSeek",
+      "header": "InfoSeek",
+      "direction": null,
+      "value": "65.25"
+     },
+     {
+      "index": 7,
+      "group": "SimpleVQA",
+      "header": "SimpleVQA",
+      "direction": null,
+      "value": "74.14"
+     },
+     {
+      "index": 8,
+      "group": "LiveVQA",
+      "header": "LiveVQA",
+      "direction": null,
+      "value": "60.83"
+     },
+     {
+      "index": 9,
+      "group": "MAT-Search",
+      "header": "MAT-Search",
+      "direction": null,
+      "value": "86.67"
+     }
+    ]
+   },
+   "col": "HR-MMSearch",
+   "col_dir": null,
+   "group": "Open-source",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Average",
+     "value": "69.74",
+     "group": "Average",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MMSearch",
+     "value": "74.27",
+     "group": "MMSearch",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "HR-MMSearch",
+     "value": "54.43",
+     "group": "HR-MMSearch",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "FVQA-test",
+     "value": "72.61",
+     "group": "FVQA-test",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "InfoSeek",
+     "value": "65.25",
+     "group": "InfoSeek",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SimpleVQA",
+     "value": "74.14",
+     "group": "SimpleVQA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "LiveVQA",
+     "value": "60.83",
+     "group": "LiveVQA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MAT-Search",
+     "value": "86.67",
+     "group": "MAT-Search",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"HR-MMSearch\" exactly matches the benchmark’s own metric name.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Average",
+     "score": "69.74"
+    },
+    {
+     "metric": "MMSearch",
+     "score": "74.27"
+    },
+    {
+     "metric": "HR-MMSearch",
+     "score": "54.43"
+    },
+    {
+     "metric": "FVQA-test",
+     "score": "72.61"
+    },
+    {
+     "metric": "InfoSeek",
+     "score": "65.25"
+    },
+    {
+     "metric": "SimpleVQA",
+     "score": "74.14"
+    },
+    {
+     "metric": "LiveVQA",
+     "score": "60.83"
+    },
+    {
+     "metric": "MAT-Search",
+     "score": "86.67"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "32B",
+   "year": null,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.24330",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "Qwen2.5-VL-7B-Instruct",
+   "s": "7.60",
+   "n": 7.6,
+   "sd": "7.60",
+   "conv": false,
+   "mk": "pass 1 accuracy",
+   "mkname": "Pass@1 / accuracy",
+   "metric": "HR-MMSearch",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpted table is for search-oriented benchmarks and includes a row for Qwen2.5-VL-7B-Instruct. In the column labeled HR-MMSearch, the value is 0.58, so the claimed score 7.60 actually corresponds to MMSearch, not HR-MMSearch. Therefore the claimed row is mismatched on metric.",
+   "bq": "& Qwen2.5-VL-7B-Instruct \\cite{bai2025qwen2}    & 27.70 & 7.60  & 0.58  & 26.28 & 31.95 & 47.88 & 19.63 & 60.00 \\\\",
+   "sq": "& Qwen2.5-VL-7B-Instruct \\cite{bai2025qwen2}    & 27.70 & 7.60  & 0.58  & 26.28 & 31.95 & 47.88 & 19.63 & 60.00 \\\\",
+   "ev": [],
+   "paper": "SenseNova-MARS: Empowering Multimodal Agentic Reasoning and Search via Reinforce",
+   "arxiv": "2512.24330",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance on search-oriented benchmarks under Direct Answer, RAG Workflow, and Agentic Model workflows. % % All values are accuracies evaluated by LLM-as-Judge (gpt-4o-2024-11-20). % % % % % 3pt % 1.051.05 %",
+    "row_group": "Direct Answer",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% Model",
+      "header": "% Model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "Qwen2.5-VL-7B-Instruct"
+     },
+     {
+      "index": 2,
+      "group": "MMSearch",
+      "header": "MMSearch",
+      "direction": null,
+      "value": "27.70"
+     },
+     {
+      "index": 3,
+      "group": "HR-MMSearch",
+      "header": "HR-MMSearch",
+      "direction": null,
+      "value": "7.60"
+     },
+     {
+      "index": 4,
+      "group": "FVQA-test",
+      "header": "FVQA-test",
+      "direction": null,
+      "value": "0.58"
+     },
+     {
+      "index": 5,
+      "group": "InfoSeek",
+      "header": "InfoSeek",
+      "direction": null,
+      "value": "26.28"
+     },
+     {
+      "index": 6,
+      "group": "SimpleVQA",
+      "header": "SimpleVQA",
+      "direction": null,
+      "value": "31.95"
+     },
+     {
+      "index": 7,
+      "group": "LiveVQA",
+      "header": "LiveVQA",
+      "direction": null,
+      "value": "47.88"
+     },
+     {
+      "index": 8,
+      "group": "MAT-Search",
+      "header": "MAT-Search",
+      "direction": null,
+      "value": "19.63"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "60.00"
+     }
+    ]
+   },
+   "col": "HR-MMSearch",
+   "col_dir": null,
+   "group": "Direct Answer",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": true,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": "0.58",
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MMSearch",
+     "score": "27.70"
+    },
+    {
+     "metric": "HR-MMSearch",
+     "score": "7.60"
+    },
+    {
+     "metric": "FVQA-test",
+     "score": "0.58"
+    },
+    {
+     "metric": "InfoSeek",
+     "score": "26.28"
+    },
+    {
+     "metric": "SimpleVQA",
+     "score": "31.95"
+    },
+    {
+     "metric": "LiveVQA",
+     "score": "47.88"
+    },
+    {
+     "metric": "MAT-Search",
+     "score": "19.63"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.24330",
+   "sysk": "qwen25vl7binstruct"
+  },
+  {
+   "m": "Qwen3-VL-8B-Instruct",
+   "s": "11.70",
+   "n": 11.7,
+   "sd": "11.7",
+   "conv": true,
+   "mk": "pass 1 accuracy",
+   "mkname": "Pass@1 / accuracy",
+   "metric": "HR-MMSearch",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": "sas",
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) lucataco/cog-Qwen3-VL-8B-Instruct",
+   "url": "lucataco/cog-Qwen3-VL-8B-Instruct",
+   "cov": "mostly",
+   "pushed": "2025-10-21T14:55:49Z",
+   "archived": false,
+   "stars": 7,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is from the table section for HR-MMSearch under Direct Answer. For Qwen3-VL-8B-Instruct, the HR-MMSearch column value is 12.13, while 11.70 is the MMSearch column value. So the claimed score does not belong to HR-MMSearch.",
+   "bq": "& Qwen3-VL-8B-Instruct \\cite{Qwen3-VL}          & 29.24 & 11.70 & 12.13 & 24.22 & 23.15 & 42.94 & 23.18 & 67.33 \\\\",
+   "sq": "& Qwen3-VL-8B-Instruct \\cite{Qwen3-VL}          & 29.24 & 11.70 & 12.13 & 24.22 & 23.15 & 42.94 & 23.18 & 67.33 \\\\",
+   "ev": [],
+   "paper": "SenseNova-MARS: Empowering Multimodal Agentic Reasoning and Search via Reinforce",
+   "arxiv": "2512.24330",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance on search-oriented benchmarks under Direct Answer, RAG Workflow, and Agentic Model workflows. % % All values are accuracies evaluated by LLM-as-Judge (gpt-4o-2024-11-20). % % % % % 3pt % 1.051.05 %",
+    "row_group": "Direct Answer",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% Model",
+      "header": "% Model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "Qwen3-VL-8B-Instruct"
+     },
+     {
+      "index": 2,
+      "group": "MMSearch",
+      "header": "MMSearch",
+      "direction": null,
+      "value": "29.24"
+     },
+     {
+      "index": 3,
+      "group": "HR-MMSearch",
+      "header": "HR-MMSearch",
+      "direction": null,
+      "value": "11.70"
+     },
+     {
+      "index": 4,
+      "group": "FVQA-test",
+      "header": "FVQA-test",
+      "direction": null,
+      "value": "12.13"
+     },
+     {
+      "index": 5,
+      "group": "InfoSeek",
+      "header": "InfoSeek",
+      "direction": null,
+      "value": "24.22"
+     },
+     {
+      "index": 6,
+      "group": "SimpleVQA",
+      "header": "SimpleVQA",
+      "direction": null,
+      "value": "23.15"
+     },
+     {
+      "index": 7,
+      "group": "LiveVQA",
+      "header": "LiveVQA",
+      "direction": null,
+      "value": "42.94"
+     },
+     {
+      "index": 8,
+      "group": "MAT-Search",
+      "header": "MAT-Search",
+      "direction": null,
+      "value": "23.18"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "67.33"
+     }
+    ]
+   },
+   "col": "HR-MMSearch",
+   "col_dir": null,
+   "group": "Direct Answer",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": true,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": "12.13",
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MMSearch",
+     "score": "29.24"
+    },
+    {
+     "metric": "HR-MMSearch",
+     "score": "11.70"
+    },
+    {
+     "metric": "FVQA-test",
+     "score": "12.13"
+    },
+    {
+     "metric": "InfoSeek",
+     "score": "24.22"
+    },
+    {
+     "metric": "SimpleVQA",
+     "score": "23.15"
+    },
+    {
+     "metric": "LiveVQA",
+     "score": "42.94"
+    },
+    {
+     "metric": "MAT-Search",
+     "score": "23.18"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.24330",
+   "sysk": "qwen3vl8binstruct"
+  },
+  {
+   "m": "Qwen2.5-VL-32B-Instruct",
+   "s": "11.70",
+   "n": 11.7,
+   "sd": "11.7",
+   "conv": true,
+   "mk": "pass 1 accuracy",
+   "mkname": "Pass@1 / accuracy",
+   "metric": "HR-MMSearch",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The table header shows the HR-MMSearch column, and the row for Qwen2.5-VL-32B-Instruct lists 11.70 under that column in the Direct Answer section.",
+   "bq": "& Qwen2.5-VL-32B-Instruct \\cite{bai2025qwen2}  & 32.01 & 11.70 & 3.93  & 30.50 & 36.65 & 48.57 & 21.40 & 71.33 \\\\",
+   "sq": "& Qwen2.5-VL-32B-Instruct \\cite{bai2025qwen2}  & 32.01 & 11.70 & 3.93  & 30.50 & 36.65 & 48.57 & 21.40 & 71.33 \\\\",
+   "ev": [],
+   "paper": "SenseNova-MARS: Empowering Multimodal Agentic Reasoning and Search via Reinforce",
+   "arxiv": "2512.24330",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance on search-oriented benchmarks under Direct Answer, RAG Workflow, and Agentic Model workflows. % % All values are accuracies evaluated by LLM-as-Judge (gpt-4o-2024-11-20). % % % % % 3pt % 1.051.05 %",
+    "row_group": "Direct Answer",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% Model",
+      "header": "% Model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "Qwen2.5-VL-32B-Instruct"
+     },
+     {
+      "index": 2,
+      "group": "MMSearch",
+      "header": "MMSearch",
+      "direction": null,
+      "value": "32.01"
+     },
+     {
+      "index": 3,
+      "group": "HR-MMSearch",
+      "header": "HR-MMSearch",
+      "direction": null,
+      "value": "11.70"
+     },
+     {
+      "index": 4,
+      "group": "FVQA-test",
+      "header": "FVQA-test",
+      "direction": null,
+      "value": "3.93"
+     },
+     {
+      "index": 5,
+      "group": "InfoSeek",
+      "header": "InfoSeek",
+      "direction": null,
+      "value": "30.50"
+     },
+     {
+      "index": 6,
+      "group": "SimpleVQA",
+      "header": "SimpleVQA",
+      "direction": null,
+      "value": "36.65"
+     },
+     {
+      "index": 7,
+      "group": "LiveVQA",
+      "header": "LiveVQA",
+      "direction": null,
+      "value": "48.57"
+     },
+     {
+      "index": 8,
+      "group": "MAT-Search",
+      "header": "MAT-Search",
+      "direction": null,
+      "value": "21.40"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "71.33"
+     }
+    ]
+   },
+   "col": "HR-MMSearch",
+   "col_dir": null,
+   "group": "Direct Answer",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": true,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": "3.93",
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MMSearch",
+     "score": "32.01"
+    },
+    {
+     "metric": "HR-MMSearch",
+     "score": "11.70"
+    },
+    {
+     "metric": "FVQA-test",
+     "score": "3.93"
+    },
+    {
+     "metric": "InfoSeek",
+     "score": "30.50"
+    },
+    {
+     "metric": "SimpleVQA",
+     "score": "36.65"
+    },
+    {
+     "metric": "LiveVQA",
+     "score": "48.57"
+    },
+    {
+     "metric": "MAT-Search",
+     "score": "21.40"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.24330",
+   "sysk": "qwen25vl32binstruct"
+  },
+  {
+   "m": "Qwen3-VL-32B-Instruct",
+   "s": "19.02",
+   "n": 19.02,
+   "sd": "19.0",
+   "conv": true,
+   "mk": "pass 1 accuracy",
+   "mkname": "Pass@1 / accuracy",
+   "metric": "HR-MMSearch",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table header shows the HR-MMSearch column, and the quoted row for Qwen3-VL-32B-Instruct contains 19.02 in that column under Direct Answer. Qwen3-VL-32B-Instruct is a real model/system name.",
+   "bq": "& Qwen3-VL-32B-Instruct \\cite{Qwen3-VL}  & 35.22 & 16.96 & 19.02  & 32.17 & 28.95 & 45.90 & 31.59 & 72.67 \\\\",
+   "sq": "& Qwen3-VL-32B-Instruct \\cite{Qwen3-VL}  & 35.22 & 16.96 & 19.02  & 32.17 & 28.95 & 45.90 & 31.59 & 72.67 \\\\",
+   "ev": [],
+   "paper": "SenseNova-MARS: Empowering Multimodal Agentic Reasoning and Search via Reinforce",
+   "arxiv": "2512.24330",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance on search-oriented benchmarks under Direct Answer and Agentic Model workflows. 3pt !%",
+    "row_group": "Open-source",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Type",
+      "header": "Type",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "Qwen3-VL-32B-Instruct"
+     },
+     {
+      "index": 2,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "35.22"
+     },
+     {
+      "index": 3,
+      "group": "MMSearch",
+      "header": "MMSearch",
+      "direction": null,
+      "value": "16.96"
+     },
+     {
+      "index": 4,
+      "group": "HR-MMSearch",
+      "header": "HR-MMSearch",
+      "direction": null,
+      "value": "19.02"
+     },
+     {
+      "index": 5,
+      "group": "FVQA-test",
+      "header": "FVQA-test",
+      "direction": null,
+      "value": "32.17"
+     },
+     {
+      "index": 6,
+      "group": "InfoSeek",
+      "header": "InfoSeek",
+      "direction": null,
+      "value": "28.95"
+     },
+     {
+      "index": 7,
+      "group": "SimpleVQA",
+      "header": "SimpleVQA",
+      "direction": null,
+      "value": "45.90"
+     },
+     {
+      "index": 8,
+      "group": "LiveVQA",
+      "header": "LiveVQA",
+      "direction": null,
+      "value": "31.59"
+     },
+     {
+      "index": 9,
+      "group": "MAT-Search",
+      "header": "MAT-Search",
+      "direction": null,
+      "value": "72.67"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Open-source",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Average",
+     "score": "35.22"
+    },
+    {
+     "metric": "MMSearch",
+     "score": "16.96"
+    },
+    {
+     "metric": "HR-MMSearch",
+     "score": "19.02"
+    },
+    {
+     "metric": "FVQA-test",
+     "score": "32.17"
+    },
+    {
+     "metric": "InfoSeek",
+     "score": "28.95"
+    },
+    {
+     "metric": "SimpleVQA",
+     "score": "45.90"
+    },
+    {
+     "metric": "LiveVQA",
+     "score": "31.59"
+    },
+    {
+     "metric": "MAT-Search",
+     "score": "72.67"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.24330",
+   "sysk": "qwen3vl32binstruct"
+  },
+  {
+   "m": "GPT-4o-mini",
+   "s": "15.79",
+   "n": 15.79,
+   "sd": "15.8",
+   "conv": true,
+   "mk": "pass 1 accuracy",
+   "mkname": "Pass@1 / accuracy",
+   "metric": "HR-MMSearch",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table entry for GPT-4o-mini on the HR-MMSearch column under Direct Answer. GPT-4o-mini is a real system name.",
+   "bq": "& GPT-4o-mini \\cite{hurst2024gpt}              & 33.08 & 15.79 & 1.31  & 36.83 & 35.95 & 44.42 & 24.63 & 72.66 \\\\",
+   "sq": "& GPT-4o-mini \\cite{hurst2024gpt}              & 33.08 & 15.79 & 1.31  & 36.83 & 35.95 & 44.42 & 24.63 & 72.66 \\\\",
+   "ev": [],
+   "paper": "SenseNova-MARS: Empowering Multimodal Agentic Reasoning and Search via Reinforce",
+   "arxiv": "2512.24330",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance on search-oriented benchmarks under Direct Answer, RAG Workflow, and Agentic Model workflows. % % All values are accuracies evaluated by LLM-as-Judge (gpt-4o-2024-11-20). % % % % % 3pt % 1.051.05 %",
+    "row_group": "Direct Answer",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% Model",
+      "header": "% Model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "GPT-4o-mini"
+     },
+     {
+      "index": 2,
+      "group": "MMSearch",
+      "header": "MMSearch",
+      "direction": null,
+      "value": "33.08"
+     },
+     {
+      "index": 3,
+      "group": "HR-MMSearch",
+      "header": "HR-MMSearch",
+      "direction": null,
+      "value": "15.79"
+     },
+     {
+      "index": 4,
+      "group": "FVQA-test",
+      "header": "FVQA-test",
+      "direction": null,
+      "value": "1.31"
+     },
+     {
+      "index": 5,
+      "group": "InfoSeek",
+      "header": "InfoSeek",
+      "direction": null,
+      "value": "36.83"
+     },
+     {
+      "index": 6,
+      "group": "SimpleVQA",
+      "header": "SimpleVQA",
+      "direction": null,
+      "value": "35.95"
+     },
+     {
+      "index": 7,
+      "group": "LiveVQA",
+      "header": "LiveVQA",
+      "direction": null,
+      "value": "44.42"
+     },
+     {
+      "index": 8,
+      "group": "MAT-Search",
+      "header": "MAT-Search",
+      "direction": null,
+      "value": "24.63"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "72.66"
+     }
+    ]
+   },
+   "col": "HR-MMSearch",
+   "col_dir": null,
+   "group": "Direct Answer",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": true,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": "1.31",
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MMSearch",
+     "score": "33.08"
+    },
+    {
+     "metric": "HR-MMSearch",
+     "score": "15.79"
+    },
+    {
+     "metric": "FVQA-test",
+     "score": "1.31"
+    },
+    {
+     "metric": "InfoSeek",
+     "score": "36.83"
+    },
+    {
+     "metric": "SimpleVQA",
+     "score": "35.95"
+    },
+    {
+     "metric": "LiveVQA",
+     "score": "44.42"
+    },
+    {
+     "metric": "MAT-Search",
+     "score": "24.63"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.24330",
+   "sysk": "gpt4omini"
+  },
+  {
+   "m": "Gemini-2.5-Flash",
+   "s": "21.64",
+   "n": 21.64,
+   "sd": "21.6",
+   "conv": true,
+   "mk": "pass 1 accuracy",
+   "mkname": "Pass@1 / accuracy",
+   "metric": "HR-MMSearch",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table header shows the HR-MMSearch column, and the Gemini-2.5-Flash row contains 21.64 in that column. The method name is a real system name.",
+   "bq": "& Gemini-2.5-Flash \\cite{comanici2025gemini}   & 40.87 & 21.64 & 7.54  & 43.78 & 44.10 & 55.48 & 31.57 & 82.00 \\\\",
+   "sq": "& Gemini-2.5-Flash \\cite{comanici2025gemini}   & 40.87 & 21.64 & 7.54  & 43.78 & 44.10 & 55.48 & 31.57 & 82.00 \\\\",
+   "ev": [],
+   "paper": "SenseNova-MARS: Empowering Multimodal Agentic Reasoning and Search via Reinforce",
+   "arxiv": "2512.24330",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance on search-oriented benchmarks under Direct Answer, RAG Workflow, and Agentic Model workflows. % % All values are accuracies evaluated by LLM-as-Judge (gpt-4o-2024-11-20). % % % % % 3pt % 1.051.05 %",
+    "row_group": "Direct Answer",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% Model",
+      "header": "% Model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "Gemini-2.5-Flash"
+     },
+     {
+      "index": 2,
+      "group": "MMSearch",
+      "header": "MMSearch",
+      "direction": null,
+      "value": "40.87"
+     },
+     {
+      "index": 3,
+      "group": "HR-MMSearch",
+      "header": "HR-MMSearch",
+      "direction": null,
+      "value": "21.64"
+     },
+     {
+      "index": 4,
+      "group": "FVQA-test",
+      "header": "FVQA-test",
+      "direction": null,
+      "value": "7.54"
+     },
+     {
+      "index": 5,
+      "group": "InfoSeek",
+      "header": "InfoSeek",
+      "direction": null,
+      "value": "43.78"
+     },
+     {
+      "index": 6,
+      "group": "SimpleVQA",
+      "header": "SimpleVQA",
+      "direction": null,
+      "value": "44.10"
+     },
+     {
+      "index": 7,
+      "group": "LiveVQA",
+      "header": "LiveVQA",
+      "direction": null,
+      "value": "55.48"
+     },
+     {
+      "index": 8,
+      "group": "MAT-Search",
+      "header": "MAT-Search",
+      "direction": null,
+      "value": "31.57"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "82.00"
+     }
+    ]
+   },
+   "col": "HR-MMSearch",
+   "col_dir": null,
+   "group": "Direct Answer",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": true,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": "7.54",
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MMSearch",
+     "score": "40.87"
+    },
+    {
+     "metric": "HR-MMSearch",
+     "score": "21.64"
+    },
+    {
+     "metric": "FVQA-test",
+     "score": "7.54"
+    },
+    {
+     "metric": "InfoSeek",
+     "score": "43.78"
+    },
+    {
+     "metric": "SimpleVQA",
+     "score": "44.10"
+    },
+    {
+     "metric": "LiveVQA",
+     "score": "55.48"
+    },
+    {
+     "metric": "MAT-Search",
+     "score": "31.57"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.24330",
+   "sysk": "gemini25flash"
+  },
+  {
+   "m": "GPT-4o",
+   "s": "23.39",
+   "n": 23.39,
+   "sd": "23.4",
+   "conv": true,
+   "mk": "pass 1 accuracy",
+   "mkname": "Pass@1 / accuracy",
+   "metric": "HR-MMSearch",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table header shows the HR-MMSearch column, and the GPT-4o row contains 23.39 in that column. GPT-4o is a real system.",
+   "bq": "& GPT-4o \\cite{hurst2024gpt}                    & 42.38 & 23.39 & 13.11 & 48.00 & 52.90 & 51.73 & 28.18 & 79.33 \\\\",
+   "sq": "& GPT-4o \\cite{hurst2024gpt}                    & 42.38 & 23.39 & 13.11 & 48.00 & 52.90 & 51.73 & 28.18 & 79.33 \\\\",
+   "ev": [],
+   "paper": "SenseNova-MARS: Empowering Multimodal Agentic Reasoning and Search via Reinforce",
+   "arxiv": "2512.24330",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance on search-oriented benchmarks under Direct Answer, RAG Workflow, and Agentic Model workflows. % % All values are accuracies evaluated by LLM-as-Judge (gpt-4o-2024-11-20). % % % % % 3pt % 1.051.05 %",
+    "row_group": "Direct Answer",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% Model",
+      "header": "% Model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "GPT-4o"
+     },
+     {
+      "index": 2,
+      "group": "MMSearch",
+      "header": "MMSearch",
+      "direction": null,
+      "value": "42.38"
+     },
+     {
+      "index": 3,
+      "group": "HR-MMSearch",
+      "header": "HR-MMSearch",
+      "direction": null,
+      "value": "23.39"
+     },
+     {
+      "index": 4,
+      "group": "FVQA-test",
+      "header": "FVQA-test",
+      "direction": null,
+      "value": "13.11"
+     },
+     {
+      "index": 5,
+      "group": "InfoSeek",
+      "header": "InfoSeek",
+      "direction": null,
+      "value": "48.00"
+     },
+     {
+      "index": 6,
+      "group": "SimpleVQA",
+      "header": "SimpleVQA",
+      "direction": null,
+      "value": "52.90"
+     },
+     {
+      "index": 7,
+      "group": "LiveVQA",
+      "header": "LiveVQA",
+      "direction": null,
+      "value": "51.73"
+     },
+     {
+      "index": 8,
+      "group": "MAT-Search",
+      "header": "MAT-Search",
+      "direction": null,
+      "value": "28.18"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "79.33"
+     }
+    ]
+   },
+   "col": "HR-MMSearch",
+   "col_dir": null,
+   "group": "Direct Answer",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": true,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": "13.11",
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MMSearch",
+     "score": "42.38"
+    },
+    {
+     "metric": "HR-MMSearch",
+     "score": "23.39"
+    },
+    {
+     "metric": "FVQA-test",
+     "score": "13.11"
+    },
+    {
+     "metric": "InfoSeek",
+     "score": "48.00"
+    },
+    {
+     "metric": "SimpleVQA",
+     "score": "52.90"
+    },
+    {
+     "metric": "LiveVQA",
+     "score": "51.73"
+    },
+    {
+     "metric": "MAT-Search",
+     "score": "28.18"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.24330",
+   "sysk": "gpt4o"
+  },
+  {
+   "m": "GPT-5",
+   "s": "35.09",
+   "n": 35.09,
+   "sd": "35.1",
+   "conv": true,
+   "mk": "pass 1 accuracy",
+   "mkname": "Pass@1 / accuracy",
+   "metric": "HR-MMSearch",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The evidence quote matches the HR-MMSearch column in the table, and the row is for GPT-5. The value 35.09 is the GPT-5 score on HR-MMSearch.",
+   "bq": "& GPT-5 \\cite{openai2025gpt5}                  & 50.24 & 35.09 & 22.62 & 54.39 & 54.15 & 61.70 & 44.39 & 79.33 \\\\",
+   "sq": "& GPT-5 \\cite{openai2025gpt5}                  & 50.24 & 35.09 & 22.62 & 54.39 & 54.15 & 61.70 & 44.39 & 79.33 \\\\",
+   "ev": [],
+   "paper": "SenseNova-MARS: Empowering Multimodal Agentic Reasoning and Search via Reinforce",
+   "arxiv": "2512.24330",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance on search-oriented benchmarks under Direct Answer, RAG Workflow, and Agentic Model workflows. % % All values are accuracies evaluated by LLM-as-Judge (gpt-4o-2024-11-20). % % % % % 3pt % 1.051.05 %",
+    "row_group": "Direct Answer",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% Model",
+      "header": "% Model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "GPT-5"
+     },
+     {
+      "index": 2,
+      "group": "MMSearch",
+      "header": "MMSearch",
+      "direction": null,
+      "value": "50.24"
+     },
+     {
+      "index": 3,
+      "group": "HR-MMSearch",
+      "header": "HR-MMSearch",
+      "direction": null,
+      "value": "35.09"
+     },
+     {
+      "index": 4,
+      "group": "FVQA-test",
+      "header": "FVQA-test",
+      "direction": null,
+      "value": "22.62"
+     },
+     {
+      "index": 5,
+      "group": "InfoSeek",
+      "header": "InfoSeek",
+      "direction": null,
+      "value": "54.39"
+     },
+     {
+      "index": 6,
+      "group": "SimpleVQA",
+      "header": "SimpleVQA",
+      "direction": null,
+      "value": "54.15"
+     },
+     {
+      "index": 7,
+      "group": "LiveVQA",
+      "header": "LiveVQA",
+      "direction": null,
+      "value": "61.70"
+     },
+     {
+      "index": 8,
+      "group": "MAT-Search",
+      "header": "MAT-Search",
+      "direction": null,
+      "value": "44.39"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "79.33"
+     }
+    ]
+   },
+   "col": "HR-MMSearch",
+   "col_dir": null,
+   "group": "Direct Answer",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": true,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": "22.62",
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MMSearch",
+     "score": "50.24"
+    },
+    {
+     "metric": "HR-MMSearch",
+     "score": "35.09"
+    },
+    {
+     "metric": "FVQA-test",
+     "score": "22.62"
+    },
+    {
+     "metric": "InfoSeek",
+     "score": "54.39"
+    },
+    {
+     "metric": "SimpleVQA",
+     "score": "54.15"
+    },
+    {
+     "metric": "LiveVQA",
+     "score": "61.70"
+    },
+    {
+     "metric": "MAT-Search",
+     "score": "44.39"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.24330",
+   "sysk": "gpt5"
+  },
+  {
+   "m": "GPT-5.2",
+   "s": "24.92",
+   "n": 24.92,
+   "sd": "24.9",
+   "conv": true,
+   "mk": "pass 1 accuracy",
+   "mkname": "Pass@1 / accuracy",
+   "metric": "HR-MMSearch",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for GPT-5.2 in the HR-MMSearch column (24.92).",
+   "bq": "& GPT-5.2 \\cite{openai2025gpt5}                  & 50.92 & 43.27 & 24.92 & 50.94 & 50.40 & 59.92 & 47.00 & 80.00 \\\\",
+   "sq": "& GPT-5.2 \\cite{openai2025gpt5}                  & 50.92 & 43.27 & 24.92 & 50.94 & 50.40 & 59.92 & 47.00 & 80.00 \\\\",
+   "ev": [],
+   "paper": "SenseNova-MARS: Empowering Multimodal Agentic Reasoning and Search via Reinforce",
+   "arxiv": "2512.24330",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance on search-oriented benchmarks under Direct Answer and Agentic Model workflows. 3pt !%",
+    "row_group": "Proprietary",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Type",
+      "header": "Type",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "GPT-5.2"
+     },
+     {
+      "index": 2,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "50.92"
+     },
+     {
+      "index": 3,
+      "group": "MMSearch",
+      "header": "MMSearch",
+      "direction": null,
+      "value": "43.27"
+     },
+     {
+      "index": 4,
+      "group": "HR-MMSearch",
+      "header": "HR-MMSearch",
+      "direction": null,
+      "value": "24.92"
+     },
+     {
+      "index": 5,
+      "group": "FVQA-test",
+      "header": "FVQA-test",
+      "direction": null,
+      "value": "50.94"
+     },
+     {
+      "index": 6,
+      "group": "InfoSeek",
+      "header": "InfoSeek",
+      "direction": null,
+      "value": "50.40"
+     },
+     {
+      "index": 7,
+      "group": "SimpleVQA",
+      "header": "SimpleVQA",
+      "direction": null,
+      "value": "59.92"
+     },
+     {
+      "index": 8,
+      "group": "LiveVQA",
+      "header": "LiveVQA",
+      "direction": null,
+      "value": "47.00"
+     },
+     {
+      "index": 9,
+      "group": "MAT-Search",
+      "header": "MAT-Search",
+      "direction": null,
+      "value": "80.00"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Proprietary",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Average",
+     "score": "50.92"
+    },
+    {
+     "metric": "MMSearch",
+     "score": "43.27"
+    },
+    {
+     "metric": "HR-MMSearch",
+     "score": "24.92"
+    },
+    {
+     "metric": "FVQA-test",
+     "score": "50.94"
+    },
+    {
+     "metric": "InfoSeek",
+     "score": "50.40"
+    },
+    {
+     "metric": "SimpleVQA",
+     "score": "59.92"
+    },
+    {
+     "metric": "LiveVQA",
+     "score": "47.00"
+    },
+    {
+     "metric": "MAT-Search",
+     "score": "80.00"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.24330",
+   "sysk": "gpt52"
+  },
+  {
+   "m": "Gemini-3-Flash",
+   "s": "57.31",
+   "n": 57.31,
+   "sd": "57.3",
+   "conv": true,
+   "mk": "pass 1 accuracy",
+   "mkname": "Pass@1 / accuracy",
+   "metric": "HR-MMSearch",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table header shows the HR-MMSearch column, and the Gemini-3-Flash row lists 57.31 in that column.",
+   "bq": "& Gemini-3-Flash \\cite{gemini3flash}            & 53.68 & 57.31 & 21.97 & 56.50 & 54.85 & 63.57 & 38.90 & 82.67 \\\\",
+   "sq": "& Gemini-3-Flash \\cite{gemini3flash}            & 53.68 & 57.31 & 21.97 & 56.50 & 54.85 & 63.57 & 38.90 & 82.67 \\\\",
+   "ev": [],
+   "paper": "SenseNova-MARS: Empowering Multimodal Agentic Reasoning and Search via Reinforce",
+   "arxiv": "2512.24330",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance on search-oriented benchmarks under Direct Answer, RAG Workflow, and Agentic Model workflows. % % All values are accuracies evaluated by LLM-as-Judge (gpt-4o-2024-11-20). % % % % % 3pt % 1.051.05 %",
+    "row_group": "Direct Answer",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% Model",
+      "header": "% Model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "Gemini-3-Flash"
+     },
+     {
+      "index": 2,
+      "group": "MMSearch",
+      "header": "MMSearch",
+      "direction": null,
+      "value": "53.68"
+     },
+     {
+      "index": 3,
+      "group": "HR-MMSearch",
+      "header": "HR-MMSearch",
+      "direction": null,
+      "value": "57.31"
+     },
+     {
+      "index": 4,
+      "group": "FVQA-test",
+      "header": "FVQA-test",
+      "direction": null,
+      "value": "21.97"
+     },
+     {
+      "index": 5,
+      "group": "InfoSeek",
+      "header": "InfoSeek",
+      "direction": null,
+      "value": "56.50"
+     },
+     {
+      "index": 6,
+      "group": "SimpleVQA",
+      "header": "SimpleVQA",
+      "direction": null,
+      "value": "54.85"
+     },
+     {
+      "index": 7,
+      "group": "LiveVQA",
+      "header": "LiveVQA",
+      "direction": null,
+      "value": "63.57"
+     },
+     {
+      "index": 8,
+      "group": "MAT-Search",
+      "header": "MAT-Search",
+      "direction": null,
+      "value": "38.90"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "82.67"
+     }
+    ]
+   },
+   "col": "HR-MMSearch",
+   "col_dir": null,
+   "group": "Direct Answer",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": true,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": "21.97",
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MMSearch",
+     "score": "53.68"
+    },
+    {
+     "metric": "HR-MMSearch",
+     "score": "57.31"
+    },
+    {
+     "metric": "FVQA-test",
+     "score": "21.97"
+    },
+    {
+     "metric": "InfoSeek",
+     "score": "56.50"
+    },
+    {
+     "metric": "SimpleVQA",
+     "score": "54.85"
+    },
+    {
+     "metric": "LiveVQA",
+     "score": "63.57"
+    },
+    {
+     "metric": "MAT-Search",
+     "score": "38.90"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.24330",
+   "sysk": "gemini3flash"
+  },
+  {
+   "m": "Gemini-3-Pro",
+   "s": "26.89",
+   "n": 26.89,
+   "sd": "26.9",
+   "conv": true,
+   "mk": "pass 1 accuracy",
+   "mkname": "Pass@1 / accuracy",
+   "metric": "HR-MMSearch",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The evidence quote matches the table row for Gemini-3-Pro in the HR-MMSearch column. The surrounding header confirms the column order: Average, MMSearch, HR-MMSearch, FVQA-test, InfoSeek, SimpleVQA, LiveVQA, MAT-Search, and 26.89 is the value under HR-MMSearch for Gemini-3-Pro.",
+   "bq": "& Gemini-3-Pro \\cite{gemini3pro}            & 55.87 & 62.57 & 26.89 & 59.22 & 56.30  & 64.07 & 40.06 & 82.00 \\\\",
+   "sq": "& Gemini-3-Pro \\cite{gemini3pro}            & 55.87 & 62.57 & 26.89 & 59.22 & 56.30  & 64.07 & 40.06 & 82.00 \\\\",
+   "ev": [],
+   "paper": "SenseNova-MARS: Empowering Multimodal Agentic Reasoning and Search via Reinforce",
+   "arxiv": "2512.24330",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance on search-oriented benchmarks under Direct Answer and Agentic Model workflows. 3pt !%",
+    "row_group": "Proprietary",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Type",
+      "header": "Type",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "Gemini-3-Pro"
+     },
+     {
+      "index": 2,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "55.87"
+     },
+     {
+      "index": 3,
+      "group": "MMSearch",
+      "header": "MMSearch",
+      "direction": null,
+      "value": "62.57"
+     },
+     {
+      "index": 4,
+      "group": "HR-MMSearch",
+      "header": "HR-MMSearch",
+      "direction": null,
+      "value": "26.89"
+     },
+     {
+      "index": 5,
+      "group": "FVQA-test",
+      "header": "FVQA-test",
+      "direction": null,
+      "value": "59.22"
+     },
+     {
+      "index": 6,
+      "group": "InfoSeek",
+      "header": "InfoSeek",
+      "direction": null,
+      "value": "56.30"
+     },
+     {
+      "index": 7,
+      "group": "SimpleVQA",
+      "header": "SimpleVQA",
+      "direction": null,
+      "value": "64.07"
+     },
+     {
+      "index": 8,
+      "group": "LiveVQA",
+      "header": "LiveVQA",
+      "direction": null,
+      "value": "40.06"
+     },
+     {
+      "index": 9,
+      "group": "MAT-Search",
+      "header": "MAT-Search",
+      "direction": null,
+      "value": "82.00"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Proprietary",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Average",
+     "score": "55.87"
+    },
+    {
+     "metric": "MMSearch",
+     "score": "62.57"
+    },
+    {
+     "metric": "HR-MMSearch",
+     "score": "26.89"
+    },
+    {
+     "metric": "FVQA-test",
+     "score": "59.22"
+    },
+    {
+     "metric": "InfoSeek",
+     "score": "56.30"
+    },
+    {
+     "metric": "SimpleVQA",
+     "score": "64.07"
+    },
+    {
+     "metric": "LiveVQA",
+     "score": "40.06"
+    },
+    {
+     "metric": "MAT-Search",
+     "score": "82.00"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.24330",
+   "sysk": "gemini3pro"
+  },
+  {
+   "m": "Visual-ARFT",
+   "s": "34.50",
+   "n": 34.5,
+   "sd": "34.5",
+   "conv": true,
+   "mk": "pass 1 accuracy",
+   "mkname": "Pass@1 / accuracy",
+   "metric": "HR-MMSearch",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R1",
+   "rwhy": "R1 (full) Liuziyu77/Visual-RFT",
+   "url": "Liuziyu77/Visual-RFT",
+   "cov": "full",
+   "pushed": "2025-10-29T07:28:02Z",
+   "archived": false,
+   "stars": 2263,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt shows a row for Visual-ARFT in the Agentic Model section, and the second numeric value in that row is 34.50. The surrounding table is a benchmark comparison where the columns correspond to different metrics on the same benchmark, and the extractor’s quoted row matches the paper exactly.",
+   "bq": "& Visual-ARFT \\cite{liu2025visual}             & 40.13 & 34.50 & 24.92 & 41.72 & 37.95 & 42.45 & 25.40 & 74.00 \\\\",
+   "sq": "& Visual-ARFT \\cite{liu2025visual}             & 40.13 & 34.50 & 24.92 & 41.72 & 37.95 & 42.45 & 25.40 & 74.00 \\\\",
+   "ev": [],
+   "paper": "SenseNova-MARS: Empowering Multimodal Agentic Reasoning and Search via Reinforce",
+   "arxiv": "2512.24330",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance on search-oriented benchmarks under Direct Answer, RAG Workflow, and Agentic Model workflows. % % All values are accuracies evaluated by LLM-as-Judge (gpt-4o-2024-11-20). % % % % % 3pt % 1.051.05 %",
+    "row_group": "Agentic Model",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% Model",
+      "header": "% Model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "Visual-ARFT"
+     },
+     {
+      "index": 2,
+      "group": "MMSearch",
+      "header": "MMSearch",
+      "direction": null,
+      "value": "40.13"
+     },
+     {
+      "index": 3,
+      "group": "HR-MMSearch",
+      "header": "HR-MMSearch",
+      "direction": null,
+      "value": "34.50"
+     },
+     {
+      "index": 4,
+      "group": "FVQA-test",
+      "header": "FVQA-test",
+      "direction": null,
+      "value": "24.92"
+     },
+     {
+      "index": 5,
+      "group": "InfoSeek",
+      "header": "InfoSeek",
+      "direction": null,
+      "value": "41.72"
+     },
+     {
+      "index": 6,
+      "group": "SimpleVQA",
+      "header": "SimpleVQA",
+      "direction": null,
+      "value": "37.95"
+     },
+     {
+      "index": 7,
+      "group": "LiveVQA",
+      "header": "LiveVQA",
+      "direction": null,
+      "value": "42.45"
+     },
+     {
+      "index": 8,
+      "group": "MAT-Search",
+      "header": "MAT-Search",
+      "direction": null,
+      "value": "25.40"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "74.00"
+     }
+    ]
+   },
+   "col": "HR-MMSearch",
+   "col_dir": null,
+   "group": "Agentic Model",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": true,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": "24.92",
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MMSearch",
+     "score": "40.13"
+    },
+    {
+     "metric": "HR-MMSearch",
+     "score": "34.50"
+    },
+    {
+     "metric": "FVQA-test",
+     "score": "24.92"
+    },
+    {
+     "metric": "InfoSeek",
+     "score": "41.72"
+    },
+    {
+     "metric": "SimpleVQA",
+     "score": "37.95"
+    },
+    {
+     "metric": "LiveVQA",
+     "score": "42.45"
+    },
+    {
+     "metric": "MAT-Search",
+     "score": "25.40"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.24330",
+   "sysk": "visualarft"
+  },
+  {
+   "m": "MMSearch-R1",
+   "s": "53.80",
+   "n": 53.8,
+   "sd": "53.8",
+   "conv": true,
+   "mk": "pass 1 accuracy",
+   "mkname": "Pass@1 / accuracy",
+   "metric": "HR-MMSearch",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) EvolvingLMMs-Lab/multimodal-search-r1",
+   "url": "EvolvingLMMs-Lab/multimodal-search-r1",
+   "cov": "mostly",
+   "pushed": "2026-04-07T12:24:53Z",
+   "archived": false,
+   "stars": 478,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The table row explicitly lists MMSearch-R1 and the 53.80 value in the second numeric column of that row on the HR-MMSearch benchmark. The surrounding context shows this is the correct benchmark table and MMSearch-R1 is a real system name.",
+   "bq": "& MMSearch-R1 \\cite{wu2025mmsearch}             & 52.49 & 53.80 & 20.33 & 58.40 & 55.10 & 57.40 & 48.40 & 74.00 \\\\",
+   "sq": "& MMSearch-R1 \\cite{wu2025mmsearch}             & 52.49 & 53.80 & 20.33 & 58.40 & 55.10 & 57.40 & 48.40 & 74.00 \\\\",
+   "ev": [],
+   "paper": "SenseNova-MARS: Empowering Multimodal Agentic Reasoning and Search via Reinforce",
+   "arxiv": "2512.24330",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance on search-oriented benchmarks under Direct Answer, RAG Workflow, and Agentic Model workflows. % % All values are accuracies evaluated by LLM-as-Judge (gpt-4o-2024-11-20). % % % % % 3pt % 1.051.05 %",
+    "row_group": "Agentic Model",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% Model",
+      "header": "% Model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "MMSearch-R1"
+     },
+     {
+      "index": 2,
+      "group": "MMSearch",
+      "header": "MMSearch",
+      "direction": null,
+      "value": "52.49"
+     },
+     {
+      "index": 3,
+      "group": "HR-MMSearch",
+      "header": "HR-MMSearch",
+      "direction": null,
+      "value": "53.80"
+     },
+     {
+      "index": 4,
+      "group": "FVQA-test",
+      "header": "FVQA-test",
+      "direction": null,
+      "value": "20.33"
+     },
+     {
+      "index": 5,
+      "group": "InfoSeek",
+      "header": "InfoSeek",
+      "direction": null,
+      "value": "58.40"
+     },
+     {
+      "index": 6,
+      "group": "SimpleVQA",
+      "header": "SimpleVQA",
+      "direction": null,
+      "value": "55.10"
+     },
+     {
+      "index": 7,
+      "group": "LiveVQA",
+      "header": "LiveVQA",
+      "direction": null,
+      "value": "57.40"
+     },
+     {
+      "index": 8,
+      "group": "MAT-Search",
+      "header": "MAT-Search",
+      "direction": null,
+      "value": "48.40"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "74.00"
+     }
+    ]
+   },
+   "col": "HR-MMSearch",
+   "col_dir": null,
+   "group": "Agentic Model",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": true,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": "20.33",
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MMSearch",
+     "score": "52.49"
+    },
+    {
+     "metric": "HR-MMSearch",
+     "score": "53.80"
+    },
+    {
+     "metric": "FVQA-test",
+     "score": "20.33"
+    },
+    {
+     "metric": "InfoSeek",
+     "score": "58.40"
+    },
+    {
+     "metric": "SimpleVQA",
+     "score": "55.10"
+    },
+    {
+     "metric": "LiveVQA",
+     "score": "57.40"
+    },
+    {
+     "metric": "MAT-Search",
+     "score": "48.40"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.24330",
+   "sysk": "mmsearchr1"
+  },
+  {
+   "m": "SenseSearch-8B",
+   "s": "67.84",
+   "n": 67.84,
+   "sd": "67.8",
+   "conv": true,
+   "mk": "pass 1 accuracy",
+   "mkname": "Pass@1 / accuracy",
+   "metric": "HR-MMSearch",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row explicitly lists SenseSearch-8B with a score of 67.84 in the same table; the surrounding context shows this is the HR-MMSearch benchmark table. The method name is a real system name, not a fragment.",
+   "bq": "& \\cellcolor{green!10}\\textbf{SenseSearch-8B}         & \\cellcolor{green!10}64.20 & \\cellcolor{green!10}67.84 & \\cellcolor{green!10}41.64 & \\cellcolor{green!10}67.11 & \\cellcolor{green!10}61.70 & \\cellcolor{green!10}70.19 & \\cellcolor{green!10}56.22 & \\cellcolor{green!10}84.67 \\\\",
+   "sq": "& \\cellcolor{green!10}\\textbf{SenseSearch-8B}         & \\cellcolor{green!10}64.20 & \\cellcolor{green!10}67.84 & \\cellcolor{green!10}41.64 & \\cellcolor{green!10}67.11 & \\cellcolor{green!10}61.70 & \\cellcolor{green!10}70.19 & \\cellcolor{green!10}56.22 & \\cellcolor{green!10}84.67 \\\\",
+   "ev": [],
+   "paper": "SenseNova-MARS: Empowering Multimodal Agentic Reasoning and Search via Reinforce",
+   "arxiv": "2512.24330",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance on search-oriented benchmarks under Direct Answer, RAG Workflow, and Agentic Model workflows. % % All values are accuracies evaluated by LLM-as-Judge (gpt-4o-2024-11-20). % % % % % 3pt % 1.051.05 %",
+    "row_group": "Agentic Model",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% Model",
+      "header": "% Model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "SenseSearch-8B"
+     },
+     {
+      "index": 2,
+      "group": "MMSearch",
+      "header": "MMSearch",
+      "direction": null,
+      "value": "64.20"
+     },
+     {
+      "index": 3,
+      "group": "HR-MMSearch",
+      "header": "HR-MMSearch",
+      "direction": null,
+      "value": "67.84"
+     },
+     {
+      "index": 4,
+      "group": "FVQA-test",
+      "header": "FVQA-test",
+      "direction": null,
+      "value": "41.64"
+     },
+     {
+      "index": 5,
+      "group": "InfoSeek",
+      "header": "InfoSeek",
+      "direction": null,
+      "value": "67.11"
+     },
+     {
+      "index": 6,
+      "group": "SimpleVQA",
+      "header": "SimpleVQA",
+      "direction": null,
+      "value": "61.70"
+     },
+     {
+      "index": 7,
+      "group": "LiveVQA",
+      "header": "LiveVQA",
+      "direction": null,
+      "value": "70.19"
+     },
+     {
+      "index": 8,
+      "group": "MAT-Search",
+      "header": "MAT-Search",
+      "direction": null,
+      "value": "56.22"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "84.67"
+     }
+    ]
+   },
+   "col": "HR-MMSearch",
+   "col_dir": null,
+   "group": "Agentic Model",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": true,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": "41.64",
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MMSearch",
+     "score": "64.20"
+    },
+    {
+     "metric": "HR-MMSearch",
+     "score": "67.84"
+    },
+    {
+     "metric": "FVQA-test",
+     "score": "41.64"
+    },
+    {
+     "metric": "InfoSeek",
+     "score": "67.11"
+    },
+    {
+     "metric": "SimpleVQA",
+     "score": "61.70"
+    },
+    {
+     "metric": "LiveVQA",
+     "score": "70.19"
+    },
+    {
+     "metric": "MAT-Search",
+     "score": "56.22"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.24330",
+   "sysk": "sensesearch8b"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 1,
+ "legitimacy": "ok",
+ "independent_adopters": 2,
+ "official": false,
+ "board_failed": null
+}

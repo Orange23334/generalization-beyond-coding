@@ -1,0 +1,51 @@
+# Recipe of the purpose-built agent CRIT (paper row: MortarBench).
+# backbone.env maps each variable the agent reads to the system variable it is set from;
+# a value written as "=text" is a constant.
+id: crit
+name: CRIT
+benchmarks: [mortarbench]
+upstream:
+  url: https://github.com/mtoles/MortarBench
+  commit: 4e6c9a227f296dd5c1505f424789cd35bbe98058
+  license: none stated
+python: "3.12"
+lock: requirements.lock
+patches:
+  - 0001-gateway-model-name.patch
+  - 0002-reasoning-effort-explicit-fail-closed.patch
+  - 0003-save-finished-rows-on-abort.patch
+patches_included: false
+entry: {run: run.sh, score: score.py}
+backbone:
+  api: chat
+  env:
+    OPENAI_BASE_URL: OPENAI_BASE_URL          # the usage meter; llm.py passes no base_url, the SDK reads this
+    OPENAI_API_KEY: OPENAI_API_KEY
+    MORTARBENCH_REASONING_EFFORT: "=medium"   # read by patch 0002; unset or empty also means medium
+    MORTARBENCH_GATEWAY_PREFIX: "=<unset>"    # read by patch 0001; set only for a prefixed model name
+    GEMINI_API_KEY: "=dummy-not-used"         # import-time client of a provider this run never calls
+    DISABLE_LLM_CACHE: "=1"                   # bypasses upstream's on-disk response cache
+  # the model id is a command-line flag: eval.py --model_id $BACKBONE_MODEL
+  reasoning_effort: medium
+  small_model_roles: []
+services: []
+secrets: [OPENAI_API_KEY]
+network: {extra_allow: [], deny: []}
+sandbox: host
+order_dependent: false
+operating_point:
+  - "--model_type threshold --confidence_threshold 5: CRIT is upstream's ThresholdAgent with T = 5 (the agent's paper, Section 5; the README's reproduce command)"
+  - "--seed 2: the seed of the README's reproduce command"
+  - "--trials 1: one pass per instance, as for every agent of the comparison"
+  - "no --use_rag, no --include_tags, no domain-expertise flag: the README's reproduce command passes none of them"
+  - "--question_col rephrased_question: eval.py's default, passed explicitly"
+deviations:
+  - "Backbone is the comparison's model through an OpenAI-compatible endpoint; the agent's paper reports CRIT on seven other models (best cell: Gemini 3.1 Pro)."
+  - "Instances are the 90 released questions over 9 loan files; the agent's paper evaluates 188 generated test cases that are not released."
+  - "One trial per instance; the agent's paper reports the mean over 3 trials."
+  - "The released statements are staged wrapped as {\"plaid_files\": [payload]} so that upstream's loader does not delete them; content is unchanged."
+  - "reasoning_effort medium is sent on every call (patch 0002); upstream sends no effort."
+  - "A model name with a provider prefix is accepted by the dispatch in llm.py (patch 0001)."
+  - "An aborted run saves the rows that finished and lists the missing row indexes (patch 0003); evaluation logic is unchanged."
+  - "The on-disk response cache of upstream is bypassed (DISABLE_LLM_CACHE=1), so every call reaches the model."
+  - "Scores come from the benchmark's evaluator (exact match over all 90 rows), not from eval.py's printed accuracy."

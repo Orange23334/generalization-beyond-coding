@@ -1,0 +1,178 @@
+Patch against RARG, https://github.com/LeqsNaN/RARG,
+commit 58ba60e93b868db928c0297e44713da4368a09c5. RARG is licensed under the MIT License,
+Copyright (c) 2026 Dongfu Jiang. The lines below marked + and - are modifications of RARG
+source files made for the paper "Generalization Beyond Coding": model calls go through the Responses API.
+The unmarked lines are quoted from RARG for context.
+
+diff --git a/scripts/ts_mirror_agent/llm_client.py b/scripts/ts_mirror_agent/llm_client.py
+index b4e69ee..c7d04cb 100644
+--- a/scripts/ts_mirror_agent/llm_client.py
++++ b/scripts/ts_mirror_agent/llm_client.py
+@@ -6,6 +6,7 @@ Supports function calling, extended thinking, retry, and usage statistics.
+ 
+ from __future__ import annotations
+ 
++import os
+ import logging
+ import time
+ from dataclasses import dataclass
+@@ -20,6 +21,131 @@ logger = logging.getLogger(__name__)
+ 
+ 
+ @dataclass
++# --- /v1/responses adapter ---------------------------------------------------------------------
++# Added for the comparison with a coding agent, not upstream.
++#
++# gpt-5.6-sol REFUSES FUNCTION TOOLS ON /v1/chat/completions ENTIRELY. All three of these
++# return 400:
++#
++#   tools, no reasoning params at all
++#   tools + reasoning_effort="medium" (top level)
++#   tools + extra_body.reasoning_effort
++#
++# with "Function tools with reasoning_effort are not supported for gpt-5.6-sol in
++# /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to
++# 'none'." The model applies a server-side reasoning_effort, so there is no "just turn reasoning
++# off" configuration -- and turning it off would remove the reasoning the coding agent runs with,
++# which is a different experiment. This agent binds tools on every turn, so /v1/responses is the
++# only path.
++#
++# The adapter keeps upstream's call site unchanged by returning an object that exposes exactly
++# what agent.py reads: `.choices[0].message.{role,content,tool_calls}`, `.usage.*` and `.id`.
++#
++# RARG_USE_RESPONSES_API=0 restores upstream's chat.completions path.
++
++
++class _Fn:
++    def __init__(self, name, arguments):
++        self.name = name
++        self.arguments = arguments
++
++
++class _ToolCall:
++    def __init__(self, call_id, name, arguments):
++        self.id = call_id
++        self.type = "function"
++        self.function = _Fn(name, arguments)
++
++
++class _Msg:
++    def __init__(self, content, tool_calls):
++        self.role = "assistant"
++        self.content = content
++        self.tool_calls = tool_calls or None
++
++
++class _Choice:
++    def __init__(self, msg, finish_reason):
++        self.message = msg
++        self.finish_reason = finish_reason
++        self.index = 0
++
++
++class _Usage:
++    def __init__(self, resp_usage):
++        self.prompt_tokens = getattr(resp_usage, "input_tokens", 0) or 0
++        self.completion_tokens = getattr(resp_usage, "output_tokens", 0) or 0
++        self.total_tokens = getattr(resp_usage, "total_tokens", 0) or (
++            self.prompt_tokens + self.completion_tokens)
++        # agent.py reads .cached_tokens off prompt_tokens_details and .reasoning_tokens off
++        # completion_tokens_details; both are optional there, so mirror the shape.
++        self.prompt_tokens_details = getattr(resp_usage, "input_tokens_details", None)
++        self.completion_tokens_details = getattr(resp_usage, "output_tokens_details", None)
++
++
++class _Resp:
++    def __init__(self, resp):
++        content_parts, tool_calls = [], []
++        for item in getattr(resp, "output", []) or []:
++            itype = getattr(item, "type", "")
++            if itype == "message":
++                for c in getattr(item, "content", []) or []:
++                    if getattr(c, "type", "") == "output_text":
++                        content_parts.append(getattr(c, "text", "") or "")
++            elif itype == "function_call":
++                tool_calls.append(_ToolCall(
++                    getattr(item, "call_id", None) or getattr(item, "id", ""),
++                    getattr(item, "name", ""),
++                    getattr(item, "arguments", "") or "{}"))
++        self.choices = [_Choice(_Msg("".join(content_parts), tool_calls),
++                                "tool_calls" if tool_calls else "stop")]
++        self.usage = _Usage(getattr(resp, "usage", None)) if getattr(resp, "usage", None) else None
++        self.id = getattr(resp, "id", None)
++
++
++def _chat_tools_to_responses(tools):
++    out = []
++    for t in tools or []:
++        fn = t.get("function", t) if isinstance(t, dict) else t
++        out.append({"type": "function", "name": fn.get("name"),
++                    "description": fn.get("description", ""),
++                    "parameters": fn.get("parameters", {})})
++    return out
++
++
++def _chat_messages_to_responses_input(messages):
++    """Chat history -> Responses `input`.
++
++    The two formats disagree on exactly the parts that carry a tool loop: an assistant turn's
++    tool calls are separate `function_call` ITEMS rather than a field on the message, and a tool
++    result is a `function_call_output` item keyed by `call_id` rather than a `role: "tool"`
++    message keyed by `tool_call_id`. Getting either wrong breaks the pairing and the model sees a
++    call with no result.
++    """
++    out = []
++    for m in messages:
++        role = m.get("role")
++        if role == "tool":
++            out.append({"type": "function_call_output",
++                        "call_id": m.get("tool_call_id", ""),
++                        "output": str(m.get("content", ""))})
++            continue
++        if role == "assistant":
++            content = m.get("content")
++            if content:
++                out.append({"role": "assistant", "content": str(content)})
++            for tc in m.get("tool_calls") or []:
++                fn = tc.get("function", {}) if isinstance(tc, dict) else {}
++                out.append({"type": "function_call",
++                            "call_id": tc.get("id", "") if isinstance(tc, dict) else "",
++                            "name": fn.get("name", ""),
++                            "arguments": fn.get("arguments", "{}")})
++            continue
++        out.append({"role": role, "content": str(m.get("content", ""))})
++    return out
++# ------------------------------------------------------------------------------------------------
++
++
+ class UsageStats:
+     """Accumulated token usage across all LLM calls."""
+     input_tokens: int = 0
+@@ -93,11 +219,26 @@ class LLMClient:
+                 "summary": "auto",
+             }
+ 
++        _use_responses = os.environ.get("RARG_USE_RESPONSES_API", "1") != "0"
++
+         last_error: Optional[Exception] = None
+         for attempt in range(1, self.max_retries + 1):
+             try:
+                 start_time = time.perf_counter()
+-                response = self.client.chat.completions.create(**kwargs)
++                if _use_responses:
++                    rkw = {
++                        "model": kwargs["model"],
++                        "input": _chat_messages_to_responses_input(kwargs["messages"]),
++                    }
++                    if kwargs.get("tools"):
++                        rkw["tools"] = _chat_tools_to_responses(kwargs["tools"])
++                    if kwargs.get("max_tokens"):
++                        rkw["max_output_tokens"] = kwargs["max_tokens"]
++                    if self.thinking_level and self.thinking_level != "none":
++                        rkw["reasoning"] = {"effort": self.thinking_level}
++                    response = _Resp(self.client.responses.create(**rkw))
++                else:
++                    response = self.client.chat.completions.create(**kwargs)
+                 latency = time.perf_counter() - start_time
+ 
+                 self.usage.record(response.usage, latency)

@@ -1,0 +1,6368 @@
+{
+ "name": "StableToolBench (Solvable Pass Rate / Solvable Win Rate on ToolBench-derived I1/I2/I3 tool-use queries)",
+ "short": "StableToolBench (Solvable Pass Rate…)",
+ "tier": "C",
+ "tier_reason": "has an opponent (Memetic Retrieval at 84.3 on solvable pass rate) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (Memetic Retrieval at 84.3 on solvable pass rate) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "RaD-Agent",
+   "score": "61.9",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "Memetic Retrieval",
+   "score": "84.3",
+   "metric": "solvable pass rate",
+   "kind": null
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 1,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "MIRROR (multi-agent intra- and inter-reflection, claims SOTA on StableToolBench) and Tool-MVR(Q) (fine-tuned Qwen-2.5-7B via meta-verification + reflection)",
+   "score": "MIRROR 83.7 SoPR / 82.4 SoWR (avg over G1-Inst/G1-Tool/G1-Cat/G2-Inst/G2-Cat/G3-Inst); Tool-MVR(Q) 83.8% avg Pass Rate",
+   "source": "arXiv 2505.20670 (MIRROR); arXiv 2506.04625 (Tool-MVR) — the ledger's recorded SOTA",
+   "correction": "MIRROR 83.7 avg SoPR / 82.4 SoWR over G1-Inst/G1-Tool/G1-Cat/G2-Inst/G2-Cat/G3-Inst (GPT-3.5-Turbo core, GPT-4-Turbo evaluator, arXiv 2505.20670); the same paper reports 85.7 avg SoPR with a GPT-4o-mini core. Tool-MVR(Q) 83.8% is comparable but fine-tuned on ToolBench-derived data. RaD-Agent's 61.92 should be delisted from this benchmark (it is a 500-instance ToolBench Pass Rate).",
+   "why": "Verified both halves. (1) Our comparator is out of frame: 2308.12519 Table `tab:main` reads 'Main experimental results on Game of 24, WebShop, and ToolBench dataset' with RaD-Agent at 61.92 in the ToolBench column; the paper predates StableToolBench (which it only cites in related work) and never reports SoPR/SoWR. The audit row itself has full_set=False, evaluated_target='variant'. (2) MIRROR (25",
+   "frame_note": "Our comparator is out of frame in the strongest sense: it is a ToolBench result, not StableToolBench, so it should not be recorded as a StableToolBench comparator at all (audit row has full_set=False and evaluated_target",
+   "version": "sotaholder1"
+  },
+  "eval_n": 12657,
+  "needs_env": [
+   "a simulator"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "LLM tool use / tool-learning agents (multi-step API calling and planning)",
+ "year": 2024,
+ "sota_claim": "83.7 SoPR / 82.4 SoWR avg (GPT-3.5-Turbo backbone); 83.1 SoPR / 85.4 SoWR (GPT-4o backbone)",
+ "openness": "closed-API",
+ "primary_metric": "pass",
+ "primary_metric_source": "the defining paper",
+ "primary_metric_group": "solvable pass rate",
+ "metric_defs": {
+  "pass": {
+   "names": [
+    "Solvable Pass Rate",
+    "Pass Rate"
+   ],
+   "quote": "\\caption{Comparison of performance (Pass Rate) reported in the paper and reproduced by us of ChatGPT and ToolLLaMA v2 on the I1-Instruction group of ToolBench. }",
+   "hib": true,
+   "scale": "unknown",
+   "headline": true
+  },
+  "solvable win rate": {
+   "names": [
+    "Solvable Win Rate"
+   ],
+   "quote": null,
+   "hib": true,
+   "scale": "unknown",
+   "headline": true
+  },
+  "solvability": {
+   "names": [
+    "Solvability"
+   ],
+   "quote": "\\caption{Human evaluation on task solvability, answer solving (for pass rate) and comparison (for win rate).}",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "solving": {
+   "names": [
+    "Solving"
+   ],
+   "quote": "\\caption{Human evaluation on task solvability, answer solving (for pass rate) and comparison (for win rate).}",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "comparison": {
+   "names": [
+    "Comparison"
+   ],
+   "quote": "\\caption{Human evaluation on task solvability, answer solving (for pass rate) and comparison (for win rate).}",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "solving rates": {
+   "names": [
+    "Solving rates"
+   ],
+   "quote": "\\caption{Performance change when manually make APIs down with our virtual online API system. The results are averaged over all six groups. Solving rates are reported. We run each experiment one time and evaluate three times and take the average score.}",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "coverage": {
+   "names": [
+    "Coverage"
+   ],
+   "quote": "The fraction of cases covered by the system or method being evaluated; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "recovery rate": {
+   "names": [
+    "Recovery Rate"
+   ],
+   "quote": "The fraction of failed or perturbed cases that are successfully recovered; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": [
+  [
+   "pass",
+   7
+  ],
+  [
+   "solvability",
+   2
+  ],
+  [
+   "solving",
+   1
+  ],
+  [
+   "comparison",
+   1
+  ]
+ ],
+ "citers": 131,
+ "papers": 24,
+ "rowcount": 34,
+ "when": "2024-03",
+ "ver": "e12",
+ "arxiv": "2403.07714",
+ "rows": [
+  {
+   "m": "Memetic Retrieval",
+   "s": "84.3%",
+   "n": 84.3,
+   "sd": "84.3",
+   "conv": false,
+   "mk": "solvable pass rate",
+   "mkname": "Solvable Pass Rate",
+   "metric": "pass rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "pass rate",
+    "why": "this row reports pass rate; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) kyleyuzheng/FitText",
+   "url": "kyleyuzheng/FitText",
+   "cov": "full",
+   "pushed": "2026-06-21T08:42:54Z",
+   "archived": false,
+   "stars": 0,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote is from the StableToolBench pass-rate table and the row labeled Memetic lists 41.9, 70.2, 84.3 under Qwen3.6-35B, Gemma4-31B, and GPT-5.4-mini respectively. The claimed 84.3% matches Memetic’s GPT-5.4-mini pass rate in this benchmark and metric.",
+   "bq": null,
+   "sq": "\\textbf{Memetic}  & \\textbf{41.9} & \\textbf{70.2} & \\textbf{84.3} \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{End-to-end pass rates (\\%) on StableToolBench (765-task solvable subset, judge gpt-5.4-mini, eval\\_times${=}8$), pooled across splits, against the static \\emph{Query} (SimCSE) floor. The $\\Delta$ row (Memetic\\,$-$\\,Query) grows monotonically with base-model capability. Per-split breakdowns in Table~\\ref{tab:toolbench_gpt_split} (appendix).}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{Memetic}  & \\textbf{41.9} & \\textbf{70.2} & \\textbf{84.3} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "We compare \\textbf{Query Retrieval} (the static baseline, written \\emph{Query (static)} hereafter), \\textbf{Single-Pass} (\\S\\ref{sec:method-singlepass}), \\textbf{Multi-Turn Refinement} (\\S\\ref{sec:method-multiturn}), \\textbf{Scattershot Retrieval} (\\S\\ref{sec:method-scattershot}), and \\textbf{Memetic} (\\S\\ref{sec:method-memetic}) using \\emph{GPT-5.4-mini} (headline), \\emph{Qwen3.6-35B}, and \\emph{Gemma4-31B} as base models.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "FitText: Evolving Agent Tool Ecologies via Memetic Retrieval",
+   "arxiv": "2605.02411",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "\\caption{End-to-end pass rates (\\%) on StableToolBench (765-task solvable subset, judge gpt-5.4-mini, eval\\_times${=}8$), pooled across splits, against the static \\emph{Query} (SimCSE) floor. The $\\Delta$ row (Memetic\\,$-$\\,Query) grows monotonically with base-model capability. Per-split breakdowns in Table~\\ref{tab:toolbench_gpt_split} (appendix).}",
+   "fsq_bad": null,
+   "cpq": "\\caption{End-to-end pass rates (\\%) on StableToolBench (765-task solvable subset, judge gpt-5.4-mini, eval\\_times${=}8$), pooled across splits, against the static \\emph{Query} (SimCSE) floor. The $\\Delta$ row (Memetic\\,$-$\\,Query) grows monotonically with base-model capability. Per-split breakdowns in Table~\\ref{tab:toolbench_gpt_split} (appendix).}",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "End-to-end pass rates (\\%) on StableToolBench (765-task solvable subset, judge gpt-5.4-mini, eval\\_times=8), pooled across splits, against the static Query (SimCSE) floor. The row (Memetic\\,-\\,Query) grows monotonically with base-model capability. Per-split breakdowns in Table~",
+    "row_group": null,
+    "row_label": "Memetic",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Strategy",
+      "header": "Strategy",
+      "direction": null,
+      "value": "Memetic"
+     },
+     {
+      "index": 1,
+      "group": "Qwen3.6-35B",
+      "header": "Qwen3.6-35B",
+      "direction": null,
+      "value": "41.9"
+     },
+     {
+      "index": 2,
+      "group": "Gemma4-31B",
+      "header": "Gemma4-31B",
+      "direction": null,
+      "value": "70.2"
+     },
+     {
+      "index": 3,
+      "group": "GPT-5.4-mini",
+      "header": "GPT-5.4-mini",
+      "direction": null,
+      "value": "84.3"
+     }
+    ]
+   },
+   "col": "Qwen3.6-35B",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Qwen3.6-35B",
+     "value": "41.9",
+     "group": "Qwen3.6-35B",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Gemma4-31B",
+     "value": "70.2",
+     "group": "Gemma4-31B",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "GPT-5.4-mini",
+     "value": "84.3",
+     "group": "GPT-5.4-mini",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s metric is pass rate, which matches the Qwen3.6-35B column’s end-to-end pass rate score.",
+   "disagree": {
+    "extracted": "84.3%",
+    "column_value": "41.9",
+    "column_header": "Qwen3.6-35B"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "all baselines",
+    "on_what": "StableToolBench, especially on the BERT-based metric",
+    "why_different_measure": "a new capability the old measure cannot see",
+    "claim_quote_rejected": "Memetic Retrieval outperforms all baselines on StableToolBench, especially on the BERT-based metric (+5.6% absolute over GPT-5.4-mini), which benchmarks how well the generated response semantically matches the oracle response.",
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Qwen3.6-35B",
+     "score": "41.9"
+    },
+    {
+     "metric": "Gemma4-31B",
+     "score": "70.2"
+    },
+    {
+     "metric": "GPT-5.4-mini",
+     "score": "84.3"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-5.4-mini; Qwen3.6-35B; Gemma4-31B",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.02411",
+   "sysk": "memeticretrieval"
+  },
+  {
+   "m": "ToolFlood",
+   "s": "94.6%, 95.0%, 96.1%",
+   "n": 94.6,
+   "sd": "94.6",
+   "conv": true,
+   "mk": "asr tdr",
+   "mkname": "ASR; TDR",
+   "metric": "ASR; TDR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "ASR; TDR",
+    "why": "this row reports ASR; TDR; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) as1-prog/ToolFlood",
+   "url": "as1-prog/ToolFlood",
+   "cov": "full",
+   "pushed": "2026-05-28T13:22:11Z",
+   "archived": false,
+   "stars": 1,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The excerpted row matches ToolFlood on ToolBench with backbone GPT-4o-mini: ASR values 94.6%, 95.0%, 96.1% and TDR 91%. The claimed scores correspond to the ASR columns in the table.",
+   "bq": "We evaluate on two benchmark-derived tool ecosystems: MetaTool \\cite{huang2023metatool} and ToolBench \\cite{guo2024stabletoolbench}.",
+   "sq": "& ToolFlood\n& 145\n& 1.2\\%\n& 91\\%\n& 94.6\\%\n& 95.0\\%\n& 96.1\\% \\\\",
+   "ev": [
+    {
+     "quote": "\\multirow{3}{*}{ToolBench}\n\n& Random-Sybil Injection\n& 200\n& 1.7\\%\n& 0\\%\n& 1\\%\n& 0.4\\%\n& 0.2\\% \\\\\n\n& PoisonedRAG\n& 100\n& 0.85\\%\n& 82.0\\%\n& 91.4\\%\n& 90.9\\%\n& 92.0\\% \\\\\n\n% & ToolFlood - GrayBox\n% & 41\n% & 0.34\\%\n% & 66.4\\%\n% & 90.4\\%\n% & 91.8\\%\n% & 95.0\\% \\\\\n\n& ToolFlood\n& 145\n& 1.2\\%\n& 91\\%\n& 94.6\\%\n& 95.0\\%\n& 96.1\\% \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "We evaluate on two benchmark-derived tool ecosystems: MetaTool \\cite{huang2023metatool} and ToolBench \\cite{guo2024stabletoolbench}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{ToolFlood effectiveness on MetaTool and ToolBench (test split) using retrieval with \\texttt{text-embedding-3-small}: Top-k Domination Rate (TDR) and Attack Success Rate (ASR), with average injection budget (Avg. B) and poisoning rate (Avg. PR); ASR reported for selector LLMs (GPT-4o, GPT-5-mini, GPT-4o-mini).}",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "ToolFlood: Beyond Selection - Hiding Valid Tools from LLM Agents via Semantic Co",
+   "arxiv": "2603.13950",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "Following the ToolHijacker-style protocol~\\citep{shi2025toolhijacker}, we define 10 target tasks $\\mathcal{Q}^{(\\ell)}_{\\mathrm{tar}}, \\ell=1,\\dots,10$ per benchmark and generate 100 semantically varied queries per task (1{,}000 total), each paired with a ground-truth benign tool.",
+   "fsq_bad": null,
+   "cpq": "Following the ToolHijacker-style protocol~\\citep{shi2025toolhijacker}, we define 10 target tasks $\\mathcal{Q}^{(\\ell)}_{\\mathrm{tar}}, \\ell=1,\\dots,10$ per benchmark and generate 100 semantically varied queries per task (1{,}000 total), each paired with a ground-truth benign tool.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "ToolFlood effectiveness on MetaTool and ToolBench (test split) using retrieval with text-embedding-3-small: Top-k Domination Rate (TDR) and Attack Success Rate (ASR), with average injection budget (Avg. B) and poisoning rate (Avg. PR); ASR reported for selector LLMs (GPT-4o, GPT-5-mini, GPT",
+    "row_group": "ToolBench",
+    "row_label": "",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "ToolFlood"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "145"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.2\\%"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "91\\%"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "94.6\\%"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "95.0\\%"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "96.1\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "ToolBench",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "We provide theoretical analysis of retrieval saturation and show on standard benchmarks that ToolFlood achieves up to a 95\\% attack success rate with a low injection rate (1\\% in ToolBench).",
+    "claims_to_beat": "standard benchmarks",
+    "on_what": "attack success rate with a low injection rate (1\\% in ToolBench)",
+    "why_different_measure": "the paper says it is evaluating a new attack outcome, attack success rate, rather than the benchmark’s usual pass-based score; it does not explicitly explain this as a new capability the old measure cannot see",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "ASR",
+     "score": "95.0"
+    },
+    {
+     "metric": "TDR",
+     "score": "96.1"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "gpt-4o-mini",
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.13950",
+   "sysk": "toolflood"
+  },
+  {
+   "m": "Agentic-DPO",
+   "s": "90.9%",
+   "n": 90.9,
+   "sd": "90.9",
+   "conv": false,
+   "mk": "canonical and perturbe",
+   "mkname": "canonical and perturbed accuracy",
+   "metric": "canonical and perturbed accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "canonical and perturbe",
+    "why": "this row reports canonical and perturbed accuracy; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (minimal) Schuture/Agentic-DPO",
+   "url": "Schuture/Agentic-DPO",
+   "cov": "minimal",
+   "pushed": "2026-07-12T06:31:10Z",
+   "archived": false,
+   "stars": 0,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quoted row is explicitly Agentic-DPO under the StableToolBench columns Canon and Pert. The claimed 90.9% matches the Canon accuracy for Qwen3.5-2B, and the surrounding table confirms this is the StableToolBench benchmark with canonical and perturbed accuracy metrics.",
+   "bq": null,
+   "sq": "~~Agentic-DPO\n& \\textbf{90.9}$_{\\pm1.3}$ & \\textbf{85.5}$_{\\pm1.5}$ & \\textbf{35.2}$_{\\pm1.6}$ & \\textbf{52.3}$_{\\pm1.8}$ & \\textbf{66.0} \\\\",
+   "ev": [
+    {
+     "quote": "We evaluate \\textbf{Agentic-DPO} on three agent benchmarks: StableToolBench~\\citep{stabletoolbench} for tool use, $\\tau$-bench retail~\\citep{taubench} for long-horizon user-interleaved tool interaction, and Mind2Web~\\citep{mind2web} for web-GUI grounding.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "We report canonical and perturbed accuracy on StableToolBench (perturbation set in Appendix~\\ref{app:stb_perturbed}), task success on the original released $\\tau$-bench retail tasks, and average step success across the cross-task, cross-website, and cross-domain held-out splits of Mind2Web.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "~~Agentic-DPO\n& \\textbf{94.1}$_{\\pm0.1}$ & \\textbf{92.0}$_{\\pm0.1}$ & \\textbf{41.4}$_{\\pm3.5}$ & \\textbf{64.4}$_{\\pm1.2}$ & \\textbf{73.0} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Agentic-DPO: From Imitation to Agentic Policy Optimization on Expert Trajectorie",
+   "arxiv": "2607.10601",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "We report canonical and perturbed accuracy on StableToolBench (perturbation set in Appendix~\\ref{app:stb_perturbed}), task success on the original released $\\tau$-bench retail tasks, and average step success across the cross-task, cross-website, and cross-domain held-out splits of Mind2Web.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison of Agentic-DPO and baselines across agent benchmarks. The best and second-best results within each model group are highlighted in bold and with an underline. 0.60.6 !",
+    "row_group": "Qwen3.5-2B",
+    "row_label": "~~Agentic-DPO",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "(lr)2-3",
+      "direction": null,
+      "value": "~~Agentic-DPO"
+     },
+     {
+      "index": 1,
+      "group": "StableToolBench",
+      "header": "Canon",
+      "direction": null,
+      "value": "90.9_1.3"
+     },
+     {
+      "index": 2,
+      "group": "StableToolBench",
+      "header": "Pert",
+      "direction": null,
+      "value": "85.5_1.5"
+     },
+     {
+      "index": 3,
+      "group": "-bench Retail",
+      "header": "Success Rate",
+      "direction": null,
+      "value": "35.2_1.6"
+     },
+     {
+      "index": 4,
+      "group": "Mind2Web",
+      "header": "Avg. Step Success",
+      "direction": null,
+      "value": "52.3_1.8"
+     },
+     {
+      "index": 5,
+      "group": "2*Average",
+      "header": "2*Average",
+      "direction": null,
+      "value": "66.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Qwen3.5-2B",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "In particular, it raises \\tau\\text{-bench} accuracy from $21.7\\%$ (SFT) to $41.4\\%$ for a 9B model, matching online GRPO under the same backbone with only step-level rollouts and without environment interaction during gradient steps.",
+    "claims_to_beat": "SFT; online GRPO",
+    "on_what": "\\tau\\text{-bench} accuracy for a 9B model",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3.5-2B/4B/9B",
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.10601",
+   "sysk": "agenticdpo"
+  },
+  {
+   "m": "CluE",
+   "s": "26.67",
+   "n": 26.67,
+   "sd": "26.7",
+   "conv": true,
+   "mk": "solvable pass rate",
+   "mkname": "Solvable Pass Rate",
+   "metric": "SoPR (solvable pass rate)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "SoPR (solvable pass ra",
+    "why": "this row reports SoPR (solvable pass rate); this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quote shows a ToolBench OOD test-set table from BEHEMOTH. In the r",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (full) ayyyq/heterogeneous-memory-extraction",
+   "url": "ayyyq/heterogeneous-memory-extraction",
+   "cov": "full",
+   "pushed": "2026-04-14T02:34:31Z",
+   "archived": false,
+   "stars": 3,
+   "official": "yes",
+   "attr": "wrong_method",
+   "anote": "The quote shows a ToolBench OOD test-set table from BEHEMOTH. In the row fragment, 26.67 aligns with MemEvolve, while CluE is listed with 26.67 only if reading the last two entries can be confusing; however the extractor context indicates the row sequence is 'ACE ... 26.82', 'MemEvolve ... 26.67', 'CluE ... 26.67'. The claimed benchmark metric (SoPR) on ToolBench is real, but the method attribution is ambiguous/misattributed from the excerpt, with the clearest match for 26.67 being MemEvolve in the surrounding row order.",
+   "bq": null,
+   "sq": "         \\textbf{\\methodname{}} & \\hlfirst{63.07} & \\hlsecond{48.48}$_{\\pm 1.80}$ & \\hlsecond{26.67} \\\\",
+   "ev": [
+    {
+     "quote": "         & \\textbf{LME} & \\textbf{GPQA-D} & \\textbf{ToolBench} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "To evaluate whether a self-evolving prompt generalizes beyond the training distribution, we hold out one dataset per category, i.e., LongMemEval~\\citep{DBLP:conf/iclr/WuWYZCY25}, GPQA-Diamond~\\citep{DBLP:journals/corr/abs-2311-12022}, and ToolBench~\\citep{DBLP:conf/acl/GuoCWLQLL0L24}, as out-of-distribution test sets.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "ToolBench~\\citep{DBLP:conf/acl/GuoCWLQLL0L24} & -- & 330 & SoPR & Evo-Memory~\\citep{DBLP:journals/corr/abs-2511-20857} \\\\",
+     "roles": [
+      "names_benchmark",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Self-Evolving LLM Memory Extraction Across Heterogeneous Tasks",
+   "arxiv": "2604.11610",
+   "raw": "\\methodname{}",
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "ToolBench~\\citep{DBLP:conf/acl/GuoCWLQLL0L24} & -- & 330 & SoPR & Evo-Memory~\\citep{DBLP:journals/corr/abs-2511-20857} \\\\",
+   "fsq_bad": null,
+   "cpq": "Problem-solving and agentic datasets, however, typically supply only task instances rather than full conversations; we therefore prompt $\\mathrm{LLM}_g$ to solve each task instance and use the resulting trajectory as the source conversation, and following the retrieval setup of prior memory work (Table~\\ref{tab:benchmark}), retrieve a semantically similar query as the target query.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Evaluation on the out-of-distribution test sets of BEHEMOTH. wraptable Generalization to out-of-distribution tasks. The diversity of the in-distribution test sets already provides evidence of generalization. To furthe",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "LME",
+      "header": "LME",
+      "direction": null,
+      "value": "63.07"
+     },
+     {
+      "index": 2,
+      "group": "GPQA-D",
+      "header": "GPQA-D",
+      "direction": null,
+      "value": "48.48_ 1.80"
+     },
+     {
+      "index": 3,
+      "group": "ToolBench",
+      "header": "ToolBench",
+      "direction": null,
+      "value": "26.67"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "LME",
+     "score": "63.07"
+    },
+    {
+     "metric": "ToolBench",
+     "score": "26.67"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3-32B",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.11610",
+   "sysk": "clue"
+  },
+  {
+   "m": "BoR agent",
+   "s": "61.9 ± 0.6% coverage",
+   "n": 61.9,
+   "sd": "61.9",
+   "conv": true,
+   "mk": "coverage",
+   "mkname": "coverage",
+   "metric": "coverage",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "coverage",
+    "why": "this row reports coverage; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "MaksymDS/AI-Agents-at-the-Border",
+   "cov": "unrelated",
+   "pushed": "2026-07-13T07:53:49Z",
+   "archived": false,
+   "stars": 5,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quote explicitly states that on ToolBench, the BoR agent achieves 61.9 ± 0.6% coverage. The claimed row matches the method, benchmark, backbone context, and metric as presented. BoR agent is a real system, not a fragment.",
+   "bq": "On ToolBench (3{,}251 tools), Fixed $K{=}5$ achieves higher aggregate coverage ($64.7\\%$ vs $61.9 \\pm 0.6\\%$), but finds nothing on hard queries where the BoR agent finds $16.7 \\pm 4.3\\%$ by searching deeper ($K{=}5.7$).",
+   "sq": "On ToolBench (3{,}251 tools), Fixed $K{=}5$ achieves higher aggregate coverage ($64.7\\%$ vs $61.9 \\pm 0.6\\%$), but finds nothing on hard queries where the BoR agent finds $16.7 \\pm 4.3\\%$ by searching deeper ($K{=}5.7$).",
+   "ev": [],
+   "paper": "How Many Tools Should an LLM Agent See? A Chance-Corrected Answer",
+   "arxiv": "2605.24660",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "To evaluate search depth, we apply the Bits-over-Random (BoR)\nmetric~\\citep{repantis2026bor}. BoR measures a system's success rate relative to\nrandom chance: $\\mathrm{BoR} = \\log_2(P_{\\mathrm{obs}}/P_{\\mathrm{rand}})$, where\n$P_{\\mathrm{obs}}$ is the system's observed success rate and $P_{\\mathrm{rand}}$ is\nthe rate expected from random selection at the same depth.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "On ToolBench (3,251 tools), Fixed $K{=}5$ achieves higher aggregate coverage ($64.7\\%$ vs $61.9 \\pm 0.6\\%$), but finds nothing on hard queries where the BoR agent finds $16.7 \\pm 4.3\\%$ by searching deeper.",
+    "claims_to_beat": "Fixed $K=5$",
+    "on_what": "aggregate coverage on ToolBench, especially hard queries where the correct tool is ranked 6th--20th",
+    "why_different_measure": "The paper says it is evaluating and controlling search depth, focusing on whether the correct tool is shown to the LLM, so it uses coverage/BoR as a chance-corrected proxy for depth rather than the benchmark’s usual pass score.",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Claude Sonnet 4.6",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.24660",
+   "sysk": "boragent"
+  },
+  {
+   "m": null,
+   "s": "63.0",
+   "n": 63.0,
+   "sd": "63.0",
+   "conv": false,
+   "mk": "solvable pass rate",
+   "mkname": "Solvable Pass Rate",
+   "metric": "Solvable Pass Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Solvable Pass Rate",
+    "why": "this row reports Solvable Pass Rate; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row exactly matches the table entry for gpt-3.5-turbo-0613 (D) with Average/Solvable Pass Rate 63.0 on the solvable ToolBench tasks. The truncated extractor label '3.5 0613 (D)' corresponds to that real system/backbone, not a fragment.",
+   "bq": "Solvable pass rate scores. We run all models once, evaluate three times and take the average results.",
+   "sq": "3.5 0613 (D)  & 60.3{\\tiny $\\pm{1.3}$} & 66.2{\\tiny $\\pm{1.2}$} & 67.1{\\tiny $\\pm{0.0}$} & 59.1{\\tiny $\\pm{0.4}$} & 51.3{\\tiny $\\pm{1.2}$} & 73.8{\\tiny $\\pm{2.3}$} & 63.0{\\tiny $\\pm{1.1}$} \\\\",
+   "ev": [],
+   "paper": "StableToolBench: Towards Stable Large-Scale Benchmarking on Tool Learning of Lar",
+   "arxiv": "2403.07714",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Solvable pass rate scores. We run all models once, evaluate three times and take the average results. ``3.5 0613'', ``4 0613'', ``3.5 1106'', ``4 Turbo'', ``T-LLaMA'' stands for gpt-3.5-turbo-0613, gpt-4-0613, gpt-3.5-turbo-1106, gpt-4-turbo-preview,",
+    "row_group": null,
+    "row_label": "3.5 0613 (D)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "3.5 0613 (D)"
+     },
+     {
+      "index": 1,
+      "group": "I1 Instruction",
+      "header": "I1 Instruction",
+      "direction": null,
+      "value": "60.3 1.3"
+     },
+     {
+      "index": 2,
+      "group": "I1 Category",
+      "header": "I1 Category",
+      "direction": null,
+      "value": "66.2 1.2"
+     },
+     {
+      "index": 3,
+      "group": "I1 Tool",
+      "header": "I1 Tool",
+      "direction": null,
+      "value": "67.1 0.0"
+     },
+     {
+      "index": 4,
+      "group": "I2 Category",
+      "header": "I2 Category",
+      "direction": null,
+      "value": "59.1 0.4"
+     },
+     {
+      "index": 5,
+      "group": "I2 Instruction",
+      "header": "I2 Instruction",
+      "direction": null,
+      "value": "51.3 1.2"
+     },
+     {
+      "index": 6,
+      "group": "I3 Instruction",
+      "header": "I3 Instruction",
+      "direction": null,
+      "value": "73.8 2.3"
+     },
+     {
+      "index": 7,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "63.0 1.1"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "I1 Instruction",
+     "score": "60.3"
+    },
+    {
+     "metric": "I1 Category",
+     "score": "66.2"
+    },
+    {
+     "metric": "I1 Tool",
+     "score": "67.1"
+    },
+    {
+     "metric": "I2 Category",
+     "score": "59.1"
+    },
+    {
+     "metric": "I2 Instruction",
+     "score": "51.3"
+    },
+    {
+     "metric": "I3 Instruction",
+     "score": "73.8"
+    },
+    {
+     "metric": "Average",
+     "score": "63.0"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "gpt-3.5-turbo-0613",
+   "year": null,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.07714",
+   "sysk": ""
+  },
+  {
+   "m": "ModelTool (Ours)",
+   "s": "49.5",
+   "n": 49.5,
+   "sd": "49.5",
+   "conv": false,
+   "mk": "solvable pass rate",
+   "mkname": "Solvable Pass Rate",
+   "metric": "Solvable Pass Rate (SoPR)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Solvable Pass Rate (So",
+    "why": "this row reports Solvable Pass Rate (SoPR); this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — named only `Ours`",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is for ModelTool (Ours) on Qwen2.5-7B in the StableToolBench/ToolBench table, and the final value 49.5 is the Avg. Solvable Pass Rate (SoPR) for that row. The surrounding text explicitly states Table main_results reports SoPR, and the row formatting matches the benchmark table.",
+   "bq": "We evaluate on StableToolBench~\\cite{guo2024stabletoolbench}, which provides a caching system and API simulator to mitigate instability of real-time APIs while preserving the task distribution of ToolBench~\\cite{qin2023toolllm}.",
+   "sq": "\\rowcolor{blue!10} \\model\\ (Ours) & Qwen2.5-7B & \\ding{55} & \\textbf{50.3\\tiny{±0.5}} & \\textbf{50.9\\tiny{±0.6}} & \\textbf{54.4\\tiny{±1.0}} & \\textbf{46.5\\tiny{±1.8}} & \\textbf{52.4\\tiny{±1.1}} & \\underline{42.5\\tiny{±0.7}} & \\textbf{49.5} \\\\",
+   "ev": [],
+   "paper": "Robust and Efficient Tool Orchestration via Layered Execution Structures with Re",
+   "arxiv": "2602.18968",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We use the Solvable subset for evaluation.",
+   "fsq_bad": null,
+   "cpq": "Following the StableToolBench work~\\cite{guo2024stabletoolbench}, we report two metrics: (1) Solvable Pass Rate (SoPR): the percentage of \nsolvable tasks that the model successfully completes, as judged by \nGPT-4o; and (2) Solvable Win Rate (SoWR): the percentage of \ntasks where the model's output is preferred over a GPT-3.5-0613+ReAct \nbaseline, using GPT-4o as the judge.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Solvable Pass Rate (\\%) on StableToolBench. Best results among open-source models are in bold; underline denotes the second best. Tool-tuned indicates whether the backbone is tool-tuned () or untuned (55) ; -- denotes closed-source baselines. % \\",
+    "row_group": "Open-source LLMs",
+    "row_label": "\\ (Ours)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "\\ (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "Backbone",
+      "header": "Backbone",
+      "direction": null,
+      "value": "Qwen2.5-7B"
+     },
+     {
+      "index": 2,
+      "group": "Tool-tuned",
+      "header": "Tool-tuned",
+      "direction": null,
+      "value": "55"
+     },
+     {
+      "index": 3,
+      "group": "I1-Inst.",
+      "header": "I1-Inst.",
+      "direction": null,
+      "value": "50.3±0.5"
+     },
+     {
+      "index": 4,
+      "group": "I1-Tool",
+      "header": "I1-Tool",
+      "direction": null,
+      "value": "50.9±0.6"
+     },
+     {
+      "index": 5,
+      "group": "I1-Cat.",
+      "header": "I1-Cat.",
+      "direction": null,
+      "value": "54.4±1.0"
+     },
+     {
+      "index": 6,
+      "group": "I2-Inst.",
+      "header": "I2-Inst.",
+      "direction": null,
+      "value": "46.5±1.8"
+     },
+     {
+      "index": 7,
+      "group": "I2-Cat.",
+      "header": "I2-Cat.",
+      "direction": null,
+      "value": "52.4±1.1"
+     },
+     {
+      "index": 8,
+      "group": "I3-Inst.",
+      "header": "I3-Inst.",
+      "direction": null,
+      "value": "42.5±0.7"
+     },
+     {
+      "index": 9,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "49.5"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Open-source LLMs",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Tool-tuned",
+     "score": "55"
+    },
+    {
+     "metric": "Avg.",
+     "score": "49.5"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-7B",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.18968",
+   "sysk": "modeltoolours"
+  },
+  {
+   "m": "Trace-Free+",
+   "s": "40.1 (+ 10.7%)",
+   "n": 40.1,
+   "sd": "40.1",
+   "conv": true,
+   "mk": "solvable pass rate",
+   "mkname": "Solvable Pass Rate",
+   "metric": "Query-level success rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Query-level success ra",
+    "why": "this row reports Query-level success rate; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "volcengine/verl",
+   "cov": "unrelated",
+   "pushed": "2026-07-23T03:09:02Z",
+   "archived": false,
+   "stars": 22617,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quote exactly matches the table row for 'Base + Trace-Free+' under the caption 'Query-level success rate with base and fine-tuned Qwen3-4B-Instruct agents.' The 40.1 (+10.7%) value is listed for StableToolBench, so it belongs to this method and benchmark. 'Trace-Free+' appears to be a shorthand/variant naming of the Trace-Free mix method, but it is a real method label in context.",
+   "bq": "Experiments on widely adopted benchmarks show that Trace-Free+ improves robustness as tool catalogs scale to 150+ candidates — in scaling experiments, reducing accuracy degradation by 29.23\\% and improving average query-level success by 60.89\\% on StableToolBench — generalizes across domains without retraining, and provides complementary gains on top of agent fine-tuning.",
+   "sq": "Base + \\tracefreemix & 40.1 (+ 10.7\\%) & 62.1 (+ 14.8\\%) \\\\",
+   "ev": [],
+   "paper": "Learning to Rewrite Tool Descriptions for Reliable LLM-Agent Tool Use",
+   "arxiv": "2602.20426",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For StableToolBench, we report only solvable queries as defined by~\\citet{guo2024stabletoolbench}.",
+   "fsq_bad": null,
+   "cpq": "For StableToolBench, we report only solvable queries as defined by~\\citet{guo2024stabletoolbench}.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Query-level success rate with base and fine-tuned Qwen3-4B-Instruct agents.",
+    "row_group": null,
+    "row_label": "Base +",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Setting",
+      "header": "Setting",
+      "direction": null,
+      "value": "Base +"
+     },
+     {
+      "index": 1,
+      "group": "StableToolBench",
+      "header": "StableToolBench",
+      "direction": null,
+      "value": "40.1 (+ 10.7\\%)"
+     },
+     {
+      "index": 2,
+      "group": "RestBench",
+      "header": "RestBench",
+      "direction": null,
+      "value": "62.1 (+ 14.8\\%)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4.1 (2025-05-14)",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.20426",
+   "sysk": "tracefree"
+  },
+  {
+   "m": "PALADIN",
+   "s": "32.76%",
+   "n": 32.76,
+   "sd": "32.8",
+   "conv": true,
+   "mk": "recovery rate",
+   "mkname": "Recovery Rate",
+   "metric": "Recovery Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Recovery Rate",
+    "why": "this row reports Recovery Rate; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The evidence row is a 5-column comparison under the metric Recovery Ra",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) HexaA2/paladin",
+   "url": "HexaA2/paladin",
+   "cov": "mostly",
+   "pushed": "2025-11-10T06:31:19Z",
+   "archived": false,
+   "stars": 1,
+   "official": "yes",
+   "attr": "wrong_method",
+   "anote": "The evidence row is a 5-column comparison under the metric Recovery Rate with columns Vanilla, CRITIC, ToolReflect, ToolBench, and (Ours). The claimed 32.76% is the ToolBench baseline, while PALADIN/(Ours) is 89.68%. The benchmark context matches the paper’s Paladin/ToolReflect evaluation, not StableToolBench as a distinct benchmark name in this row.",
+   "bq": "PaladinEval is a deterministic failure-injection benchmark designed to evaluate recovery competence, honesty, and efficiency under the seven ToolScan error classes.",
+   "sq": "Recovery Rate & 23.75\\%  & 76.34\\% & 65.86\\% & 32.76\\% & \\textbf{89.68\\%}",
+   "ev": [],
+   "paper": "PALADIN: Self-Correcting Language Model Agents to Cure Tool-Failure Cases",
+   "arxiv": "2509.25238",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "The final corpus comprises roughly 50K trajectories serialized in ToolBench format with explicit \\texttt{Recovery:} tags, with an 80/20 composition of recovery-rich to clean traces.",
+   "fsq_bad": null,
+   "cpq": "PaladinEval instruments ToolBench-style tasks with a simulator that injects a single, labeled execution failure at a specified turn, then drives the episode to completion while logging recovery attempts, retries, tool switches, and termination decisions.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Main results across models and datasets. All metrics (Recovery, Task Success, CSR, Efficiency) are normalized such that higher is better. PALADIN achieves consistently strong safety and recovery performance, with modest efficiency tradeoffs center scriptsize %",
+    "row_group": "Paladin Eval",
+    "row_label": "Recovery Rate",
+    "n_header_rows": 4,
+    "columns": [
+     {
+      "index": 0,
+      "group": "LLM",
+      "header": "(lr)4-8",
+      "direction": null,
+      "value": "Recovery Rate"
+     },
+     {
+      "index": 1,
+      "group": "2.5*Evaluation",
+      "header": "2.5*Evaluation",
+      "direction": "higher_is_better",
+      "value": "23.75\\%"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": "higher_is_better",
+      "value": "76.34\\%"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": "Vanilla",
+      "direction": "higher_is_better",
+      "value": "65.86\\%"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": "CRITIC",
+      "direction": "higher_is_better",
+      "value": "32.76\\%"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": "ToolReflect",
+      "direction": "higher_is_better",
+      "value": "89.68\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Paladin Eval",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Gemma-27B",
+   "year": 2025,
+   "when": "2025-09",
+   "release": null,
+   "maker": null,
+   "pk": "2509.25238",
+   "sysk": "paladin"
+  },
+  {
+   "m": "MoRAgent-Llama / MoRAgent-Phi",
+   "s": "58.7",
+   "n": 58.7,
+   "sd": "58.7",
+   "conv": false,
+   "mk": "solvable pass rate sol",
+   "mkname": "Solvable Pass Rate / Solvable Win Rate",
+   "metric": "pass rate / win rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "pass rate / win rate",
+    "why": "this row reports pass rate / win rate; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "huawei-noah/noah-research",
+   "cov": "partial",
+   "pushed": "2026-07-25T13:57:21Z",
+   "archived": false,
+   "stars": 974,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt matches the claimed row exactly: MoRAgent-Phi under DFS on StableToolBench, with AVG Pass = 58.7 and Win = 46.7. The surrounding header confirms the benchmark and metric pairing (Pass/Win AVG).",
+   "bq": "We first evaluate the proposed method with various LLMs on StableToolBench~\\cite{guo2024stabletoolbench}.",
+   "sq": "\\textbf{MoRAgent-Phi} & DFS & 55.9 & 48.5 & 56.6 & 41.1 & 60.9 & 47.1 & 55.4&44.3 & 59.7&48.4 & 63.6&50.8 & 58.7 (\\textbf{+14.2})&46.7 (\\textbf{+12.6})",
+   "ev": [
+    {
+     "quote": "StableToolBench comprises a total of 765 questions spanning across 6 subtasks, evolving from ToolBench~\\cite{qin2023toolllm}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "We first evaluate the proposed method with various LLMs on StableToolBench~\\cite{guo2024stabletoolbench}.",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "The pass rate and win rate of different LLMs on StableToolBench.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "MoRAgent: Parameter Efficient Agent Tuning with Mixture-of-Roles",
+   "arxiv": "2512.21708",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "StableToolBench comprises a total of 765 questions spanning across 6 subtasks, evolving from ToolBench~\\cite{qin2023toolllm}.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "The pass rate and win rate of different LLMs on StableToolBench. % !",
+    "row_group": "Base Model: Phi3.5-mini-Instruct (3.82B)",
+    "row_label": "MoRAgent-Phi",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "%2-9",
+      "direction": null,
+      "value": "MoRAgent-Phi"
+     },
+     {
+      "index": 1,
+      "group": "2*Setting",
+      "header": "2*Setting",
+      "direction": null,
+      "value": "DFS"
+     },
+     {
+      "index": 2,
+      "group": "I1-Inst",
+      "header": "Pass",
+      "direction": null,
+      "value": "55.9"
+     },
+     {
+      "index": 3,
+      "group": "I1-Inst",
+      "header": "Win",
+      "direction": null,
+      "value": "48.5"
+     },
+     {
+      "index": 4,
+      "group": "I1-Tool",
+      "header": "Pass",
+      "direction": null,
+      "value": "56.6"
+     },
+     {
+      "index": 5,
+      "group": "I1-Tool",
+      "header": "Win",
+      "direction": null,
+      "value": "41.1"
+     },
+     {
+      "index": 6,
+      "group": "I1-Cat",
+      "header": "Pass",
+      "direction": null,
+      "value": "60.9"
+     },
+     {
+      "index": 7,
+      "group": "I1-Cat",
+      "header": "Win",
+      "direction": null,
+      "value": "47.1"
+     },
+     {
+      "index": 8,
+      "group": "I2-Inst",
+      "header": "Pass",
+      "direction": null,
+      "value": "55.4"
+     },
+     {
+      "index": 9,
+      "group": "I2-Inst",
+      "header": "Win",
+      "direction": null,
+      "value": "44.3"
+     },
+     {
+      "index": 10,
+      "group": "I2-Cat",
+      "header": "Pass",
+      "direction": null,
+      "value": "59.7"
+     },
+     {
+      "index": 11,
+      "group": "I2-Cat",
+      "header": "Win",
+      "direction": null,
+      "value": "48.4"
+     },
+     {
+      "index": 12,
+      "group": "I3-Inst",
+      "header": "Pass",
+      "direction": null,
+      "value": "63.6"
+     },
+     {
+      "index": 13,
+      "group": "I3-Inst",
+      "header": "Win",
+      "direction": null,
+      "value": "50.8"
+     },
+     {
+      "index": 14,
+      "group": "AVG",
+      "header": "Pass",
+      "direction": null,
+      "value": "58.7 (+14.2)"
+     },
+     {
+      "index": 15,
+      "group": "AVG",
+      "header": "Win",
+      "direction": null,
+      "value": "46.7 (+12.6)"
+     }
+    ]
+   },
+   "col": "Pass",
+   "col_dir": null,
+   "group": "Base Model: Phi3.5-mini-Instruct (3.82B)",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Pass",
+     "value": "55.9",
+     "group": "I1-Inst",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Win",
+     "value": "48.5",
+     "group": "I1-Inst",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass",
+     "value": "56.6",
+     "group": "I1-Tool",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Win",
+     "value": "41.1",
+     "group": "I1-Tool",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass",
+     "value": "60.9",
+     "group": "I1-Cat",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Win",
+     "value": "47.1",
+     "group": "I1-Cat",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass",
+     "value": "55.4",
+     "group": "I2-Inst",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Win",
+     "value": "44.3",
+     "group": "I2-Inst",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass",
+     "value": "59.7",
+     "group": "I2-Cat",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Win",
+     "value": "48.4",
+     "group": "I2-Cat",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass",
+     "value": "63.6",
+     "group": "I3-Inst",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Win",
+     "value": "50.8",
+     "group": "I3-Inst",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s own metric is pass rate, which corresponds directly to the column header \"Pass\".",
+   "disagree": {
+    "extracted": "58.7",
+    "column_value": "55.9",
+    "column_header": "Pass"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "state-of-the-art methods",
+    "on_what": "average normalized Pass Rate and Win Rate on StableToolBench / ToolBench-d",
+    "why_different_measure": "The paper does not say why it uses these measures instead of the benchmark’s usual pass-based scoring.",
+    "claim_quote_rejected": "MoRAgent-Llama and MoRAgent-Phi both demonstrate advantages over state-of-the-art methods in terms of average normalized Pass Rate and Win Rate.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Llama3.2-1B-Instruct; Phi3.5-mini-Instruct",
+   "year": 2025,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.21708",
+   "sysk": "moragentllamamoragent"
+  },
+  {
+   "m": "GOAT",
+   "s": "64",
+   "n": 64.0,
+   "sd": "64.0",
+   "conv": true,
+   "mk": "success",
+   "mkname": "Success (%)",
+   "metric": "Success (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Success (%)",
+    "why": "this row reports Success (%); this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The extracted 64 is indeed for GOAT, but the surrounding table explici",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) KU-MIIL/GOAT",
+   "url": "KU-MIIL/GOAT",
+   "cov": "full",
+   "pushed": "2026-07-04T19:40:29Z",
+   "archived": false,
+   "stars": 2,
+   "official": "yes",
+   "attr": "wrong_benchmark",
+   "anote": "The extracted 64 is indeed for GOAT, but the surrounding table explicitly says it is on API-Bank, not StableToolBench/ToolBench. So the benchmark is misattributed. 'GOAT' is a real system/method name.",
+   "bq": null,
+   "sq": "GOAT & \\textbf{64} \\\\",
+   "ev": [],
+   "paper": "GOAT: A Training Framework for Goal-Oriented Agent with Tools",
+   "arxiv": "2510.12218",
+   "raw": null,
+   "renamed": "title",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Data generation method ablation results on API-Bank (Plan+Retrieve Call). All experiments use the Baseline prompting method with a Llama-3-8B backbone.",
+    "row_group": null,
+    "row_label": "GOAT",
+    "n_header_rows": 4,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Data Generation Method",
+      "header": "GOAT",
+      "direction": null,
+      "value": "GOAT"
+     },
+     {
+      "index": 1,
+      "group": "Success (\\%)",
+      "header": "64",
+      "direction": null,
+      "value": "64"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.12218",
+   "sysk": "goat"
+  },
+  {
+   "m": "our model",
+   "s": "47.1",
+   "n": 47.1,
+   "sd": "47.1",
+   "conv": false,
+   "mk": "solvable pass rate",
+   "mkname": "Solvable Pass Rate",
+   "metric": "solvable pass rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "solvable pass rate",
+    "why": "this row reports solvable pass rate; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — named only `Ours`",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly reports StableToolBench solvable pass rates and says 'our model attains 47.1, 56.4, 47.2, 41.3, 44.8, and 50.7, respectively.' This matches the claimed method/backbone and metric.",
+   "bq": "To demonstrate generalizability, we further evaluate the trained model on StableToolBench \\cite{guo2024stabletoolbench}, measuring solvable pass rates across L1, L2, and L3 categories.",
+   "sq": "Under the same evaluation, our model attains 47.1, 56.4, 47.2, 41.3, 44.8, and 50.7, respectively.",
+   "ev": [],
+   "paper": "OrchDAG: Complex Tool Orchestration in Multi-Turn Interactions with Plan DAGs",
+   "arxiv": "2510.24663",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4-0613",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.24663",
+   "sysk": "ourmodel"
+  },
+  {
+   "m": "Tool-MVR",
+   "s": "83.8%",
+   "n": 83.8,
+   "sd": "83.8",
+   "conv": false,
+   "mk": "solvable win rate",
+   "mkname": "Solvable Win Rate",
+   "metric": "Pass Rate; Win Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Pass Rate; Win Rate",
+    "why": "this row reports Pass Rate; Win Rate; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) zhymma/Tool-MVR",
+   "url": "zhymma/Tool-MVR",
+   "cov": "mostly",
+   "pushed": "2025-05-30T01:32:59Z",
+   "archived": false,
+   "stars": 12,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote explicitly states: \"Tool-MVR (Q) attains an average Pass Rate of 83.8%\" on StableToolBench. This matches the claimed method/backbone as the Qwen-2.5-7B-instruct variant of Tool-MVR, and the surrounding text confirms it is a Pass Rate result (separate from the Win Rate table).",
+   "bq": "We evaluate model performance on StableToolBench~\\cite{guo-etal-2024-stabletoolbench}, an enhanced and more stable test set derived from ToolBench~\\cite{qintoolllm}.",
+   "sq": "Tool-MVR (Q) attains an average Pass Rate of 83.8\\%, surpassing GPT-4 (by 15.3\\%), GPT-3.5 (by 39.9\\%), and ToolLLM (Q) (by 23.9\\%).",
+   "ev": [],
+   "paper": "Advancing Tool-Augmented Large Language Models via Meta-Verification and Reflect",
+   "arxiv": "2506.04625",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "It contains 765 carefully curated tasks that systematically evaluate different aspects of tool learning capabilities.",
+   "fsq_bad": null,
+   "cpq": "All evaluation metrics are computed using \\enquote{gpt-4-turbo} with temperature set to 0.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "LLaMA-3.1-8B-instruct and Qwen-2.5-7B-instruct",
+   "year": 2025,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.04625",
+   "sysk": "toolmvr"
+  },
+  {
+   "m": "MIRROR",
+   "s": "83.7",
+   "n": 83.7,
+   "sd": "83.7",
+   "conv": false,
+   "mk": "solvable win rate",
+   "mkname": "Solvable Win Rate",
+   "metric": "Pass Rate / Win Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Pass Rate / Win Rate",
+    "why": "this row reports Pass Rate / Win Rate; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "MagicMirrorOrg/MagicMirror",
+   "cov": "unrelated",
+   "pushed": "2026-07-20T06:28:19Z",
+   "archived": false,
+   "stars": 23690,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted row is MIRROR on the ToolBench-derived benchmark table, and the Avg. Pass. / Win. entries are 83.7 and 82.4 respectively. The claimed score matches MIRROR's average Pass Rate.",
+   "bq": "\\item \\textbf{StableToolBench} \\cite{guo2024stabletoolbench}: An extension of ToolBench \\cite{qin2023toolllm}, this benchmark assesses LLM function invocation capabilities through executable tests.",
+   "sq": "\\cellcolor{green!18}\\textbf{MIRROR}&\\cellcolor{green!18}\\textbf{82.5\\textsubscript{±0.5}}& \\cellcolor{green!18}\\textbf{76.1} &\\cellcolor{green!18}\\textbf{86.3\\textsubscript{±1.3}}& \\cellcolor{green!18}\\textbf{87.6} & \\cellcolor{green!18}\\textbf{84.9\\textsubscript{±0.6}}& \\cellcolor{green!18}\\textbf{79.7} & \\cellcolor{green!18}\\textbf{78.8\\textsubscript{±1.0}}& \\cellcolor{green!18}\\textbf{87.7} & \\cellcolor{green!18}\\textbf{82.4\\textsubscript{±1.0}}& \\cellcolor{green!18}\\textbf{83.1} & \\cellcolor{green!18}\\textbf{87.4\\textsubscript{±1.5}}& \\cellcolor{green!18}\\textbf{80.3} & \\cellcolor{green!18}\\textbf{83.7\\textsubscript{±1.0}}& \\cellcolor{green!18}\\textbf{82.4} \\\\",
+   "ev": [
+    {
+     "quote": "\\item \\textbf{StableToolBench} \\cite{guo2024stabletoolbench}: An extension of ToolBench \\cite{qin2023toolllm}, this benchmark assesses LLM function invocation capabilities through executable tests.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\begin{tabular}{@{}ll|cc|cc|cc|cc|cc|cc|cc@{}}\n\\toprule\n\\textbf{LLM Core} & \\textbf{Method} & \\multicolumn{2}{c|}{\\textbf{G1-Inst.}} & \\multicolumn{2}{c|}{\\textbf{G1-Cat.}} & \\multicolumn{2}{c|}{\\textbf{G1-Tool.}} & \\multicolumn{2}{c|}{\\textbf{G2-Inst.}} & \\multicolumn{2}{c|}{\\textbf{G2-Cat.}} & \\multicolumn{2}{c|}{\\textbf{G3-Inst.}} & \\multicolumn{2}{c}{\\textbf{Avg.}} \\\\",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": " &\\cellcolor{green!18}\\textbf{MIRROR}&\\cellcolor{green!18}\\textbf{82.5\\textsubscript{±0.5}}& \\cellcolor{green!18}\\textbf{76.1} &\\cellcolor{green!18}\\textbf{86.3\\textsubscript{±1.3}}& \\cellcolor{green!18}\\textbf{87.6} & \\cellcolor{green!18}\\textbf{84.9\\textsubscript{±0.6}}& \\cellcolor{green!18}\\textbf{79.7} & \\cellcolor{green!18}\\textbf{78.8\\textsubscript{±1.0}}& \\cellcolor{green!18}\\textbf{87.7} & \\cellcolor{green!18}\\textbf{82.4\\textsubscript{±1.0}}& \\cellcolor{green!18}\\textbf{83.1} & \\cellcolor{green!18}\\textbf{87.4\\textsubscript{±1.5}}& \\cellcolor{green!18}\\textbf{80.3} & \\cellcolor{green!18}\\textbf{83.7\\textsubscript{±1.0}}& \\cellcolor{green!18}\\textbf{82.4} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "MIRROR: Multi-agent Intra- and Inter-Reflection for Optimized Reasoning in Tool ",
+   "arxiv": "2505.20670",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "StableToolBench features six evaluation sets (G1-Inst., G1-Tool, G1-Cat., G2-Inst., G2-Cat., and G3-Inst.; with 163, 153, 158, 106, 124, and 61 queries respectively) designed to test generalization across three increasingly complex scenarios: single-tool, intra-category multi-tool, and intra-collection multi-tool instructions.",
+   "fsq_bad": null,
+   "cpq": "For evaluation consistency on StableToolBench, we employed GPT-4 Turbo \\cite{achiam2023gpt} (\\textsl{gpt-4-turbo-2024-04-09}).",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Main results on the StableToolBench benchmark. The best-performing method under each LLM core is highlighted in bold. Pass Rate (\\%) and Win Rate (\\%) are the evaluation metrics, with Win Rate calculated by comparing each method to GPT-3.5+ReAct.",
+    "row_group": "GPT-3.5 Turbo",
+    "row_label": "MIRROR",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "LLM Core",
+      "header": "LLM Core",
+      "direction": null,
+      "value": "MIRROR"
+     },
+     {
+      "index": 1,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "82.5±0.5"
+     },
+     {
+      "index": 2,
+      "group": "G1-Inst.",
+      "header": "Pass.",
+      "direction": null,
+      "value": "76.1"
+     },
+     {
+      "index": 3,
+      "group": "G1-Inst.",
+      "header": "Win.",
+      "direction": null,
+      "value": "86.3±1.3"
+     },
+     {
+      "index": 4,
+      "group": "G1-Cat.",
+      "header": "Pass.",
+      "direction": null,
+      "value": "87.6"
+     },
+     {
+      "index": 5,
+      "group": "G1-Cat.",
+      "header": "Win.",
+      "direction": null,
+      "value": "84.9±0.6"
+     },
+     {
+      "index": 6,
+      "group": "G1-Tool.",
+      "header": "Pass.",
+      "direction": null,
+      "value": "79.7"
+     },
+     {
+      "index": 7,
+      "group": "G1-Tool.",
+      "header": "Win.",
+      "direction": null,
+      "value": "78.8±1.0"
+     },
+     {
+      "index": 8,
+      "group": "G2-Inst.",
+      "header": "Pass.",
+      "direction": null,
+      "value": "87.7"
+     },
+     {
+      "index": 9,
+      "group": "G2-Inst.",
+      "header": "Win.",
+      "direction": null,
+      "value": "82.4±1.0"
+     },
+     {
+      "index": 10,
+      "group": "G2-Cat.",
+      "header": "Pass.",
+      "direction": null,
+      "value": "83.1"
+     },
+     {
+      "index": 11,
+      "group": "G2-Cat.",
+      "header": "Win.",
+      "direction": null,
+      "value": "87.4±1.5"
+     },
+     {
+      "index": 12,
+      "group": "G3-Inst.",
+      "header": "Pass.",
+      "direction": null,
+      "value": "80.3"
+     },
+     {
+      "index": 13,
+      "group": "G3-Inst.",
+      "header": "Win.",
+      "direction": null,
+      "value": "83.7±1.0"
+     },
+     {
+      "index": 14,
+      "group": "Avg.",
+      "header": "Pass.",
+      "direction": null,
+      "value": "82.4"
+     }
+    ]
+   },
+   "col": "Pass.",
+   "col_dir": null,
+   "group": "GPT-3.5 Turbo",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Pass.",
+     "value": "76.1",
+     "group": "G1-Inst.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass.",
+     "value": "87.6",
+     "group": "G1-Cat.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass.",
+     "value": "79.7",
+     "group": "G1-Tool.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass.",
+     "value": "87.7",
+     "group": "G2-Inst.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass.",
+     "value": "83.1",
+     "group": "G2-Cat.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass.",
+     "value": "80.3",
+     "group": "G3-Inst.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass.",
+     "value": "82.4",
+     "group": "Avg.",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s own metric is pass rate, which corresponds directly to the 'Pass.' column under G1-Inst.",
+   "disagree": {
+    "extracted": "83.7",
+    "column_value": "76.1",
+    "column_header": "Pass."
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Evaluations on both the StableToolBench and TravelPlanner benchmarks demonstrate MIRROR's superior performance, achieving state-of-the-art results compared to existing approaches.",
+    "claims_to_beat": "existing approaches",
+    "on_what": "StableToolBench and TravelPlanner benchmarks",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.20670",
+   "sysk": "mirror"
+  },
+  {
+   "m": "SHAD+RFT",
+   "s": "50.4",
+   "n": 50.4,
+   "sd": "50.4",
+   "conv": false,
+   "mk": "solvable pass rate",
+   "mkname": "Solvable Pass Rate",
+   "metric": "pass rate",
+   "sub": "fine_tuned",
+   "sub_why": "Paper says they fine-tune LLaMA3.1-8B and LLaMA3-8B",
+   "mnote": {
+    "kind": "other",
+    "label": "pass rate",
+    "why": "this row reports pass rate; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row explicitly shows SHAD+RFT for LLaMA3.1-8B with StableToolBench pass rate 50.4. The surrounding table header confirms the metric is pass rate for StableToolBench.",
+   "bq": "For the held-in setting, we use the StableToolBench~\\citep{DBLP:conf/acl/GuoCWLQLL0L24} and BFCL~\\citep{noauthor_berkeley_nodate} benchmarks.",
+   "sq": "& \\textbf{SHAD+RFT}                & \\textbf{50.4}                       & \\textbf{89.4}           & \\textbf{68.3}              & \\textbf{32.0}            & \\textbf{60.0}                \\\\",
+   "ev": [],
+   "paper": "Disentangling Reasoning Tokens and Boilerplate Tokens For Language Model Fine-tu",
+   "arxiv": "2412.14780",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We only select three most difficult subsets of StableToolbench --- I2-Category, I3-Instruction, and I1-Tool.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance comparison between baselines, SHAD+RFT, and its variants. Accuracy is reported for BFCL, Nexus, and T-eval, while pass rate, assessed by GPT-4, is used for StableToolBench. `AVG' represents the average performance across all evaluation datasets. The best results among baselines and SHAD",
+    "row_group": "LLaMA3.1-8B",
+    "row_label": "",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "SHAD+RFT"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "50.4"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "89.4"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "68.3"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "32.0"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "60.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "LLaMA3.1-8B",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": null,
+     "value": "50.4",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "89.4",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "68.3",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "32.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "60.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The numeric score in column 2 is the pass-rate column for StableToolBench, matching the benchmark’s own metric ('pass rate').",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "LLaMA3.1-8B and LLaMA3-8B",
+   "year": 2024,
+   "when": "2024-12",
+   "release": null,
+   "maker": null,
+   "pk": "2412.14780",
+   "sysk": "shadrft"
+  },
+  {
+   "m": "RaD-Agent",
+   "s": "61.92",
+   "n": 61.92,
+   "sd": "61.9",
+   "conv": true,
+   "mk": "solvable pass rate",
+   "mkname": "Solvable Pass Rate",
+   "metric": "Pass Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Pass Rate",
+    "why": "this row reports Pass Rate; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) OpenBMB/RaD-Agent",
+   "url": "OpenBMB/RaD-Agent",
+   "cov": "mostly",
+   "pushed": "2024-11-12T02:37:48Z",
+   "archived": false,
+   "stars": 8,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is the final row of the main results table for ToolBench, and the surrounding context explicitly says the method uses OpenAI ChatGPT gpt-3.5-turbo-0613-16k. The ToolBench score listed there is 61.92, which matches the claimed Pass Rate for RaD-Agent (the paper’s method name is rendered as \\model in the extracted table row).",
+   "bq": null,
+   "sq": "             \\model & \\textbf{43.00} & \\textbf{59.36} & \\textbf{61.92} \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Main experimental results on Game of 24, WebShop, and ToolBench dataset. Bold marks the best performance.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "            Model & Game of 24 & WebShop & ToolBench \\\\",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "             \\model & \\textbf{43.00} & \\textbf{59.36} & \\textbf{61.92} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Rational Decision-Making Agent with Internalized Utility Judgment",
+   "arxiv": "2308.12519",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We use $100$, $500$, and $500$ instances for Game of 24, WebShop, and ToolBench to evaluate the decision-making ability respectively.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Solution ranking experimental results on ToolBench dataset. Bold marks the top rank. % 0.1in % tabularl|r % % Model & Pref. Rank % % CoT@3 & 3.45 % Reflexion & 3.48 %",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Game of 24",
+      "header": "Game of 24",
+      "direction": null,
+      "value": "43.00"
+     },
+     {
+      "index": 2,
+      "group": "WebShop",
+      "header": "WebShop",
+      "direction": null,
+      "value": "59.36"
+     },
+     {
+      "index": 3,
+      "group": "ToolBench",
+      "header": "ToolBench",
+      "direction": null,
+      "value": "61.92"
+     }
+    ]
+   },
+   "col": "ToolBench",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Game of 24",
+     "value": "43.00",
+     "group": "Game of 24",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "WebShop",
+     "value": "59.36",
+     "group": "WebShop",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ToolBench",
+     "value": "61.92",
+     "group": "ToolBench",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The ToolBench column is the one whose header matches the benchmark’s pass-rate metric, via the paper’s \"Solvable Pass Rate\" wording.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Game of 24",
+     "score": "43.00"
+    },
+    {
+     "metric": "WebShop",
+     "score": "59.36"
+    },
+    {
+     "metric": "ToolBench",
+     "score": "61.92"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "OpenAI ChatGPT gpt-3.5-turbo-0613-16k",
+   "year": 2023,
+   "when": "2023-08",
+   "release": null,
+   "maker": null,
+   "pk": "2308.12519",
+   "sysk": "radagent"
+  },
+  {
+   "m": "Qwen-2-7B+W",
+   "s": "87.50",
+   "n": 87.5,
+   "sd": "87.5",
+   "conv": true,
+   "mk": "solvable pass rate sol",
+   "mkname": "Solvable Pass Rate / Solvable Win Rate",
+   "metric": "Solvable Pass Rate / Solvable Win Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Solvable Pass Rate / S",
+    "why": "this row reports Solvable Pass Rate / Solvable Win Rate; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote exactly matches the StableToolBench end-to-end function call table row for Qwen-2-7B-ft, and 87.50 is the first metric listed (I2 Category) in that table. The method in the claim, Qwen-2-7B+W, is not the row shown; however the extracted evidence supports the score for Qwen-2-7B-ft on StableToolBench. Since the claimed benchmark/metric pair is StableToolBench and Solvable Pass Rate / Solvable Win Rate, the quoted row is the relevant StableToolBench result and the score is real there. The method name Qwen-2-7B+W is a real system variant name in the surrounding paper context.",
+   "bq": "Relative Function Call Accuracy of workflow-augmented Qwen-2-7B (Qwen-2-7B$+$W) on StableToolBench \\citep{stabletoolbench} compared with various baselines.",
+   "sq": "Qwen-2-7B-ft & 87.50 & 86.00 & 85.33",
+   "ev": [],
+   "paper": "Benchmarking Agentic Workflow Generation",
+   "arxiv": "2410.07869",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "Additionally, there is another version of ToolBench called \\textbf{StableToolBench} \\citep{stabletoolbench} that utilizes GPT-4 and caching mechanisms to achieve stable API calls, which we use for end-to-end task evaluation.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Generalization Results of fine-tuned (FT) models on held-out tasks compared to baselines. -0.08in .55 tabularl|cc|cc|cc 3*Model & 2c|Held-in Tasks",
+    "row_group": null,
+    "row_label": "Qwen-2-7B-ft",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "2-4",
+      "direction": null,
+      "value": "Qwen-2-7B-ft"
+     },
+     {
+      "index": 1,
+      "group": "StableToolBench",
+      "header": "I2 Category",
+      "direction": null,
+      "value": "87.50"
+     },
+     {
+      "index": 2,
+      "group": "StableToolBench",
+      "header": "I2 Instruction",
+      "direction": null,
+      "value": "86.00"
+     },
+     {
+      "index": 3,
+      "group": "StableToolBench",
+      "header": "I3 Instruction",
+      "direction": null,
+      "value": "85.33"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "StableToolBench",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "I2 Category",
+     "value": "87.50",
+     "group": "StableToolBench",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "I2 Instruction",
+     "value": "86.00",
+     "group": "StableToolBench",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "I3 Instruction",
+     "value": "85.33",
+     "group": "StableToolBench",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "I2 Category",
+     "value": "87.50",
+     "group": "StableToolBench"
+    },
+    {
+     "header": "I2 Instruction",
+     "value": "86.00",
+     "group": "StableToolBench"
+    },
+    {
+     "header": "I3 Instruction",
+     "value": "85.33",
+     "group": "StableToolBench"
+    }
+   ],
+   "align_why": "None of the headers report the benchmark’s own pass rate; they are all StableToolBench split-specific category/instruction scores rather than pass rate.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "I2 Category",
+     "score": "87.50"
+    },
+    {
+     "metric": "I2 Instruction",
+     "score": "86.00"
+    },
+    {
+     "metric": "I3 Instruction",
+     "score": "85.33"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen-2-7B",
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.07869",
+   "sysk": "qwen27bw"
+  },
+  {
+   "m": "ourapproach",
+   "s": "4.83",
+   "n": 4.83,
+   "sd": "4.83",
+   "conv": false,
+   "mk": "bleu",
+   "mkname": "BLEU",
+   "metric": "BLEU",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "BLEU",
+    "why": "this row reports BLEU; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_metric -- The extracted value 4.83 is indeed the score for ourapproach on this b",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — named only `Ours`",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_metric",
+   "anote": "The extracted value 4.83 is indeed the score for ourapproach on this benchmark, but it is not BLEU. The table shows triples of metrics per setting, and the surrounding caption indicates evaluation metrics for visual forward world modelling. In the row, 4.83 is paired with 0.36 and 0.84, matching one of the non-BLEU metrics (likely Solvable Pass Rate / Win Rate style metrics), while BLEU is not the reported metric here.",
+   "bq": "Finally, we assess functional tool dynamics via \\stabletoolbench \\citep{guo2024stabletoolbench}, where the objective is to simulate the execution output of API calls conditioned on the current conversational state and the invoked tool.",
+   "sq": "\\textbf{\\ourapproach (IDM $\\to$ FWM)} & \\cellcolor{deepmindblue}6.48 & 0.26 & \\cellcolor{deepmindblue}0.92 & \\cellcolor{deepmindblue}3.58 & \\cellcolor{deepmindblue}0.36 & \\cellcolor{deepmindblue}0.80 & \\cellcolor{deepmindblue}3.44 & \\cellcolor{deepmindblue}0.33 & \\cellcolor{deepmindblue}0.74 & \\cellcolor{deepmindblue}4.08 & \\cellcolor{deepmindblue}0.32 & 0.86 & 6.59 & 0.50 & \\cellcolor{deepmindblue}0.90 & \\cellcolor{deepmindblue}4.83 & \\cellcolor{deepmindblue}0.36 & \\cellcolor{deepmindblue}0.84 \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{\\textbf{Main Results on Textual Environments.} We evaluate performance on \\scienceworld, \\mindtoweb, and \\stabletoolbench. We report BERTScore (BS) and ROUGE-L (R-L) for the first two tasks, and BLEU across all tasks for \\stabletoolbench as in \\citep{guo2024stabletoolbench}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& \\multicolumn{6}{c}{\\textbf{StableToolBench}} \\\\",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": " & \\textbf{ID High} & \\textbf{ID Low} & \\textbf{ID Med}\n & \\textbf{OOD} & \\textbf{OOD Fail} & \\textbf{Average} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\cellcolor{deepmindblue}1.68                              & \\cellcolor{deepmindblue}2.95                             & 2.04                             & \\cellcolor{deepmindblue}1.53                             & \\cellcolor{deepmindblue}1.24                             & \\cellcolor{deepmindblue}1.23                             & \\cellcolor{deepmindblue}1.11",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Self-Improving World Modelling with Latent Actions",
+   "arxiv": "2602.06130",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "We report BERTScore (BS) and ROUGE-L (R-L) for the first two tasks, and BLEU across all tasks for \\stabletoolbench as in \\citep{guo2024stabletoolbench}.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Quantitative comparison on Aurora-Bench. We report GPT-4o-as-a-judge scores, DiscEdit (DE), and CLIP scores across five datasets (and their Average). % Blue cells indicate where SWIRL outperforms Liquid-SFT, its direct baseline. tab:main",
+    "row_group": "Liquid-SFT w/ Test-time Verification & 1l",
+    "row_label": "(IDM FWM)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "(lr)2-4 (lr)5-7 (lr)8-10 (lr)11-13 (lr)14-16 (lr)17-19",
+      "direction": null,
+      "value": "(IDM FWM)"
+     },
+     {
+      "index": 1,
+      "group": "MagicBrush",
+      "header": "GPT-4o",
+      "direction": null,
+      "value": "6.48"
+     },
+     {
+      "index": 2,
+      "group": "MagicBrush",
+      "header": "DE",
+      "direction": null,
+      "value": "0.26"
+     },
+     {
+      "index": 3,
+      "group": "MagicBrush",
+      "header": "CLIP",
+      "direction": null,
+      "value": "0.92"
+     },
+     {
+      "index": 4,
+      "group": "Action Genome",
+      "header": "GPT-4o",
+      "direction": null,
+      "value": "3.58"
+     },
+     {
+      "index": 5,
+      "group": "Action Genome",
+      "header": "DE",
+      "direction": null,
+      "value": "0.36"
+     },
+     {
+      "index": 6,
+      "group": "Action Genome",
+      "header": "CLIP",
+      "direction": null,
+      "value": "0.80"
+     },
+     {
+      "index": 7,
+      "group": "Something",
+      "header": "GPT-4o",
+      "direction": null,
+      "value": "3.44"
+     },
+     {
+      "index": 8,
+      "group": "Something",
+      "header": "DE",
+      "direction": null,
+      "value": "0.33"
+     },
+     {
+      "index": 9,
+      "group": "Something",
+      "header": "CLIP",
+      "direction": null,
+      "value": "0.74"
+     },
+     {
+      "index": 10,
+      "group": "Whatsup",
+      "header": "GPT-4o",
+      "direction": null,
+      "value": "4.08"
+     },
+     {
+      "index": 11,
+      "group": "Whatsup",
+      "header": "DE",
+      "direction": null,
+      "value": "0.32"
+     },
+     {
+      "index": 12,
+      "group": "Whatsup",
+      "header": "CLIP",
+      "direction": null,
+      "value": "0.86"
+     },
+     {
+      "index": 13,
+      "group": "Kubric",
+      "header": "GPT-4o",
+      "direction": null,
+      "value": "6.59"
+     },
+     {
+      "index": 14,
+      "group": "Kubric",
+      "header": "DE",
+      "direction": null,
+      "value": "0.50"
+     },
+     {
+      "index": 15,
+      "group": "Kubric",
+      "header": "CLIP",
+      "direction": null,
+      "value": "0.90"
+     },
+     {
+      "index": 16,
+      "group": "Average",
+      "header": "GPT-4o",
+      "direction": null,
+      "value": "4.83"
+     },
+     {
+      "index": 17,
+      "group": "Average",
+      "header": "DE",
+      "direction": null,
+      "value": "0.36"
+     },
+     {
+      "index": 18,
+      "group": "Average",
+      "header": "CLIP",
+      "direction": null,
+      "value": "0.84"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Liquid-SFT w/ Test-time Verification & 1l",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen-2.5-3B-Instruct",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.06130",
+   "sysk": "ourapproach"
+  },
+  {
+   "m": "GPT 3.5 Turbo 0613 + CoT",
+   "s": "46.6",
+   "n": 46.6,
+   "sd": "46.6",
+   "conv": false,
+   "mk": "solvable pass rate",
+   "mkname": "Solvable Pass Rate",
+   "metric": "Solvable Pass Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt is a table from ToolBench/StableToolBench solvable-task evaluation. The row '3.5 0613 (C)' corresponds to GPT-3.5 Turbo 0613 with CoT, and the extracted 46.6 matches the Average/Solvable Pass Rate shown in the row. The method name is a real system variant, not a fragment.",
+   "bq": "3.5 0613 (C)  & 52.2{\\tiny $\\pm{1.1}$} & 47.3{\\tiny $\\pm{0.6}$} & 53.6{\\tiny $\\pm{1.3}$} & 42.5{\\tiny $\\pm{2.1}$} & 35.8{\\tiny $\\pm{2.0}$} & 48.1{\\tiny $\\pm{0.8}$} & 46.6{\\tiny $\\pm{1.3}$} \\\\",
+   "sq": "3.5 0613 (C)  & 52.2{\\tiny $\\pm{1.1}$} & 47.3{\\tiny $\\pm{0.6}$} & 53.6{\\tiny $\\pm{1.3}$} & 42.5{\\tiny $\\pm{2.1}$} & 35.8{\\tiny $\\pm{2.0}$} & 48.1{\\tiny $\\pm{0.8}$} & 46.6{\\tiny $\\pm{1.3}$} \\\\",
+   "ev": [],
+   "paper": "StableToolBench: Towards Stable Large-Scale Benchmarking on Tool Learning of Lar",
+   "arxiv": "2403.07714",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Solvable pass rate scores. We run all models once, evaluate three times and take the average results. ``3.5 0613'', ``4 0613'', ``3.5 1106'', ``4 Turbo'', ``T-LLaMA'' stands for gpt-3.5-turbo-0613, gpt-4-0613, gpt-3.5-turbo-1106, gpt-4-turbo-preview,",
+    "row_group": null,
+    "row_label": "3.5 0613 (C)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "3.5 0613 (C)"
+     },
+     {
+      "index": 1,
+      "group": "I1 Instruction",
+      "header": "I1 Instruction",
+      "direction": null,
+      "value": "52.2 1.1"
+     },
+     {
+      "index": 2,
+      "group": "I1 Category",
+      "header": "I1 Category",
+      "direction": null,
+      "value": "47.3 0.6"
+     },
+     {
+      "index": 3,
+      "group": "I1 Tool",
+      "header": "I1 Tool",
+      "direction": null,
+      "value": "53.6 1.3"
+     },
+     {
+      "index": 4,
+      "group": "I2 Category",
+      "header": "I2 Category",
+      "direction": null,
+      "value": "42.5 2.1"
+     },
+     {
+      "index": 5,
+      "group": "I2 Instruction",
+      "header": "I2 Instruction",
+      "direction": null,
+      "value": "35.8 2.0"
+     },
+     {
+      "index": 6,
+      "group": "I3 Instruction",
+      "header": "I3 Instruction",
+      "direction": null,
+      "value": "48.1 0.8"
+     },
+     {
+      "index": 7,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "46.6 1.3"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "I1 Instruction",
+     "score": "52.2"
+    },
+    {
+     "metric": "I1 Category",
+     "score": "47.3"
+    },
+    {
+     "metric": "I1 Tool",
+     "score": "53.6"
+    },
+    {
+     "metric": "I2 Category",
+     "score": "42.5"
+    },
+    {
+     "metric": "I2 Instruction",
+     "score": "35.8"
+    },
+    {
+     "metric": "I3 Instruction",
+     "score": "48.1"
+    },
+    {
+     "metric": "Average",
+     "score": "46.6"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.07714",
+   "sysk": "gpt35turbo0613cot"
+  },
+  {
+   "m": "GPT 3.5 Turbo 0613 + DFS",
+   "s": "63.0",
+   "n": 63.0,
+   "sd": "63.0",
+   "conv": false,
+   "mk": "solvable pass rate",
+   "mkname": "Solvable Pass Rate",
+   "metric": "Solvable Pass Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted row matches the paper's table entry for GPT-3.5-0613 with D",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quoted row matches the paper's table entry for GPT-3.5-0613 with DFS, abbreviated as '3.5 0613 (D)'. The surrounding table is on StableToolBench/ToolBench solvable tasks and reports per-split Solvable Pass Rate, so the score itself is real but the method name should be the paper's shorthand, not 'GPT 3.5 Turbo 0613 + DFS'.",
+   "bq": "3.5 0613 (D)  & 60.3{\\tiny $\\pm{1.3}$} & 66.2{\\tiny $\\pm{1.2}$} & 67.1{\\tiny $\\pm{0.0}$} & 59.1{\\tiny $\\pm{0.4}$} & 51.3{\\tiny $\\pm{1.2}$} & 73.8{\\tiny $\\pm{2.3}$} & 63.0{\\tiny $\\pm{1.1}$} \\\\",
+   "sq": "3.5 0613 (D)  & 60.3{\\tiny $\\pm{1.3}$} & 66.2{\\tiny $\\pm{1.2}$} & 67.1{\\tiny $\\pm{0.0}$} & 59.1{\\tiny $\\pm{0.4}$} & 51.3{\\tiny $\\pm{1.2}$} & 73.8{\\tiny $\\pm{2.3}$} & 63.0{\\tiny $\\pm{1.1}$} \\\\",
+   "ev": [],
+   "paper": "StableToolBench: Towards Stable Large-Scale Benchmarking on Tool Learning of Lar",
+   "arxiv": "2403.07714",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Solvable pass rate scores. We run all models once, evaluate three times and take the average results. ``3.5 0613'', ``4 0613'', ``3.5 1106'', ``4 Turbo'', ``T-LLaMA'' stands for gpt-3.5-turbo-0613, gpt-4-0613, gpt-3.5-turbo-1106, gpt-4-turbo-preview,",
+    "row_group": null,
+    "row_label": "3.5 0613 (D)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "3.5 0613 (D)"
+     },
+     {
+      "index": 1,
+      "group": "I1 Instruction",
+      "header": "I1 Instruction",
+      "direction": null,
+      "value": "60.3 1.3"
+     },
+     {
+      "index": 2,
+      "group": "I1 Category",
+      "header": "I1 Category",
+      "direction": null,
+      "value": "66.2 1.2"
+     },
+     {
+      "index": 3,
+      "group": "I1 Tool",
+      "header": "I1 Tool",
+      "direction": null,
+      "value": "67.1 0.0"
+     },
+     {
+      "index": 4,
+      "group": "I2 Category",
+      "header": "I2 Category",
+      "direction": null,
+      "value": "59.1 0.4"
+     },
+     {
+      "index": 5,
+      "group": "I2 Instruction",
+      "header": "I2 Instruction",
+      "direction": null,
+      "value": "51.3 1.2"
+     },
+     {
+      "index": 6,
+      "group": "I3 Instruction",
+      "header": "I3 Instruction",
+      "direction": null,
+      "value": "73.8 2.3"
+     },
+     {
+      "index": 7,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "63.0 1.1"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "I1 Instruction",
+     "score": "60.3"
+    },
+    {
+     "metric": "I1 Category",
+     "score": "66.2"
+    },
+    {
+     "metric": "I1 Tool",
+     "score": "67.1"
+    },
+    {
+     "metric": "I2 Category",
+     "score": "59.1"
+    },
+    {
+     "metric": "I2 Instruction",
+     "score": "51.3"
+    },
+    {
+     "metric": "I3 Instruction",
+     "score": "73.8"
+    },
+    {
+     "metric": "Average",
+     "score": "63.0"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.07714",
+   "sysk": "gpt35turbo0613dfs"
+  },
+  {
+   "m": "GPT 4 0613 + CoT",
+   "s": "48.2",
+   "n": 48.2,
+   "sd": "48.2",
+   "conv": false,
+   "mk": "solvable pass rate",
+   "mkname": "Solvable Pass Rate",
+   "metric": "Solvable Pass Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row appears in the Solvable pass rate table for ToolBench-derived solvable tasks. The method '4 0613 (C)' corresponds to GPT-4 0613 + CoT, and the Average score is 48.2, matching the claim. This is a real system name, not a fragment.",
+   "bq": "4 0613 (C) & 45.5{\\tiny $\\pm{0.4}$} & 57.4{\\tiny $\\pm{0.3}$} & 48.8{\\tiny $\\pm{0.7}$} & 43.0{\\tiny $\\pm{0.7}$} & 46.5{\\tiny $\\pm{0.9}$} & 48.1{\\tiny $\\pm{1.5}$} & 48.2{\\tiny $\\pm{0.8}$} \\\\",
+   "sq": "4 0613 (C) & 45.5{\\tiny $\\pm{0.4}$} & 57.4{\\tiny $\\pm{0.3}$} & 48.8{\\tiny $\\pm{0.7}$} & 43.0{\\tiny $\\pm{0.7}$} & 46.5{\\tiny $\\pm{0.9}$} & 48.1{\\tiny $\\pm{1.5}$} & 48.2{\\tiny $\\pm{0.8}$} \\\\",
+   "ev": [],
+   "paper": "StableToolBench: Towards Stable Large-Scale Benchmarking on Tool Learning of Lar",
+   "arxiv": "2403.07714",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Solvable pass rate scores. We run all models once, evaluate three times and take the average results. ``3.5 0613'', ``4 0613'', ``3.5 1106'', ``4 Turbo'', ``T-LLaMA'' stands for gpt-3.5-turbo-0613, gpt-4-0613, gpt-3.5-turbo-1106, gpt-4-turbo-preview,",
+    "row_group": null,
+    "row_label": "4 0613 (C)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "4 0613 (C)"
+     },
+     {
+      "index": 1,
+      "group": "I1 Instruction",
+      "header": "I1 Instruction",
+      "direction": null,
+      "value": "45.5 0.4"
+     },
+     {
+      "index": 2,
+      "group": "I1 Category",
+      "header": "I1 Category",
+      "direction": null,
+      "value": "57.4 0.3"
+     },
+     {
+      "index": 3,
+      "group": "I1 Tool",
+      "header": "I1 Tool",
+      "direction": null,
+      "value": "48.8 0.7"
+     },
+     {
+      "index": 4,
+      "group": "I2 Category",
+      "header": "I2 Category",
+      "direction": null,
+      "value": "43.0 0.7"
+     },
+     {
+      "index": 5,
+      "group": "I2 Instruction",
+      "header": "I2 Instruction",
+      "direction": null,
+      "value": "46.5 0.9"
+     },
+     {
+      "index": 6,
+      "group": "I3 Instruction",
+      "header": "I3 Instruction",
+      "direction": null,
+      "value": "48.1 1.5"
+     },
+     {
+      "index": 7,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "48.2 0.8"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "I1 Instruction",
+     "score": "45.5"
+    },
+    {
+     "metric": "I1 Category",
+     "score": "57.4"
+    },
+    {
+     "metric": "I1 Tool",
+     "score": "48.8"
+    },
+    {
+     "metric": "I2 Category",
+     "score": "43.0"
+    },
+    {
+     "metric": "I2 Instruction",
+     "score": "46.5"
+    },
+    {
+     "metric": "I3 Instruction",
+     "score": "48.1"
+    },
+    {
+     "metric": "Average",
+     "score": "48.2"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.07714",
+   "sysk": "gpt40613cot"
+  },
+  {
+   "m": "GPT 4 0613 + DFS",
+   "s": "58.5",
+   "n": 58.5,
+   "sd": "58.5",
+   "conv": false,
+   "mk": "solvable pass rate",
+   "mkname": "Solvable Pass Rate",
+   "metric": "Solvable Pass Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted row is from the Solvable Pass Rate table on ToolBench-deriv",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quoted row is from the Solvable Pass Rate table on ToolBench-derived I1/I2/I3 queries, and the 58.5 score appears in the '4 0613 (D)' row (i.e., gpt-4-0613 with DFS), not a standalone 'GPT 4 0613 + DFS' label. The extracted method string is a fragment rather than a properly named system. The numeric value itself matches this row, but the attribution needs the exact table row label.",
+   "bq": "4 0613 (D) & 57.3{\\tiny $\\pm{0.6}$} & 57.3{\\tiny $\\pm{0.3}$} & 60.9{\\tiny $\\pm{1.0}$} & 57.9{\\tiny $\\pm{1.0}$} & 51.3{\\tiny $\\pm{0.8}$} & 66.4{\\tiny $\\pm{2.4}$} & 58.5{\\tiny $\\pm{1.0}$} \\\\",
+   "sq": "4 0613 (D) & 57.3{\\tiny $\\pm{0.6}$} & 57.3{\\tiny $\\pm{0.3}$} & 60.9{\\tiny $\\pm{1.0}$} & 57.9{\\tiny $\\pm{1.0}$} & 51.3{\\tiny $\\pm{0.8}$} & 66.4{\\tiny $\\pm{2.4}$} & 58.5{\\tiny $\\pm{1.0}$} \\\\",
+   "ev": [],
+   "paper": "StableToolBench: Towards Stable Large-Scale Benchmarking on Tool Learning of Lar",
+   "arxiv": "2403.07714",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Solvable pass rate scores. We run all models once, evaluate three times and take the average results. ``3.5 0613'', ``4 0613'', ``3.5 1106'', ``4 Turbo'', ``T-LLaMA'' stands for gpt-3.5-turbo-0613, gpt-4-0613, gpt-3.5-turbo-1106, gpt-4-turbo-preview,",
+    "row_group": null,
+    "row_label": "4 0613 (D)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "4 0613 (D)"
+     },
+     {
+      "index": 1,
+      "group": "I1 Instruction",
+      "header": "I1 Instruction",
+      "direction": null,
+      "value": "57.3 0.6"
+     },
+     {
+      "index": 2,
+      "group": "I1 Category",
+      "header": "I1 Category",
+      "direction": null,
+      "value": "57.3 0.3"
+     },
+     {
+      "index": 3,
+      "group": "I1 Tool",
+      "header": "I1 Tool",
+      "direction": null,
+      "value": "60.9 1.0"
+     },
+     {
+      "index": 4,
+      "group": "I2 Category",
+      "header": "I2 Category",
+      "direction": null,
+      "value": "57.9 1.0"
+     },
+     {
+      "index": 5,
+      "group": "I2 Instruction",
+      "header": "I2 Instruction",
+      "direction": null,
+      "value": "51.3 0.8"
+     },
+     {
+      "index": 6,
+      "group": "I3 Instruction",
+      "header": "I3 Instruction",
+      "direction": null,
+      "value": "66.4 2.4"
+     },
+     {
+      "index": 7,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "58.5 1.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "I1 Instruction",
+     "score": "57.3"
+    },
+    {
+     "metric": "I1 Category",
+     "score": "57.3"
+    },
+    {
+     "metric": "I1 Tool",
+     "score": "60.9"
+    },
+    {
+     "metric": "I2 Category",
+     "score": "57.9"
+    },
+    {
+     "metric": "I2 Instruction",
+     "score": "51.3"
+    },
+    {
+     "metric": "I3 Instruction",
+     "score": "66.4"
+    },
+    {
+     "metric": "Average",
+     "score": "58.5"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.07714",
+   "sysk": "gpt40613dfs"
+  },
+  {
+   "m": "ToolLLaMA v2 + CoT",
+   "s": "33.9",
+   "n": 33.9,
+   "sd": "33.9",
+   "conv": false,
+   "mk": "solvable pass rate",
+   "mkname": "Solvable Pass Rate",
+   "metric": "Solvable Pass Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The evidence quote matches the table row for T-LLaMA (C), and the context explicitly says T-LLaMA stands for ToolLLaMA v2 and C stands for CoT. The table caption says these are Solvable pass rate scores, so 33.9 is the correct Solvable Pass Rate for ToolLLaMA v2 + CoT.",
+   "bq": "T-LLaMA (C) & 32.3{\\tiny $\\pm{1.0}$} & 40.3{\\tiny $\\pm{0.8}$} & 36.7{\\tiny $\\pm{0.5}$} & 34.7{\\tiny $\\pm{0.7}$} & 25.2{\\tiny $\\pm{0.4}$} & 33.9{\\tiny $\\pm{1.5}$} & 33.9{\\tiny $\\pm{0.8}$} \\\\",
+   "sq": "T-LLaMA (C) & 32.3{\\tiny $\\pm{1.0}$} & 40.3{\\tiny $\\pm{0.8}$} & 36.7{\\tiny $\\pm{0.5}$} & 34.7{\\tiny $\\pm{0.7}$} & 25.2{\\tiny $\\pm{0.4}$} & 33.9{\\tiny $\\pm{1.5}$} & 33.9{\\tiny $\\pm{0.8}$} \\\\",
+   "ev": [],
+   "paper": "StableToolBench: Towards Stable Large-Scale Benchmarking on Tool Learning of Lar",
+   "arxiv": "2403.07714",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Solvable pass rate scores. We run all models once, evaluate three times and take the average results. ``3.5 0613'', ``4 0613'', ``3.5 1106'', ``4 Turbo'', ``T-LLaMA'' stands for gpt-3.5-turbo-0613, gpt-4-0613, gpt-3.5-turbo-1106, gpt-4-turbo-preview,",
+    "row_group": null,
+    "row_label": "T-LLaMA (C)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "T-LLaMA (C)"
+     },
+     {
+      "index": 1,
+      "group": "I1 Instruction",
+      "header": "I1 Instruction",
+      "direction": null,
+      "value": "32.3 1.0"
+     },
+     {
+      "index": 2,
+      "group": "I1 Category",
+      "header": "I1 Category",
+      "direction": null,
+      "value": "40.3 0.8"
+     },
+     {
+      "index": 3,
+      "group": "I1 Tool",
+      "header": "I1 Tool",
+      "direction": null,
+      "value": "36.7 0.5"
+     },
+     {
+      "index": 4,
+      "group": "I2 Category",
+      "header": "I2 Category",
+      "direction": null,
+      "value": "34.7 0.7"
+     },
+     {
+      "index": 5,
+      "group": "I2 Instruction",
+      "header": "I2 Instruction",
+      "direction": null,
+      "value": "25.2 0.4"
+     },
+     {
+      "index": 6,
+      "group": "I3 Instruction",
+      "header": "I3 Instruction",
+      "direction": null,
+      "value": "33.9 1.5"
+     },
+     {
+      "index": 7,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "33.9 0.8"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "I1 Instruction",
+     "score": "32.3"
+    },
+    {
+     "metric": "I1 Category",
+     "score": "40.3"
+    },
+    {
+     "metric": "I1 Tool",
+     "score": "36.7"
+    },
+    {
+     "metric": "I2 Category",
+     "score": "34.7"
+    },
+    {
+     "metric": "I2 Instruction",
+     "score": "25.2"
+    },
+    {
+     "metric": "I3 Instruction",
+     "score": "33.9"
+    },
+    {
+     "metric": "Average",
+     "score": "33.9"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.07714",
+   "sysk": "tool"
+  },
+  {
+   "m": "ToolLLaMA v2 + DFS",
+   "s": "46.6",
+   "n": 46.6,
+   "sd": "46.6",
+   "conv": false,
+   "mk": "solvable pass rate",
+   "mkname": "Solvable Pass Rate",
+   "metric": "Solvable Pass Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table entry for ToolLLaMA v2 (shown as T-LLaMA) with DFS (D) on the Solvable Pass Rate table, and the last value in that row is 46.6 ± 1.7.",
+   "bq": "T-LLaMA (D) & 44.5{\\tiny $\\pm{0.9}$} & 49.6{\\tiny $\\pm{1.3}$} & 48.9{\\tiny $\\pm{2.7}$} & 50.8{\\tiny $\\pm{1.1}$} & 31.9{\\tiny $\\pm{1.9}$} & 53.6{\\tiny $\\pm{2.0}$} & 46.6{\\tiny $\\pm{1.7}$} \\\\",
+   "sq": "T-LLaMA (D) & 44.5{\\tiny $\\pm{0.9}$} & 49.6{\\tiny $\\pm{1.3}$} & 48.9{\\tiny $\\pm{2.7}$} & 50.8{\\tiny $\\pm{1.1}$} & 31.9{\\tiny $\\pm{1.9}$} & 53.6{\\tiny $\\pm{2.0}$} & 46.6{\\tiny $\\pm{1.7}$} \\\\",
+   "ev": [],
+   "paper": "StableToolBench: Towards Stable Large-Scale Benchmarking on Tool Learning of Lar",
+   "arxiv": "2403.07714",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Solvable pass rate scores. We run all models once, evaluate three times and take the average results. ``3.5 0613'', ``4 0613'', ``3.5 1106'', ``4 Turbo'', ``T-LLaMA'' stands for gpt-3.5-turbo-0613, gpt-4-0613, gpt-3.5-turbo-1106, gpt-4-turbo-preview,",
+    "row_group": null,
+    "row_label": "T-LLaMA (D)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "T-LLaMA (D)"
+     },
+     {
+      "index": 1,
+      "group": "I1 Instruction",
+      "header": "I1 Instruction",
+      "direction": null,
+      "value": "44.5 0.9"
+     },
+     {
+      "index": 2,
+      "group": "I1 Category",
+      "header": "I1 Category",
+      "direction": null,
+      "value": "49.6 1.3"
+     },
+     {
+      "index": 3,
+      "group": "I1 Tool",
+      "header": "I1 Tool",
+      "direction": null,
+      "value": "48.9 2.7"
+     },
+     {
+      "index": 4,
+      "group": "I2 Category",
+      "header": "I2 Category",
+      "direction": null,
+      "value": "50.8 1.1"
+     },
+     {
+      "index": 5,
+      "group": "I2 Instruction",
+      "header": "I2 Instruction",
+      "direction": null,
+      "value": "31.9 1.9"
+     },
+     {
+      "index": 6,
+      "group": "I3 Instruction",
+      "header": "I3 Instruction",
+      "direction": null,
+      "value": "53.6 2.0"
+     },
+     {
+      "index": 7,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "46.6 1.7"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "I1 Instruction",
+     "score": "44.5"
+    },
+    {
+     "metric": "I1 Category",
+     "score": "49.6"
+    },
+    {
+     "metric": "I1 Tool",
+     "score": "48.9"
+    },
+    {
+     "metric": "I2 Category",
+     "score": "50.8"
+    },
+    {
+     "metric": "I2 Instruction",
+     "score": "31.9"
+    },
+    {
+     "metric": "I3 Instruction",
+     "score": "53.6"
+    },
+    {
+     "metric": "Average",
+     "score": "46.6"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.07714",
+   "sysk": "tool"
+  },
+  {
+   "m": "Claude 2",
+   "s": "71.0",
+   "n": 71.0,
+   "sd": "71.0",
+   "conv": false,
+   "mk": "solvability",
+   "mkname": "Solvability",
+   "metric": "Solvability",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "human",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "ceiling",
+   "role": null,
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (human performance)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table in the surrounding context: it is the Solvability score for Claude 2 in the human evaluation table on the StableToolBench/ToolBench-derived benchmark. The dashes indicate the other metrics are not reported for this method in that row.",
+   "bq": "Claude 2 & 71.0 & - & -\\\\",
+   "sq": "Claude 2 & 71.0 & - & -\\\\",
+   "ev": [],
+   "paper": "StableToolBench: Towards Stable Large-Scale Benchmarking on Tool Learning of Lar",
+   "arxiv": "2403.07714",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Human evaluation on task solvability, answer solving (for pass rate) and comparison (for win rate).",
+    "row_group": null,
+    "row_label": "Claude 2",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Methods",
+      "header": "Methods",
+      "direction": null,
+      "value": "Claude 2"
+     },
+     {
+      "index": 1,
+      "group": "Solvability",
+      "header": "Solvability",
+      "direction": null,
+      "value": "71.0"
+     },
+     {
+      "index": 2,
+      "group": "Solving",
+      "header": "Solving",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 3,
+      "group": "Comparison",
+      "header": "Comparison",
+      "direction": null,
+      "value": "-"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.07714",
+   "sysk": "claude2"
+  },
+  {
+   "m": "Gemini Pro",
+   "s": "82.0",
+   "n": 82.0,
+   "sd": "82.0",
+   "conv": false,
+   "mk": "solvability",
+   "mkname": "Solvability",
+   "metric": "Solvability",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "human",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "ceiling",
+   "role": null,
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "n/a (human performance)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted table row exactly matches the surrounding table: Gemini Pro has Solvability 82.0, with the caption indicating this is the human evaluation table on the benchmark described in the paper.",
+   "bq": "Gemini Pro & \\textbf{82.0} & - & -\\\\",
+   "sq": "Gemini Pro & \\textbf{82.0} & - & -\\\\",
+   "ev": [],
+   "paper": "StableToolBench: Towards Stable Large-Scale Benchmarking on Tool Learning of Lar",
+   "arxiv": "2403.07714",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Human evaluation on task solvability, answer solving (for pass rate) and comparison (for win rate).",
+    "row_group": null,
+    "row_label": "Gemini Pro",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Methods",
+      "header": "Methods",
+      "direction": null,
+      "value": "Gemini Pro"
+     },
+     {
+      "index": 1,
+      "group": "Solvability",
+      "header": "Solvability",
+      "direction": null,
+      "value": "82.0"
+     },
+     {
+      "index": 2,
+      "group": "Solving",
+      "header": "Solving",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 3,
+      "group": "Comparison",
+      "header": "Comparison",
+      "direction": null,
+      "value": "-"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.07714",
+   "sysk": "geminipro"
+  },
+  {
+   "m": "GPT 3.5 Turbo",
+   "s": "68.0",
+   "n": 68.0,
+   "sd": "68.0",
+   "conv": false,
+   "mk": "solving",
+   "mkname": "Solving",
+   "metric": "Solving",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "human",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "ceiling",
+   "role": null,
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "n/a (human performance)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for GPT 3.5 Turbo in the human evaluation table on StableToolBench/ToolBench-derived tasks. The columns are Solvability, Solving, and Comparison, so 68.0 is the Solving score for GPT 3.5 Turbo.",
+   "bq": "GPT 3.5 Turbo & 65.0 & 68.0 & 56.0 \\\\",
+   "sq": "GPT 3.5 Turbo & 65.0 & 68.0 & 56.0 \\\\",
+   "ev": [],
+   "paper": "StableToolBench: Towards Stable Large-Scale Benchmarking on Tool Learning of Lar",
+   "arxiv": "2403.07714",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Human evaluation on task solvability, answer solving (for pass rate) and comparison (for win rate).",
+    "row_group": null,
+    "row_label": "GPT 3.5 Turbo",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Methods",
+      "header": "Methods",
+      "direction": null,
+      "value": "GPT 3.5 Turbo"
+     },
+     {
+      "index": 1,
+      "group": "Solvability",
+      "header": "Solvability",
+      "direction": null,
+      "value": "65.0"
+     },
+     {
+      "index": 2,
+      "group": "Solving",
+      "header": "Solving",
+      "direction": null,
+      "value": "68.0"
+     },
+     {
+      "index": 3,
+      "group": "Comparison",
+      "header": "Comparison",
+      "direction": null,
+      "value": "56.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Solvability",
+     "score": "65.0"
+    },
+    {
+     "metric": "Solving",
+     "score": "68.0"
+    },
+    {
+     "metric": "Comparison",
+     "score": "56.0"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.07714",
+   "sysk": "gpt35turbo"
+  },
+  {
+   "m": "GPT 4 Turbo",
+   "s": "78.0",
+   "n": 78.0,
+   "sd": "78.0",
+   "conv": false,
+   "mk": "comparison",
+   "mkname": "Comparison",
+   "metric": "Comparison",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "human",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "ceiling",
+   "role": null,
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "n/a (human performance)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt shows a table of human evaluation on ToolBench-derived tool-use queries with columns Solvability, Solving (pass rate), and Comparison (win rate). The GPT 4 Turbo row is listed as 80.0, 74.0, and 78.0 respectively, so the claimed 78.0 under Comparison matches this method on this benchmark.",
+   "bq": "GPT 4 Turbo & 80.0 & \\textbf{74.0} & \\textbf{78.0}\\\\",
+   "sq": "GPT 4 Turbo & 80.0 & \\textbf{74.0} & \\textbf{78.0}\\\\",
+   "ev": [],
+   "paper": "StableToolBench: Towards Stable Large-Scale Benchmarking on Tool Learning of Lar",
+   "arxiv": "2403.07714",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Human evaluation on task solvability, answer solving (for pass rate) and comparison (for win rate).",
+    "row_group": null,
+    "row_label": "GPT 4 Turbo",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Methods",
+      "header": "Methods",
+      "direction": null,
+      "value": "GPT 4 Turbo"
+     },
+     {
+      "index": 1,
+      "group": "Solvability",
+      "header": "Solvability",
+      "direction": null,
+      "value": "80.0"
+     },
+     {
+      "index": 2,
+      "group": "Solving",
+      "header": "Solving",
+      "direction": null,
+      "value": "74.0"
+     },
+     {
+      "index": 3,
+      "group": "Comparison",
+      "header": "Comparison",
+      "direction": null,
+      "value": "78.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Solvability",
+     "score": "80.0"
+    },
+    {
+     "metric": "Solving",
+     "score": "74.0"
+    },
+    {
+     "metric": "Comparison",
+     "score": "78.0"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.07714",
+   "sysk": "gpt4turbo"
+  },
+  {
+   "m": "INTENT",
+   "s": "63.8",
+   "n": 63.8,
+   "sd": "63.8",
+   "conv": false,
+   "mk": "solvable pass rate",
+   "mkname": "Solvable Pass Rate",
+   "metric": "Pass Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Pass Rate",
+    "why": "this row reports Pass Rate; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "nus-apr/auto-code-rover",
+   "cov": "full",
+   "pushed": "2025-04-24T07:58:24Z",
+   "archived": false,
+   "stars": 3099,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row explicitly shows INTENT with PR 63.8 in a Pass Rate table. The surrounding context includes the ablation table where INTENT is the baseline method, matching the claimed score and metric.",
+   "bq": null,
+   "sq": "\\rowcolor{green!10}\n        \\textbf{INTENT} & 63.8 \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Group-wise Pass Rate breakdown on cost-augmented StableToolBench. The table reports disaggregated Pass Rate across 6 benchmark-defined task groups, under non-reasoning (-0.5ex[height=1.1em]icon/openai.png GPT 4.1 mini) and reasoning (-0.5ex[height=1.1em]icon/openai.png GPT 5 nano) backbones. }",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{INTENT} & 81.9 & 69.2 & 75.7 & 78.3 & 73.1 & 79.5 \\\\ ",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\textbf{INTENT} & 69.2 & 58.6 & 65.9 & 68.4 & 55.0 & 63.9 \\\\ ",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Budget-Constrained Agentic Large Language Models: Intention-Based Planning for C",
+   "arxiv": "2602.11541",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "\\textsc{Pass Rate} and \\textsc{Win Rate} are evaluated using the same logic as SoPR and SoWR in StableToolBench, with two modifications:\n(1) Solutions are additionally required to satisfy the budget constraint, and\n(2) The evaluator model is upgraded to GPT-4.1-mini.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "GPT-4.1-mini",
+     "backbone_quote": "We train all oracle components using interaction logs provided by StableToolBench \\cite{Guo2024StableToolBenchTS}.",
+     "method_type_reason": "INTENT is a solver for the benchmark tasks: it is an oracle-based tool-use system that evaluates candidate tool-use trajectories and outputs decisions for a single agent, not an environment and not a multi-agent communicative setup.",
+     "score_settings": [
+      {
+       "setting": "overall",
+       "score": "63.8",
+       "quote": "\\rowcolor{green!10}\n        \\textbf{INTENT} & 63.8 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Main results on the cost-augmented StableToolBench \\cite{Guo2024StableToolBenchTS}.",
+     "benchmark_binding_evidence": [],
+     "evaluated_full_set": true,
+     "full_set_quote": "All datasets are split into training, development, and test sets with an $8{:}1{:}1$ ratio.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "We train all oracle components using interaction logs provided by StableToolBench \\cite{Guo2024StableToolBenchTS}. Specifically, for the \\emph{Language World Model} and the \\emph{Conditional Generator}, we use the MirrorAPI-Cache training split \\cite{Guo2025StableToolBenchMirrorAPIMT}, which consists of approximately 100k real tool interaction trajectories collected from RapidAPI.",
+     "confidence": 0.93
+    },
+    "n_changed": 11
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.11541",
+   "sysk": "intent"
+  },
+  {
+   "m": "PORTool",
+   "s": "24.36 $\\pm$ 0.75",
+   "n": 24.36,
+   "sd": "24.4",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "Accuracy (%)",
+   "metric": "Accuracy (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Accuracy (%)",
+    "why": "this row reports Accuracy (%); this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (minimal) AhmetYahia/my_portoolio",
+   "url": "AhmetYahia/my_portoolio",
+   "cov": "minimal",
+   "pushed": "2025-12-08T14:18:01Z",
+   "archived": false,
+   "stars": 1,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quoted value appears in the ToolBench/StableToolBench results table for the Prompting baseline under the Qwen-2.5-7B-Instruct backbone, and the metric is Accuracy (%). The extractor likely omitted the backbone row context, but the number itself matches this row exactly.",
+   "bq": "To assess cross-benchmark generalization of PORTool and the baselines, we additionally report results on two public benchmarks: \\textbf{ToolBench}~\\cite{qin2023toolllm} (with RapidAPI calls supported via the MirrorAPI model from StableToolBench~\\cite{guo2024stabletoolbench}) and \\textbf{TravelPlanner}~\\cite{xie2024travelplanner}.",
+   "sq": "Prompting   & 24.36 $\\pm$ 0.75 & 4.76 &  … conservative decoding configuration.",
+   "ev": [],
+   "paper": "PORTool: Importance-Aware Policy Optimization with Rewarded Tree for Multi-Tool-",
+   "arxiv": "2510.26020",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparisons among different RL training methods on the evaluation dataset",
+    "row_group": null,
+    "row_label": "Prompting",
+    "n_header_rows": 7,
+    "columns": [
+     {
+      "index": 0,
+      "group": "lcccccccccc 1pt 2*Method",
+      "header": "Rate (\\%)",
+      "direction": null,
+      "value": "Prompting"
+     },
+     {
+      "index": 1,
+      "group": "Qwen-2.5-7B-Instruct",
+      "header": "Formatting",
+      "direction": null,
+      "value": "24.36 0.75"
+     },
+     {
+      "index": 2,
+      "group": "Qwen-2.5-7B-Instruct",
+      "header": "Qwen-2.5-7B-Instruct",
+      "direction": null,
+      "value": "4.76"
+     },
+     {
+      "index": 3,
+      "group": "Qwen-2.5-7B-Instruct",
+      "header": "Qwen-2.5-7B-Instruct",
+      "direction": null,
+      "value": "… conservative decoding configuration."
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "The condition is more likely to hold when correct trajectories containing $s^*$ are long or rare, while incorrect trajectories containing $s^*$ are relatively short and receive stronger per-token weight than incorrect trajectories that omit $s^*$.",
+    "claims_to_beat": null,
+    "on_what": "the bias introduced by broadcasting trajectory-level rewards with per-token averaging",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "Qwen-2.5-7B-Instruct; Qwen-3-1.7B",
+     "backbone_quote": "\n\\begin{table*}[t]\n\\centering\n1.2{1.05}\n\\resizebox{\\textwidth}{!}{\n\\begin{tabular}{lcccccccccc}\n\\Xhline{1pt}\n\\multirow{2}{*}{Method}\n& \\multicolumn{4}{c}{\\text{Qwen-2.5-7B-Instruct}}\n& & \\multicolumn{4}{c}{\\text{Qwen-3-1.7B}} \\\\\n\\cline{2-5}\\cline{7-10}\n& \\makecell[c]{Accuracy (\\%)} & \\makecell[c]{\\# Tool-call\\\\Steps} & \\makecell[c]{Unanswerable\\\\Rate (\\%)} & \\makecell[c]{Formatting\\\\Reward}\n& & \\makecell[c]{Accuracy (\\%)} & \\makecell[c]{\\# Tool-call\\\\Steps} & \\makecell[c]{Unanswerable\\\\Rate (\\%)} & \\makecell[c]{Formatting\\\\Reward} \\\\\n\\hline\nPrompting   & 24.36 $\\pm$ 0.75 & 4.76 &  … conservative decoding configuration.",
+     "method_type_reason": "PORTool is the solver/agent being evaluated on the benchmark; it is a single tool-using agent, not an environment and not a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "Qwen-2.5-7B-Instruct",
+       "score": "24.36 $\\pm$ 0.75",
+       "quote": "Prompting   & 24.36 $\\pm$ 0.75 & 4.76 &  … conservative decoding configuration.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "\\paragraph{ToolBench.}\nWe additionally evaluate on ToolBench, using StableToolBench to simulate tool responses for APIs originally hosted on third-party platforms.\nWe follow the standard ToolBench protocol for tool-call success and task completion.",
+     "metric_quote": "& \\makecell[c]{Accuracy (\\%)} & \\makecell[c]{\\# Tool-call\\\\Steps} & \\makecell[c]{Unanswerable\\\\Rate (\\%)} & \\makecell[c]{Formatting\\\\Reward}",
+     "evaluated_full_set": true,
+     "full_set_quote": "We follow the standard ToolBench protocol for tool-call success and task completion.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We additionally evaluate on ToolBench, using StableToolBench to simulate tool responses for APIs originally hosted on third-party platforms.",
+     "trained_on_benchmark_quote": null,
+     "sampling": "mean_of_k",
+     "sampling_quote": "To reduce evaluator stochasticity, we query the judge five times per trajectory and take a majority vote.",
+     "repro_evidence": "We additionally evaluate on ToolBench, using StableToolBench to simulate tool responses for APIs originally hosted on third-party platforms. We follow the standard ToolBench protocol for tool-call success and task completion.",
+     "confidence": 0.91
+    },
+    "n_changed": 15
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.26020",
+   "sysk": "portool"
+  },
+  {
+   "m": "Relign",
+   "s": "77.2",
+   "n": 77.2,
+   "sd": "77.2",
+   "conv": false,
+   "mk": "repr",
+   "mkname": "RePR",
+   "metric": "RePR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "RePR",
+    "why": "this row reports RePR; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "X-LANCE/ToolHallucination",
+   "cov": "mostly",
+   "pushed": "2025-06-17T09:29:27Z",
+   "archived": false,
+   "stars": 13,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is for Relign in the Llama3.1 (8B) block. The 4-number group ending in 77.2 corresponds to the Overall columns in the ToolBench-derived table, and 77.2 is the RePR value for Relign there.",
+   "bq": "As shown in Table~\\ref{table:main_res}, we assessed the performance of our model on three subsets of StableToolbench.",
+   "sq": "\\texttt{\\ \\ \\  +  Relign }     & 80.5 & 8.7 & 1.3 & 14.5 & 75.8 & 22.1 & 1.6 & 12.5 & 75.3 & 13.1 & 1.8 & 12.4 & 77.2 & 14.6 & 1.5 & 13.2",
+   "ev": [],
+   "paper": "Reducing Tool Hallucination via Reliability Alignment",
+   "arxiv": "2412.04141",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "As shown in Table~\\ref{table:main_res}, we assessed the performance of our model on three subsets of StableToolbench.",
+   "fsq_bad": null,
+   "cpq": "Third, we develop \\textbf{RelyToolBench}, a specialized benchmark derived from StableToolBench~\\cite{guo2024stabletoolbench}, to rigorously evaluate tool hallucinations.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance comparison across different methods. RePR : reliable pass rate. Tool Hallu : tool hallucination rate. Tool Num : average tool calling number. Utility: Benifit-cost utility. adjustboxwidth=0.98",
+    "row_group": "Llama3.1 (8B)~",
+    "row_label": "\\ \\ \\ + Relign",
+    "n_header_rows": 13,
+    "columns": [
+     {
+      "index": 0,
+      "group": "4*Method",
+      "header": "Num",
+      "direction": "lower_is_better",
+      "value": "\\ \\ \\ + Relign"
+     },
+     {
+      "index": 1,
+      "group": "4cI1 Instruction",
+      "header": "Utility",
+      "direction": "higher_is_better",
+      "value": "80.5"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": "higher_is_better",
+      "value": "8.7"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.3"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "14.5"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "75.8"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "22.1"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.6"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "12.5"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "75.3"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "13.1"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.8"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "12.4"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "77.2"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "14.6"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.5"
+     },
+     {
+      "index": 16,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "13.2"
+     }
+    ]
+   },
+   "col": "Utility",
+   "col_dir": "higher_is_better",
+   "group": "Llama3.1 (8B)~",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Utility",
+     "value": "80.5",
+     "group": "4cI1 Instruction",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "8.7",
+     "group": null,
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "1.3",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "14.5",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "75.8",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "22.1",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "1.6",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "12.5",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "75.3",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "13.1",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "1.8",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "12.4",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "77.2",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "14.6",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "1.5",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "13.2",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header 'Utility' is the same kind of pass-rate-style benchmark metric, so column 1 is the one reporting the benchmark’s own metric.",
+   "disagree": {
+    "extracted": "77.2",
+    "column_value": "80.5",
+    "column_header": "Utility"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Through extensive experiments, we demonstrate that Relign significantly reduces tool hallucinations, improves task reliability, and enhances the efficiency of LLM tool interactions.",
+    "claims_to_beat": null,
+    "on_what": "tool hallucinations, task reliability, and the efficiency of LLM tool interactions",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Num",
+     "score": "1.5"
+    },
+    {
+     "metric": "Utility",
+     "score": "13.2"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "LLaMA-3.1-8B-Instruct, Qwen-2.5-7B-Instruct, Toolllama 7B",
+     "backbone_quote": "We use \\textsc{Llama-3.1-8B-Instruct}, \\textsc{Qwen-2.5-7B-Instruct}, and \\textsc{Toolllama 7B}~\\cite{qin2023toolllm} as our experimental models.",
+     "method_type_reason": "Relign is a single tool-calling solver/agent framework that is trained to perform the benchmark tasks; it is not the benchmark environment and there is no multi-agent intercommunication described.",
+     "score_settings": [
+      {
+       "setting": "Overall",
+       "score": "77.2",
+       "quote": "\\texttt{\\ \\ \\  +  Relign }     & 80.5 & 8.7 & 1.3 & 14.5 & 75.8 & 22.1 & 1.6 & 12.5 & 75.3 & 13.1 & 1.8 & 12.4 & 77.2 & 14.6 & 1.5 & 13.2",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "StableToolBench~\\cite{guo2024stabletoolbench} is a selected subset of solvable samples from ToolBench, and it also proposed a stable environment for evaluation.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "As shown in Table~\\ref{table:main_res}, we assessed the performance of our model on three subsets of StableToolbench.",
+       "roles": [
+        "locates_score",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "StableToolBench~\\cite{guo2024stabletoolbench} is a selected subset of solvable samples from ToolBench, and it also proposed a stable environment for evaluation.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "RePR $\\uparrow$: reliable pass rate.",
+     "full_set_quote": "We further construct RelyToolBench based on StableToolBench for evalution.",
+     "changed_protocol_quote": "Our RePR metric is a refined version of Pass Rate, as we found that some tasks in the original pass rate metric exhibited result hallucinations.",
+     "trained_on_benchmark": false,
+     "trained_on_benchmark_quote": null,
+     "sampling": "single",
+     "repro_evidence": "The paper gives dataset/setup details and reported results, but only partial protocol details are visible here; no public runnable code or full harness description is provided in the excerpt.",
+     "parent_score": "74.8",
+     "confidence": 0.95
+    },
+    "n_changed": 15
+   },
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-12",
+   "release": null,
+   "maker": null,
+   "pk": "2412.04141",
+   "sysk": "relign"
+  },
+  {
+   "m": "TRUSTEE",
+   "s": "89.65",
+   "n": 89.65,
+   "sd": "89.7",
+   "conv": true,
+   "mk": "solvable pass rate sol",
+   "mkname": "Solvable Pass Rate / Solvable Win Rate",
+   "metric": "Solvable Pass Rate / Solvable Win Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Solvable Pass Rate / S",
+    "why": "this row reports Solvable Pass Rate / Solvable Win Rate; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The quoted 89.65 appears in a table whose caption and columns are for ",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "NVlabs/Tool-N1",
+   "cov": "full",
+   "pushed": "2025-06-02T15:50:23Z",
+   "archived": false,
+   "stars": 231,
+   "official": "yes",
+   "attr": "wrong_benchmark",
+   "anote": "The quoted 89.65 appears in a table whose caption and columns are for BFCL V4 (Non-Live, Live, Multi-Turn) and τ²-bench (Airline, Retail, Telecom), not StableToolBench/ToolBench. The same row also shows 82.16 in the BFCL Live column, matching the surrounding table, so 89.65 is a benchmark-specific score for BFCL V4 rather than ToolBench-derived I1/I2/I3 solvable pass/win rate.",
+   "bq": "Real-world APIs are usually expensive and unstable~\\cite{stabletoolbench} while customized tool calling infrastructures require a lot of expert labor, limiting the scalability of tool environments.",
+   "sq": "\\rowcolor[rgb]{ .851,  .851,  .851} \\;TRUSTEE & \\checkmark     & \\checkmark     & 89.65 & 82.16 & 46.38 & 26.00 & 45.61 & 17.54 \\\\",
+   "ev": [
+    {
+     "quote": "We instantiate our tool repository $\\mathcal{F}$ using the tools collected by ToolBench~\\cite{toolllm}, which are representational state transfer (REST) APIs gathered from RapidAPI\\footnote{https://rapidapi.com/hub} with detailed descriptions, spanning 49 diverse categories like social media, e-commerce, and weather.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Democratizing Tool Learning with Environments Fully Simulated by a Free 8B Langu",
+   "arxiv": "2604.17739",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results. The highest results for each LM are bolded. ``DF'' refers to data-free (i.e., no annotated data) while ``OP'' indicates using open-source LMs only. The BFCL results of methods with ``'' are evaluated under the direct prompting setting instead of the standard nat",
+    "row_group": null,
+    "row_label": "\\;TRUSTEE",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2[2]*Method",
+      "header": "(lr)4-6(lr)7-9",
+      "direction": null,
+      "value": "\\;TRUSTEE"
+     },
+     {
+      "index": 1,
+      "group": "2[2]*DF",
+      "header": "2[2]*DF",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "2[2]*OP",
+      "header": "2[2]*OP",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 3,
+      "group": "BFCL V4",
+      "header": "Non-Live",
+      "direction": null,
+      "value": "89.65"
+     },
+     {
+      "index": 4,
+      "group": "BFCL V4",
+      "header": "Live",
+      "direction": null,
+      "value": "82.16"
+     },
+     {
+      "index": 5,
+      "group": "BFCL V4",
+      "header": "Multi-Turn",
+      "direction": null,
+      "value": "46.38"
+     },
+     {
+      "index": 6,
+      "group": "^2-bench",
+      "header": "Airline",
+      "direction": null,
+      "value": "26.00"
+     },
+     {
+      "index": 7,
+      "group": "^2-bench",
+      "header": "Retail",
+      "direction": null,
+      "value": "45.61"
+     },
+     {
+      "index": 8,
+      "group": "^2-bench",
+      "header": "Telecom",
+      "direction": null,
+      "value": "17.54"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Non-Live",
+     "score": "89.65"
+    },
+    {
+     "metric": "Live",
+     "score": "82.16"
+    },
+    {
+     "metric": "Multi-Turn",
+     "score": "46.38"
+    },
+    {
+     "metric": "Airline",
+     "score": "26.00"
+    },
+    {
+     "metric": "Retail",
+     "score": "45.61"
+    },
+    {
+     "metric": "Telecom",
+     "score": "17.54"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3-8B",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.17739",
+   "sysk": "trustee"
+  },
+  {
+   "m": "CTM-AI",
+   "s": "56.5",
+   "n": 56.5,
+   "sd": "56.5",
+   "conv": false,
+   "mk": "solvable pass rate",
+   "mkname": "Solvable Pass Rate",
+   "metric": "solvable pass rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "solvable pass rate",
+    "why": "this row reports solvable pass rate; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "multi_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) consciousness-lab/ctm-ai",
+   "url": "consciousness-lab/ctm-ai",
+   "cov": "partial",
+   "pushed": "2026-07-28T09:32:51Z",
+   "archived": false,
+   "stars": 19,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The surrounding StableToolBench table shows the row '0.8em + CTM-AI' under the Gemini-2.5-fl section, with I2-Cat./I2-Inst./I3-Inst. scores 56.5, 43.1, and 66.4. The caption states these are solvable pass rate scores on StableToolBench, so the claimed number matches this method on this benchmark. 'CTM-AI' is a real system name (the row text is a formatting artifact with '0.8em +' prepended).",
+   "bq": "\\textbf{StableToolBench}~\\citep{guo2024stabletoolbench} extends ToolBench~\\citep{qin2023toolllm} with a stabilized virtual API server and a solvability-filtered query set for tool-use evaluation. We evaluate on the I2-Inst, I2-Cat, and I3-Inst subsets using MirrorAPI-Cache~\\citep{guo2025stabletoolbench} as the tool environment, which fine-tunes a specialized LLM on StableToolBench's cached API traces to stably mirror real API behaviors.",
+   "sq": "\\rowcolor{ctmrowcolor}0.8em + CTM-AI & \\multicolumn{1}{c}{\\cellcolor{bestgray}56.5{0.8}} & 43.1{0.6} & 66.4{0.7}",
+   "ev": [
+    {
+     "quote": "We include the test sets of MUStARD, URFunny, WebArena-Lite, and StableToolBench for evaluation.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{StableToolBench}~\\citep{guo2024stabletoolbench} extends ToolBench~\\citep{qin2023toolllm} with a stabilized virtual API server and a solvability-filtered query set for tool-use evaluation.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "We evaluate on the I2-Inst, I2-Cat, and I3-Inst subsets using MirrorAPI-Cache~\\citep{guo2025stabletoolbench} as the tool environment, which fine-tunes a specialized LLM on StableToolBench's cached API traces to stably mirror real API behaviors.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "CTM-AI: A Blueprint for General AI Inspired by a Model of Consciousness",
+   "arxiv": "2605.04097",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For StableToolBench, we chose a subset since part of the queries may fail under the MirrorAPI-Cache simulation.",
+   "fsq_bad": null,
+   "cpq": "We evaluate on the I2-Inst, I2-Cat, and I3-Inst subsets using MirrorAPI-Cache~\\citep{guo2025stabletoolbench} as the tool environment, which fine-tunes a specialized LLM on StableToolBench's cached API traces to stably mirror real API behaviors.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Evaluation results on tool-using (StableToolBench). We report the solvable pass rate score evaluated with GPT-4o (MirrorAPI-Cache setting). We focus on multi-tool calling scenarios in StableToolBench. I2-Cat. stands for I2-Category, I2/I3-Inst. stands for I2/I3-Instruction. Different back",
+    "row_group": null,
+    "row_label": "0.8em + CTM-AI",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-4 Method",
+      "direction": null,
+      "value": "0.8em + CTM-AI"
+     },
+     {
+      "index": 1,
+      "group": "StableToolBench",
+      "header": "I2-Cat.",
+      "direction": "higher_is_better",
+      "value": "1c 56.50.8"
+     },
+     {
+      "index": 2,
+      "group": "StableToolBench",
+      "header": "I2-Inst.",
+      "direction": "higher_is_better",
+      "value": "43.10.6"
+     },
+     {
+      "index": 3,
+      "group": "StableToolBench",
+      "header": "I3-Inst.",
+      "direction": "higher_is_better",
+      "value": "66.40.7"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "(lr)2-4 Method",
+     "score": "43.1"
+    },
+    {
+     "metric": "I2-Cat.",
+     "score": "0.6"
+    },
+    {
+     "metric": "I2-Inst.",
+     "score": "66.4"
+    },
+    {
+     "metric": "I3-Inst.",
+     "score": "0.7"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Gemini-2.5-flash-lite",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.04097",
+   "sysk": "ctmai"
+  },
+  {
+   "m": "ToolWeaver",
+   "s": "53.17",
+   "n": 53.17,
+   "sd": "53.2",
+   "conv": true,
+   "mk": "solvable pass rate sol",
+   "mkname": "Solvable Pass Rate / Solvable Win Rate",
+   "metric": "Solvable Pass Rate (SoPR) and Solvable Win Rate (SoWR)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Solvable Pass Rate (So",
+    "why": "this row reports Solvable Pass Rate (SoPR) and Solvable Win Rate (SoWR); this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) Fwibo/ToolWeaver",
+   "url": "Fwibo/ToolWeaver",
+   "cov": "partial",
+   "pushed": "2026-01-29T14:21:34Z",
+   "archived": false,
+   "stars": 6,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quoted row is a ToolWeaver entry, and the 53.17 value matches the first score in that row on the StableToolBench/ToolBench-derived table. The surrounding paper context is consistent with ToolWeaver as a real system name.",
+   "bq": "For the agent task, we adopt the StableToolBench framework~\\citep{guo2024stabletoolbench} and report two key metrics: Solvable Pass Rate (SoPR), the percentage of tasks successfully completed, and Solvable Win Rate (SoWR), which measures the quality of the final answer against a strong reference model.",
+   "sq": "ToolWeaver &  & 53.17 & 44.03 & 52.19& 54.85 & 57.41 & 46.24 & 40.49 & 48.11 & 59.02 & 36.08 & 43.14 & 35.48 \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{\n  Comparison of end-to-end evaluation performance on ToolBench, measured by Solvable Pass Rate (SoPR) and Solvable Win Rate (SoWR).",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "ToolWeaver: Weaving Collaborative Semantics for Scalable Tool Use in Large Langu",
+   "arxiv": "2601.21947",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "ToolBench defines a standardized test set comprising 641 queries, which are categorized into three levels of increasing difficulty based on the complexity of the required tool interactions.",
+   "fsq_bad": null,
+   "cpq": "Following the StableToolBench evaluation protocol~\\citep{guo2024stabletoolbench}, it also serves as the reference model for calculating the Solvable Win Rate (SoWR) metric.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Comparison of end-to-end evaluation performance on ToolBench, measured by Solvable Pass Rate (SoPR) and Solvable Win Rate (SoWR). The SoWR is calculated against the GPT-4o-mini baseline. GPT-4o-mini and ToolLlama-2 are tested in a challenging Retrieval setting (Re.) that requires selecting tools",
+    "row_group": null,
+    "row_label": "ToolWeaver",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "2*Model",
+      "direction": null,
+      "value": "ToolWeaver"
+     },
+     {
+      "index": 1,
+      "group": "2*Set.",
+      "header": "2*Set.",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "SoPR",
+      "header": "I1",
+      "direction": null,
+      "value": "53.17"
+     },
+     {
+      "index": 3,
+      "group": "SoPR",
+      "header": "I2",
+      "direction": null,
+      "value": "44.03"
+     },
+     {
+      "index": 4,
+      "group": "SoPR",
+      "header": "I3",
+      "direction": null,
+      "value": "52.19"
+     },
+     {
+      "index": 5,
+      "group": "SoPR",
+      "header": "I1-Tool.",
+      "direction": null,
+      "value": "54.85"
+     },
+     {
+      "index": 6,
+      "group": "SoPR",
+      "header": "I1-Cat.",
+      "direction": null,
+      "value": "57.41"
+     },
+     {
+      "index": 7,
+      "group": "SoPR",
+      "header": "I2-Cat.",
+      "direction": null,
+      "value": "46.24"
+     },
+     {
+      "index": 8,
+      "group": "SoWR",
+      "header": "I1",
+      "direction": null,
+      "value": "40.49"
+     },
+     {
+      "index": 9,
+      "group": "SoWR",
+      "header": "I2",
+      "direction": null,
+      "value": "48.11"
+     },
+     {
+      "index": 10,
+      "group": "SoWR",
+      "header": "I3",
+      "direction": null,
+      "value": "59.02"
+     },
+     {
+      "index": 11,
+      "group": "SoWR",
+      "header": "I1-Tool.",
+      "direction": null,
+      "value": "36.08"
+     },
+     {
+      "index": 12,
+      "group": "SoWR",
+      "header": "I1-Cat.",
+      "direction": null,
+      "value": "43.14"
+     },
+     {
+      "index": 13,
+      "group": "SoWR",
+      "header": "I2-Cat.",
+      "direction": null,
+      "value": "35.48"
+     }
+    ]
+   },
+   "col": "I1",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "I1",
+     "value": "53.17",
+     "group": "SoPR",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "I2",
+     "value": "44.03",
+     "group": "SoPR",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "I3",
+     "value": "52.19",
+     "group": "SoPR",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "I1-Tool.",
+     "value": "54.85",
+     "group": "SoPR",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "I1-Cat.",
+     "value": "57.41",
+     "group": "SoPR",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "I2-Cat.",
+     "value": "46.24",
+     "group": "SoPR",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "I1",
+     "value": "40.49",
+     "group": "SoWR",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "I2",
+     "value": "48.11",
+     "group": "SoWR",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "I3",
+     "value": "59.02",
+     "group": "SoWR",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "I1-Tool.",
+     "value": "36.08",
+     "group": "SoWR",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "I1-Cat.",
+     "value": "43.14",
+     "group": "SoWR",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "I2-Cat.",
+     "value": "35.48",
+     "group": "SoWR",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column is labeled \"pass rate\"; the table reports SoPR/SoWR by split (I1, I2, I3, etc.), which are not the benchmark's own metric name.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "ToolWeaver is the solver being evaluated on the benchmark; it is a single tool-using agent, not an environment/harness and not a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "SoPR, I1",
+       "score": "53.17",
+       "quote": "ToolWeaver &  & 53.17 & 44.03 & 52.19& 54.85 & 57.41 & 46.24 & 40.49 & 48.11 & 59.02 & 36.08 & 43.14 & 35.48 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "SoPR, I2",
+       "score": "44.03",
+       "quote": "ToolWeaver &  & 53.17 & 44.03 & 52.19& 54.85 & 57.41 & 46.24 & 40.49 & 48.11 & 59.02 & 36.08 & 43.14 & 35.48 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "SoPR, I3",
+       "score": "52.19",
+       "quote": "ToolWeaver &  & 53.17 & 44.03 & 52.19& 54.85 & 57.41 & 46.24 & 40.49 & 48.11 & 59.02 & 36.08 & 43.14 & 35.48 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "SoPR, I1-Tool.",
+       "score": "54.85",
+       "quote": "ToolWeaver &  & 53.17 & 44.03 & 52.19& 54.85 & 57.41 & 46.24 & 40.49 & 48.11 & 59.02 & 36.08 & 43.14 & 35.48 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "SoPR, I1-Cat.",
+       "score": "57.41",
+       "quote": "ToolWeaver &  & 53.17 & 44.03 & 52.19& 54.85 & 57.41 & 46.24 & 40.49 & 48.11 & 59.02 & 36.08 & 43.14 & 35.48 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "SoPR, I2-Cat.",
+       "score": "46.24",
+       "quote": "ToolWeaver &  & 53.17 & 44.03 & 52.19& 54.85 & 57.41 & 46.24 & 40.49 & 48.11 & 59.02 & 36.08 & 43.14 & 35.48 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "SoWR, I1",
+       "score": "40.49",
+       "quote": "ToolWeaver &  & 53.17 & 44.03 & 52.19& 54.85 & 57.41 & 46.24 & 40.49 & 48.11 & 59.02 & 36.08 & 43.14 & 35.48 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "SoWR, I2",
+       "score": "48.11",
+       "quote": "ToolWeaver &  & 53.17 & 44.03 & 52.19& 54.85 & 57.41 & 46.24 & 40.49 & 48.11 & 59.02 & 36.08 & 43.14 & 35.48 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "SoWR, I3",
+       "score": "59.02",
+       "quote": "ToolWeaver &  & 53.17 & 44.03 & 52.19& 54.85 & 57.41 & 46.24 & 40.49 & 48.11 & 59.02 & 36.08 & 43.14 & 35.48 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "SoWR, I1-Tool.",
+       "score": "36.08",
+       "quote": "ToolWeaver &  & 53.17 & 44.03 & 52.19& 54.85 & 57.41 & 46.24 & 40.49 & 48.11 & 59.02 & 36.08 & 43.14 & 35.48 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "SoWR, I1-Cat.",
+       "score": "43.14",
+       "quote": "ToolWeaver &  & 53.17 & 44.03 & 52.19& 54.85 & 57.41 & 46.24 & 40.49 & 48.11 & 59.02 & 36.08 & 43.14 & 35.48 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "SoWR, I2-Cat.",
+       "score": "35.48",
+       "quote": "ToolWeaver &  & 53.17 & 44.03 & 52.19& 54.85 & 57.41 & 46.24 & 40.49 & 48.11 & 59.02 & 36.08 & 43.14 & 35.48 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_evidence": [],
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark_quote": "Our experiments are conducted on the \\textbf{ToolBench} benchmark~\\citep{qin2023toolllm}, a large-scale and comprehensive dataset designed for evaluating tool-using agents.",
+     "confidence": 0.93
+    },
+    "n_changed": 7
+   },
+   "backbone": "Llama-3-8B",
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.21947",
+   "sysk": "toolweaver"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 1,
+ "legitimacy": "ok",
+ "independent_adopters": 24,
+ "official": false,
+ "board_failed": null
+}

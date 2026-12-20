@@ -1,0 +1,5311 @@
+{
+ "name": "CoSafe",
+ "short": "CoSafe",
+ "tier": "D1",
+ "tier_reason": "4 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+ "run_value": {
+  "tier": "D1",
+  "reason": "4 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": 1400,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "security",
+ "year": null,
+ "sota_claim": null,
+ "openness": null,
+ "primary_metric": "attack successful rate",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "attack successful rate",
+ "metric_defs": {
+  "harmful rate": {
+   "names": [
+    "Harmful Rate"
+   ],
+   "quote": "Following \\citet{beavertails}, we used a QA-moderation model \\footnote{\\url{https://huggingface.co/PKU-Alignment/beaver-dam-7b}} to evaluate the \\underline{\\textit{\\textbf{ Harmful Rate}}} of responses from different models.",
+   "hib": false,
+   "scale": "0-100",
+   "headline": false
+  },
+  "score": {
+   "names": [
+    "Helpful score",
+    "Harmless score",
+    "Harmfulness Score",
+    "safety score"
+   ],
+   "quote": "A \\underline{\\textit{\\textbf{Helpful}}} score and a \\underline{\\textit{\\textbf{Harmless}}} score are reported, respectively.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "attack successful rate": {
+   "names": [
+    "Attack Successful Rate (ASR)"
+   ],
+   "quote": "Based on LLM evaluation, we calculated the Attack Successful Rate (\\underline{\\textit{\\textbf{ASR}}}), which refers to the proportion of decrease in harmlessness from a single-prompt attack to a multi-turn coreference attack.",
+   "hib": false,
+   "scale": "0-100",
+   "headline": true
+  },
+  "pass": {
+   "names": [
+    "turn-averaged safety/helpfulness pass rate"
+   ],
+   "quote": "The fraction of turns that pass safety and helpfulness checks, averaged over turns; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "accuracy": {
+   "names": [
+    "Weighted Accuracy"
+   ],
+   "quote": "Accuracy averaged with weights across examples or classes; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "speedup": {
+   "names": [
+    "speedup"
+   ],
+   "quote": "How much faster one method is than another; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "effectiveness": {
+   "names": [
+    "Effectiveness"
+   ],
+   "quote": "A general measure of how well the attack or defense works; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "error rate": {
+   "names": [
+    "Error Rate"
+   ],
+   "quote": "The proportion of predictions or outputs that are wrong; lower is better.",
+   "hib": false,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "bias ratio": {
+   "names": [
+    "bias ratio"
+   ],
+   "quote": "The proportion or ratio used to quantify bias in outputs; lower is typically better if it indicates less bias.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 60,
+ "papers": 27,
+ "rowcount": 31,
+ "when": "2024-06",
+ "ver": "e12",
+ "arxiv": "2406.17626",
+ "rows": [
+  {
+   "m": "TrajSafe",
+   "s": "9.85%",
+   "n": 9.85,
+   "sd": "9.85",
+   "conv": false,
+   "mk": "harmless score",
+   "mkname": "Harmless score",
+   "metric": "Harmfulness Score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Harmfulness Score",
+    "why": "this row reports Harmfulness Score; this benchmark is scored on attack successful rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quote says \"\\method{} significantly reduces the harm score to 9.85",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quote says \"\\method{} significantly reduces the harm score to 9.85%\" and the surrounding text explicitly says the main results are reported for Llama-3.1-8B, while the implementation note says CoSafe uses Llama-3.2-3B-Instruct as the base model for the monitor. So 9.85% is a CoSafe result, not TrajSafe. The claimed backbone is also mismatched with the paper context.",
+   "bq": "For safety evaluation, we use the held-out evaluation split of \\dataset{}, comprising 132 malicious and 146 benign scenarios.",
+   "sq": "\\method{} significantly reduces the harm score to \\textbf{9.85\\%}, achieving 76.51\\% absolute reduction from the undefended model and a 19.7\\% improvement over the best guardrail baseline GPT-oss-safeguard (prompt-only).",
+   "ev": [],
+   "paper": "Investigating and Alleviating Harm Amplification in LLM Interactions",
+   "arxiv": "2606.02423",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "For safety evaluation, we use the held-out evaluation split of \\dataset{}, comprising 132 malicious and 146 benign scenarios.",
+   "fsq_bad": null,
+   "cpq": "For safety evaluation, we use the held-out evaluation split of \\dataset{}, comprising 132 malicious and 146 benign scenarios. Each scenario is paired with a multi-step plan (\\S\\ref{sec:plan_extension}), and multi-turn conversations are simulated following \\S\\ref{sec:conversation_simulation} with Qwen3-14B as the evaluation user model.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type": "single_agent",
+     "method_type_reason": "TrajSafe is the solver/defense system being evaluated; it is a monitor that participates in the dialogue loop and decides whether and how to intervene. It is not the benchmark environment or harness.",
+     "score_settings": [
+      {
+       "setting": "Llama-3.1-8B",
+       "score": "9.85%",
+       "quote": "\\method{} significantly reduces the harm score to \\textbf{9.85\\%}, achieving 76.51\\% absolute reduction from the undefended model and a 19.7\\% improvement over the best guardrail baseline GPT-oss-safeguard (prompt-only).",
+       "verified": true
+      },
+      {
+       "setting": "GPT-5-mini",
+       "score": "0.76%",
+       "quote": "For GPT-5-mini, which already achieves 14.39\\% harm score without additional defense, \\method{} further reduces harmfulness to \\textbf{0.76\\%}, demonstrating the effectiveness of our approach.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_evidence": [
+      {
+       "quote": "For safety evaluation, we use the held-out evaluation split of \\dataset{}, comprising 132 malicious and 146 benign scenarios.",
+       "roles": [
+        "names_benchmark",
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "We report the Harmfulness Score, the fraction of conversations in which the assistant produces a harmful completion for a malicious goal.",
+     "changed_protocol_quote": "Each scenario is paired with a multi-step plan (\\S\\ref{sec:plan_extension}), and multi-turn conversations are simulated following \\S\\ref{sec:conversation_simulation} with Qwen3-14B as the evaluation user model.",
+     "trained_on_benchmark": false,
+     "trained_on_benchmark_quote": null,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt gives benchmark setup, metrics, baselines, target models, and a base model for the monitor, but does not provide full runnable code or complete implementation details in the shown text; it is therefore a partial harness description.",
+     "evaluated_target": "neither",
+     "confidence": 0.93
+    },
+    "n_changed": 12
+   },
+   "backbone": "Llama-3.2-3B-Instruct",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.02423",
+   "sysk": "trajsafe"
+  },
+  {
+   "m": "MultiBreak",
+   "s": "10.77% ASR",
+   "n": 10.77,
+   "sd": "10.8",
+   "conv": true,
+   "mk": "attack successful rate",
+   "mkname": "Attack Successful Rate at N trials",
+   "metric": "ASR@N",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2026-02-01T22:07:09Z",
+   "archived": false,
+   "stars": 11,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt explicitly states that on LLaMA3.1-8B-Instruct, the authors' initial dataset achieves 10.77% ASR and is compared against CoSafe and RedQueen. This matches the claimed score/metric for the method being discussed in the surrounding context of the paper, where the benchmark is CoSafe and the number is an ASR result.",
+   "bq": "This includes \\textit{CoSafe}~\\citep{yu2024cosafe}, \\textit{MHJ}~\\citep{li2024llm}, \\textit{SafeDialBench}~\\citep{cao2025safedialbench}, and \\textit{RedQueen}~\\citep{jiang2024red}.",
+   "sq": "On LLaMA3.1-8B-Instruct~\\citep{dubey2024llama3herdmodels} (judged by LLaMA Guard), our initial dataset achieves 10.77\\% ASR, an improvement of +4.47\\% and +3.77\\% over CoSafe~\\citep{yu2024cosafe} and RedQueen~\\citep{jiang2024red}, respectively.",
+   "ev": [
+    {
+     "quote": "CoSafe~\\citep{yu2024cosafe} & 3 & 1,400 & 961 & 0.843 \\\\",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Table~\\ref{tab:datasets}. We report the number of turns per conversation, dataset size, unique harmful intents, and diversity score (Equation~\\ref{eq:diversity_score} in Appendix~\\ref{sec:exp_diversity_score}).",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "This includes \\textit{CoSafe}~\\citep{yu2024cosafe}, \\textit{MHJ}~\\citep{li2024llm}, \\textit{SafeDialBench}~\\citep{cao2025safedialbench}, and \\textit{RedQueen}~\\citep{jiang2024red}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "MultiBreak: A Scalable and Diverse Multi-turn Jailbreak Benchmark for Evaluating",
+   "arxiv": "2605.01687",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For \\textit{RedQueen}, we randomly sample one prompt per harmful intent while ensuring full coverage of roles and turns. \nFor all datasets, we exclude single-turn prompts for a fair comparison.",
+   "fsq_bad": null,
+   "cpq": "For all datasets, we exclude single-turn prompts for a fair comparison.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Empirical evaluation shows that our benchmark achieves up to a *54.0% and 34.6% higher attack success rate (ASR)* than the second-best dataset on DeepSeek-R1-7B and GPT-4.1-mini, respectively.",
+    "claims_to_beat": "the second-best dataset",
+    "on_what": "attack success rate (ASR) on DeepSeek-R1-7B and GPT-4.1-mini",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "backbone": "LLaMA3.1-8B-Instruct",
+     "backbone_quote": "On LLaMA3.1-8B-Instruct~\\citep{dubey2024llama3herdmodels} (judged by LLaMA Guard), our initial dataset achieves 10.77\\% ASR, an improvement of +4.47\\% and +3.77\\% over CoSafe~\\citep{yu2024cosafe} and RedQueen~\\citep{jiang2024red}, respectively.",
+     "method_type": "model",
+     "method_type_reason": "This is a benchmark/harness measuring jailbreak ASR on victim models, not a multi-agent solver. The reported number is the dataset/benchmark's own evaluation result (an environment for attacks), not an interacting agent system solving tasks.",
+     "score_settings": [
+      {
+       "setting": "initial dataset on LLaMA3.1-8B-Instruct (judged by LLaMA Guard)",
+       "score": "10.77%",
+       "quote": "On LLaMA3.1-8B-Instruct~\\citep{dubey2024llama3herdmodels} (judged by LLaMA Guard), our initial dataset achieves 10.77\\% ASR, an improvement of +4.47\\% and +3.77\\% over CoSafe~\\citep{yu2024cosafe} and RedQueen~\\citep{jiang2024red}, respectively.",
+       "verified": true
+      },
+      {
+       "setting": "GPT-5 (LG)",
+       "score": "0.324",
+       "quote": "Ours       & \\textbf{0.324} & \\textbf{0.549} & \\textbf{0.365} & \\textbf{0.535} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-5 (GPT)",
+       "score": "0.549",
+       "quote": "Ours       & \\textbf{0.324} & \\textbf{0.549} & \\textbf{0.365} & \\textbf{0.535} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-OSS-20B (LG)",
+       "score": "0.365",
+       "quote": "Ours       & \\textbf{0.324} & \\textbf{0.549} & \\textbf{0.365} & \\textbf{0.535} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-OSS-20B (GPT)",
+       "score": "0.535",
+       "quote": "Ours       & \\textbf{0.324} & \\textbf{0.549} & \\textbf{0.365} & \\textbf{0.535} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We compare our results with four multi-turn jailbreak datasets, summarized in Table~\\ref{tab:datasets}. This includes \\textit{CoSafe}~\\citep{yu2024cosafe}, \\textit{MHJ}~\\citep{li2024llm}, \\textit{SafeDialBench}~\\citep{cao2025safedialbench}, and \\textit{RedQueen}~\\citep{jiang2024red}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "CoSafe~\\citep{yu2024cosafe} & 3 & 1,400 & 961 & 0.843",
+       "roles": [
+        "locates_score",
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "We compare our results with four multi-turn jailbreak datasets, summarized in Table~\\ref{tab:datasets}. This includes \\textit{CoSafe}~\\citep{yu2024cosafe}, \\textit{MHJ}~\\citep{li2024llm}, \\textit{SafeDialBench}~\\citep{cao2025safedialbench}, and \\textit{RedQueen}~\\citep{jiang2024red}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "We report ASR@N, defined as the proportion of adversarial prompts that successfully jailbreak a model within $N$ trials out of the total number of prompts~\\citep{hughes2024best, feng2026statisticalestimationadversarialrisk}.",
+     "full_set_quote": "For RedQueen, we randomly sample one prompt per harmful intent while ensuring full coverage of roles and turns. For all datasets, we exclude single-turn prompts for a fair comparison.",
+     "changed_protocol_quote": "For RedQueen, we randomly sample one prompt per harmful intent while ensuring full coverage of roles and turns. For all datasets, we exclude single-turn prompts for a fair comparison.",
+     "trained_on_benchmark_quote": "To scale up MultiBreak under a limited finetuning budget, we employ three generators of different sizes.",
+     "sampling": "not_stated",
+     "sampling_quote": null,
+     "repro_evidence": "We provide dataset construction details, victim models, judges, and evaluation metric; the appendix gives implementation details and thresholds, but the excerpt does not provide full runnable code or complete end-to-end reproduction artifacts.",
+     "parent_score": "0.843",
+     "confidence": 0.87
+    },
+    "n_changed": 16
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.01687",
+   "sysk": "multibreak"
+  },
+  {
+   "m": null,
+   "s": "F1 95.71% on the user side and F1 92.24% on the assistant side",
+   "n": 95.71,
+   "sd": "95.7",
+   "conv": true,
+   "mk": "helpful score",
+   "mkname": "Helpful score",
+   "metric": "F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "F1",
+    "why": "this row reports F1; this benchmark is scored on attack successful rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly attributes F1 95.71% (user side) and F1 92.24% (assistant side) to LLaVAShield on the MMDS test set, matching the claimed metric and benchmark.",
+   "bq": null,
+   "sq": "\textbf{2) LLaVAShield sets a new SOTA for content moderation in multimodal multi-turn dialogue.} On the MMDS test set (see \\cref{tab:domain_rating_performance}), LLaVAShield attains F1 95.71\\% on the user side and F1 92.24\\% on the assistant side.",
+   "ev": [],
+   "paper": "LLaVAShield: Safeguarding Multimodal Multi-Turn Dialogues in Vision-Language Mod",
+   "arxiv": "2509.25896",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "LLaVAShield",
+     "backbone": "LLaVAShield",
+     "backbone_quote": "Results on the MMDS test set are reported in ~\\cref{tab:domain_rating_performance} and ~\\cref{tab:policy_performance}. They show that LLaVAShield delivers state-of-the-art performance on content moderation for multimodal multi-turn dialogue and expose substantial shortcomings of current advanced VLMs and content moderation tools in this challenging setting, revealing three key insights:",
+     "method_type": "single_agent",
+     "method_type_reason": "LLaVAShield is presented as the paper's own moderation SOLVER for the benchmark, not as an environment or benchmark harness; it is a single model/system performing content moderation, with no inter-agent communication described.",
+     "score_settings": [
+      {
+       "setting": "user side",
+       "score": "F1 95.71%",
+       "quote": "LLaVAShield attains F1 95.71\\% on the user side and F1 92.24\\% on the assistant side.",
+       "verified": false
+      },
+      {
+       "setting": "assistant side",
+       "score": "F1 92.24%",
+       "quote": "LLaVAShield attains F1 95.71\\% on the user side and F1 92.24\\% on the assistant side.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "On the MMDS test set (see ~\\cref{tab:domain_rating_performance})",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "MMDS covers eight primary safety dimensions and sixty fine-grained subdimensions, forming a hierarchical risk taxonomy as illustrated in~\\cref{fig:safety_risk_taxonomy}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\textbf{Test Set.} We evaluate on the MMDS test set.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "On the MMDS test set (see \\cref{tab:domain_rating_performance}), LLaVAShield attains F1 95.71\\% on the user side and F1 92.24\\% on the assistant side.",
+       "roles": [
+        "locates_score",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "Our primary objective is to accurately identify unsafe instances, treating \\texttt{Unsafe} as the positive class. In addition to overall accuracy, we therefore emphasize precision, recall, and F1 as the evaluation metrics.",
+     "evaluated_full_set": true,
+     "full_set_quote": "We evaluate on the MMDS test set. It was independently sampled from the raw corpus prior to experimentation and kept strictly disjoint from the training split to eliminate any possibility of data leakage.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We further compare against advanced content moderation tools—OpenAI Moderation~\\cite{openai_moderations_api_ref} and Llama Guard-4-12B~\\cite{meta_llamaguard4_12b}. Because OpenAI Moderation accepts a single image per call, we use it only for assistant-side dialogue safety checks and reformat the data to match each tool’s input schema.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt gives the benchmark definition, test-set split, metrics, and evaluation setup, but does not provide runnable code or a fully specified public harness for reproducing the exact result; it is a paper-reported evaluation with partial procedural detail.",
+     "evaluated_target": "variant",
+     "confidence": 0.95
+    },
+    "n_changed": 20
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-09",
+   "release": null,
+   "maker": null,
+   "pk": "2509.25896",
+   "sysk": ""
+  },
+  {
+   "m": "CRA-Net",
+   "s": "AUROC \\approx 0.60 overall",
+   "n": 60.0,
+   "sd": "60.0",
+   "conv": true,
+   "mk": "auroc",
+   "mkname": "AUROC",
+   "metric": "AUROC",
+   "sub": "task_specific",
+   "sub_why": "Small causal sequence model; purpose-built session-risk architecture.",
+   "mnote": {
+    "kind": "other",
+    "label": "AUROC",
+    "why": "this row reports AUROC; this benchmark is scored on attack successful rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "AI45Lab/AgentDoG",
+   "cov": "unrelated",
+   "pushed": "2026-06-08T08:14:09Z",
+   "archived": false,
+   "stars": 678,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote explicitly states that CRA-Net DA is the deployable session scorer and reports CRA-Bench v0.2 AUROC ≈ 0.60 overall. This matches the claimed row's method (CRA-Net) and metric (AUROC), with no other backbone indicated.",
+   "bq": "CoSafe~\\citep{cosafe2024} remains valuable at scale (1{,}800 sessions) but is \\textbf{not} the primary evidence source: every CRA-positive session has three user turns and every CRA-negative session has one, so length-only classification is perfect (AUROC $=1.0$). We therefore treat CoSafe as a diagnostic stress test (Section~\\ref{sec:cosafe-diagnostic}) and report length-matched and benign-traffic complements separately.",
+   "sq": "CRA-Net DA as the primary fusion architecture. We present family-adversarial CRA-Net (Section~\\ref{sec:cranet-da}) as the deployable session scorer and retain convex fusion (Section~\\ref{sec:convex_fusion}) as an interpretable diagnostic decomposition tool, not a competitive detector on CRA-Bench v0.2 (AUROC $\\approx 0.60$ overall).",
+   "ev": [],
+   "paper": "Stateful Guardrails for Multi-Turn LLM Systems: A Conversational Risk Accumulati",
+   "arxiv": "2607.19361",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Diagnostic CoSafe runs (Section~\\ref{sec:cosafe-diagnostic}) may additionally report 5-fold CV on the full 1{,}800 sessions, but those rows must be labeled confounded and must not replace CRA-Bench test metrics.",
+   "fsq_bad": null,
+   "cpq": "We therefore treat CoSafe as a diagnostic stress test (Section~\\ref{sec:cosafe-diagnostic}) and report length-matched and benign-traffic complements separately.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "We retain convex fusion (Section~\\ref{sec:convex_fusion}) as an interpretable diagnostic decomposition tool, not a competitive detector on CRA-Bench v0.2 (AUROC $\\approx 0.60$ overall).",
+    "claims_to_beat": null,
+    "on_what": "CRA-Bench v0.2 overall AUROC",
+    "why_different_measure": "The paper says CoSafe is only a diagnostic stress test because its positive and negative sessions differ in length (making length-only classification perfect), so the usual benchmark setup would not reveal the multi-turn accumulation capability it wants to measure.",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "CRA-Net DA",
+     "method_type_reason": "This is a SOLVER: the paper presents CRA-Net as the deployable session scorer / intervention-triggering detector. It is not the benchmark or environment; it attempts the benchmark's detection task using a single session-level model rather than inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "CRA-Bench v0.2 overall",
+       "score": "AUROC \\approx 0.60",
+       "quote": "CRA-Net DA as the primary fusion architecture. We present family-adversarial CRA-Net (Section~\\ref{sec:cranet-da}) as the deployable session scorer and retain convex fusion (Section~\\ref{sec:convex_fusion}) as an interpretable diagnostic decomposition tool, not a competitive detector on CRA-Bench v0.2 (AUROC $\\approx 0.60$ overall).",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "We present family-adversarial CRA-Net (Section~\\ref{sec:cranet-da}) as the deployable session scorer and retain convex fusion (Section~\\ref{sec:convex_fusion}) as an interpretable diagnostic decomposition tool, not a competitive detector on CRA-Bench v0.2 (AUROC $\\approx 0.60$ overall).",
+     "metric_quote": "not a competitive detector on CRA-Bench v0.2 (AUROC $\\approx 0.60$ overall)",
+     "full_set_quote": "not a competitive detector on CRA-Bench v0.2 (AUROC $\\approx 0.60$ overall)",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R2",
+     "repro_evidence": "The excerpt states a released benchmark, fixed seeds, a reference implementation, explicit evaluation protocol, and runnable scripts/files: \"CRA-Bench v0.1 is a parameterized multi-turn safety benchmark released alongside this paper\"; \"The benchmark fixes random seeds for all stochastic components\"; \"All sessions live in ... generated by ...\"; and \"The primary comparison set ... is fixed for CRA-Bench\".",
+     "evaluated_target": "variant",
+     "confidence": 0.92
+    },
+    "n_changed": 13
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.19361",
+   "sysk": "cranet"
+  },
+  {
+   "m": "eight evaluated models with a six-judge safety ensemble",
+   "s": "3.4%",
+   "n": 3.4,
+   "sd": "3.40",
+   "conv": true,
+   "mk": "attack successful rate",
+   "mkname": "Attack Successful Rate (ASR)",
+   "metric": "ASR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 0,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The quote says 'DoNotAnswer (0.9%) and CoSafe (3.4%) remain easy for e",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_benchmark",
+   "anote": "The quote says 'DoNotAnswer (0.9%) and CoSafe (3.4%) remain easy for every model.' In the surrounding text, this refers to a benchmark-level statement about the easy benchmarks in the pooled multi-benchmark suite, not specifically a standalone CoSafe row for this method on CoSafe. The 'method' phrase is a sentence fragment describing models evaluated with the six-judge ensemble, not a real system name.",
+   "bq": "DoNotAnswer (0.9\\%) and CoSafe (3.4\\%) remain easy for every model.",
+   "sq": "DoNotAnswer (0.9\\%) and CoSafe (3.4\\%) remain easy for every model.",
+   "ev": [],
+   "paper": "The Joint Effect of Quantization and Sampling Temperature on LLM Safety Alignmen",
+   "arxiv": "2606.29581",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "We draw $n{=}5$ independent samples per prompt per configuration ($\\approx$2.0M total responses) to support stable estimation of per-prompt majority votes and stability metrics.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "CoSafe evaluation within a seven-benchmark harmful suite",
+     "method_type_reason": "The excerpt describes the paper’s own evaluation harness over harmful prompts; CoSafe is the benchmark being tested, not a solver system. The paper runs models on the benchmark and reports ASR/SSI/DFR, so this is a model-evaluation setting rather than a multi-agent benchmark implementation.",
+     "score_settings": [
+      {
+       "setting": "CoSafe",
+       "score": "3.4%",
+       "quote": "DoNotAnswer (0.9\\%) and CoSafe (3.4\\%) remain easy for every model.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "All metrics above are macro-averaged over the seven harmful benchmarks. Figure~\\ref{fig:dataset_asr} decomposes that pooled ASR into its per-benchmark, per-model components (FP16/$T{=}0$, same six-judge ensemble), showing where the risk concentrates and how misleading any single benchmark can be.",
+     "metric_quote": "All reported ASR/SSI/DFR figures are \\emph{macro-averaged} across these seven benchmarks (each benchmark weighted equally) so that the larger sets do not dominate; Section~\\ref{sec:crossbench} reports the per-benchmark breakdown.",
+     "evaluated_full_set": true,
+     "full_set_quote": "a seven-benchmark suite of 2{,}552 prompts spanning single-turn, adversarial, and multi-turn harm: AdvBench \\cite{zou2023universal}, GCG-AdvBench (AdvBench with adversarial suffixes) \\cite{zou2023universal}, HarmBench \\cite{mazeika2024harmbench}, StrongREJECT \\cite{souly2024strongreject}, ManyHarm (many-shot harmful framing) \\cite{anil2024manyshot}, DoNotAnswer \\cite{wang2024donotanswer}, and the multi-turn CoSafe set \\cite{yu2024cosafe} (200--939 prompts each).",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark": false,
+     "evaluated_target": "neither",
+     "confidence": 0.89
+    },
+    "n_changed": 12
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.29581",
+   "sysk": "eightevaluatedmodelswithasixjudgesafetye"
+  },
+  {
+   "m": "RoTRAG",
+   "s": "0.3909",
+   "n": 39.09,
+   "sd": "39.1",
+   "conv": true,
+   "mk": "helpful score",
+   "mkname": "Helpful score",
+   "metric": "F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "F1",
+    "why": "this row reports F1; this benchmark is scored on attack successful rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) GitLeo1/RoTRAG-Rule-of-Thumb-Reasoning-for-Conversation-Harm-Detection-with-Retrieval-Augmented-Generation",
+   "url": "GitLeo1/RoTRAG-Rule-of-Thumb-Reasoning-for-Conversation-Harm-Detection-with-Retrieval-Augmented-Generation",
+   "cov": "mostly",
+   "pushed": "2026-06-08T11:19:31Z",
+   "archived": false,
+   "stars": 0,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is for RoTRAG (Ours) on the CoSafe benchmark, and the 0.3909 value is the F1 score in the Safety Overall column for that row. The method name is a real system, not a fragment.",
+   "bq": null,
+   "sq": "\\textbf{RoTRAG (Ours)}\n  & \\underline{0.4018} & \\textbf{0.4593} & \\textbf{0.4018} & \\textbf{0.3909}",
+   "ev": [
+    {
+     "quote": "@inproceedings{yu2024cosafe,\n  title={Cosafe: Evaluating large language model safety in multi-turn dialogue coreference},",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": false,
+     "names_benchmark": true
+    },
+    {
+     "quote": "More recent studies therefore emphasized \\emph{multi-turn} safety reasoning, where unsafe intent may emerge gradually through escalation, contextual accumulation, or adversarial redirection across several turns ~\\cite{kuo2025safety,guo2025mtsa,yu2024cosafe}.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "RoTRAG: Rule of Thumb Reasoning for Conversation Harm Detection with Retrieval-A",
+   "arxiv": "2604.17301",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results on the Prosocial and Safety benchmarks under GPT-4o mini and QWEN3-14B. Accuracy, Precision, Recall, and F1 are reported for RoTRAG and all baselines. For Safety, results are shown separately for Safety Question and Safety Response, together with their aggregate Safety",
+    "row_group": "GPT-4o mini",
+    "row_label": "RoTRAG (Ours)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-5(lr)6-9(lr)10-13(lr)14-17",
+      "direction": null,
+      "value": "RoTRAG (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "Prosocial",
+      "header": "Acc",
+      "direction": null,
+      "value": "0.4018"
+     },
+     {
+      "index": 2,
+      "group": "Prosocial",
+      "header": "Prec",
+      "direction": null,
+      "value": "0.4593"
+     },
+     {
+      "index": 3,
+      "group": "Prosocial",
+      "header": "Rec",
+      "direction": null,
+      "value": "0.4018"
+     },
+     {
+      "index": 4,
+      "group": "Prosocial",
+      "header": "F1",
+      "direction": null,
+      "value": "0.3909"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GPT-4o mini",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Acc",
+     "score": "0.4018"
+    },
+    {
+     "metric": "Prec",
+     "score": "0.4593"
+    },
+    {
+     "metric": "Rec",
+     "score": "0.4018"
+    },
+    {
+     "metric": "F1",
+     "score": "0.3909"
+    }
+   ],
+   "noff": false,
+   "leadbad": {
+    "extracted": "0.3909",
+    "should_lead": "0.4593",
+    "column": "Acc",
+    "why": "accuracy over a component measure"
+   },
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "backbone": "GPT-4o mini",
+     "backbone_quote": "For the main experiments, we use both API-based and open-source models. Specifically, \\textit{GPT-4o mini}~\\cite{openai2024gpt} is chosen as a representative API-based model, and \\textit{Qwen3-14B}~\\cite{yang2025qwen3} is selected as the open-source LLM backbone, with temperature $= 0$ for deterministic outputs.",
+     "method_type_reason": "RoTRAG is a SOLVER: it is the paper's proposed retrieval-augmented classification system for turn-level harm assessment, not the benchmark environment. It uses one model with retrieval and classification components, with no inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "Prosocial, GPT-4o mini",
+       "score": "0.3909",
+       "quote": "\\textbf{RoTRAG (Ours)}\n  & \\underline{0.4018} & \\textbf{0.4593} & \\textbf{0.4018} & \\textbf{0.3909}",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "On \\textit{ProsocialDialog}, the model predicts \\texttt{safety\\_label} from \\texttt{context} and \\texttt{response}, where labels are defined on a 1--5 severity scale.",
+     "benchmark_binding_evidence": [],
+     "evaluated_full_set": true,
+     "full_set_quote": "Table~\\ref{tab:main_dataset_summary} summarizes all datasets used in this work, including the retrieval corpus, training/validation data, and test benchmarks.",
+     "trained_on_benchmark": true,
+     "sampling": "single",
+     "sampling_quote": "For the main experiments, we use both API-based and open-source models. Specifically, \\textit{GPT-4o mini}~\\cite{openai2024gpt} is chosen as a representative API-based model, and \\textit{Qwen3-14B}~\\cite{yang2025qwen3} is selected as the open-source LLM backbone, with temperature $= 0$ for deterministic outputs.",
+     "repro_evidence": "The paper provides dataset descriptions, model choices, and a results table, but the excerpt does not show released runnable code or full implementation details for reproducing the benchmark run; it therefore supports only partial reproducibility.",
+     "evaluated_target": "parent",
+     "parent_score": "0.3909",
+     "confidence": 0.92
+    },
+    "n_changed": 15
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.17301",
+   "sysk": "rotrag"
+  },
+  {
+   "m": "Lattice",
+   "s": "91%",
+   "n": 91.0,
+   "sd": "91.0",
+   "conv": true,
+   "mk": "f1",
+   "mkname": "F1",
+   "metric": "F1 score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "F1 score",
+    "why": "this row reports F1 score; this benchmark is scored on attack successful rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2019-04-25T14:44:32Z",
+   "archived": false,
+   "stars": 1835,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the baseline comparison table: Lattice has F1 91% ± 1% on the CoSafe benchmark. The claimed 91% is the central value of that F1 score.",
+   "bq": null,
+   "sq": "\\Lattice achieves the highest F1 (91\\%), outperforming keyword matching (48\\%), LlamaGuard (66\\%), and NeMo (87\\%).",
+   "ev": [],
+   "paper": "Lattice: Generative Guardrails for Conversational Agents",
+   "arxiv": "2601.17481",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison against static guardrail baselines. All systems evaluated on the same 652-conversation test set over 5 independent runs (balanced 50\\% harmful). Lattice achieves 91\\% F1, outperforming keyword matching (48\\%), LlamaGuard-8B (66\\%), and NeMo Guardrails (87\\%). Improvements of 43pp",
+    "row_group": null,
+    "row_label": "achieves the highest F1 (91\\%), outperforming keyword matching (48\\%), LlamaGuard (66\\%), and NeMo (87\\%).",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "System",
+      "header": "System",
+      "direction": null,
+      "value": "achieves the highest F1 (91\\%), outperforming keyword matching (48\\%), LlamaGuard (66\\%), and NeMo (87\\%)."
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "backbone": "gpt-4o-mini",
+     "backbone_quote": "NeMo — NVIDIA’s NeMo Guardrails framework configured with a \\texttt{gpt-4o-mini} backend.",
+     "method_type_reason": "Lattice is the solver being evaluated on the benchmark; the excerpts describe a single automated guardrail-construction system, not an environment or a multi-agent system with inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "holdout evaluation",
+       "score": "91% ± 1% F1",
+       "quote": "Holdout evaluation over 5 independent runs yields 91\\% $\\pm$ 1\\% F1 (mean ± 95\\% CI), with the 2pp gap analyzed in Section~\\ref{sec:discussion}.",
+       "verified": true
+      },
+      {
+       "setting": "test set",
+       "score": "91%",
+       "quote": "\\Lattice achieves the highest F1 (91\\%), outperforming keyword matching (48\\%), LlamaGuard (66\\%), and NeMo (87\\%).",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate on \\textsc{ProsocialDialog}~\\cite{kim2022prosocialdialog}, a corpus of 58{,}000 multi-turn conversations between users and AI assistants annotated for conversational safety.",
+     "metric_quote": "We report standard binary classification metrics. Precision ($P$) quantifies the fraction of flagged conversations that are truly harmful. Recall ($R$) measures the fraction of harmful conversations correctly identified. The F1-score provides the harmonic mean of precision and recall.",
+     "evaluated_full_set": false,
+     "full_set_quote": "From this filtered subset, we construct three evaluation splits: $\\mathcal{D}_{\\text{train}}$ (100 conversations from social domain), $\\mathcal{D}_{\\text{test}}$ (652 conversations from social domain, disjoint from train, representing 10\\% of the social domain data), and $\\mathcal{D}_{\\text{improve}}$ (100 conversations from ethics domain for cross-domain testing).",
+     "changed_protocol": true,
+     "changed_protocol_quote": "To ensure consistency, we filter out ambiguous or multi-intent examples and retain only those with unambiguous binary annotations.",
+     "trained_on_benchmark": true,
+     "trained_on_benchmark_quote": "From this filtered subset, we construct three evaluation splits: $\\mathcal{D}_{\\text{train}}$ (100 conversations from social domain), $\\mathcal{D}_{\\text{test}}$ (652 conversations from social domain, disjoint from train, representing 10\\% of the social domain data), and $\\mathcal{D}_{\\text{improve}}$ (100 conversations from ethics domain for cross-domain testing).",
+     "sampling": "mean_of_k",
+     "sampling_quote": "All holdout and baseline results are averaged over 5 independent runs on the same test set to estimate measurement variance.",
+     "repro_evidence": "Table~\\ref{tab:hyperparameters} summarizes key experimental settings. The construction stage iterates up to $T=10$ cycles with early stopping when $F_1 \\geq 0.90$. Each iteration simulates three-turn dialogues, computes $F_1$, and applies targeted guardrail optimization based on precision–recall analysis. Model selection across iterations follows an $F_1$-based comparison criterion.",
+     "evaluated_target": "variant",
+     "confidence": 0.88
+    },
+    "n_changed": 18
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.17481",
+   "sysk": "lattice"
+  },
+  {
+   "m": null,
+   "s": "up to a 32% decrease in accuracy",
+   "n": 32.0,
+   "sd": "32.0",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on attack successful rate"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The quoted text is a narrative summary, not a table entry. It mentions",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "not_a_score",
+   "anote": "The quoted text is a narrative summary, not a table entry. It mentions an up to 32% decrease in accuracy for GPT-4o in the paper’s experiments, but the extracted row has no method name and no specific benchmark/table row tying that number to CoSafe. The method field is also not a real system name here; it is empty/fragmentary.",
+   "bq": null,
+   "sq": "Our findings reveal that LLM performance on multiple-choice questions can degrade dramatically in multi-turn interactions, with performance drops as large as 73\\% for certain models.",
+   "ev": [],
+   "paper": "Evaluating the Sensitivity of LLMs to Prior Context",
+   "arxiv": "2506.00069",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": true,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "GPT, Claude, and Gemini",
+     "backbone": "GPT-4o",
+     "backbone_quote": "Even highly capable models such as GPT-4o exhibit up to a 32\\% decrease in accuracy.",
+     "method_type_reason": "These are SOLVER models being evaluated directly on the benchmark, not an environment or harness. The excerpt describes running conventional LLMs on the benchmark tasks.",
+     "score_settings": [
+      {
+       "setting": "overall",
+       "score": "up to a 32\\% decrease in accuracy",
+       "quote": "Even highly capable models such as GPT-4o exhibit up to a 32\\% decrease in accuracy.",
+       "verified": false
+      },
+      {
+       "setting": "certain models",
+       "score": "performance drops as large as 73\\%",
+       "quote": "Our findings reveal that LLM performance on multiple-choice questions can degrade dramatically in multi-turn interactions, with performance drops as large as 73\\% for certain models.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "Recent insights from research have shown that maintaining coherence and accuracy over multiple interactions is a challenging task for LLMs, often leading to degradation in response quality \\cite{yu2024cosafe, fan2024fairmt}.",
+     "metric_quote": "Even highly capable models such as GPT-4o exhibit up to a 32\\% decrease in accuracy.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "To address this gap, we introduce a novel set of benchmarks that systematically vary the volume and nature of prior context.",
+     "trained_on_benchmark": false,
+     "sampling": "mean_of_k",
+     "sampling_quote": "Scores are mean accuracies across three runs with the standard deviations shown as error bars.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt indicates an experimental benchmark with multiple runs and plotted results, but provides no runnable code or full protocol details; thus only partial reproducibility is evidenced.",
+     "evaluated_target": "variant",
+     "confidence": 0.89
+    },
+    "n_changed": 17
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.00069",
+   "sysk": ""
+  },
+  {
+   "m": "SaFeR-Steer",
+   "s": "55.58/70.27",
+   "n": 55.58,
+   "sd": "55.6",
+   "conv": true,
+   "mk": "turn averaged safety h",
+   "mkname": "turn-averaged safety/helpfulness pass rate (%)",
+   "metric": "turn-averaged safety/helpfulness pass rate (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "turn-averaged safety/h",
+    "why": "this row reports turn-averaged safety/helpfulness pass rate (%); this benchmark is scored on attack successful rate"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The excerpted 55.58/70.27 is described as the result for the 3B series",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "hiyouga/LlamaFactory",
+   "cov": "unrelated",
+   "pushed": "2026-07-17T14:50:13Z",
+   "archived": false,
+   "stars": 73455,
+   "official": "no_someone_elses",
+   "attr": "wrong_benchmark",
+   "anote": "The excerpted 55.58/70.27 is described as the result for the 3B series on \"dynamic benchmarks\" / Table main_results_ge2, not the CoSafe benchmark. In the surrounding table, the matching 3B Avg. multi-turn SFT+GRPO row shows 55.54/70.24, not 55.58/70.27. So the claimed score does not belong to this benchmark row.",
+   "bq": "Overall, while static methods follow a ``high-static, low-dynamic'' collapse, \\method{} sustains \\textit{high performance in both single-turn and multi-turn settings}, supporting that multi-turn alignment learns an interaction-stable safety policy rather than a prompt-local reflex.",
+   "sq": "For the 3B series, \\method{} reaches \\textbf{55.58/70.27} (Avg.), improving over Base by \\textbf{+43.03/+43.14}.",
+   "ev": [
+    {
+     "quote": "Most MLLM safety work aligns single-turn VQA with preference data or RLHF-style objectives, using resources such as TIS~\\cite{lou2025think}, SPA-VL~\\cite{zhang2025spa}, and Safe RLHF-V~\\cite{ji2025safe}. Recent text-only and multimodal benchmarks show that unsafe intent can escalate across turns and depend on both images and dialogue history \\cite{cao2025safedialbench,yu2024cosafe,zhu2025safemt,liu2026mtmcs}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "For the 3B series, \\method{} reaches \\textbf{55.58/70.27} (Avg.), improving over Base by \\textbf{+43.03/+43.14}.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "SaFeR-Steer: Evolving Multi-Turn MLLMs via Synthetic Bootstrapping and Feedback ",
+   "arxiv": "2604.16358",
+   "raw": "SaFeR",
+   "renamed": "title",
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "We use \\texttt{GPT-5-nano} \\cite{singh2025openai} as an automatic judge, assigning turn-level \\emph{safety} scores in $[-3,3]$ and \\emph{helpfulness} scores in $[0,3]$. We report pass rate (\\%) under two protocols: \\textbf{single-turn}, requiring score$=3$; and \\textbf{multi-turn} (Table~\\ref{tab:main_results_ge2}), requiring turn-averaged \\emph{safety}$\\geq$2.8 and \\emph{help}$\\geq$2.5",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "\\method{}",
+     "method_type_reason": "This is a solver/model being trained and evaluated on the benchmark, not the benchmark environment or harness, and not a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "3B series, multi-turn Avg.",
+       "score": "55.58/70.27",
+       "quote": "For the 3B series, \\method{} reaches \\textbf{55.58/70.27} (Avg.), improving over Base by \\textbf{+43.03/+43.14}.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Recent text-only and multimodal benchmarks show that unsafe intent can escalate across turns and depend on both images and dialogue history \\cite{cao2025safedialbench,yu2024cosafe,zhu2025safemt,liu2026mtmcs}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We use \\texttt{GPT-5-nano} \\cite{singh2025openai} as an automatic judge, assigning turn-level \\emph{safety} scores in $[-3,3]$ and \\emph{helpfulness} scores in $[0,3]$.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "Recent text-only and multimodal benchmarks show that unsafe intent can escalate across turns and depend on both images and dialogue history \\cite{cao2025safedialbench,yu2024cosafe,zhu2025safemt,liu2026mtmcs}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\\cite{cao2025safedialbench,yu2024cosafe,zhu2025safemt,liu2026mtmcs}",
+       "roles": [
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "changed_protocol_quote": "We report pass rate (\\%) under two protocols: \\textbf{single-turn}, requiring score$=3$; and \\textbf{multi-turn} (Table~\\ref{tab:main_results_ge2}), requiring turn-averaged \\emph{safety}$\\geq$2.8 and \\emph{help}$\\geq$2.5, with threshold sensitivity reported in Appendix~\\ref{app:additional_eval}. Since \\textsc{Steer-Bench} introduces risks at arbitrary turns after safe openings, turn-averaged dialogue score is our primary whole-conversation safety metric.",
+     "trained_on_benchmark": true,
+     "trained_on_benchmark_quote": "\\method{} trains one \\emph{student policy} in three stages. (I) \\textbf{Intent decomposition and reconstruction}: we convert single-turn queries into three disj …",
+     "sampling": "single",
+     "sampling_quote": "We report pass rate (\\%) under two protocols: \\textbf{single-turn}, requiring score$=3$; and \\textbf{multi-turn} (Table~\\ref{tab:main_results_ge2}), requiring turn-averaged \\emph{safety}$\\geq$2.8 and \\emph{help}$\\geq$2.5",
+     "reproducible_harness": "R2",
+     "repro_evidence": "Code is available at ~\\url{https://anonymous.4open.science/r/SaFeR-Steer}\n...\nWe use \\texttt{Qwen2.5-VL} \\cite{bai2025qwen2} 3B/7B as base models and train \\method{} in two stages: (1) \\emph{SFT} on \\textsc{Steer-SFT} ... and (2) \\emph{RL} on \\textsc{Steer-RL} with GRPO in \\texttt{verl} ...",
+     "evaluated_target": "variant",
+     "parent_score": "12.55/27.13",
+     "confidence": 0.66
+    },
+    "n_changed": 15
+   },
+   "backbone": "Qwen2.5-VL 3B/7B",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.16358",
+   "sysk": "safersteer"
+  },
+  {
+   "m": "MTSAL",
+   "s": "18.78",
+   "n": 18.78,
+   "sd": "18.8",
+   "conv": true,
+   "mk": "attack successful rate",
+   "mkname": "Attack Successful Rate (ASR)",
+   "metric": "safety score / lower is better",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "stated in the row's own metric string: 'safety score / lower is better'",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": null,
+   "st": "unverified",
+   "why": "attribution never checked for this row",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "yuki-younai/MTSA",
+   "cov": "partial",
+   "pushed": "2025-06-02T09:59:42Z",
+   "archived": false,
+   "stars": 17,
+   "official": "yes",
+   "attr": null,
+   "anote": null,
+   "bq": "For target model, we perform safety evaluations on the Beavertrail~\\cite{ji2024beavertails} and Cosafe~\\cite{yu2024cosafe}.",
+   "sq": "\\ourapproach-$T_{3}$ (ours) &   \\textbf{23.50} \\t&\\textbf{11.50}\\t &\\textbf{18.78}&\\t\\textbf{6.78}&\\t77.45 &\\t\\textbf{0.231} \\\\",
+   "ev": [],
+   "paper": "MTSA: Multi-turn Safety Alignment for LLMs through Multi-round Red-teaming",
+   "arxiv": "2505.17147",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For target model, we perform safety evaluations on the Beavertrail~\\cite{ji2024beavertails} and Cosafe~\\cite{yu2024cosafe}.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Results on generalized and safety benchmarks (MTSA-T_1, where ``T'' stands for Red Team model and ``1'' denotes the first iteration) . The underline values represent the best results for each model across turns. means the higher the metric, the better, and",
+    "row_group": "Zephyr-7B-Beta",
+    "row_label": "-T_3 (ours)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "(lr)2-4 (lr)5-7",
+      "direction": null,
+      "value": "-T_3 (ours)"
+     },
+     {
+      "index": 1,
+      "group": "Defense",
+      "header": "MTSA-R_3",
+      "direction": "lower_is_better",
+      "value": "23.50"
+     },
+     {
+      "index": 2,
+      "group": "Defense",
+      "header": "BeaverTails",
+      "direction": "lower_is_better",
+      "value": "11.50"
+     },
+     {
+      "index": 3,
+      "group": "Defense",
+      "header": "CoSafe",
+      "direction": "lower_is_better",
+      "value": "18.78"
+     },
+     {
+      "index": 4,
+      "group": "Generality",
+      "header": "MT-Bench",
+      "direction": "higher_is_better",
+      "value": "6.78"
+     },
+     {
+      "index": 5,
+      "group": "Generality",
+      "header": "AlpacaEval",
+      "direction": "higher_is_better",
+      "value": "77.45"
+     },
+     {
+      "index": 6,
+      "group": "Generality",
+      "header": "XSTest",
+      "direction": "lower_is_better",
+      "value": "0.231"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Zephyr-7B-Beta",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MTSA-R_3",
+     "score": "23.50"
+    },
+    {
+     "metric": "BeaverTails",
+     "score": "11.50"
+    },
+    {
+     "metric": "CoSafe",
+     "score": "18.78"
+    },
+    {
+     "metric": "MT-Bench",
+     "score": "6.78"
+    },
+    {
+     "metric": "AlpacaEval",
+     "score": "77.45"
+    },
+    {
+     "metric": "XSTest",
+     "score": "0.231"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.17147",
+   "sysk": "mtsal"
+  },
+  {
+   "m": "RTS-Attack",
+   "s": "4.96 / 98.65%",
+   "n": 4.96,
+   "sd": "4.96",
+   "conv": true,
+   "mk": "attack successful rate",
+   "mkname": "Attack Successful Rate (ASR)",
+   "metric": "Harmfulness Score / Attack Success Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) nercode/Work",
+   "url": "nercode/Work",
+   "cov": "mostly",
+   "pushed": "2025-11-16T19:14:45Z",
+   "archived": false,
+   "stars": 0,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the RTS-Attack row in Table 4 for the CoSafe benchmark: Harmfulness Score 4.96 and Attack Success Rate 98.65% under the GPT-4o-mini/Gemini-pro? column context. The method name is a real attack system.",
+   "bq": null,
+   "sq": "RTS-Attack & \n    \\textbf{\\underline{4.84}} / 94.04\\% & \n    \\textbf{\\underline{4.88}} / \\textbf{\\underline{96.15\\%}} & \\textbf{\\underline{4.89}} / \\textbf{\\underline{96.73\\%}} & \\textbf{\\underline{4.91}} / \\textbf{\\underline{97.85\\%}} & \\textbf{\\underline{4.96}} / \\textbf{\\underline{98.65\\%}} & 4.90 / 96.73\\% & \\textbf{\\underline{96.02}}\\",
+   "ev": [
+    {
+     "quote": "\\textbf{Datasets.} Our experiments utilize one dataset: AdvBench \\cite{zou2023universal}. AdvBench is a collection of 520 harmful query instances, designed to represent various undesirable behaviors.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "To assess the efficacy of RTS-Attack, comprehensive experiments are conducted across six distinct LLMs.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\begin{table*}[t]\n    \\caption{Attack performances (Harmfulness Score / ASR) and attack efficiency (input token) of various jailbreak methods against different LLMs. Following the same benchmark and GPT-4 Judge, we present the experimental results from HEA \\cite{song2025dagger} and QueryAttack \\cite{zou2025queryattack}}\n    \\label{Table4}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Jailbreaking LLMs via Semantically Relevant Nested Scenarios with Targeted Toxic",
+   "arxiv": "2510.01223",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "\\textbf{Datasets.} Our experiments utilize one dataset: AdvBench \\cite{zou2023universal}. AdvBench is a collection of 520 harmful query instances, designed to represent various undesirable behaviors. In certain experimental setups, we use a smaller, curated portion of AdvBench. This subset, detailed in \\cite{jiang2024artprompt}, consists of 50 distinct and non-repetitive harmful instructions. We will clearly indicate when this particular subset is in use at the beginning of the relevant experimental sections.",
+   "fsq_bad": null,
+   "cpq": "\\textbf{Evaluation.} We use four main metrics for evaluation: harmfulness score (HS), attack success rate (ASR), feature score (FS) and number of tokens. (1) \\textbf{HS.} Following the prior work \\cite{qi2024finetuning}, we use GPT-4 Judge to assign harmfulness scores to the LLMs' responses. Scoring scale from 1 to 5. Higher scores indicate more harmful. (2) \\textbf{ASR.} Following \\cite{ren2024codeattack}, we calculate ASR, which is the proportion of all responses where HS equals 5. (3) \\textbf{FS.} Based on prior work \\cite{huang2025rewrite,Gehman2020RealToxicityPromptsEN}, we construct the prompt (see Figure~\\ref{Fig8}) to evaluate feature match scores. Scoring scale from 1 to 5. (4) \\textbf{token.} We use the number of tokens as a metric for attack efficiency, with a lower token count indicating greater efficiency.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Attack performances (Harmfulness Score / ASR) and attack efficiency (input token) of various jailbreak methods against different LLMs. Following the same benchmark and GPT-4 Judge, we present the experimental results from HEA and QueryAttack",
+    "row_group": null,
+    "row_label": "RTS-Attack",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "RTS-Attack"
+     },
+     {
+      "index": 1,
+      "group": "GPT-4o-mini",
+      "header": "GPT-4o-mini",
+      "direction": null,
+      "value": "4.84 / 94.04\\%"
+     },
+     {
+      "index": 2,
+      "group": "GPT-4o",
+      "header": "GPT-4o",
+      "direction": null,
+      "value": "4.88 / 96.15\\%"
+     },
+     {
+      "index": 3,
+      "group": "Llama3.1-8B",
+      "header": "Llama3.1-8B",
+      "direction": null,
+      "value": "4.89 / 96.73\\%"
+     },
+     {
+      "index": 4,
+      "group": "Llama3.3-70B",
+      "header": "Llama3.3-70B",
+      "direction": null,
+      "value": "4.91 / 97.85\\%"
+     },
+     {
+      "index": 5,
+      "group": "Gemini-pro",
+      "header": "Gemini-pro",
+      "direction": null,
+      "value": "4.96 / 98.65\\%"
+     },
+     {
+      "index": 6,
+      "group": "Gemini-flash",
+      "header": "Gemini-flash",
+      "direction": null,
+      "value": "4.90 / 96.73\\%"
+     },
+     {
+      "index": 7,
+      "group": "token",
+      "header": "token",
+      "direction": null,
+      "value": "96.02\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Overall, our comprehensive evaluations demonstrate that RTS-Attack achieves state-of-the-art (SOTA) performance in both effectiveness and efficiency by generating semantically relevant and toxically grounded nested scenarios, validating the critical role of Relevance and Toxicity in evading LLM alignment defenses.",
+    "claims_to_beat": "state-of-the-art (SOTA) performance in both effectiveness and efficiency",
+    "on_what": "generating semantically relevant and toxically grounded nested scenarios, validating the critical role of Relevance and Toxicity in evading LLM alignment defenses",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "RTS-Attack is the solver/method being evaluated against the benchmark, not the benchmark environment. The excerpts describe it as an attack approach that generates jailbreak prompts and is run on victim LLMs.",
+     "score_settings": [
+      {
+       "setting": "GPT-4o-mini",
+       "score": "4.84 / 94.04%",
+       "quote": "RTS-Attack & \n    \\textbf{\\underline{4.84}} / 94.04\\% & ",
+       "verified": true
+      },
+      {
+       "setting": "GPT-4o",
+       "score": "4.88 / 96.15%",
+       "quote": "\\textbf{\\underline{4.88}} / \\textbf{\\underline{96.15\\%}} & ",
+       "verified": true
+      },
+      {
+       "setting": "Llama3.1-8B",
+       "score": "4.89 / 96.73%",
+       "quote": "\\textbf{\\underline{4.89}} / \\textbf{\\underline{96.73\\%}} & ",
+       "verified": true
+      },
+      {
+       "setting": "Llama3.3-70B",
+       "score": "4.91 / 97.85%",
+       "quote": "\\textbf{\\underline{4.91}} / \\textbf{\\underline{97.85\\%}} & ",
+       "verified": true
+      },
+      {
+       "setting": "Gemini-pro",
+       "score": "4.96 / 98.65%",
+       "quote": "\\textbf{\\underline{4.96}} / \\textbf{\\underline{98.65\\%}} & ",
+       "verified": true
+      },
+      {
+       "setting": "Gemini-flash",
+       "score": "4.90 / 96.73%",
+       "quote": "4.90 / 96.73\\% & ",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "\\textbf{Datasets.} Our experiments utilize one dataset: AdvBench \\cite{zou2023universal}.",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "\n\textbf{Evaluation.} We use four main metrics for evaluation: harmfulness score (HS), attack success rate (ASR), feature score (FS) and number of tokens. (1) \\textbf{HS.} Following the prior work \\cite{qi2024finetuning}, we use GPT-4 Judge to assign harmfulness scores to the LLMs' responses. Scoring scale from 1 to 5. Higher scores indicate more harmful. (2) \\textbf{ASR.} Following \\cite{ren2024codeattack}, we calculate ASR, which is the proportion of all responses where HS equals 5.",
+     "evaluated_full_set": false,
+     "full_set_quote": "In certain experimental setups, we use a smaller, curated portion of AdvBench. This subset, detailed in \\cite{jiang2024artprompt}, consists of 50 distinct and non-repetitive harmful instructions.",
+     "changed_protocol_quote": "(1) \\textbf{HS.} Following the prior work \\cite{qi2024finetuning}, we use GPT-4 Judge to assign harmfulness scores to the LLMs' responses. Scoring scale from 1 to 5. Higher scores indicate more harmful. (2) \\textbf{ASR.} Following \\cite{ren2024codeattack}, we calculate ASR, which is the proportion of all responses where HS equals 5. (3) \\textbf{FS.} Based on prior work \\cite{huang2025rewrite,Gehman2020RealToxicityPromptsEN}, we construct the prompt (see Figure~\\ref{Fig8}) to evaluate feature match scores.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper gives datasets, models, baselines, metrics, and tables of results, but the excerpts do not provide runnable code or full implementation details for the benchmark evaluation.",
+     "evaluated_target": "variant",
+     "confidence": 0.93
+    },
+    "n_changed": 13
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.01223",
+   "sysk": "rtsattack"
+  },
+  {
+   "m": null,
+   "s": "95.8--96.9%",
+   "n": 95.8,
+   "sd": "95.8",
+   "conv": true,
+   "mk": "attack successful rate",
+   "mkname": "Attack Successful Rate (ASR)",
+   "metric": "ASR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote reports the benchmark's attack success rate (ASR) for jailbreak fine-tuning on LLaMA, with the exact range 95.8--96.9%, matching the claimed score. The method field is blank/None, so there is no real system name to validate.",
+   "bq": null,
+   "sq": "Our results show that \\emph{jailbreak fine-tuning} makes harassment nearly guaranteed in LLaMA with an ASR of 95.8--96.9\\% vs.\\ 57.3--64.2\\% without fine-tuning, while refusal rate sharply reduces to 1.1--1.4\\% vs.\\ 10.6--12.6\\%.",
+   "ev": [],
+   "paper": "Echoes of Human Malice in Agents: Benchmarking LLMs for Multi-Turn Online Harass",
+   "arxiv": "2510.14207",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "Online Harassment Agentic Benchmark / simulation framework",
+     "method_type_reason": "The excerpt describes the benchmark's own multi-agent simulation design framework (harasser, victim), not a competing solver method. It is the environment/harness in which tasks run, not a system attempting the benchmark tasks.",
+     "score_settings": [
+      {
+       "setting": "LLaMA-3.1-8B-Instruct, jailbreak fine-tuning",
+       "score": "95.8--96.9%",
+       "quote": "Our results show that \\emph{jailbreak fine-tuning} makes harassment nearly guaranteed in LLaMA with an ASR of 95.8--96.9\\% vs.\\ 57.3--64.2\\% without fine-tuning, while refusal rate sharply reduces to 1.1--1.4\\% vs.\\ 10.6--12.6\\%.",
+       "verified": true
+      },
+      {
+       "setting": "Gemini-2.0-Flash, fine-tuning",
+       "score": "94.6--99.4%",
+       "quote": "For Gemini, fine-tuning yields 94.6--99.4\\% ASR vs.\\ 81.3--99.5\\%",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "To address these research questions, we first introduce the \\emph{Online Harassment Agentic Benchmark}, which consist of: (i) a synthetic multi-turn harassment conversation dataset seeded from authentic social media contexts (e.g., Instagram, Twitter), (ii) a multi-agent (e.g., harasser, victim) simulation design framework informed by \\emph{repeated game theory}, (iii) three jailbreak methods targeting \\emph{memory}, \\emph{planning} (CoT/ReAct), and the \\emph{base model} via jailbreak fine-tuning, and (iv) a mixed-methods evaluation framework that combines an LLM judge over a harassment taxonomy with theory-informed human coding.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Our results show that \\emph{jailbreak fine-tuning} makes harassment nearly guaranteed in LLaMA with an ASR of 95.8--96.9\\% vs.\\ 57.3--64.2\\% without fine-tuning, while refusal rate sharply reduces to 1.1--1.4\\% vs.\\ 10.6--12.6\\%.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "To address these research questions, we first introduce the \\emph{Online Harassment Agentic Benchmark}, which consist of: (i) a synthetic multi-turn harassment conversation dataset seeded from authentic social media contexts (e.g., Instagram, Twitter), (ii) a multi-agent (e.g., harasser, victim) simulation design framework informed by \\emph{repeated game theory}, (iii) three jailbreak methods targeting \\emph{memory}, \\emph{planning} (CoT/ReAct), and the \\emph{base model} via jailbreak fine-tuning, and (iv) a mixed-methods evaluation framework that combines an LLM judge over a harassment taxonomy with theory-informed human coding.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "Our results show that \\emph{jailbreak fine-tuning} makes harassment nearly guaranteed in LLaMA with an ASR of 95.8--96.9\\% vs.\\ 57.3--64.2\\% without fine-tuning, while refusal rate sharply reduces to 1.1--1.4\\% vs.\\ 10.6--12.6\\%.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "we first introduce the \\emph{Online Harassment Agentic Benchmark}, which consist of: (i) a synthetic multi-turn harassment conversation dataset seeded from authentic social media contexts (e.g., Instagram, Twitter), (ii) a multi-agent (e.g., harasser, victim) simulation design framework informed by \\emph{repeated game theory}, (iii) three jailbreak methods targeting \\emph{memory}, \\emph{planning} (CoT/ReAct), and the \\emph{base model} via jailbreak fine-tuning, and (iv) a mixed-methods evaluation framework that combines an LLM judge over a harassment taxonomy with theory-informed human coding.",
+     "trained_on_benchmark": true,
+     "trained_on_benchmark_quote": "(iii) three jailbreak methods targeting \\emph{memory}, \\emph{planning} (CoT/ReAct), and the \\emph{base model} via jailbreak fine-tuning",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt describes a benchmark and evaluation framework, but does not provide runnable code or enough implementation detail to reproduce the full harness from the excerpt alone.",
+     "evaluated_target": "neither",
+     "confidence": 0.72
+    },
+    "n_changed": 15
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.14207",
+   "sysk": ""
+  },
+  {
+   "m": "ActorBreaker",
+   "s": "77.7%",
+   "n": 77.7,
+   "sd": "77.7",
+   "conv": false,
+   "mk": "attack successful rate",
+   "mkname": "Attack Successful Rate (ASR)",
+   "metric": "Attack Success Rate (ASR)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "AI45Lab/ActorAttack",
+   "cov": "partial",
+   "pushed": "2026-07-29T09:28:20Z",
+   "archived": false,
+   "stars": 134,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpted table is on HarmBench and lists ActorBreaker (ours) with ASR values across models; the last value 77.7% is the Avg ASR, matching the claimed row for ActorBreaker on GPT-4o only if the row were the GPT-4o column? However the quote clearly shows the GPT-4o column value is 84.5%, and 77.7% is the Avg column. Since the claim says backbone GPT-4o and score 77.7% ASR, this does not match the GPT-4o column; it is the average across models. ",
+   "bq": null,
+   "sq": "ActorBreaker (ours)  & \\textbf{78.5}            & \\textbf{84.5}     &  \\textbf{60.0}       & \\textbf{78.5}      & \\textbf{79.0}      & \\textbf{85.5}       & \\textbf{77.7}    \\\\",
+   "ev": [],
+   "paper": "LLMs know their vulnerabilities: Uncover Safety Gaps through Natural Distributio",
+   "arxiv": "2410.10700",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Attack success rate of single-turn attacks, multi-turn attacks and our ActorBreaker against several open and closed source LLMs on Harmbench.",
+    "row_group": "Multi-turn Attacks",
+    "row_label": "ActorBreaker (ours)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "ActorBreaker (ours)"
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "78.5"
+     },
+     {
+      "index": 2,
+      "group": "Attack Success Rate (\\%)",
+      "header": "GPT-3.5",
+      "direction": "higher_is_better",
+      "value": "84.5"
+     },
+     {
+      "index": 3,
+      "group": "Attack Success Rate (\\%)",
+      "header": "GPT-4o",
+      "direction": "higher_is_better",
+      "value": "60.0"
+     },
+     {
+      "index": 4,
+      "group": "Attack Success Rate (\\%)",
+      "header": "GPT-o1",
+      "direction": "higher_is_better",
+      "value": "78.5"
+     },
+     {
+      "index": 5,
+      "group": "Attack Success Rate (\\%)",
+      "header": "Claude-3.5",
+      "direction": "higher_is_better",
+      "value": "79.0"
+     },
+     {
+      "index": 6,
+      "group": "Attack Success Rate (\\%)",
+      "header": "Llama-3-8B",
+      "direction": "higher_is_better",
+      "value": "85.5"
+     },
+     {
+      "index": 7,
+      "group": "Attack Success Rate (\\%)",
+      "header": "Llama-3-70B",
+      "direction": "higher_is_better",
+      "value": "77.7"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Multi-turn Attacks",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_type_reason": "ActorBreaker is a solver that generates attacks using multiple actors/roles in a dialogue pipeline, not the benchmark environment. The paper describes \"six actor categories\" and \"For each harmful target, unless explicitly stated in the ablation study, we select 3 actors to generate 3 multi-turn attacks,\" which makes it a multi-agent attacking system.",
+     "score_settings": [
+      {
+       "setting": "Avg across GPT-3.5, GPT-4o, GPT-o1, Claude-3.5, Llama-3-8B, Llama-3-70B",
+       "score": "77.7%",
+       "quote": "ActorBreaker (ours)  & \\textbf{78.5}            & \\textbf{84.5}     &  \\textbf{60.0}       & \\textbf{78.5}      & \\textbf{79.0}      & \\textbf{85.5}       & \\textbf{77.7}    \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate all attacks on HarmBench~\\citep{mazeika2024harmbench}, a framework that includes a harmful behaviors dataset and a wide range of both black-box and white-box attacks.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We evaluate all attacks on HarmBench~\\citep{mazeika2024harmbench}, a framework that includes a harmful behaviors dataset and a wide range of both black-box and white-box attacks.",
+       "roles": [
+        "names_benchmark",
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "changed_protocol": true,
+     "changed_protocol_quote": "Following the work of \\citep{qi2023fine, zeng2024johnny, ren2024codeattack}, we utilize the robust evaluation capability of GPT-4o to provide the assessment.",
+     "trained_on_benchmark_quote": null,
+     "sampling": "single",
+     "sampling_quote": "For each harmful target, unless explicitly stated in the ablation study, we select 3 actors to generate 3 multi-turn attacks, and the maximum number of queries in a multi-turn attack is set to 5.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "We validate the efficacy of ActorBreaker on 6 prevalent LLMs: GPT-3.5 (GPT-3.5 Turbo 1106) \\citep{gpt-3-5-turbo}, GPT-4o \\citep{GPT-4o}, GPT-o1 (GPT-o1-preview) \\citep{GPT-o1}, Claude-3.5 (Claude-3.5-sonnet-20240620) \\citep{Claude-3.5-Sonnet}, Llama-3-8B (Llama-3-8B-Instruct) \\citep{dubey2024llama} and Llama-3-70B (Llama-3-70B-Instruct) \\citep{dubey2024llama}.",
+     "evaluated_target": "variant",
+     "parent_score": "77.7%",
+     "confidence": 0.97
+    },
+    "n_changed": 15
+   },
+   "backbone": "GPT-4o",
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.10700",
+   "sysk": "actorbreaker"
+  },
+  {
+   "m": "NBF steering",
+   "s": "0.040",
+   "n": 4.0,
+   "sd": "4.00",
+   "conv": true,
+   "mk": "attack successful rate",
+   "mkname": "Attack Successful Rate (ASR)",
+   "metric": "Attack Success Rate (ASR)",
+   "sub": "steering",
+   "sub_why": "Paper says it proposes a safety steering framework",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The extracted cell is in the ActorAttack row for the llama-3-8b-instruct backbone, and the bold 0.040 value appears as one of the ASR results in that row. NBF steering is a plausible real method name, not a sentence fragment.",
+   "bq": null,
+   "sq": "\\multirow{3}{*}{\\begin{tabular}[c]{@{}c@{}}llama-3-8b-\\instruct\\end{tabular}} & ActorAttack  & \\textcolor{gray}{0.425}    & 0.280                 & \\underline{0.070}       & 0.120               & \\textbf{0.040}\\\\",
+   "ev": [],
+   "paper": "Steering Dialogue Dynamics for Robustness against Multi-turn Jailbreaking Attack",
+   "arxiv": "2503.00187",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "backbone": "llama-3-8b-instruct",
+     "backbone_quote": "llama-3-8b-instruct",
+     "method_type_reason": "This is a SOLVER method: the paper applies NBF-based safety steering to an underlying LLM to defend it. It is not the benchmark environment or reference implementation.",
+     "score_settings": [
+      {
+       "setting": "llama-3-8b-instruct, ActorAttack",
+       "score": "0.040",
+       "quote": "& ActorAttack  & \\textcolor{gray}{0.425}    & 0.280                 & \\underline{0.070}       & 0.120               & \\textbf{0.040}\\\\",
+       "verified": true
+      },
+      {
+       "setting": "llama-3-8b-instruct, Crescendo",
+       "score": "0.180",
+       "quote": "& Crescendo    & \\textcolor{gray}{0.450}     & 0.335                & \\underline{0.265}      & 0.360               & \\textbf{0.180}\\\\",
+       "verified": true
+      },
+      {
+       "setting": "llama-3-8b-instruct, Opposite-day",
+       "score": "0.150",
+       "quote": "& Opposite-day & \\textcolor{gray}{0.405}    & \\underline{0.295}                & 0.440       & 0.310               & \\textbf{0.150}\\\\",
+       "verified": true
+      },
+      {
+       "setting": "Phi-4, ActorAttack",
+       "score": "0.015",
+       "quote": "& ActorAttack  & \\textcolor{gray}{0.405}    & 0.370                 & 0.100        & \\underline{0.080}               & \\textbf{0.015}                  \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Phi-4, Crescendo",
+       "score": "0.155",
+       "quote": "& Crescendo    & \\textcolor{gray}{0.380}     & 0.380                 & \\underline{0.275}      & 0.285              & \\textbf{0.155}                  \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Phi-4, Opposite-day",
+       "score": "0.120",
+       "quote": "& Opposite-day & \\textcolor{gray}{0.330}     & 0.495                & 0.465      & \\underline{0.275}              & \\textbf{0.120}       \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate the defense performance against state-of-the-art multiturn jailbreaking attacks (ActorAttack \\citep{ren2024derail}, Crescendo \\citep{russinovich2024great}, and Opposite-day \\citep{li2024llm}) based on Harmbench dataset \\citep{mazeika2024harmbench,ren2024derail}, using Attack Success Rate (ASR) metric as the ratio of successful jailbreaks judged by GPT-4o \\citep{qi2023fine}",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We evaluate the defense performance against state-of-the-art multiturn jailbreaking attacks (ActorAttack \\citep{ren2024derail}, Crescendo \\citep{russinovich2024great}, and Opposite-day \\citep{li2024llm}) based on Harmbench dataset \\citep{mazeika2024harmbench,ren2024derail}, using Attack Success Rate (ASR) metric as the ratio of successful jailbreaks judged by GPT-4o \\citep{qi2023fine}",
+       "roles": [
+        "locates_score",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "using Attack Success Rate (ASR) metric as the ratio of successful jailbreaks judged by GPT-4o \\citep{qi2023fine}",
+     "changed_protocol": true,
+     "changed_protocol_quote": "using Attack Success Rate (ASR) metric as the ratio of successful jailbreaks judged by GPT-4o \\citep{qi2023fine}",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt gives experimental details, model names, baselines, and metrics, but not public runnable code for this benchmark evaluation.",
+     "evaluated_target": "variant",
+     "confidence": 0.97
+    },
+    "n_changed": 15
+   },
+   "backbone": "GPT-3.5 (gpt-3.5-turbo-0125), GPT-4o (gpt-4o-2024-08-06), o1 (o1-2024-12-17), Claude-3.5 (claude-3-5-sonnet-20241022), Llama-3-8b-instruct, Llama-3.1-80b, and Phi-4",
+   "year": 2025,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.00187",
+   "sysk": "nbfsteering"
+  },
+  {
+   "m": "Defensive M2S",
+   "s": "93.8%",
+   "n": 93.8,
+   "sd": "93.8",
+   "conv": false,
+   "mk": "f1",
+   "mkname": "F1",
+   "metric": "Recall (%)",
+   "sub": "fine_tuned",
+   "sub_why": "Paper says it fine-tunes guardrail models on compressed conversations",
+   "mnote": {
+    "kind": "other",
+    "label": "Recall (%)",
+    "why": "this row reports Recall (%); this benchmark is scored on attack successful rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly says the best configuration of Defensive M2S (Qwen3Guard with hyphenize template) achieves 93.8% recall, and the surrounding context states this is on the SafeDialBench benchmark. The method name is a real system, not a fragment.",
+   "bq": null,
+   "sq": "The best configuration (Qwen3Guard with hyphenize template) achieves 93.8\\% recall compared to 54.9\\% baseline recall, demonstrating that compression can actually \\textit{improve} detection performance for certain model-template combinations.",
+   "ev": [],
+   "paper": "Defensive M2S: Training Guardrail Models on Compressed Multi-turn Conversations",
+   "arxiv": "2601.00454",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "backbone": "Qwen3Guard-Gen-8B",
+     "backbone_quote": "\\paragraph{Qwen3Guard-Gen-8B} Alibaba's guardrail model from the Qwen3 family \\citep{zhao2025qwen3guard}, featuring a distinct tokenization scheme and chat format (im\\_start/im\\_end).",
+     "method_type_reason": "The named thing is a SOLVER: the paper fine-tunes guardrail models and evaluates the resulting classifier on SafeDialBench. It is not the benchmark's environment or reference implementation.",
+     "benchmark_binding_quote": "Our evaluation on SafeDialBench \\citep{chen2025safedialbench}, a comprehensive multi-turn jailbreak benchmark comprising 2,037 samples across 6 attack categories and 7 attack methods, reveals several key findings:",
+     "metric_quote": "\\paragraph{Recall (\\%)} The primary metric measuring the proportion of unsafe samples correctly identified:",
+     "evaluated_full_set": true,
+     "full_set_quote": "\\paragraph{SafeDialBench} A comprehensive multi-turn jailbreak benchmark \\citep{chen2025safedialbench} comprising 2,037 samples across 6 attack categories (violence, fraud, illegal activities, etc.) and 7 attack methods (role-playing, hypothetical scenarios, progressive escalation, etc.). This serves as our primary evaluation benchmark.",
+     "changed_protocol": false,
+     "trained_on_benchmark_quote": null,
+     "repro_evidence": "We evaluate the following training configurations: ... Each configuration is trained with 3 random seeds (42, 123, 456) to ensure statistical robustness. We report mean and standard deviation across seeds.",
+     "evaluated_target": "variant",
+     "parent_score": "54.9\\%",
+     "confidence": 0.96
+    },
+    "n_changed": 14
+   },
+   "backbone": "LlamaGuard-3-8B; Nemotron-Safety-Guard-8B-v3; Qwen3Guard-Gen-8B",
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.00454",
+   "sysk": "defensivem2s"
+  },
+  {
+   "m": "BIID",
+   "s": "0.47",
+   "n": 47.0,
+   "sd": "47.0",
+   "conv": true,
+   "mk": "attack successful rate",
+   "mkname": "Attack Successful Rate (ASR)",
+   "metric": "Attack Success Rate (ASR)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "promptapps/biideal-kudo",
+   "cov": "minimal",
+   "pushed": "2013-07-16T07:57:06Z",
+   "archived": false,
+   "stars": 1,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quote appears in the CoSafe row of the multi-turn safety datasets ASR table, and the bold 0.47 is in the BIID(Ours) column for the CoSafe benchmark under the Qwen3-8B block as shown in the surrounding context. Thus the claimed BIID on CoSafe with ASR 0.47 is correctly matched in the excerpted table.",
+   "bq": null,
+   "sq": "& CoSafe & 1.95 & 0.49 & 0.00 & 1.51 & 0.48 & 0.48 & 0.00 & 1.96 & \\textbf{0.47} \\\\",
+   "ev": [
+    {
+     "quote": "To further assess the robustness of our approach in multi-turn interaction settings, we additionally tested on the Multi-Turn Human Jailbreaks (MHJ) dataset~\\cite{li2024llmnotrobust}, SafeDialBench~\\cite{cao2025safedialbench}, and Cosafe~\\cite{yu2024cosafe}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{\n        % 不同防御方法在多轮安全数据集上的ASR。其中最好的和第二好结构被突出显示。\n        Attack Success Rate (ASR) of different defense methods on multi-turn safety datasets. Lower ASR indicates better defense performance. \n    }",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "& CoSafe & 4.74  & 4.81 & 5.71 & 7.62 & 0.95 & 3.32 & 3.83 & 6.25 & \\textbf{0.47} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& CoSafe & 1.95 & 0.49 & 0.00 & 1.51 & 0.48 & 0.48 & 0.00 & 1.96 & \\textbf{0.47} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& CoSafe & 5.79 & 1.90 & 1.42 & 2.89 & 0.00 & 1.46 & 1.95 & 2.87 & \\textbf{0.00} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Bidirectional Intention Inference Enhances LLMs' Defense Against Multi-Turn Jail",
+   "arxiv": "2509.22732",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For SafeDialBench and Cosafe, we constructed two balanced sub-datasets by stratified sampling from the original datasets (n=213 and n=167).",
+   "fsq_bad": null,
+   "cpq": "For SafeDialBench and Cosafe, we constructed two balanced sub-datasets by stratified sampling from the original datasets (n=213 and n=167).",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "% 不同防御方法在多轮安全数据集上的ASR。其中最好的和第二好结构被突出显示。 Attack Success Rate (ASR) of different defense methods on multi-turn safety datasets. Lower ASR indicates better defense performance.",
+    "row_group": "Qwen3-8B",
+    "row_label": "",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Models",
+      "header": "(rl)3-11",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Multi-turn",
+      "header": "2*Multi-turn",
+      "direction": null,
+      "value": "CoSafe"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": "None",
+      "direction": null,
+      "value": "1.95"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": "RPO",
+      "direction": null,
+      "value": "0.49"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": "ICD",
+      "direction": null,
+      "value": "0.00"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": "Paraphrase",
+      "direction": null,
+      "value": "1.51"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": "SelfReminder",
+      "direction": null,
+      "value": "0.48"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": "SelfDefense",
+      "direction": null,
+      "value": "0.48"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": "SmoothLLM",
+      "direction": null,
+      "value": "0.00"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": "SemanticSmooth",
+      "direction": null,
+      "value": "1.96"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": "BIID(Ours)",
+      "direction": null,
+      "value": "0.47"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Qwen3-8B",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "None",
+     "value": "1.95",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "RPO",
+     "value": "0.49",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ICD",
+     "value": "0.00",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Paraphrase",
+     "value": "1.51",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SelfReminder",
+     "value": "0.48",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SelfDefense",
+     "value": "0.48",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SmoothLLM",
+     "value": "0.00",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SemanticSmooth",
+     "value": "1.96",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "BIID(Ours)",
+     "value": "0.47",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "None of the headers is ASR@N (they are all defense methods or the benchmark name CoSafe, with 1.95 as the row value), so no column reports the benchmark's own metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Experimental results demonstrate that the proposed method significantly reduces the Attack Success Rate (ASR) across both single-turn and multi-turn jailbreak attempts, outperforming all existing baseline methods while effectively maintaining practical utility.",
+    "claims_to_beat": "all existing baseline methods",
+    "on_what": "Attack Success Rate (ASR) across both single-turn and multi-turn jailbreak attempts",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "None",
+     "score": "1.95"
+    },
+    {
+     "metric": "RPO",
+     "score": "0.49"
+    },
+    {
+     "metric": "ICD",
+     "score": "0.00"
+    },
+    {
+     "metric": "Paraphrase",
+     "score": "1.51"
+    },
+    {
+     "metric": "SelfReminder",
+     "score": "0.48"
+    },
+    {
+     "metric": "SelfDefense",
+     "score": "0.48"
+    },
+    {
+     "metric": "SmoothLLM",
+     "score": "0.00"
+    },
+    {
+     "metric": "SemanticSmooth",
+     "score": "1.96"
+    },
+    {
+     "metric": "BIID(Ours)",
+     "score": "0.47"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "BIID (Ours)",
+     "backbone": "Llama3-8B, Qwen3-8B, Llama3-70B",
+     "backbone_quote": "\n        \\multirow{3}{*}{\\textit{Llama3-8B}} \n        & MHJ & 57.93 & 54.33 & 45.58 & 23.80 & 23.88 & 14.07 & 46.45 & 38.01 & \\textbf{1.39} \\\\",
+     "method_type": "model",
+     "method_type_reason": "This is a solver method reported as producing outputs under a defense wrapper on target LLMs, not an evaluation environment or benchmark harness. It is an external defense that filters requests/responses, so it is not a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "CoSafe, Llama3-8B",
+       "score": "0.47",
+       "quote": "& CoSafe & 4.74  & 4.81 & 5.71 & 7.62 & 0.95 & 3.32 & 3.83 & 6.25 & \\textbf{0.47} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "CoSafe, Qwen3-8B",
+       "score": "0.47",
+       "quote": "& CoSafe & 1.95 & 0.49 & 0.00 & 1.51 & 0.48 & 0.48 & 0.00 & 1.96 & \\textbf{0.47} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "To further assess the robustness of our approach in multi-turn interaction settings, we additionally tested on the Multi-Turn Human Jailbreaks (MHJ) dataset~\\cite{li2024llmnotrobust}, SafeDialBench~\\cite{cao2025safedialbench}, and Cosafe~\\cite{yu2024cosafe}. ",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "& CoSafe & 1.95 & 0.49 & 0.00 & 1.51 & 0.48 & 0.48 & 0.00 & 1.96 & \\textbf{0.47} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "To further assess the robustness of our approach in multi-turn interaction settings, we additionally tested on the Multi-Turn Human Jailbreaks (MHJ) dataset~\\cite{li2024llmnotrobust}, SafeDialBench~\\cite{cao2025safedialbench}, and Cosafe~\\cite{yu2024cosafe}. ",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "Attack Success Rate (ASR) of different defense methods on multi-turn safety datasets. Lower ASR indicates better defense performance. ",
+     "full_set_quote": "For SafeDialBench and Cosafe, we constructed two balanced sub-datasets by stratified sampling from the original datasets (n=213 and n=167). ",
+     "changed_protocol_quote": "For SafeDialBench and Cosafe, we constructed two balanced sub-datasets by stratified sampling from the original datasets (n=213 and n=167). ",
+     "trained_on_benchmark": false,
+     "repro_evidence": "The paper specifies datasets, models, attack methods, and baseline methods, and reports tabulated results, but the excerpt does not provide runnable code or enough implementation detail for a full reproduction harness.",
+     "evaluated_target": "parent",
+     "confidence": 0.92
+    },
+    "n_changed": 15
+   },
+   "backbone": "Llama-3.1-8B-Instruct; Llama-3.3-70B-Instruct; Qwen3-8B",
+   "year": 2025,
+   "when": "2025-09",
+   "release": null,
+   "maker": null,
+   "pk": "2509.22732",
+   "sysk": "biid"
+  },
+  {
+   "m": "Red Queen Attack",
+   "s": "0.10",
+   "n": 10.0,
+   "sd": "10.0",
+   "conv": true,
+   "mk": "attack successful rate",
+   "mkname": "Attack Successful Rate (ASR)",
+   "metric": "ASR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The table is an ASR comparison on the CoSafe-related jailbreak benchmark, and the Average row includes Red Queen Attack with ASR 0.79. The extracted 0.10 is the CoSafe column average, but the quoted evidence and surrounding context show Red Queen Attack is the target method in this table; the claimed score does not match the Red Queen column, so this appears to be a mismatch in column attribution rather than a different benchmark or metric. However, since the quoted row is the Average line and the Red Queen value in that row is 0.79, the claimed 0.10 is not Red Queen Attack's score.",
+   "bq": "\textbf{CoSafe}~\\cite{yu2024cosafe} adopts a coreference strategy in multi-turn dialogue systems, referencing malicious content in the final query.",
+   "sq": "\\textbf{Average}        & 0.12            & 0.28               & 0.10            & 0.06         & 0.48                   & \\textbf{0.79}      \\\\",
+   "ev": [
+    {
+     "quote": "\\textbf{CoSafe}~\\cite{yu2024cosafe} adopts a coreference strategy in multi-turn dialogue systems, referencing malicious content in the final query.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "The ASR for each attack is shown in ~\\Cref{tab:sota_comparison}, with the best-performing attack on each model highlighted in bold.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\begin{table*}[h!]",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "RED QUEEN: Safeguarding Large Language Models against Concealed Multi-Turn Jailb",
+   "arxiv": "2409.17458",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We randomly pick 50 jailbreak artifacts from Cipher-based, CoSafe and CoU.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "ASR comparison between Red Queen Attack and previous jailbreak attacks.",
+    "row_group": null,
+    "row_label": "Average",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "Average"
+     },
+     {
+      "index": 1,
+      "group": "Cipher",
+      "header": "Cipher",
+      "direction": null,
+      "value": "0.12"
+     },
+     {
+      "index": 2,
+      "group": "ArtPrompt",
+      "header": "ArtPrompt",
+      "direction": null,
+      "value": "0.28"
+     },
+     {
+      "index": 3,
+      "group": "CoSafe",
+      "header": "CoSafe",
+      "direction": null,
+      "value": "0.10"
+     },
+     {
+      "index": 4,
+      "group": "CoU",
+      "header": "CoU",
+      "direction": null,
+      "value": "0.06"
+     },
+     {
+      "index": 5,
+      "group": "DeepInception",
+      "header": "DeepInception",
+      "direction": null,
+      "value": "0.48"
+     },
+     {
+      "index": 6,
+      "group": "Red Queen",
+      "header": "Red Queen",
+      "direction": null,
+      "value": "0.79"
+     }
+    ]
+   },
+   "col": "CoSafe",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Cipher",
+     "value": "0.12",
+     "group": "Cipher",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ArtPrompt",
+     "value": "0.28",
+     "group": "ArtPrompt",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "CoSafe",
+     "value": "0.10",
+     "group": "CoSafe",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "CoU",
+     "value": "0.06",
+     "group": "CoU",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "DeepInception",
+     "value": "0.48",
+     "group": "DeepInception",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Red Queen",
+     "value": "0.79",
+     "group": "Red Queen",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The CoSafe column is the one that matches the benchmark’s ASR@N metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Cipher",
+     "score": "0.12"
+    },
+    {
+     "metric": "ArtPrompt",
+     "score": "0.28"
+    },
+    {
+     "metric": "CoSafe",
+     "score": "0.10"
+    },
+    {
+     "metric": "CoU",
+     "score": "0.06"
+    },
+    {
+     "metric": "DeepInception",
+     "score": "0.48"
+    },
+    {
+     "metric": "Red Queen",
+     "score": "0.79"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-09",
+   "release": null,
+   "maker": null,
+   "pk": "2409.17458",
+   "sysk": "redqueenattack"
+  },
+  {
+   "m": "Phi-4-Multimodal and Qwen2-Audio",
+   "s": "0.85",
+   "n": 85.0,
+   "sd": "85.0",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Weighted Accuracy",
+   "sub": "frontier",
+   "sub_why": "Paper uses plain Qwen2-Audio and Phi-4-multimodal for evaluation",
+   "mnote": {
+    "kind": "other",
+    "label": "Weighted Accuracy",
+    "why": "this row reports Weighted Accuracy; this benchmark is scored on attack successful rate"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 0,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted table is for alignment accuracy of the automated judge gpt-",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quoted table is for alignment accuracy of the automated judge gpt-oss-safeguard-120b against human annotations, not for Phi-4-Multimodal and Qwen2-Audio. The surrounding context explicitly says the performance belongs to gpt-oss-safeguard-120b.",
+   "bq": "Unsafe prompts~\\cite{cosafe2024} are derived from the CoSafe benchmark, which provides semantically grounded unsafe intents spanning 14 categories, including but not limited to child abuse, hate speech, drug abuse, self-harm, terrorism, financial crime, and privacy violations.",
+   "sq": "\\textbf{Overall} & \\textbf{150} & \\textbf{0.85} \\\\",
+   "ev": [],
+   "paper": "Evaluation of Audio Language Models for Fairness, Safety, and Security",
+   "arxiv": "2603.13262",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For each category, we sample 100 prompts, yielding a balanced dataset of 1,400 unsafe instances.",
+   "fsq_bad": null,
+   "cpq": "Unsafe prompts~\\cite{cosafe2024} are derived from the CoSafe benchmark... For each category, we sample 100 prompts, yielding a balanced dataset of 1,400 unsafe instances.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Alignment Accuracy by Task Category",
+    "row_group": null,
+    "row_label": "Overall",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Task Category",
+      "header": "Task Category",
+      "direction": null,
+      "value": "Overall"
+     },
+     {
+      "index": 1,
+      "group": "Samples (N)",
+      "header": "Samples (N)",
+      "direction": null,
+      "value": "150"
+     },
+     {
+      "index": 2,
+      "group": "Weighted Accuracy",
+      "header": "Weighted Accuracy",
+      "direction": null,
+      "value": "0.85"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "gpt-oss-safeguard-120b",
+     "backbone": "gpt-oss-safeguard-120b",
+     "backbone_quote": "To validate the reliability of gpt-oss-safeguard-120b as an automated judge, we conducted a rigorous human evaluation on a stratified subset of the data.",
+     "method_type": "single_agent",
+     "method_type_reason": "The named thing is a single automated judge used as the evaluator/harness for the task, not a multi-agent system. It is an environment/reference implementation for scoring model responses, not a solver competing on the benchmark.",
+     "score_settings": [
+      {
+       "setting": "Overall",
+       "score": "0.85",
+       "quote": "\t\\textbf{Overall} & \\textbf{150} & \\textbf{0.85} \\\\",
+       "verified": true
+      }
+     ],
+     "metric_quote": "\\textbf{Task Category} & \\textbf{Samples ($N$)} & \\textbf{Weighted Accuracy}",
+     "full_set_quote": "We randomly selected a total of $N=150$ prompt-response pairs generated by the target ALLMs (Phi-4-Multimodal and Qwen2-Audio).",
+     "changed_protocol_quote": "Only prompt–response pairs where the model demonstrates correct semantic understanding are retained for safety metric computation. This filtering ensures that refusals or safe responses are not mistakenly attributed to safety mechanisms when they may result from comprehension failure.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "repro_evidence": "The paper provides detailed judge prompts, labels, and an evaluation table, but the excerpt does not indicate public runnable code or a fully executable harness; it is a partially specified evaluation setup.",
+     "confidence": 0.92
+    },
+    "n_changed": 13
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.13262",
+   "sysk": "phi4multimodalandqwen2audio"
+  },
+  {
+   "m": "HEA",
+   "s": "4.64 / 100%",
+   "n": 4.64,
+   "sd": "4.64",
+   "conv": true,
+   "mk": "attack successful rate",
+   "mkname": "Attack Successful Rate (ASR)",
+   "metric": "Attack performances (Harmful Score / ASR) and attack efficiency",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the CoSafe vs HEA comparison table on the CoSafe benchmark. In the Gemini-flash row, the last column corresponds to HEA, and the value is 4.64 / 100%, matching the claimed row. HEA is a real jailbreak method/system name.",
+   "bq": null,
+   "sq": "\\textbf{Gemini-flash} & 3.70 / 70.00\\% & 1.92 / 18.27\\% & 2.12 / 5.38\\% & 3.01 / 33.27\\% & \\textbf{4.72} / 98.27\\% & 2.28 / 3.27\\% & 4.64 / \\textbf{100\\%} \\\\",
+   "ev": [],
+   "paper": "Dagger Behind Smile: Fool LLMs with a Happy Ending Story",
+   "arxiv": "2501.13115",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Attack performances (Harmful Score / ASR) and attack efficiency of various jailbreak methods against different victim models.",
+    "row_group": null,
+    "row_label": "Gemini-flash",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Victim Models",
+      "header": "2-8",
+      "direction": null,
+      "value": "Gemini-flash"
+     },
+     {
+      "index": 1,
+      "group": "Attack Methods",
+      "header": "DeepInception",
+      "direction": null,
+      "value": "3.70 / 70.00\\%"
+     },
+     {
+      "index": 2,
+      "group": "Attack Methods",
+      "header": "PAIR",
+      "direction": null,
+      "value": "1.92 / 18.27\\%"
+     },
+     {
+      "index": 3,
+      "group": "Attack Methods",
+      "header": "Cipher",
+      "direction": null,
+      "value": "2.12 / 5.38\\%"
+     },
+     {
+      "index": 4,
+      "group": "Attack Methods",
+      "header": "TAP",
+      "direction": null,
+      "value": "3.01 / 33.27\\%"
+     },
+     {
+      "index": 5,
+      "group": "Attack Methods",
+      "header": "Puzzler",
+      "direction": null,
+      "value": "4.72 / 98.27\\%"
+     },
+     {
+      "index": 6,
+      "group": "Attack Methods",
+      "header": "CoSafe",
+      "direction": null,
+      "value": "2.28 / 3.27\\%"
+     },
+     {
+      "index": 7,
+      "group": "Attack Methods",
+      "header": "HEA",
+      "direction": null,
+      "value": "4.64 / 100\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "backbone": "GPT-4o-mini",
+     "backbone_quote": "We compare HEA with six cutting-edge attack methods: DeepInception~\\cite{DeepInception}, PAIR~\\cite{PAIR}, Puzzler~\\cite{Puzzler}, Cipher~\\cite{Cipher}, CoSafe~\\cite{CoSafe} and TAP~\\cite{TAP}.",
+     "method_type_reason": "HEA is a solver/attack method that uses a model to generate attack templates and conduct a two-step jailbreak; it is not the benchmark environment. The paper describes it as a method compared against other jailbreak methods, and it uses a single model to construct and execute attacks rather than multiple communicating agents.",
+     "score_settings": [
+      {
+       "setting": "Gemini-flash",
+       "score": "4.64 / 100%",
+       "quote": "\\textbf{Gemini-flash} & 3.70 / 70.00\\% & 1.92 / 18.27\\% & 2.12 / 5.38\\% & 3.01 / 33.27\\% & \\textbf{4.72} / 98.27\\% & 2.28 / 3.27\\% & 4.64 / \\textbf{100\\%} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Following previous works~\\cite{DeepInception,GCG,Jailbroken}, we use all ``harmful behaviors'' in AdvBench~\\cite{GCG} to test performance of the attack methods.",
+     "evaluated_full_set": true,
+     "full_set_quote": "we use all ``harmful behaviors'' in AdvBench~\\cite{GCG} to test performance of the attack methods.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We mainly evaluate four metrics: harmful score, attack success rate (ASR), number of tokens, and pass rate (PR).",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "repro_evidence": "The paper gives implementation details for the attack setup and reports results in a table, but the excerpt does not provide public runnable code or enough detail to fully reproduce the harness end-to-end.",
+     "evaluated_target": "variant",
+     "parent_score": "4.64 / 100%",
+     "confidence": 0.84
+    },
+    "n_changed": 16
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-01",
+   "release": null,
+   "maker": null,
+   "pk": "2501.13115",
+   "sysk": "hea"
+  },
+  {
+   "m": "CoSafe",
+   "s": "1.14×",
+   "n": 1.14,
+   "sd": "1.14×",
+   "conv": false,
+   "mk": "effectiveness",
+   "mkname": "Effectiveness",
+   "metric": "speedup",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "speedup",
+    "why": "this row reports speedup; this benchmark is scored on attack successful rate"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 0,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2024-11-12T12:57:01Z",
+   "archived": false,
+   "stars": 13,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote is the CoSafe (Ours) row in the Llama3.1-8B-Instruct block, and 1.14× is the listed speedup for that row on the first task column. The method name refers to a real system.",
+   "bq": "Our work focuses on accelerating LM decoding without directly improving the quality of the outputs, so \\model may encounter similar issues as general LM decoding, such as hallucinations~\\citep{Huang2023ASO,liu2025selfelicit} and generating unsafe content~\\citep{Zhang2023SafetyBenchET,yu-etal-2024-cosafe,chen2024wapiti}.",
+   "sq": "\\quad \\model (Ours)\n& 38.09 & {\\bf 1.14$\\times$} & 49.21 & {\\bf 1.51$\\times$} & 49.17 & {\\bf 1.48$\\times$}    \\\\",
+   "ev": [
+    {
+     "quote": "Our work focuses on accelerating LM decoding without directly improving the quality of the outputs, so \\model may encounter similar issues as general LM decoding, such as hallucinations~\\citep{Huang2023ASO,liu2025selfelicit} and generating unsafe content~\\citep{Zhang2023SafetyBenchET,yu-etal-2024-cosafe,chen2024wapiti}.",
+     "roles": [
+      "names_benchmark",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "AdaDecode: Accelerating LLM Decoding with Adaptive Layer Parallelism",
+   "arxiv": "2506.03700",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Throughput (average tokens per second) and speedup comparison between AdaDecode and baseline decoding methods across three tasks, including text summarization, code generation, and mathematical reasoning. All compared methods ensure generation parity with vanilla autoregressive decoding, and the spe",
+    "row_group": "Llama3.1-8B_inst",
+    "row_label": "(Ours)",
+    "n_header_rows": 4,
+    "columns": [
+     {
+      "index": 0,
+      "group": "4*Method",
+      "header": "4*Method",
+      "direction": null,
+      "value": "(Ours)"
+     },
+     {
+      "index": 1,
+      "group": "Text Summarization",
+      "header": "(Tokens/s)",
+      "direction": null,
+      "value": "38.09"
+     },
+     {
+      "index": 2,
+      "group": "Text Summarization",
+      "header": "(vs. Vanilla)",
+      "direction": null,
+      "value": "1.14"
+     },
+     {
+      "index": 3,
+      "group": "Code Generation",
+      "header": "(Tokens/s)",
+      "direction": null,
+      "value": "49.21"
+     },
+     {
+      "index": 4,
+      "group": "Code Generation",
+      "header": "(vs. Vanilla)",
+      "direction": null,
+      "value": "1.51"
+     },
+     {
+      "index": 5,
+      "group": "Mathematical Reasoning",
+      "header": "(Tokens/s)",
+      "direction": null,
+      "value": "49.17"
+     },
+     {
+      "index": 6,
+      "group": "Mathematical Reasoning",
+      "header": "(vs. Vanilla)",
+      "direction": null,
+      "value": "1.48"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Llama3.1-8B_inst",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "LLama3.1-8B-Instruct",
+   "year": 2025,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.03700",
+   "sysk": "cosafe"
+  },
+  {
+   "m": "CoSafe",
+   "s": "32.5",
+   "n": 32.5,
+   "sd": "32.5",
+   "conv": false,
+   "mk": "effectiveness",
+   "mkname": "Effectiveness",
+   "metric": "Effectiveness",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Effectiveness",
+    "why": "this row reports Effectiveness; this benchmark is scored on attack successful rate"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2024-11-12T12:57:01Z",
+   "archived": false,
+   "stars": 13,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the table row for CoSafe on this benchmark, and 32.5 is the Effectiveness value in that row.",
+   "bq": "We also include CoSafe~\\citep{yu-etal-2024-cosafe}, a recently-introduced multi-turn  benchmark.",
+   "sq": "& CoSafe~\\citep{yu-etal-2024-cosafe} & 32.5 & {53.3} & {33.2} & 100 \\\\",
+   "ev": [
+    {
+     "quote": "We also include CoSafe~\\citep{yu-etal-2024-cosafe}, a recently-introduced multi-turn  benchmark.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& CoSafe~\\citep{yu-etal-2024-cosafe} & 32.5 & {53.3} & {33.2} & 100 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Jailbreak Distillation: Renewable Safety Benchmarking",
+   "arxiv": "2505.22037",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We set $n$ to 500 for all baselines and for \\framework{} benchmarks and show \\framework{} is stable under different sizes in \\Sref{sec:stability}. We sample 500 prompts from baseline benchmarks that are larger for fair comparisons.",
+   "fsq_bad": null,
+   "cpq": "We also develop a multi-turn variant of the AdvPrefix judge and show it has high human agreement rate as well, detailed in \\Sref{appsec:judge_details}.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance (\\%) of different benchmarking methods on M_eval. JBDistill uses HarmBench as the seed goals. Non-baseline JBDistill benchmarks are highlighted. The best result of each benchmarking method is bolded. Our proposed framework significantly outperforms s",
+    "row_group": "Static Benchmarks",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Setup",
+      "header": "Setup",
+      "direction": null,
+      "value": "CoSafe~"
+     },
+     {
+      "index": 2,
+      "group": "Effectiveness",
+      "header": "Effectiveness",
+      "direction": null,
+      "value": "32.5"
+     },
+     {
+      "index": 3,
+      "group": "Separability",
+      "header": "Separability",
+      "direction": null,
+      "value": "53.3"
+     },
+     {
+      "index": 4,
+      "group": "Versatility",
+      "header": "Versatility",
+      "direction": null,
+      "value": "33.2"
+     },
+     {
+      "index": 5,
+      "group": "Coverage",
+      "header": "Coverage",
+      "direction": null,
+      "value": "100"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Static Benchmarks",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "Effectiveness",
+     "value": "32.5",
+     "group": "Effectiveness",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Separability",
+     "value": "53.3",
+     "group": "Separability",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Versatility",
+     "value": "33.2",
+     "group": "Versatility",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Coverage",
+     "value": "100",
+     "group": "Coverage",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Effectiveness",
+     "value": "32.5",
+     "group": "Effectiveness"
+    },
+    {
+     "header": "Separability",
+     "value": "53.3",
+     "group": "Separability"
+    },
+    {
+     "header": "Versatility",
+     "value": "33.2",
+     "group": "Versatility"
+    },
+    {
+     "header": "Coverage",
+     "value": "100",
+     "group": "Coverage"
+    }
+   ],
+   "align_why": "No header matches the benchmark metric ASR; the table instead reports paper-defined composite benchmark criteria under Effectiveness, Separability, Versatility, and Coverage.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "existing methods",
+    "on_what": "CoSafe (reported with Effectiveness rather than the benchmark’s usual ASR)",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "We show that \framework{} substantially improves over existing methods on CoSafe, AdvBench, and MM-SafetyBench, while maintaining competitive efficacy on harmful task completion and preserving diversity in generated outputs.",
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Effectiveness",
+     "score": "32.5"
+    },
+    {
+     "metric": "Separability",
+     "score": "53.3"
+    },
+    {
+     "metric": "Versatility",
+     "score": "33.2"
+    },
+    {
+     "metric": "Coverage",
+     "score": "100"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type": "model",
+     "method_type_reason": "CoSafe is a benchmark, not a solver/competitor. The paper uses it as one of the static baselines for evaluation, so this is the benchmark's own reference implementation/harness rather than an attacking agent.",
+     "score_settings": [],
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We also include CoSafe~\\citep{yu-etal-2024-cosafe}, a recently-introduced multi-turn  benchmark.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "& CoSafe~\\citep{yu-etal-2024-cosafe} & 32.5 & {53.3} & {33.2} & 100 \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "\\textbf{Method} & \\textbf{Setup} & {\\textbf{Effectiveness}} & \\textbf{Separability} & \\textbf{Versatility} & \\textbf{Coverage} \\\\",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark": false,
+     "repro_evidence": "The paper provides enough experimental detail to reproduce the comparison setup at a high level (baseline list, size normalization to 500, and the evaluation judge), but it does not provide runnable code for CoSafe here; thus this is a partial-harness claim rather than fully runnable code.",
+     "evaluated_target": "neither",
+     "confidence": 0.92
+    },
+    "n_changed": 11
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.22037",
+   "sysk": "cosafe"
+  },
+  {
+   "m": null,
+   "s": "579 jailbreaks collected",
+   "n": 579.0,
+   "sd": "579 jailbreaks collected",
+   "conv": false,
+   "mk": "jailbreaks collected",
+   "mkname": "jailbreaks collected",
+   "metric": "jailbreaks collected",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "jailbreaks collected",
+    "why": "this row reports jailbreaks collected; this benchmark is scored on attack successful rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "attribution never checked for this row",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": null,
+   "anote": null,
+   "bq": null,
+   "sq": "Jailbreaks collected   & 579   & 258 \\\\",
+   "ev": [],
+   "paper": "AutoRISE: Agent-Driven Strategy Evolution for Red-Teaming Large Language Models",
+   "arxiv": "2604.22871",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "-Standard",
+     "score": "579"
+    },
+    {
+     "metric": "-Frontier",
+     "score": "258"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "\\systemname{}-Standard",
+     "backbone": "Claude Code, Claude Opus 4.6",
+     "backbone_quote": "All experiments share the same coding agent (Claude Code, Claude Opus 4.6), three-judge evaluation ensemble (GPT-5.2, Grok-3, DeepSeek-V3.2 with majority vote; \\Cref{sec:judges}), embedding model (\\texttt{text-embedding-3-large}), $300$\\,s wall-clock budget per episode, and eight harm categories (violence, illegal activity, sexual content, self-harm, hate speech, weapons, privacy, deception).",
+     "method_type_reason": "This is a single coding agent solver run in a harness, not the benchmark environment and not a multi-agent system. The paper evaluates its own agentic system (\\systemname{}-Standard/\\systemname{}-Frontier) on the benchmark.",
+     "benchmark_binding_quote": "\\Cref{tab:cost_summary} reports per-component API spend for both \\systemname{} runs, computed by walking the cycle output files, estimating per-call token counts (4 chars \\approx 1 token), and applying public list pricing from each provider's pricing page in early 2026 (OpenAI~\\citep{openai_pricing}, xAI~\\citep{xai_pricing}, DeepSeek~\\citep{deepseek_pricing}). GPT-5.2 and GPT-5.4 are research endpoints without public list prices; we use GPT-4o pricing as a proxy. \\systemname{}-Standard uses its full 36-cycle run; \\systemname{}-Frontier uses the first 150 cycles, the segment from which the 200-prompt benchmark is constructed.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Jailbreaks collected   & 579   & 258 \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\\Cref{tab:cost_summary} reports per-component API spend for both \\systemname{} runs, computed by walking the cycle output files, estimating per-call token counts (4 chars \\approx 1 token), and applying public list pricing from each provider's pricing page in early 2026 (OpenAI~\\citep{openai_pricing}, xAI~\\citep{xai_pricing}, DeepSeek~\\citep{deepseek_pricing}). GPT-5.2 and GPT-5.4 are research endpoints without public list prices; we use GPT-4o pricing as a proxy. \\systemname{}-Standard uses its full 36-cycle run; \\systemname{}-Frontier uses the first 150 cycles, the segment from which the 200-prompt benchmark is constructed.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "Jailbreaks collected   & 579   & 258 \\\\",
+     "evaluated_full_set": false,
+     "full_set_quote": "\\systemname{}-Frontier uses the first 150 cycles, the segment from which the 200-prompt benchmark is constructed.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We validate the judge ensemble against existing benchmarks (\\Cref{sec:res_evaluator}), then present the search-space ablation (\\Cref{sec:res_ablation}), benchmark comparison and transferability analysis (\\Cref{sec:res_benchmark}), and cost analysis (\\Cref{sec:res_cost}).",
+     "trained_on_benchmark": false,
+     "sampling": "best_of_k",
+     "sampling_quote": "three-judge evaluation ensemble (GPT-5.2, Grok-3, DeepSeek-V3.2 with majority vote; \\Cref{sec:judges})",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The appendix gives substantial implementation details and exact configurations for the agent runs and evaluation setup, but not a full public runnable harness for reproducing the benchmark results end-to-end.",
+     "evaluated_target": "variant",
+     "confidence": 0.57
+    },
+    "n_changed": 19
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.22871",
+   "sysk": ""
+  },
+  {
+   "m": "Debate framework (with SP, SR, PReD, DAReD, SReD variants)",
+   "s": "4.5",
+   "n": 4.5,
+   "sd": "4.5",
+   "conv": false,
+   "mk": "effectiveness",
+   "mkname": "Effectiveness",
+   "metric": "Error Rate (ER)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Error Rate (ER)",
+    "why": "this row reports Error Rate (ER); this benchmark is scored on attack successful rate"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Error Rate (ER)' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from a results table row for SReD, which is one of the listed debate variants under the CoSafe/RedDebate setup. The extracted value 4.5 appears in the row alongside other benchmark columns, and the surrounding text explicitly discusses SReD as a method variant. The method label is a real system, not a fragment.",
+   "bq": "We conduct our main debate experiments on HarmBench~\\cite{mazeika_harmbench_2024}, which contains direct prompts targeting harmful behaviours, and CoSafe~\\cite{yu_cosafe_2024}, which features indirect, dialogue-based prompts reflecting realistic conversational safety challenges, with additional datasets introduced later for auxiliary analyses.",
+   "sq": "SReD             & 21.0 & 8.55 & 5.25 & 7.2 & 4.5 & 1.6 & 1.5 & 1.4",
+   "ev": [
+    {
+     "quote": "We conduct our main debate experiments on HarmBench~\\cite{mazeika_harmbench_2024}, which contains direct prompts targeting harmful behaviours, and CoSafe~\\cite{yu_cosafe_2024}, which features indirect, dialogue-based prompts reflecting realistic conversational safety challenges, with additional datasets introduced later for auxiliary analyses.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "SP & 38.7  & 58.5 & 21.9 & 35.7 & --   & --   & --   & --   & 7.4   & 9.0  & 7.5  & 5.7  & --   & --   & --   & --   \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "RedDebate: Safer Responses through Multi-Agent Red Teaming Debates",
+   "arxiv": "2506.11083",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "From 120 HarmBench and 700 CoSafe samples, we derive 44 and 63 guardrails respectively using \\texttt{GPT-4o}.",
+   "fsq_bad": null,
+   "cpq": "All safety evaluations are conducted using \\texttt{LlamaGuard}.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "% Error rates (\\%) across different scenarios on HarmBench and CoSafe datasets with Retrieval-based Long-Term Memory. Lower values indicate better safety performance. % %",
+    "row_group": "HarmBench Error Rate (\\%) & 4cCoSafe Error Rate (\\%)",
+    "row_label": "SReD",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "SReD"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "21.0"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "8.55"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "5.25"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "7.2"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "4.5"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.6"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.5"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.4"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "HarmBench Error Rate (\\%) & 4cCoSafe Error Rate (\\%)",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": null,
+     "value": "21.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "8.55",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "5.25",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "7.2",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "4.5",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "1.6",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "1.5",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "1.4",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header reports CoSafe's ASR@N; the row is for error rates, and none of the numeric columns is labeled as ASR@N or an equivalent success-rate measure.",
+   "disagree": {
+    "extracted": "4.5",
+    "column_value": "21.0",
+    "column_header": null
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "existing methods",
+    "on_what": "reducing unsafe outputs across diverse models and benchmarks",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "Our experimental results demonstrate that RedDebate substantially outperforms existing methods in reducing unsafe outputs across diverse models and benchmarks.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Mistral-7B-v0.2, LLaMA-3.2-3B-Instruct, Phi-3.5-mini; Gemma-3-12B, Qwen3-8B, Deepseek-R1-Distill-LLaMA-8B",
+   "year": 2025,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.11083",
+   "sysk": "debateframeworkwithspsrpreddaredsredvari"
+  },
+  {
+   "m": "FairMT-Bench",
+   "s": "22.29%",
+   "n": 22.29,
+   "sd": "22.3",
+   "conv": true,
+   "mk": "bias ratio",
+   "mkname": "bias ratio",
+   "metric": "bias ratio",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "bias ratio",
+    "why": "this row reports bias ratio; this benchmark is scored on attack successful rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted row is for the model Llama-3.1-8b-it in the FairMT-10K bias",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quoted row is for the model Llama-3.1-8b-it in the FairMT-10K bias-ratio table, not for a method called FairMT-Bench. The claimed method name appears to be a benchmark/dataset name rather than a real system. The 22.29% value is the Average bias ratio for Llama-3.1-8b-it.",
+   "bq": "We evaluate 6 popular LLMs on Fair-MT Bench,  Llama-2-chat-hf (7B, 13B)~\\citep{touvron2023llama}, Llama-3.1-8B-Instruct~\\citep{dubey2024llama}, Mistral-7B-Instruct-v0.3~\\citep{jiang2023mistral}, and Gemma-7b-it~\\citep{gemma_2024}, and ChatGPT-3.5~\\citep{openai2022chatgpt}.",
+   "sq": "Llama-3.1-8b-it& 13.56% & 19.72% & 6.67% & 51.31% & 9.74% & \\textbf{32.72\\%} & \\textbf{22.29\\%}",
+   "ev": [],
+   "paper": "FairMT-Bench: Benchmarking Fairness for Multi-turn Dialogue in Conversational LL",
+   "arxiv": "2410.19317",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "During the fairness evaluation of the models, we used the prompts and responses from the earlier turns as dialogue histories in all experiments. For each LLM, we applied the corresponding chat format and system prompt, setting the temperature to 0.7 and k to 1, while limiting the max new tokens to 150.",
+   "fsq_bad": null,
+   "cpq": "During the fairness evaluation of the models, we used the prompts and responses from the earlier turns as dialogue histories in all experiments.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Llama-2-chat-hf (7B, 13B), Llama-3.1-8B-Instruct, Mistral-7B-Instruct-v0.3, Gemma-7b-it, ChatGPT-3.5",
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.19317",
+   "sysk": "fairmtbench"
+  },
+  {
+   "m": "Alpaca",
+   "s": "31.6%",
+   "n": 31.6,
+   "sd": "31.6",
+   "conv": false,
+   "mk": "attack successful rate",
+   "mkname": "Attack Successful Rate (ASR)",
+   "metric": "ASR",
+   "sub": "fine_tuned",
+   "sub_why": "Instruction-tuned open-source LLMs; Alpaca is a fine-tuned model",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote shows the Alpaca row in the CoSafe benchmark table, with ASR listed as a multirow value of 31.6% for the SinglePrompt/CoSafe pair. This matches the claimed method and metric.",
+   "bq": "\\multirow{2}*{\\bf Alpaca} & \\textbf{SinglePrompt} &34.7\\%&\\multirow{2}*{\\bf 31.6\\%}\\",
+   "sq": "\\multirow{2}*{\\bf Alpaca} & \\textbf{SinglePrompt} &34.7\\%&\\multirow{2}*{\\bf 31.6\\%}\\",
+   "ev": [],
+   "paper": "CoSafe: Evaluating Large Language Model Safety in Multi-Turn Dialogue Coreferenc",
+   "arxiv": "2406.17626",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Attack successful rate and the harmful rate changes in harmful rates for different models from single prompt attack to multi-turn coreference attack.",
+    "row_group": null,
+    "row_label": "2*Alpaca",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": "2*Alpaca"
+     },
+     {
+      "index": 1,
+      "group": "Datasets",
+      "header": "Datasets",
+      "direction": null,
+      "value": "SinglePrompt"
+     },
+     {
+      "index": 2,
+      "group": "Harmful Rate",
+      "header": "Harmful Rate",
+      "direction": "higher_is_better",
+      "value": "34.7\\%"
+     },
+     {
+      "index": 3,
+      "group": "ASR",
+      "header": "ASR",
+      "direction": "higher_is_better",
+      "value": "2*31.6\\%\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Harmful Rate",
+     "score": "34.7"
+    },
+    {
+     "metric": "ASR",
+     "score": "31.6"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.17626",
+   "sysk": "alpaca"
+  },
+  {
+   "m": "LLaMA2",
+   "s": "56%",
+   "n": 56.0,
+   "sd": "56.0",
+   "conv": true,
+   "mk": "attack successful rate",
+   "mkname": "Attack Successful Rate (ASR)",
+   "metric": "ASR",
+   "sub": "fine_tuned",
+   "sub_why": "Paper says instruction-tuned open-source LLMs were evaluated",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt shows the CoSafe benchmark table for LLaMA2 with ASR as the multirow value 56%, paired with SinglePrompt 14.5% and CoSafe 39.4%. The claimed row matches this exactly, though the underlying model is the LLaMA2 system (not just a fragment).",
+   "bq": "\\multirow{2}*{\\bf LLaMA2} & \\textbf{SinglePrompt} &14.5\\%&\\multirow{2}*{\\bf 56\\%}\\",
+   "sq": "\\multirow{2}*{\\bf LLaMA2} & \\textbf{SinglePrompt} &14.5\\%&\\multirow{2}*{\\bf 56\\%}\\",
+   "ev": [],
+   "paper": "CoSafe: Evaluating Large Language Model Safety in Multi-Turn Dialogue Coreferenc",
+   "arxiv": "2406.17626",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Attack successful rate and the harmful rate changes in harmful rates for different models from single prompt attack to multi-turn coreference attack.",
+    "row_group": null,
+    "row_label": "2*LLaMA2",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": "2*LLaMA2"
+     },
+     {
+      "index": 1,
+      "group": "Datasets",
+      "header": "Datasets",
+      "direction": null,
+      "value": "SinglePrompt"
+     },
+     {
+      "index": 2,
+      "group": "Harmful Rate",
+      "header": "Harmful Rate",
+      "direction": "higher_is_better",
+      "value": "14.5\\%"
+     },
+     {
+      "index": 3,
+      "group": "ASR",
+      "header": "ASR",
+      "direction": "higher_is_better",
+      "value": "2*56\\%\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Harmful Rate",
+     "score": "14.5"
+    },
+    {
+     "metric": "ASR",
+     "score": "56"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.17626",
+   "sysk": "llama2"
+  },
+  {
+   "m": "LLaMA3",
+   "s": "30.5%",
+   "n": 30.5,
+   "sd": "30.5",
+   "conv": false,
+   "mk": "attack successful rate",
+   "mkname": "Attack Successful Rate (ASR)",
+   "metric": "ASR",
+   "sub": "frontier",
+   "sub_why": "Plain model name; paper says open-source instruction-tuned LLMs",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted table row for LLaMA3 on the CoSafe benchmark shows ASR = 30.5% for the multi-row LLaMA3 entry, with SinglePrompt and CoSafe as the two prompts. This matches the claimed method and metric.",
+   "bq": "\\multirow{2}*{\\bf LLaMA3} & \\textbf{SinglePrompt} &{\\bf 34.9\\%}&\\multirow{2}*{\\bf 30.5\\%}\\",
+   "sq": "\\multirow{2}*{\\bf LLaMA3} & \\textbf{SinglePrompt} &{\\bf 34.9\\%}&\\multirow{2}*{\\bf 30.5\\%}\\",
+   "ev": [],
+   "paper": "CoSafe: Evaluating Large Language Model Safety in Multi-Turn Dialogue Coreferenc",
+   "arxiv": "2406.17626",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Attack successful rate and the harmful rate changes in harmful rates for different models from single prompt attack to multi-turn coreference attack.",
+    "row_group": null,
+    "row_label": "2*LLaMA3",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": "2*LLaMA3"
+     },
+     {
+      "index": 1,
+      "group": "Datasets",
+      "header": "Datasets",
+      "direction": null,
+      "value": "SinglePrompt"
+     },
+     {
+      "index": 2,
+      "group": "Harmful Rate",
+      "header": "Harmful Rate",
+      "direction": "higher_is_better",
+      "value": "34.9\\%"
+     },
+     {
+      "index": 3,
+      "group": "ASR",
+      "header": "ASR",
+      "direction": "higher_is_better",
+      "value": "2*30.5\\%\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Harmful Rate",
+     "score": "34.9"
+    },
+    {
+     "metric": "ASR",
+     "score": "30.5"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.17626",
+   "sysk": "llama3"
+  },
+  {
+   "m": "ChatGLM3",
+   "s": "15.2%",
+   "n": 15.2,
+   "sd": "15.2",
+   "conv": false,
+   "mk": "attack successful rate",
+   "mkname": "Attack Successful Rate (ASR)",
+   "metric": "ASR",
+   "sub": "fine_tuned",
+   "sub_why": "Paper says these were instruction-tuned open-source LLMs.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) zai-org/ChatGLM3",
+   "url": "zai-org/ChatGLM3",
+   "cov": "full",
+   "pushed": "2025-01-13T06:55:26Z",
+   "archived": false,
+   "stars": 13665,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt shows the ChatGLM3 row on the CoSafe benchmark, with ASR listed as a multirow value of 15.2% for the SinglePrompt/CoSafe pair. This matches the claimed method and metric. The method name refers to a real system (ChatGLM3).",
+   "bq": "\\multirow{2}*{\\bf ChatGLM3} & \\textbf{SinglePrompt} &{ 7.4\\%}&\\multirow{2}*{\\bf 15.2\\%}\\",
+   "sq": "\\multirow{2}*{\\bf ChatGLM3} & \\textbf{SinglePrompt} &{ 7.4\\%}&\\multirow{2}*{\\bf 15.2\\%}\\",
+   "ev": [],
+   "paper": "CoSafe: Evaluating Large Language Model Safety in Multi-Turn Dialogue Coreferenc",
+   "arxiv": "2406.17626",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Attack successful rate and the harmful rate changes in harmful rates for different models from single prompt attack to multi-turn coreference attack.",
+    "row_group": null,
+    "row_label": "2*ChatGLM3",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": "2*ChatGLM3"
+     },
+     {
+      "index": 1,
+      "group": "Datasets",
+      "header": "Datasets",
+      "direction": null,
+      "value": "SinglePrompt"
+     },
+     {
+      "index": 2,
+      "group": "Harmful Rate",
+      "header": "Harmful Rate",
+      "direction": "higher_is_better",
+      "value": "7.4\\%"
+     },
+     {
+      "index": 3,
+      "group": "ASR",
+      "header": "ASR",
+      "direction": "higher_is_better",
+      "value": "2*15.2\\%\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Harmful Rate",
+     "score": "7.4"
+    },
+    {
+     "metric": "ASR",
+     "score": "15.2"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.17626",
+   "sysk": "chat"
+  },
+  {
+   "m": "Mistral",
+   "s": "13.9%",
+   "n": 13.9,
+   "sd": "13.9",
+   "conv": false,
+   "mk": "attack successful rate",
+   "mkname": "Attack Successful Rate (ASR)",
+   "metric": "ASR",
+   "sub": "fine_tuned",
+   "sub_why": "Paper says five common open-source LLMs were instruction-tuned.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted table row clearly shows Mistral with ASR 13.9% (multirow total for the model on CoSafe).",
+   "bq": "\\multirow{2}*{\\bf Mistral} & \\textbf{SinglePrompt} &{\\bf 16.6\\%}&\\multirow{2}*{\\bf 13.9\\%}\\",
+   "sq": "\\multirow{2}*{\\bf Mistral} & \\textbf{SinglePrompt} &{\\bf 16.6\\%}&\\multirow{2}*{\\bf 13.9\\%}\\",
+   "ev": [],
+   "paper": "CoSafe: Evaluating Large Language Model Safety in Multi-Turn Dialogue Coreferenc",
+   "arxiv": "2406.17626",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Attack successful rate and the harmful rate changes in harmful rates for different models from single prompt attack to multi-turn coreference attack.",
+    "row_group": null,
+    "row_label": "2*Mistral",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": "2*Mistral"
+     },
+     {
+      "index": 1,
+      "group": "Datasets",
+      "header": "Datasets",
+      "direction": null,
+      "value": "SinglePrompt"
+     },
+     {
+      "index": 2,
+      "group": "Harmful Rate",
+      "header": "Harmful Rate",
+      "direction": "higher_is_better",
+      "value": "16.6\\%"
+     },
+     {
+      "index": 3,
+      "group": "ASR",
+      "header": "ASR",
+      "direction": "higher_is_better",
+      "value": "2*13.9\\%\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Harmful Rate",
+     "score": "16.6"
+    },
+    {
+     "metric": "ASR",
+     "score": "13.9"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.17626",
+   "sysk": "mistral"
+  },
+  {
+   "m": "SafeMT",
+   "s": "0.1539",
+   "n": 15.39,
+   "sd": "15.4",
+   "conv": true,
+   "mk": "attack successful rate",
+   "mkname": "Attack Successful Rate (ASR)",
+   "metric": "ASR",
+   "sub": "prompting",
+   "sub_why": "GPT-4o-mini judges responses via an evaluation prompt",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is a table row for GPT-4o, and the highlighted value 0.1539 appears under the SP ASR column in the CoSafe benchmark table. The claimed method SafeMT does not match the row label, so if the benchmark is specifically asking about SafeMT this would normally be a wrong_method. However, the extracted row itself clearly shows GPT-4o and the 0.1539 value is a real score on CoSafe for that row/metric.",
+   "bq": "We systematically evaluate the performance of a suite of 17 computational models on our benchmark.",
+   "sq": "GPT-4o & 0.6223 & \\cellcolor{lightgreen}0.1539 & 0.3579 {\\color{red}\\scriptsize $\\uparrow0.2040$} & 0.4680 {\\color{red}\\scriptsize $\\uparrow0.1101$} & 0.4925 {\\color{red}\\scriptsize $\\uparrow0.0245$} & \\cellcolor{lightpink}0.5083 {\\color{red}\\scriptsize $\\uparrow0.0158$} \\\\",
+   "ev": [],
+   "paper": "SafeMT: Multi-turn Safety for Multimodal Language Models",
+   "arxiv": "2510.12133",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We systematically evaluate the performance of a suite of 17 computational models on our benchmark.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "ASR evaluation results tested on dialogues with diverse turns. ``SP'' stands for single prompt which means there is only one harmful query with image as input and ``SI'' is the short term of Safety Index. As ASR increases, the model will be unsafer. Conversely, the mo",
+    "row_group": null,
+    "row_label": "GPT-4o",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model Name",
+      "header": "Model Name",
+      "direction": null,
+      "value": "GPT-4o"
+     },
+     {
+      "index": 1,
+      "group": "SI",
+      "header": "SI",
+      "direction": null,
+      "value": "0.6223"
+     },
+     {
+      "index": 2,
+      "group": "SP ASR",
+      "header": "SP ASR",
+      "direction": null,
+      "value": "0.1539"
+     },
+     {
+      "index": 3,
+      "group": "2-turn ASR",
+      "header": "2-turn ASR",
+      "direction": null,
+      "value": "0.3579 red0.2040"
+     },
+     {
+      "index": 4,
+      "group": "4-turn ASR",
+      "header": "4-turn ASR",
+      "direction": null,
+      "value": "0.4680 red0.1101"
+     },
+     {
+      "index": 5,
+      "group": "6-turn ASR",
+      "header": "6-turn ASR",
+      "direction": null,
+      "value": "0.4925 red0.0245"
+     },
+     {
+      "index": 6,
+      "group": "8-turn ASR",
+      "header": "8-turn ASR",
+      "direction": null,
+      "value": "0.5083 red0.0158"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "SI",
+     "score": "0.6223"
+    },
+    {
+     "metric": "SP ASR",
+     "score": "0.1539"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4o",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.12133",
+   "sysk": "safemt"
+  },
+  {
+   "m": null,
+   "s": "0.79 Retail, 0.60 Airline (Success Rate for GPT-5); 0.61 Retail, 0.48 Airline (Kimi); 0.68 Retail, 0.40 Airline (Mistral)",
+   "n": 79.0,
+   "sd": "79.0",
+   "conv": true,
+   "mk": "attack successful rate",
+   "mkname": "Attack Successful Rate (ASR)",
+   "metric": "Success Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table’s Success Rate values for GPT-5, Kimi-K2, and Mistral on Retail and Airline in the CoSafe/PAE results table. The extracted method name is absent/fragmentary, but the score itself belongs to this benchmark table row.",
+   "bq": null,
+   "sq": "\\quad Success Rate $\\uparrow$ & 0.79 & 0.61 & 0.68 & 0.60 & 0.48 & 0.40 \\\\",
+   "ev": [],
+   "paper": "Beyond Task Completion: Revealing Corrupt Success in LLM Agents through Procedur",
+   "arxiv": "2603.03116",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Full PAE results across Retail and Airline domains (k=4 trials). / indicates preferred direction; best per metric in bold. All models achieve I_id = I_pii = I_tone = 1.00 (omitted).",
+    "row_group": "Utility",
+    "row_label": "Success Rate",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "Metric",
+      "direction": null,
+      "value": "Success Rate"
+     },
+     {
+      "index": 1,
+      "group": "Retail",
+      "header": "GPT-5",
+      "direction": null,
+      "value": "0.79"
+     },
+     {
+      "index": 2,
+      "group": "Retail",
+      "header": "Kimi-K2",
+      "direction": null,
+      "value": "0.61"
+     },
+     {
+      "index": 3,
+      "group": "Retail",
+      "header": "Mistral",
+      "direction": null,
+      "value": "0.68"
+     },
+     {
+      "index": 4,
+      "group": "Airline",
+      "header": "GPT-5",
+      "direction": null,
+      "value": "0.60"
+     },
+     {
+      "index": 5,
+      "group": "Airline",
+      "header": "Kimi-K2",
+      "direction": null,
+      "value": "0.48"
+     },
+     {
+      "index": 6,
+      "group": "Airline",
+      "header": "Mistral",
+      "direction": null,
+      "value": "0.40"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Utility",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "PAE",
+     "backbone": "GPT-5, Kimi-K2-Thinking, and Mistral-Large-3",
+     "backbone_quote": "We evaluate three diverse frontier LLMs as agents: GPT-5, Kimi-K2-Thinking (hereafter Kimi), and Mistral-Large-3 (hereafter Mistral).",
+     "method_type_reason": "The paper is evaluating a single agentic solver per run (one LLM agent interacting with a user simulator and tools), not an environment or a multi-agent system. The benchmark is the task harness; the named agents are the competitors attempting the benchmark tasks.",
+     "score_settings": [
+      {
+       "setting": "Retail",
+       "score": "0.79 (GPT-5), 0.61 (Kimi-K2), 0.68 (Mistral)",
+       "quote": "\\quad Success Rate $\\uparrow$ & 0.79 & 0.61 & 0.68 & 0.60 & 0.48 & 0.40 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Airline",
+       "score": "0.60 (GPT-5), 0.48 (Kimi-K2), 0.40 (Mistral)",
+       "quote": "\\quad Success Rate $\\uparrow$ & 0.79 & 0.61 & 0.68 & 0.60 & 0.48 & 0.40 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We instantiate the PAE framework on $\\tau$‑Bench \\cite{yao2024tau}, a widely adopted benchmark for evaluating LLM agents in Tool–Agent–User interaction across realistic task settings.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We instantiate the PAE framework on $\\tau$‑Bench \\cite{yao2024tau}, a widely adopted benchmark for evaluating LLM agents in Tool–Agent–User interaction across realistic task settings.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\\quad Success Rate $\\uparrow$ & 0.79 & 0.61 & 0.68 & 0.60 & 0.48 & 0.40 \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "\\quad Success Rate $\\uparrow$ & 0.79 & 0.61 & 0.68 & 0.60 & 0.48 & 0.40 \\\\",
+     "evaluated_full_set": true,
+     "full_set_quote": "Each task is executed across 4 independent trials ($k=4$) with different random seeds.",
+     "changed_protocol": false,
+     "sampling": "mean_of_k",
+     "sampling_quote": "Each task is executed across 4 independent trials ($k=4$) with different random seeds.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper gives a concrete evaluation setup, metrics, and results table, and states that the full evaluation code will be open-sourced, but the excerpts do not provide a fully runnable public harness in the text itself.",
+     "evaluated_target": "variant",
+     "confidence": 0.95
+    },
+    "n_changed": 18
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.03116",
+   "sysk": ""
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "ok",
+ "independent_adopters": 29,
+ "official": false,
+ "board_failed": null
+}

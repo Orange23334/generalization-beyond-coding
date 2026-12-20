@@ -1,0 +1,4000 @@
+{
+ "name": "LV-Eval (A Balanced Long-Context Benchmark with 5 Length Levels Up to 256K)",
+ "short": "LV-Eval (A Balanced Long-Context Benchmark…)",
+ "tier": "M",
+ "tier_reason": "the strongest published result here is a plain model, not an agent — UltraLong-8B (Llama-3.1-8B continued-pretrained to 1M/2M context with YaRN scaling) — a plain model, no agent scaffold at 30.03 average F1 within 128K, 28.90 within 256K. There is no scaffolding advantage to measure: beating it says nothing about multi-agent systems, and losing to it says nothing about what scaffolding buys",
+ "run_value": {
+  "tier": "M",
+  "reason": "the strongest published result here is a plain model, not an agent — UltraLong-8B (Llama-3.1-8B continued-pretrained to 1M/2M context with YaRN scaling) — a plain model, no agent scaffold at 30.03 average F1 within 128K, 28.90 within 256K. There is no scaffolding advantage to measure: beating it says nothing about multi-agent systems, and losing to it says nothing about what scaffolding buys",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "Panini",
+   "score": "14.8",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "GraphReader",
+   "score": "33.0",
+   "metric": "keyword recall based f",
+   "kind": null
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 1,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": false,
+   "holder": "UltraLong-8B (Llama-3.1-8B continued-pretrained to 1M/2M context with YaRN scaling) — a plain model, no agent scaffold",
+   "score": "30.03 average F1 within 128K, 28.90 within 256K",
+   "source": "arXiv 2504.06214 §evaluation (fulltext lines 341, 371, 504 table)",
+   "correction": "UltraLong-8B (Llama-3.1-8B continued-pretrained with YaRN scaling) — 30.03 average F1 within 128K, 28.90 within 256K, under LV-Eval's official 11-dataset x 5-length averaged-F1 protocol. A plain model, no scaffold; the benchmark's own record already notes no scaffolded system clearly exceeds the raw-model SOTA on the official metric.",
+   "why": "Confirmed that our comparator's number is not an LV-Eval benchmark score at all. 2602.15156 line 696 defines Panini's LV-Eval column as 'LV-Eval (hotpotwikiqa-mixup 256k)' — one dataset at one length level — and lines 1384/1829 show 14.8/14.81 as one of six columns whose row average is Panini's actual headline, 56.06. Meanwhile 2504.06214 line 341 states UltraLong follows LV-Eval's own protocol ('",
+   "frame_note": "Not comparable as recorded. Panini's 14.8 is one dataset at one length level (hotpotwikiqa-mixup @256k); UltraLong's 30.03/28.90 are LV-Eval's official averaged-F1 protocol over the whole suite. The other high rows in th",
+   "version": "sotaholder1"
+  },
+  "eval_n": 1729,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "Long-context understanding / single-hop and multi-hop document QA (bilingual EN/ZH)",
+ "year": 2024,
+ "sota_claim": "no scaffolded system clearly exceeds the raw-model SOTA on the official metric; SPScanner (RAG retrieval + GPT-4o, arXiv 2504.03101) reports up to ~56.6% but only on individual subsets (e.g. loogle_CR_mixup) using a DIFFERENT metric (GPT-4o-judged accuracy, not keyword-recall F1), so not comparable",
+ "openness": "open-weights",
+ "primary_metric": "f1",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "keyword recall based f",
+ "metric_defs": {
+  "f1": {
+   "names": [
+    "keyword-recall-based F1 metric",
+    "F1 metric with word blacklist",
+    "LR-1, LR-2, and F1"
+   ],
+   "quote": "For all tasks except \\textbf{dureader-mixup} and \\textbf{cmrc-mixup}, we evaluate the generated answers with our keyword-recall-based F1 metric, utilizing the annotated answer keywords and word blacklist.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "rough l metric with th": {
+   "names": [
+    "ROUGH-L metric with the word blacklist"
+   ],
+   "quote": "In the case of \\textbf{dureader-mixup}, where the GT answer lengths are relatively long, we do not manually annotate the answer keywords and use the ROUGH-L metric with the word blacklist.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "score": {
+   "names": [
+    "retrieval score"
+   ],
+   "quote": "A retrieval quality score for long-context retrieval tasks; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "factrecall": {
+   "names": [
+    "factrecall"
+   ],
+   "quote": "A task-specific fact recall measure; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "throughput speedup": {
+   "names": [
+    "throughput / speedup"
+   ],
+   "quote": "A performance/efficiency measure reporting throughput and speedup; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "recall": {
+   "names": [
+    "keyword recall"
+   ],
+   "quote": "The fraction of target keywords recovered by the generated answer; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "lv eval": {
+   "names": [
+    "LV-Eval"
+   ],
+   "quote": "The benchmark’s own composite score for LV-Eval; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 88,
+ "papers": 17,
+ "rowcount": 17,
+ "when": "2024-02",
+ "ver": "e12",
+ "arxiv": "2402.05136",
+ "rows": [
+  {
+   "m": "LongMab-PO",
+   "s": "4.2%",
+   "n": 4.2,
+   "sd": "4.20",
+   "conv": true,
+   "mk": "keyword recall based f",
+   "mkname": "keyword-recall-based F1 metric",
+   "metric": "F1",
+   "sub": "fine_tuned",
+   "sub_why": "Paper says they employ DPO to fine-tune the model",
+   "mnote": {
+    "kind": "other",
+    "label": "F1",
+    "why": "this row reports F1; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding text explicitly says the model fine-tuned with LongMab-PO on the LV-Eval benchmark achieves an average F1 gain of 4.2% over vanilla LLM. The benchmark and metric match the claim. The method name appears to be a real system name, not a fragment.",
+   "bq": "We evaluated the performance of the resulting model on the HotPotWikiQA-mixup dataset from the LV-Eval benchmark, spanning a wide range of context lengths from 16k up to 128k tokens.",
+   "sq": "Specifically, it achieves an average F1 gain of 4.2\\% over vanilla LLM.",
+   "ev": [],
+   "paper": "Chunks as Arms: Multi-Armed Bandit-Guided Sampling for Long-Context LLM Preferen",
+   "arxiv": "2508.13993",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We evaluated the performance of the resulting model on the HotPotWikiQA-mixup dataset from the LV-Eval benchmark, spanning a wide range of context lengths from 16k up to 128k tokens.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "Llama and Qwen",
+     "backbone_quote": "Experimental results on both Llama and Qwen show the effectiveness of \\method{} by achieving more than a 4\\% improvement on long-context reasoning benchmarks.",
+     "method_type_reason": "The named method is a solver/pipeline that fine-tunes an LLM with a bandit-guided sampling strategy for DPO training; it is not an environment or benchmark harness.",
+     "score_settings": [
+      {
+       "setting": "HotPotWikiQA-mixup from LV-Eval, 16k to 128k tokens",
+       "score": "average F1 gain of 4.2\\% over vanilla LLM",
+       "quote": "Specifically, it achieves an average F1 gain of 4.2\\% over vanilla LLM.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We evaluated the performance of the resulting model on the HotPotWikiQA-mixup dataset from the LV-Eval benchmark, spanning a wide range of context lengths from 16k up to 128k tokens.",
+       "roles": [
+        "locates_score",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "As presented in Table~\\ref{tab:appendix_lv_eval}, the model fine-tuned with \\method{} demonstrates consistent and notable performance gains across all evaluated length regimes.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "evaluated_full_set": null,
+     "full_set_quote": null,
+     "trained_on_benchmark_quote": null,
+     "repro_evidence": "All experiments were conducted on NVIDIA A100 GPUs with 80GB of memory.",
+     "confidence": 0.93
+    },
+    "n_changed": 10
+   },
+   "backbone": "Qwen2.5-14B-Instruct and Qwen3-8B",
+   "year": 2025,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.13993",
+   "sysk": "longmabpo"
+  },
+  {
+   "m": "DAM",
+   "s": "18.61",
+   "n": 18.61,
+   "sd": "18.6",
+   "conv": true,
+   "mk": "retrieval score",
+   "mkname": "retrieval score",
+   "metric": "retrieval score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "retrieval score",
+    "why": "this row reports retrieval score; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt explicitly states: \"At 64K tokens, DAM reaches an average score of 18.61, compared to 19.29 for full attention.\" This matches the claimed method, benchmark context (LV-Eval long-context retrieval score), and metric.",
+   "bq": "The LV-Eval benchmark evaluates retrieval performance in long-context question-answering tasks.",
+   "sq": "At 64K tokens, DAM reaches an average score of 18.61, compared to 19.29 for full attention.",
+   "ev": [],
+   "paper": "DAM: Dynamic Attention Mask for Long-Context Large Language Model Inference Acce",
+   "arxiv": "2506.11104",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "We demonstrate that \\modelname achieves performance comparable to full-attention models while improving computational efficiency.",
+    "claims_to_beat": "full-attention models",
+    "on_what": "performance / computational efficiency",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "DAM is the solver method being evaluated on the benchmark as a structured sparse attention model, not the benchmark environment or a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "64K tokens",
+       "score": "18.61",
+       "quote": "At 64K tokens, DAM reaches an average score of 18.61, compared to 19.29 for full attention.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "The evaluation uses LongEval~\\cite{krishna2023longeval} and LV-Eval~\\cite{yuan2024lvevalbalancedlongcontextbenchmark} to assess long-context understanding.",
+     "metric_quote": "\\textbf{Long-Context Tasks.} The LV-Eval benchmark evaluates retrieval performance in long-context question-answering tasks.",
+     "trained_on_benchmark_quote": null,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper names the benchmark, base models, hardware, and gives the method configuration and reported results, but the excerpt does not provide enough implementation detail to regard it as fully runnable from the paper alone.",
+     "parent_score": "18.61",
+     "confidence": 0.89
+    },
+    "n_changed": 9
+   },
+   "backbone": "LLaMA-3.2-1B-Instruct and LLaMA-3.2-3B-Instruct",
+   "year": 2025,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.11104",
+   "sysk": "dam"
+  },
+  {
+   "m": "HELP",
+   "s": "10.5 / 12.9",
+   "n": 10.5,
+   "sd": "10.5 / 12.9",
+   "conv": false,
+   "mk": "em f1",
+   "mkname": "EM / F1",
+   "metric": "EM / F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "EM / F1",
+    "why": "this row reports EM / F1; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "yuaotian/go-cursor-help",
+   "cov": "unrelated",
+   "pushed": "2026-07-04T19:25:12Z",
+   "archived": false,
+   "stars": 26293,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted row explicitly lists \"HELP (Ours)\" under the LV-Eval column with the score 10.5 / 12.9, and the surrounding table header states all models are evaluated on LV-Eval using Qwen3-30B-A3B-Instruct-2507 as the backbone with EM / F1 metrics. The claim matches the extracted row.",
+   "bq": null,
+   "sq": "HELP (Ours) & \\textbf{43.0} / \\textbf{56.9} & \\textbf{44.5} / \\textbf{57.4} & 33.7 / 44.7 & \\textbf{62.0} / \\textbf{69.5} & \\textbf{60.4} / \\textbf{73.9} & \\textbf{10.5} / \\textbf{12.9} & \\textbf{42.4} / \\textbf{52.6}",
+   "ev": [
+    {
+     "quote": "Our evaluation spans both Simple QA and Multi-Hop QA tasks to ensure a comprehensive assessment. For Simple QA, we utilize NaturalQuestions (NQ) dataset \\cite{wang2024rear} and PopQA \\cite{mallen-etal-2023-trust}; for the more challenging Multi-Hop QA, we include MuSiQue \\cite{trivedi-etal-2022-musique}, 2WikiMultiHopQA(2Wiki) \\cite{ho2020constructing}, HotpotQA \\cite{yang2018hotpotqa}, and LV-Eval \\cite{yuan2024lv}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Retrieval & NQ & PopQA & MuSiQue & 2Wiki & HotpotQA & LV-Eval & Avg \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\rowcolor{blue!10} \\textbf{HELP (Ours)} & \\textbf{43.0} / \\textbf{56.9} & \\textbf{44.5} / \\textbf{57.4} & 33.7 / 44.7 & \\textbf{62.0} / \\textbf{69.5} & \\textbf{60.4} / \\textbf{73.9} & \\textbf{10.5} / \\textbf{12.9} & \\textbf{42.4} / \\textbf{52.6} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "HELP: HyperNode Expansion and Logical Path-Guided Evidence Localization for Accu",
+   "arxiv": "2602.20926",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "By adopting identical data splits, corpora, and evaluation protocols as HippoRAG2~\\cite{gutierrez2025rag}, we ensure a rigorous and fair comparison across both retrieval quality and generation accuracy.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": {
+    "caption": "Performance comparison (EM / F1 scores) of various retrieval methods across different tasks, with all models evaluated using Qwen3-30B-A3B-Instruct-2507 as the backbone. In each cell, the first value represents the Exact Match (EM) score, and the second represents the F1 score. The best res",
+    "row_group": "Graph-based RAG Methods",
+    "row_label": "HELP (Ours)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-3 (lr)4-7 Retrieval",
+      "direction": null,
+      "value": "HELP (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "Simple QA",
+      "header": "NQ",
+      "direction": null,
+      "value": "43.0 / 56.9"
+     },
+     {
+      "index": 2,
+      "group": "Simple QA",
+      "header": "PopQA",
+      "direction": null,
+      "value": "44.5 / 57.4"
+     },
+     {
+      "index": 3,
+      "group": "Multi-Hop QA",
+      "header": "MuSiQue",
+      "direction": null,
+      "value": "33.7 / 44.7"
+     },
+     {
+      "index": 4,
+      "group": "Multi-Hop QA",
+      "header": "2Wiki",
+      "direction": null,
+      "value": "62.0 / 69.5"
+     },
+     {
+      "index": 5,
+      "group": "Multi-Hop QA",
+      "header": "HotpotQA",
+      "direction": null,
+      "value": "60.4 / 73.9"
+     },
+     {
+      "index": 6,
+      "group": "Multi-Hop QA",
+      "header": "LV-Eval",
+      "direction": null,
+      "value": "10.5 / 12.9"
+     },
+     {
+      "index": 7,
+      "group": "",
+      "header": "Avg",
+      "direction": null,
+      "value": "42.4 / 52.6"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Graph-based RAG Methods",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Extensive experiments demonstrate that HELP achieves strong performance across multiple simple and multi-hop QA benchmarks.",
+    "claims_to_beat": "multiple simple and multi-hop QA benchmarks",
+    "on_what": "strong performance",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "Qwen3-30B-A3B-Instruct-2507",
+     "backbone_quote": "all models evaluated using \\textit{Qwen3-30B-A3B-Instruct-2507} as the backbone",
+     "method_type_reason": "HELP is presented as a single retrieval-augmented generation system/solver, not an environment or benchmark harness, and there is no evidence of multiple communicating agents.",
+     "score_settings": [
+      {
+       "setting": "LV-Eval",
+       "score": "10.5 / 12.9",
+       "quote": "HELP (Ours) & \\textbf{43.0} / \\textbf{56.9} & \\textbf{44.5} / \\textbf{57.4} & 33.7 / 44.7 & \\textbf{62.0} / \\textbf{69.5} & \\textbf{60.4} / \\textbf{73.9} & \\textbf{10.5} / \\textbf{12.9} & \\textbf{42.4} / \\textbf{52.6}",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Our evaluation spans both Simple QA and Multi-Hop QA tasks to ensure a comprehensive assessment. For Simple QA, we utilize NaturalQuestions (NQ) dataset \\cite{wang2024rear} and PopQA \\cite{mallen-etal-2023-trust}; for the more challenging Multi-Hop QA, we include MuSiQue \\cite{trivedi-etal-2022-musique}, 2WikiMultiHopQA(2Wiki) \\cite{ho2020constructing}, HotpotQA \\cite{yang2018hotpotqa}, and LV-Eval \\cite{yuan2024lv}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "& \\multicolumn{2}{c}{Simple QA} & \\multicolumn{4}{c}{Multi-Hop QA} & \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "For the more challenging Multi-Hop QA, we include MuSiQue \\cite{trivedi-etal-2022-musique}, 2WikiMultiHopQA(2Wiki) \\cite{ho2020constructing}, HotpotQA \\cite{yang2018hotpotqa}, and LV-Eval \\cite{yuan2024lv}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "trained_on_benchmark": false,
+     "repro_evidence": "To ensure a fair and comprehensive comparison, all baseline methods we reproduced were evaluated under a strictly controlled environment. Specifically, we aligned these baselines with HELP by using an identical corpus, evaluation datasets, and the same LLM backbones for answer generation. Beyond these necessary alignments, all other internal configurations were kept strictly consistent with their original official implementations as reported in their respective literature.",
+     "evaluated_target": "variant",
+     "parent_score": "7.26 / 9.67",
+     "confidence": 0.96
+    },
+    "n_changed": 11
+   },
+   "backbone": "Llama-3.3-70B-Instruct; Qwen3-30B-A3B-Instruct-2507",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.20926",
+   "sysk": "help"
+  },
+  {
+   "m": "SemFlowRAG",
+   "s": "10.6",
+   "n": 10.6,
+   "sd": "10.6",
+   "conv": false,
+   "mk": "keyword recall based f",
+   "mkname": "keyword-recall-based F1 metric",
+   "metric": "F1 score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "F1 score",
+    "why": "this row reports F1 score; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) KnowledgeXLab/SemFlowRAG",
+   "url": "KnowledgeXLab/SemFlowRAG",
+   "cov": "full",
+   "pushed": "2026-07-11T13:14:10Z",
+   "archived": false,
+   "stars": 20,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the table row for SemFlowRAG (Ours) on LV-Eval, and the 10.6 value appears under the LV-Eval column. The table caption states the metric is F1 score.",
+   "bq": null,
+   "sq": "\\textbf{SemFlowRAG (Ours)} \n& \\secondcell{62.3} & \\secondcell{56.2} & \\bestcell{51.4} & \\bestcell{76.9} & \\bestcell{75.8} & 10.6 & \\bestcell{26.6} & \\bestcell{61.2} \\\\",
+   "ev": [
+    {
+     "quote": "\\textbf{Datasets.} We evaluate SemFlowRAG on a diverse suite of question answering benchmarks covering factual retrieval, open-domain QA, multi-hop reasoning and long-context evidence aggregation, including NaturalQuestions (NQ)~\\cite{kwiatkowski2019natural}, PopQA~\\cite{mallen2023not}, MuSiQue~\\cite{trivedi2022musique}, 2WikiMultiHopQA~\\cite{ho2020constructing}, HotpotQA~\\cite{yang2018hotpotqa}, LV-Eval~\\cite{yuan2024lv} and NarrativeQA~\\cite{kovcisky2018narrativeqa}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& NQ & PopQA & MuSiQue & 2Wiki & HotpotQA & LV-Eval & NarrativeQA & \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{SemFlowRAG (Ours)} \n& \\secondcell{62.3} & \\secondcell{56.2} & \\bestcell{51.4} & \\bestcell{76.9} & \\bestcell{75.8} & 10.6 & \\bestcell{26.6} & \\bestcell{61.2} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "SemFlowRAG: Directed Semantic Flow from Abstraction to Evidence for Complex Reas",
+   "arxiv": "2606.28447",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We evaluate each dataset on a selected subset of queries, with the corresponding dataset statistics summarized in Table~\\ref{tab:dataset-statistics}.",
+   "fsq_bad": null,
+   "cpq": "\\textbf{Metrics.} For retrieval, we report Passage Recall@5, defined as the fraction of gold evidence passages successfully retrieved within the top-5 results. For answer generation, we compute F1 based on exact match (EM) between the generated answers and the ground-truth answers. All results are reported under identical top-5 retrieval and generation settings to ensure fair comparison.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Extensive experiments on complex QA datasets demonstrate that SemFlowRAG effectively mitigates the ``probability black holes'' issue, outperforming existing baselines in both retrieval and downstream reasoning performance.",
+    "claims_to_beat": "existing baselines",
+    "on_what": "retrieval and downstream reasoning performance",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "SemFlowRAG is a single solver system for QA/retrieval with tools/components (OpenIE, fact filtering, PPR), not an environment and not a multi-agent system.",
+     "absolute_score": "61.2",
+     "score_settings": [
+      {
+       "setting": "overall average across seven benchmarks",
+       "score": "61.2",
+       "quote": "SemFlowRAG (Ours) \n& \\secondcell{62.3} & \\secondcell{56.2} & \\bestcell{51.4} & \\bestcell{76.9} & \\bestcell{75.8} & 10.6 & \\bestcell{26.6} & \\bestcell{61.2} \\\\",
+       "verified": true
+      }
+     ],
+     "score_evidence_quote": "SemFlowRAG (Ours) \n& \\secondcell{62.3} & \\secondcell{56.2} & \\bestcell{51.4} & \\bestcell{76.9} & \\bestcell{75.8} & 10.6 & \\bestcell{26.6} & \\bestcell{61.2} \\\\",
+     "benchmark_binding_quote": "LV-Eval (A Balanced Long-Context Benchmark with 5 Length Levels Up to 256K)",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We evaluate SemFlowRAG on a diverse suite of question answering benchmarks covering factual retrieval, open-domain QA, multi-hop reasoning and long-context evidence aggregation, including NaturalQuestions (NQ)~\\cite{kwiatkowski2019natural}, PopQA~\\cite{mallen2023not}, MuSiQue~\\cite{trivedi2022musique}, 2WikiMultiHopQA~\\cite{ho2020constructing}, HotpotQA~\\cite{yang2018hotpotqa}, LV-Eval~\\cite{yuan2024lv} and NarrativeQA~\\cite{kovcisky2018narrativeqa}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "& NQ & PopQA & MuSiQue & 2Wiki & HotpotQA & LV-Eval & NarrativeQA & \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "SemFlowRAG (Ours) ",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "Reasoning performance (F1 score) on seven benchmarks.",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R2",
+     "repro_evidence": "We use Llama-3.3-70B-Instruct as the backbone language model and NV-Embed-v2 as the embedding model. The language model is responsible for OpenIE extraction, fact filtering and final answer generation. NV-Embed-v2 is used to encode passages, entities, facts and queries. We serve Llama-3.3-70B-Instruct with vLLM~\\cite{kwon2023efficient} using tensor parallelism on 4 × NVIDIA A100 GPUs.",
+     "parent_score": "59.6",
+     "confidence": 0.95
+    },
+    "n_changed": 14
+   },
+   "backbone": "Llama-3.3-70B-Instruct",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.28447",
+   "sysk": "semflowrag"
+  },
+  {
+   "m": "Ll.4",
+   "s": "4.01",
+   "n": 4.01,
+   "sd": "4.01",
+   "conv": false,
+   "mk": "factrecall",
+   "mkname": "factrecall",
+   "metric": "factrecall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "factrecall",
+    "why": "this row reports factrecall; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2023-06-11T13:40:30Z",
+   "archived": false,
+   "stars": 4335,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is the Ll.4 baseline under the factrecall_en table, and the first value 4.01 matches the claimed score. However, 'Ll.4' appears to be an abbreviation/row label rather than a clearly named real system.",
+   "bq": "Results on factrecall tasks. The abbreviations for ch., yi., lo., Ll.32, vi., and Ll.4 represent for ChatGLM3-6B-32k, Yi-6B-200k, LongChat-7B-32k-v1.5, Llama2-7B-32k-Instruct, Vicuna-7B-16k-v1.5, and Llama2-7B-Chat-hf, respectively.",
+   "sq": "& baseline & 4.01  & 3.06  & 2.78  & 2.62  & 2.57  & 1.07  & 0.92  & 0.8   & 0.71  & 0.64  \\\\",
+   "ev": [],
+   "paper": "LV-Eval: A Balanced Long-Context Benchmark with 5 Length Levels Up to 256K",
+   "arxiv": "2402.05136",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Results on factrecall tasks. The abbreviations for ch., yi., lo., Ll.32, vi., and Ll.4 represent for Chatglm3-6B-32k, Yi-6B-200k, Longchat-7B-v1.5-32k, Llama-2-7B-32k-Instruct, Vicuna-7B-v1.5-16k, and Llama2-7B-chat-4k, respectively. %",
+    "row_group": "Ll.4",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% model",
+      "header": "% model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "ablation",
+      "header": "ablation",
+      "direction": null,
+      "value": "baseline"
+     },
+     {
+      "index": 2,
+      "group": "factrecall\\_en",
+      "header": "factrecall\\_en",
+      "direction": null,
+      "value": "4.01"
+     },
+     {
+      "index": 3,
+      "group": "factrecall\\_en",
+      "header": "factrecall\\_en",
+      "direction": null,
+      "value": "3.06"
+     },
+     {
+      "index": 4,
+      "group": "factrecall\\_en",
+      "header": "factrecall\\_en",
+      "direction": null,
+      "value": "2.78"
+     },
+     {
+      "index": 5,
+      "group": "factrecall\\_en",
+      "header": "factrecall\\_en",
+      "direction": null,
+      "value": "2.62"
+     },
+     {
+      "index": 6,
+      "group": "factrecall\\_en",
+      "header": "factrecall\\_en",
+      "direction": null,
+      "value": "2.57"
+     },
+     {
+      "index": 7,
+      "group": "factrecall\\_zh",
+      "header": "factrecall\\_zh",
+      "direction": null,
+      "value": "1.07"
+     },
+     {
+      "index": 8,
+      "group": "factrecall\\_zh",
+      "header": "factrecall\\_zh",
+      "direction": null,
+      "value": "0.92"
+     },
+     {
+      "index": 9,
+      "group": "factrecall\\_zh",
+      "header": "factrecall\\_zh",
+      "direction": null,
+      "value": "0.8"
+     },
+     {
+      "index": 10,
+      "group": "factrecall\\_zh",
+      "header": "factrecall\\_zh",
+      "direction": null,
+      "value": "0.71"
+     },
+     {
+      "index": 11,
+      "group": "factrecall\\_zh",
+      "header": "factrecall\\_zh",
+      "direction": null,
+      "value": "0.64"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Ll.4",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Llama2-7B-Chat-hf",
+   "year": null,
+   "when": "2024-02",
+   "release": null,
+   "maker": null,
+   "pk": "2402.05136",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "PIMphony",
+   "s": "up to 11.3× speedup",
+   "n": 11.3,
+   "sd": "up to 11.3× speedup",
+   "conv": false,
+   "mk": "throughput speedup",
+   "mkname": "throughput / speedup",
+   "metric": "throughput / speedup",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "throughput / speedup",
+    "why": "this row reports throughput / speedup; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_metric -- The quote reports a throughput speedup (\"up to 11.3× speedup\") for GQA",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "swdevbali/Pimphony-Integration-Utility",
+   "cov": "minimal",
+   "pushed": "2013-03-04T06:00:31Z",
+   "archived": false,
+   "stars": 0,
+   "official": "no_someone_elses",
+   "attr": "wrong_metric",
+   "anote": "The quote reports a throughput speedup (\"up to 11.3× speedup\") for GQA-enabled models on LV-Eval, but the claimed score is tied to the backbone column; the number itself is not uniquely attributable to PIMphony from the provided context and is a performance speedup, not a standalone benchmark score in the usual sense.",
+   "bq": "We evaluate \\arch using a range of LLMs (Table~\\ref{tab:LLMs}) with context lengths up to 128K, across four tasks from LongBench~\\cite{bai2024longbench} and LV-Eval~\\cite{lveval} (Table~\\ref{tab:longbench_statics}).",
+   "sq": "For GQA-enabled models (LLM-7B/128K, LLM-72B/128K) evaluated on LV-Eval (up to 128K tokens), our methods achieve up to 11.3× speedup, demonstrating their strong effectiveness in large-context scenarios.",
+   "ev": [
+    {
+     "quote": "For GQA-enabled models (LLM-7B-128K, LLM-72B-128K) evaluated on LV-Eval (up to 128K tokens), our methods achieve up to 11.3× speedup, demonstrating their strong effectiveness in large-context scenarios.",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "PIMphony: Overcoming Bandwidth and Capacity Inefficiency in PIM-Based Long-Conte",
+   "arxiv": "2412.20166",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone_quote": "Non-GQA models (LLM-7B/72B-32K) are tested with LongBench, while GQA-enabled models (LLM-7B/72B-128K) are evaluated with LV-Eval.",
+     "method_type": "model",
+     "method_type_reason": "PIMphony is a solver/system that attempts the benchmark’s tasks by accelerating long-context LLM inference; it is not the benchmark environment or reference implementation.",
+     "score_settings": [
+      {
+       "setting": "GQA-enabled models on LV-Eval (up to 128K tokens)",
+       "score": "up to 11.3× speedup",
+       "quote": "For GQA-enabled models (LLM-7B/128K, LLM-72B/128K) evaluated on LV-Eval (up to 128K tokens), our methods achieve up to 11.3× speedup, demonstrating their strong effectiveness in large-context scenarios.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_evidence": [
+      {
+       "quote": "For GQA-enabled models (LLM-7B/128K, LLM-72B/128K) evaluated on LV-Eval (up to 128K tokens), our methods achieve up to 11.3× speedup, demonstrating their strong effectiveness in large-context scenarios.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "We evaluate \\arch using a range of LLMs (Table~\\ref{tab:LLMs}) with context lengths up to 128K, across four tasks from LongBench~\\cite{bai2024longbench} and LV-Eval~\\cite{lveval} (Table~\\ref{tab:longbench_statics}).",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "Our methods achieve up to 11.3× speedup",
+     "trained_on_benchmark": false,
+     "evaluated_target": "variant",
+     "confidence": 0.9
+    },
+    "n_changed": 9
+   },
+   "backbone": "LLM-7B/72B-128K",
+   "year": 2024,
+   "when": "2024-12",
+   "release": null,
+   "maker": null,
+   "pk": "2412.20166",
+   "sysk": "pimphony"
+  },
+  {
+   "m": "UltraLong",
+   "s": "30.03",
+   "n": 30.03,
+   "sd": "30.0",
+   "conv": true,
+   "mk": "keyword recall based f",
+   "mkname": "keyword-recall-based F1 metric",
+   "metric": "F1 score",
+   "sub": "fine_tuned",
+   "sub_why": "UltraLong-8B built on Llama-3.1-Instruct with their recipe",
+   "mnote": {
+    "kind": "other",
+    "label": "F1 score",
+    "why": "this row reports F1 score; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 0,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the LV-Eval table for method \\modelII (UltraLong): LV-Eval <256K score is 28.90 and the highlighted 30.03 is the LV-Eval <128K F1 score for that same method. The extractor’s quote includes the full row from the table, and the claimed 30.03/F1 belongs to UltraLong on LV-Eval.",
+   "bq": "\\noindent \\textbf{LV-Eval}~\\citep{yuan2024lv} is a long-context benchmark featuring five length levels up to 256K tokens, and focuses on two primary tasks: single-hop QA and multi-hop QA. We follow the evaluation protocol and compute the average F1 score across input lengths below 128K and 256K tokens.",
+   "sq": "\\modelII & 85.0 & {80.2} & {78.2} & \\textbf{30.03} & \\textbf{28.90} & \\textbf{32.49} \\\\",
+   "ev": [
+    {
+     "quote": "\\noindent \\textbf{LV-Eval}~\\citep{yuan2024lv} is a long-context benchmark featuring five length levels up to 256K tokens, and focuses on two primary tasks: single-hop QA and multi-hop QA.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "We follow the evaluation protocol and compute the average F1 score across input lengths below 128K and 256K tokens.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\modelI & 86.6 & \\textbf{81.6} & \\textbf{79.1} & {28.07} & {27.02} & {32.14} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\modelII & 85.0 & {80.2} & {78.2} & \\textbf{30.03} & \\textbf{28.90} & \\textbf{32.49} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\modelIV & 84.2 & {80.0} & {78.0} & {29.09} & {28.13} & {30.38} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "From 128K to 4M: Efficient Training of Ultra-Long Context Large Language Models",
+   "arxiv": "2504.06214",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We follow the evaluation protocol and compute the average F1 score across input lengths below 128K and 256K tokens.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": {
+    "caption": "Long context evaluation results on the RULER, LV-Eval, and InfiniteBench benchmarks. Average scores are reported within multiple input lengths—128K, 512K, and 1M for RULER, and 128K and 256K for LV-Eval—while a single aggregate score is provided for InfiniteBench. Bolded numbers indicate the highest",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)2-4 (lr)5-6",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "RULER",
+      "header": "< 128K",
+      "direction": null,
+      "value": "85.0"
+     },
+     {
+      "index": 2,
+      "group": "RULER",
+      "header": "< 512K",
+      "direction": null,
+      "value": "80.2"
+     },
+     {
+      "index": 3,
+      "group": "RULER",
+      "header": "< 1M",
+      "direction": null,
+      "value": "78.2"
+     },
+     {
+      "index": 4,
+      "group": "LV-Eval",
+      "header": "< 128K",
+      "direction": null,
+      "value": "30.03"
+     },
+     {
+      "index": 5,
+      "group": "LV-Eval",
+      "header": "< 256K",
+      "direction": null,
+      "value": "28.90"
+     },
+     {
+      "index": 6,
+      "group": "2*InfiniteBench",
+      "header": "2*InfiniteBench",
+      "direction": null,
+      "value": "32.49"
+     }
+    ]
+   },
+   "col": "< 128K",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "< 128K",
+     "value": "85.0",
+     "group": "RULER",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "< 512K",
+     "value": "80.2",
+     "group": "RULER",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "< 1M",
+     "value": "78.2",
+     "group": "RULER",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "< 128K",
+     "value": "30.03",
+     "group": "LV-Eval",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "< 256K",
+     "value": "28.90",
+     "group": "LV-Eval",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "2*InfiniteBench",
+     "value": "32.49",
+     "group": "2*InfiniteBench",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The LV-Eval benchmark’s own metric is factrecall, and the matching table header is the LV-Eval column \"< 128K\" (with no paper-defined metric columns here).",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "UltraLong-8B",
+     "backbone": "\basetext",
+     "backbone_quote": "We validate our approach using \\basetext with 128K context window~\\citep{dubey2024llama} as the starting point and conduct extensive evaluations on both synthetic and real-world long-context benchmarks, including RULER~\\citep{hsieh2024ruler}, LV-Eval~\\citep{yuan2024lv}, and InfiniteBench~\\citep{zhang-etal-2024-bench}.",
+     "method_type_reason": "This is a solver model: the paper trains and evaluates UltraLong-8B as an LLM on the benchmark, not a benchmark environment or multi-agent harness.",
+     "score_settings": [
+      {
+       "setting": "< 128K",
+       "score": "30.03",
+       "quote": "\\modelII & 85.0 & {80.2} & {78.2} & \\textbf{30.03} & \\textbf{28.90} & \\textbf{32.49} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "< 256K",
+       "score": "28.90",
+       "quote": "\\modelII & 85.0 & {80.2} & {78.2} & \\textbf{30.03} & \\textbf{28.90} & \\textbf{32.49} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "\\noindent \\textbf{LV-Eval}~\\citep{yuan2024lv} is a long-context benchmark featuring five length levels up to 256K tokens, and focuses on two primary tasks: single-hop QA and multi-hop QA.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\modelII & 85.0 & {80.2} & {78.2} & \\textbf{30.03} & \\textbf{28.90} & \\textbf{32.49} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\\noindent \\textbf{LV-Eval}~\\citep{yuan2024lv} is a long-context benchmark featuring five length levels up to 256K tokens, and focuses on two primary tasks: single-hop QA and multi-hop QA.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "evaluated_full_set": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper provides benchmark descriptions, evaluation protocol, and reported tables, but no public runnable code or full harness details for reproducing the benchmark evaluation itself.",
+     "parent_score": "26.55",
+     "confidence": 0.96
+    },
+    "n_changed": 12
+   },
+   "backbone": "Llama-3.1 with 128K context window",
+   "year": 2025,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.06214",
+   "sysk": "ultralong"
+  },
+  {
+   "m": "AHN-augmented models",
+   "s": "5.88",
+   "n": 5.88,
+   "sd": "5.88",
+   "conv": false,
+   "mk": "average score",
+   "mkname": "average score",
+   "metric": "average score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "average score",
+    "why": "this row reports average score; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly states that on LV-Eval, augmenting Qwen2.5-3B-Instruct with AHNs improves the average score from 4.41 to 5.88. This matches the claimed method family and metric.",
+   "bq": "(b) On the long-context benchmark LV-Eval (128k sequence length), augmenting Qwen2.5-3B-Instruct with AHNs (+0.4\\% parameters) reduces FLOPs by 40.5\\% and memory cache by 74.0\\%, while improving average score from 4.41 to 5.88.",
+   "sq": "(b) On the long-context benchmark LV-Eval (128k sequence length), augmenting Qwen2.5-3B-Instruct with AHNs (+0.4\\% parameters) reduces FLOPs by 40.5\\% and memory cache by 74.0\\%, while improving average score from 4.41 to 5.88.",
+   "ev": [],
+   "paper": "Artificial Hippocampus Networks for Efficient Long-Context Modeling",
+   "arxiv": "2510.07318",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We evaluate all methods on the 128k-context subsets across all 11 datasets.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "augmenting Qwen2.5-3B-Instruct with AHNs (+0.4\\% parameters) reduces FLOPs by 40.5\\% and memory cache by 74.0\\%, while improving average score from 4.41 to 5.88.",
+    "claims_to_beat": "Qwen2.5-3B-Instruct",
+    "on_what": "average score on LV-Eval",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "The excerpt describes a solver/model variant being evaluated on the benchmark, not an environment or harness. It is a single LLM-based system augmented with AHNs, with no multi-agent communication.",
+     "score_settings": [
+      {
+       "setting": "LV-Eval (128k sequence length), Qwen2.5-3B-Instruct + AHNs",
+       "score": "5.88",
+       "quote": "(b) On the long-context benchmark LV-Eval (128k sequence length), augmenting Qwen2.5-3B-Instruct with AHNs (+0.4\\% parameters) reduces FLOPs by 40.5\\% and memory cache by 74.0\\%, while improving average score from 4.41 to 5.88.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "LV-Eval is a challenging long-context benchmark, covering both single-hop QA and multi-hop QA.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We evaluate our methods across a comprehensive suite of long-context benchmarks, including LongBench~\\citep{bai2024longbenchv1}, InfiniteBench~\\citep{zhang2024inftybench}, and LV-Eval~\\citep{yuan2024lv}, with an additional illustrative example drawn from PG19~\\citep{rae2020compressive}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "LV-Eval is a challenging long-context benchmark, covering both single-hop QA and multi-hop QA.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "(b) On the long-context benchmark LV-Eval (128k sequence length), augmenting Qwen2.5-3B-Instruct with AHNs (+0.4\\% parameters) reduces FLOPs by 40.5\\% and memory cache by 74.0\\%, while improving average score from 4.41 to 5.88.",
+       "roles": [
+        "locates_score",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "evaluated_full_set": true,
+     "changed_protocol": true,
+     "changed_protocol_quote": "For sliding window-based methods (SWA and AHN), we use a 32768-token lossless memory, consisting of 128-token attention sinks and a 32640-token sliding window during inference.",
+     "repro_evidence": "We implement all AHN instances in PyTorch~\\citep{paszke2019pytorch}, building on LLaMA-Factory~\\citep{zheng2024llamafactory} and Flash Linear Attention~\\citep{yang2024fla}. During training, we freeze the entire base LLM and only train the newly added AHN module (only $\\sim 0.4\\%$ parameters relative to base LLM) using self-distillation, as illustrated in Figure~\\ref{fig:training_framework}.",
+     "parent_score": "4.41",
+     "confidence": 0.92
+    },
+    "n_changed": 10
+   },
+   "backbone": "Qwen2.5-Instruct series (3B, 7B, 14B)",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.07318",
+   "sysk": "ahnaugmentedmodels"
+  },
+  {
+   "m": "Panini",
+   "s": "14.8",
+   "n": 14.8,
+   "sd": "14.8",
+   "conv": false,
+   "mk": "keyword recall based f",
+   "mkname": "keyword-recall-based F1 metric",
+   "metric": "EM/F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "EM/F1",
+    "why": "this row reports EM/F1; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) roychowdhuryresearch/gsw-memory",
+   "url": "roychowdhuryresearch/gsw-memory",
+   "cov": "mostly",
+   "pushed": "2026-06-02T00:26:34Z",
+   "archived": false,
+   "stars": 22,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is for \\\\textsc{Panini}, and the value 14.8 appears in the LV-Eval column of the surrounding table. The surrounding context explicitly says PANINI is included as a reference point and uses the same evaluation setting as the LV-Eval table. This is a real system name, not a fragment.",
+   "bq": null,
+   "sq": "\\textsc{Panini} & 67.4 & 57.6 & 52.3 & 72.4 & 71.9 & 14.8 & 56.1 \\\\",
+   "ev": [
+    {
+     "quote": "\\textbf{Multi-hop benchmarks.} MuSiQue \\citep{trivedi2022musiquemultihopquestionssinglehop}, 2WikiMultihopQA \\citep{xanh2020_2wikimultihop}, HotpotQA \\citep{yang2018hotpotqa}, and LV-Eval (hotpotwikiqa-mixup 256k) \\citep{yuan2024lv} test multi-step reasoning across documents.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\begin{tabular}{l c c c c c c}\n\\toprule\n& NQ & PopQA & MuSiQue & 2Wiki & HotpotQA & LV-Eval \\\\\n\\midrule\nQueries & 1,000 & 1,000 & 1,000 & 1,000 & 1,000 & 124 \\\\\nPassages & 9,633 & 8,676 & 11,656 & 6,119 & 9,811 & 22,849 \\\\\n\\bottomrule",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textsc{Panini} & 67.4 & 57.6 & 52.3 & 72.4 & 71.9 & 14.8 & 56.1 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Panini: Continual Learning in Token Space via Structured Memory",
+   "arxiv": "2602.15156",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For fair comparison across baselines, we use the same benchmark subsets/splits used in HippoRAG2 \\citep{gutierrez_hipporag_2025}.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": null,
+    "on_what": null,
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "EM",
+     "score": "14.8"
+    },
+    {
+     "metric": "F1",
+     "score": "56.1"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone_quote": "We use \textbf{GPT-4o-mini} \\cite{openai2024gpt4ocard} as the default answer model across all baselines.",
+     "method_type_reason": "Panini is a solver system for the benchmark tasks, not an environment or benchmark harness. It uses a decomposition-and-retrieval pipeline with a single answering model; no inter-agent communication is described for Panini itself in these excerpts.",
+     "score_settings": [
+      {
+       "setting": "LV-Eval",
+       "score": "14.8",
+       "quote": "\textsc{Panini} & 67.4 & 57.6 & 52.3 & 72.4 & 71.9 & 14.8 & 56.1 \\",
+       "verified": true
+      }
+     ],
+     "score_evidence_quote": "\textsc{Panini} & 67.4 & 57.6 & 52.3 & 72.4 & 71.9 & 14.8 & 56.1 \\",
+     "benchmark_binding_quote": "\textbf{Multi-hop benchmarks.} MuSiQue \\citep{trivedi2022musiquemultihopquestionssinglehop}, 2WikiMultihopQA \\citep{xanh2020_2wikimultihop}, HotpotQA \\citep{yang2018hotpotqa}, and LV-Eval (hotpotwikiqa-mixup 256k) \\citep{yuan2024lv} test multi-step reasoning across documents.",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "Following practice, we report \\textbf{Exact Match (EM)} and \\textbf{F1} \\citep{yang2018hotpotqa, trivedi2022musiquemultihopquestionssinglehop}.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "We use \\textbf{GPT-4o-mini} \\cite{openai2024gpt4ocard} as the default answer model across all baselines.",
+     "repro_evidence": "The excerpts give the benchmark name, the reported score row, the metric, and implementation details, but only partial enough detail to reproduce exactly; code and full prompts are not included here.",
+     "evaluated_target": "parent",
+     "parent_score": "14.8",
+     "confidence": 0.98
+    },
+    "n_changed": 14
+   },
+   "backbone": "GPT-4o-mini",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.15156",
+   "sysk": "panini"
+  },
+  {
+   "m": "Qwen2-72B-Instruct and Qwen2-7B-Instruct",
+   "s": "49.77",
+   "n": 49.77,
+   "sd": "49.8",
+   "conv": true,
+   "mk": "keyword recall based f",
+   "mkname": "keyword-recall-based F1 metric",
+   "metric": "keyword recall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "keyword recall",
+    "why": "this row reports keyword recall; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted table row is for Qwen2-7B-Instruct, and the LV-Eval column group shows 49.77 at 16k. The caption and surrounding text explicitly state that LV-Eval scores are reported using keyword recall, so the claimed metric matches. The extractor’s row pairing with Qwen2-72B-Instruct and Qwen2-7B-Instruct reflects the multirow table structure, but the 49.77 value itself belongs to Qwen2-7B-Instruct on LV-Eval.",
+   "bq": "\\paragraph{LV-Eval}\n\nLV-Eval comprises 11 diverse QA datasets that demand comprehension of multiple pieces of evidence at once.",
+   "sq": "Qwen2-7B-Instruct  & \\multirow{2}{*}{87.07} & \\multirow{2}{*}{73.64} & 38.77 & 2.92 & \\multirow{2}{*}{49.77} & \\multirow{2}{*}{46.93} & 28.03 & 11.01 & 0.55",
+   "ev": [
+    {
+     "quote": "\\caption{\\textbf{Performance of Qwen2-72B-Instruct and Qwen2-7B-Instruct on NeedleBench and LV-Eval.} \\textit{+YARN+DCA} does not change the model behavior within 32k tokens.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\multirow{2}{*}{\\textbf{Datasets}} & \\multicolumn{4}{c}{\\textbf{NeedleBench}} & \\multicolumn{5}{c}{\\textbf{LV-Eval}} \\\\\\cmidrule(r){2-5}\\cmidrule(l){6-10}\n& \\textbf{8k} & \\textbf{32k} & \\textbf{128k} & \\textbf{256k} & \\textbf{16k} & \\textbf{32k} & \\textbf{64k} & \\textbf{128k} &  \\textbf{256k} \\\\",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Qwen2-72B-Instruct  &  \\multirow{2}{*}{\\bf 91.90} & \\multirow{2}{*}{\\bf 92.01} & 73.05 & 17.13 & \\multirow{2}{*}{\\bf 58.82} & \\multirow{2}{*}{\\bf 56.70} & 42.92 & 31.79 & 2.88 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Qwen2 Technical Report",
+   "arxiv": "2407.10671",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "To rectify the shortcomings of its original metric, which was excessively stringent and led to a high rate of false negatives, we adopt the keyword recall as the reported score.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance of Qwen2-72B-Instruct and Qwen2-7B-Instruct on NeedleBench and LV-Eval. +YARN+DCA does not change the model behavior within 32k tokens.",
+    "row_group": null,
+    "row_label": "Qwen2-7B-Instruct",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Datasets",
+      "header": "(r)2-5(l)6-10",
+      "direction": null,
+      "value": "Qwen2-7B-Instruct"
+     },
+     {
+      "index": 1,
+      "group": "NeedleBench",
+      "header": "8k",
+      "direction": null,
+      "value": "2*87.07"
+     },
+     {
+      "index": 2,
+      "group": "NeedleBench",
+      "header": "32k",
+      "direction": null,
+      "value": "2*73.64"
+     },
+     {
+      "index": 3,
+      "group": "NeedleBench",
+      "header": "128k",
+      "direction": null,
+      "value": "38.77"
+     },
+     {
+      "index": 4,
+      "group": "NeedleBench",
+      "header": "256k",
+      "direction": null,
+      "value": "2.92"
+     },
+     {
+      "index": 5,
+      "group": "LV-Eval",
+      "header": "16k",
+      "direction": null,
+      "value": "2*49.77"
+     },
+     {
+      "index": 6,
+      "group": "LV-Eval",
+      "header": "32k",
+      "direction": null,
+      "value": "2*46.93"
+     },
+     {
+      "index": 7,
+      "group": "LV-Eval",
+      "header": "64k",
+      "direction": null,
+      "value": "28.03"
+     },
+     {
+      "index": 8,
+      "group": "LV-Eval",
+      "header": "128k",
+      "direction": null,
+      "value": "11.01"
+     },
+     {
+      "index": 9,
+      "group": "LV-Eval",
+      "header": "256k",
+      "direction": null,
+      "value": "0.55"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "128k",
+     "value": "38.77",
+     "group": "NeedleBench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "256k",
+     "value": "2.92",
+     "group": "NeedleBench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "64k",
+     "value": "28.03",
+     "group": "LV-Eval",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "128k",
+     "value": "11.01",
+     "group": "LV-Eval",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "256k",
+     "value": "0.55",
+     "group": "LV-Eval",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column is labeled with LV-Eval's factrecall metric; the row only reports length-specific scores under LV-Eval (16k–256k), not the benchmark's own metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Qwen2-72B outperforms Llama-3-70B in general \\textbf{knowledge} understanding on both MMLU and MMLU-Pro, achieving accuracy improvements of 4.7 and 2.8, respectively.",
+    "claims_to_beat": "Llama-3-70B",
+    "on_what": "general knowledge understanding on both MMLU and MMLU-Pro",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "Qwen2-7B-Instruct",
+     "backbone": "Qwen2-7B-Instruct",
+     "backbone_quote": "Qwen2-7B-Instruct  & \\multirow{2}{*}{87.07} & \\multirow{2}{*}{73.64} & 38.77 & 2.92 & \\multirow{2}{*}{49.77} & \\multirow{2}{*}{46.93} & 28.03 & 11.01 & 0.55",
+     "method_type_reason": "This is a solver row: the paper is reporting the performance of a single LLM variant on the benchmark, not an environment or multi-agent system.",
+     "score_settings": [],
+     "benchmark_binding_quote": "LV-Eval comprises 11 diverse QA datasets that demand comprehension of multiple pieces of evidence at once.",
+     "benchmark_binding_evidence": [],
+     "evaluated_full_set": true,
+     "full_set_quote": "LV-Eval comprises 11 diverse QA datasets",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt provides the benchmark name, the model row, the metric change, and reported scores in a table, but no runnable code or full implementation details.",
+     "confidence": 0.92
+    },
+    "n_changed": 13
+   },
+   "backbone": "Qwen2-72B-Instruct and Qwen2-7B-Instruct",
+   "year": 2024,
+   "when": "2024-07",
+   "release": null,
+   "maker": null,
+   "pk": "2407.10671",
+   "sysk": "qwen272binstructandqwen27binstruct"
+  },
+  {
+   "m": "CSKV",
+   "s": "0.10",
+   "n": 10.0,
+   "sd": "10.0",
+   "conv": true,
+   "mk": "keyword recall",
+   "mkname": "keyword recall",
+   "metric": "accuracy / score (higher is better)",
+   "sub": "task_specific",
+   "sub_why": "Channel shrinking technique for KV cache compression, built by paper",
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy / score (high",
+    "why": "this row reports accuracy / score (higher is better); this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "stated in the row's own metric string: 'accuracy / score (higher is better)'",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote exactly matches the CSKV (Ours) row in the LV-Eval column (16k) for the 80% compression ratio setting on Longchat-7b-v1.5-32k. The reported score is 0.10, which is an accuracy/score metric in this table.",
+   "bq": null,
+   "sq": "& \\textbf{CSKV (Ours)} & \\textbf{0.92} & \\textbf{0.94} & \\textbf{0.94} & \\textbf{0.90} & \\textbf{0.43} & \\textbf{0.40} & \\textbf{0.41} & \\textbf{0.10} \\\\",
+   "ev": [
+    {
+     "quote": "We evaluate our method on three widely-used long-context benchmarks: LongEval~\\cite{longchat}, LongBench~\\cite{longbench}, and LVEval~\\cite{lveval}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\caption{Performance of models with CSKV on long-context benchmarks.}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "& \\multicolumn{1}{c}{LV-Eval $\\uparrow$} \\\\",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "CSKV: Training-Efficient Channel Shrinking for KV Cache in Long-Context Scenario",
+   "arxiv": "2409.10593",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "Specifically, we choose the 200,300,400,500 lines subsets in LongEval (with an average length of 4k,6k,8k,10k), the qasper, hotpotqa, multifieldqa\\_en, gov\\_report, triviaqa subset of LongBench-E, along with the 16K subset of LVEval.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance of models with CSKV on long-context benchmarks. !",
+    "row_group": "50\\%",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)4-7(lr)8-10(lr)11-11",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*C. Ratio",
+      "header": "2*C. Ratio",
+      "direction": null,
+      "value": "CSKV (Ours)"
+     },
+     {
+      "index": 2,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "0.92"
+     },
+     {
+      "index": 3,
+      "group": "LongEval",
+      "header": "4k",
+      "direction": "higher_is_better",
+      "value": "0.94"
+     },
+     {
+      "index": 4,
+      "group": "LongEval",
+      "header": "6k",
+      "direction": "higher_is_better",
+      "value": "0.94"
+     },
+     {
+      "index": 5,
+      "group": "LongEval",
+      "header": "8k",
+      "direction": "higher_is_better",
+      "value": "0.90"
+     },
+     {
+      "index": 6,
+      "group": "LongEval",
+      "header": "10k",
+      "direction": "higher_is_better",
+      "value": "0.43"
+     },
+     {
+      "index": 7,
+      "group": "LongBench",
+      "header": "0-4k",
+      "direction": "higher_is_better",
+      "value": "0.40"
+     },
+     {
+      "index": 8,
+      "group": "LongBench",
+      "header": "4-8k",
+      "direction": "higher_is_better",
+      "value": "0.41"
+     },
+     {
+      "index": 9,
+      "group": "LongBench",
+      "header": "8k+",
+      "direction": "higher_is_better",
+      "value": "0.10"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "50\\%",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "2*Method",
+     "value": "0.92",
+     "group": "2*Method",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "4k",
+     "value": "0.94",
+     "group": "LongEval",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "6k",
+     "value": "0.94",
+     "group": "LongEval",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "8k",
+     "value": "0.90",
+     "group": "LongEval",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "10k",
+     "value": "0.43",
+     "group": "LongEval",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "0-4k",
+     "value": "0.40",
+     "group": "LongBench",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "4-8k",
+     "value": "0.41",
+     "group": "LongBench",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "8k+",
+     "value": "0.10",
+     "group": "LongBench",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header matches LV-Eval's factrecall metric; the row only reports LongEval and LongBench scores.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Extensive experimental results demonstrate that our method can achieve an 80\\% KV cache compression ratio while maintaining the model's long-context capability.",
+    "claims_to_beat": "not explicitly stated as beating a named baseline in that sentence",
+    "on_what": "KV cache compression ratio while maintaining long-context capability",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "CSKV (Ours)",
+     "backbone": "Longchat-7b-v1.5-32k; Mistral-7b-instruct-v0.2",
+     "backbone_quote": "We evaluate our method on LongChat-7B-v1.5-32k~\\cite{longchat} and Mistral-7B-Instruct-v0.2~\\cite{mistral}.",
+     "method_type_reason": "CSKV is a model compression method applied to the LLM backbone and reported as a solver for the benchmark tasks, not an environment or benchmark harness.",
+     "score_settings": [
+      {
+       "setting": "LongEval 4k (Longchat-7b-v1.5-32k, 80% compression)",
+       "score": "0.92",
+       "quote": "& \\textbf{CSKV (Ours)} & \\textbf{0.92} & \\textbf{0.94} & \\textbf{0.94} & \\textbf{0.90} & \\textbf{0.43} & \\textbf{0.40} & \\textbf{0.41} & \\textbf{0.10} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "LongEval 6k (Longchat-7b-v1.5-32k, 80% compression)",
+       "score": "0.94",
+       "quote": "& \\textbf{CSKV (Ours)} & \\textbf{0.92} & \\textbf{0.94} & \\textbf{0.94} & \\textbf{0.90} & \\textbf{0.43} & \\textbf{0.40} & \\textbf{0.41} & \\textbf{0.10} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "LongEval 8k (Longchat-7b-v1.5-32k, 80% compression)",
+       "score": "0.94",
+       "quote": "& \\textbf{CSKV (Ours)} & \\textbf{0.92} & \\textbf{0.94} & \\textbf{0.94} & \\textbf{0.90} & \\textbf{0.43} & \\textbf{0.40} & \\textbf{0.41} & \\textbf{0.10} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "LongEval 10k (Longchat-7b-v1.5-32k, 80% compression)",
+       "score": "0.90",
+       "quote": "& \\textbf{CSKV (Ours)} & \\textbf{0.92} & \\textbf{0.94} & \\textbf{0.94} & \\textbf{0.90} & \\textbf{0.43} & \\textbf{0.40} & \\textbf{0.41} & \\textbf{0.10} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "LongBench 0-4k (Longchat-7b-v1.5-32k, 80% compression)",
+       "score": "0.43",
+       "quote": "& \\textbf{CSKV (Ours)} & \\textbf{0.92} & \\textbf{0.94} & \\textbf{0.94} & \\textbf{0.90} & \\textbf{0.43} & \\textbf{0.40} & \\textbf{0.41} & \\textbf{0.10} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "LongBench 4-8k (Longchat-7b-v1.5-32k, 80% compression)",
+       "score": "0.40",
+       "quote": "& \\textbf{CSKV (Ours)} & \\textbf{0.92} & \\textbf{0.94} & \\textbf{0.94} & \\textbf{0.90} & \\textbf{0.43} & \\textbf{0.40} & \\textbf{0.41} & \\textbf{0.10} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "LongBench 8k+ (Longchat-7b-v1.5-32k, 80% compression)",
+       "score": "0.41",
+       "quote": "& \\textbf{CSKV (Ours)} & \\textbf{0.92} & \\textbf{0.94} & \\textbf{0.94} & \\textbf{0.90} & \\textbf{0.43} & \\textbf{0.40} & \\textbf{0.41} & \\textbf{0.10} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "LV-Eval 16k (Longchat-7b-v1.5-32k, 80% compression)",
+       "score": "0.10",
+       "quote": "& \\textbf{CSKV (Ours)} & \\textbf{0.92} & \\textbf{0.94} & \\textbf{0.94} & \\textbf{0.90} & \\textbf{0.43} & \\textbf{0.40} & \\textbf{0.41} & \\textbf{0.10} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate our method on three widely-used long-context benchmarks: LongEval~\\cite{longchat}, LongBench~\\cite{longbench}, and LVEval~\\cite{lveval}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\newblock Lv-eval: A balanced long-context benchmark with 5 length levels up to 256k, 2024.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "We evaluate our method on three widely-used long-context benchmarks: LongEval~\\cite{longchat}, LongBench~\\cite{longbench}, and LVEval~\\cite{lveval}.",
+       "roles": [
+        "locates_score",
+        "names_benchmark",
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\\multicolumn{1}{c}{LV-Eval $\\uparrow$} \\\\",
+       "roles": [
+        "locates_score",
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "Performance of models with CSKV on long-context benchmarks.",
+     "trained_on_benchmark_quote": null,
+     "reproducible_harness": "R2",
+     "repro_evidence": "We evaluate our method on LongChat-7B-v1.5-32k~\\cite{longchat} and Mistral-7B-Instruct-v0.2~\\cite{mistral}. \nWe evaluate our method on three widely-used long-context benchmarks: LongEval~\\cite{longchat}, LongBench~\\cite{longbench}, and LVEval~\\cite{lveval}.",
+     "parent_score": "0.13",
+     "confidence": 0.97
+    },
+    "n_changed": 13
+   },
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-09",
+   "release": null,
+   "maker": null,
+   "pk": "2409.10593",
+   "sysk": "cskv"
+  },
+  {
+   "m": "UtK",
+   "s": "95.6%",
+   "n": 95.6,
+   "sd": "95.6",
+   "conv": false,
+   "mk": "rate",
+   "mkname": "Rate",
+   "metric": "Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Rate",
+    "why": "this row reports Rate; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the LV-Eval table for “Llama3.1-UtK-base (7B)” with Rate = 95.6%. The extractor appears to have shortened/misnormalized the method name to UtK, but the numeric result belongs to the UtK method on LV-Eval.",
+   "bq": "We use two widely recognized benchmarks: RULER \\cite{hsieh2024ruler} and LV-Eval \\cite{yuan2024lveval}.",
+   "sq": "\\rowcolor{gray!30} \\modelname-base (7B) & 29.36 & 39.79 & \\textbf{21.02} & \\textbf{28.06} & \\textbf{38.99} & \\textbf{19.32} & \\textbf{95.6\\%}",
+   "ev": [],
+   "paper": "Untie the Knots: An Efficient Data Augmentation Strategy for Long-Context Pre-Tr",
+   "arxiv": "2409.04774",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We exclude the factrecall-en and factrecall-zh datasets, as factrecall-en and factrecall-zh are designed for pressure test of ``needle in haystack'', and they are not relevant to our work. Instead, we focus on evaluating real-world language tasks.",
+   "fsq_bad": null,
+   "cpq": "To reduce the influences from prompt engineering and minimize bias in automated evaluations, we assess 3-shot performance at 32K and 128K context lengths.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance on LV-Eval benchmark.",
+    "row_group": null,
+    "row_label": "-base (7B)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Models",
+      "header": "2*Models",
+      "direction": null,
+      "value": "-base (7B)"
+     },
+     {
+      "index": 1,
+      "group": "32K",
+      "header": "Average",
+      "direction": null,
+      "value": "29.36"
+     },
+     {
+      "index": 2,
+      "group": "32K",
+      "header": "Single-hop",
+      "direction": null,
+      "value": "39.79"
+     },
+     {
+      "index": 3,
+      "group": "32K",
+      "header": "Multi-hop",
+      "direction": null,
+      "value": "21.02"
+     },
+     {
+      "index": 4,
+      "group": "128K",
+      "header": "Average",
+      "direction": null,
+      "value": "28.06"
+     },
+     {
+      "index": 5,
+      "group": "128K",
+      "header": "Single-hop",
+      "direction": null,
+      "value": "38.99"
+     },
+     {
+      "index": 6,
+      "group": "128K",
+      "header": "Multi-hop",
+      "direction": null,
+      "value": "19.32"
+     },
+     {
+      "index": 7,
+      "group": "2*Rate",
+      "header": "2*Rate",
+      "direction": null,
+      "value": "95.6\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "Average",
+     "value": "29.36",
+     "group": "32K",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Single-hop",
+     "value": "39.79",
+     "group": "32K",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Multi-hop",
+     "value": "21.02",
+     "group": "32K",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Average",
+     "value": "28.06",
+     "group": "128K",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Single-hop",
+     "value": "38.99",
+     "group": "128K",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Multi-hop",
+     "value": "19.32",
+     "group": "128K",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Average",
+     "value": "29.36",
+     "group": "32K"
+    },
+    {
+     "header": "Single-hop",
+     "value": "39.79",
+     "group": "32K"
+    },
+    {
+     "header": "Multi-hop",
+     "value": "21.02",
+     "group": "32K"
+    },
+    {
+     "header": "Average",
+     "value": "28.06",
+     "group": "128K"
+    },
+    {
+     "header": "Single-hop",
+     "value": "38.99",
+     "group": "128K"
+    },
+    {
+     "header": "Multi-hop",
+     "value": "19.32",
+     "group": "128K"
+    },
+    {
+     "header": "2*Rate",
+     "value": "95.6\\%",
+     "group": "2*Rate"
+    }
+   ],
+   "align_why": "The table only reports Average/Single-hop/Multi-hop and Rate for LV-Eval, not the benchmark's own factrecall metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2 models; Llama3.1-base (for robustness evaluation)",
+   "year": 2024,
+   "when": "2024-09",
+   "release": null,
+   "maker": null,
+   "pk": "2409.04774",
+   "sysk": "utk"
+  },
+  {
+   "m": "MoA",
+   "s": "17.46",
+   "n": 17.46,
+   "sd": "17.5",
+   "conv": true,
+   "mk": "lv eval",
+   "mkname": "LV-Eval",
+   "metric": "LV-Eval",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "LV-Eval",
+    "why": "this row reports LV-Eval; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) thu-nics/MoA",
+   "url": "thu-nics/MoA",
+   "cov": "full",
+   "pushed": "2026-01-14T00:15:15Z",
+   "archived": false,
+   "stars": 159,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted table row is for the “\\name” method on LV-Eval. In the Llama3-8B section, the “\\name” row contains LV-Eval = 17.46, matching the claimed score and metric. MoA is a real method name/system, but the extracted row itself appears to be the paper's method placeholder rather than MoA; however the numeric value clearly belongs to the “\\name” row on LV-Eval.",
+   "bq": null,
+   "sq": "& \\name  & \\textbf{0.99} & \\textbf{1.00} & \\textbf{1.00} & \\textbf{17.46} & 42.97 & \\textbf{4.49} \\\\",
+   "ev": [
+    {
+     "quote": "We test long-context retrieval, understanding, and coherence abilities, using LongEval~\\citep{lmsys2023longeval} retrieval accuracy, LV-Eval~\\citep{yuan2024lveval}, and LongBench~\\citep{bai2023longbench} scores, as well as average perplexity across four datasets~\\citep{Dasigi2021Qasper,Fabbri2019MultiNews,li-roth-2002-trec1,hovy-etal-2001-trec2,lcc}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\begin{tabular}{ll|ccc|c|c|c}\n    \\toprule\n    &  & \\multicolumn{3}{c|}{Retrieve Acc. $\\uparrow$} & LV-Eval $\\uparrow$ & LongBench $\\uparrow$& PPL $\\downarrow$ \\\\\n    Model & Attention  & 4k & 8k & 16k & 16k & 0-16k& 8-12k \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& \\name  & \\textbf{0.99} & \\textbf{1.00} & \\textbf{1.00} & \\textbf{17.46} & 42.97 & \\textbf{4.49} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Mixture of Attention Spans: Optimizing LLM Inference Efficiency with Heterogeneo",
+   "arxiv": "2406.14909",
+   "raw": "\\name",
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparative analysis of retrieval accuracy, LV-Eval scores, LongBench scores, and perplexity for various models with different attention methods. All methods employ 50\\% density in decode stage. H2O uses dense prefill; StreamingLLM, InfLLM and MoA use sparse prefill. InfLLM for 70B model is excluded",
+    "row_group": "Vicuna-13B",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "Model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "Attention",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "Retrieve Acc.",
+      "header": "4k",
+      "direction": "higher_is_better",
+      "value": "0.99"
+     },
+     {
+      "index": 3,
+      "group": "Retrieve Acc.",
+      "header": "8k",
+      "direction": "higher_is_better",
+      "value": "1.00"
+     },
+     {
+      "index": 4,
+      "group": "Retrieve Acc.",
+      "header": "16k",
+      "direction": "higher_is_better",
+      "value": "1.00"
+     },
+     {
+      "index": 5,
+      "group": "LV-Eval",
+      "header": "16k",
+      "direction": "higher_is_better",
+      "value": "17.46"
+     },
+     {
+      "index": 6,
+      "group": "LongBench",
+      "header": "0-16k",
+      "direction": "higher_is_better",
+      "value": "42.97"
+     },
+     {
+      "index": 7,
+      "group": "PPL",
+      "header": "8-12k",
+      "direction": "lower_is_better",
+      "value": "4.49"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Vicuna-13B",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "4k",
+     "value": "0.99",
+     "group": "Retrieve Acc.",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "8k",
+     "value": "1.00",
+     "group": "Retrieve Acc.",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "16k",
+     "value": "1.00",
+     "group": "Retrieve Acc.",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "16k",
+     "value": "17.46",
+     "group": "LV-Eval",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "0-16k",
+     "value": "42.97",
+     "group": "LongBench",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "8-12k",
+     "value": "4.49",
+     "group": "PPL",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "16k",
+     "value": "17.46",
+     "group": "LV-Eval"
+    }
+   ],
+   "align_why": "The only LV-Eval column is the paper's own LV-Eval score, not the benchmark's factrecall metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": null,
+    "on_what": null,
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "vicuna-\\{7b, 13b\\}-v1.5-16k models and Llama-3-\\{8b, 70b\\}-Instruct-262k models",
+     "method_type_reason": "\\name is a solver method/attention design evaluated on LLMs, not an environment or benchmark harness.",
+     "score_settings": [
+      {
+       "setting": "Llama3-8B, LV-Eval 16k",
+       "score": "17.46",
+       "quote": "& \\name  & \\textbf{0.99} & \\textbf{1.00} & \\textbf{1.00} & \\textbf{17.46} & 42.97 & \\textbf{4.49} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Vicuna-7B, LV-Eval 16k",
+       "score": "5.61",
+       "quote": "& \\name  & \\textbf{1.00} & \\textbf{0.97} & \\textbf{0.57} & \\textbf{5.61} & \\textbf{33.96} & \\textbf{3.75} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Vicuna-13B, LV-Eval 16k",
+       "score": "7.16",
+       "quote": "& \\name  & \\textbf{0.99} & \\textbf{0.93} & \\textbf{0.49} & \\textbf{7.16} & \\textbf{38.77} & \\textbf{3.62} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Llama3-70B, LV-Eval 16k",
+       "score": "23.65",
+       "quote": "& \\name  & \\textbf{1.00} & \\textbf{1.00} & \\textbf{0.94} & \\textbf{23.65} & \\textbf{47.79} & \\textbf{3.75} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We test long-context retrieval, understanding, and coherence abilities, using LongEval~\\citep{lmsys2023longeval} retrieval accuracy, LV-Eval~\\citep{yuan2024lveval}, and LongBench~\\citep{bai2023longbench} scores, as well as average perplexity across four datasets~\\citep{Dasigi2021Qasper,Fabbri2019MultiNews,li-roth-2002-trec1,hovy-etal-2001-trec2,lcc}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We test long-context retrieval, understanding, and coherence abilities, using LongEval~\\citep{lmsys2023longeval} retrieval accuracy, LV-Eval~\\citep{yuan2024lveval}, and LongBench~\\citep{bai2023longbench} scores, as well as average perplexity across four datasets~\\citep{Dasigi2021Qasper,Fabbri2019MultiNews,li-roth-2002-trec1,hovy-etal-2001-trec2,lcc}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "& & \\multicolumn{3}{c|}{Retrieve Acc. $\\uparrow$} & LV-Eval $\\uparrow$ & LongBench $\\uparrow$& PPL $\\downarrow$ \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "evaluated_full_set": true,
+     "full_set_quote": "We test long-context retrieval, understanding, and coherence abilities, using LongEval~\\citep{lmsys2023longeval} retrieval accuracy, LV-Eval~\\citep{yuan2024lveval}, and LongBench~\\citep{bai2023longbench} scores, as well as average perplexity across four datasets~\\citep{Dasigi2021Qasper,Fabbri2019MultiNews,li-roth-2002-trec1,hovy-etal-2001-trec2,lcc}.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "We use vicuna-\\{7b, 13b\\}-v1.5-16k models~\\citep{vicuna2023} from LMSys and Llama-3-\\{8b, 70b\\}-Instruct-262k models~\\citep{meta2024llama3} from Gradient AI. \nWe test long-context retrieval, understanding, and coherence abilities, using LongEval~\\citep{lmsys2023longeval} retrieval accuracy, LV-Eval~\\citep{yuan2024lveval}, and LongBench~\\citep{bai2023longbench} scores, as well as average perplexity across four datasets~\\citep{Dasigi2021Qasper,Fabbri2019MultiNews,li-roth-2002-trec1,hovy-etal-2001-trec2,lcc}. \nPerformance experiments are restricted to eight A100-80GB GPUs over a 24-hour period, with Out-Of-Memory (OOM) and Out-Of-Time (OOT) conditions noted. ",
+     "evaluated_target": "parent",
+     "parent_score": "17.46",
+     "confidence": 0.93
+    },
+    "n_changed": 12
+   },
+   "backbone": "vicuna-{7b, 13b}-v1.5-16k; Llama-3-{8b, 70b}-Instruct-262k",
+   "year": 2024,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.14909",
+   "sysk": "moa"
+  },
+  {
+   "m": "GraphReader",
+   "s": "33.0",
+   "n": 33.0,
+   "sd": "33.0",
+   "conv": false,
+   "mk": "keyword recall based f",
+   "mkname": "keyword-recall-based F1 metric",
+   "metric": "LR-1, LR-2, and $F_1$*",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "LR-1, LR-2, and $F_1$*",
+    "why": "this row reports LR-1, LR-2, and $F_1$*; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) atharvabagde/GraphReader",
+   "url": "atharvabagde/GraphReader",
+   "cov": "mostly",
+   "pushed": "2024-10-21T02:36:10Z",
+   "archived": false,
+   "stars": 14,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quoted row is for \\\\ourmethod, which corresponds to GraphReader in the paper’s narrative. The last entry in the row is 33.0 under the 256k column for the optimized F1 metric (LR-1, LR-2, and F1*).",
+   "bq": "Additionally, we also incorporate HotpotWikiQA-mixup from LV-Eval~\\citep{Yuan2024LVEvalAB}, a multi-hop benchmark that features five levels of text length: 16k, 32k, 64k, 128k, and 256k.",
+   "sq": "\\ourmethod & $4k$ & \\textbf{42.0} & \\textbf{42.0} & \\textbf{38.2} & \\textbf{32.0} & \\textbf{38.0} & \\textbf{36.4} & \\textbf{30.0} & \\textbf{36.0} & \\textbf{32.9} & \\textbf{28.0} & \\textbf{34.0} & \\textbf{30.6} & \\textbf{30.0} & \\textbf{38.0} & \\textbf{33.0} \\\\",
+   "ev": [
+    {
+     "quote": "Additionally, we also incorporate HotpotWikiQA-mixup from LV-Eval~\\citep{Yuan2024LVEvalAB}, a multi-hop benchmark that features five levels of text length: 16k, 32k, 64k, 128k, and 256k.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{Performance~(\\%) of different baselines on datasets from LV-Eval, where $F_1$* donates LV-Eval's optimized $F_1$. The best performance and the second-best performance are denoted in bold and underlined fonts, respectively. We truncate to keep the longest possible initial fragment while preserving paragraph structure, in contexts that exceed the input window ($128k$ and $256k$) for GPT-4-128k.}",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "    \\ourmethod & $4k$ & \\textbf{42.0} & \\textbf{42.0} & \\textbf{38.2} & \\textbf{32.0} & \\textbf{38.0} & \\textbf{36.4} & \\textbf{30.0} & \\textbf{36.0} & \\textbf{32.9} & \\textbf{28.0} & \\textbf{34.0} & \\textbf{30.6} & \\textbf{30.0} & \\textbf{38.0} & \\textbf{33.0} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "GraphReader: Building Graph-based Agent to Enhance Long-Context Abilities of Lar",
+   "arxiv": "2406.14550",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "                    & HotpotWikiQA-mixup  & 142.4k & 370.8k & 250 \\\\",
+   "fsq_bad": null,
+   "cpq": "We truncate to keep the longest possible initial fragment while preserving paragraph structure, in contexts that exceed the input window ($128k$ and $256k$) for GPT-4-128k.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance~(\\%) of different baselines on datasets from LV-Eval, where F_1* donates LV-Eval's optimized F_1. The best performance and the second-best performance are denoted in bold and underlined fonts, respectively. We truncate to keep the longest possible initial fragment while preserving pa",
+    "row_group": "OpenAI Embedding Retrieval",
+    "row_label": "",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "4k"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "42.0"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "42.0"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "38.2"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "32.0"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "38.0"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "36.4"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "30.0"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "36.0"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "32.9"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "28.0"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "34.0"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "30.6"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "30.0"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "38.0"
+     },
+     {
+      "index": 16,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "33.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "OpenAI Embedding Retrieval",
+   "group_bad": null,
+   "axis": null,
+   "others": [
+    {
+     "header": null,
+     "value": "42.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "42.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "38.2",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "32.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "38.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "36.4",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "30.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "36.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "32.9",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "28.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "34.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "30.6",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "30.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "38.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "33.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header in the row corresponds to factrecall; the only visible header is \"4k\", which is a context length rather than a metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Experimental results on the LV-Eval dataset reveal that \\ourmethod, using a 4k context window, consistently outperforms GPT-4-128k across context lengths from 16k to 256k by a large margin.",
+    "claims_to_beat": "GPT-4-128k",
+    "on_what": "across context lengths from 16k to 256k",
+    "why_different_measure": "The paper does not say why it uses LR-1, LR-2, and F1* instead of LV-Eval’s usual factrecall measure.",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "LR-1",
+     "score": "30.0"
+    },
+    {
+     "metric": "LR-2",
+     "score": "38.0"
+    },
+    {
+     "metric": "and F_1*",
+     "score": "33.0"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "GraphReader is a SOLVER: it is a single agent system that plans, searches a graph with tools, and answers questions. It is not the benchmark environment or harness, and there is no evidence of multiple communicating agents.",
+     "score_settings": [
+      {
+       "setting": "HotpotWikiQA-mixup, 16k",
+       "score": "42.0",
+       "quote": "\\ourmethod & $4k$ & \\textbf{42.0} & \\textbf{42.0} & \\textbf{38.2} & \\textbf{32.0} & \\textbf{38.0} & \\textbf{36.4} & \\textbf{30.0} & \\textbf{36.0} & \\textbf{32.9} & \\textbf{28.0} & \\textbf{34.0} & \\textbf{30.6} & \\textbf{30.0} & \\textbf{38.0} & \\textbf{33.0} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "HotpotWikiQA-mixup, 32k",
+       "score": "42.0",
+       "quote": "\\ourmethod & $4k$ & \\textbf{42.0} & \\textbf{42.0} & \\textbf{38.2} & \\textbf{32.0} & \\textbf{38.0} & \\textbf{36.4} & \\textbf{30.0} & \\textbf{36.0} & \\textbf{32.9} & \\textbf{28.0} & \\textbf{34.0} & \\textbf{30.6} & \\textbf{30.0} & \\textbf{38.0} & \\textbf{33.0} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "HotpotWikiQA-mixup, 64k",
+       "score": "38.2",
+       "quote": "\\ourmethod & $4k$ & \\textbf{42.0} & \\textbf{42.0} & \\textbf{38.2} & \\textbf{32.0} & \\textbf{38.0} & \\textbf{36.4} & \\textbf{30.0} & \\textbf{36.0} & \\textbf{32.9} & \\textbf{28.0} & \\textbf{34.0} & \\textbf{30.6} & \\textbf{30.0} & \\textbf{38.0} & \\textbf{33.0} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "HotpotWikiQA-mixup, 128k",
+       "score": "32.0",
+       "quote": "\\ourmethod & $4k$ & \\textbf{42.0} & \\textbf{42.0} & \\textbf{38.2} & \\textbf{32.0} & \\textbf{38.0} & \\textbf{36.4} & \\textbf{30.0} & \\textbf{36.0} & \\textbf{32.9} & \\textbf{28.0} & \\textbf{34.0} & \\textbf{30.6} & \\textbf{30.0} & \\textbf{38.0} & \\textbf{33.0} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "HotpotWikiQA-mixup, 256k",
+       "score": "38.0",
+       "quote": "\\ourmethod & $4k$ & \\textbf{42.0} & \\textbf{42.0} & \\textbf{38.2} & \\textbf{32.0} & \\textbf{38.0} & \\textbf{36.4} & \\textbf{30.0} & \\textbf{36.0} & \\textbf{32.9} & \\textbf{28.0} & \\textbf{34.0} & \\textbf{30.6} & \\textbf{30.0} & \\textbf{38.0} & \\textbf{33.0} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "HotpotWikiQA-mixup, 256k ($F_1$*)",
+       "score": "33.0",
+       "quote": "\\ourmethod & $4k$ & \\textbf{42.0} & \\textbf{42.0} & \\textbf{38.2} & \\textbf{32.0} & \\textbf{38.0} & \\textbf{36.4} & \\textbf{30.0} & \\textbf{36.0} & \\textbf{32.9} & \\textbf{28.0} & \\textbf{34.0} & \\textbf{30.6} & \\textbf{30.0} & \\textbf{38.0} & \\textbf{33.0} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\ourmethod & $4k$ & \\textbf{42.0} & \\textbf{42.0} & \\textbf{38.2} & \\textbf{32.0} & \\textbf{38.0} & \\textbf{36.4} & \\textbf{30.0} & \\textbf{36.0} & \\textbf{32.9} & \\textbf{28.0} & \\textbf{34.0} & \\textbf{30.6} & \\textbf{30.0} & \\textbf{38.0} & \\textbf{33.0} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "Additionally, we also incorporate HotpotWikiQA-mixup from LV-Eval~\\citep{Yuan2024LVEvalAB}, a multi-hop benchmark that features five levels of text length: 16k, 32k, 64k, 128k, and 256k.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "\\multirow{3}{*}{\\textbf{Method}} & \\multirow{2}{*}{\\textbf{Input}} & \\multicolumn{15}{c}{\\textbf{HotpotWikiQA-mixup}} \\\\",
+     "full_set_quote": "HotpotWikiQA-mixup ... a multi-hop benchmark that features five levels of text length: 16k, 32k, 64k, 128k, and 256k.",
+     "changed_protocol_quote": "We employ several automatic evaluation metrics, \\ie $F_1$ score, Exact Match (EM) score, and an optimized $F_1$* score, as introduced by LV-Eval~\\cite{Yuan2024LVEvalAB}. Specifically, $F_1$* first computes the recall of golden answer keywords and only calculates the $F_1$ score if it exceeds a certain threshold. Otherwise, the score defaults to zero. Despite the cost-effectiveness of automatic metrics, their accuracy may be affected by the response format. Hence, we implement LLM Raters for answer correctness evaluation using an LLM, denoted as LLM-Rating-1 (LR-1) and LLM-Rating-1 (LR-2), following ReadAgent~\\citep{lee2024human}.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "In our experiments, we employ GPT-4-128k for both our method and baseline approaches, setting the temperature to 0.2.",
+     "repro_evidence": "The paper gives substantial implementation details and prompts, including: \"For \\ourmethod, the input window size is configured to 4k tokens unless stated otherwise. We limit the maximum chunk size to 2k tokens, initiate searches from 5 initial nodes, and impose a function call limit of 10 for each search path.\"",
+     "parent_score": "29.8",
+     "confidence": 0.94
+    },
+    "n_changed": 12
+   },
+   "backbone": "GPT-4-128k",
+   "year": 2024,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.14550",
+   "sysk": "graphreader"
+  },
+  {
+   "m": "Hunyuan-Large-Instruct",
+   "s": "81.92",
+   "n": 81.92,
+   "sd": "81.9",
+   "conv": true,
+   "mk": "lr 1 lr 2 and f 1",
+   "mkname": "LR-1, LR-2, and $F_1$*",
+   "metric": "LLM as an evaluator",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "LLM as an evaluator",
+    "why": "this row reports LLM as an evaluator; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt is the LV-Eval table for Hunyuan-Large-Instruct, and 81.92 is the value in the LV-Eval 0-32K column under the stated 'LLM as an evaluator' setup.",
+   "bq": "\\textbf{LV-Eval}. LV-Eval is a challenging long-context benchmark comprising $11$ distinct question-answering datasets, designed to test models across varying context lengths and challenging scenarios with confounding facts.",
+   "sq": "Hunyuan-Large-Instruct                                             & 94.39                                & 94.94                                  & 93.02                                   & 89.53                           & 81.92              ",
+   "ev": [
+    {
+     "quote": "\\caption{The performance of Hunyuan-Large-Instruct on RULER and LV-Eval.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "{ }                                            & \\multicolumn{4}{c|}{{ \\textbf{RULER}}}                                                                                                         & \\multicolumn{3}{c}{{ \\textbf{LV-Eval}}}                                                                \\\\ \n\\multirow{-2}{*}{{\\textbf{Model}}}            & {\\textbf{0-8K}} & {\\textbf{8K-32K}} & { \\textbf{32K-64K}} & { \\textbf{64K-128K}} & { \\textbf{0-32K}} & { \\textbf{32K-64K}} & { \\textbf{64K-128K}} \\\\ \\hline",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Hunyuan-Large-Instruct                                             & 94.39                                & 94.94                                  & 93.02                                   & 89.53                           & 81.92",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Hunyuan-Large: An Open-Source MoE Model with 52 Billion Activated Parameters by ",
+   "arxiv": "2411.02265",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "To address the high false-negative rates caused by overly stringent original metrics, we employed LLM as an evaluator, providing a more accurate reflection of model performance.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "The performance of Hunyuan-Large-Instruct on RULER and LV-Eval. 0.99!",
+    "row_group": "LV-Eval",
+    "row_label": "Hunyuan-Large-Instruct",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Hunyuan-Large-Instruct"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "94.39"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "94.94"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "93.02"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "89.53"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "81.92"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "LV-Eval",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": null,
+     "value": "94.39",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "94.94",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "93.02",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "89.53",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "81.92",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header names factrecall or an obvious equivalent, and the row only shows unnamed numeric results.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "We conduct a thorough evaluation of Hunyuan-Large's superior performance across various benchmarks including language understanding and generation, logical reasoning, mathematical problem-solving, coding, long-context, and aggregated tasks, where it outperforms LLama3.1-70B and exhibits comparable performance when compared to the significantly larger LLama3.1-405B model.",
+    "claims_to_beat": "LLama3.1-70B and LLama3.1-405B",
+    "on_what": "various benchmarks including language understanding and generation, logical reasoning, mathematical problem-solving, coding, long-context, and aggregated tasks",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "LLama3.1-70B-Instruct",
+     "backbone_quote": "We select LLama3.1-70B-Instruct as a strong baseline due to its well-documented strength in processing extended contexts.",
+     "method_type_reason": "This is a SOLVER: the paper reports the Hunyuan-Large-Instruct model’s scores on LV-Eval. It is not the benchmark’s own harness or reference implementation.",
+     "score_settings": [
+      {
+       "setting": "0-32K",
+       "score": "81.92",
+       "quote": "Hunyuan-Large-Instruct                                             & 94.39                                & 94.94                                  & 93.02                                   & 89.53                           & 81.92              ",
+       "verified": true
+      },
+      {
+       "setting": "32K-64K",
+       "score": "74.70",
+       "quote": "Hunyuan-Large-Instruct                                             & 94.39                                & 94.94                                  & 93.02                                   & 89.53                           & 81.92              ",
+       "verified": false
+      },
+      {
+       "setting": "64K-128K",
+       "score": "73.42",
+       "quote": "Hunyuan-Large-Instruct                                             & 94.39                                & 94.94                                  & 93.02                                   & 89.53                           & 81.92              ",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "\textbf{LV-Eval}. LV-Eval is a challenging long-context benchmark comprising $11$ distinct question-answering datasets, designed to test models across varying context lengths and challenging scenarios with confounding facts.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\textbf{LV-Eval}. LV-Eval is a challenging long-context benchmark comprising $11$ distinct question-answering datasets, designed to test models across varying context lengths and challenging scenarios with confounding facts.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "Hunyuan-Large-Instruct                                             & 94.39                                & 94.94                                  & 93.02                                   & 89.53                           & 81.92              ",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "evaluated_full_set": true,
+     "full_set_quote": "LV-Eval is a challenging long-context benchmark comprising $11$ distinct question-answering datasets, designed to test models across varying context lengths and challenging scenarios with confounding facts.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt reports benchmark results and describes using an LLM judge, but does not provide public runnable code or a fully specified evaluation harness for LV-Eval in the excerpt.",
+     "evaluated_target": "parent",
+     "parent_score": "81.92",
+     "confidence": 0.91
+    },
+    "n_changed": 13
+   },
+   "backbone": "Hunyuan-Large-Instruct",
+   "year": 2024,
+   "when": "2024-11",
+   "release": null,
+   "maker": null,
+   "pk": "2411.02265",
+   "sysk": "hunyuanlarge"
+  },
+  {
+   "m": "Qwen2.5-72B-Instruct",
+   "s": "53.9",
+   "n": 53.9,
+   "sd": "53.9",
+   "conv": false,
+   "mk": "llm as an evaluator",
+   "mkname": "LLM as an evaluator",
+   "metric": "score",
+   "sub": "frontier",
+   "sub_why": "Plain model name with size; no added task-specific wrapper",
+   "mnote": {
+    "kind": "other",
+    "label": "score",
+    "why": "this row reports score; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 0,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt shows the Qwen2.5-72B-Instruct row, DCA+YaRN variant, with LV-Eval scores across lengths. The 128K entry is 53.9, matching the claim.",
+   "bq": "Qwen2.5-72B-Instruct, despite being trained on sequences limited to 32k tokens, consistently outperformed the Qwen2.5-14B-Instruct-1M model across all sequence lengths in the LV-Eval benchmark when augmented with our length extrapolation method, DCA+YaRN.",
+   "sq": "& DCA+YaRN & 128K &  &  &  \\bf53.9 & \\bf50.9 & \\bf45.2 & {8.72} \\\\",
+   "ev": [
+    {
+     "quote": "LV-Eval~\\citep{yuan2024lveval}: This benchmark tests a model's ability to understand numerous evidence fragments simultaneously.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "The results from the three benchmarks are detailed in Tables \\ref{tab:ruler} and \\ref{tab:lveval}.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Qwen2.5-1M Technical Report",
+   "arxiv": "2501.15383",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "The maximum data length is 256K tokens.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": {
+    "caption": "Performance of Qwen2.5 Models on LV-Eval and LongBench-Chat. DCA+YaRN does not change the model behavior within its training length.",
+    "row_group": "57.5",
+    "row_label": "",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "4-8",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "DCA+YaRN"
+     },
+     {
+      "index": 2,
+      "group": "2[2]*Claimed",
+      "header": "2[2]*Claimed",
+      "direction": null,
+      "value": "128K"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": "16K",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": "32K",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": "64K",
+      "direction": null,
+      "value": "53.9"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": "128K",
+      "direction": null,
+      "value": "50.9"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": "256K",
+      "direction": null,
+      "value": "45.2"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "8.72"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "57.5",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "64K",
+     "value": "53.9",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "128K",
+     "value": "50.9",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "256K",
+     "value": "45.2",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "8.72",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column is labeled factrecall or an obvious synonym of it; the visible headers are just context-length columns (16K, 32K, 64K, 128K, 256K) and DCA+YaRN, not the benchmark metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-72B-Instruct",
+   "year": 2025,
+   "when": "2025-01",
+   "release": null,
+   "maker": null,
+   "pk": "2501.15383",
+   "sysk": "qwen2572binstruct"
+  },
+  {
+   "m": "XpandA",
+   "s": "17.4",
+   "n": 17.4,
+   "sd": "17.4",
+   "conv": false,
+   "mk": "keyword recall based f",
+   "mkname": "keyword-recall-based F1 metric",
+   "metric": "keyword-recall-based F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "keyword-recall-based F",
+    "why": "this row reports keyword-recall-based F1; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt shows a table row for XpandA with multiple numbers across length levels; the first value 17.4 matches the claimed score. The surrounding paper context is about the XpandA method and long-context benchmarks, so this appears to be a real result on the stated benchmark, likely the first column of LV-Eval under keyword-recall-based F1.",
+   "bq": "\\textbf{Datasets.} We conduct comprehensive experiments on long context datasets  from \\textbf{LongBench} \\cite{bai2024longbench}, \\textbf{LV-Eval} \\cite{yuan2024lveval}, $\\infty$\\textbf{Bench} \\cite{zhang-etal-2024-bench} and two benchmarks \\textbf{MRCR}\\footnote{\\href{https://huggingface.co/datasets/openai/mrcr}{https://huggingface.co/datasets/openai/mrcr}}, {\\bf GraphWalks}\\footnote{\\href{https://huggingface.co/datasets/openai/graphwalks}{https://huggingface.co/datasets/openai/graphwalks}}  released by \\textbf{OpenAI}  (Table~\\ref{tab:dataset_stats}):",
+   "sq": "& XpandA & \\cellcolor{blue!25}17.4 & \\cellcolor{blue!25}13.9 & \\cellcolor{blue!25}40.5 & \\cellcolor{blue!25}25.8 & \\cellcolor{blue!25}32.5 & \\cellcolor{blue!25}15.3 \\\\",
+   "ev": [
+    {
+     "quote": "\\multicolumn{2}{c}{LV-Eval} & \\multicolumn{2}{c}{$\\infty$Bench} & \\multicolumn{2}{c}{OpenAI}   \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{Datasets.} We conduct comprehensive experiments on long context datasets  from \\textbf{LongBench} \\cite{bai2024longbench}, \\textbf{LV-Eval} \\cite{yuan2024lveval}, $\\infty$\\textbf{Bench} \\cite{zhang-etal-2024-bench} and two benchmarks \\textbf{MRCR}\\footnote{\\href{https://huggingface.co/datasets/openai/mrcr}{https://huggingface.co/datasets/openai/mrcr}}, {\\bf GraphWalks}\\footnote{\\href{https://huggingface.co/datasets/openai/graphwalks}{https://huggingface.co/datasets/openai/graphwalks}}  released by \\textbf{OpenAI}  (Table~\\ref{tab:dataset_stats}):",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Long Context Scaling: Divide and Conquer via Multi-Agent Question-driven Collabo",
+   "arxiv": "2505.20625",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Avg len & 99.7k & 95.4k & 256k & 256k & 80k & 200k & 1m & 1m",
+   "fsq_bad": null,
+   "cpq": "Eval Metric & F1 & F1 &  keyword-recall-based F1 &  keyword-recall-based F1 & Accuracy & Accuracy & F1 & Seq Match \\\\ \\bottomrule",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": {
+    "caption": "Overall Performance evaluation of XpandA on benchmarks for Question-Answering, Code, Miscellaneous, and Retrieval, showing XpandA achieved optimal or leading Performance over full-context, RAG and previous agent-based works across multiple domains. The darker blue areas indicate the globally o",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)3-6 (lr)7-8 (lr)9-9 (lr)10-10 LLMs",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "Method",
+      "direction": null,
+      "value": "XpandA"
+     },
+     {
+      "index": 2,
+      "group": "Question Answering",
+      "header": "HotpotQA",
+      "direction": null,
+      "value": "17.4"
+     },
+     {
+      "index": 3,
+      "group": "Question Answering",
+      "header": "Narr.QA",
+      "direction": null,
+      "value": "13.9"
+     },
+     {
+      "index": 4,
+      "group": "Question Answering",
+      "header": "CR",
+      "direction": null,
+      "value": "40.5"
+     },
+     {
+      "index": 5,
+      "group": "Question Answering",
+      "header": "MIR",
+      "direction": null,
+      "value": "25.8"
+     },
+     {
+      "index": 6,
+      "group": "Code Tasks",
+      "header": "Code.Debug",
+      "direction": null,
+      "value": "32.5"
+     },
+     {
+      "index": 7,
+      "group": "Code Tasks",
+      "header": "Code.Run",
+      "direction": null,
+      "value": "15.3"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "HotpotQA",
+     "value": "17.4",
+     "group": "Question Answering",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Narr.QA",
+     "value": "13.9",
+     "group": "Question Answering",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "CR",
+     "value": "40.5",
+     "group": "Question Answering",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MIR",
+     "value": "25.8",
+     "group": "Question Answering",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Code.Debug",
+     "value": "32.5",
+     "group": "Code Tasks",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Code.Run",
+     "value": "15.3",
+     "group": "Code Tasks",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "None of the listed headers matches LV-Eval's factrecall metric; the row only shows dataset/task names like HotpotQA and Code.Debug.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "We perform a comprehensive evaluation of XpandA on multiple long-context benchmarks with length varying from 1k to 1M, demonstrating XpandA's feasibility for processing ultra-long sequences and its significant effectiveness in enhancing the long-context capabilities of various LLMs by achieving 20\\% improvements and 1.5x inference speedup over baselines of full-context, RAG and previous agent-based methods.",
+    "claims_to_beat": "full-context, RAG and previous agent-based methods",
+    "on_what": "long-context capabilities on multiple benchmarks, with 20% improvements and 1.5x inference speedup",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "HotpotQA",
+     "score": "17.4"
+    },
+    {
+     "metric": "Narr.QA",
+     "score": "13.9"
+    },
+    {
+     "metric": "CR",
+     "score": "40.5"
+    },
+    {
+     "metric": "MIR",
+     "score": "25.8"
+    },
+    {
+     "metric": "Code.Debug",
+     "score": "32.5"
+    },
+    {
+     "metric": "Code.Run",
+     "score": "15.3"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-7B-Instruct-1M",
+   "year": 2025,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.20625",
+   "sysk": "xpanda"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 1,
+ "legitimacy": "ok",
+ "independent_adopters": 15,
+ "official": false,
+ "board_failed": null
+}

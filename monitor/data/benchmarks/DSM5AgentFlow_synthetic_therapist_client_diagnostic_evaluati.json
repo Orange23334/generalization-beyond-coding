@@ -1,0 +1,974 @@
+{
+ "name": "DSM5AgentFlow synthetic therapist-client diagnostic evaluation",
+ "short": "DSM5AgentFlow synthetic therapist-client…",
+ "tier": "D1",
+ "tier_reason": "1 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+ "run_value": {
+  "tier": "D1",
+  "reason": "1 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": null,
+  "needs_env": [
+   "a simulator"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "healthcare / mental health",
+ "year": 2025,
+ "sota_claim": "79.45% accuracy (macro F1 74.86%, weighted F1 81.62%) in an API-error-excluded reanalysis; defining paper reports the same Qwen-QWQ holder at 70% accuracy / 72% recall / 77% F1.",
+ "openness": "open-weights",
+ "primary_metric": "f1",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "coherence": {
+   "names": [
+    "Coherence"
+   ],
+   "quote": "\\item \\textbf{Coherence}: \\textit{BERTScore} \\cite{zhang2020bertscoreevaluatingtextgeneration} is computed between successive conversation turns to assess logical flow or semantic coherence.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "readability": {
+   "names": [
+    "Readability"
+   ],
+   "quote": "\\item \\textbf{Readability}: \\textit{\\acf{FKG}}, \\textit{\\acf{GFI}} and \\textit{\\acf{FRE}} estimate the U.S. school grade level or reading ease of a passage using sentence length and word‐syllable counts, thereby gauging the professional register and accessibility of the conversation.",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "fkg": {
+   "names": [
+    "FKG"
+   ],
+   "quote": "\\item \\textbf{Readability}: \\textit{\\acf{FKG}}, \\textit{\\acf{GFI}} and \\textit{\\acf{FRE}} estimate the U.S. school grade level or reading ease of a passage using sentence length and word‐syllable counts, thereby gauging the professional register and accessibility of the conversation.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "gfi": {
+   "names": [
+    "GFI"
+   ],
+   "quote": "\\item \\textbf{Readability}: \\textit{\\acf{FKG}}, \\textit{\\acf{GFI}} and \\textit{\\acf{FRE}} estimate the U.S. school grade level or reading ease of a passage using sentence length and word‐syllable counts, thereby gauging the professional register and accessibility of the conversation.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "fre": {
+   "names": [
+    "FRE"
+   ],
+   "quote": "\\item \\textbf{Readability}: \\textit{\\acf{FKG}}, \\textit{\\acf{GFI}} and \\textit{\\acf{FRE}} estimate the U.S. school grade level or reading ease of a passage using sentence length and word‐syllable counts, thereby gauging the professional register and accessibility of the conversation.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "explainability": {
+   "names": [
+    "Explainability"
+   ],
+   "quote": "\\item \\textbf{Explainability}: \\acf{GFI} is also applied to the model-generated diagnostic rationales to quantify their comprehensibility and transparency.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "rubric based llm evalu": {
+   "names": [
+    "Rubric-based LLM evaluation"
+   ],
+   "quote": "\\item \\textbf{Rubric-based LLM evaluation}: Each conversation and diagnosis is scored by an LLM using a custom rubric with five criteria (See Table ~\\ref{tab:llm-rubric}).",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "precision": {
+   "names": [
+    "Precision"
+   ],
+   "quote": "\\item \\textbf{Classification metrics:} \\textit{Precision}, \\textit{Recall}, \\textit{F1-Score}, and \\textit{ROC-AUC} are calculated for strict matches between predicted and ground-truth DSM-5 codes.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "recall": {
+   "names": [
+    "Recall"
+   ],
+   "quote": "\\item \\textbf{Classification metrics:} \\textit{Precision}, \\textit{Recall}, \\textit{F1-Score}, and \\textit{ROC-AUC} are calculated for strict matches between predicted and ground-truth DSM-5 codes.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "f1": {
+   "names": [
+    "F1-Score",
+    "per-label F1 scores"
+   ],
+   "quote": "\\item \\textbf{Classification metrics:} \\textit{Precision}, \\textit{Recall}, \\textit{F1-Score}, and \\textit{ROC-AUC} are calculated for strict matches between predicted and ground-truth DSM-5 codes.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "auc": {
+   "names": [
+    "ROC-AUC"
+   ],
+   "quote": "\\item \\textbf{Classification metrics:} \\textit{Precision}, \\textit{Recall}, \\textit{F1-Score}, and \\textit{ROC-AUC} are calculated for strict matches between predicted and ground-truth DSM-5 codes.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "confusion matrix": {
+   "names": [
+    "Confusion matrix"
+   ],
+   "quote": "\\item \\textbf{Confusion matrix:} Analysis of systematic misclassifications.",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "accuracy": {
+   "names": [
+    "Diagnosis accuracy",
+    "accuracy"
+   ],
+   "quote": "\\item \\textbf{Diagnosis accuracy:} Comparison of predicted diagnosis and the ground-truth disorder profile.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 15,
+ "papers": 1,
+ "rowcount": 5,
+ "when": "2025-08",
+ "ver": "e12",
+ "arxiv": "2508.11398",
+ "rows": [
+  {
+   "m": "DSM5AgentFlow",
+   "s": "54.87%",
+   "n": 54.87,
+   "sd": "54.87%",
+   "conv": false,
+   "mk": "bertscore",
+   "mkname": null,
+   "metric": "BERTScore",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "BERTScore",
+    "why": "this row reports BERTScore; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the surrounding table exactly: GPT-4.1-Nano has BERTScore 54.87% on the conversation-quality evaluation table for this benchmark.",
+   "bq": "\nLLM-based agents have emerged as transformative tools capable of executing complex tasks through iterative planning and action, achieving significant advancements in understanding and addressing user needs.",
+   "sq": "GPT-4.1-Nano       & 54.87 \\% & & 53.81 & 8.96 & 5.23 \\\\",
+   "ev": [],
+   "paper": "Trustworthy AI Psychotherapy: Multi-Agent LLM Workflow for Counseling and Explai",
+   "arxiv": "2508.11398",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Conversation-quality evaluation on semantic coherence and readability across multiple LLM backbones. The symbol indicates higher is better and and indicate lower is better. !",
+    "row_group": null,
+    "row_label": "GPT-4.1-Nano",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*LLM",
+      "header": "(lr)2-3 (lr)4-6",
+      "direction": null,
+      "value": "GPT-4.1-Nano"
+     },
+     {
+      "index": 1,
+      "group": "Coherence",
+      "header": "BERTScore",
+      "direction": "higher_is_better",
+      "value": "54.87 \\%"
+     },
+     {
+      "index": 2,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 3,
+      "group": "Readability",
+      "header": "FRE",
+      "direction": "higher_is_better",
+      "value": "53.81"
+     },
+     {
+      "index": 4,
+      "group": "Readability",
+      "header": "FKG",
+      "direction": "lower_is_better",
+      "value": "8.96"
+     },
+     {
+      "index": 5,
+      "group": "Readability",
+      "header": "GFI",
+      "direction": "lower_is_better",
+      "value": "5.23"
+     }
+    ]
+   },
+   "col": "BERTScore",
+   "col_dir": "higher_is_better",
+   "group": "LLM",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "FRE",
+     "value": "53.81",
+     "group": "Readability",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "FKG",
+     "value": "8.96",
+     "group": "Readability",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "GFI",
+     "value": "5.23",
+     "group": "Readability",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The Coherence column header is BERTScore, which matches the benchmark’s own metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "BERTScore",
+     "score": "54.87"
+    },
+    {
+     "metric": "FRE",
+     "score": "53.81"
+    },
+    {
+     "metric": "FKG",
+     "score": "8.96"
+    },
+    {
+     "metric": "GFI",
+     "score": "5.23"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4.1-Nano",
+   "year": null,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.11398",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "Llama-4-scout-17b",
+   "s": "50.77%",
+   "n": 50.77,
+   "sd": "50.77%",
+   "conv": false,
+   "mk": "bertscore",
+   "mkname": null,
+   "metric": "BERTScore",
+   "sub": "frontier",
+   "sub_why": "Plain named model with version; paper says it is just a model",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table is a conversation-quality evaluation table on semantic coherence and readability, and the row for Llama-4-scout-17b reports BERTScore = 50.77% with additional readability metrics 61.67, 7.01, and 3.87. The extracted number matches the claimed method and metric exactly.",
+   "bq": "Llama-4-scout-17b & 50.77 \\% & & 61.67 & 7.01 & 3.87 \\\\",
+   "sq": "Llama-4-scout-17b & 50.77 \\% & & 61.67 & 7.01 & 3.87 \\\\",
+   "ev": [],
+   "paper": "Trustworthy AI Psychotherapy: Multi-Agent LLM Workflow for Counseling and Explai",
+   "arxiv": "2508.11398",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Conversation-quality evaluation on semantic coherence and readability across multiple LLM backbones. The symbol indicates higher is better and and indicate lower is better. !",
+    "row_group": null,
+    "row_label": "Llama-4-scout-17b",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*LLM",
+      "header": "(lr)2-3 (lr)4-6",
+      "direction": null,
+      "value": "Llama-4-scout-17b"
+     },
+     {
+      "index": 1,
+      "group": "Coherence",
+      "header": "BERTScore",
+      "direction": "higher_is_better",
+      "value": "50.77 \\%"
+     },
+     {
+      "index": 2,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 3,
+      "group": "Readability",
+      "header": "FRE",
+      "direction": "higher_is_better",
+      "value": "61.67"
+     },
+     {
+      "index": 4,
+      "group": "Readability",
+      "header": "FKG",
+      "direction": "lower_is_better",
+      "value": "7.01"
+     },
+     {
+      "index": 5,
+      "group": "Readability",
+      "header": "GFI",
+      "direction": "lower_is_better",
+      "value": "3.87"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "LLM",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "BERTScore",
+     "score": "50.77"
+    },
+    {
+     "metric": "FRE",
+     "score": "61.67"
+    },
+    {
+     "metric": "FKG",
+     "score": "7.01"
+    },
+    {
+     "metric": "GFI",
+     "score": "3.87"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.11398",
+   "sysk": "llama4scout17b"
+  },
+  {
+   "m": "Mistral-Saba-24b",
+   "s": "51.30%",
+   "n": 51.3,
+   "sd": "51.30%",
+   "conv": false,
+   "mk": "bertscore",
+   "mkname": null,
+   "metric": "BERTScore",
+   "sub": "frontier",
+   "sub_why": "Plain model name with size; not built or wrapped for task",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table is explicitly about conversation-quality evaluation on semantic coherence and readability. The row for Mistral-Saba-24b shows BERTScore = 51.30%, matching the claim exactly.",
+   "bq": "Mistral-Saba-24b   & 51.30 \\% &  & 49.58 & 8.99 & 4.35 \\\\",
+   "sq": "Mistral-Saba-24b   & 51.30 \\% &  & 49.58 & 8.99 & 4.35 \\\\",
+   "ev": [],
+   "paper": "Trustworthy AI Psychotherapy: Multi-Agent LLM Workflow for Counseling and Explai",
+   "arxiv": "2508.11398",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Conversation-quality evaluation on semantic coherence and readability across multiple LLM backbones. The symbol indicates higher is better and and indicate lower is better. !",
+    "row_group": null,
+    "row_label": "Mistral-Saba-24b",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*LLM",
+      "header": "(lr)2-3 (lr)4-6",
+      "direction": null,
+      "value": "Mistral-Saba-24b"
+     },
+     {
+      "index": 1,
+      "group": "Coherence",
+      "header": "BERTScore",
+      "direction": "higher_is_better",
+      "value": "51.30 \\%"
+     },
+     {
+      "index": 2,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 3,
+      "group": "Readability",
+      "header": "FRE",
+      "direction": "higher_is_better",
+      "value": "49.58"
+     },
+     {
+      "index": 4,
+      "group": "Readability",
+      "header": "FKG",
+      "direction": "lower_is_better",
+      "value": "8.99"
+     },
+     {
+      "index": 5,
+      "group": "Readability",
+      "header": "GFI",
+      "direction": "lower_is_better",
+      "value": "4.35"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "LLM",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "BERTScore",
+     "score": "51.30"
+    },
+    {
+     "metric": "FRE",
+     "score": "49.58"
+    },
+    {
+     "metric": "FKG",
+     "score": "8.99"
+    },
+    {
+     "metric": "GFI",
+     "score": "4.35"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.11398",
+   "sysk": "mistralsaba24b"
+  },
+  {
+   "m": "Qwen-QWQ-32b",
+   "s": "50.68%",
+   "n": 50.68,
+   "sd": "50.68%",
+   "conv": false,
+   "mk": "bertscore",
+   "mkname": null,
+   "metric": "BERTScore",
+   "sub": "frontier",
+   "sub_why": "Plain named model Qwen-QWQ-32b, no added system described",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table is a conversation-quality evaluation on semantic coherence and readability. The quoted row for Qwen-QWQ-32b shows BERTScore 50.68%, followed by FRE 51.10, FKG 8.70, and GFI 4.21. This matches the claimed method and metric on this benchmark. Qwen-QWQ-32b is a real model/system name.",
+   "bq": "Qwen-QWQ-32b       & 50.68 \\% & & 51.10 & 8.70 & 4.21 \\\\",
+   "sq": "Qwen-QWQ-32b       & 50.68 \\% & & 51.10 & 8.70 & 4.21 \\\\",
+   "ev": [],
+   "paper": "Trustworthy AI Psychotherapy: Multi-Agent LLM Workflow for Counseling and Explai",
+   "arxiv": "2508.11398",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Conversation-quality evaluation on semantic coherence and readability across multiple LLM backbones. The symbol indicates higher is better and and indicate lower is better. !",
+    "row_group": null,
+    "row_label": "Qwen-QWQ-32b",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*LLM",
+      "header": "(lr)2-3 (lr)4-6",
+      "direction": null,
+      "value": "Qwen-QWQ-32b"
+     },
+     {
+      "index": 1,
+      "group": "Coherence",
+      "header": "BERTScore",
+      "direction": "higher_is_better",
+      "value": "50.68 \\%"
+     },
+     {
+      "index": 2,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 3,
+      "group": "Readability",
+      "header": "FRE",
+      "direction": "higher_is_better",
+      "value": "51.10"
+     },
+     {
+      "index": 4,
+      "group": "Readability",
+      "header": "FKG",
+      "direction": "lower_is_better",
+      "value": "8.70"
+     },
+     {
+      "index": 5,
+      "group": "Readability",
+      "header": "GFI",
+      "direction": "lower_is_better",
+      "value": "4.21"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "LLM",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "BERTScore",
+     "score": "50.68"
+    },
+    {
+     "metric": "FRE",
+     "score": "51.10"
+    },
+    {
+     "metric": "FKG",
+     "score": "8.70"
+    },
+    {
+     "metric": "GFI",
+     "score": "4.21"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.11398",
+   "sysk": "qwenqwq32b"
+  },
+  {
+   "m": "GPT-4.1-Nano",
+   "s": "54.87%",
+   "n": 54.87,
+   "sd": "54.87%",
+   "conv": false,
+   "mk": "bertscore",
+   "mkname": null,
+   "metric": "BERTScore",
+   "sub": "frontier",
+   "sub_why": "Plain model name GPT-4.1-Nano, no added architecture described",
+   "mnote": {
+    "kind": "other",
+    "label": "BERTScore",
+    "why": "this row reports BERTScore; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table explicitly lists GPT-4.1-Nano with BERTScore 54.87% in the coherence column, matching the claimed row and benchmark context.",
+   "bq": "GPT-4.1-Nano       & 54.87 \\% & & 53.81 & 8.96 & 5.23 \\\\",
+   "sq": "GPT-4.1-Nano       & 54.87 \\% & & 53.81 & 8.96 & 5.23 \\\\",
+   "ev": [],
+   "paper": "Trustworthy AI Psychotherapy: Multi-Agent LLM Workflow for Counseling and Explai",
+   "arxiv": "2508.11398",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Conversation-quality evaluation on semantic coherence and readability across multiple LLM backbones. The symbol indicates higher is better and and indicate lower is better. !",
+    "row_group": null,
+    "row_label": "GPT-4.1-Nano",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*LLM",
+      "header": "(lr)2-3 (lr)4-6",
+      "direction": null,
+      "value": "GPT-4.1-Nano"
+     },
+     {
+      "index": 1,
+      "group": "Coherence",
+      "header": "BERTScore",
+      "direction": "higher_is_better",
+      "value": "54.87 \\%"
+     },
+     {
+      "index": 2,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 3,
+      "group": "Readability",
+      "header": "FRE",
+      "direction": "higher_is_better",
+      "value": "53.81"
+     },
+     {
+      "index": 4,
+      "group": "Readability",
+      "header": "FKG",
+      "direction": "lower_is_better",
+      "value": "8.96"
+     },
+     {
+      "index": 5,
+      "group": "Readability",
+      "header": "GFI",
+      "direction": "lower_is_better",
+      "value": "5.23"
+     }
+    ]
+   },
+   "col": "BERTScore",
+   "col_dir": "higher_is_better",
+   "group": "LLM",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "FRE",
+     "value": "53.81",
+     "group": "Readability",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "FKG",
+     "value": "8.96",
+     "group": "Readability",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "GFI",
+     "value": "5.23",
+     "group": "Readability",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The Coherence column header is BERTScore, which matches the benchmark’s own metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "BERTScore",
+     "score": "54.87"
+    },
+    {
+     "metric": "FRE",
+     "score": "53.81"
+    },
+    {
+     "metric": "FKG",
+     "score": "8.96"
+    },
+    {
+     "metric": "GFI",
+     "score": "5.23"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.11398",
+   "sysk": "\u0000system"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "single_paper_evalset",
+ "independent_adopters": 0,
+ "official": false,
+ "board_failed": null
+}

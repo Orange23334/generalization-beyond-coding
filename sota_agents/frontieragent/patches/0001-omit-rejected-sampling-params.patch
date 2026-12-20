@@ -1,0 +1,226 @@
+Patch against FrontierAgent, https://github.com/ApodexAI/FrontierAgent, commit
+9e533db6f6c34d16037ee5ec964c479d0eb51cde. FrontierAgent is licensed under the Apache License, Version 2.0 (licenses/Apache-2.0.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/apodex/llm.py b/apodex/llm.py
+index 98a11e8..19bf109 100644
+--- a/apodex/llm.py
++++ b/apodex/llm.py
+@@ -26,14 +26,24 @@ def build_llm(cfg: ModelConfig) -> LLMClient:
+         # langchain ``max_tokens`` maps onto OpenAI ``max_completion_tokens``.
+         "max_completion_tokens": cfg.max_tokens,
+     }
++    # FRONTIERAGENT_OMIT_SAMPLING drops the sampling parameters an endpoint refuses. The shared
++    # backbone's endpoint serves gpt-5.x with the default temperature only, and
++    # rejects `top_k` outright ("Unknown parameter: 'top_k'"), so the agent loop dies on turn 1
++    # with a 400 before it can call a single tool. `temperature` has no None state on ModelConfig,
++    # so a profile cannot express "do not send it" and this switch is the only place it can be
++    # dropped. Unset, upstream behaviour is unchanged.
++    import os as _os
++    _omit = {p.strip() for p in _os.environ.get("FRONTIERAGENT_OMIT_SAMPLING", "").split(",") if p.strip()}
++    if "temperature" in _omit:
++        kwargs.pop("temperature", None)
+     # Neither is an ``OpenAIClient`` parameter, and neither is a
+     # Chat-Completions field, so both ride ``extra_body`` — the same route the
+     # workflow profile loaders use. Omitted entirely when unset, so a profile
+     # that says nothing keeps the server's own defaults.
+     extra_body: dict[str, Any] = {}
+-    if cfg.top_p is not None:
++    if cfg.top_p is not None and "top_p" not in _omit:
+         extra_body["top_p"] = cfg.top_p
+-    if cfg.top_k is not None:
++    if cfg.top_k is not None and "top_k" not in _omit:
+         extra_body["top_k"] = cfg.top_k
+     if extra_body:
+         kwargs["extra_body"] = extra_body
+diff --git a/frontier_agent/infra/summary_llm.py b/frontier_agent/infra/summary_llm.py
+index c43cbac..0766ade 100644
+--- a/frontier_agent/infra/summary_llm.py
++++ b/frontier_agent/infra/summary_llm.py
+@@ -1,6 +1,12 @@
+ """Secondary-LLM content summarization for long web pages."""
+ from __future__ import annotations
+ 
++
++def _omit_llm_params() -> set[str]:
++    """Parameters this endpoint refuses; see FRONTIERAGENT_OMIT_SAMPLING in apodex/llm.py."""
++    import os as _os
++    return {k.strip() for k in _os.environ.get("FRONTIERAGENT_OMIT_SAMPLING", "").split(",") if k.strip()}
++
+ import asyncio
+ import logging
+ from contextvars import ContextVar, Token
+@@ -248,8 +254,7 @@ def _build_payload(model: str, prompt: str) -> dict:
+             "model": model,
+             "max_completion_tokens": 8192,
+             "messages": [{"role": "user", "content": prompt}],
+-            "reasoning_effort": "minimal",
+-            "service_tier": "flex",
++            **({} if _omit_llm_params() & {"reasoning_effort", "service_tier"} else {"reasoning_effort": "minimal", "service_tier": "flex"}),
+         }
+     payload: dict = {
+         "model": model,
+diff --git a/plugins/tools/web_fetch_aligned.py b/plugins/tools/web_fetch_aligned.py
+index 305e052..f37e940 100644
+--- a/plugins/tools/web_fetch_aligned.py
++++ b/plugins/tools/web_fetch_aligned.py
+@@ -442,8 +442,17 @@ async def _extract_with_candidate(
+     if "gpt" in model:
+         payload["max_completion_tokens"] = payload.pop("max_tokens")
+         if "gpt-5" in model.lower() or "gpt5" in model.lower():
+-            payload["service_tier"] = "flex"
+-            payload["reasoning_effort"] = "minimal"
++            # The shared backbone's endpoint refuses both of upstream's values here ("Unsupported value:
++            # 'reasoning_effort' does not support 'minimal'", "service_tier='flex' is not supported").
++            # The retry ladder below drops service_tier on failure but not reasoning_effort, so with
++            # them every condensing call fails and pages are never condensed.
++            # FRONTIERAGENT_OMIT_SAMPLING drops service_tier up front.
++            import os as _os
++            _om = {k.strip() for k in _os.environ.get("FRONTIERAGENT_OMIT_SAMPLING", "").split(",") if k.strip()}
++            if "service_tier" not in _om:
++                payload["service_tier"] = "flex"
++            if "reasoning_effort" not in _om:
++                payload["reasoning_effort"] = "minimal"
+     # Self-hosted reasoning models behind SGLang: extraction is an
+     # auxiliary call — disable thinking so the reasoning prefix doesn't
+     # eat the whole budget and return content=None. These keys match the
+diff --git a/plugins/tools/web_search_aligned.py b/plugins/tools/web_search_aligned.py
+index dfbfc22..aee317b 100644
+--- a/plugins/tools/web_search_aligned.py
++++ b/plugins/tools/web_search_aligned.py
+@@ -243,6 +243,73 @@ def _format_results_plaintext(organic_results: list[dict]) -> str:
+     return "\n".join(lines)
+ 
+ 
++async def _search_single_query_provider(
++    query: str,
++    num: int | None,
++) -> list[dict]:
++    """One query through the MODEL PROVIDER's own web_search tool.
++
++    Added for the comparison with a coding agent, not upstream, and selected only by
++    ``FRONTIERAGENT_SEARCH_BACKEND=provider``. Codex reaches web search through the model
++    provider (`-c web_search=live`); this agent reaches it through Serper. Leaving those in
++    place would put a search-vendor difference inside a system-vs-system comparison, so this backend
++    calls the same `/responses` tool Codex uses and both arms search one index.
++
++    WHAT IT DOES NOT PRESERVE, and the tool's docstring promises some of it. The provider answers in
++    prose with ``url_citation`` annotations rather than a ranked list, so THE CITATIONS ARE THE
++    RESULTS: ordering is citation order, not Google's ``position``; ``snippet`` is the surrounding
++    ANSWER text rather than the page's own snippet; and ``date``, ``gl``/``hl``, ``location``,
++    ``tbs``, ``page`` and ``autocorrect`` have no analogue and are dropped. What IS preserved is the
++    output contract the prompts depend on -- the numbered ``Title / Snippet / URL`` block built by
++    ``_format_results_plaintext`` -- and both result filters this module applies to Serper rows,
++    ``_is_banned_url`` and ``is_snippet_blocked_result``.
++    """
++    import os as _os
++
++    from openai import AsyncOpenAI
++
++    api_key = _os.environ.get("OPENAI_API_KEY", "")
++    base_url = _os.environ.get("OPENAI_BASE_URL") or None
++    model = _os.environ.get("FRONTIERAGENT_SEARCH_MODEL") or _os.environ.get("OPENAI_MODEL", "")
++    if not api_key or not model:
++        return []
++
++    tool: dict[str, Any] = {"type": "web_search"}
++    # The benchmark's own host allowlist, when it has one -- the same list Codex is given.
++    allowed = [d.strip() for d in _os.environ.get("SEARCH_ALLOWED_DOMAINS", "").split(",") if d.strip()]
++    if allowed:
++        tool["filters"] = {"allowed_domains": allowed}
++
++    client = AsyncOpenAI(api_key=api_key, base_url=base_url)
++    try:
++        resp = await client.responses.create(model=model, input=query, tools=[tool])
++    except Exception:
++        record_api_request("provider_web_search", requests=0, errors=1)
++        raise
++    record_api_request("provider_web_search")
++
++    organic: list[dict] = []
++    seen: set[str] = set()
++    for item in getattr(resp, "output", []) or []:
++        if getattr(item, "type", "") != "message":
++            continue
++        for content in getattr(item, "content", []) or []:
++            text = getattr(content, "text", "") or ""
++            for ann in getattr(content, "annotations", []) or []:
++                url = getattr(ann, "url", "") or ""
++                if not url or url in seen:
++                    continue
++                seen.add(url)
++                start = getattr(ann, "start_index", 0) or 0
++                end = getattr(ann, "end_index", 0) or 0
++                snippet = text[max(0, start - 200):end][:400] if end > start else text[:400]
++                row = {"title": getattr(ann, "title", "") or url, "link": url, "snippet": snippet}
++                if _is_banned_url(url) or is_snippet_blocked_result(row):
++                    continue
++                organic.append(row)
++    return organic[: (num if num is not None else 10)]
++
++
+ @tool(name="web_search")
+ async def web_search_aligned(
+     q: str | list[str],
+@@ -269,7 +336,9 @@ async def web_search_aligned(
+     Returns:
+         Numbered plain-text list of search results, each with Title, Snippet, and URL
+     """
+-    if not _serper_api_key():
++    import os as _os
++    _backend = (_os.environ.get("FRONTIERAGENT_SEARCH_BACKEND") or "serper").strip().lower()
++    if _backend != "provider" and not _serper_api_key():
+         return "[ERROR]: SERPER_API_KEY environment variable not set."
+ 
+     # The reference tool accepts ``Union[str, List[str]]`` and tolerates JSON-encoded
+@@ -283,7 +352,9 @@ async def web_search_aligned(
+     try:
+         all_organic: list[list[dict]] = await asyncio.gather(
+             *[
+-                _search_single_query(
++                _search_single_query_provider(qry, num)
++                if _backend == "provider"
++                else _search_single_query(
+                     qry, gl, hl, location, num, tbs, page, autocorrect,
+                 )
+                 for qry in queries
+diff --git a/workflows/agent_team/profile.py b/workflows/agent_team/profile.py
+index 706f53c..d05aded 100644
+--- a/workflows/agent_team/profile.py
++++ b/workflows/agent_team/profile.py
+@@ -395,9 +395,18 @@ def _build_leg(cfg: dict[str, Any]) -> LLMClient:
+         provider = cfg.get("_provider_label") or cfg.get("provider") or "openai"
+         return with_provider_stamp(protocol_client, provider)
+ 
+-    extra_body: dict[str, Any] = dict(cfg.get("extra_body") or {})
++    # FRONTIERAGENT_OMIT_SAMPLING drops the sampling parameters an endpoint refuses; see
++    # apodex/llm.py for the same switch on the single-agent path. The shared backbone's
++    # endpoint serves gpt-5.x at its default temperature only and rejects `top_k` outright
++    # ("Unknown parameter: 'top_k'"), which kills the agent loop on turn 1 with a 400. The
++    # benchmark profile's own comment argues temperature must leave 0 to avoid a deadlock on a
++    # self-hosted sglang model; its measurement (2) records that an endpoint which IGNORES
++    # temperature escapes anyway, which is this endpoint's case. Unset, upstream is unchanged.
++    import os as _os
++    _omit = {k.strip() for k in _os.environ.get("FRONTIERAGENT_OMIT_SAMPLING", "").split(",") if k.strip()}
++    extra_body: dict[str, Any] = {k: v for k, v in dict(cfg.get("extra_body") or {}).items() if k not in _omit}
+     # Fold vLLM / SGLang sampling extensions into extra_body.
+-    if (top_p := cfg.get("top_p")) is not None:
++    if (top_p := cfg.get("top_p")) is not None and "top_p" not in _omit:
+         extra_body.setdefault("top_p", top_p)
+     repetition_penalty = cfg.get("repetition_penalty")
+     if (
+@@ -426,11 +435,12 @@ def _build_leg(cfg: dict[str, Any]) -> LLMClient:
+         or "openai"
+     )
+ 
++    _temp_kw = {} if "temperature" in _omit else {"temperature": cfg.get("temperature", 0.0)}
+     client = OpenAIClient(
+         model=cfg["model"],
+         api_key=cfg.get("api_key", "dummy"),
+         base_url=cfg.get("base_url"),
+-        temperature=cfg.get("temperature", 0.0),
++        **_temp_kw,
+         # int(): env-var substitution in the profile YAML always yields a
+         # string, and this value goes straight into the request body.
+         max_completion_tokens=int(cfg.get("max_tokens") or 65536),

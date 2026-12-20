@@ -1,0 +1,38 @@
+Patch against REMem, https://github.com/intuit-ai-research/REMem, commit
+d87840be922c9815a3c97ec24d9c25e4af5c295a (upstream license: Apache-2.0). The context and removed
+lines are upstream code; the added lines are modifications made for the paper's comparison.
+
+diff --git a/src/remem/llm/openai_gpt.py b/src/remem/llm/openai_gpt.py
+index 1c1826e..1322dc6 100644
+--- a/src/remem/llm/openai_gpt.py
++++ b/src/remem/llm/openai_gpt.py
+@@ -221,11 +221,29 @@ class CacheOpenAI(BaseLLM):
+             if "chat_template_kwargs" not in params["extra_body"]:
+                 params["extra_body"]["chat_template_kwargs"] = {}
+             params["extra_body"]["chat_template_kwargs"]["enable_thinking"] = kwargs.get("enable_thinking", False)
++        # Params the endpoint refuses are dropped rather than sent. Changed for the
++        # comparison, not upstream. The backbone model serves only its default
++        # temperature and 400s on any explicit value, and BaseConfig sets temperature=0 for every
++        # call, so without the drop every fact-extraction call fails. REMEM_DROP_PARAMS
++        # overrides the list; empty restores upstream's behaviour.
++        _drop = os.environ.get("REMEM_DROP_PARAMS", "temperature")
++        for _k in (x.strip() for x in _drop.split(",") if x.strip()):
++            params.pop(_k, None)
++
+         try:
+             response = self.openai_client.chat.completions.create(**params)
+             response_message = response.choices[0].message.content
+         except Exception as e:
++            # RE-RAISED, which upstream does not do. Upstream logs and falls through to the
++            # `metadata` dict below, where `response_message` is unbound -- so an API failure
++            # becomes `UnboundLocalError: cannot access local variable 'response_message'`, the
++            # caller records that as an extraction exception, and the sample still counts as
++            # successful, with ExactMatch 0.0.
++            #
++            # An agent that never built its index and scores a clean 0 is worse than one that
++            # crashes: the 0 goes into a results table as a measurement. Fail loudly instead.
+             logger.error(f"LLM API call failed: {e}")
++            raise
+ 
+         metadata = {
+             "prompt": messages,

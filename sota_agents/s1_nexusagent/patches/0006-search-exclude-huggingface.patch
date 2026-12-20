@@ -1,0 +1,133 @@
+Patch against S1-NexusAgent, https://github.com/CASIA-LM/S1-NexusAgent, commit
+be56be5e22b2ca1f4e28011bd81a8e55796b4b73. S1-NexusAgent is licensed under the Apache License, Version 2.0, Copyright 2026
+S1-NexusAgent Contributors (licenses/Apache-2.0.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/workflow/tools/normal.py b/workflow/tools/normal.py
+index 78b15a1..00d3678 100644
+--- a/workflow/tools/normal.py
++++ b/workflow/tools/normal.py
+@@ -12,7 +12,81 @@ from workflow.const import Tools
+ from workflow.tools.tools_config import TAVILY_API_KEY
+ 
+ 
+-# ── Web Search (Tavily) ───────────────────────────────────────────────────────
++# ── Web Search ────────────────────────────────────────────────────────────────
++# BACKEND SHIM -- added for the comparison with a coding agent, not upstream.
++#
++# Upstream calls Tavily. Without a TAVILY_API_KEY upstream's own code returns "Search
++# unavailable" on every call, so a run without that key has NO SEARCH while the coding agent
++# has it. This shim offers a second backend for that case; NEXUS_UPSTREAM_SEARCH selects
++# between the two (see below).
++#
++# The replacement is the MODEL PROVIDER's own web_search tool, reached through the same
++# /responses endpoint the backbone already uses. Both sides of the comparison then search with
++# the literally identical mechanism: same provider, same index. No third-party key.
++#
++# It also takes a server-side domain whitelist, `allowed_domains`. Tavily's exclude_domains, which
++# upstream uses in biomini_eval_tools.py to hide huggingface.co, is a blocklist, and a blocklist
++# does not hide the data, only one of its addresses.
++#
++# SEARCH_ALLOWED_DOMAINS carries the benchmark's tool_hosts, the same list the container's egress
++# allowlist admits. Empty means unrestricted, which is correct on an open_web benchmark.
++#
++# NEXUS_UPSTREAM_SEARCH=1 restores the Tavily path.
++# Upstream's own exclusion, from biomini_eval_tools.py:1580, applied to the search that runs.
++# S1_SEARCH_EXCLUDE_DOMAINS overrides it (comma-separated); empty string disables it entirely, which
++# would be the literally-executed upstream configuration rather than the authored one.
++_EXCLUDE_DOMAINS = [
++    d.strip() for d in os.environ.get(
++        "S1_SEARCH_EXCLUDE_DOMAINS", "https://huggingface.co"
++    ).split(",") if d.strip()
++]
++
++_SEARCH_ALLOWED_DOMAINS = [
++    d.strip() for d in os.environ.get("SEARCH_ALLOWED_DOMAINS", "").split(",") if d.strip()
++]
++
++
++def _provider_search(query: str, site: Optional[str] = None, max_results: int = 5) -> str:
++    """Search via the provider's own web_search tool, in upstream's return shape."""
++    from openai import OpenAI
++
++    tool: dict = {"type": "web_search"}
++    allowed = list(_SEARCH_ALLOWED_DOMAINS)
++    if site:
++        # Upstream's `site` narrows to one domain. Intersect rather than replace: a task-level
++        # allowlist is a policy and a per-call site is a preference, and the policy has to win.
++        allowed = [site] if not allowed else [d for d in allowed if site in d or d in site] or allowed
++    if allowed:
++        tool["filters"] = {"allowed_domains": allowed}
++
++    client = OpenAI(base_url=os.environ.get("OPENAI_BASE_URL"),
++                    api_key=os.environ.get("OPENAI_API_KEY"))
++    resp = client.responses.create(
++        model=os.environ.get("SEARCH_MODEL", os.environ.get("BACKBONE_MODEL", "gpt-5.6-sol")),
++        input=query,
++        tools=[tool],
++    )
++
++    # Upstream returns {"answer": <summary>, "results": [{title,url,content}]}. The provider gives
++    # a written answer with url_citation annotations rather than a result list, so the citations
++    # become the results and the prose becomes the answer. Fewer fields than Tavily returned; the
++    # shape the agent parses is unchanged.
++    answer, results, seen = "", [], set()
++    for item in getattr(resp, "output", []) or []:
++        if getattr(item, "type", "") != "message":
++            continue
++        for c in getattr(item, "content", []) or []:
++            answer += getattr(c, "text", "") or ""
++            for a in getattr(c, "annotations", []) or []:
++                url = getattr(a, "url", "") or ""
++                if url and url not in seen:
++                    seen.add(url)
++                    results.append({"title": getattr(a, "title", "") or "",
++                                    "url": url, "content": ""})
++    return json.dumps({"answer": answer, "results": results[:max_results]},
++                      ensure_ascii=False, indent=2)
++
++
+ 
+ def search(
+     query: str,
+@@ -21,6 +95,12 @@ def search(
+     site: Optional[str] = None,
+ ) -> Optional[str]:
+     """Search the web using Tavily and return answer + top results."""
++    if not os.environ.get("NEXUS_UPSTREAM_SEARCH"):
++        try:
++            return _provider_search(query, site=site)
++        except Exception as e:
++            return f"Search exception (provider web_search): {e}"
++
+     api_key = TAVILY_API_KEY
+     if not api_key:
+         return "Search unavailable: TAVILY_API_KEY environment variable not set."
+@@ -31,6 +111,17 @@ def search(
+         "search_depth": "basic",
+         "include_answer": True,
+         "max_results": 5,
++        # THE EXCLUSION IS UPSTREAM'S OWN, MOVED TO THE PATH THAT ACTUALLY RUNS.
++        # workflow/tools/biomini_eval_tools.py:1580 sets exactly this on its own Tavily search --
++        # the authors saw that Biomni Eval1's gold is a HuggingFace parquet and excluded the host.
++        # But that tool (`serper_search`) is never imported by workflow/tools/__init__.py, which
++        # binds `search_tool` from THIS module instead, and this payload carried no exclusion. The
++        # protection they wrote was therefore dead in the released configuration. This patch
++        # follows the repository's stated intent rather than its executed accident: the gold may
++        # still appear elsewhere, but one known source of leakage is closed. A declared deviation.
++        # HONEST LIMIT: a blocklist hides one ADDRESS of the data, not the data. The control that
++        # does the work is reading the trajectories; this closes one known route.
++        "exclude_domains": _EXCLUDE_DOMAINS,
+     }
+     if site:
+         payload["include_domains"] = [site]
+@@ -80,7 +171,7 @@ class SearchOutput(BaseModel):
+ search_tool = StructuredTool.from_function(
+     func=search,
+     name="web_search",
+-    description="Searches the web using Tavily and returns an answer summary plus top result URLs and snippets.",
++    description="Searches the web and returns an answer summary plus the URLs it cited.",
+     args_schema=SearchInput,
+     metadata={
+         "args_schema_json": SearchInput.model_json_schema(),

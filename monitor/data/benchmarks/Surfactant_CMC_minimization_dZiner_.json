@@ -1,0 +1,1471 @@
+{
+ "name": "Surfactant CMC minimization (dZiner)",
+ "short": "Surfactant CMC minimization (dZiner)",
+ "tier": "C",
+ "tier_reason": "has an opponent (dZiner at 91.0 on success rate with doma) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (dZiner at 91.0 on success rate with doma) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "dZiner",
+   "score": "91.0",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "dZiner",
+   "score": "91.0",
+   "metric": "success rate with doma",
+   "kind": "sas"
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 1,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "our recorded comparator",
+   "why": "a claim that something beats it did not survive checking: REFUTED on two of the explicit refute criteria at once: the 'stronger method' is a variant of our own comparator (same dZiner framework, same 100-molecules-per-task protocol, same metric, only the backbone differs) and it is our comparator's own paper reporting a different configuration. Nothing external beats dZiner h",
+   "version": "sotaholder1"
+  },
+  "eval_n": null,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": true
+ },
+ "domain": "materials science / chemistry (surfactant inverse design)",
+ "year": 2024,
+ "sota_claim": "Claude 3.5 Sonnet in dZiner: 137% avg log(CMC) improvement (w/ domain knowledge); 92% success rate lower log(CMC), 96% valid SMILES; best single run logCMC 1.785 -> -1.109 (~2.9 log-unit reduction)",
+ "openness": "open-source",
+ "primary_metric": "expected cmc",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "expected cmc": {
+   "names": [
+    "expected CMC"
+   ],
+   "quote": "Given these considerations, we apply dZiner to the rational design of surfactant molecules, with the objective of generating synthesizable molecules that minimize their expected CMC in water at room temperature.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": true
+  },
+  "log cmc": {
+   "names": [
+    "log(CMC)"
+   ],
+   "quote": "In analyzing the Sonnet 3.5 agent generated iterations, the agent was able to initially reduce the log(CMC) by first extending the hydrophobic tail of the initial molecule.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "chemically valid surfa": {
+   "names": [
+    "chemically valid surfactant molecules"
+   ],
+   "quote": "In the resulting benchmarking, Sonnet 3.5 agent generally performed better than the one using GPT-4o, generating a larger proportion of chemically valid surfactant molecules (Table~\\ref{tab:benchmark}).",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "score": {
+   "names": [
+    "SA score"
+   ],
+   "quote": "Throughout the iterations, the SA score ranged from 2.80 to 3.93, where the candidate molecule with the lowest CMC achieved an SA score of 3.33, only slightly more synthetically complex than the initial candidate molecule.",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "tanimoto similarity": {
+   "names": [
+    "Tanimoto similarity"
+   ],
+   "quote": "The Tanimoto similarity between the initial surfactant molecule and the final molecule was 0.41, demonstrating that for this design task, dZiner is able to make significant and creative changes to the initial molecule over the course of an experiment.",
+   "hib": false,
+   "scale": "0-1",
+   "headline": false
+  }
+ },
+ "own_metric_mix": [
+  [
+   "success rate",
+   5
+  ],
+  [
+   "unspecified",
+   3
+  ]
+ ],
+ "citers": 16,
+ "papers": 1,
+ "rowcount": 8,
+ "when": "2024-10",
+ "ver": "e12",
+ "arxiv": "2410.03963",
+ "rows": [
+  {
+   "m": "dZiner",
+   "s": "91",
+   "n": 91.0,
+   "sd": "91.0",
+   "conv": true,
+   "mk": "success rate with doma",
+   "mkname": "success rate with Domain-knowledge (%)",
+   "metric": "Success Rate with Domain-knowledge (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Success Rate with Doma",
+    "why": "this row reports Success Rate with Domain-knowledge (%); this benchmark is scored on expected cmc"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": "sas",
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R2",
+   "rwhy": "R2 (full) mehradans92/dZiner",
+   "url": "mehradans92/dZiner",
+   "cov": "full",
+   "pushed": "2026-05-13T18:29:06Z",
+   "archived": false,
+   "stars": 45,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt is from the CMC task table. The row \"Lower log(CMC)\" under Success Rate with Domain-knowledge (%) shows GPT-4o = 91 and Claude 3.5 Sonnet = 92. The claimed method/backbone/metric combination matches the Claude 3.5 Sonnet domain-knowledge result for dZiner on the CMC benchmark.",
+   "bq": "\\caption{dZiner's success rates for the three inverse design tasks with different target properties, evaluated over the generation of 100 molecules per task.",
+   "sq": "& \\textbf{Lower log(CMC)}                                         & 55   & 81   & 91   & 92 \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{dZiner's success rates for the three inverse design tasks with different target properties, evaluated over the generation of 100 molecules per task.",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "dZiner: Rational Inverse Design of Materials with AI Agents",
+   "arxiv": "2410.03963",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "dZiner's success rates for the three inverse design tasks with different target properties, evaluated over the generation of 100 molecules per task. Primary objectives for each task are in bold. The baselines include model runs without retrieving domain-knowledge (design guidelines) from the scient",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Target Property",
+      "header": "Target Property",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Criteria",
+      "header": "Criteria",
+      "direction": null,
+      "value": "Lower log(CMC)"
+     },
+     {
+      "index": 2,
+      "group": "Success Rate without Domain-knowledge (\\%)",
+      "header": "GPT-4o (baseline)",
+      "direction": null,
+      "value": "55"
+     },
+     {
+      "index": 3,
+      "group": "Success Rate without Domain-knowledge (\\%)",
+      "header": "Claude 3.5 Sonnet (baseline)",
+      "direction": null,
+      "value": "81"
+     },
+     {
+      "index": 4,
+      "group": "Success Rate with Domain-knowledge (\\%)",
+      "header": "GPT-4o",
+      "direction": null,
+      "value": "91"
+     },
+     {
+      "index": 5,
+      "group": "Success Rate with Domain-knowledge (\\%)",
+      "header": "Claude 3.5 Sonnet",
+      "direction": null,
+      "value": "92"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": [
+    {
+     "header": "GPT-4o (baseline)",
+     "value": "55",
+     "group": "Success Rate without Domain-knowledge (\\%)",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Claude 3.5 Sonnet (baseline)",
+     "value": "81",
+     "group": "Success Rate without Domain-knowledge (\\%)",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "GPT-4o",
+     "value": "91",
+     "group": "Success Rate with Domain-knowledge (\\%)",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Claude 3.5 Sonnet",
+     "value": "92",
+     "group": "Success Rate with Domain-knowledge (\\%)",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "GPT-4o (baseline)",
+     "value": "55",
+     "group": "Success Rate without Domain-knowledge (\\%)"
+    },
+    {
+     "header": "Claude 3.5 Sonnet (baseline)",
+     "value": "81",
+     "group": "Success Rate without Domain-knowledge (\\%)"
+    },
+    {
+     "header": "GPT-4o",
+     "value": "91",
+     "group": "Success Rate with Domain-knowledge (\\%)"
+    },
+    {
+     "header": "Claude 3.5 Sonnet",
+     "value": "92",
+     "group": "Success Rate with Domain-knowledge (\\%)"
+    }
+   ],
+   "align_why": "The benchmark’s own metric is Success Rate with Domain-knowledge (%), but this table reports success rates split by with/without domain knowledge and by model, not the benchmark’s named metric itself.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": {
+    "claim_quote": "In specific, the agent leverages domain-specific insights from foundational scientific literature to propose new materials with enhanced chemical properties, iteratively evaluating them using relevant surrogate models in a rational design process, while accounting for design constraints.",
+    "claims_to_beat": "the paper does not explicitly state a head-to-head beat on the Surfactant CMC minimization (dZiner) benchmark row",
+    "on_what": "enhanced chemical properties in a rational inverse-design process with surrogate-model evaluation and design constraints",
+    "why_different_measure": "the paper does not say; it presents the agent as using domain knowledge and surrogate models for rational inverse design, which is a different capability than the benchmark’s success-rate score",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "GPT-4o (baseline)",
+     "score": "55"
+    },
+    {
+     "metric": "Claude 3.5 Sonnet (baseline)",
+     "score": "81"
+    },
+    {
+     "metric": "GPT-4o",
+     "score": "91"
+    },
+    {
+     "metric": "Claude 3.5 Sonnet",
+     "score": "92"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Claude 3.5 Sonnet",
+   "year": null,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.03963",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "GPT-4o (baseline)",
+   "s": "55",
+   "n": 55.0,
+   "sd": "55",
+   "conv": false,
+   "mk": "lower log cmc",
+   "mkname": "lower log(CMC)",
+   "metric": "Success Rate without Domain-knowledge (%) / Lower log(CMC)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the Task 1: CMC row under the 'Success Rate without Domain-knowledge (%)' section, and 55 is exactly the GPT-4o (baseline) value for 'Lower log(CMC)'.",
+   "bq": "& \\textbf{Lower log(CMC)}                                         & 55   & 81   & 91   & 92 \\\\",
+   "sq": "& \\textbf{Lower log(CMC)}                                         & 55   & 81   & 91   & 92 \\\\",
+   "ev": [],
+   "paper": "dZiner: Rational Inverse Design of Materials with AI Agents",
+   "arxiv": "2410.03963",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "dZiner's success rates for the three inverse design tasks with different target properties, evaluated over the generation of 100 molecules per task. Primary objectives for each task are in bold. The baselines include model runs without retrieving domain-knowledge (design guidelines) from the scient",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Target Property",
+      "header": "Target Property",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Criteria",
+      "header": "Criteria",
+      "direction": null,
+      "value": "Lower log(CMC)"
+     },
+     {
+      "index": 2,
+      "group": "Success Rate without Domain-knowledge (\\%)",
+      "header": "GPT-4o (baseline)",
+      "direction": null,
+      "value": "55"
+     },
+     {
+      "index": 3,
+      "group": "Success Rate without Domain-knowledge (\\%)",
+      "header": "Claude 3.5 Sonnet (baseline)",
+      "direction": null,
+      "value": "81"
+     },
+     {
+      "index": 4,
+      "group": "Success Rate with Domain-knowledge (\\%)",
+      "header": "GPT-4o",
+      "direction": null,
+      "value": "91"
+     },
+     {
+      "index": 5,
+      "group": "Success Rate with Domain-knowledge (\\%)",
+      "header": "Claude 3.5 Sonnet",
+      "direction": null,
+      "value": "92"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "GPT-4o (baseline)",
+     "score": "55"
+    },
+    {
+     "metric": "Claude 3.5 Sonnet (baseline)",
+     "score": "81"
+    },
+    {
+     "metric": "GPT-4o",
+     "score": "91"
+    },
+    {
+     "metric": "Claude 3.5 Sonnet",
+     "score": "92"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.03963",
+   "sysk": "gpt4obaseline"
+  },
+  {
+   "m": "Claude 3.5 Sonnet (baseline)",
+   "s": "81",
+   "n": 81.0,
+   "sd": "81",
+   "conv": false,
+   "mk": "lower log cmc",
+   "mkname": "lower log(CMC)",
+   "metric": "Success Rate without Domain-knowledge (%) / Lower log(CMC)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted table row for Task 1: CMC, criterion Lower log(CMC), shows Claude 3.5 Sonnet (baseline) = 81 under Success Rate without Domain-knowledge (%). This matches the claimed row exactly.",
+   "bq": "& \\textbf{Lower log(CMC)}                                         & 55   & 81   & 91   & 92 \\\\",
+   "sq": "& \\textbf{Lower log(CMC)}                                         & 55   & 81   & 91   & 92 \\\\",
+   "ev": [],
+   "paper": "dZiner: Rational Inverse Design of Materials with AI Agents",
+   "arxiv": "2410.03963",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "dZiner's success rates for the three inverse design tasks with different target properties, evaluated over the generation of 100 molecules per task. Primary objectives for each task are in bold. The baselines include model runs without retrieving domain-knowledge (design guidelines) from the scient",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Target Property",
+      "header": "Target Property",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Criteria",
+      "header": "Criteria",
+      "direction": null,
+      "value": "Lower log(CMC)"
+     },
+     {
+      "index": 2,
+      "group": "Success Rate without Domain-knowledge (\\%)",
+      "header": "GPT-4o (baseline)",
+      "direction": null,
+      "value": "55"
+     },
+     {
+      "index": 3,
+      "group": "Success Rate without Domain-knowledge (\\%)",
+      "header": "Claude 3.5 Sonnet (baseline)",
+      "direction": null,
+      "value": "81"
+     },
+     {
+      "index": 4,
+      "group": "Success Rate with Domain-knowledge (\\%)",
+      "header": "GPT-4o",
+      "direction": null,
+      "value": "91"
+     },
+     {
+      "index": 5,
+      "group": "Success Rate with Domain-knowledge (\\%)",
+      "header": "Claude 3.5 Sonnet",
+      "direction": null,
+      "value": "92"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "GPT-4o (baseline)",
+     "score": "55"
+    },
+    {
+     "metric": "Claude 3.5 Sonnet (baseline)",
+     "score": "81"
+    },
+    {
+     "metric": "GPT-4o",
+     "score": "91"
+    },
+    {
+     "metric": "Claude 3.5 Sonnet",
+     "score": "92"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.03963",
+   "sysk": "claude35sonnetbaseline"
+  },
+  {
+   "m": "GPT-4o",
+   "s": "91",
+   "n": 91.0,
+   "sd": "91",
+   "conv": false,
+   "mk": "lower log cmc",
+   "mkname": "lower log(CMC)",
+   "metric": "Success Rate with Domain-knowledge (%) / Lower log(CMC)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted table row is for Task 1: CMC, metric Lower log(CMC), and the GPT-4o column under with Domain-knowledge is 91. This matches the claimed method and benchmark. GPT-4o is a real system.",
+   "bq": "& \\textbf{Lower log(CMC)}                                         & 55   & 81   & 91   & 92 \\\\",
+   "sq": "& \\textbf{Lower log(CMC)}                                         & 55   & 81   & 91   & 92 \\\\",
+   "ev": [],
+   "paper": "dZiner: Rational Inverse Design of Materials with AI Agents",
+   "arxiv": "2410.03963",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "dZiner's success rates for the three inverse design tasks with different target properties, evaluated over the generation of 100 molecules per task. Primary objectives for each task are in bold. The baselines include model runs without retrieving domain-knowledge (design guidelines) from the scient",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Target Property",
+      "header": "Target Property",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Criteria",
+      "header": "Criteria",
+      "direction": null,
+      "value": "Lower log(CMC)"
+     },
+     {
+      "index": 2,
+      "group": "Success Rate without Domain-knowledge (\\%)",
+      "header": "GPT-4o (baseline)",
+      "direction": null,
+      "value": "55"
+     },
+     {
+      "index": 3,
+      "group": "Success Rate without Domain-knowledge (\\%)",
+      "header": "Claude 3.5 Sonnet (baseline)",
+      "direction": null,
+      "value": "81"
+     },
+     {
+      "index": 4,
+      "group": "Success Rate with Domain-knowledge (\\%)",
+      "header": "GPT-4o",
+      "direction": null,
+      "value": "91"
+     },
+     {
+      "index": 5,
+      "group": "Success Rate with Domain-knowledge (\\%)",
+      "header": "Claude 3.5 Sonnet",
+      "direction": null,
+      "value": "92"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "GPT-4o (baseline)",
+     "score": "55"
+    },
+    {
+     "metric": "Claude 3.5 Sonnet (baseline)",
+     "score": "81"
+    },
+    {
+     "metric": "GPT-4o",
+     "score": "91"
+    },
+    {
+     "metric": "Claude 3.5 Sonnet",
+     "score": "92"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.03963",
+   "sysk": "gpt4o"
+  },
+  {
+   "m": "Claude 3.5 Sonnet",
+   "s": "92",
+   "n": 92.0,
+   "sd": "92",
+   "conv": false,
+   "mk": "lower log cmc",
+   "mkname": "lower log(CMC)",
+   "metric": "Success Rate with Domain-knowledge (%) / Lower log(CMC)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the CMC task row and the 'Lower log(CMC)' criterion, with columns for GPT-4o baseline, Claude 3.5 Sonnet baseline, GPT-4o, and Claude 3.5 Sonnet. The 92 value is the with-domain-knowledge score for Claude 3.5 Sonnet, matching the claimed row.",
+   "bq": "& \\textbf{Lower log(CMC)}                                         & 55   & 81   & 91   & 92 \\\\",
+   "sq": "& \\textbf{Lower log(CMC)}                                         & 55   & 81   & 91   & 92 \\\\",
+   "ev": [],
+   "paper": "dZiner: Rational Inverse Design of Materials with AI Agents",
+   "arxiv": "2410.03963",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "dZiner's success rates for the three inverse design tasks with different target properties, evaluated over the generation of 100 molecules per task. Primary objectives for each task are in bold. The baselines include model runs without retrieving domain-knowledge (design guidelines) from the scient",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Target Property",
+      "header": "Target Property",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Criteria",
+      "header": "Criteria",
+      "direction": null,
+      "value": "Lower log(CMC)"
+     },
+     {
+      "index": 2,
+      "group": "Success Rate without Domain-knowledge (\\%)",
+      "header": "GPT-4o (baseline)",
+      "direction": null,
+      "value": "55"
+     },
+     {
+      "index": 3,
+      "group": "Success Rate without Domain-knowledge (\\%)",
+      "header": "Claude 3.5 Sonnet (baseline)",
+      "direction": null,
+      "value": "81"
+     },
+     {
+      "index": 4,
+      "group": "Success Rate with Domain-knowledge (\\%)",
+      "header": "GPT-4o",
+      "direction": null,
+      "value": "91"
+     },
+     {
+      "index": 5,
+      "group": "Success Rate with Domain-knowledge (\\%)",
+      "header": "Claude 3.5 Sonnet",
+      "direction": null,
+      "value": "92"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "GPT-4o (baseline)",
+     "score": "55"
+    },
+    {
+     "metric": "Claude 3.5 Sonnet (baseline)",
+     "score": "81"
+    },
+    {
+     "metric": "GPT-4o",
+     "score": "91"
+    },
+    {
+     "metric": "Claude 3.5 Sonnet",
+     "score": "92"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.03963",
+   "sysk": "claude35sonnet"
+  },
+  {
+   "m": "Claude 3.5 Sonnet (baseline)",
+   "s": "86",
+   "n": 86.0,
+   "sd": "86",
+   "conv": false,
+   "mk": "average log cmc",
+   "mkname": "average log(CMC)",
+   "metric": "Improvement without Domain-knowledge (%) / Average Log(CMC)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The table row is for Task 1: CMC and the metric is Average log(CMC). The quoted value 86 appears under the Claude 3.5 Sonnet (baseline) column in the Improvement without Domain-knowledge (%) section, matching the claimed method and metric.",
+   "bq": "& \\textbf{Average log(CMC)}                                        & 34   & 86   & 95   & 137 \\\\",
+   "sq": "& \\textbf{Average log(CMC)}                                        & 34   & 86   & 95   & 137 \\\\",
+   "ev": [],
+   "paper": "dZiner: Rational Inverse Design of Materials with AI Agents",
+   "arxiv": "2410.03963",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "dZiner's improvement rates for the primary objectives in the three inverse design tasks with different target properties, evaluated over the generation of 100 molecules per task. On average, improvements are determined by comparing the best candidate from each run to the initial candidate (iteration",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Target Property",
+      "header": "Target Property",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Criteria",
+      "header": "Criteria",
+      "direction": null,
+      "value": "Average log(CMC)"
+     },
+     {
+      "index": 2,
+      "group": "Improvement without Domain-knowledge (\\%)",
+      "header": "GPT-4o (baseline)",
+      "direction": null,
+      "value": "34"
+     },
+     {
+      "index": 3,
+      "group": "Improvement without Domain-knowledge (\\%)",
+      "header": "Claude 3.5 Sonnet (baseline)",
+      "direction": null,
+      "value": "86"
+     },
+     {
+      "index": 4,
+      "group": "Improvement with Domain-knowledge (\\%)",
+      "header": "GPT-4o",
+      "direction": null,
+      "value": "95"
+     },
+     {
+      "index": 5,
+      "group": "Improvement with Domain-knowledge (\\%)",
+      "header": "Claude 3.5 Sonnet",
+      "direction": null,
+      "value": "137"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.03963",
+   "sysk": "claude35sonnetbaseline"
+  },
+  {
+   "m": "GPT-4o",
+   "s": "95",
+   "n": 95.0,
+   "sd": "95",
+   "conv": false,
+   "mk": "average log cmc",
+   "mkname": "average log(CMC)",
+   "metric": "Improvement with Domain-knowledge (%) / Average Log(CMC)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Improvement with Domai",
+    "why": "this row reports Improvement with Domain-knowledge (%) / Average Log(CMC); this benchmark is scored on expected cmc"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt is from the CMC task row in the dZiner benchmark-improvement table. The value 95 appears under 'Improvement with Domain-knowledge (%)' for GPT-4o, and the surrounding context confirms this is Task 1: CMC with metric Average log(CMC).",
+   "bq": "& \\textbf{Average log(CMC)}                                        & 34   & 86   & 95   & 137 \\\\",
+   "sq": "& \\textbf{Average log(CMC)}                                        & 34   & 86   & 95   & 137 \\\\",
+   "ev": [],
+   "paper": "dZiner: Rational Inverse Design of Materials with AI Agents",
+   "arxiv": "2410.03963",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "dZiner's improvement rates for the primary objectives in the three inverse design tasks with different target properties, evaluated over the generation of 100 molecules per task. On average, improvements are determined by comparing the best candidate from each run to the initial candidate (iteration",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Target Property",
+      "header": "Target Property",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Criteria",
+      "header": "Criteria",
+      "direction": null,
+      "value": "Average log(CMC)"
+     },
+     {
+      "index": 2,
+      "group": "Improvement without Domain-knowledge (\\%)",
+      "header": "GPT-4o (baseline)",
+      "direction": null,
+      "value": "34"
+     },
+     {
+      "index": 3,
+      "group": "Improvement without Domain-knowledge (\\%)",
+      "header": "Claude 3.5 Sonnet (baseline)",
+      "direction": null,
+      "value": "86"
+     },
+     {
+      "index": 4,
+      "group": "Improvement with Domain-knowledge (\\%)",
+      "header": "GPT-4o",
+      "direction": null,
+      "value": "95"
+     },
+     {
+      "index": 5,
+      "group": "Improvement with Domain-knowledge (\\%)",
+      "header": "Claude 3.5 Sonnet",
+      "direction": null,
+      "value": "137"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "GPT-4o (baseline)",
+     "value": "34",
+     "group": "Improvement without Domain-knowledge (\\%)",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Claude 3.5 Sonnet (baseline)",
+     "value": "86",
+     "group": "Improvement without Domain-knowledge (\\%)",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "GPT-4o",
+     "value": "95",
+     "group": "Improvement with Domain-knowledge (\\%)",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Claude 3.5 Sonnet",
+     "value": "137",
+     "group": "Improvement with Domain-knowledge (\\%)",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Criteria",
+     "value": "Average log(CMC)",
+     "group": "Criteria"
+    },
+    {
+     "header": "GPT-4o (baseline)",
+     "value": "34",
+     "group": "Improvement without Domain-knowledge (\\%)"
+    },
+    {
+     "header": "Claude 3.5 Sonnet (baseline)",
+     "value": "86",
+     "group": "Improvement without Domain-knowledge (\\%)"
+    },
+    {
+     "header": "GPT-4o",
+     "value": "95",
+     "group": "Improvement with Domain-knowledge (\\%)"
+    },
+    {
+     "header": "Claude 3.5 Sonnet",
+     "value": "137",
+     "group": "Improvement with Domain-knowledge (\\%)"
+    }
+   ],
+   "align_why": "No header reports the benchmark’s own metric; the only metric-like entry is \"Average log(CMC)\", while the other columns are paper-specific improvement rates.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "baseline methods",
+    "on_what": "quantitative and qualitative outcomes by incorporating domain-specific knowledge in the optimization loop",
+    "why_different_measure": "the paper says it is assessing a different capability the benchmark’s usual success-rate metric does not capture: chemically feasible and diverse structures with improved target properties",
+    "claim_quote_rejected": "Our framework outperforms baseline methods in both quantitative and qualitative outcomes by incorporating domain-specific knowledge in the optimization loop, resulting in more chemically feasible and diverse structures with improved target properties.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.03963",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "Claude 3.5 Sonnet",
+   "s": "137",
+   "n": 137.0,
+   "sd": "137",
+   "conv": false,
+   "mk": "average log cmc",
+   "mkname": "average log(CMC)",
+   "metric": "Improvement with Domain-knowledge (%) / Average Log(CMC)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Improvement with Domai",
+    "why": "this row reports Improvement with Domain-knowledge (%) / Average Log(CMC); this benchmark is scored on expected cmc"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The table row is for Task 1: CMC, metric Average log(CMC), and the Claude 3.5 Sonnet column under Improvement with Domain-knowledge (%) is 137. The claimed method matches the column header in the extracted row.",
+   "bq": "& \\textbf{Average log(CMC)}                                        & 34   & 86   & 95   & 137 \\\\",
+   "sq": "& \\textbf{Average log(CMC)}                                        & 34   & 86   & 95   & 137 \\\\",
+   "ev": [],
+   "paper": "dZiner: Rational Inverse Design of Materials with AI Agents",
+   "arxiv": "2410.03963",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "dZiner's improvement rates for the primary objectives in the three inverse design tasks with different target properties, evaluated over the generation of 100 molecules per task. On average, improvements are determined by comparing the best candidate from each run to the initial candidate (iteration",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Target Property",
+      "header": "Target Property",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Criteria",
+      "header": "Criteria",
+      "direction": null,
+      "value": "Average log(CMC)"
+     },
+     {
+      "index": 2,
+      "group": "Improvement without Domain-knowledge (\\%)",
+      "header": "GPT-4o (baseline)",
+      "direction": null,
+      "value": "34"
+     },
+     {
+      "index": 3,
+      "group": "Improvement without Domain-knowledge (\\%)",
+      "header": "Claude 3.5 Sonnet (baseline)",
+      "direction": null,
+      "value": "86"
+     },
+     {
+      "index": 4,
+      "group": "Improvement with Domain-knowledge (\\%)",
+      "header": "GPT-4o",
+      "direction": null,
+      "value": "95"
+     },
+     {
+      "index": 5,
+      "group": "Improvement with Domain-knowledge (\\%)",
+      "header": "Claude 3.5 Sonnet",
+      "direction": null,
+      "value": "137"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "GPT-4o (baseline)",
+     "value": "34",
+     "group": "Improvement without Domain-knowledge (\\%)",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Claude 3.5 Sonnet (baseline)",
+     "value": "86",
+     "group": "Improvement without Domain-knowledge (\\%)",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "GPT-4o",
+     "value": "95",
+     "group": "Improvement with Domain-knowledge (\\%)",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Claude 3.5 Sonnet",
+     "value": "137",
+     "group": "Improvement with Domain-knowledge (\\%)",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Criteria",
+     "value": "Average log(CMC)",
+     "group": "Criteria"
+    },
+    {
+     "header": "GPT-4o (baseline)",
+     "value": "34",
+     "group": "Improvement without Domain-knowledge (\\%)"
+    },
+    {
+     "header": "Claude 3.5 Sonnet (baseline)",
+     "value": "86",
+     "group": "Improvement without Domain-knowledge (\\%)"
+    },
+    {
+     "header": "GPT-4o",
+     "value": "95",
+     "group": "Improvement with Domain-knowledge (\\%)"
+    },
+    {
+     "header": "Claude 3.5 Sonnet",
+     "value": "137",
+     "group": "Improvement with Domain-knowledge (\\%)"
+    }
+   ],
+   "align_why": "No header reports the benchmark’s own metric; the only metric-like entry is \"Average log(CMC)\", while the other columns are paper-specific improvement rates.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": {
+    "claim_quote": "We demonstrate the flexibility of this agent by applying it to various materials target properties including surfactants, ligand and drug candidates, and metal-organic frameworks.",
+    "claims_to_beat": "the paper does not explicitly name a benchmark system to beat in this sentence",
+    "on_what": "flexibility of the agent across different materials target properties",
+    "why_different_measure": "the paper does not say; it frames this as demonstrating a broader capability (flexibility across target properties) rather than explaining a new proxy for the benchmark’s usual success-rate score.",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.03963",
+   "sysk": "\u0000system"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 1,
+ "legitimacy": "single_paper_evalset",
+ "independent_adopters": 0,
+ "official": false,
+ "board_failed": null
+}

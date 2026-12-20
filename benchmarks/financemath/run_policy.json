@@ -1,0 +1,24 @@
+{
+  "benchmark": "FinanceMath (public validation split, 200 questions)",
+  "web_mode": "none",
+  "k": 1,
+  "budget_turns": 24,
+  "eval_n": 200,
+  "eval_scope": "full validation split, complete and unmodified (validation-0..validation-199, released order)",
+  "metric": "accuracy under the benchmark's official numeric matching rule (utils/evaluation_utils.py::compare_two_numbers of yale-nlp/FinanceMath: 0.15% relative tolerance, plus its power-of-ten, scale and 3-decimal round-up branches), per instance in {0,1}; the score of a run is the mean. The task asks for the Python program as well as the number, as in the benchmark's Program-of-Thought setting; only the number is scored.",
+  "sota_score": 76.0,
+  "sota_system": "MoCA-Agent (Qwen3.6-27B via vLLM), arXiv:2606.11537",
+  "post_cutoff": false,
+  "tools_required": [
+    "code-execution (Python sandbox)"
+  ],
+  "needs_env": false,
+  "emit_n": 200,
+  "web_mode_source": "The SOTA agent MoCA-Agent (arXiv:2606.11537, UBC-NLP/MoCA-Agent) decomposes each question into typed atomic claims, clears specialist-agent orders, and synthesizes an executable Python program from market-supported evidence, checked by a code-aware verifier. It is a code agent over the provided question, with no retrieval and no web, so the coding agent's network stays closed. Its published FinanceMath number is 76.0%.",
+  "comparator_repo": {
+    "system": "MoCA-Agent",
+    "url": "https://github.com/UBC-NLP/MoCA-Agent",
+    "commit": "f8004486749f"
+  },
+  "memorisation_statement": "The benchmark's questions and gold answers were public before the backbone's training cutoff and may be in its training data. Absolute scores on this benchmark are read with that caveat; the comparison between the coding agent and the SOTA agent is unaffected in kind, because both run the same backbone and see the same public material."
+}

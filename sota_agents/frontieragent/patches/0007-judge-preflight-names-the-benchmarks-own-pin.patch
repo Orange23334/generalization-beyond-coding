@@ -1,0 +1,45 @@
+Patch against FrontierAgent, https://github.com/ApodexAI/FrontierAgent, commit
+9e533db6f6c34d16037ee5ec964c479d0eb51cde. FrontierAgent is licensed under the Apache License, Version 2.0 (licenses/Apache-2.0.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/benchmarks/public/judges/__init__.py b/benchmarks/public/judges/__init__.py
+index 19530b5..bab3dd5 100644
+--- a/benchmarks/public/judges/__init__.py
++++ b/benchmarks/public/judges/__init__.py
+@@ -143,7 +143,7 @@ __all__ = [
+ 
+ # Benchmark -> the judge model that benchmark's grader will actually call, so a
+ # preflight can test reachability without depending on judge semantics.
+-def _judge_models() -> dict[str, str]:
++def _judge_models(benchmark: str | None = None) -> dict[str, str]:
+     from benchmarks.public.judges._common import _DEFAULT_JUDGE_MODEL, _resolve_judge_model
+     from benchmarks.public.judges.browsecomp import _BC_JUDGE_MODEL, _BC_ZH_JUDGE_MODEL
+     from benchmarks.public.judges.deepsearchqa import _DSQA_DEFAULT_JUDGE_MODEL
+@@ -172,6 +172,17 @@ def _judge_models() -> dict[str, str]:
+         pinned["widesearch"] = _WIDESEARCH_DEFAULT_JUDGE_MODEL
+     except Exception:
+         pass
++    if benchmark is not None:
++        # comparison patch 0007, not upstream: resolve only the
++        # benchmark being preflighted. Resolving every pin in one comprehension
++        # makes ``_resolve_judge_model`` print its JUDGE_MODEL override warning
++        # for whichever key comes FIRST -- browsecomp, whose pin is
++        # gpt-4.1-2025-04-14 -- and then latch ``_override_logged``, so a
++        # frontier_science_research run's log names a judge that is not its
++        # own (and never names the one that is, openai/gpt-5). A reader of
++        # that log concludes that the benchmark pins gpt-4.1 and takes its
++        # judge for unreachable. The probe below is unchanged.
++        pinned = {benchmark: pinned[benchmark]} if benchmark in pinned else {}
+     return {b: _resolve_judge_model(None, m or _DEFAULT_JUDGE_MODEL)
+             for b, m in pinned.items()}
+ 
+@@ -191,7 +202,7 @@ async def preflight_judge(benchmark: str) -> tuple[bool, str]:
+     is a rubric — for those a trivially-correct English pair is legitimately
+     NOT_ATTEMPTED, which says nothing about reachability.
+     """
+-    model = _judge_models().get(benchmark)
++    model = _judge_models(benchmark).get(benchmark)
+     if model is None:
+         # The remaining benchmarks (officeqa, gdpval) validate deterministically
+         # and call no model at all, so there is nothing to probe.

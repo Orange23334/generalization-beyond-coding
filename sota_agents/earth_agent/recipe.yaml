@@ -1,0 +1,65 @@
+id: earth_agent
+name: Earth-Agent
+benchmarks: [earthbench]
+upstream:
+  url: https://github.com/opendatalab/Earth-Agent
+  commit: ca1dfaef750654331308a434966d307f1728fd90
+  license: MIT
+python: "3.10"
+lock: environment.yml
+patches:
+  - 0001-gdal-create-str-path.patch
+  - 0002-perception-model-results-path.patch
+  - 0003-sm3det-dispatch-from-the-shipped-table.patch
+patches_included: true
+entry:
+  prepare: prepare.sh
+  run: run.sh
+  score: score.py
+backbone:
+  api: responses
+  env:
+    OPENAI_BASE_URL: OPENAI_BASE_URL
+    OPENAI_API_KEY: OPENAI_API_KEY
+    EARTHAGENT_MODEL: BACKBONE_MODEL
+    EARTHBENCH_POLISH_MODEL: SMALL_MODEL
+  reasoning_effort: medium
+  small_model_roles:
+    - answer extraction before scoring (Earth-Agent's process/polish_answer.py step, one chat-completions call per question)
+services:
+  - kind: docker_image
+    what: >-
+      python:3.12-slim, the image the run uses inside the egress-control sidecar; the conda environment
+      with GDAL 3.4.1 is bind-mounted. image/Dockerfile is an optional variant with the libraries OpenCV needs.
+    start: Pulled once; prepare.sh writes the bind mounts of a run to <out>/mounts.txt.
+secrets: [OPENAI_API_KEY]
+network:
+  extra_allow: []
+  deny: []
+sandbox: sidecar
+sandbox_entry: runner
+mounts: {file: mounts.txt}
+instance_selection: any
+order_dependent: false
+operating_point:
+  source: >-
+    The Auto-Planning regime, the headline setting of the Earth-Agent paper, as run by
+    scripts/langchain_gpt5_autoplan.py in the repository.
+  regime: Auto-Planning (the question without the step-by-step instruction, the data directory and the lettered choices)
+  system_prompt: the script's sys_prompt, verbatim
+  recursion_limit: 50
+  max_execution_time_s: 300
+  tools: the five MCP tool servers of agent/config_gpt5.json.example (104 tools), one question at a time
+  answer_extraction: the repository's polish step, run after the agent
+deviations:
+  - The agent runs on the shared backbone through the Responses API; the temperature of 0.1 that the script sets is not sent.
+  - Reasoning effort medium is sent on every call.
+  - Each question gets a new, empty tool directory and its own tool-server client; the published script uses one directory for the whole run.
+  - GDAL output paths are passed as strings (patch 0001); with the pinned GDAL 3.4.1 no raster tool can write otherwise.
+  - The expert-model table is read from the clone instead of the authors' absolute path (patch 0002), and SM3Det calls are served from it (patch 0003); ChangeOS tools still fail, because their rasters are not in the release.
+  - The answer-extraction step runs on the small model instead of GPT-4o, without the temperature and the 50-token limit of the original request.
+  - The questions are those of the pinned commit; 16 of them are worded differently from the first release, which the published trajectories used.
+  - The run sees gold-stripped copies of question.json and of the reference file, and only the rasters of the requested instances.
+  - The run image has no libGL, so the tools that import OpenCV return an error (the paper's setting).
+  - The run stops after three consecutive failed questions.
+  - Accuracy is computed over all requested instances, an unanswered one counting as wrong; the paper's row is the subset on which the repository's two answer keys agree.

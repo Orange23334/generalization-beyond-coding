@@ -1,0 +1,1151 @@
+{
+ "name": "LaTeXTrans structured LaTeX document translation benchmark (50 arXiv TeX-source papers; repo NiuTrans/LaTeXTrans)",
+ "short": "LaTeXTrans structured LaTeX document…",
+ "tier": "C",
+ "tier_reason": "has an opponent (LaTeXTrans at 73.59 (En-Zh COMETkiwi), 8.92 (En-Zh LLM-score), 74.47 (En-Ja COMETkiwi), 8.93 (En-Ja LLM-score) on score) and a general-model baseline (DeepSeek-V3 at 67.26 (En-Zh COMETkiwi), 9.02 (En-Zh LLM-score), 72.17 (En-Ja COMETkiwi), 9.00 (En-Ja LLM-score)), but the +6.3 between them is neither a plausible win nor a clear diagnosis",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (LaTeXTrans at 73.59 (En-Zh COMETkiwi), 8.92 (En-Zh LLM-score), 74.47 (En-Ja COMETkiwi), 8.93 (En-Ja LLM-score) on score) and a general-model baseline (DeepSeek-V3 at 67.26 (En-Zh COMETkiwi), 9.02 (En-Zh LLM-score), 72.17 (En-Ja COMETkiwi), 9.00 (En-Ja LLM-score)), but the +6.3 between them is neither a plausible win nor a clear diagnosis",
+  "version": "rv1",
+  "scaffold_gain": 6.33,
+  "runnable_opponent": {
+   "method": "LaTeXTrans",
+   "score": "73.59 (En-Zh COMETkiwi), 8.92 (En-Zh LLM-score), 74.47 (En-Ja COMETkiwi), 8.93 (En-Ja LLM-score)",
+   "kind": "mas"
+  },
+  "opponent": {
+   "method": "LaTeXTrans",
+   "score": "73.59 (En-Zh COMETkiwi), 8.92 (En-Zh LLM-score), 74.47 (En-Ja COMETkiwi), 8.93 (En-Ja LLM-score)",
+   "metric": "score",
+   "kind": "mas"
+  },
+  "model_baseline": {
+   "method": "DeepSeek-V3",
+   "score": "67.26 (En-Zh COMETkiwi), 9.02 (En-Zh LLM-score), 72.17 (En-Ja COMETkiwi), 9.00 (En-Ja LLM-score)"
+  },
+  "n_mas": 1,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "our recorded comparator",
+   "why": "a claim that something beats it did not survive checking: REFUTED. I read the table (2508.18791 lines 936-960) and the numbers are as described, but two of the three claimed beats are not valid grounds. (a) The En-Ja COMETkiwi beat, 75.39, is 'LaTeXTrans_{DeepSeek-V3}' — our own comparator system with a different backbone. That is squarely the 'same system / variant of our ow",
+   "version": "sotaholder1"
+  },
+  "eval_n": 100,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": true
+ },
+ "domain": "Machine translation of structured scientific documents (LaTeX) with format/structure preservation",
+ "year": 2025,
+ "sota_claim": "75.39 COMETkiwi En-Ja (LaTeXTrans-DeepSeek-V3); 73.59 COMETkiwi En-Zh (LaTeXTrans-GPT-4o); FC-score 71.52 En-Zh",
+ "openness": "open-source",
+ "primary_metric": "cometkiwi",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "csr": {
+   "names": [
+    "CSR"
+   ],
+   "quote": "To evaluate the structural performance of LaTeXTrans, we report the Compilation Success Rate (CSR) and the Formatting Error Count (FEC).",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "fec": {
+   "names": [
+    "FEC"
+   ],
+   "quote": "To evaluate the structural performance of LaTeXTrans, we report the Compilation Success Rate (CSR) and the Formatting Error Count (FEC).",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "cometkiwi": {
+   "names": [
+    "COMETkiwi"
+   ],
+   "quote": "We evaluate LaTeXTrans using COMETkiwi~\\cite{rei2022cometkiwiistunbabel2022submission} and LLM-score.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": true
+  },
+  "score": {
+   "names": [
+    "LLM-score",
+    "COMETkiwi / LLM-score"
+   ],
+   "quote": "We evaluate LaTeXTrans using COMETkiwi~\\cite{rei2022cometkiwiistunbabel2022submission} and LLM-score.",
+   "hib": true,
+   "scale": "0-10",
+   "headline": true
+  },
+  "faithfulness": {
+   "names": [
+    "Faithfulness"
+   ],
+   "quote": "The evaluation covered four aspects: Faithfulness, Fluency, Terminology Consistency, and Coherence, where each was rated on a scale from 0 to 10.",
+   "hib": true,
+   "scale": "0-10",
+   "headline": false
+  },
+  "fluency": {
+   "names": [
+    "Fluency"
+   ],
+   "quote": "The evaluation covered four aspects: Faithfulness, Fluency, Terminology Consistency, and Coherence, where each was rated on a scale from 0 to 10.",
+   "hib": true,
+   "scale": "0-10",
+   "headline": false
+  },
+  "terminology consistenc": {
+   "names": [
+    "Terminology Consistency"
+   ],
+   "quote": "The evaluation covered four aspects: Faithfulness, Fluency, Terminology Consistency, and Coherence, where each was rated on a scale from 0 to 10.",
+   "hib": true,
+   "scale": "0-10",
+   "headline": false
+  },
+  "coherence": {
+   "names": [
+    "Coherence"
+   ],
+   "quote": "The evaluation covered four aspects: Faithfulness, Fluency, Terminology Consistency, and Coherence, where each was rated on a scale from 0 to 10.",
+   "hib": true,
+   "scale": "0-10",
+   "headline": false
+  },
+  "a": {
+   "names": [
+    "A"
+   ],
+   "quote": "Translated documents are categorized into three levels based on formatting quality (see Appendix~\\ref{app:detailed-settings} for details): (A) perfect preservation of the original format, (B) minor formatting errors that do not affect readability, and (C) severe errors that significantly impair reading.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "b": {
+   "names": [
+    "B"
+   ],
+   "quote": "Translated documents are categorized into three levels based on formatting quality (see Appendix~\\ref{app:detailed-settings} for details): (A) perfect preservation of the original format, (B) minor formatting errors that do not affect readability, and (C) severe errors that significantly impair reading.",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "c": {
+   "names": [
+    "C"
+   ],
+   "quote": "Translated documents are categorized into three levels based on formatting quality (see Appendix~\\ref{app:detailed-settings} for details): (A) perfect preservation of the original format, (B) minor formatting errors that do not affect readability, and (C) severe errors that significantly impair reading.",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 2,
+ "papers": 1,
+ "rowcount": 6,
+ "when": "2025-08",
+ "ver": "e12",
+ "arxiv": "2508.18791",
+ "rows": [
+  {
+   "m": "LaTeXTrans",
+   "s": "73.59 (En-Zh COMETkiwi), 8.92 (En-Zh LLM-score), 74.47 (En-Ja COMETkiwi), 8.93 (En-Ja LLM-score)",
+   "n": 73.59,
+   "sd": "73.59 (En-Zh COMETkiwi), 8.92 (En-Zh LLM-score), 74.47 (En-Ja COMETkiwi), 8.93 (En-Ja LLM-score)",
+   "conv": false,
+   "mk": "score",
+   "mkname": null,
+   "metric": "COMETkiwi / LLM-score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "COMETkiwi / LLM-score",
+    "why": "this row reports COMETkiwi / LLM-score; this benchmark is scored on cometkiwi"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 6,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": "mas",
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R2",
+   "rwhy": "R2 (full) NiuTrans/LaTeXTrans",
+   "url": "NiuTrans/LaTeXTrans",
+   "cov": "full",
+   "pushed": "2026-05-06T02:06:56Z",
+   "archived": false,
+   "stars": 482,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row exactly matches the LaTeXTrans subscript GPT-4o entry in the En-Zh / En-Ja translation results table, with the same four metrics in the same order.",
+   "bq": "\\begin{table}[t]\n  \\centering\n  \\resizebox{\\linewidth}{!}{\n  \\input{tables/quality_res}}\nvspace{-0.3cm}\n\\caption{\nCOMETkiwi and LLM-score comparisons across different systems. \n% We also report the cost incurred when using the official API to translate each paper on average in the test set, as shown in the “Cost” column.\nBold indicates the best result in each group.\n}\n\\label{tab:TQ result}\n\\end{table}",
+   "sq": "LaTeXTrans \\textsubscript{GPT-4o}             & \\textbf{73.59}     & 8.92     & 74.47   &  8.93       \\\\",
+   "ev": [
+    {
+     "quote": "COMETkiwi and LLM-score comparisons across different systems.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "LaTeXTrans \\textsubscript{GPT-4o}             & \\textbf{73.59}     & 8.92     & 74.47   &  8.93       \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "LaTeXTrans: Structured LaTeX Translation with Multi-Agent Coordination",
+   "arxiv": "2508.18791",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Prompt template for Summarizer, the Summarizer uses this prompt to maintain the summary of the previous text. % % figure* document tabularlcccc [1.1pt] % ID & Setting & Cometkiwi & FC-score",
+    "row_group": null,
+    "row_label": "LaTeXTrans GPT-4o",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "[1.1pt] 2*Subject",
+      "header": "(l)2-3 (l)4-5 (l)6-7",
+      "direction": null,
+      "value": "LaTeXTrans GPT-4o"
+     },
+     {
+      "index": 1,
+      "group": "En-Zh",
+      "header": "CSR ()",
+      "direction": "higher_is_better",
+      "value": "73.59"
+     },
+     {
+      "index": 2,
+      "group": "En-Zh",
+      "header": "FEC ()",
+      "direction": "lower_is_better",
+      "value": "8.92"
+     },
+     {
+      "index": 3,
+      "group": "En-Ja",
+      "header": "CSR ()",
+      "direction": "higher_is_better",
+      "value": "74.47"
+     },
+     {
+      "index": 4,
+      "group": "En-Ja",
+      "header": "FEC ()",
+      "direction": "lower_is_better",
+      "value": "8.93"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Subject",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "CSR ()",
+     "value": "73.59",
+     "group": "En-Zh",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "FEC ()",
+     "value": "8.92",
+     "group": "En-Zh",
+     "direction": "lower_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "CSR ()",
+     "value": "74.47",
+     "group": "En-Ja",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "FEC ()",
+     "value": "8.93",
+     "group": "En-Ja",
+     "direction": "lower_is_better",
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "CSR ()",
+     "value": "73.59",
+     "group": "En-Zh"
+    },
+    {
+     "header": "FEC ()",
+     "value": "8.92",
+     "group": "En-Zh"
+    },
+    {
+     "header": "CSR ()",
+     "value": "74.47",
+     "group": "En-Ja"
+    },
+    {
+     "header": "FEC ()",
+     "value": "8.93",
+     "group": "En-Ja"
+    }
+   ],
+   "align_why": "No column is labeled COMETkiwi or LLM-score; the table only reports the paper-specific metrics CSR and FEC for En-Zh and En-Ja.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": {
+    "claim_quote": "Experimental results show that LaTeXTrans outperforms mainstream MT systems in both translation accuracy and structural preservation.",
+    "claims_to_beat": "mainstream MT systems",
+    "on_what": "translation accuracy and structural preservation",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4o",
+   "year": null,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.18791",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "NiuTrans",
+   "s": "64.69 (En-Zh COMETkiwi), 7.93 (En-Zh LLM-score), 65.49 (En-Ja COMETkiwi), 8.19 (En-Ja LLM-score)",
+   "n": 64.69,
+   "sd": "64.69 (En-Zh COMETkiwi), 7.93 (En-Zh LLM-score), 65.49 (En-Ja COMETkiwi), 8.19 (En-Ja LLM-score)",
+   "conv": false,
+   "mk": "score",
+   "mkname": null,
+   "metric": "COMETkiwi / LLM-score",
+   "sub": "task_specific",
+   "sub_why": "called a traditional MT system, not a general model",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "SUSYUSTC/MathTranslate",
+   "cov": "unrelated",
+   "pushed": "2025-09-26T10:04:55Z",
+   "archived": false,
+   "stars": 1363,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted row exactly matches the table entry for NiuTrans under the En-Zh and En-Ja COMETkiwi/LLM-score columns in the LaTeXTrans benchmark context.",
+   "bq": "NiuTrans               &64.69        &7.93   &65.49                &8.19      \\\\",
+   "sq": "NiuTrans               &64.69        &7.93   &65.49                &8.19      \\\\",
+   "ev": [],
+   "paper": "LaTeXTrans: Structured LaTeX Translation with Multi-Agent Coordination",
+   "arxiv": "2508.18791",
+   "raw": null,
+   "renamed": null,
+   "board": {
+    "kind": "agree",
+    "text": "official board #7 agrees (64.69 COMETkiwi)",
+    "url": "https://github.com/NiuTrans/LaTeXTrans/blob/main/README.md"
+   },
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": null,
+    "row_group": null,
+    "row_label": "NiuTrans",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "[1.1pt] 2*System",
+      "header": "(l)2-3 (l)4-5",
+      "direction": null,
+      "value": "NiuTrans"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Formatting",
+      "header": "Cometkiwi",
+      "direction": null,
+      "value": "64.69"
+     },
+     {
+      "index": 2,
+      "group": "En-Zh",
+      "header": "LLM-score",
+      "direction": null,
+      "value": "7.93"
+     },
+     {
+      "index": 3,
+      "group": "En-Zh",
+      "header": "Cometkiwi",
+      "direction": null,
+      "value": "65.49"
+     },
+     {
+      "index": 4,
+      "group": "En-Ja % 2cEn-Ko",
+      "header": "LLM-score",
+      "direction": null,
+      "value": "8.19"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Formatting",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.18791",
+   "sysk": "niutrans"
+  },
+  {
+   "m": "Google Translate",
+   "s": "46.23 (En-Zh COMETkiwi), 5.93 (En-Zh LLM-score), 56.21 (En-Ja COMETkiwi), 7.01 (En-Ja LLM-score)",
+   "n": 46.23,
+   "sd": "46.23 (En-Zh COMETkiwi), 5.93 (En-Zh LLM-score), 56.21 (En-Ja COMETkiwi), 7.01 (En-Ja LLM-score)",
+   "conv": false,
+   "mk": "score",
+   "mkname": null,
+   "metric": "COMETkiwi / LLM-score",
+   "sub": "frontier",
+   "sub_why": "Google Translate is a plain model, not wrapped or adapted",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) SUSYUSTC/MathTranslate",
+   "url": "SUSYUSTC/MathTranslate",
+   "cov": "mostly",
+   "pushed": "2025-09-26T10:04:55Z",
+   "archived": false,
+   "stars": 1363,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row matches the table row for Google Translate in the LaTeXTrans benchmark results table, with En-Zh Cometkiwi 46.23, En-Zh LLM-score 5.93, En-Ja Cometkiwi 56.21, and En-Ja LLM-score 7.01.",
+   "bq": "Google Translate                           &46.23       &5.93   &56.21       &7.01     \\\\",
+   "sq": "Google Translate                           &46.23       &5.93   &56.21       &7.01     \\\\",
+   "ev": [],
+   "paper": "LaTeXTrans: Structured LaTeX Translation with Multi-Agent Coordination",
+   "arxiv": "2508.18791",
+   "raw": null,
+   "renamed": null,
+   "board": {
+    "kind": "agree",
+    "text": "official board #9 agrees (46.23 COMETkiwi)",
+    "url": "https://github.com/NiuTrans/LaTeXTrans/blob/main/README.md"
+   },
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": null,
+    "row_group": null,
+    "row_label": "Google Translate",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "[1.1pt] 2*System",
+      "header": "(l)2-3 (l)4-5",
+      "direction": null,
+      "value": "Google Translate"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Formatting",
+      "header": "Cometkiwi",
+      "direction": null,
+      "value": "46.23"
+     },
+     {
+      "index": 2,
+      "group": "En-Zh",
+      "header": "LLM-score",
+      "direction": null,
+      "value": "5.93"
+     },
+     {
+      "index": 3,
+      "group": "En-Zh",
+      "header": "Cometkiwi",
+      "direction": null,
+      "value": "56.21"
+     },
+     {
+      "index": 4,
+      "group": "En-Ja % 2cEn-Ko",
+      "header": "LLM-score",
+      "direction": null,
+      "value": "7.01"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Formatting",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.18791",
+   "sysk": "googletranslate"
+  },
+  {
+   "m": "Qwen-3-14b",
+   "s": "68.18 (En-Zh COMETkiwi), 8.76 (En-Zh LLM-score), 72.84 (En-Ja COMETkiwi), 8.66 (En-Ja LLM-score)",
+   "n": 68.18,
+   "sd": "68.18 (En-Zh COMETkiwi), 8.76 (En-Zh LLM-score), 72.84 (En-Ja COMETkiwi), 8.66 (En-Ja LLM-score)",
+   "conv": false,
+   "mk": "score",
+   "mkname": null,
+   "metric": "COMETkiwi / LLM-score",
+   "sub": "frontier",
+   "sub_why": "Plain model name with size; no built architecture mentioned",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row appears in the benchmark table under the system name Qwen-3-14b, matching the claimed method and metrics for En-Zh and En-Ja. Qwen-3-14b is a real model/system name.",
+   "bq": "Qwen-3-14b      &68.18 & 8.76 & 72.84 & 8.66 \\\\",
+   "sq": "Qwen-3-14b      &68.18 & 8.76 & 72.84 & 8.66 \\\\",
+   "ev": [],
+   "paper": "LaTeXTrans: Structured LaTeX Translation with Multi-Agent Coordination",
+   "arxiv": "2508.18791",
+   "raw": null,
+   "renamed": null,
+   "board": {
+    "kind": "configs",
+    "text": "2 board configurations",
+    "configs": [
+     {
+      "rank": 3,
+      "system": "**LaTeXTrans(Qwen-3-14b)**",
+      "score": "71.37"
+     },
+     {
+      "rank": 5,
+      "system": "Qwen-3-14b",
+      "score": "68.18"
+     }
+    ],
+    "url": "https://github.com/NiuTrans/LaTeXTrans/blob/main/README.md"
+   },
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": null,
+    "row_group": null,
+    "row_label": "Qwen-3-14b",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "[1.1pt] 2*System",
+      "header": "(l)2-3 (l)4-5",
+      "direction": null,
+      "value": "Qwen-3-14b"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Formatting",
+      "header": "Cometkiwi",
+      "direction": null,
+      "value": "68.18"
+     },
+     {
+      "index": 2,
+      "group": "En-Zh",
+      "header": "LLM-score",
+      "direction": null,
+      "value": "8.76"
+     },
+     {
+      "index": 3,
+      "group": "En-Zh",
+      "header": "Cometkiwi",
+      "direction": null,
+      "value": "72.84"
+     },
+     {
+      "index": 4,
+      "group": "En-Ja % 2cEn-Ko",
+      "header": "LLM-score",
+      "direction": null,
+      "value": "8.66"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Formatting",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.18791",
+   "sysk": "qwen314b"
+  },
+  {
+   "m": "DeepSeek-V3",
+   "s": "67.26 (En-Zh COMETkiwi), 9.02 (En-Zh LLM-score), 72.17 (En-Ja COMETkiwi), 9.00 (En-Ja LLM-score)",
+   "n": 67.26,
+   "sd": "67.26 (En-Zh COMETkiwi), 9.02 (En-Zh LLM-score), 72.17 (En-Ja COMETkiwi), 9.00 (En-Ja LLM-score)",
+   "conv": false,
+   "mk": "score",
+   "mkname": null,
+   "metric": "COMETkiwi / LLM-score",
+   "sub": "frontier",
+   "sub_why": "Plain named model DeepSeek-V3; paper built no wrapper or adaptation",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table entry for DeepSeek-V3 on the LaTeXTrans benchmark: En-Zh COMETkiwi 67.26, En-Zh LLM-score 9.02, En-Ja COMETkiwi 72.17, En-Ja LLM-score 9.00.",
+   "bq": "DeepSeek-V3       &67.26  & \\textbf{9.02}  & 72.17 & \\textbf{9.00}  \\\\",
+   "sq": "DeepSeek-V3       &67.26  & \\textbf{9.02}  & 72.17 & \\textbf{9.00}  \\\\",
+   "ev": [],
+   "paper": "LaTeXTrans: Structured LaTeX Translation with Multi-Agent Coordination",
+   "arxiv": "2508.18791",
+   "raw": null,
+   "renamed": null,
+   "board": {
+    "kind": "configs",
+    "text": "2 board configurations",
+    "configs": [
+     {
+      "rank": 1,
+      "system": "DeepSeek-V3",
+      "score": "67.26"
+     },
+     {
+      "rank": 2,
+      "system": "**LaTeXTrans(DeepSeek-V3)**",
+      "score": "73.48"
+     }
+    ],
+    "url": "https://github.com/NiuTrans/LaTeXTrans/blob/main/README.md"
+   },
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": null,
+    "row_group": null,
+    "row_label": "DeepSeek-V3",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "[1.1pt] 2*System",
+      "header": "(l)2-3 (l)4-5",
+      "direction": null,
+      "value": "DeepSeek-V3"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Formatting",
+      "header": "Cometkiwi",
+      "direction": null,
+      "value": "67.26"
+     },
+     {
+      "index": 2,
+      "group": "En-Zh",
+      "header": "LLM-score",
+      "direction": null,
+      "value": "9.02"
+     },
+     {
+      "index": 3,
+      "group": "En-Zh",
+      "header": "Cometkiwi",
+      "direction": null,
+      "value": "72.17"
+     },
+     {
+      "index": 4,
+      "group": "En-Ja % 2cEn-Ko",
+      "header": "LLM-score",
+      "direction": null,
+      "value": "9.00"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Formatting",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.18791",
+   "sysk": "deepseekv3"
+  },
+  {
+   "m": "GPT-4o",
+   "s": "67.22 (En-Zh COMETkiwi), 8.58 (En-Zh LLM-score), 71.16 (En-Ja COMETkiwi), 8.91 (En-Ja LLM-score)",
+   "n": 67.22,
+   "sd": "67.22 (En-Zh COMETkiwi), 8.58 (En-Zh LLM-score), 71.16 (En-Ja COMETkiwi), 8.91 (En-Ja LLM-score)",
+   "conv": false,
+   "mk": "score",
+   "mkname": null,
+   "metric": "COMETkiwi / LLM-score",
+   "sub": "frontier",
+   "sub_why": "Plain GPT-4o model call; no architecture described",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the LaTeXTrans benchmark table for GPT-4o on En-Zh and En-Ja with Cometkiwi and LLM-score values 67.22, 8.58, 71.16, and 8.91.",
+   "bq": "GPT-4o          &67.22  & 8.58 & 71.16 &8.91 \\\\",
+   "sq": "GPT-4o          &67.22  & 8.58 & 71.16 &8.91 \\\\",
+   "ev": [],
+   "paper": "LaTeXTrans: Structured LaTeX Translation with Multi-Agent Coordination",
+   "arxiv": "2508.18791",
+   "raw": null,
+   "renamed": null,
+   "board": {
+    "kind": "configs",
+    "text": "2 board configurations",
+    "configs": [
+     {
+      "rank": 4,
+      "system": "**LaTeXTrans(GPT-4o)**",
+      "score": "8.92"
+     },
+     {
+      "rank": 6,
+      "system": "GPT-4o",
+      "score": "8.58"
+     }
+    ],
+    "url": "https://github.com/NiuTrans/LaTeXTrans/blob/main/README.md"
+   },
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": null,
+    "row_group": null,
+    "row_label": "GPT-4o",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "[1.1pt] 2*System",
+      "header": "(l)2-3 (l)4-5",
+      "direction": null,
+      "value": "GPT-4o"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Formatting",
+      "header": "Cometkiwi",
+      "direction": null,
+      "value": "67.22"
+     },
+     {
+      "index": 2,
+      "group": "En-Zh",
+      "header": "LLM-score",
+      "direction": null,
+      "value": "8.58"
+     },
+     {
+      "index": 3,
+      "group": "En-Zh",
+      "header": "Cometkiwi",
+      "direction": null,
+      "value": "71.16"
+     },
+     {
+      "index": 4,
+      "group": "En-Ja % 2cEn-Ko",
+      "header": "LLM-score",
+      "direction": null,
+      "value": "8.91"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Formatting",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.18791",
+   "sysk": "gpt4o"
+  }
+ ],
+ "boards": [
+  {
+   "url": "https://github.com/NiuTrans/LaTeXTrans/blob/main/README.md",
+   "kind": "official",
+   "col_metric": null,
+   "by": "the NiuTrans Open Source organization (maintained by NLP Lab at Northeastern University and the NiuTrans Research team)",
+   "at": "2026-08-11",
+   "n": 10,
+   "only": 10,
+   "col": "LLM-score",
+   "e": [
+    {
+     "s": "**9.02**",
+     "sys": "DeepSeek-V3",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "9.01",
+     "sys": "**LaTeXTrans(DeepSeek-V3)**",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "8.97",
+     "sys": "**LaTeXTrans(Qwen-3-14b)**",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "8.92",
+     "sys": "**LaTeXTrans(GPT-4o)**",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "8.76",
+     "sys": "Qwen-3-14b",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "8.58",
+     "sys": "GPT-4o",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "7.93",
+     "sys": "NiuTrans",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "7.87",
+     "sys": "Qwen-3-8b",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "5.93",
+     "sys": "Google Translate",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "2.92",
+     "sys": "LLaMA-3.1-8b",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    }
+   ]
+  }
+ ],
+ "traces": null,
+ "n_comparators": 1,
+ "n_sas": 0,
+ "legitimacy": "single_paper_evalset",
+ "independent_adopters": 0,
+ "official": true,
+ "board_failed": null
+}

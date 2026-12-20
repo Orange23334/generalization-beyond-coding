@@ -1,0 +1,52 @@
+Patch against S1-NexusAgent, https://github.com/CASIA-LM/S1-NexusAgent, commit
+be56be5e22b2ca1f4e28011bd81a8e55796b4b73. S1-NexusAgent is licensed under the Apache License, Version 2.0, Copyright 2026
+S1-NexusAgent Contributors (licenses/Apache-2.0.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/workflow/tools/normal.py b/workflow/tools/normal.py
+index 00d3678..b7d8c50 100644
+--- a/workflow/tools/normal.py
++++ b/workflow/tools/normal.py
+@@ -31,7 +31,31 @@ from workflow.tools.tools_config import TAVILY_API_KEY
+ # SEARCH_ALLOWED_DOMAINS carries the benchmark's tool_hosts, the same list the container's egress
+ # allowlist admits. Empty means unrestricted, which is correct on an open_web benchmark.
+ #
+-# NEXUS_UPSTREAM_SEARCH=1 restores the Tavily path.
++# NEXUS_UPSTREAM_SEARCH=1 (or true/yes/on) restores the Tavily path; unset, 0, false, no, off and
++# the empty string all keep the provider path. See _env_flag.
++#
++# PATCH 0007 -- "0" HAS TO MEAN OFF.
++# A plain truth test, `if not os.environ.get("NEXUS_UPSTREAM_SEARCH")`, reads the string "0" as
++# TRUE (os.environ values are strings), so NEXUS_UPSTREAM_SEARCH=0 -- the value that most
++# obviously means "off" -- would select Tavily, and the provider path could be reached only by
++# leaving the variable unset or empty. A launcher that exports NEXUS_UPSTREAM_SEARCH=0 to
++# select the provider path would silently get Tavily instead. The value "1" selects Tavily
++# under either reading.
++_FALSEY_ENV_VALUES = frozenset({"", "0", "false", "no", "off"})
++
++
++def _env_flag(name: str, default: bool = False) -> bool:
++    """Read a boolean environment flag as a human would write it.
++
++    Unset -> `default`. "0", "", "false", "no", "off" (any case, surrounding space ignored) ->
++    False. Anything else, including "1"/"true"/"yes"/"on" -> True.
++    """
++    raw = os.environ.get(name)
++    if raw is None:
++        return default
++    return raw.strip().lower() not in _FALSEY_ENV_VALUES
++
++
+ # Upstream's own exclusion, from biomini_eval_tools.py:1580, applied to the search that runs.
+ # S1_SEARCH_EXCLUDE_DOMAINS overrides it (comma-separated); empty string disables it entirely, which
+ # would be the literally-executed upstream configuration rather than the authored one.
+@@ -95,7 +119,7 @@ def search(
+     site: Optional[str] = None,
+ ) -> Optional[str]:
+     """Search the web using Tavily and return answer + top results."""
+-    if not os.environ.get("NEXUS_UPSTREAM_SEARCH"):
++    if not _env_flag("NEXUS_UPSTREAM_SEARCH"):  # patch 0007: "0" means off, not on
+         try:
+             return _provider_search(query, site=site)
+         except Exception as e:

@@ -1,0 +1,21 @@
+Patch against ARK, https://github.com/mims-harvard/ark, commit
+8d3191b9de1ebf05a69ff88821edd08fc050760b. The upstream repository has no LICENSE file; its README
+states: "ARK is released under the MIT License." The context and removed lines are upstream code;
+the added lines are modifications made for the paper's comparison.
+
+diff --git a/src/models/LiteLLMModel.py b/src/models/LiteLLMModel.py
+index 81d3b88..0556cbe 100644
+--- a/src/models/LiteLLMModel.py
++++ b/src/models/LiteLLMModel.py
+@@ -21,6 +21,11 @@ class LiteLLMModel:
+         # azure/gpt-4.1 path is unchanged.
+         if self.name.startswith("openai/"):
+             gpt_args["reasoning_effort"] = os.environ.get("ARK_REASONING_EFFORT") or "medium"
++            # patch 0004: LiteLLM's parameter table knows `gpt-5` but has no entry for the backbone's model id, so it
++            # refuses tool_choice locally (UnsupportedParamsError) and, without this, every question fails before any
++            # request is sent. Declaring the parameter sends ARK's own tool_choice ("required") unchanged.
++            # drop_params would silently remove it instead and change the method.
++            gpt_args["allowed_openai_params"] = ["tool_choice"]
+         # The shipped 30 s suits gpt-4.1. A reasoning model at medium effort can exceed it, and one timed-out call
+         # fails the whole question (main.py records it as an error and moves on). ARK_LLM_TIMEOUT overrides.
+         timeout = float(os.environ.get("ARK_LLM_TIMEOUT") or 30)

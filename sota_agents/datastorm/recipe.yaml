@@ -1,0 +1,79 @@
+id: datastorm
+name: DataSTORM
+benchmarks: [insightbench]
+upstream:
+  url: https://github.com/stanford-oval/DataSTORM
+  commit: 29ba2031290e40a388ce548582d4e43bbac05d72
+  license: Apache-2.0
+python: "3.11"
+lock: requirements.lock
+patches:
+  - 0001-env-switches-endpoint-model-cache.patch
+  - 0002-effort-fail-closed-medium.patch
+  - 0003-gold-isolation-literal-eval-offered-actions-only.patch
+  - 0004-lazy-docker-client-in-the-sandbox-runner.patch
+  - 0005-get-llm-omits-temperature-for-gpt5.patch
+patches_included: true
+entry:
+  prepare: prepare.sh
+  run: run.sh
+  score: score.py
+backbone:
+  api: chat
+  env:
+    AZURE_OPENAI_ENDPOINT: OPENAI_BASE_URL
+    AZURE_OPENAI_API_KEY: OPENAI_API_KEY
+    DATASTORM_LITELLM_API_KEY: OPENAI_API_KEY
+    DATASTORM_SUQL_API_BASE: OPENAI_BASE_URL
+    DATASTORM_MODEL: BACKBONE_MODEL
+    DATASTORM_MODEL_OVERRIDE: BACKBONE_MODEL
+    DATASTORM_REWRITE_MODEL: SMALL_MODEL
+  reasoning_effort: medium
+  small_model_roles:
+    - per-insight rewrite before grading (the released driver's summarize_each_insight step)
+services:
+  - kind: postgres
+    what: >-
+      A private PostgreSQL cluster (version 17.4) with the database insight_bench, one
+      table per InsightBench dataset (two for nine of them) and one login role ds_flag_<n> per dataset.
+    start: >-
+      Create and start the cluster with its unix socket in $COMPARE_WORK/services/insightbench_pg on
+      port 5439 (NOTES.md, Services), then load the tables with insightbench_pg_load.py.
+  - kind: search
+    what: Serper web search (google.serper.dev), the search backend DataSTORM's code uses; snippets only, no page fetch.
+    start: Set SERPER_API_KEY; the benchmark's run policy opens the web for this row.
+  - kind: docker_image
+    what: python:3.12-slim, the image the run uses inside the egress-control sidecar; the agent's own interpreter is bind-mounted.
+    start: Pulled once; prepare.sh writes the bind mounts of a run to <out>/mounts.txt.
+secrets: [OPENAI_API_KEY, SERPER_API_KEY]
+network:
+  extra_allow: [ALL]
+  deny: []
+sandbox: sidecar
+sandbox_entry: runner
+mounts: {file: mounts.txt}
+instance_selection: any
+order_dependent: false
+operating_point:
+  source: >-
+    The released InsightBench driver of DataSTORM, eval/insight_bench_ablation/run_datastorm_ablation.py
+    (baseline configuration). The DataSTORM paper (arXiv:2604.06474, Section 4.1) describes the search
+    shape in words; the flags below are the driver's.
+  flags: >-
+    --first_level_questions 2 --max_tree_depth 6 --each_level_population_control_num 3
+    --max_global_insights 30 --expansion_max_questions 5 --no_warm_start --skip_final_article
+    --disable_graphs --disable_upload_to_azure
+  insights: the summary of every follow-up node of the tree, in tree order, each rewritten by one model call
+  per_instance_timeout_s: 14400
+deviations:
+  - Every model call runs on the shared backbone, including the calls whose model the code names itself (gpt-5, gpt-4o); the published run used gpt-5.
+  - Reasoning effort medium is sent on every call; the published run used the code's own rule (minimal for gpt-5).
+  - The per-insight rewrite runs on the small model instead of gpt-4o; when the endpoint refuses the released decoding parameters, temperature is set to 1 and top_p is dropped.
+  - The database description passed to the agent is DataSTORM's own "not provided" sentence, not the dataset description.
+  - The tables are loaded into PostgreSQL by our loader with column types inferred by pandas, because DataSTORM's loader and domain files are not released.
+  - Each dataset is queried through its own login role, with the SQL results of each instance in a separate folder.
+  - The Redis prompt cache is off.
+  - Action arguments are parsed as literals, and an action that was not offered in the turn ends the episode (patch 0003).
+  - The released predictions and scores, which contain the gold insights, are moved out of the clone.
+  - The run executes inside an egress-control sidecar and reaches the database over a unix socket.
+  - Only the first 90 insights of an instance are graded (the benchmark evaluator's budget for both agents), and no summary-level score is produced.

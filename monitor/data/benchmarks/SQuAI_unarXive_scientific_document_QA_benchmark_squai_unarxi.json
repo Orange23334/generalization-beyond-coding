@@ -1,0 +1,565 @@
+{
+ "name": "SQuAI / unarXive scientific-document QA benchmark (squai_unarxive)",
+ "short": "SQuAI / unarXive scientific-document QA…",
+ "tier": "C",
+ "tier_reason": "has an opponent (1 comparator(s)) but the value of running it cannot be judged: the comparator's score is prose, not a value",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (1 comparator(s)) but the value of running it cannot be judged: the comparator's score is prose, not a value",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 1,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "our recorded comparator",
+   "why": "The audit record contains exactly two rows, both from the defining paper: SQuAI at unarXive-Expert Avg. 0.864 and Standard RAG at 0.796 (with 0.759 unarXive-Simple and 0.798 LitSearch). SQuAI wins on every variant, and no other paper reports on this eval set at all, so our comparator is trivially the strongest published result.",
+   "version": "sotaholder1"
+  },
+  "eval_n": 1000,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": true
+ },
+ "domain": "Scientific / scholarly document question answering (long-form, open-domain, citation-grounded RAG over arXiv)",
+ "year": 2025,
+ "sota_claim": "~0.869 avg on LitSearch (best); 0.847 unarXive-Simple; 0.864 unarXive-Expert (Full-Text variant). Composite faithfulness+relevancy, 0-1 scale.",
+ "openness": "open-source",
+ "primary_metric": "score",
+ "primary_metric_source": "the benchmark's recorded metric",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "answer relevancy": {
+   "names": [
+    "Answer Relevancy"
+   ],
+   "quote": "\\textbf{Answer Relevancy.} This metric evaluates how well the answer addresses the given question, focusing on semantic alignment between the question and the generated response.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "contextual relevancy": {
+   "names": [
+    "Contextual Relevancy"
+   ],
+   "quote": "\\textbf{Contextual Relevancy.} This metric measures how effectively the answer incorporates the provided evidence passages, assessing whether cited content is meaningfully used.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "faithfulness": {
+   "names": [
+    "Faithfulness"
+   ],
+   "quote": "\\textbf{Faithfulness.} This metric assesses whether the answer remains accurate with respect to evidence, penalizing unsupported claims.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 6,
+ "papers": 1,
+ "rowcount": 2,
+ "when": "2025-10",
+ "ver": "e12",
+ "arxiv": "2510.15682",
+ "rows": [
+  {
+   "m": "SQuAI",
+   "s": "unarXive Expert Avg. 0.864",
+   "n": 86.4,
+   "sd": "86.4",
+   "conv": true,
+   "mk": "average over answer re",
+   "mkname": "Average over Answer Relevance, Contextual Relevance, and Fai",
+   "metric": "Avg.",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Avg.",
+    "why": "this row reports Avg.; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 4,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": "mas",
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) faerber-lab/SQuAI",
+   "url": "faerber-lab/SQuAI",
+   "cov": "mostly",
+   "pushed": "2026-06-25T00:32:43Z",
+   "archived": false,
+   "stars": 9,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The table caption and surrounding columns show this is the SQuAI evaluation table on LitSearch, unarXive Simple, and unarXive Expert. The quoted row is explicitly 'SQuAI (Full Text)' and the final value under unarXive Expert 'Avg.' is 0.864, matching the claim exactly.",
+   "bq": "We further release a benchmark of 1,000 scientific question–answer–evidence triplets to support reproducibility.",
+   "sq": "SQuAI \\textit{(Full Text)} & \\textbf{0.937} & 0.677 & \\textbf{0.984} & 0.866 & \\textbf{0.883} & 0.670 & \\textbf{0.988} & \\textbf{0.847} & \\textbf{0.948} & 0.649 & \\textbf{0.995} & \\textbf{0.864} \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Evaluation of SQuAI on LitSearch, unarXive Simple, and Expert with metrics Answer Relevance (Ans.), Contextual Relevance (Con.), Faithfulness (Fai.), and their mean (Avg.). We compare standard RAG with SQuAI using abstracts and full-texts.}",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "SQuAI \\textit{(Full Text)} & \\textbf{0.937} & 0.677 & \\textbf{0.984} & 0.866 & \\textbf{0.883} & 0.670 & \\textbf{0.988} & \\textbf{0.847} & \\textbf{0.948} & 0.649 & \\textbf{0.995} & \\textbf{0.864} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "SQuAI: Scientific Question-Answering with Multi-Agent Retrieval-Augmented Genera",
+   "arxiv": "2510.15682",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Evaluation of SQuAI on LitSearch, unarXive Simple, and Expert with metrics Answer Relevance (Ans.), Contextual Relevance (Con.), Faithfulness (Fai.), and their mean (Avg.). We compare standard RAG with SQuAI using abstracts and full-texts.",
+    "row_group": null,
+    "row_label": "SQuAI (Full Text)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-5 (lr)6-9 (lr)10-13 Approach",
+      "direction": null,
+      "value": "SQuAI (Full Text)"
+     },
+     {
+      "index": 1,
+      "group": "LitSearch",
+      "header": "Ans.",
+      "direction": null,
+      "value": "0.937"
+     },
+     {
+      "index": 2,
+      "group": "LitSearch",
+      "header": "Con.",
+      "direction": null,
+      "value": "0.677"
+     },
+     {
+      "index": 3,
+      "group": "LitSearch",
+      "header": "Fai.",
+      "direction": null,
+      "value": "0.984"
+     },
+     {
+      "index": 4,
+      "group": "LitSearch",
+      "header": "Avg.",
+      "direction": null,
+      "value": "0.866"
+     },
+     {
+      "index": 5,
+      "group": "unarXive Simple",
+      "header": "Ans.",
+      "direction": null,
+      "value": "0.883"
+     },
+     {
+      "index": 6,
+      "group": "unarXive Simple",
+      "header": "Con.",
+      "direction": null,
+      "value": "0.670"
+     },
+     {
+      "index": 7,
+      "group": "unarXive Simple",
+      "header": "Fai.",
+      "direction": null,
+      "value": "0.988"
+     },
+     {
+      "index": 8,
+      "group": "unarXive Simple",
+      "header": "Avg.",
+      "direction": null,
+      "value": "0.847"
+     },
+     {
+      "index": 9,
+      "group": "unarXive Expert",
+      "header": "Ans.",
+      "direction": null,
+      "value": "0.948"
+     },
+     {
+      "index": 10,
+      "group": "unarXive Expert",
+      "header": "Con.",
+      "direction": null,
+      "value": "0.649"
+     },
+     {
+      "index": 11,
+      "group": "unarXive Expert",
+      "header": "Fai.",
+      "direction": null,
+      "value": "0.995"
+     },
+     {
+      "index": 12,
+      "group": "unarXive Expert",
+      "header": "Avg.",
+      "direction": null,
+      "value": "0.864"
+     }
+    ]
+   },
+   "col": "Avg.",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Ans.",
+     "value": "0.937",
+     "group": "LitSearch",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Con.",
+     "value": "0.677",
+     "group": "LitSearch",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Fai.",
+     "value": "0.984",
+     "group": "LitSearch",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg.",
+     "value": "0.866",
+     "group": "LitSearch",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Ans.",
+     "value": "0.883",
+     "group": "unarXive Simple",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Con.",
+     "value": "0.670",
+     "group": "unarXive Simple",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Fai.",
+     "value": "0.988",
+     "group": "unarXive Simple",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg.",
+     "value": "0.847",
+     "group": "unarXive Simple",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Ans.",
+     "value": "0.948",
+     "group": "unarXive Expert",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Con.",
+     "value": "0.649",
+     "group": "unarXive Expert",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Fai.",
+     "value": "0.995",
+     "group": "unarXive Expert",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg.",
+     "value": "0.864",
+     "group": "unarXive Expert",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s own metric is reported under the LitSearch header as \"Avg.\", which matches the benchmark metric name \"Avg.\"",
+   "disagree": {
+    "extracted": "unarXive Expert Avg. 0.864",
+    "column_value": "0.866",
+    "column_header": "Avg."
+   },
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": {
+    "claim_quote": "Our system improves faithfulness, answer relevance, and contextual relevance by up to +0.088 (12\\%) over a strong RAG baseline.",
+    "claims_to_beat": "a strong RAG baseline",
+    "on_what": "faithfulness, answer relevance, and contextual relevance",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Full Text",
+   "year": null,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.15682",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "Standard RAG",
+   "s": "LitSearch Avg. 0.798; unarXive Simple Avg. 0.759; unarXive Expert Avg. 0.796",
+   "n": 79.80000000000001,
+   "sd": "79.8",
+   "conv": true,
+   "mk": "average over answer re",
+   "mkname": "Average over Answer Relevance, Contextual Relevance, and Fai",
+   "metric": "Avg. (mean of Answer Relevance, Contextual Relevance, Faithfulness)",
+   "sub": "retrieval",
+   "sub_why": "Standard RAG is a retrieval pipeline around a model.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — named only `Ours`",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for Standard RAG on SQuAI / unarXive, with the three Avg. values 0.798 (LitSearch), 0.759 (unarXive Simple), and 0.796 (unarXive Expert). The metric is the stated Avg. mean of Answer Relevance, Contextual Relevance, and Faithfulness.",
+   "bq": "Standard RAG               & 0.897 & 0.513 & 0.983 & 0.798 & 0.750 & 0.562 & 0.965 & 0.759 & 0.762 & 0.643 & 0.984 & 0.796 \\\\",
+   "sq": "Standard RAG               & 0.897 & 0.513 & 0.983 & 0.798 & 0.750 & 0.562 & 0.965 & 0.759 & 0.762 & 0.643 & 0.984 & 0.796 \\\\",
+   "ev": [],
+   "paper": "SQuAI: Scientific Question-Answering with Multi-Agent Retrieval-Augmented Genera",
+   "arxiv": "2510.15682",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Evaluation of SQuAI on LitSearch, unarXive Simple, and Expert with metrics Answer Relevance (Ans.), Contextual Relevance (Con.), Faithfulness (Fai.), and their mean (Avg.). We compare standard RAG with SQuAI using abstracts and full-texts.",
+    "row_group": null,
+    "row_label": "Standard RAG",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-5 (lr)6-9 (lr)10-13 Approach",
+      "direction": null,
+      "value": "Standard RAG"
+     },
+     {
+      "index": 1,
+      "group": "LitSearch",
+      "header": "Ans.",
+      "direction": null,
+      "value": "0.897"
+     },
+     {
+      "index": 2,
+      "group": "LitSearch",
+      "header": "Con.",
+      "direction": null,
+      "value": "0.513"
+     },
+     {
+      "index": 3,
+      "group": "LitSearch",
+      "header": "Fai.",
+      "direction": null,
+      "value": "0.983"
+     },
+     {
+      "index": 4,
+      "group": "LitSearch",
+      "header": "Avg.",
+      "direction": null,
+      "value": "0.798"
+     },
+     {
+      "index": 5,
+      "group": "unarXive Simple",
+      "header": "Ans.",
+      "direction": null,
+      "value": "0.750"
+     },
+     {
+      "index": 6,
+      "group": "unarXive Simple",
+      "header": "Con.",
+      "direction": null,
+      "value": "0.562"
+     },
+     {
+      "index": 7,
+      "group": "unarXive Simple",
+      "header": "Fai.",
+      "direction": null,
+      "value": "0.965"
+     },
+     {
+      "index": 8,
+      "group": "unarXive Simple",
+      "header": "Avg.",
+      "direction": null,
+      "value": "0.759"
+     },
+     {
+      "index": 9,
+      "group": "unarXive Expert",
+      "header": "Ans.",
+      "direction": null,
+      "value": "0.762"
+     },
+     {
+      "index": 10,
+      "group": "unarXive Expert",
+      "header": "Con.",
+      "direction": null,
+      "value": "0.643"
+     },
+     {
+      "index": 11,
+      "group": "unarXive Expert",
+      "header": "Fai.",
+      "direction": null,
+      "value": "0.984"
+     },
+     {
+      "index": 12,
+      "group": "unarXive Expert",
+      "header": "Avg.",
+      "direction": null,
+      "value": "0.796"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.15682",
+   "sysk": "standardrag"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 1,
+ "n_sas": 0,
+ "legitimacy": "single_paper_evalset",
+ "independent_adopters": 0,
+ "official": false,
+ "board_failed": null
+}

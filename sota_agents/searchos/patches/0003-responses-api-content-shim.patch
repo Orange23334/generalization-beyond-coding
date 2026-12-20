@@ -1,0 +1,109 @@
+Patch against SearchOS, https://github.com/antins-labs/SearchOS, commit
+31d9e4248f0256347f208a67346a0e7931553e81. SearchOS is licensed under the MIT License, Copyright (c) 2026 SearchOS contributors
+(licenses/MIT-SearchOS.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/searchos/config/models.py b/searchos/config/models.py
+index 2531c59..9e1942c 100644
+--- a/searchos/config/models.py
++++ b/searchos/config/models.py
+@@ -99,6 +99,87 @@ def _rate_limit_kwargs(profile: ModelProfile) -> dict[str, Any]:
+     return {"rate_limiter": limiter, "callbacks": [usage_cb]}
+ 
+ 
++# --- responses-API content shim -------------------------------------------------------------
++# Added for the comparison with a coding agent, not upstream.
++#
++# gpt-5.6-sol refuses function tools on /v1/chat/completions ("use /v1/responses or set
++# reasoning_effort to 'none'"), so this backbone can only be reached through the Responses API.
++# On that path langchain-openai >=1.0 returns `AIMessage.content` as a LIST of content blocks
++# rather than a string, and `output_version="v0"` does NOT restore the string form.
++#
++# SearchOS reads `.content` in ~100 places. A few would raise -- skills/catalog/router.py:142
++# calls `.strip()` and fails with "'list' object has no attribute 'strip'", which is caught and
++# degrades the run silently by keeping the full 280-skill catalog instead of the routed top-k.
++# The dangerous ones do not raise at all: harness/middleware/extraction/evidence_extraction.py:201
++# does `str(result.content)`, which stringifies the list into "[{'type': 'text', ...}]" and feeds
++# that repr to the parser. That is not an error, it is wrong data, and it shows up as
++# new_evidence_count=0 on every explore wave.
++#
++# So the fix belongs at construction, not at the ~100 call sites.
++#
++# WHICH LISTS GET FLATTENED. Only those whose blocks are all `text` or `reasoning`. Any other
++# block type -- `function_call` above all -- means the list is left exactly as it is, because
++# those blocks are how langchain re-serialises an assistant tool call back to the Responses API on
++# the next turn, and collapsing them breaks the tool-call / tool-result pairing. Tool calls
++# themselves are unaffected either way: they live on `.tool_calls`, not in `.content`.
++#
++# `reasoning` blocks ARE dropped from the flattened form (the originals are kept in
++# `additional_kwargs["_responses_content_blocks"]`, so nothing is destroyed). This costs the
++# encrypted reasoning item being echoed back on the next turn. It is the right trade here: a
++# response is `['reasoning', 'text']` precisely on the turns where the model answered instead of
++# calling a tool, which is where reasoning continuity matters least -- and on the turns that
++# continue the agent loop there is a `function_call` block, so the list is left untouched and the
++# reasoning item survives.
++#
++# Requiring ALL blocks to be `text` is too strict: the real responses come back as
++# `['reasoning', 'text']` and would be left as lists, so the skill_router `.strip()` failure
++# would persist. A shim of that kind looks correct in a one-line probe and does nothing on
++# the actual traffic.
++_PASSTHROUGH_BLOCKS = {"text", "reasoning"}
++
++
++def _flatten_text_content(message: Any) -> Any:
++    content = getattr(message, "content", None)
++    if not isinstance(content, list) or not content:
++        return message
++    if not all(
++        isinstance(b, dict) and b.get("type") in _PASSTHROUGH_BLOCKS for b in content
++    ):
++        return message
++    try:
++        message.additional_kwargs["_responses_content_blocks"] = content
++    except Exception:
++        pass
++    message.content = "".join(
++        b.get("text", "") for b in content if b.get("type") == "text"
++    )
++    return message
++
++
++def _responses_content_shim(cls: type) -> type:
++    """Subclass `cls` so all-text Responses-API content arrives as a plain string."""
++
++    # Hooked at `_generate`/`_agenerate` rather than `_create_chat_result`: the Responses path
++    # never calls the latter -- it builds its ChatResult through the module-level function
++    # `_construct_lc_result_from_responses_api`, which cannot be overridden per class.
++    class _Shimmed(cls):  # type: ignore[misc,valid-type]
++        @staticmethod
++        def _flatten_result(result: Any) -> Any:
++            for gen in getattr(result, "generations", []) or []:
++                _flatten_text_content(getattr(gen, "message", None))
++            return result
++
++        def _generate(self, *args: Any, **kwargs: Any) -> Any:
++            return self._flatten_result(super()._generate(*args, **kwargs))
++
++        async def _agenerate(self, *args: Any, **kwargs: Any) -> Any:
++            return self._flatten_result(await super()._agenerate(*args, **kwargs))
++
++    _Shimmed.__name__ = f"{cls.__name__}ResponsesShim"
++    return _Shimmed
++# ------------------------------------------------------------------------------------------
++
++
+ def get_model_for(
+     role: str,
+     *,
+@@ -128,7 +209,9 @@ def get_model_for(
+     callbacks = [TokenTrackingCallback(role=role), *rl_kwargs.pop("callbacks", [])]
+ 
+     if profile.provider in ("openai_compatible", "openai"):
+-        from langchain_openai import ChatOpenAI
++        from langchain_openai import ChatOpenAI as _ChatOpenAI
++
++        ChatOpenAI = _responses_content_shim(_ChatOpenAI)
+ 
+         kwargs: dict[str, Any] = {
+             "model": profile.model,

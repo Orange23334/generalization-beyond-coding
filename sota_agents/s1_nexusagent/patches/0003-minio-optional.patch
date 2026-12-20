@@ -1,0 +1,32 @@
+Patch against S1-NexusAgent, https://github.com/CASIA-LM/S1-NexusAgent, commit
+be56be5e22b2ca1f4e28011bd81a8e55796b4b73. S1-NexusAgent is licensed under the Apache License, Version 2.0, Copyright 2026
+S1-NexusAgent Contributors (licenses/Apache-2.0.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/workflow/utils/minio_utils.py b/workflow/utils/minio_utils.py
+index af7e8d1..22f7e30 100644
+--- a/workflow/utils/minio_utils.py
++++ b/workflow/utils/minio_utils.py
+@@ -58,6 +58,21 @@ async def upload_content_to_minio(
+     :param file_name: 文件名
+     :return: 文件的 URL
+     """
++    # No MinIO configured -> no upload, empty URL. Changed for the comparison with a coding
++    # agent, not upstream. Upstream assumes a MinIO deployment and raises
++    # `LocationValueError: No host specified.` from inside urllib3 when MINIO_URL is empty,
++    # which stops the report node AFTER the report has already been written: the answer is
++    # produced and then discarded on an upload.
++    #
++    # Safe to skip, and the reason is worth stating precisely: report.py:130 uploads only when
++    # `complexity == "complex"`, and only to hand the interactive UI a hosted markdown file.
++    # `report_content` -- the answer -- is generated on both branches and is unaffected. What is
++    # lost is the `url` field of `summary_output`, which nothing scores.
++    #
++    # Set MINIO_URL to restore upstream's behaviour.
++    if not MinioConfig.minio_url:
++        return ""
++
+     # MinIO 配置
+     minio_url = MinioConfig.minio_url
+     access_key = MinioConfig.minio_access_key

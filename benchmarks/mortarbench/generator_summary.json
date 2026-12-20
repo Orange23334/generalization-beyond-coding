@@ -1,0 +1,44 @@
+{
+  "benchmark_id": "mortarbench",
+  "source": "real_dataset",
+  "split": "the 90 released questions over 9 synthetic loan files (mtoles/MortarBench @4e6c9a227f296dd5c1505f424789cd35bbe98058). The MortarBench paper reports its scores over 188 test cases that are generated at run time and were not released; see README.md.",
+  "n_instances": 90,
+  "evaluator_pattern": "mortarbench-em-f1",
+  "evaluator_source": "mtoles/MortarBench @4e6c9a227f296dd5c1505f424789cd35bbe98058, eval.py: exact match and F1 over the answer types, as computed by this folder's evaluator.py (README.md says how to obtain that file).",
+  "environment_pip": [],
+  "environment_apt": [],
+  "verifier_timeout_sec": 300.0,
+  "verifier_needs_network": false,
+  "stratification": {
+    "primary_arm_key": "answer_type",
+    "counts": {
+      "txn_id_list": 57,
+      "boolean": 26,
+      "account_id_list": 7
+    },
+    "note": "CRIT changes how transaction-id-list questions are answered and nothing else; yes/no and account-list questions run the benchmark's baseline agent unchanged. A prefix of the instances that skews answer_type therefore changes how much of CRIT's method is exercised. No released question has a dollar-amount answer.",
+    "pii_rows": 7
+  },
+  "null_solver": {
+    "strategy": "A solver that reads nothing: the constant answer \"yes\" on every question, pushed through evaluate() and aggregate() over the 90 released questions. Two other no-work answers were scored the same way: the constant \"[]\" (13.33) and an empty answer (0.00).",
+    "n": 90,
+    "mean_score": 0.1889,
+    "expected_on_published_task": 0.1889,
+    "per_metric": {
+      "exact_match_score": [
+        18.89,
+        18.89
+      ]
+    },
+    "units": "per_metric holds a percentage, matching the column aggregate() returns. mean_score and expected_on_published_task are the same floor on the 0-1 mean-reward scale, because the run report compares those two fields against a mean of per-instance rewards. Measured on the 90 released questions, not on the 188 test cases of the MortarBench paper."
+  },
+  "limitations": [
+    "The bank statement must reach the agent whole. The strip_tags function of upstream's eval.py removes the key override_accounts, which holds the transactions in the released statements (one statement shrinks from 19,230 to 48 characters), and reports nothing because another key keeps the object non-empty. The instances of this folder carry the whole statement.",
+    "CRIT covers 63% of the set: its confidence mechanism applies to transaction-id-list questions only (57 of 90); the other 33 questions run the baseline agent's code unchanged.",
+    "This is not a long-context benchmark: an initial model call has about 10.6K input tokens, measured over the released files."
+  ],
+  "resources_used": [
+    "https://github.com/mtoles/MortarBench @4e6c9a227f296dd5c1505f424789cd35bbe98058",
+    "https://huggingface.co/datasets/ManavMunjal/MortarBench"
+  ]
+}

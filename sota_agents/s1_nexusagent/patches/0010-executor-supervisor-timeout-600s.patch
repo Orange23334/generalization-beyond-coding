@@ -1,0 +1,50 @@
+Patch against S1-NexusAgent, https://github.com/CASIA-LM/S1-NexusAgent, commit
+be56be5e22b2ca1f4e28011bd81a8e55796b4b73. S1-NexusAgent is licensed under the Apache License, Version 2.0, Copyright 2026
+S1-NexusAgent Contributors (licenses/Apache-2.0.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/workflow/nodes/models.py b/workflow/nodes/models.py
+index 27f8319..bf97a3b 100644
+--- a/workflow/nodes/models.py
++++ b/workflow/nodes/models.py
+@@ -171,6 +171,12 @@ def get_planner_model():
+     return _planner_model
+ 
+ 
++# patch 0010: the executor / supervisor / reflection clients'
++# timeout goes from upstream's 30 s to 600 s. Upstream's 30 s is an httpx idle limit that its streaming, non-reasoning
++# backbone (deepseek-chat) never hits; on the shared reasoning backbone the endpoint sends nothing until generation
++# ends, so the 30 s becomes a cap on each call's TOTAL time and abandons calls that are still generating. 600 s
++# restores the upstream behaviour; nothing else changes.
++
+ def get_execute_model():
+     """execute node: CodeAct ReAct loop."""
+     global _execute_model
+@@ -181,7 +187,7 @@ def get_execute_model():
+             api_key=science_config.DeepSeekV3_2.api_key,
+             temperature=0.3,
+             max_tokens=8192,
+-            timeout=30,
++            timeout=600,  # patch 0010: upstream 30 s; see header note
+             **({"_client_class": _StopAtExecuteChatOpenAI} if (_USE_RESPONSES_API and _STOP_AT_EXECUTE) else {}),
+         )
+     return _execute_model
+@@ -197,7 +203,7 @@ def get_supervisor_model():
+             api_key=science_config.DeepSeekV3.api_key,
+             temperature=0.3,
+             max_tokens=8192,
+-            timeout=30,
++            timeout=600,  # patch 0010: upstream 30 s; see header note
+         ).with_structured_output(supervisor_output.SubtaskReview)
+     return _supervisor_model
+ 
+@@ -267,7 +273,7 @@ def get_reflection_model():
+             api_key=science_config.DeepSeekV3_2.api_key,
+             temperature=0.3,
+             max_tokens=8192,
+-            timeout=30,
++            timeout=600,  # patch 0010: upstream 30 s; see header note
+         ).with_structured_output(reflection_output.Result)
+     return _reflection_model
+ 

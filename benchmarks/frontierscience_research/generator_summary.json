@@ -1,0 +1,50 @@
+{
+  "benchmark_id": "frontierscience_research",
+  "source": "real_dataset",
+  "evaluator_pattern": "eom-rubric-judge",
+  "evaluator_source": "zhentingqi/EoM hayekmas/adapters/researchworld/prompts.py::RUBRIC_JUDGE_PROMPT (copied unchanged) and env.py::_parse_judge_response (the SCORE:/REASON: parser, adapted, clamped to [0,1]). OpenAI released the Research track's data and rubrics but no grader: huggingface.co/datasets/openai/frontierscience holds only README.md, olympiad/test.jsonl and research/test.jsonl.",
+  "n_instances": 60,
+  "split": "test",
+  "resources_used": [
+    "https://huggingface.co/datasets/openai/frontierscience",
+    "https://github.com/zhentingqi/EoM"
+  ],
+  "task_fidelity": {
+    "search_space": "official",
+    "environment": "complete",
+    "outputs": "complete",
+    "scope": "whole_task",
+    "justification": "search_space=official: the benchmark's own `problem` string is passed through unchanged, together with `subject`. The response is an open-ended long-form scientific derivation; there is no candidate list and nothing to reduce. The 10-point rubric is not shown to the agent; it is carried in instance_result and reaches only the judge. environment=complete: text in, long-form text out, graded by an LLM judge, which is the modality the benchmark prescribes. outputs=complete: the benchmark grades one long-form response per task and the signature collects exactly that. scope=whole_task: all 60 published rows of the Research track, in upstream order. The Olympiad track is a different measure and is not mixed in."
+  },
+  "null_solver": {
+    "strategy": "Four solvers that do not do the task, all scored over all 60: an empty solution, a FINAL with no solution key, a fluent on-topic but content-free scientific essay, a restatement of the problem, and an explicit refusal. The last three exercise the LLM judge for real.",
+    "n": 60,
+    "mean_score": 0.0,
+    "expected_on_published_task": 0.0,
+    "per_metric": {
+      "rubric_success_rate_at_7_of_10": [
+        0.0,
+        0.0
+      ]
+    },
+    "derivation": "Measured with the judge running: 180 judge calls over the three text-producing strategies, 60 each, none of them ungraded. A generic content-free essay scores 0.00 official success and 0.00 mean points out of 10; a restatement of the problem 0.00 official success and 0.06 mean points; an explicit refusal 0.00 and 0.00. An empty solution and an answer with no solution field both score 0/60 without a judge call. The aggregate arithmetic was checked separately against a stubbed judge at fixed scores: 1.000 gives official 100.00, deduplicated 100.00 (n=59) and EoM-protocol 100.00 (n=19); 0.000 gives 0.00 everywhere; 0.600 gives official 0.00 and EoM-protocol 100.00; 0.700 gives official 100.00, so the >=7/10 boundary is inclusive."
+  },
+  "limitations": [
+    "The judge is strict: over three no-work strategies (content-free essay, problem restatement, refusal; 60 each) it awards 0.00-0.06 mean points out of 10 and 0.00 official success. When the judge is missing or fails, the evaluator returns stage=preflight and does not fall back to a deterministic matcher, because a rubric of open-ended scientific criteria has no deterministic equivalent.",
+    "The judge model is a choice of this harness. FrontierScience prescribes an LLM judge per track without releasing it. The default here is gpt-5, overridable with FRONTIERSCIENCE_JUDGE_MODEL or JUDGE_MODEL. Two runs graded by different judge models are not comparable.",
+    "EoM's published score is not on this set and not at this threshold: it is a success rate over its 19-task test split at >=5/10, and EoM evolves on 40 other tasks of the same benchmark. aggregate() reports comparator_protocol_accuracy (those 19 tasks at >=5/10) for that comparison; official_success_rate over 60 at >=7/10 is the benchmark's own number.",
+    "The published file has 60 rows but 59 unique tasks. task_group_id af50243e-3a60-4460-9536-f9a02c4f8eb8 appears twice with identical problem and rubric after whitespace normalization. All 60 are kept, so micro accuracy over 60 counts that task twice; aggregate() also reports official_success_rate_deduplicated over the 59."
+  ],
+  "source_digests_sha256": {
+    "eom_research_test.jsonl": "211d03808b3d96966f714075825b6665960c216512b8d8f957182c60ba18a163",
+    "eom_research_train.jsonl": "3917c9ca5d3bc28f9c45d2531ad3e0879b420154f48873171f46f22ec3867655",
+    "research_test.jsonl": "96c0434abfcbadd6ef6f59a03cc374be4caf9c1f2d5e62d8fe921e768f66aa46"
+  },
+  "source_digests_note": "SHA-256 digests of the three downloaded source files used for the paper. A download whose digest differs is a different source: if only labels changed, a run can be graded again; if questions changed, it must be run again.",
+  "source_revision_pin": {
+    "repo": "huggingface.co/datasets/openai/frontierscience",
+    "revision": "25ed67db7da8f4591484e764008ff585544f5a30",
+    "lastModified_at_pin_time": "2025-12-16T14:50:54.000Z",
+    "note": "The digests in source_digests_sha256 are the authority on what was used; a download at this revision must reproduce them."
+  }
+}

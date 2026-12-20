@@ -1,0 +1,121 @@
+Patch against FrontierAgent, https://github.com/ApodexAI/FrontierAgent, commit
+9e533db6f6c34d16037ee5ec964c479d0eb51cde. FrontierAgent is licensed under the Apache License, Version 2.0 (licenses/Apache-2.0.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/plugins/tools/_bounded_fetch.py b/plugins/tools/_bounded_fetch.py
+index bec4d0c..5e59110 100644
+--- a/plugins/tools/_bounded_fetch.py
++++ b/plugins/tools/_bounded_fetch.py
+@@ -204,6 +204,31 @@ def strip_cross_origin_credentials(
+     }
+ 
+ 
++def _routed_through_env_proxy(url: str) -> bool:
++    """Whether a default ``httpx.AsyncClient()`` would send *url* via an env proxy.
++
++    Mirrors httpx's own decision (``trust_env=True``): the mounts built from
++    ``get_environment_proxies()`` (HTTP(S)_PROXY / ALL_PROXY, with NO_PROXY
++    entries mapped to ``None``), in httpx's priority order, first match wins.
++    Every client in this tool family is a default ``httpx.AsyncClient()``.
++    """
++    try:
++        from httpx._utils import URLPattern, get_environment_proxies
++    except ImportError:  # pragma: no cover - httpx layout changed; be conservative
++        return any(os.environ.get(k) for k in ("HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy", "ALL_PROXY", "all_proxy"))
++    try:
++        target = httpx.URL(url)
++        mounts = dict(sorted(
++            (URLPattern(key), proxy) for key, proxy in get_environment_proxies().items()
++        ))
++    except Exception:
++        return False
++    for pattern, proxy in mounts.items():
++        if pattern.matches(target):
++            return proxy is not None
++    return False
++
++
+ def pin_to_address(
+     url: str, addresses: tuple[str, ...], headers: dict[str, str],
+ ) -> tuple[str, dict[str, str], dict[str, object]]:
+@@ -218,9 +243,19 @@ def pin_to_address(
+ 
+     A no-op when there is nothing to pin (the private-fetch opt-in returns no
+     addresses) or the URL is already literal-IP.
++
++    Also a no-op when the environment routes *url* through an HTTP(S) proxy
++    (comparison patch 0002, not upstream). A pinned URL makes httpx
++    send ``CONNECT <ip>:443`` to that proxy, so an operator's egress proxy sees
++    and logs an IP literal and its host rules (allow/deny by name) cannot apply.
++    Behind a proxy the request keeps its hostname and the proxy resolves it;
++    ``vet_public_url`` has still refused non-public addresses before this is
++    called. The DNS-rebinding defence moves to the proxy's single resolution.
+     """
+     if not addresses:
+         return url, headers, {}
++    if _routed_through_env_proxy(url):
++        return url, headers, {}
+     parsed = httpx.URL(url)
+     hostname = parsed.host
+     if not hostname or hostname == addresses[0]:
+diff --git a/plugins/tools/_download_runner.py b/plugins/tools/_download_runner.py
+index 3e8ca44..d664ef6 100644
+--- a/plugins/tools/_download_runner.py
++++ b/plugins/tools/_download_runner.py
+@@ -133,6 +133,36 @@ def _opener(ip: str) -> urllib.request.OpenerDirector:
+     )
+ 
+ 
++def _env_proxy_for(url: str) -> str | None:
++    """The proxy the environment names for *url*, or None (patch 0002, not upstream).
++
++    Added for the comparison with a coding agent. Upstream ignores proxy
++    variables and dials the vetted IP directly, so on a deployment whose egress
++    is an operator-run logging proxy every download leaves the host unlogged and
++    outside the proxy's host rules. When HTTP(S)_PROXY is set (and NO_PROXY does
++    not exempt the host) the request goes through that proxy BY HOSTNAME:
++    CONNECT host:443 for https, an absolute-URI request for http. The URL is
++    still vetted by ``_validate_public_url`` first, so private destinations are
++    refused exactly as before; the proxy is operator configuration, not input
++    the model controls. Unset, upstream's pinned direct path is unchanged.
++    """
++    parsed = urllib.parse.urlsplit(url)
++    proxy = urllib.request.getproxies().get(parsed.scheme)
++    if not proxy:
++        return None
++    if parsed.hostname and urllib.request.proxy_bypass(parsed.hostname):
++        return None
++    return proxy
++
++
++def _proxied_opener(scheme: str, proxy: str) -> urllib.request.OpenerDirector:
++    """Opener that sends one scheme through *proxy*, redirects still disabled."""
++    return urllib.request.build_opener(
++        urllib.request.ProxyHandler({scheme: proxy}),
++        _NoRedirect(),
++    )
++
++
+ def _validate_public_url(url: str) -> tuple[str, ...]:
+     """Vet *url* and return every public IP the request may be sent to.
+ 
+@@ -192,6 +222,18 @@ def _open_once(
+             "User-Agent": "FrontierAgent-download/1.0",
+         },
+     )
++    proxy = _env_proxy_for(url)
++    if proxy:
++        # Patch 0002: one attempt through the operator's proxy, by hostname. The
++        # URL was vetted above; the proxy resolves it once and connects.
++        try:
++            return _proxied_opener(urllib.parse.urlsplit(url).scheme, proxy).open(request, timeout=timeout)
++        except urllib.error.HTTPError as exc:
++            if exc.code in _REDIRECT_CODES:
++                return exc
++            raise DownloadError(f"HTTP {exc.code} for {url}") from exc
++        except (urllib.error.URLError, TimeoutError, OSError) as exc:
++            raise DownloadError(f"request failed for {url}: {exc}") from exc
+     last_error: Exception | None = None
+     for address in addresses:
+         opener = _opener(address)

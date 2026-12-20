@@ -1,0 +1,45 @@
+{
+  "benchmark": "SciTab (SCITAB, Lu et al., EMNLP 2023) - 3-class claim verification over scientific tables",
+  "web_mode": "none",
+  "k": 1,
+  "budget_turns": 24,
+  "eval_n": 1224,
+  "eval_scope": "full_test_set",
+  "metric": "Primary: accuracy on 3-class claim verification (supports / refutes / not enough info), against the SOTA agent's published 70.6. Alongside, always reported: 3-class macro-F1, against its paired 70.5 from the same table cell. On this label distribution the two columns diverge sharply on identical predictions, so both are fixed in advance and both are reported. Accuracy is primary because it is the only one of the two with a released implementation behind it: SciTab's own repository ships no scorer, and the SOTA agent's scripts/eval.py scores with DSPy answer_exact_match and prints accuracy. Intervals: Wilson for accuracy, which is a proportion of instances; a paired bootstrap over instances (2000 draws, seed 0) for macro-F1. Floor: a constant solver scores 0.3734 accuracy and 0.1812 macro-F1. aggregate() computes both columns, both intervals and both floors over the run.",
+  "sota_score": 70.6,
+  "sota_system": "CoT module + MiPROv2 instruction optimizer (DSPy), GPT-4o backbone, arXiv:2602.17937 'Analyzing Instruction Optimization in LLM-based Pipelines for Tabular Fact Verification' (EACL Findings 2026), code xiaodu0123/tabfact-prompt-optimization",
+  "post_cutoff": false,
+  "tools_required": [],
+  "needs_env": false,
+  "reference_not_matched": "The same paper's ReAct agent with SQL-tool execution scores 68.3 F1 on SciTab, below the CoT+MIPROv2 cell. It is the tool-using variant of that paper, but it is not the paper's best configuration and is not the paired SOTA agent.",
+  "sota_score_secondary": 70.5,
+  "sota_score_secondary_metric": "macro_f1_3class",
+  "emit_n": 1224,
+  "web_mode_source": "An instance is a claim plus its table (caption, columns, rows, markdown); no external system, index or service is required, and the evaluator is pure Python. The SOTA agent is a DSPy chain-of-thought pipeline with an optimized instruction and no tool layer.",
+  "data_pipeline": {
+    "sota_agent": {
+      "inputs": "Cleaned: claim, table_caption, table_column_names and table_content_values pass through the SciTab cleaning script of the SOTA agent's recipe (sota_agents/tabfact_dspy/) before the agent's eval.py reads them. label and id are never touched.",
+      "why": "The SOTA agent's README states 'We cleaned SciTab data by removing the special tags in the claims and tables.' and its scripts/process_data/process_scitab.py expects 'the cleaned SciTab data'. The step is stated but not shipped; only its output is (the 80 SciTab rows inside data/hybrid/hybrid_{train,dev}.json). The cleaner was recovered from that output and reproduces all 320 fields of the 80 rows exactly. The MIPROv2 program is built on those cleaned rows, so build and evaluation use one pipeline.",
+      "effect_on_the_data": "1,033 of the 1,224 rows change (1,032 carry at least one of [BOLD] [ITALIC] [EMPTY] [CONTINUE] <bold> </bold> <italic> </italic>; whitespace runs collapse; NBSP is kept inside a cell and stripped at its ends); 199 claims change (193 tagged, 6 whitespace-only)."
+    },
+    "coding_agent": {
+      "inputs": "Raw, unchanged: dataset_adapter.public_payload passes claim / table_caption / table_column_names / table_content_values verbatim (sanitize_model_text rewrites identity words only), so the tags reach the model exactly as the released sci_tab.json ships them.",
+      "why": "The benchmark's official setting (XinyuanLu00/SciTab @217cfbd, dataset/sci_tab.json) ships the tags and no cleaner, and the coding agent runs in the benchmark's official setting."
+    },
+    "divergence": "For the same instances the SOTA agent sees tag-free text (its own protocol) and the coding agent sees tagged text (the benchmark's). The difference favours the SOTA agent: cleaner tables, and an instruction optimized on cleaned text.",
+    "gold": "Identical for both agents: the released labels, never cleaned."
+  },
+  "paper_test_split": {
+    "file": "paper_test_split_429.json",
+    "n": 429,
+    "what": "The SOTA agent's paper splits SciTab into train / dev / test portions of 210 / 429 / 429 and measures its 70.6 / 70.5 cell on the 429-row test portion. The portion is recovered by running the SOTA agent's scripts/process_data/process_scitab.py (create_balanced_splits: train_size=210, random_state=42, sklearn train_test_split) on the cleaned 1,224 rows; the command, input and output hashes are in the file.",
+    "how_reported": "The SOTA agent's score script reports two columns for every run: the run's own ids (headline, on the benchmark's 1,224 claims) and the same predictions restricted to the 429 (like-for-like with the published cell).",
+    "overlap_with_optimisation_data": "0 of the 80 SciTab rows in the SOTA agent's optimization data: the 40 rows of hybrid_train fall in the 210-row train portion and the 40 rows of hybrid_dev in the 429-row dev portion, none in the test portion.",
+    "label_balance": "The three labels are balanced, so a constant solver scores 0.3333 accuracy / 0.1667 macro-F1 on this column against 0.3734 / 0.1812 on the full set."
+  },
+  "comparator_repo": {
+    "system": "CoT + MiPROv2 (DSPy)",
+    "url": "https://github.com/xiaodu0123/tabfact-prompt-optimization",
+    "commit": "df4beb245b57"
+  }
+}

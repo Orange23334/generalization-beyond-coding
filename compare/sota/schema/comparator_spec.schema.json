@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Spec of a SOTA agent",
+  "description": "What a published system is, what it needs to run, and how its published number relates to the benchmark's official setting. `integration_class` decides how it is wrapped; `protocol_class` decides whether its number may sit in the main table.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "backbone",
+    "benchmark",
+    "commit",
+    "contamination",
+    "id",
+    "integration_class",
+    "learns",
+    "paper",
+    "protocol_class",
+    "published",
+    "repo",
+    "requires"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "benchmark": {
+      "type": "string",
+      "description": "slug of the benchmark it is the SOTA agent for"
+    },
+    "paper": {
+      "type": "string",
+      "description": "arXiv id or URL"
+    },
+    "repo": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "null when the method is not released"
+    },
+    "commit": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "pinned revision actually used"
+    },
+    "integration_class": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "A: single-instance, inference only, LLM plus deterministic local tools. B: A plus auxiliary neural components (embedding, reranker) that must go in the image. C: A plus external services, which needs an explicit allowlist entry and counts as a tool-surface difference. D: requires a fitting phase over benchmark data (training, evolution, prompt optimization) -- not a per-instance method, so it needs a pre-fit stage whose data use must be declared."
+    },
+    "protocol_class": {
+      "enum": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "description": "P1: full official set and official metric -- may be compared directly. P2: subset, altered threshold or altered metric -- comparable only on the matching slice, and the benchmark's run_policy must say so. P3: not reproducible as published -- cite it, do not run it."
+    },
+    "backbone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "published",
+        "swappable",
+        "evidence"
+      ],
+      "properties": {
+        "published": {
+          "type": "string",
+          "description": "the backbone the published score was measured on"
+        },
+        "swappable": {
+          "type": "boolean"
+        },
+        "evidence": {
+          "type": "string",
+          "description": "why swapping is legitimate rather than a liberty taken -- ideally the paper varying it itself"
+        },
+        "used_here": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "requires": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pip": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "aux_models": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "class B"
+        },
+        "external_services": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "class C"
+        },
+        "gpu": {
+          "type": "boolean"
+        },
+        "fitting_phase": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "class D only",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "type": "string",
+              "description": "training / evolution / prompt-optimization"
+            },
+            "benchmark_data_used": {
+              "type": "string",
+              "description": "which part of the benchmark it consumes, and how much"
+            },
+            "leaks_into_eval": {
+              "type": "boolean",
+              "description": "whether the fitted-on split overlaps the scored split"
+            }
+          }
+        }
+      }
+    },
+    "published": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score",
+        "metric",
+        "eval_set"
+      ],
+      "properties": {
+        "score": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "metric": {
+          "type": "string"
+        },
+        "eval_set": {
+          "type": "string",
+          "description": "exactly what was scored -- size and split"
+        },
+        "quote": {
+          "type": "string",
+          "description": "the sentence or table row the number came from"
+        },
+        "reproducible_set": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "whether the exact scored set can be reconstructed. False for e.g. a private re-split."
+        }
+      }
+    },
+    "reference_points": {
+      "type": "array",
+      "description": "Other numbers on the same benchmark that bear on whether this agent is a meaningful bar -- in particular a plain frontier model, since a scaffold scoring below one is not a bar worth clearing.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "system",
+          "score",
+          "source"
+        ],
+        "properties": {
+          "system": {
+            "type": "string"
+          },
+          "score": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "is_scaffold": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "learns": {
+      "type": "object",
+      "description": "What the agent acquires before or during a run, and therefore whether it can be put on another backbone at all. This is NOT the same question as integration_class: a system can be a single-instance inference method (class A) at run time and still have been trained. The three values are not degrees of the same thing -- the third is a different kind.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "nothing",
+            "text",
+            "weights"
+          ],
+          "description": "nothing: hand-written prompts and deterministic code; a backbone swap is a config change. text: an optimised prompt, an evolved population, a memory graph, a searched pipeline shape -- the artefact is text, so the search can be re-run against a new backbone at a cost in model calls. weights: SFT, RL, GRPO or distillation into parameters -- such a system cannot be moved to another backbone without retraining its weights, which a comparison run does not do. An agent of kind weights is PERMANENTLY one-directional: cite its number, treat beating it as a result and losing to it as uninformative, and never claim the backbone was held equal."
+        },
+        "evidence": {
+          "type": "string",
+          "description": "A quote from the paper or code that settles which kind it is. Required: the kind is settled by a quote, not assumed."
+        },
+        "refit_cost": {
+          "type": "string",
+          "description": "For kind=text, what re-running the search on a new backbone would cost."
+        }
+      },
+      "required": [
+        "kind",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "contamination": {
+      "type": "object",
+      "description": "How much of the scored set the agent had seen, and when. The bias runs AGAINST the arm under test in every case, so a win survives it a fortiori and a loss establishes nothing -- but that reading has to be declared before the run, not chosen after seeing the numbers.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "none",
+            "fitted_before_run",
+            "labels_at_test"
+          ],
+          "description": "none: purely inference-time. fitted_before_run: searched or trained on part of the scored set before evaluation -- record the fraction, since 40 of 1224 and 59 of 59 are not the same situation. labels_at_test: reads the gold answer of each scored instance DURING evaluation and uses it to improve on later instances. The third is a difference in kind, not degree."
+        },
+        "fraction_seen": {
+          "type": "string",
+          "description": "e.g. '40 of the 1224 scored instances (3.3%)' or '59 of 59 unique tasks (100%)'."
+        },
+        "evidence": {
+          "type": "string",
+          "description": "A quote from the paper or code."
+        },
+        "reading": {
+          "type": "string",
+          "description": "The one-directional reading this forces, written out, for run_policy.json."
+        }
+      },
+      "required": [
+        "kind",
+        "evidence"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

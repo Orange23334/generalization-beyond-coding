@@ -1,0 +1,61 @@
+Patch against DataSTORM, https://github.com/stanford-oval/DataSTORM,
+commit 29ba2031290e40a388ce548582d4e43bbac05d72. DataSTORM is licensed under the Apache License,
+Version 2.0. The lines below marked + and - are modifications of DataSTORM source files made for
+the paper "Generalization Beyond Coding": the Docker client is created on first use instead of at import.
+The unmarked lines are quoted from DataSTORM for context. DataSTORM's NOTICE file reads:
+
+    DataSTORM
+    Copyright 2026 Stanford Open Virtual Assistant Lab
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    This product includes software developed at the Stanford Open Virtual
+    Assistant Lab as part of the STORM and Co-STORM projects
+    (https://github.com/stanford-oval/storm), previously distributed under the
+    MIT License, Copyright (c) 2024 Stanford Open Virtual Assistant Lab.
+    Portions of knowledge_storm/collaborative_storm/ derive from that work.
+
+diff --git a/knowledge_storm/datatalk_agent/python_modules/sandbox_runner.py b/knowledge_storm/datatalk_agent/python_modules/sandbox_runner.py
+--- a/knowledge_storm/datatalk_agent/python_modules/sandbox_runner.py
++++ b/knowledge_storm/datatalk_agent/python_modules/sandbox_runner.py
+@@ -3,8 +3,25 @@
+ import base64
+ import pickle
+ 
+-# Initialize Docker client (connects to local Docker daemon)
+-client = docker.from_env()
++# patch 0004 (Harbor sandbox): build the Docker client LAZILY.
++# `docker.from_env()` at module scope contacts /var/run/docker.sock at IMPORT time. Inside
++# Harbor's egress-control sidecar there is no docker socket, so the import raises
++# DockerException -- and this module is imported unconditionally by agent.py:21, which
++# library.py:43 imports, which rm.py:1026 imports lazily on the FIRST DatatalkRM query.
++# tree_simulator.py:669 catches that, logs "Skipping failed query" and carries on, so the
++# row would finish, keep paying for every orchestration turn, and report a DataSTORM score
++# built on zero data retrievals. enable_python is False for every insight_bench domain
++# (library.py:168 turns it on only for "acled"), so the client is never needed here;
++# deferring it changes nothing where a daemon exists and turns a silent degradation into a
++# clean error where it does not.
++_client = None
++
++
++def _get_client():
++    global _client
++    if _client is None:
++        _client = docker.from_env()
++    return _client
+ 
+ # Your sandbox container name
+ CONTAINER_NAME = "llm-sandbox"
+@@ -58,7 +75,7 @@
+         f"{python_code}"
+     )
+ 
+-    exec_result = client.containers.get(CONTAINER_NAME).exec_run(
++    exec_result = _get_client().containers.get(CONTAINER_NAME).exec_run(
+         cmd=["python", "-c", injected_code],
+         user="sandbox",  # enforce non-root execution
+         stdout=True,

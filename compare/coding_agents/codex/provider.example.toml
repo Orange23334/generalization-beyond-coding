@@ -1,0 +1,21 @@
+# Codex provider file for an OpenAI-compatible endpoint that is not api.openai.com.
+#
+# Harbor's Codex agent pins the provider `openai` and overrides only its base URL, which is not enough for
+# every gateway. Copy this file, put your endpoint in `base_url`, and pass it to the run:
+#
+#     python -m compare.harness.run_stages --tasks <task set> --agent codex \
+#         --model <model id> --ak config=/abs/path/provider.toml
+#
+# Harbor sends only the LAST path segment of the model id to Codex: `--model openai/gpt-5.6-sol` and
+# `--model gpt-5.6-sol` both reach the endpoint as `gpt-5.6-sol`. Name the model as your endpoint serves it.
+# The job's result.json records the id as typed.
+#
+# Do not set `model_reasoning_effort` here unless you mean to: a value in this file overrides the
+# `reasoning_effort` flag of the run.
+model_provider = "gateway"
+
+[model_providers.gateway]
+name = "gateway"
+base_url = "https://YOUR-ENDPOINT-HOST/v1"
+env_key = "OPENAI_API_KEY"
+wire_api = "responses"

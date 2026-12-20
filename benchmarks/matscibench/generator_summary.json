@@ -1,0 +1,69 @@
+{
+  "benchmark_id": "matscibench",
+  "source": "real_dataset",
+  "split": "the text-only subset of the test split: 1,025 of 1,340 problems (those whose `image` field is empty), HF revision a8ddd710ba59818709b20f0e9cfc984aaa7a7f81",
+  "n_instances": 1025,
+  "evaluator_pattern": "matscibench-official-rule-judge",
+  "evaluator_source": "Jun-Kai-Zhang/MatSciBench @042be2852ea6005a021d03f6501b0a56349bbda0 evaluation/rule_judge.py::judge_num_answer and evaluation/grader.py::math_equal (numeric_equal, rel_tol=5e-2), used as _official_rule_judge.py and _official_grader.py; FORMULA answers go through evaluation/auto_judge.py::_rule_judge_worker (_official_auto_judge.py). The LLM judge (auto_judge.judge_response_with_llm) is not used, matching upstream's default of --llm_judge off. rule_judge.py and auto_judge.py carry import-only changes (package paths repointed to the local modules; tqdm, openai and the judge prompt and model-registry imports made optional); grader.py is unchanged. No scoring rule is modified.",
+  "environment_pip": [
+    "sympy",
+    "regex",
+    "latex2sympy2"
+  ],
+  "stratification": {
+    "primary_arm_key": "type",
+    "why_it_is_an_arm": "NUM (956) and FORMULA (69) take different code paths in upstream's judge: NUM always goes to rule_judge.judge_num_answer, FORMULA to auto_judge's worker and grader.math_equal's sympy route. difficulty_level (easy 508 / medium 304 / hard 213) and number_of_answers (single 623 / multiple 402) are the other two arms; `multiple` matters because a mismatch in the count of returned values is an immediate zero. Instances are ordered by qid so the source-textbook arms stay contiguous.",
+    "counts": {
+      "type": {
+        "NUM": 956,
+        "FORMULA": 69
+      },
+      "difficulty_level": {
+        "easy": 508,
+        "medium": 304,
+        "hard": 213
+      },
+      "number_of_answers": {
+        "single": 623,
+        "multiple": 402
+      }
+    }
+  },
+  "resources_used": [
+    "https://huggingface.co/datasets/JunkaiZ/MatSciBench @a8ddd710ba59818709b20f0e9cfc984aaa7a7f81",
+    "https://huggingface.co/datasets/JunkaiZ/MatSciBench/resolve/a8ddd710ba59818709b20f0e9cfc984aaa7a7f81/MatSciBench.parquet",
+    "https://github.com/Jun-Kai-Zhang/MatSciBench @042be2852ea6005a021d03f6501b0a56349bbda0",
+    "https://raw.githubusercontent.com/Jun-Kai-Zhang/MatSciBench/042be2852ea6005a021d03f6501b0a56349bbda0/evaluation/grader.py",
+    "https://raw.githubusercontent.com/Jun-Kai-Zhang/MatSciBench/042be2852ea6005a021d03f6501b0a56349bbda0/evaluation/rule_judge.py",
+    "https://raw.githubusercontent.com/Jun-Kai-Zhang/MatSciBench/042be2852ea6005a021d03f6501b0a56349bbda0/evaluation/auto_judge.py",
+    "https://arxiv.org/abs/2510.12171"
+  ],
+  "source_digests_sha256": {
+    "MatSciBench.parquet": "94b96f0a55b5d58a0f8a9c68799ded8f6627946239e805ac98e060c52399c1ed",
+    "_official_grader.py": "b2733f1cd5fb5cdb9d60b84bfa55372ffb5b38ffb11745a088b870d61e1dddae",
+    "_official_rule_judge.py": "fbadc8c49a9e2a3138ea73a2d30e4a1ec27f5cb2e4f19f0f37fdfe10fe7b6554",
+    "_official_auto_judge.py": "f19bec04ca7023155264c96515113e1462c0b92dc8a34af19288744bf71b51ef",
+    "hf_revision": "a8ddd710ba59818709b20f0e9cfc984aaa7a7f81",
+    "github_commit": "042be2852ea6005a021d03f6501b0a56349bbda0"
+  },
+  "null_solver": {
+    "strategy": "Solvers that never do the physics. Measured inside the task's OWN image with the vendored official judge over all 1,025 text-only problems: refusals and numeric constants.",
+    "n": 1025,
+    "mean_score": 0.78,
+    "expected_on_published_task": 0.78,
+    "per_metric": {
+      "accuracy_text_only": [
+        0.0,
+        0.78
+      ]
+    },
+    "derivation": "Computed by calling the official judge. The best constant answer scores 8/1025 = 0.780%. No answer and the empty string score 0/1025, because judge_num_answer returns False for an empty answer before any comparison. per_metric, mean_score and expected_on_published_task are percentages here."
+  },
+  "limitations": [
+    "The SOTA agent's published 82.90 (S1-NexusAgent, 'Ours (Claude-4.5-Sonnet)' in its Table 3) is on this text-only surface. The baselines of that table are taken from the MatSciBench paper and use other models, and its paper reports no same-backbone ablation on MatSciBench, so the published gap mixes backbone and scaffold.",
+    "Text-only is 1,025 of 1,340 problems. The other 315 carry images and are reported by the benchmark on a separate multimodal axis. This is a subset of the benchmark, not a re-cut: the official scoring definition is unchanged and the split is drawn on the benchmark's own `image` field.",
+    "No LLM judge is called, which is upstream's default: the LLM judge runs for FORMULA questions only when --llm_judge is passed. Scoring is deterministic. The 69 FORMULA problems are therefore judged by sympy equivalence only, which is stricter than a judge that would accept an equivalent form sympy cannot prove equal.",
+    "The dataset states no license: JunkaiZ/MatSciBench has no license field on Hugging Face and the GitHub repository has no LICENSE file. The data is fetched at build time and is not redistributed here.",
+    "Upstream's judge_response_with_rule runs the scorer in a multiprocessing 'spawn' subprocess to enforce a timeout. Inside a task container that would run the verifier script again, so the evaluator calls the worker function directly; the harness supplies the timeout."
+  ]
+}

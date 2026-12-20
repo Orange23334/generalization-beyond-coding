@@ -1,0 +1,76 @@
+{
+  "benchmark_id": "earthbench",
+  "source": "real_dataset",
+  "split": "test",
+  "n_instances": 247,
+  "evaluator_pattern": "earthbench-official-end-to-end-accuracy",
+  "evaluator_source": "opendatalab/Earth-Agent @ca1dfaef750654331308a434966d307f1728fd90, file evaluate/end_to_end_single.py, copied as _official_end_to_end.py (sha256 of the upstream file 6c3764bdfe44e51f34507aa32fc64f53da66578c1b1b220ffd3ba2cf14cabaa2, 336 lines) and called -- extract_answer_from_text + calculate_accuracy -- per instance and again over the whole set in aggregate(). Nothing about the metric is reimplemented. The `_single` variant is used because evaluate/end_to_end.py iterates `list(gt_dict.items())[188:]`, the 59-question RGB tail, while end_to_end_single.py uses `[:]`. Run over the repository's own released predictions it returns gpt5_AP 162/247 = 65.59, gpt5_IF 156/247 = 63.16, Kimik2_IF 140/247 = 56.68, and per modality 61.00 / 75.00 / 59.32, the values of arXiv:2509.23141 v1/v2 Table 1 and v3 Appendix Tables 8/9/10.",
+  "resources_used": [
+    "https://github.com/opendatalab/Earth-Agent",
+    "https://huggingface.co/datasets/Sssunset/Earth-Bench"
+  ],
+  "stratification": {
+    "arms": [
+      "Spectrum",
+      "Products",
+      "RGB"
+    ],
+    "sizes": {
+      "Spectrum": 100,
+      "Products": 88,
+      "RGB": 59
+    },
+    "arm_key": "subset",
+    "note": "The 247 are ordered as in the gold key, question1..question248 with question43 absent, so a prefix shorter than 247 can lie inside a single modality: the first 100 are all Spectrum. instance_result.json therefore carries `subset`, which the emitter reads as a stratum, and a prefix that leaves a modality out is refused. The boundaries are the scorer's positional slices (0:100, 100:188, 188:247), not the paper's prose ranges: the missing question43 shifts every boundary by one, so question189 is counted inside Products. `subset_nominal` carries the paper's labelling for the one row where they differ."
+  },
+  "task_fidelity": {
+    "search_space": "official",
+    "environment": "reduced",
+    "outputs": "complete",
+    "scope": "whole_task"
+  },
+  "null_solver": {
+    "strategy": "A solver that opens no file. Four constant-letter solvers and three no-content solvers, each scored through the same vendored official scorer over all 247, denominator pinned at 247.",
+    "n": 247,
+    "mean_score": 0.3522,
+    "expected_on_published_task": 0.3522,
+    "per_metric": {
+      "accuracy": [
+        0.0,
+        35.2227
+      ],
+      "accuracy_official_floating_denominator": [
+        0.0,
+        35.2227
+      ],
+      "accuracy_vs_whitelist_key": [
+        0.0,
+        35.2227
+      ]
+    },
+    "note": "The strongest constant letter scores 35.22; an empty answer scores 0."
+  },
+  "environment_pip": [
+    "numpy",
+    "scipy",
+    "pandas",
+    "tifffile",
+    "imagecodecs",
+    "pyproj",
+    "scikit-image",
+    "opencv-python-headless",
+    "statsmodels",
+    "matplotlib",
+    "Pillow"
+  ],
+  "environment_apt": [
+    "libexpat1"
+  ],
+  "source_digests_sha256": {
+    "_mode": "manifest_rollup",
+    "_n_files": 13987,
+    "_total_bytes": 16577597372,
+    "_manifest_sha256": "105d181304f90650fe62a916c1af73501d3f1009060878eb6521b97bea710770"
+  },
+  "source_digests_note": "Rollup over the files of the complete source cache (both key files, the Hugging Face tree listings and all raster and image files): sort (relative_path, sha256) pairs, concatenate, sha256 the stream."
+}

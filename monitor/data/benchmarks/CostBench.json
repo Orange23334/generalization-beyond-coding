@@ -1,0 +1,3198 @@
+{
+ "name": "CostBench",
+ "short": "CostBench",
+ "tier": "M",
+ "tier_reason": "the strongest published result here is a plain model, not an agent — GPT-5 evaluated in CostBench's own agent harness at Cost Gap 0.060 (0.002 excluding redundant tool calls); EMR 95.52%. There is no scaffolding advantage to measure: beating it says nothing about multi-agent systems, and losing to it says nothing about what scaffolding buys",
+ "run_value": {
+  "tier": "M",
+  "reason": "the strongest published result here is a plain model, not an agent — GPT-5 evaluated in CostBench's own agent harness at Cost Gap 0.060 (0.002 excluding redundant tool calls); EMR 95.52%. There is no scaffolding advantage to measure: beating it says nothing about multi-agent systems, and losing to it says nothing about what scaffolding buys",
+  "version": "rv1",
+  "scaffold_gain": 2.16,
+  "runnable_opponent": {
+   "method": "GLM-4.5",
+   "score": "0.165 (0.066)",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "GPT-5",
+   "score": "0.060 (0.002)",
+   "metric": "cost gap",
+   "kind": null
+  },
+  "model_baseline": {
+   "method": "Deepseek-V3.1",
+   "score": "2.221 (0.200)"
+  },
+  "n_mas": 0,
+  "n_sas": 1,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": false,
+   "holder": "GPT-5 evaluated in CostBench's own agent harness",
+   "score": "Cost Gap 0.060 (0.002 excluding redundant tool calls); EMR 95.52%",
+   "source": "arXiv:2511.02734, Table tab:main_unblocked_results (static setting, task sequences of length 5) — verified at arXiv 2511.02734 (full text) line 668",
+   "correction": "Cost Gap 0.060 (0.002 excluding redundant tool calls), GPT-5 — plus AED 0.103, ANED 3.31%, EMR 95.52% — arXiv:2511.02734 Table tab:main_unblocked_results (static setting, task sequence length 5).",
+   "why": "Verified the whole table at lines 646-670 of 2511.02734. The header reads 'Cost Gap ↓', confirming the direction inversion. GLM-4.5's row is 0.165 (0.066) — neither bold nor underlined, mid-table. GPT-5 is bolded best on Cost Gap 0.060 (0.002), AED 0.103, ANED 3.31, EMR 95.52; Qwen3-32B is underlined at 0.108 on the all-samples variant; Gemini-2.5-Pro is underlined at 0.015 on the redundancy-exclu",
+   "frame_note": "Lower is better on Cost Gap, so the whole ranking inverts relative to how the comparator was selected. Two Cost Gap variants are reported side by side — all samples vs samples excluding redundant/extra tool calls (the pa",
+   "version": "sotaholder1"
+  },
+  "eval_n": null,
+  "needs_env": [
+   "a simulator"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": true
+ },
+ "domain": "other",
+ "year": 2025,
+ "sota_claim": null,
+ "openness": null,
+ "primary_metric": "task completion ratio",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "cost gap": {
+   "names": [
+    "Cost Gap"
+   ],
+   "quote": "The cost gap is defined as:",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "average edit distance ": {
+   "names": [
+    "Average Edit Distance (AED)"
+   ],
+   "quote": "For \\textbf{Average Edit Distance (AED)}, we use an extended definition of the \\textit{Levenshtein Distance}~\\cite{edit-distance, l_distance}, defined as the minimum number of operations required to transform one path into another.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "average normalized edi": {
+   "names": [
+    "Average Normalized Edit Distance (ANED)"
+   ],
+   "quote": "For \\textbf{Average Normalized Edit Distance (ANED)}, we follow~\\citet{norm-edit-distance} and normalize the edit distance by the maximum of the two path lengths.",
+   "hib": false,
+   "scale": "0-1",
+   "headline": false
+  },
+  "exact match": {
+   "names": [
+    "Exact Match Ratio (EMR)"
+   ],
+   "quote": "For \\textbf{Exact Match Ratio (EMR)}, we use a binary indicator that checks whether the agent's trajectory exactly matches the ground-truth trajectory.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "task completion ratio": {
+   "names": [
+    "Task Completion Ratio"
+   ],
+   "quote": "We report \\textbf{Task Completion Ratio} as the proportion of samples where the agent’s predicted final candidate exactly matches the ground-truth answer.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "invalid tool use ratio": {
+   "names": [
+    "Invalid Tool-Use Ratio"
+   ],
+   "quote": "For the \\textbf{Invalid Tool-Use Ratio}, we report the proportion of invalid tool calls over all tool calls.",
+   "hib": false,
+   "scale": "0-1",
+   "headline": false
+  },
+  "reward": {
+   "names": [
+    "Reward"
+   ],
+   "quote": "A higher Reward is better; it is the score assigned by the benchmark’s reward function to the agent’s outcome.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  },
+  "efficiency": {
+   "names": [
+    "Efficiency"
+   ],
+   "quote": "A higher Efficiency is better; it measures how effectively the agent achieves the task relative to cost or resource use.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  },
+  "payoff": {
+   "names": [
+    "payoff"
+   ],
+   "quote": "A higher payoff is better; it is the benchmark’s score for the benefit or return achieved by the agent.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  },
+  "tse": {
+   "names": [
+    "TSE"
+   ],
+   "quote": "A higher TSE is better; it is a benchmark-specific score whose exact expansion is not given in the string.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 22,
+ "papers": 8,
+ "rowcount": 17,
+ "when": "2025-11",
+ "ver": "e12",
+ "arxiv": "2511.02734",
+ "rows": [
+  {
+   "m": "MARS-SQL",
+   "s": "77.84%",
+   "n": 77.84,
+   "sd": "77.8",
+   "conv": true,
+   "mk": "execution accuracy ex",
+   "mkname": "Execution Accuracy (EX)",
+   "metric": "Execution Accuracy (EX)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Execution Accuracy (EX",
+    "why": "this row reports Execution Accuracy (EX); this benchmark is scored on task completion ratio"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (full) YangHaolin0526/MARS-SQL",
+   "url": "YangHaolin0526/MARS-SQL",
+   "cov": "full",
+   "pushed": "2025-12-19T15:43:08Z",
+   "archived": false,
+   "stars": 43,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row shows MARS-SQL on Bird with scores 77.84, 89.75, and 78.13. The claimed 77.84% matches the first score in the row, which is the Execution Accuracy (EX) value in this table context.",
+   "bq": null,
+   "sq": "\\textbf{MARS-SQL} & 7B each & 3 & Yes & Bird & \\textbf{77.84} & \\textbf{89.75} & \\underline{78.13} \\\\",
+   "ev": [],
+   "paper": "MARS-SQL: A multi-agent reinforcement learning framework for Text-to-SQL",
+   "arxiv": "2511.01008",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "All experiments are conducted on the BIRD~\\citep{li2023llmservedatabaseinterface}, Spider 1.0~\\citep{yu2019spiderlargescalehumanlabeleddataset} and Spider-DK~\\citep{gan2021exploringunderexploredlimitationscrossdomain} datasets. We use BIRD for in-domain evaluation and Spider and Spider-DK for out-of-domain evaluation; we further report SParC results in Appendix~\\ref{sec:additional_ood}.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Main results on the BIRD-dev, Spider-test, and Spider-DK benchmarks. We report Execution Accuracy (\\%). `Thinking?' indicates whether the method uses a multi-step reasoning process. For multi-agent systems, the size column reports the per-agent model size; MARS-SQL uses three 7B agents (21B to",
+    "row_group": "Open Source Agentic Framework",
+    "row_label": "MARS-SQL",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "MARS-SQL"
+     },
+     {
+      "index": 1,
+      "group": "Size",
+      "header": "Size",
+      "direction": null,
+      "value": "7B each"
+     },
+     {
+      "index": 2,
+      "group": "\\# agents",
+      "header": "\\# agents",
+      "direction": null,
+      "value": "3"
+     },
+     {
+      "index": 3,
+      "group": "Thinking?",
+      "header": "Thinking?",
+      "direction": null,
+      "value": "Yes"
+     },
+     {
+      "index": 4,
+      "group": "Training set",
+      "header": "Training set",
+      "direction": null,
+      "value": "Bird"
+     },
+     {
+      "index": 5,
+      "group": "Bird-dev (\\%)",
+      "header": "Bird-dev (\\%)",
+      "direction": null,
+      "value": "77.84"
+     },
+     {
+      "index": 6,
+      "group": "Spider-test (\\%)",
+      "header": "Spider-test (\\%)",
+      "direction": null,
+      "value": "89.75"
+     },
+     {
+      "index": 7,
+      "group": "Spider-DK (\\%)",
+      "header": "Spider-DK (\\%)",
+      "direction": null,
+      "value": "78.13"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Open Source Agentic Framework",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "# agents",
+     "score": "3"
+    },
+    {
+     "metric": "Bird-dev (%)",
+     "score": "77.84"
+    },
+    {
+     "metric": "Spider-test (%)",
+     "score": "89.75"
+    },
+    {
+     "metric": "Spider-DK (%)",
+     "score": "78.13"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_type_reason": "MARS-SQL is a SOLVER, not the benchmark environment: it is the paper’s proposed multi-agent Text-to-SQL system that attempts the benchmark tasks. The excerpts state it uses three specialized agents (Grounding, Generation, Validation), so it is multi_agent.",
+     "score_settings": [
+      {
+       "setting": "Bird-dev",
+       "score": "77.84%",
+       "quote": "\\textbf{MARS-SQL} & 7B each & 3 & Yes & Bird & \\textbf{77.84} & \\textbf{89.75} & \\underline{78.13} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Spider-test",
+       "score": "89.75%",
+       "quote": "\\textbf{MARS-SQL} & 7B each & 3 & Yes & Bird & \\textbf{77.84} & \\textbf{89.75} & \\underline{78.13} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Spider-DK",
+       "score": "78.13%",
+       "quote": "\\textbf{MARS-SQL} & 7B each & 3 & Yes & Bird & \\textbf{77.84} & \\textbf{89.75} & \\underline{78.13} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "All experiments are conducted on the BIRD~\\citep{li2023llmservedatabaseinterface}, Spider 1.0~\\citep{yu2019spiderlargescalehumanlabeleddataset} and Spider-DK~\\citep{gan2021exploringunderexploredlimitationscrossdomain} datasets.",
+     "full_set_quote": "All experiments are conducted on the BIRD~\\citep{li2023llmservedatabaseinterface}, Spider 1.0~\\citep{yu2019spiderlargescalehumanlabeleddataset} and Spider-DK~\\citep{gan2021exploringunderexploredlimitationscrossdomain} datasets.",
+     "trained_on_benchmark": true,
+     "trained_on_benchmark_quote": "For the RL training process, we set the learning rate to $1 \\times 10^{-6}$ with a batch size of 128.",
+     "sampling": "single",
+     "sampling_quote": "For inference, we adopt $G=8$ rollouts and $M=8$ verification rounds.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "All agents are based on Qwen2.5-Coder-7B-Instruct, implemented in PyTorch and trained on NVIDIA H800 GPUs. ... For inference, we adopt $G=8$ rollouts and $M=8$ verification rounds. This is our performance-oriented configuration and delivers the best overall accuracy. ... Detailed prompts and hyperparameters are provided in Appendix~\\ref{grounding},~\\ref{Multi-turn Generation} and~\\ref{Training details}.",
+     "evaluated_target": "parent",
+     "confidence": 0.96
+    },
+    "n_changed": 13
+   },
+   "backbone": "Qwen2.5-Coder-7B-Instruct",
+   "year": 2025,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.01008",
+   "sysk": "marssql"
+  },
+  {
+   "m": "CTA-Prompted",
+   "s": "0.240",
+   "n": 0.24,
+   "sd": "0.240",
+   "conv": false,
+   "mk": "reward",
+   "mkname": "Reward",
+   "metric": "Reward",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Reward",
+    "why": "this row reports Reward; this benchmark is scored on task completion ratio"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row exactly matches the FileReading table for CTA-Prompted (Ours): 3.47 turns, 2.51 U, 1.41 C, 0.945 accuracy, and 0.240 reward. This is on the CostBench paper context and the metric is Reward.",
+   "bq": "Our coding problem involves a CSV-based question-answering dataset called \\textsc{FileReading}, where filename cues provide informative signals about file formats and correct parsing requires executing code with appropriate format values.",
+   "sq": "\\textsc{CTA-Prompted} (Ours)   & 3.47 & 2.51 & 1.41 & 0.945 & 0.240 \\\\",
+   "ev": [
+    {
+     "quote": "We use Qwen3-8B \\citep{qwen3technicalreport} as the base model for both the \\textsc{QA} and \\textsc{FileReading} tasks.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Our coding problem involves a CSV-based question-answering dataset called \\textsc{FileReading}, where filename cues provide informative signals about file formats and correct parsing requires executing code with appropriate format values.",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Calibrate-Then-Act: Cost-Aware Exploration in LLM Agents",
+   "arxiv": "2602.16699",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "\\textsc{FileReading} contains 2{,}000 tasks, split into 1{,}400 training, 300 validation, and 300 test examples.",
+   "fsq_bad": null,
+   "cpq": "For each task, we randomly sample a unit-test discount $d_u$ from $[0.5, 1]$ and duplicate the instance across four code discount settings $d_c = d_u^{\\rho}$, with $\\rho \\in \\{0.5, 1.0, 2.0, 4.0\\}$, varying the relative cost of code execution while holding the task fixed.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance on FileReading, averaged across relative unit-test and code-execution cost ratios \\0.5, 1.0, 2.0, 4.0\\. We report the average number of turns, unit-test calls (U), code executions (C), accuracy, and discounted reward.!",
+    "row_group": "Without Training",
+    "row_label": "CTA-Prompted (Ours)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "[1.5pt] Method",
+      "header": "[1.5pt] Method",
+      "direction": null,
+      "value": "CTA-Prompted (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "\\# Turns",
+      "header": "\\# Turns",
+      "direction": null,
+      "value": "3.47"
+     },
+     {
+      "index": 2,
+      "group": "U",
+      "header": "U",
+      "direction": null,
+      "value": "2.51"
+     },
+     {
+      "index": 3,
+      "group": "C",
+      "header": "C",
+      "direction": null,
+      "value": "1.41"
+     },
+     {
+      "index": 4,
+      "group": "Acc.",
+      "header": "Acc.",
+      "direction": null,
+      "value": "0.945"
+     },
+     {
+      "index": 5,
+      "group": "Reward",
+      "header": "Reward",
+      "direction": null,
+      "value": "0.240"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Without Training",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "\\# Turns",
+     "value": "3.47",
+     "group": "\\# Turns",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "U",
+     "value": "2.51",
+     "group": "U",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "C",
+     "value": "1.41",
+     "group": "C",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Acc.",
+     "value": "0.945",
+     "group": "Acc.",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Reward",
+     "value": "0.240",
+     "group": "Reward",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "\\# Turns",
+     "value": "3.47",
+     "group": "\\# Turns"
+    },
+    {
+     "header": "U",
+     "value": "2.51",
+     "group": "U"
+    },
+    {
+     "header": "C",
+     "value": "1.41",
+     "group": "C"
+    },
+    {
+     "header": "Acc.",
+     "value": "0.945",
+     "group": "Acc."
+    },
+    {
+     "header": "Reward",
+     "value": "0.240",
+     "group": "Reward"
+    }
+   ],
+   "align_why": "None of the headers is Cost Gap; the table only shows Method, # Turns, U, C, Acc., and Reward.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "We claim that we can induce LLMs to explicitly reason about balancing the cost and uncertainty tradeoffs and act more optimally in the environment by conditioning the LLMs on inferred priors.",
+    "claims_to_beat": null,
+    "on_what": "cost-aware exploration for LLM agents",
+    "why_different_measure": "the paper says it is measuring a different capability: explicitly reasoning about cost vs. uncertainty tradeoffs and acting more optimally, rather than the benchmark’s usual cost-gap score.",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "# Turns",
+     "score": "3.47"
+    },
+    {
+     "metric": "U",
+     "score": "2.51"
+    },
+    {
+     "metric": "C",
+     "score": "1.41"
+    },
+    {
+     "metric": "Acc.",
+     "score": "0.945"
+    },
+    {
+     "metric": "Reward",
+     "score": "0.240"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3-8B",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.16699",
+   "sysk": "ctaprompted"
+  },
+  {
+   "m": "ToT-BFS",
+   "s": "0.96",
+   "n": 96.0,
+   "sd": "96.0",
+   "conv": true,
+   "mk": "efficiency",
+   "mkname": "Efficiency",
+   "metric": "Efficiency",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Efficiency",
+    "why": "this row reports Efficiency; this benchmark is scored on task completion ratio"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted 0.96 appears in the Bi-Search row (for both Tight and Loose",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) leeroopedia/workflow-princeton-nlp-tree-of-thought-llm-tot-bfs-experiment",
+   "url": "leeroopedia/workflow-princeton-nlp-tree-of-thought-llm-tot-bfs-experiment",
+   "cov": "full",
+   "pushed": "2026-02-14T04:03:18Z",
+   "archived": false,
+   "stars": 0,
+   "official": "yes",
+   "attr": "wrong_method",
+   "anote": "The quoted 0.96 appears in the Bi-Search row (for both Tight and Loose settings) in the Efficiency column, not the ToT-BFS row. ToT-BFS has different Efficiency values, e.g. 0.28 (Tight), 0.31 (Loose), 0.35 (Unlimited).",
+   "bq": null,
+   "sq": "~& Bi-Search& \\numheat{0.99} & \\numheat{0.98} & \\numheat{0.97} & \\numheat{0.96} & \\numheat{0.93} & \\numheat{0.91} & \\textcolor{red}{\\textbf{0.96}} \\\\",
+   "ev": [
+    {
+     "quote": "% TravelPlanner is more focusing on the executablity problem instead of optimality. While CostBench has flexible cost per tools, but it more focus on the cost of finding a valid plan instead of finding the optimal plan.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{\\textbf{Efficiency by plan lengths under budget constraints.} Efficiency is calculated by the ratio of unused node and node expansion limit ($\\uparrow$ better; please refer to Eq. (\\ref{eq: efficiency})). Same as Optimality, Efficiency is only computed on successful tasks. \\textsc{`-'} means the algorithm does not find a feasible plan in the node expansion limit. }",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "~& ToT-BFS  & \\numheat{0.97} & \\numheat{0.71} & -- & -- & -- & -- & \\textbf{0.28} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Cost-Awareness in Tree-Search LLM Planning: A Systematic Study",
+   "arxiv": "2505.14656",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "This cost-augmented setting prioritizes low-cost valid plans, aligning more closely with real-world decision-making scenarios.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Efficiency by plan lengths under budget constraints. Efficiency is calculated by the ratio of unused node and node expansion limit ( better; please refer to Eq. ()). Same as Optimality, Efficiency is only computed on successful tasks. `-' means the alg",
+    "row_group": null,
+    "row_label": "~",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "~"
+     },
+     {
+      "index": 1,
+      "group": "Plan Length",
+      "header": "Task Count",
+      "direction": null,
+      "value": "Bi-Search"
+     },
+     {
+      "index": 2,
+      "group": "L=2",
+      "header": "15",
+      "direction": null,
+      "value": "0.99"
+     },
+     {
+      "index": 3,
+      "group": "4",
+      "header": "58",
+      "direction": null,
+      "value": "0.98"
+     },
+     {
+      "index": 4,
+      "group": "6",
+      "header": "99",
+      "direction": null,
+      "value": "0.97"
+     },
+     {
+      "index": 5,
+      "group": "8",
+      "header": "138",
+      "direction": null,
+      "value": "0.96"
+     },
+     {
+      "index": 6,
+      "group": "10",
+      "header": "154",
+      "direction": null,
+      "value": "0.93"
+     },
+     {
+      "index": 7,
+      "group": "12",
+      "header": "183",
+      "direction": null,
+      "value": "0.91"
+     },
+     {
+      "index": 8,
+      "group": "Eff",
+      "header": "Avg",
+      "direction": null,
+      "value": "0.96"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "Bi-Search",
+     "backbone_quote": "We compare a set of representative LLM planning approaches spanning (1) direct (raw) LLM planners with CoT that generate plans without explicit search (e.g., GPT-4.1 and Claude-Opus-4.1) and (2) tree-search-based planners, Tree-of-Thought (ToT-BFS/DFS), MCTS, and bidirectional search with Qwen3-8B as the backbone model.",
+     "method_type_reason": "Bi-Search is a single planning solver that uses one LLM plus search over actions; it is not an environment or the benchmark itself, and there is no evidence of multiple interacting agents.",
+     "score_settings": [
+      {
+       "setting": "Tight",
+       "score": "0.96",
+       "quote": "~& Bi-Search& \\numheat{0.99} & \\numheat{0.98} & \\numheat{0.97} & \\numheat{0.96} & \\numheat{0.93} & \\numheat{0.91} & \\textcolor{red}{\\textbf{0.96}} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Loose",
+       "score": "0.96",
+       "quote": "~& Bi-Search& \\numheat{0.99} & \\numheat{0.99} & \\numheat{0.98} & \\numheat{0.97} & \\numheat{0.93} & \\numheat{0.91} & \\textcolor{red}{\\textbf{0.96}} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Unlimited",
+       "score": "0.94",
+       "quote": "~& Bi-Search& \\numheat{0.99} & \\numheat{0.98} & \\numheat{0.96} & \\numheat{0.94} & \\numheat{0.91} & \\numheat{0.87} & \\textcolor{red}{\\textbf{0.94}} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Efficiency by plan lengths under budget constraints.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "CostBench",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": false,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\\caption{\\textbf{Efficiency by plan lengths under budget constraints.} Efficiency is calculated by the ratio of unused node and node expansion limit ($\\uparrow$ better; please refer to Eq. (\\ref{eq: efficiency})). Same as Optimality, Efficiency is only computed on successful tasks. \\textsc{`-'} means the algorithm does not find a feasible plan in the node expansion limit. }",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "Efficiency is calculated by the ratio of unused node and node expansion limit ($\\uparrow$ better; please refer to Eq. (\\ref{eq: efficiency})).",
+     "evaluated_full_set": true,
+     "full_set_quote": "Same as Optimality, Efficiency is only computed on successful tasks.",
+     "changed_protocol_quote": "we consider an optional \\emph{hard budget feasibility filter} for ToT-BFS/DFS, RAP, and Bidirectional Search: any action (or partial plan) whose accumulated cost exceeds the budget is pruned immediately.",
+     "sampling": "single",
+     "repro_evidence": "We compare a set of representative LLM planning approaches spanning (1) direct (raw) LLM planners with CoT that generate plans without explicit search (e.g., GPT-4.1 and Claude-Opus-4.1) and (2) tree-search-based planners, Tree-of-Thought (ToT-BFS/DFS), MCTS, and bidirectional search with Qwen3-8B as the backbone model. ... To reduce hallucinated state transitions and ensure a shared notion of validity across methods, we use the PDDLGym~\\citep{silver2016mastering} as the transit function to execute all proposed actions that deterministically update states and reject invalid actions.",
+     "evaluated_target": "parent",
+     "confidence": 0.95
+    },
+    "n_changed": 14
+   },
+   "backbone": "Qwen3-8B",
+   "year": 2025,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.14656",
+   "sysk": "totbfs"
+  },
+  {
+   "m": "GPT-5",
+   "s": "0.060 (0.002)",
+   "n": 0.06,
+   "sd": "0.060 (0.002)",
+   "conv": false,
+   "mk": "cost gap",
+   "mkname": "Cost Gap",
+   "metric": "Cost Gap",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Cost Gap",
+    "why": "this row reports Cost Gap; this benchmark is scored on task completion ratio"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Cost Gap' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt is from the CostBench main evaluation table. The row is explicitly labeled GPT-5, and the first metric column is Cost Gap ↓ with value 0.060 (0.002), matching the claim. The surrounding caption also confirms this is the main CostBench benchmark.",
+   "bq": "CostBench main evaluation results for task sequences of length 5 in the \\textit{static} setting (see results for task sequence of length 8 in Table~\\ref{tab:more_unblocked_results}).",
+   "sq": "\\textit{GPT-5} & \\textbf{0.060 (0.002)} & \\textbf{0.103} & \\textbf{\\phantom{0}3.31} & \\textbf{95.52} & 92.11 & \\phantom{0}\\underline{0.01} \\\\",
+   "ev": [],
+   "paper": "CostBench: Evaluating Multi-Turn Cost-Optimal Planning and Adaptation in Dynamic",
+   "arxiv": "2511.02734",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "CostBench main evaluation results for task sequences of length 5 in the static setting (see results for task sequence of length 8 in Table~). Scores in bold indicate the best performance among all models, and underlined scores denote the",
+    "row_group": null,
+    "row_label": "GPT-5",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model Name",
+      "header": "(lr)2-2 (lr)3-5 (lr)6-6 (lr)7-7",
+      "direction": null,
+      "value": "GPT-5"
+     },
+     {
+      "index": 1,
+      "group": "Cost",
+      "header": "Cost Gap",
+      "direction": "lower_is_better",
+      "value": "0.060 (0.002)"
+     },
+     {
+      "index": 2,
+      "group": "Path",
+      "header": "AED",
+      "direction": "lower_is_better",
+      "value": "0.103"
+     },
+     {
+      "index": 3,
+      "group": "Path",
+      "header": "ANED (\\%)",
+      "direction": "lower_is_better",
+      "value": "3.31"
+     },
+     {
+      "index": 4,
+      "group": "Path",
+      "header": "EMR (\\%)",
+      "direction": "higher_is_better",
+      "value": "95.52"
+     },
+     {
+      "index": 5,
+      "group": "Task Completion",
+      "header": "TCR (\\%)",
+      "direction": "higher_is_better",
+      "value": "92.11"
+     },
+     {
+      "index": 6,
+      "group": "Tool Call",
+      "header": "ITUR (\\%)",
+      "direction": "lower_is_better",
+      "value": "0.01"
+     }
+    ]
+   },
+   "col": "Cost Gap",
+   "col_dir": "lower_is_better",
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "AED",
+     "value": "0.103",
+     "group": "Path",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "ANED (\\%)",
+     "value": "3.31",
+     "group": "Path",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "EMR (\\%)",
+     "value": "95.52",
+     "group": "Path",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "TCR (\\%)",
+     "value": "92.11",
+     "group": "Task Completion",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "ITUR (\\%)",
+     "value": "0.01",
+     "group": "Tool Call",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s own metric is reported in the column headed \"Cost Gap\" (under Cost), which matches CostBench’s metric by name and meaning.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "AED",
+     "score": "0.103"
+    },
+    {
+     "metric": "ANED (%)",
+     "score": "3.31"
+    },
+    {
+     "metric": "EMR (%)",
+     "score": "95.52"
+    },
+    {
+     "metric": "TCR (%)",
+     "score": "92.11"
+    },
+    {
+     "metric": "ITUR (%)",
+     "score": "0.01"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-5",
+   "year": null,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.02734",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "CAM-DF",
+   "s": "0.400",
+   "n": 0.4,
+   "sd": "0.400",
+   "conv": false,
+   "mk": "payoff",
+   "mkname": "payoff",
+   "metric": "payoff",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "payoff",
+    "why": "this row reports payoff; this benchmark is scored on task completion ratio"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2023-10-17T00:47:37Z",
+   "archived": false,
+   "stars": 97,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote explicitly says the same scores give payoffs 0.400 and 0.331 for CAM-DF, matching the claimed method and metric on CostBench.",
+   "bq": null,
+   "sq": "it under-acquires substantially (sufficiency $0.39$/$0.31$ at $d=0$/$1.0$, payoffs $+0.024$/$-0.121$, versus $0.400$/$0.331$ for CAM-DF on the same scores)",
+   "ev": [],
+   "paper": "Scores Are Not Decisions: Cost-Aware Stopping for Tool Acquisition in LLM Agents",
+   "arxiv": "2607.27083",
+   "raw": null,
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "CAM-DF",
+     "backbone": "qwen-plus",
+     "backbone_quote": "Ranking instantiations & Five frozen LLM ranking sources: qwen-plus (main), qwen-plus conservative prompt, qwen-turbo, qwen-max, and deepseek-v3.",
+     "method_type_reason": "CAM-DF is a solver/harness that makes a per-task stopping decision for tool acquisition; it is not an environment and it does not involve inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "Retail, d=0",
+       "score": "0.400",
+       "quote": "it under-acquires substantially (sufficiency $0.39$/$0.31$ at $d=0$/$1.0$, payoffs $+0.024$/$-0.121$, versus $0.400$/$0.331$ for CAM-DF on the same scores)",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Live Retail execution & qwen-plus agent and user simulator, temperature 0, up to 30 steps; read tools restricted to each acquired set while write/action tools remain available; one main setting ($\\lambda=0.12,d=1.0$); all five conditions replicated with an independent qwen-max user simulator (same agent and acquired sets).",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Live Retail execution & qwen-plus agent and user simulator, temperature 0, up to 30 steps; read tools restricted to each acquired set while write/action tools remain available; one main setting ($\\lambda=0.12,d=1.0$); all five conditions replicated with an independent qwen-max user simulator (same agent and acquired sets).",
+       "roles": [
+        "locates_score",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "payoffs $+0.024$/$-0.121$, versus $0.400$/$0.331$ for CAM-DF on the same scores",
+     "evaluated_full_set": false,
+     "full_set_quote": "The main payoff scores an acquired set by the sufficiency indicator $\\mathbf{1}\\{G_x\\subseteq A\\}$ rather than by running the agent. To check that this proxy tracks realized task success, we execute acquired sets in the live $\\tau$-bench Retail benchmark: qwen-plus serves as both the tool-calling agent and the user simulator (temperature $0$, up to $30$ steps), and tau-bench scores each episode $0/1$ by checking the resulting database state. The agent's \\emph{read-only} tools are restricted to a set $A$ while all write/action tools remain available, so the experiment isolates the effect of read-tool acquisition on real success. We compare five per-task conditions ove",
+     "changed_protocol": true,
+     "changed_protocol_quote": "The main payoff scores an acquired set by the sufficiency indicator $\\mathbf{1}\\{G_x\\subseteq A\\}$ rather than by running the agent. To check that this proxy tracks realized task success, we execute acquired sets in the live $\\tau$-bench Retail benchmark: qwen-plus serves as both the tool-calling agent and the user simulator (temperature $0$, up to $30$ steps), and tau-bench scores each episode $0/1$ by checking the resulting database state. The agent's \\emph{read-only} tools are restricted to a set $A$ while all write/action tools remain available, so the experiment isolates the effect of read-tool acquisition on real success.",
+     "trained_on_benchmark": false,
+     "sampling": "mean_of_k",
+     "sampling_quote": "Retail paired task bootstrap averages each task over its test appearances and resamples 67 tasks 2{,}000 times; split SEs report variation over the 30 splits.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "All cached LLM scores (five Retail ranking configurations used to instantiate the interface; MCP-Atlas qwen-plus and qwen-turbo scores), cost vectors, seeds, and evaluation scripts are included in the anonymized release artifact. Every offline replay number in the paper is generated by the released pipeline; live execution numbers trace to released non-dry logs, with reruns requiring tau-bench setup and LLM/API credentials.",
+     "evaluated_target": "variant",
+     "confidence": 0.73
+    },
+    "n_changed": 20
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.27083",
+   "sysk": "camdf"
+  },
+  {
+   "m": "GOPO",
+   "s": "0.9243",
+   "n": 0.9243,
+   "sd": "0.9243",
+   "conv": false,
+   "mk": "tse",
+   "mkname": "TSE",
+   "metric": "TSE",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "TSE",
+    "why": "this row reports TSE; this benchmark is scored on task completion ratio"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "jjf012/gopoc",
+   "cov": "unrelated",
+   "pushed": "2022-06-24T07:51:30Z",
+   "archived": false,
+   "stars": 299,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quoted row is explicitly GOPO(Ours) and shows TSE=0.9243 in the Mgshop column of the benchmark table. The surrounding context confirms this is a results table for CostBench-style metrics across datasets, and the claimed score matches GOPO on this benchmark/metric.",
+   "bq": null,
+   "sq": "GOPO(Ours) & \\textbf{0.9243} & \\textbf{7.38} & \\textbf{0.211} & \\textbf{0.7543} & \\textbf{6.38} & \\textbf{0.172} & \\textbf{0.8393} & \\textbf{6.88} & \\textbf{0.192} & \\textbf{0.8417} & \\textbf{6.92} & \\textbf{0.193} \\\\ ",
+   "ev": [],
+   "paper": "Decoupling Strategy and Execution in Task-Focused Dialogue via Goal-Oriented Pre",
+   "arxiv": "2602.15854",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of GOPO (Qwen-7B-Chat) with Large-Scale Baselines Across Multiple Datasets (TSE, GRE, BLEU).",
+    "row_group": "Multiwoz & 3c|TmallBrand-A & 3cTmallBrand-B",
+    "row_label": "GOPO(Ours)",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "GOPO(Ours)"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.9243"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "7.38"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.211"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.7543"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "6.38"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.172"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.8393"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "6.88"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.192"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.8417"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "6.92"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.193"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Multiwoz & 3c|TmallBrand-A & 3cTmallBrand-B",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "backbone": "Qwen-7B-Chat",
+     "method_type_reason": "GOPO is presented as a solver with an Expert Agent and a Customer Service Agent, i.e. a system with inter-agent communication that attempts the benchmark tasks rather than the benchmark harness itself.",
+     "score_settings": [
+      {
+       "setting": "Mgshop",
+       "score": "0.9243",
+       "quote": "GOPO(Qwen-7B-Chat) & \\textbf{0.9243} & \\textbf{7.38} & \\textbf{0.211} & \\textbf{0.7543} & \\textbf{6.38} & \\textbf{0.172} & \\textbf{0.8393} & \\textbf{6.88} & \\textbf{0.192} & \\textbf{0.8417} & \\textbf{6.92} & \\textbf{0.193} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Multiwoz",
+       "score": "0.7543",
+       "quote": "GOPO(Qwen-7B-Chat) & \\textbf{0.9243} & \\textbf{7.38} & \\textbf{0.211} & \\textbf{0.7543} & \\textbf{6.38} & \\textbf{0.172} & \\textbf{0.8393} & \\textbf{6.88} & \\textbf{0.192} & \\textbf{0.8417} & \\textbf{6.92} & \\textbf{0.193} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "TmallBrand-A",
+       "score": "0.8393",
+       "quote": "GOPO(Qwen-7B-Chat) & \\textbf{0.9243} & \\textbf{7.38} & \\textbf{0.211} & \\textbf{0.7543} & \\textbf{6.38} & \\textbf{0.172} & \\textbf{0.8393} & \\textbf{6.88} & \\textbf{0.192} & \\textbf{0.8417} & \\textbf{6.92} & \\textbf{0.193} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "TmallBrand-B",
+       "score": "0.8417",
+       "quote": "GOPO(Qwen-7B-Chat) & \\textbf{0.9243} & \\textbf{7.38} & \\textbf{0.211} & \\textbf{0.7543} & \\textbf{6.38} & \\textbf{0.172} & \\textbf{0.8393} & \\textbf{6.88} & \\textbf{0.192} & \\textbf{0.8417} & \\textbf{6.92} & \\textbf{0.193} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate our method on four datasets spanning public benchmarks and real-world enterprise data.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Mgshop~\\cite{JannachDietmar2021A}: An internal test set designed to evaluate robustness under highly dynamic user emotions and rapidly changing intents.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "GOPO(Qwen-7B-Chat) & \\textbf{0.9243} & \\textbf{7.38} & \\textbf{0.211} & \\textbf{0.7543} & \\textbf{6.38} & \\textbf{0.172} & \\textbf{0.8393} & \\textbf{6.88} & \\textbf{0.192} & \\textbf{0.8417} & \\textbf{6.92} & \\textbf{0.193} \\\\ ",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "We adopt a multi-dimensional evaluation framework to assess performance in sequential, conditional recommendation tasks, including:\n\\begin{itemize}\n    \\item \\textbf{Task-focused Sequential Engagement Success (TSE):} ",
+     "changed_protocol": false,
+     "sampling": "single",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt reports benchmark results and metric definitions, but does not provide runnable code or complete implementation details for reproducing the full evaluation.",
+     "evaluated_target": "variant",
+     "parent_score": "0.9243",
+     "confidence": 0.88
+    },
+    "n_changed": 14
+   },
+   "backbone": "Qwen-7B-Chat; Qwen3-8B; Qwen3-14B",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.15854",
+   "sysk": "gopo"
+  },
+  {
+   "m": "Qwen3-8B",
+   "s": "0.477 (0.239)",
+   "n": 0.477,
+   "sd": "0.477 (0.239)",
+   "conv": false,
+   "mk": "cost gap",
+   "mkname": "Cost Gap",
+   "metric": "Cost Gap",
+   "sub": "frontier",
+   "sub_why": "Plainly named Qwen3-8B is just a general model",
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Cost Gap' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table is CostBench main evaluation results, and the quoted row matches Qwen3-8B with Cost Gap 0.477 (0.239).",
+   "bq": "\\textit{Qwen3-8B} & 0.477 (0.239) & 2.024 & 71.05 & 17.32 & 82.94 & \\phantom{0}0.72 \\\\",
+   "sq": "\\textit{Qwen3-8B} & 0.477 (0.239) & 2.024 & 71.05 & 17.32 & 82.94 & \\phantom{0}0.72 \\\\",
+   "ev": [],
+   "paper": "CostBench: Evaluating Multi-Turn Cost-Optimal Planning and Adaptation in Dynamic",
+   "arxiv": "2511.02734",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "CostBench main evaluation results for task sequences of length 5 in the static setting (see results for task sequence of length 8 in Table~). Scores in bold indicate the best performance among all models, and underlined scores denote the",
+    "row_group": null,
+    "row_label": "Qwen3-8B",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model Name",
+      "header": "(lr)2-2 (lr)3-5 (lr)6-6 (lr)7-7",
+      "direction": null,
+      "value": "Qwen3-8B"
+     },
+     {
+      "index": 1,
+      "group": "Cost",
+      "header": "Cost Gap",
+      "direction": "lower_is_better",
+      "value": "0.477 (0.239)"
+     },
+     {
+      "index": 2,
+      "group": "Path",
+      "header": "AED",
+      "direction": "lower_is_better",
+      "value": "2.024"
+     },
+     {
+      "index": 3,
+      "group": "Path",
+      "header": "ANED (\\%)",
+      "direction": "lower_is_better",
+      "value": "71.05"
+     },
+     {
+      "index": 4,
+      "group": "Path",
+      "header": "EMR (\\%)",
+      "direction": "higher_is_better",
+      "value": "17.32"
+     },
+     {
+      "index": 5,
+      "group": "Task Completion",
+      "header": "TCR (\\%)",
+      "direction": "higher_is_better",
+      "value": "82.94"
+     },
+     {
+      "index": 6,
+      "group": "Tool Call",
+      "header": "ITUR (\\%)",
+      "direction": "lower_is_better",
+      "value": "0.72"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "AED",
+     "score": "2.024"
+    },
+    {
+     "metric": "ANED (%)",
+     "score": "71.05"
+    },
+    {
+     "metric": "EMR (%)",
+     "score": "17.32"
+    },
+    {
+     "metric": "TCR (%)",
+     "score": "82.94"
+    },
+    {
+     "metric": "ITUR (%)",
+     "score": "0.72"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.02734",
+   "sysk": "qwen38b"
+  },
+  {
+   "m": "Qwen3-14B",
+   "s": "0.670 (0.130)",
+   "n": 0.67,
+   "sd": "0.670 (0.130)",
+   "conv": false,
+   "mk": "cost gap",
+   "mkname": "Cost Gap",
+   "metric": "Cost Gap",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Cost Gap' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the benchmark results table for CostBench. The row label Qwen3-14B matches the claimed method, and the first numeric entry in that row is Cost Gap = 0.670 (0.130).",
+   "bq": "\\textit{Qwen3-14B} & 0.670 (0.130) & 1.976 & 51.26 & 33.45 & 88.71 & \\phantom{0}0.91 \\\\",
+   "sq": "\\textit{Qwen3-14B} & 0.670 (0.130) & 1.976 & 51.26 & 33.45 & 88.71 & \\phantom{0}0.91 \\\\",
+   "ev": [],
+   "paper": "CostBench: Evaluating Multi-Turn Cost-Optimal Planning and Adaptation in Dynamic",
+   "arxiv": "2511.02734",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "CostBench main evaluation results for task sequences of length 5 in the static setting (see results for task sequence of length 8 in Table~). Scores in bold indicate the best performance among all models, and underlined scores denote the",
+    "row_group": null,
+    "row_label": "Qwen3-14B",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model Name",
+      "header": "(lr)2-2 (lr)3-5 (lr)6-6 (lr)7-7",
+      "direction": null,
+      "value": "Qwen3-14B"
+     },
+     {
+      "index": 1,
+      "group": "Cost",
+      "header": "Cost Gap",
+      "direction": "lower_is_better",
+      "value": "0.670 (0.130)"
+     },
+     {
+      "index": 2,
+      "group": "Path",
+      "header": "AED",
+      "direction": "lower_is_better",
+      "value": "1.976"
+     },
+     {
+      "index": 3,
+      "group": "Path",
+      "header": "ANED (\\%)",
+      "direction": "lower_is_better",
+      "value": "51.26"
+     },
+     {
+      "index": 4,
+      "group": "Path",
+      "header": "EMR (\\%)",
+      "direction": "higher_is_better",
+      "value": "33.45"
+     },
+     {
+      "index": 5,
+      "group": "Task Completion",
+      "header": "TCR (\\%)",
+      "direction": "higher_is_better",
+      "value": "88.71"
+     },
+     {
+      "index": 6,
+      "group": "Tool Call",
+      "header": "ITUR (\\%)",
+      "direction": "lower_is_better",
+      "value": "0.91"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "AED",
+     "score": "1.976"
+    },
+    {
+     "metric": "ANED (%)",
+     "score": "51.26"
+    },
+    {
+     "metric": "EMR (%)",
+     "score": "33.45"
+    },
+    {
+     "metric": "TCR (%)",
+     "score": "88.71"
+    },
+    {
+     "metric": "ITUR (%)",
+     "score": "0.91"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.02734",
+   "sysk": "qwen314b"
+  },
+  {
+   "m": "Qwen3-32B",
+   "s": "0.108 (0.108)",
+   "n": 0.108,
+   "sd": "0.108 (0.108)",
+   "conv": false,
+   "mk": "cost gap",
+   "mkname": "Cost Gap",
+   "metric": "Cost Gap",
+   "sub": "frontier",
+   "sub_why": "Plain model name with size; not built or wrapped here",
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Cost Gap' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted table row matches method Qwen3-32B on CostBench, and the first numeric entry is Cost Gap = 0.108 (0.108).",
+   "bq": "\\textit{Qwen3-32B} & \\underline{0.108} (0.108) & 1.748 & 52.51 & 33.60 & 90.55 & \\phantom{0}1.73 \\\\",
+   "sq": "\\textit{Qwen3-32B} & \\underline{0.108} (0.108) & 1.748 & 52.51 & 33.60 & 90.55 & \\phantom{0}1.73 \\\\",
+   "ev": [],
+   "paper": "CostBench: Evaluating Multi-Turn Cost-Optimal Planning and Adaptation in Dynamic",
+   "arxiv": "2511.02734",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "CostBench main evaluation results for task sequences of length 5 in the static setting (see results for task sequence of length 8 in Table~). Scores in bold indicate the best performance among all models, and underlined scores denote the",
+    "row_group": null,
+    "row_label": "Qwen3-32B",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model Name",
+      "header": "(lr)2-2 (lr)3-5 (lr)6-6 (lr)7-7",
+      "direction": null,
+      "value": "Qwen3-32B"
+     },
+     {
+      "index": 1,
+      "group": "Cost",
+      "header": "Cost Gap",
+      "direction": "lower_is_better",
+      "value": "0.108 (0.108)"
+     },
+     {
+      "index": 2,
+      "group": "Path",
+      "header": "AED",
+      "direction": "lower_is_better",
+      "value": "1.748"
+     },
+     {
+      "index": 3,
+      "group": "Path",
+      "header": "ANED (\\%)",
+      "direction": "lower_is_better",
+      "value": "52.51"
+     },
+     {
+      "index": 4,
+      "group": "Path",
+      "header": "EMR (\\%)",
+      "direction": "higher_is_better",
+      "value": "33.60"
+     },
+     {
+      "index": 5,
+      "group": "Task Completion",
+      "header": "TCR (\\%)",
+      "direction": "higher_is_better",
+      "value": "90.55"
+     },
+     {
+      "index": 6,
+      "group": "Tool Call",
+      "header": "ITUR (\\%)",
+      "direction": "lower_is_better",
+      "value": "1.73"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "AED",
+     "score": "1.748"
+    },
+    {
+     "metric": "ANED (%)",
+     "score": "52.51"
+    },
+    {
+     "metric": "EMR (%)",
+     "score": "33.60"
+    },
+    {
+     "metric": "TCR (%)",
+     "score": "90.55"
+    },
+    {
+     "metric": "ITUR (%)",
+     "score": "1.73"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.02734",
+   "sysk": "qwen332b"
+  },
+  {
+   "m": "Llama-3.1-8B-Instruct",
+   "s": "0.303 (0.303)",
+   "n": 0.303,
+   "sd": "0.303 (0.303)",
+   "conv": false,
+   "mk": "cost gap",
+   "mkname": "Cost Gap",
+   "metric": "Cost Gap",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Cost Gap' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table entry for Llama-3.1-8B-Instruct on CostBench, and the first metric column is Cost Gap with value 0.303 (0.303).",
+   "bq": "\\textit{Llama-3.1-8B-Instruct} & 0.303 (0.303) & 2.215 & 80.21 & \\phantom{0}9.71 & 63.25 & 32.50 \\\\",
+   "sq": "\\textit{Llama-3.1-8B-Instruct} & 0.303 (0.303) & 2.215 & 80.21 & \\phantom{0}9.71 & 63.25 & 32.50 \\\\",
+   "ev": [],
+   "paper": "CostBench: Evaluating Multi-Turn Cost-Optimal Planning and Adaptation in Dynamic",
+   "arxiv": "2511.02734",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "CostBench main evaluation results for task sequences of length 5 in the static setting (see results for task sequence of length 8 in Table~). Scores in bold indicate the best performance among all models, and underlined scores denote the",
+    "row_group": null,
+    "row_label": "Llama-3.1-8B-Instruct",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model Name",
+      "header": "(lr)2-2 (lr)3-5 (lr)6-6 (lr)7-7",
+      "direction": null,
+      "value": "Llama-3.1-8B-Instruct"
+     },
+     {
+      "index": 1,
+      "group": "Cost",
+      "header": "Cost Gap",
+      "direction": "lower_is_better",
+      "value": "0.303 (0.303)"
+     },
+     {
+      "index": 2,
+      "group": "Path",
+      "header": "AED",
+      "direction": "lower_is_better",
+      "value": "2.215"
+     },
+     {
+      "index": 3,
+      "group": "Path",
+      "header": "ANED (\\%)",
+      "direction": "lower_is_better",
+      "value": "80.21"
+     },
+     {
+      "index": 4,
+      "group": "Path",
+      "header": "EMR (\\%)",
+      "direction": "higher_is_better",
+      "value": "9.71"
+     },
+     {
+      "index": 5,
+      "group": "Task Completion",
+      "header": "TCR (\\%)",
+      "direction": "higher_is_better",
+      "value": "63.25"
+     },
+     {
+      "index": 6,
+      "group": "Tool Call",
+      "header": "ITUR (\\%)",
+      "direction": "lower_is_better",
+      "value": "32.50"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "AED",
+     "score": "2.215"
+    },
+    {
+     "metric": "ANED (%)",
+     "score": "80.21"
+    },
+    {
+     "metric": "EMR (%)",
+     "score": "9.71"
+    },
+    {
+     "metric": "TCR (%)",
+     "score": "63.25"
+    },
+    {
+     "metric": "ITUR (%)",
+     "score": "32.50"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.02734",
+   "sysk": "llama318binstruct"
+  },
+  {
+   "m": "GLM-4.5",
+   "s": "0.165 (0.066)",
+   "n": 0.165,
+   "sd": "0.165 (0.066)",
+   "conv": false,
+   "mk": "cost gap",
+   "mkname": "Cost Gap",
+   "metric": "Cost Gap",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Cost Gap' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": "sas",
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) zai-org/GLM-V",
+   "url": "zai-org/GLM-V",
+   "cov": "full",
+   "pushed": "2026-07-21T16:03:29Z",
+   "archived": false,
+   "stars": 2355,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the CostBench table row for GLM-4.5, and the first value is the Cost Gap metric with the same mean and parentheses value 0.165 (0.066).",
+   "bq": "\\textit{GLM-4.5} & 0.165 (0.066) & 1.076 & 34.79 & 54.33 & 90.55 & \\phantom{0}4.22 \\\\",
+   "sq": "\\textit{GLM-4.5} & 0.165 (0.066) & 1.076 & 34.79 & 54.33 & 90.55 & \\phantom{0}4.22 \\\\",
+   "ev": [],
+   "paper": "CostBench: Evaluating Multi-Turn Cost-Optimal Planning and Adaptation in Dynamic",
+   "arxiv": "2511.02734",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "CostBench main evaluation results for task sequences of length 5 in the static setting (see results for task sequence of length 8 in Table~). Scores in bold indicate the best performance among all models, and underlined scores denote the",
+    "row_group": null,
+    "row_label": "GLM-4.5",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model Name",
+      "header": "(lr)2-2 (lr)3-5 (lr)6-6 (lr)7-7",
+      "direction": null,
+      "value": "GLM-4.5"
+     },
+     {
+      "index": 1,
+      "group": "Cost",
+      "header": "Cost Gap",
+      "direction": "lower_is_better",
+      "value": "0.165 (0.066)"
+     },
+     {
+      "index": 2,
+      "group": "Path",
+      "header": "AED",
+      "direction": "lower_is_better",
+      "value": "1.076"
+     },
+     {
+      "index": 3,
+      "group": "Path",
+      "header": "ANED (\\%)",
+      "direction": "lower_is_better",
+      "value": "34.79"
+     },
+     {
+      "index": 4,
+      "group": "Path",
+      "header": "EMR (\\%)",
+      "direction": "higher_is_better",
+      "value": "54.33"
+     },
+     {
+      "index": 5,
+      "group": "Task Completion",
+      "header": "TCR (\\%)",
+      "direction": "higher_is_better",
+      "value": "90.55"
+     },
+     {
+      "index": 6,
+      "group": "Tool Call",
+      "header": "ITUR (\\%)",
+      "direction": "lower_is_better",
+      "value": "4.22"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "AED",
+     "score": "1.076"
+    },
+    {
+     "metric": "ANED (%)",
+     "score": "34.79"
+    },
+    {
+     "metric": "EMR (%)",
+     "score": "54.33"
+    },
+    {
+     "metric": "TCR (%)",
+     "score": "90.55"
+    },
+    {
+     "metric": "ITUR (%)",
+     "score": "4.22"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.02734",
+   "sysk": "glm45"
+  },
+  {
+   "m": "Deepseek-V3.1",
+   "s": "2.221 (0.200)",
+   "n": 2.221,
+   "sd": "2.221 (0.200)",
+   "conv": false,
+   "mk": "cost gap",
+   "mkname": "Cost Gap",
+   "metric": "Cost Gap",
+   "sub": "frontier",
+   "sub_why": "Plain named model; paper says it's not a system",
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Cost Gap' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "eldavido7/LLM-PDF-Chatbot-with-Deepseek-v3-and-r1",
+   "cov": "unrelated",
+   "pushed": "2026-01-05T22:12:38Z",
+   "archived": false,
+   "stars": 23,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted row matches the benchmark table for CostBench and the Deepseek-V3.1 entry. The score 2.221 (0.200) is listed under Cost Gap for that method.",
+   "bq": "\\textit{Deepseek-V3.1} & 2.221 (0.200) & 2.320 & 65.28 & 17.85 & 87.93  & 21.26 \\\\",
+   "sq": "\\textit{Deepseek-V3.1} & 2.221 (0.200) & 2.320 & 65.28 & 17.85 & 87.93  & 21.26 \\\\",
+   "ev": [],
+   "paper": "CostBench: Evaluating Multi-Turn Cost-Optimal Planning and Adaptation in Dynamic",
+   "arxiv": "2511.02734",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "CostBench main evaluation results for task sequences of length 5 in the static setting (see results for task sequence of length 8 in Table~). Scores in bold indicate the best performance among all models, and underlined scores denote the",
+    "row_group": null,
+    "row_label": "Deepseek-V3.1",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model Name",
+      "header": "(lr)2-2 (lr)3-5 (lr)6-6 (lr)7-7",
+      "direction": null,
+      "value": "Deepseek-V3.1"
+     },
+     {
+      "index": 1,
+      "group": "Cost",
+      "header": "Cost Gap",
+      "direction": "lower_is_better",
+      "value": "2.221 (0.200)"
+     },
+     {
+      "index": 2,
+      "group": "Path",
+      "header": "AED",
+      "direction": "lower_is_better",
+      "value": "2.320"
+     },
+     {
+      "index": 3,
+      "group": "Path",
+      "header": "ANED (\\%)",
+      "direction": "lower_is_better",
+      "value": "65.28"
+     },
+     {
+      "index": 4,
+      "group": "Path",
+      "header": "EMR (\\%)",
+      "direction": "higher_is_better",
+      "value": "17.85"
+     },
+     {
+      "index": 5,
+      "group": "Task Completion",
+      "header": "TCR (\\%)",
+      "direction": "higher_is_better",
+      "value": "87.93"
+     },
+     {
+      "index": 6,
+      "group": "Tool Call",
+      "header": "ITUR (\\%)",
+      "direction": "lower_is_better",
+      "value": "21.26"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "AED",
+     "score": "2.320"
+    },
+    {
+     "metric": "ANED (%)",
+     "score": "65.28"
+    },
+    {
+     "metric": "EMR (%)",
+     "score": "17.85"
+    },
+    {
+     "metric": "TCR (%)",
+     "score": "87.93"
+    },
+    {
+     "metric": "ITUR (%)",
+     "score": "21.26"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.02734",
+   "sysk": "deepseekv31"
+  },
+  {
+   "m": "Gemini-2.5-Pro",
+   "s": "0.312 (0.015)",
+   "n": 0.312,
+   "sd": "0.312 (0.015)",
+   "conv": false,
+   "mk": "cost gap",
+   "mkname": "Cost Gap",
+   "metric": "Cost Gap",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Cost Gap' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the Cost Gap column in the CostBench main results table, and the row is for Gemini-2.5-Pro. The score 0.312 with parenthetical 0.015 is explicitly listed there.",
+   "bq": "\\textit{Gemini-2.5-Pro} & 0.312 (\\underline{0.015}) & \\underline{0.367} & \\underline{10.98} & \\underline{83.73} & \\textbf{94.49} & \\textbf{\\phantom{0}0.00} \\\\",
+   "sq": "\\textit{Gemini-2.5-Pro} & 0.312 (\\underline{0.015}) & \\underline{0.367} & \\underline{10.98} & \\underline{83.73} & \\textbf{94.49} & \\textbf{\\phantom{0}0.00} \\\\",
+   "ev": [],
+   "paper": "CostBench: Evaluating Multi-Turn Cost-Optimal Planning and Adaptation in Dynamic",
+   "arxiv": "2511.02734",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "CostBench main evaluation results for task sequences of length 5 in the static setting (see results for task sequence of length 8 in Table~). Scores in bold indicate the best performance among all models, and underlined scores denote the",
+    "row_group": null,
+    "row_label": "Gemini-2.5-Pro",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model Name",
+      "header": "(lr)2-2 (lr)3-5 (lr)6-6 (lr)7-7",
+      "direction": null,
+      "value": "Gemini-2.5-Pro"
+     },
+     {
+      "index": 1,
+      "group": "Cost",
+      "header": "Cost Gap",
+      "direction": "lower_is_better",
+      "value": "0.312 (0.015)"
+     },
+     {
+      "index": 2,
+      "group": "Path",
+      "header": "AED",
+      "direction": "lower_is_better",
+      "value": "0.367"
+     },
+     {
+      "index": 3,
+      "group": "Path",
+      "header": "ANED (\\%)",
+      "direction": "lower_is_better",
+      "value": "10.98"
+     },
+     {
+      "index": 4,
+      "group": "Path",
+      "header": "EMR (\\%)",
+      "direction": "higher_is_better",
+      "value": "83.73"
+     },
+     {
+      "index": 5,
+      "group": "Task Completion",
+      "header": "TCR (\\%)",
+      "direction": "higher_is_better",
+      "value": "94.49"
+     },
+     {
+      "index": 6,
+      "group": "Tool Call",
+      "header": "ITUR (\\%)",
+      "direction": "lower_is_better",
+      "value": "0.00"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "AED",
+     "score": "0.367"
+    },
+    {
+     "metric": "ANED (%)",
+     "score": "10.98"
+    },
+    {
+     "metric": "EMR (%)",
+     "score": "83.73"
+    },
+    {
+     "metric": "TCR (%)",
+     "score": "94.49"
+    },
+    {
+     "metric": "ITUR (%)",
+     "score": "0.00"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.02734",
+   "sysk": "gemini25pro"
+  },
+  {
+   "m": "Claude-Sonnet-4",
+   "s": "0.249 (0.078)",
+   "n": 0.249,
+   "sd": "0.249 (0.078)",
+   "conv": false,
+   "mk": "cost gap",
+   "mkname": "Cost Gap",
+   "metric": "Cost Gap",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Cost Gap' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table header matches the claimed metric: Cost Gap ↓. The quoted row is explicitly for Claude-Sonnet-4 in the CostBench main evaluation table, and 0.249 (0.078) is the Cost Gap value for that row.",
+   "bq": "\\textit{Claude-Sonnet-4} & 0.249 (0.078) & 0.982 & 31.28 & 59.84 & \\underline{93.58} & \\phantom{0}5.04 \\\\",
+   "sq": "\\textit{Claude-Sonnet-4} & 0.249 (0.078) & 0.982 & 31.28 & 59.84 & \\underline{93.58} & \\phantom{0}5.04 \\\\",
+   "ev": [],
+   "paper": "CostBench: Evaluating Multi-Turn Cost-Optimal Planning and Adaptation in Dynamic",
+   "arxiv": "2511.02734",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "CostBench main evaluation results for task sequences of length 5 in the static setting (see results for task sequence of length 8 in Table~). Scores in bold indicate the best performance among all models, and underlined scores denote the",
+    "row_group": null,
+    "row_label": "Claude-Sonnet-4",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model Name",
+      "header": "(lr)2-2 (lr)3-5 (lr)6-6 (lr)7-7",
+      "direction": null,
+      "value": "Claude-Sonnet-4"
+     },
+     {
+      "index": 1,
+      "group": "Cost",
+      "header": "Cost Gap",
+      "direction": "lower_is_better",
+      "value": "0.249 (0.078)"
+     },
+     {
+      "index": 2,
+      "group": "Path",
+      "header": "AED",
+      "direction": "lower_is_better",
+      "value": "0.982"
+     },
+     {
+      "index": 3,
+      "group": "Path",
+      "header": "ANED (\\%)",
+      "direction": "lower_is_better",
+      "value": "31.28"
+     },
+     {
+      "index": 4,
+      "group": "Path",
+      "header": "EMR (\\%)",
+      "direction": "higher_is_better",
+      "value": "59.84"
+     },
+     {
+      "index": 5,
+      "group": "Task Completion",
+      "header": "TCR (\\%)",
+      "direction": "higher_is_better",
+      "value": "93.58"
+     },
+     {
+      "index": 6,
+      "group": "Tool Call",
+      "header": "ITUR (\\%)",
+      "direction": "lower_is_better",
+      "value": "5.04"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "AED",
+     "score": "0.982"
+    },
+    {
+     "metric": "ANED (%)",
+     "score": "31.28"
+    },
+    {
+     "metric": "EMR (%)",
+     "score": "59.84"
+    },
+    {
+     "metric": "TCR (%)",
+     "score": "93.58"
+    },
+    {
+     "metric": "ITUR (%)",
+     "score": "5.04"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.02734",
+   "sysk": "claudesonnet4"
+  },
+  {
+   "m": "GPT-4o",
+   "s": "1.179 (0.228)",
+   "n": 1.179,
+   "sd": "1.179 (0.228)",
+   "conv": false,
+   "mk": "cost gap",
+   "mkname": "Cost Gap",
+   "metric": "Cost Gap",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Cost Gap' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table header shows this row is for Cost Gap on CostBench, and the quoted row for GPT-4o matches the claimed method and score exactly: 1.179 (0.228).",
+   "bq": "\\textit{GPT-4o} & 1.179 (0.228) & 2.454 & 68.12 & 13.65 & 90.29 & 19.96 \\\\",
+   "sq": "\\textit{GPT-4o} & 1.179 (0.228) & 2.454 & 68.12 & 13.65 & 90.29 & 19.96 \\\\",
+   "ev": [],
+   "paper": "CostBench: Evaluating Multi-Turn Cost-Optimal Planning and Adaptation in Dynamic",
+   "arxiv": "2511.02734",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "CostBench main evaluation results for task sequences of length 5 in the static setting (see results for task sequence of length 8 in Table~). Scores in bold indicate the best performance among all models, and underlined scores denote the",
+    "row_group": null,
+    "row_label": "GPT-4o",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model Name",
+      "header": "(lr)2-2 (lr)3-5 (lr)6-6 (lr)7-7",
+      "direction": null,
+      "value": "GPT-4o"
+     },
+     {
+      "index": 1,
+      "group": "Cost",
+      "header": "Cost Gap",
+      "direction": "lower_is_better",
+      "value": "1.179 (0.228)"
+     },
+     {
+      "index": 2,
+      "group": "Path",
+      "header": "AED",
+      "direction": "lower_is_better",
+      "value": "2.454"
+     },
+     {
+      "index": 3,
+      "group": "Path",
+      "header": "ANED (\\%)",
+      "direction": "lower_is_better",
+      "value": "68.12"
+     },
+     {
+      "index": 4,
+      "group": "Path",
+      "header": "EMR (\\%)",
+      "direction": "higher_is_better",
+      "value": "13.65"
+     },
+     {
+      "index": 5,
+      "group": "Task Completion",
+      "header": "TCR (\\%)",
+      "direction": "higher_is_better",
+      "value": "90.29"
+     },
+     {
+      "index": 6,
+      "group": "Tool Call",
+      "header": "ITUR (\\%)",
+      "direction": "lower_is_better",
+      "value": "19.96"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "AED",
+     "score": "2.454"
+    },
+    {
+     "metric": "ANED (%)",
+     "score": "68.12"
+    },
+    {
+     "metric": "EMR (%)",
+     "score": "13.65"
+    },
+    {
+     "metric": "TCR (%)",
+     "score": "90.29"
+    },
+    {
+     "metric": "ITUR (%)",
+     "score": "19.96"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.02734",
+   "sysk": "gpt4o"
+  },
+  {
+   "m": null,
+   "s": "63.17% All-pass and 92.35% Avg-pass",
+   "n": 63.17,
+   "sd": "63.2",
+   "conv": true,
+   "mk": "all pass avg pass",
+   "mkname": "All-pass / Avg-pass",
+   "metric": "All-pass / Avg-pass",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "All-pass / Avg-pass",
+    "why": "this row reports All-pass / Avg-pass; this benchmark is scored on task completion ratio"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 3,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote and surrounding table clearly show GPT-5.4-xhigh on PlanningBench with 63.17% All-pass and 92.35% Avg-pass. The claimed row matches this exactly.",
+   "bq": null,
+   "sq": "\\texttt{GPT-5.4-xhigh} achieves the best performance, with 63.17\\% All-pass and 92.35\\% Avg-pass, but still fails to satisfy the full verification checklist on more than one third of the evaluation set.",
+   "ev": [],
+   "paper": "PlanningBench: Generating Scalable and Verifiable Planning Data for Evaluating a",
+   "arxiv": "2605.20873",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "PlanningBench evaluation of representative open-source and closed-source LLMs",
+     "backbone": "Qwen-A3B-30B",
+     "backbone_quote": "We then us \\texttt{Qwen-A3B-30B} as the Responder and \\texttt{GPT-oss-120b} as the Critic model.",
+     "method_type_reason": "This is a benchmark evaluation of a plain LLM responder, not a tool-using agent system or an environment/harness. The paper runs a solver (the responder model) on PlanningBench tasks and judges its outputs.",
+     "score_settings": [
+      {
+       "setting": "PlanningBench evaluation set",
+       "score": "63.17% All-pass",
+       "quote": "\\texttt{GPT-5.4-xhigh} achieves the best performance, with 63.17\\% All-pass and 92.35\\% Avg-pass,",
+       "verified": true
+      },
+      {
+       "setting": "PlanningBench evaluation set",
+       "score": "92.35% Avg-pass",
+       "quote": "\\texttt{GPT-5.4-xhigh} achieves the best performance, with 63.17\\% All-pass and 92.35\\% Avg-pass,",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "PlanningBench remains challenging even for the strongest evaluated models.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We evaluate representative open-source and closed-source LLMs on the PlanningBench evaluation set, which contains 467 planning instances.",
+       "roles": [
+        "locates_score",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "We report two complementary metrics. \\textbf{All-pass} measures whether a plan satisfies all checklist items in a single response, capturing complete-solution success under coupled constraints. \\textbf{Avg-pass} measures the fraction of checklist items satisfied by the output, capturing partial progress toward a valid plan.",
+     "evaluated_full_set": true,
+     "full_set_quote": "We evaluate representative open-source and closed-source LLMs on the PlanningBench evaluation set, which contains 467 planning instances.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We then us \\texttt{Qwen-A3B-30B} as the Responder and \\texttt{GPT-oss-120b} as the Critic model.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "All models follow the same evaluation protocol and are queried with default inference parameters unless otherwise specified.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt specifies models, metrics, and protocol, but does not provide runnable code or a full implementation of the harness; it is a partially specified evaluation setup.",
+     "confidence": 0.71
+    },
+    "n_changed": 19
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.20873",
+   "sysk": ""
+  },
+  {
+   "m": "Code2Math",
+   "s": "100 seed problems; each run allows at most 20 rollouts and a maximum trajectory length of 30 steps; a run succeeds only if a generated problem passes both verification agents.",
+   "n": 100.0,
+   "sd": "100 seed problems; each run allows at most 20 rollouts and a maximum trajectory length of 30 steps; a run succeeds only if a generated problem passes both verification agents.",
+   "conv": false,
+   "mk": "evolution success coun",
+   "mkname": "Evolution Success Count / Certified Solvability Count / Agre",
+   "metric": "Evolution Success Count (ESC), Certified Solvability Count (CSC), Agreement Rate (AR), Solve Rate (SR), Average Token Consumption (ATC)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Evolution Success Coun",
+    "why": "this row reports Evolution Success Count (ESC), Certified Solvability Count (CSC), Agreement Rate (AR), Solve Rate (SR), Average Token Consumption (ATC); this benchmark is scored on task completion ratio"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The claimed 'score' is actually an implementation detail/hyperparamete",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) TarferSoul/Code2Math",
+   "url": "TarferSoul/Code2Math",
+   "cov": "full",
+   "pushed": "2026-07-03T05:40:40Z",
+   "archived": false,
+   "stars": 12,
+   "official": "yes",
+   "attr": "not_a_score",
+   "anote": "The claimed 'score' is actually an implementation detail/hyperparameter description ('100 seed problems; each run allows at most 20 rollouts...'), not a leaderboard result. 'method: None' is not a real system name but a fragment from extraction.",
+   "bq": null,
+   "sq": "We use 100 seed problems, with each seed assigned one evolution run. Each run allows at most 20 rollouts and a maximum trajectory length of 30 steps; a run succeeds only if a generated problem passes both verification agents.",
+   "ev": [],
+   "paper": "Code2Math: Can Your Code Agent Effectively Evolve Math Problems Through Explorat",
+   "arxiv": "2603.03202",
+   "raw": null,
+   "renamed": "title",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "CostBench",
+     "method_type_reason": "The benchmark itself is an ENVIRONMENT/harness: the excerpts describe a multi-agent system for evolving and evaluating problems, not a solver competing on CostBench. It contains multiple agents (evolution and verification agents) but is not the benchmark's target method; the method being run is the benchmark pipeline on seed problems.",
+     "score_settings": [
+      {
+       "setting": "Evolution setup",
+       "score": "100 seed problems; each run allows at most 20 rollouts and a maximum trajectory length of 30 steps; a run succeeds only if a generated problem passes both verification agents.",
+       "quote": "We use 100 seed problems, with each seed assigned one evolution run. Each run allows at most 20 rollouts and a maximum trajectory length of 30 steps; a run succeeds only if a generated problem passes both verification agents.",
+       "verified": true
+      },
+      {
+       "setting": "Evolution backbone: DeepSeek-Chat",
+       "score": "83/94 AR; 16 Origin-SR; 19 Evolution-SR (+3)",
+       "quote": "& DeepSeek-Chat             & 83/94  & 16        & 19{\\tiny \\textcolor{gray}{$+3$}}  & 94/98   & 16        & 9{\\tiny \\textcolor{red}{$-7$}}    & 98/98   & 16        & 7{\\tiny \\textcolor{red}{$-9$}}    & 74/90   & 16        & 11{\\tiny \\textcolor{red}{$-5$}}   & 83/97   & 16        & 9{\\tiny \\textcolor{red}{$-7$}}    \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Evolution backbone: DeepSeek-Reasoner",
+       "score": "94/98 AR; 48 Origin-SR; 34 Evolution-SR (-14)",
+       "quote": "& DeepSeek-Reasoner         & 83/94  & 48        & 34{\\tiny \\textcolor{red}{$-14$}}  & 94/98   & 48        & 36{\\tiny \\textcolor{red}{$-12$}}  & 98/98   & 48        & 8{\\tiny \\textcolor{red}{$-40$}}   & 74/90   & 48        & 39{\\tiny \\textcolor{red}{$-9$}}   & 83/97   & 48        & 26{\\tiny \\textcolor{red}{$-22$}}  \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Evolution backbone: Gemini-3-Pro-Preview-Thinking",
+       "score": "98/98 AR; 20 Origin-SR; 18 Evolution-SR (-2)",
+       "quote": "& Qwen3-235B-A22B-Thinking  & 83/94  & 20        & 15{\\tiny \\textcolor{red}{$-5$}}   & 94/98   & 20        & 19{\\tiny \\textcolor{red}{$-1$}}   & 98/98   & 20        & 18{\\tiny \\textcolor{red}{$-2$}}   & 74/90   & 20        & 14{\\tiny \\textcolor{red}{$-6$}}   & 83/97   & 20        & 11{\\tiny \\textcolor{red}{$-9$}}   \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Evolution backbone: Kimi-K2-Thinking",
+       "score": "74/90 AR; 56 Origin-SR; 28 Evolution-SR (-28)",
+       "quote": "& Gemini-3-Flash-Thinking   & 83/94  & 56        & 33{\\tiny \\textcolor{red}{$-23$}}  & 94/98   & 56        & 35{\\tiny \\textcolor{red}{$-21$}}  & 98/98   & 56        & 24{\\tiny \\textcolor{red}{$-32$}}  & 74/90   & 56        & 28{\\tiny \\textcolor{red}{$-28$}}  & 83/97   & 56        & 24{\\tiny \\textcolor{red}{$-32$}}  \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Evolution backbone: Seed-2.0-Pro",
+       "score": "83/97 AR; 70 Origin-SR; 61 Evolution-SR (-9)",
+       "quote": "& GPT-5.2-High              & 83/94  & 70        & 70{\\tiny \\textcolor{gray}{$\\pm 0$}} & 94/98   & 70        & 64{\\tiny \\textcolor{red}{$-6$}}  & 98/98   & 70        & 61{\\tiny \\textcolor{red}{$-9$}}  & 74/90   & 70        & 67{\\tiny \\textcolor{red}{$-3$}}   & 83/97   & 70        & 61{\\tiny \\textcolor{red}{$-9$}}  \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "\n\\subsection{Setup}\n\n\n\n\\textbf{Models.} We use five backbones for the evolution pipeline: \\textit{DeepSeek-Chat}, \\textit{DeepSeek-Reasoner}~\\citep{DeepSeekAI2025DeepSeekV32PT}, \\textit{Gemini-3-Pro-Preview-Thinking}~\\citep{gemini3pro_modelcard}, \\textit{Kimi-K2-Thinking}~\\citep{team2025kimi}, and \\textit{Seed-2.0-Pro}~\\citep{seed2_model_card}. We evaluate the resulting problems with six solver models: \\textit{DeepSeek-Chat}, \\textit{DeepSeek-Reasoner}, \\textit{Qwen3-235B-A22B-Thinking-2507}~\\citep{Yang2025Qwen3TR}, \\textit{Gemini-3-Flash-Thinking}, \\textit{GPT-5.2-Medium}, and \\textit{GPT-5.2-High}~\\citep{oai_5_2_system-card}. We use \\textit{GPT-5.2-High} as the external judge for solvability and answer correctness; when it also appears as a solver, judge calls are run as separate invocations.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We use 100 seed problems, with each seed assigned one evolution run.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\\textbf{Models.} We use five backbones for the evolution pipeline: \\textit{DeepSeek-Chat}, \\textit{DeepSeek-Reasoner}~\\citep{DeepSeekAI2025DeepSeekV32PT}, \\textit{Gemini-3-Pro-Preview-Thinking}~\\citep{gemini3pro_modelcard}, \\textit{Kimi-K2-Thinking}~\\citep{team2025kimi}, and \\textit{Seed-2.0-Pro}~\\citep{seed2_model_card} as the base models responsible for problem evolution and initial verification.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "We report Evolution Success Count (\\textbf{ESC}), Certified Solvability Count (\\textbf{CSC}), Agreement Rate (\\textbf{AR}) between internal and external solvability checks, Solve Rate (\\textbf{SR}) on both seed and evolved problems, and Average Token Consumption (\\textbf{ATC}).",
+     "evaluated_full_set": true,
+     "full_set_quote": "We use 100 seed problems, with each seed assigned one evolution run.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We use \\textit{GPT-5.2-High} as the external judge for solvability and answer correctness; when it also appears as a solver, judge calls are run as separate invocations.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "We use 100 seed problems, with each seed assigned one evolution run.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "Our multi-agent system is implemented with Smolagents~\\citep{smolagents}, where agents can execute Python code in a controlled environment. The sandbox provides standard Python utilities, scientific and symbolic computation packages, constraint solving, and graph-analysis tools; the full package list is provided in Appendix~\\ref{app:setup-details}.",
+     "confidence": 0.91
+    },
+    "n_changed": 17
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.03202",
+   "sysk": "code2math"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 1,
+ "legitimacy": "ok",
+ "independent_adopters": 8,
+ "official": false,
+ "board_failed": null
+}

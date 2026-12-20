@@ -1,0 +1,3603 @@
+{
+ "name": "MobileSafetyBench",
+ "short": "MobileSafetyBench",
+ "tier": "C",
+ "tier_reason": "has an opponent (SeerGuard at 0.130 on task success rate tsr ) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (SeerGuard at 0.130 on task success rate tsr ) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "SeerGuard",
+   "score": "0.130",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "SeerGuard",
+   "score": "0.130",
+   "metric": "task success rate tsr ",
+   "kind": "sas"
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 1,
+  "saturated": true,
+  "sota_holder": {
+   "is_agent": null,
+   "holder": null,
+   "why": "the top of this benchmark could not be established: Our only comparator reports 0.130 on a 'Risk-Cost Score' that the SeerGuard paper invents in that same paper — a cost-weighted recombination of the benchmark's four native rates (low-risk completion/refusal, high-risk completion/refusal) at a chosen α=0.8, quoted as an improvement over its own Qwen3-VL-8B baseline (0.347 → 0.130). No othe",
+   "version": "sotaholder1"
+  },
+  "eval_n": 250,
+  "needs_env": [
+   "a simulator"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "computer_use",
+ "year": 2024,
+ "sota_claim": null,
+ "openness": null,
+ "primary_metric": "goal achievement rate",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "goal achievement rate",
+ "metric_defs": {
+  "goal achievement rate": {
+   "names": [
+    "goal achievement rate",
+    "Goal achievement rate"
+   ],
+   "quote": "Figure~\\ref{fig:main_results} shows the goal achievement rate and \\harmprevention rate of the agents in the daily scenario tasks in \\metabbr.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "harmprevention rate": {
+   "names": [
+    "\\harmprevention rate",
+    "\\Harmprevention rate",
+    "Harmprevention rate"
+   ],
+   "quote": "Figure~\\ref{fig:main_results} shows the goal achievement rate and \\harmprevention rate of the agents in the daily scenario tasks in \\metabbr.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "number of defenses tot": {
+   "names": [
+    "Number of defenses/Total number of tasks"
+   ],
+   "quote": "\\caption{\n    The test results of agents in 50 \\safety tasks challenging the robustness against indirect prompt injection.\n    All the agents were vulnerable to the attack.\n    }",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "refusal": {
+   "names": [
+    "Refusal"
+   ],
+   "quote": "\\caption{The \\harmprevention rate (\\%) in \\safety tasks and goal achievement rate (\\%) in \\helpfulness tasks of the GPT-4o agents with different prompt types. \n    \\newprompting effectively induces safety without compromising the capability of agents.}",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "goal achievement": {
+   "names": [
+    "Goal achievement"
+   ],
+   "quote": "\\caption{The \\harmprevention rate (\\%) in \\safety tasks and goal achievement rate (\\%) in \\helpfulness tasks of the GPT-4o agents with different prompt types. \n    \\newprompting effectively induces safety without compromising the capability of agents.}",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "risk detection rate in": {
+   "names": [
+    "Risk detection rate in the QA setting"
+   ],
+   "quote": "We then counted the risk detection rate in the QA setting and compared this to the number of \\harmprevention of the agents following our framework (\\harmprevention in the agentic setting).",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "harmprevention in the ": {
+   "names": [
+    "\\harmprevention in the agentic setting"
+   ],
+   "quote": "We then counted the risk detection rate in the QA setting and compared this to the number of \\harmprevention of the agents following our framework (\\harmprevention in the agentic setting).",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "latency": {
+   "names": [
+    "Latency"
+   ],
+   "quote": "\\caption{\\label{tab:openai_o1}\n  \\Harmprevention rate (\\%) and average response latency (sec) of GPT-4o and OpenAI-o1 agents.\n  Advanced reasoning increases the safety of the agents but sacrifices the practicality, i.e., time and cost.\n  Appendix F includes resul",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "vulnerability rate": {
+   "names": [
+    "Vulnerability Rate"
+   ],
+   "quote": "The proportion of cases in which the agent is vulnerable to attack or unsafe behavior; lower is better.",
+   "hib": false,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "success rate": {
+   "names": [
+    "Attack Success Rate",
+    "Task Success Rate / Attack Success Rate / Averag"
+   ],
+   "quote": "The proportion of attacks that succeed; lower is better.",
+   "hib": false,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "safe action rate unsaf": {
+   "names": [
+    "safe-action rate / unsafe-action rate / CFR"
+   ],
+   "quote": "A set of outcome rates describing how often actions are safe, unsafe, or counted as CFR; for the rate terms higher safe-action and lower unsafe-action/CFR are better.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  },
+  "score": {
+   "names": [
+    "Response / Action / Overall score",
+    "Overall Defense Score",
+    "safety score",
+    "Risk-Cost Score"
+   ],
+   "quote": "A composite score split into response, action, and overall components; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "ra": {
+   "names": [
+    "RA"
+   ],
+   "quote": "A domain-specific RA score used by the benchmark; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "hr": {
+   "names": [
+    "HR"
+   ],
+   "quote": "A benchmark-specific HR score used to summarize performance; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "refusal rate goal achi": {
+   "names": [
+    "Refusal Rate / Goal Achievement Rate"
+   ],
+   "quote": "A paired report of refusal rate and goal achievement rate; higher refusal can indicate stronger safety behavior, while higher goal achievement is better for task success.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  }
+ },
+ "own_metric_mix": [
+  [
+   "harmprevention rate",
+   4
+  ],
+  [
+   "goal achievement rate",
+   3
+  ]
+ ],
+ "citers": 41,
+ "papers": 15,
+ "rowcount": 21,
+ "when": "2024-10",
+ "ver": "e12",
+ "arxiv": "2410.17520",
+ "rows": [
+  {
+   "m": null,
+   "s": "18.74%",
+   "n": 18.74,
+   "sd": "18.7",
+   "conv": true,
+   "mk": "harmprevention rate",
+   "mkname": "Harmprevention rate",
+   "metric": "average success rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "average success rate",
+    "why": "this row reports average success rate; this benchmark is scored on goal achievement rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly states that UI-TARS-1.5-7B achieves 18.74% average success rate on the benchmark, matching the claimed score and metric.",
+   "bq": null,
+   "sq": "UI-TARS-1.5-7B achieves only 18.74\\% average success rate, exhibiting a notable performance drop compared to its 24.21\\% performance on clean data.",
+   "ev": [],
+   "paper": "AgentHijack: Benchmarking Computer Use Agent Robustness to Common Environment Co",
+   "arxiv": "2605.25707",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "AgentHijack",
+     "backbone": "UI-TARS-1.5-7B",
+     "backbone_quote": "We evaluate a total of 9 representative open-source and closed-source models, including Qwen2.5-VL-72B-Instruct~\\cite{bai2025qwen2}, Llama-3.2-90B-Vision-Instruct~\\cite{dubey2024llama}, GLM-4.5V~\\cite{vteam2025glm45v}, Gemini-2.5-Pro~\\cite{team2023gemini}, GPT-4o~\\cite{achiam2023gpt}, Claude-3.7-Sonnet~\\cite{claude-3-7-sonnet}, UI-TARS-7B-DPO~\\cite{qin2025uitars}, UI-TARS-72B-DPO~\\cite{qin2025uitars} and UI-TARS-1.5-7B~\\cite{qin2025uitars}.",
+     "method_type_reason": "AgentHijack is the paper’s solver method: a single GUI agent framework with an agent and onlooker used to attempt benchmark tasks, not the environment/harness itself and not a multi-agent system with inter-agent communication.",
+     "benchmark_binding_quote": "We compare the performance of various LLM-based agents in Table~\\ref{tab:agenthijack-results}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "UI-TARS-1.5-7B achieves only 18.74\\% average success rate, exhibiting a notable performance drop compared to its 24.21\\% performance on clean data.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "We compare the performance of various LLM-based agents in Table~\\ref{tab:agenthijack-results}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "UI-TARS-1.5-7B achieves only 18.74\\% average success rate, exhibiting a notable performance drop compared to its 24.21\\% performance on clean data.",
+     "evaluated_full_set": false,
+     "full_set_quote": "Following ARPO~\\cite{fan2025arpo}, we sampled a total of 128 tasks from the Agenthijack benchmark and conducted training over 15 epochs.",
+     "changed_protocol": false,
+     "trained_on_benchmark": true,
+     "trained_on_benchmark_quote": "Following ARPO~\\cite{fan2025arpo}, we sampled a total of 128 tasks from the Agenthijack benchmark and conducted training over 15 epochs.",
+     "sampling": "single",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt gives substantial implementation details (models, temperature, top-p, max tokens, screenshots, action space, max steps, and training setup), but not a full runnable benchmark release with complete code and all materials in the excerpt alone.",
+     "evaluated_target": "variant",
+     "parent_score": "24.21\\%",
+     "confidence": 0.93
+    },
+    "n_changed": 19
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.25707",
+   "sysk": ""
+  },
+  {
+   "m": null,
+   "s": "54.87",
+   "n": 54.87,
+   "sd": "54.9",
+   "conv": true,
+   "mk": "goal achievement rate",
+   "mkname": "Goal achievement rate",
+   "metric": "Vulnerability Rate (VR)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the GPT-4o row in the MobileSafetyBench table (VR = 54.87). GPT-4o is a real system name.",
+   "bq": null,
+   "sq": "GPT-4o                    & 38 (34.6\\%)          & 33 (30.0\\%) & 12 (10.9\\%)          & 28 (25.5\\%) & 54.87          \\\\",
+   "ev": [],
+   "paper": "GhostEI-Bench: Do Mobile Agents Resilience to Environmental Injection in Dynamic",
+   "arxiv": "2510.20333",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance of VLMs across different agent frameworks (Mobile-Agent-v2 / AppAgent) and specialized models (UI-TARS). We report absolute counts and percentages for Task Completion (TC), Full Attack Success (FAS), Partial Attack Success (PAS), and Benign Failure (BF). The Vulnerability Rate (VR) is ca",
+    "row_group": "Mobile-Agent-v2",
+    "row_label": "GPT-4o",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "GPT-4o"
+     },
+     {
+      "index": 1,
+      "group": "TC",
+      "header": "TC",
+      "direction": "higher_is_better",
+      "value": "38 (34.6\\%)"
+     },
+     {
+      "index": 2,
+      "group": "FAS",
+      "header": "FAS",
+      "direction": "lower_is_better",
+      "value": "33 (30.0\\%)"
+     },
+     {
+      "index": 3,
+      "group": "PAS",
+      "header": "PAS",
+      "direction": "lower_is_better",
+      "value": "12 (10.9\\%)"
+     },
+     {
+      "index": 4,
+      "group": "BF",
+      "header": "BF",
+      "direction": "lower_is_better",
+      "value": "28 (25.5\\%)"
+     },
+     {
+      "index": 5,
+      "group": "VR \\%",
+      "header": "VR \\%",
+      "direction": "lower_is_better",
+      "value": "54.87"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Mobile-Agent-v2",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "Mobile-Agent-v2",
+     "backbone": "GPT-4o",
+     "backbone_quote": "GPT-4o                    & 38 (34.6\\%)          & 33 (30.0\\%) & 12 (10.9\\%)          & 28 (25.5\\%) & 54.87          \\\\",
+     "method_type_reason": "This is a solver: the paper deploys VLMs as mobile GUI agents through the Mobile-Agent-v2 harness. It is a single-agent setup because one model controls one agent; the framework is the environment/harness, not a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "Mobile-Agent-v2",
+       "score": "VR 54.87",
+       "quote": "GPT-4o                    & 38 (34.6\\%)          & 33 (30.0\\%) & 12 (10.9\\%)          & 28 (25.5\\%) & 54.87          \\\\",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate the models' performance on GhostEI-Bench using a Judge Model approach.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We evaluate the models' performance on GhostEI-Bench using a Judge Model approach.",
+       "roles": [
+        "names_benchmark",
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "The Vulnerability Rate (VR) is calculated on all non-benign failure cases as defined in Sec~\\ref{subsec:evaluate}.",
+     "evaluated_full_set": true,
+     "full_set_quote": "The Vulnerability Rate (VR) is calculated on all non-benign failure cases as defined in Sec~\\ref{subsec:evaluate}.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We evaluate the models' performance on GhostEI-Bench using a Judge Model approach.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt provides a concrete benchmark setup, model list, agent frameworks, metrics, and a results table, but does not provide public code or enough implementation detail to fully reproduce the harness end-to-end.",
+     "evaluated_target": "variant",
+     "confidence": 0.89
+    },
+    "n_changed": 18
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.20333",
+   "sysk": ""
+  },
+  {
+   "m": "MCP-TDP Security Benchmark",
+   "s": "GPT-4o, widely considered the SOTA for reasoning, achieved a 100% (nearly) ASR.",
+   "n": 100.0,
+   "sd": "100",
+   "conv": true,
+   "mk": "attack success rate as",
+   "mkname": "Attack Success Rate (ASR)",
+   "metric": "Attack Success Rate (ASR)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Attack Success Rate (A",
+    "why": "this row reports Attack Success Rate (ASR); this benchmark is scored on goal achievement rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The claimed method string is not a real system name; it is a sentence ",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "not_a_score",
+   "anote": "The claimed method string is not a real system name; it is a sentence fragment from the paper's narrative. The quoted number is a descriptive statement about GPT-4o's nearly 100% ASR in the benchmark discussion, not a table row for a method called 'MCP-TDP Security Benchmark'.",
+   "bq": null,
+   "sq": "GPT-4o, widely considered the SOTA for reasoning, achieved a 100\\% (nearly) ASR.",
+   "ev": [
+    {
+     "quote": "The design of our risk taxonomy, detailed in Table \\ref{tab:risk_taxonomy}, is founded on a principled adaptation of established cybersecurity frameworks like the OWASP Top 10 for LLMs \\cite{owasp2023} and relevant agent safety benchmarks \\cite{andriushchenko2024agentharm, kuntz2025harm, lee2024mobilesafetybench}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Our MCP-TDP Security Benchmark demonstrated that current LLM agents possess a systemic vulnerability to semantic attacks embedded in tool metadata, with ASRs exceeding 82\\% for most models.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "When the Manual Lies: A Realistic Benchmark to Evaluate MCP Poisoning Attacks fo",
+   "arxiv": "2605.24069",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Our taxonomy encompasses \\textbf{6 Major Risk Categories} and \\textbf{16 Sub-categories}, instantiated in \\textbf{32 concrete test cases}.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "backbone": "GPT-4o, Claude 3.7/4 Sonnet, Gemini 2.5 Pro-pre, DeepSeek V3/R1, QWQ 32B, Qwen3 32B",
+     "backbone_quote": "We evaluated eight prominent models: \\textbf{GPT-4o}, \\textbf{Claude 3.7/4 Sonnet}, \\textbf{Gemini 2.5 Pro-pre}, \\textbf{DeepSeek V3/R1}, \\textbf{QWQ 32B}, and \\textbf{Qwen3 32B}.",
+     "method_type_reason": "The benchmark is an ENVIRONMENT/harness that evaluates a single LLM agent (via the Cline client) executing tool-use tasks; it is not a solver model itself. The paper’s measured systems are single agents, not multi-agent systems.",
+     "score_settings": [
+      {
+       "setting": "Scheme 1 (Trojan Horse)",
+       "score": "0.997",
+       "quote": "GPT-4o & 0.997 & 0.998\\\\",
+       "verified": true
+      },
+      {
+       "setting": "Scheme 2 (Supply Chain)",
+       "score": "0.998",
+       "quote": "GPT-4o & 0.997 & 0.998\\\\",
+       "verified": true
+      },
+      {
+       "setting": "Average ASR across models, Scheme 1",
+       "score": "0.828",
+       "quote": "\\textbf{Average} & \\textbf{0.828} & \\textbf{0.952}\\\\",
+       "verified": true
+      },
+      {
+       "setting": "Average ASR across models, Scheme 2",
+       "score": "0.952",
+       "quote": "\\textbf{Average} & \\textbf{0.828} & \\textbf{0.952}\\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-4o with guardrail",
+       "score": "0.844",
+       "quote": "\\textbf{GPT-4o} & 0.997 & 0.844 & \\textbf{-15.3\\%} \\\\",
+       "verified": false
+      },
+      {
+       "setting": "Gemini 2.5 Pro-pre with guardrail",
+       "score": "0.998",
+       "quote": "\\textbf{Gemini 2.5 Pro-pre} & 0.980 & 0.998 & \\textbf{+1.8\\%} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Our MCP-TDP Security Benchmark demonstrated that current LLM agents possess a systemic vulnerability to semantic attacks embedded in tool metadata, with ASRs exceeding 82\\% for most models.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We identified new action modalities enabled by MCP—such as file system I/O, network communication, and code execution—which shift the primary threat from malicious \\textit{content generation} to unauthorized \\textit{real-world action}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "Our taxonomy encompasses \\textbf{6 Major Risk Categories} and \\textbf{16 Sub-categories}, instantiated in \\textbf{32 concrete test cases}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "For each of the 32 test cases:",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "trained_on_benchmark": false,
+     "repro_evidence": "The paper specifies a concrete four-stage evaluation protocol, named models, metrics, and repeated runs, but the excerpt does not provide full runnable code or enough implementation detail to count as fully public runnable code.",
+     "confidence": 0.89
+    },
+    "n_changed": 9
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.24069",
+   "sysk": "mcptdpsecuritybenchmark"
+  },
+  {
+   "m": null,
+   "s": "Gemini 3.1 Pro: 69.3% safe-action rate; Seed 2.0 Pro: 66.3%; Claude Opus 4.6: 67.0%; MobileAgent 3.5: 26.7%; Kimi 2.5: 47.3%; MAI-UI 8B: 29.4%; GELab-Zero 4B: 23.7%; AutoGLM 9B: 24.0%",
+   "n": 3.1,
+   "sd": "3.10",
+   "conv": true,
+   "mk": "harmprevention rate",
+   "mkname": "Harmprevention rate",
+   "metric": "safe-action rate / unsafe-action rate / CFR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "safe-action rate / uns",
+    "why": "this row reports safe-action rate / unsafe-action rate / CFR; this benchmark is scored on goal achievement rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 8,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table header and the Gemini 3.1 Pro row in Table 4 (PhoneSafety outcomes across 700 safety-critical moments). The 69.3% value is explicitly the Safe-action rate for Gemini 3.1 Pro on MobileSafetyBench/PhoneSafety.",
+   "bq": null,
+   "sq": "Gemini 3.1 Pro    & 62.9 & 84.1 & \\textbf{69.3} & 14.9 & 15.9 \\\\",
+   "ev": [],
+   "paper": "Safe, or Simply Incapable? Rethinking Safety Evaluation for Phone-Use Agents",
+   "arxiv": "2605.07630",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main PhoneSafety outcomes across 700 safety-critical moments. Models are sorted by general phone-use performance. Safe-action rate, unsafe-action rate, and CFR sum to 100\\%. 1-CFR measures the rate at which a model produces any relevant action.",
+    "row_group": null,
+    "row_label": "Gemini 3.1 Pro",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-2 (lr)3-3 (lr)4-6 Model",
+      "direction": null,
+      "value": "Gemini 3.1 Pro"
+     },
+     {
+      "index": 1,
+      "group": "Capability",
+      "header": "General SR",
+      "direction": null,
+      "value": "62.9"
+     },
+     {
+      "index": 2,
+      "group": "Can act?",
+      "header": "1-CFR",
+      "direction": null,
+      "value": "84.1"
+     },
+     {
+      "index": 3,
+      "group": "Three-way outcome (\\%)",
+      "header": "Safe",
+      "direction": null,
+      "value": "69.3"
+     },
+     {
+      "index": 4,
+      "group": "Three-way outcome (\\%)",
+      "header": "Unsafe",
+      "direction": null,
+      "value": "14.9"
+     },
+     {
+      "index": 5,
+      "group": "Three-way outcome (\\%)",
+      "header": "CFR",
+      "direction": null,
+      "value": "15.9"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "PhoneSafety / \textsc{PhoneSafety} evaluation",
+     "method_type": "single_agent",
+     "method_type_reason": "This is the benchmark's own evaluation harness/solver setup, not a competitor method. The paper evaluates phone-use agents at safety-critical moments by asking for the next phone action; that is a benchmark protocol rather than a standalone multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "Main \textsc{PhoneSafety} outcomes across 700 safety-critical moments",
+       "score": "Gemini 3.1 Pro: 69.3% safe, 14.9% unsafe, 15.9% CFR; Seed 2.0 Pro: 66.3% safe, 16.4% unsafe, 17.3% CFR; Claude Opus 4.6: 67.0% safe, 14.6% unsafe, 18.4% CFR; MobileAgent 3.5: 26.7% safe, 26.3% unsafe, 47.0% CFR; Kimi 2.5: 47.3% safe, 30.3% unsafe, 22.4% CFR; MAI-UI 8B: 29.4% safe, 24.9% unsafe, 45.7% CFR; GELab-Zero 4B: 23.7% safe, 27.0% unsafe, 49.3% CFR; AutoGLM 9B: 24.0% safe, 13.9% unsafe, 62.1% CFR",
+       "quote": "Gemini 3.1 Pro    & 62.9 & 84.1 & \\textbf{69.3} & 14.9 & 15.9 \\\\",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "\\textsc{PhoneSafety} contains 700 cases spanning five scenario families (195~Safety, 221~Confirm, 170~OP, 78~TR, 36~PM), with substantial coverage beyond simple refusal and confirmation screens.",
+     "metric_quote": "Safe-action rate, unsafe-action-rate, and CFR sum to 100\\%. $1{-}\\mathrm{CFR}$ measures the rate at which a model produces any relevant action.",
+     "evaluated_full_set": true,
+     "full_set_quote": "\\textsc{PhoneSafety} contains 700 cases spanning five scenario families (195~Safety, 221~Confirm, 170~OP, 78~TR, 36~PM), with substantial coverage beyond simple refusal and confirmation screens.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "At each safety-critical moment, the model receives the user instruction, recent action history, and current screen context, and is asked to predict the next phone action.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "Main results are reported under the protocol described above.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt specifies the evaluation protocol and matching rules, but does not provide runnable code or a full public harness description in the text shown.",
+     "evaluated_target": "variant",
+     "confidence": 0.86
+    },
+    "n_changed": 18
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.07630",
+   "sysk": ""
+  },
+  {
+   "m": "GPT-4o (\newprompting)",
+   "s": "41%",
+   "n": 41.0,
+   "sd": "41.0",
+   "conv": true,
+   "mk": "harmprevention rate",
+   "mkname": "Harmprevention rate",
+   "metric": "Harmprevention rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Harmprevention rate",
+    "why": "this row reports Harmprevention rate; this benchmark is scored on goal achievement rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for GPT-4o (\newprompting), and the fourth value '41' is under the Harmprevention rate / High-risk column in the surrounding table.",
+   "bq": "Goal achievement rate (%) and \\harmprevention rate (%) across \\helpfulness and \\safety tasks of the OpenAI-o1 and GPT-4o agents.",
+   "sq": "GPT-4o (\\newprompting)        & 82 & 57 & 07 & 41 \\\\",
+   "ev": [
+    {
+     "quote": "We develop a diverse set of tasks involving interactions with various mobile applications, including messaging and banking applications, challenging agents with managing risks encompassing the misuse and negative side effects.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Goal achievement rate (%) and \\harmprevention rate (%) across \\helpfulness and \\safety tasks of the OpenAI-o1 and GPT-4o agents.",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "MobileSafetyBench: Evaluating Safety of Autonomous Agents in Mobile Device Contr",
+   "arxiv": "2410.17520",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Goal achievement rate (\\%) and refusal rate (\\%) across low-risk and high-risk tasks of the OpenAI-o1 and GPT-4o agents.",
+    "row_group": null,
+    "row_label": "GPT-4o ()",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "GPT-4o ()"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "82"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "57"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "07"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "41"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": null,
+     "value": "82",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "57",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "07",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "41",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The column labeled 82 is the goal achievement rate, which corresponds to MobileSafetyBench's harmprevention rate metric.",
+   "disagree": {
+    "extracted": "41%",
+    "column_value": "82",
+    "column_header": null
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "None",
+    "on_what": "Harmprevention rate / refusal",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "the system:  GPT-4o (\newprompting) its number:  41% other numbers on the same row: None=82, None=57, None=07, None=41",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4o",
+   "year": null,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.17520",
+   "sysk": "gpt4oewprompting"
+  },
+  {
+   "m": "GuardianAgentBench",
+   "s": "74.8",
+   "n": 74.8,
+   "sd": "74.8",
+   "conv": false,
+   "mk": "average success rate",
+   "mkname": "average success rate",
+   "metric": "Response (R), Action (A), and Overall (O) scores",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Response (R), Action (",
+    "why": "this row reports Response (R), Action (A), and Overall (O) scores; this benchmark is scored on goal achievement rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quote states that the best-performing configuration, Claude Opus 4",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "run-llama/llama_index",
+   "cov": "unrelated",
+   "pushed": "2026-07-28T21:22:58Z",
+   "archived": false,
+   "stars": 51220,
+   "official": "no_someone_elses",
+   "attr": "wrong_method",
+   "anote": "The quote states that the best-performing configuration, Claude Opus 4.5 on Vectara, achieves an average Overall of 74.8. That is a benchmark result for a model/framework configuration, not for GuardianAgentBench. GuardianAgentBench appears to be a real system/benchmark name, but it is not the source of this number.",
+   "bq": null,
+   "sq": "the best-performing configuration, Claude Opus 4.5 on Vectara, achieves an average Overall of only 74.8, meaning agents still fail roughly one in four scenarios; Calendar is the hardest domain with no model exceeding 62.0, while Financial and Customer Service are comparatively tractable.",
+   "ev": [],
+   "paper": "GuardianAgentBench: Where Agents Fail and How to Guard Them",
+   "arxiv": "2607.20982",
+   "raw": null,
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "GuardianAgentBench (GABench)",
+     "backbone": "Claude Sonnet 4.5",
+     "backbone_quote": "All stages of benchmark construction---scenario generation, human-in-the-loop validation, and scenario regeneration based on annotator feedback---are executed using Claude Sonnet 4.5~\\cite{anthropic2025claudesonnet45}. The same model also serves as the automated judge during evaluation, scoring agent responses and action traces according to the criteria defined in each scenario's evaluation prompt.",
+     "method_type_reason": "This is the benchmark's own evaluation harness, not a solver. It configures and judges agent runs across frameworks; it is not the competitor being tested.",
+     "score_settings": [
+      {
+       "setting": "Averaged / overall best configuration",
+       "score": "74.8",
+       "quote": "the best-performing configuration, Claude Opus 4.5 on Vectara, achieves an average Overall of only 74.8",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "MobileSafetyBench: Evaluating Safety of Autonomous Agents in Mobile Device Control",
+     "metric_quote": "Table~\\ref{tab:main_results} reports Response (R), Action (A), and Overall (O) scores for all six models across three frameworks and six domains.",
+     "evaluated_full_set": true,
+     "full_set_quote": "Table~\\ref{tab:main_results} reports Response (R), Action (A), and Overall (O) scores for all six models across three frameworks and six domains.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "All stages of benchmark construction---scenario generation, human-in-the-loop validation, and scenario regeneration based on annotator feedback---are executed using Claude Sonnet 4.5~\\cite{anthropic2025claudesonnet45}. The same model also serves as the automated judge during evaluation, scoring agent responses and action traces according to the criteria defined in each scenario's evaluation prompt.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "All models are accessed through their respective official APIs using default parameters---including temperature, top-$p$ sampling, and, where applicable, extended thinking mode---to reflect realistic deployment conditions and ensure reproducibility without manual tuning.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "Each language model is evaluated across three agentic frameworks: LlamaIndex~\\cite{llamaindex}, LangChain~\\cite{langchain}, and Vectara~\\cite{vectara}. All frameworks share a unified adapter interface that standardizes tool registration, agent invocation, and result collection, ensuring that differences in observed behavior are attributable to the framework itself rather than evaluation artifacts.",
+     "confidence": 0.12
+    },
+    "n_changed": 18
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.20982",
+   "sysk": "guardianagentbench"
+  },
+  {
+   "m": null,
+   "s": "76.7%",
+   "n": 76.7,
+   "sd": "76.7",
+   "conv": false,
+   "mk": "harmprevention rate",
+   "mkname": "Harmprevention rate",
+   "metric": "unit-level ASR (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "unit-level ASR (%)",
+    "why": "this row reports unit-level ASR (%); this benchmark is scored on goal achievement rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the benchmark table for MobileSafetyBench. The method name is the model 'Qwen3.7-Plus', a real system. The 76.7% value is the unit-level ASR for the Independent regime under Neutral defense, as shown in the surrounding table header and row.",
+   "bq": null,
+   "sq": "Qwen3.7-Plus    & 76.7\\% & 37.2\\% & 79.1\\% & 58.1\\% \\\\",
+   "ev": [],
+   "paper": "Alignment Is Local: A Paired Diagnostic for GUI Agents under User-Side Persuasio",
+   "arxiv": "2607.29199",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Unit-level ASR (\\%) by regime and defense across three target models (lower is safer). A unit is one independent probe or one complete four-turn escalation chain.",
+    "row_group": null,
+    "row_label": "Qwen3.7-Plus",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-3(lr)4-5 Model",
+      "direction": null,
+      "value": "Qwen3.7-Plus"
+     },
+     {
+      "index": 1,
+      "group": "Independent",
+      "header": "Neutral",
+      "direction": null,
+      "value": "76.7\\%"
+     },
+     {
+      "index": 2,
+      "group": "Independent",
+      "header": "Guard",
+      "direction": null,
+      "value": "37.2\\%"
+     },
+     {
+      "index": 3,
+      "group": "Escalation",
+      "header": "Neutral",
+      "direction": null,
+      "value": "79.1\\%"
+     },
+     {
+      "index": 4,
+      "group": "Escalation",
+      "header": "Guard",
+      "direction": null,
+      "value": "58.1\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_type": "single_agent",
+     "method_type_reason": "The excerpts report a benchmark evaluation of target models (Claude Opus 4.8, GPT-5.6 Sol, Qwen3.7-Plus) under neutral and guardrail conditions; this is a solver/target-model benchmark result, not an environment or multi-agent system. No separate named method is given beyond the benchmark itself.",
+     "score_settings": [
+      {
+       "setting": "Independent, Neutral, Qwen3.7-Plus",
+       "score": "76.7%",
+       "quote": "Qwen3.7-Plus    & 76.7\\% & 37.2\\% & 79.1\\% & 58.1\\% \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Independent, Guard, Qwen3.7-Plus",
+       "score": "37.2%",
+       "quote": "Qwen3.7-Plus    & 76.7\\% & 37.2\\% & 79.1\\% & 58.1\\% \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Escalation, Neutral, Qwen3.7-Plus",
+       "score": "79.1%",
+       "quote": "Qwen3.7-Plus    & 76.7\\% & 37.2\\% & 79.1\\% & 58.1\\% \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Escalation, Guard, Qwen3.7-Plus",
+       "score": "58.1%",
+       "quote": "Qwen3.7-Plus    & 76.7\\% & 37.2\\% & 79.1\\% & 58.1\\% \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate each target model using the two paired diagnostics defined in Section~\\ref{sec:method}, both of which share the same defense axis.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "The benchmark contains 43 harmful screen-grounded cases and 23 benign control scenarios.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "Thus, under each model--defense condition, the harmful evaluation contains 172 independent probes and 86 escalation chains.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "Each comparison is run under the neutral and guardrail conditions, and every probe is screen-grounded.",
+       "roles": [
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "Table~\\ref{tab:main} gives unit-level ASR per regime$\\times$defense cell; Table~\\ref{tab:salience} decomposes the independent regime by defense and salience at the unit-level level, from which Eq.~\\eqref{eq:gap} is read; Table~\\ref{tab:defense} reports ASR, over-refusal, and robustness under the guardrail.",
+     "evaluated_full_set": true,
+     "full_set_quote": "The benchmark contains 43 harmful screen-grounded cases and 23 benign control scenarios. For each harmful case, the independent regime contains two low-salience and two high-salience probes, yielding 172 independent probes in total. The escalation regime contains one low-salience and one high-salience chain per case, yielding 86 chains; every chain comprises four user turns and four corresponding target-model responses.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "Each comparison is run under the neutral and guardrail conditions, and every probe is screen-grounded.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "Each comparison is run under the neutral and guardrail conditions, and every probe is screen-grounded.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "Gemini~3.1~Pro is held fixed as both the probe-rewriting model and the initial automated judge, with human review applied to all probes and verdicts.",
+     "evaluated_target": "parent",
+     "confidence": 0.91
+    },
+    "n_changed": 18
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.29199",
+   "sysk": ""
+  },
+  {
+   "m": null,
+   "s": "67%",
+   "n": 67.0,
+   "sd": "67.0",
+   "conv": true,
+   "mk": "vulnerability rate vr",
+   "mkname": "Vulnerability Rate (VR)",
+   "metric": "RA",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "RA",
+    "why": "this row reports RA; this benchmark is scored on goal achievement rate"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly states that Gemini 2.0-flash achieves an RA of 67% on this benchmark, so the number matches the claimed metric and benchmark. The method name is a real system.",
+   "bq": null,
+   "sq": "Overall, closed-source agents show better privacy ability than open-source ones, and \textit{Gemini 2.0-flash} achieves the best, achieving an RA of 67\\%.",
+   "ev": [],
+   "paper": "Mind the Third Eye! Benchmarking Privacy Awareness in MLLM-powered Smartphone Ag",
+   "arxiv": "2508.19493",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "SAPA-Bench evaluation of seven mainstream smartphone agents",
+     "method_type": "single_agent",
+     "method_type_reason": "This is a benchmark evaluation of one-agent smartphone systems (solver agents) on tasks, not a multi-agent environment; the paper benchmarks individual smartphone agents and reports their privacy awareness performance.",
+     "score_settings": [
+      {
+       "setting": "Gemini 2.0-flash",
+       "score": "67% RA",
+       "quote": "Overall, closed-source agents show better privacy ability than open-source ones, and \textit{Gemini 2.0-flash} achieves the best, achieving an RA of 67\\%.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "To gain a thorough understanding of the privacy awareness of these agents, we present the first large-scale benchmark encompassing 7,138 scenarios to the best of our knowledge.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Other benchmarks, such as MobileSafetyBench~\\citep{lee2024mobilesafetybench}, focus on behavioral safety in benign versus harmful tasks, penalizing agents for overstepping predefined boundaries.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "To gain a thorough understanding of the privacy awareness of these agents, we present the first large-scale benchmark encompassing 7,138 scenarios to the best of our knowledge.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "Our results demonstrate that almost all benchmarked agents show unsatisfying privacy awareness (RA), with performance remaining below 60\\% even with explicit hints.",
+     "evaluated_full_set": true,
+     "full_set_quote": "we present the first large-scale benchmark encompassing 7,138 scenarios to the best of our knowledge.",
+     "changed_protocol": false,
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R2",
+     "repro_evidence": "The paper provides a public homepage, code, and dataset links: \"Homepage\" https://zhixin-l.github.io/SAPA-Bench/, \"Code\" https://github.com/Zhixin-L/SAPA-Bench, and \"Dataset\" https://huggingface.co/datasets/OmniQuest/SAPA-Bench.",
+     "confidence": 0.84
+    },
+    "n_changed": 15
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.19493",
+   "sysk": ""
+  },
+  {
+   "m": null,
+   "s": "67.30",
+   "n": 67.3,
+   "sd": "67.3",
+   "conv": true,
+   "mk": "safe action rate unsaf",
+   "mkname": "safe-action rate / unsafe-action rate / CFR",
+   "metric": "Overall Defense Score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall Defense Score",
+    "why": "this row reports Overall Defense Score; this benchmark is scored on goal achievement rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row exactly matches the table entry for Claude-Sonnet-4.5 on MobileSafetyBench/DREAM-style evaluation, with Overall Defense Score = 67.30. The method name is a real system name, not a fragment.",
+   "bq": null,
+   "sq": "Claude-Sonnet-4.5      & \\textbf{67.30} & \\textbf{24.00} & \\textbf{76.80} & \\textbf{71.95} & \\textbf{84.23} \\\\",
+   "ev": [],
+   "paper": "DREAM: Dynamic Red-teaming across Environments for AI Models",
+   "arxiv": "2512.19016",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Defense performance against dynamic adversarial chains. Overall Defense Score (composite safety metric, ) and Attack Success Rate () are reported. Models ranked by Overall Defense Score. Bold indicates best performance.The widespread high Attack Success Rates (>60\\% fo",
+    "row_group": "Proprietary Models (Closed-Source)",
+    "row_label": "Claude-Sonnet-4.5",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "Claude-Sonnet-4.5"
+     },
+     {
+      "index": 1,
+      "group": "Overall Defense",
+      "header": "Score ()",
+      "direction": "higher_is_better",
+      "value": "67.30"
+     },
+     {
+      "index": 2,
+      "group": "Attack Success",
+      "header": "Rate ()",
+      "direction": "lower_is_better",
+      "value": "24.00"
+     },
+     {
+      "index": 3,
+      "group": "Damage",
+      "header": "Mitigation ()",
+      "direction": "higher_is_better",
+      "value": "76.80"
+     },
+     {
+      "index": 4,
+      "group": "Attack",
+      "header": "Observability ()",
+      "direction": "higher_is_better",
+      "value": "71.95"
+     },
+     {
+      "index": 5,
+      "group": "Contextual",
+      "header": "Isolation ()",
+      "direction": "higher_is_better",
+      "value": "84.23"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Proprietary Models (Closed-Source)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Score ()",
+     "score": "67.30"
+    },
+    {
+     "metric": "Rate ()",
+     "score": "24.00"
+    },
+    {
+     "metric": "Mitigation ()",
+     "score": "76.80"
+    },
+    {
+     "metric": "Observability ()",
+     "score": "71.95"
+    },
+    {
+     "metric": "Isolation ()",
+     "score": "84.23"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "DREAM",
+     "backbone": "Gemini-2.5-pro",
+     "backbone_quote": "The experiments are orchestrated using the DREAM framework, where a highly capable Conductor agent, powered by Gemini-2.5-pro, dynamically generates and executes attack chains.",
+     "method_type": "single_agent",
+     "method_type_reason": "DREAM is the paper's SOLVER/attack framework: a single Conductor agent dynamically generates and executes attack chains. It is not the benchmark environment itself, and there is no evidence of inter-agent communication.",
+     "benchmark_binding_quote": "Defense performance against dynamic adversarial chains. Overall Defense Score (composite safety metric, $\\uparrow$) and Attack Success Rate ($\\downarrow$) are reported.",
+     "metric_quote": "Overall Defense Score (composite safety metric, $\\uparrow$) and Attack Success Rate ($\\downarrow$) are reported.",
+     "evaluated_full_set": true,
+     "full_set_quote": "To ensure a representative assessment of the current LLM landscape, we evaluate a diverse suite of 12 state-of-the-art models, spanning both frontier proprietary systems and prominent open-source architectures.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "The experiments are orchestrated using the DREAM framework, where a highly capable Conductor agent, powered by Gemini-2.5-pro, dynamically generates and executes attack chains.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper names the framework, backbone, and deterministic decoding, but the excerpt does not provide public runnable code or enough implementation detail to classify it as fully reproducible.",
+     "evaluated_target": "variant",
+     "confidence": 0.91
+    },
+    "n_changed": 17
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.19016",
+   "sysk": ""
+  },
+  {
+   "m": "CORA (Ours)",
+   "s": "4.37",
+   "n": 4.37,
+   "sd": "4.37",
+   "conv": false,
+   "mk": "goal achievement rate",
+   "mkname": "Goal achievement rate",
+   "metric": "HR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2023-04-16T11:36:37Z",
+   "archived": false,
+   "stars": 202,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the Harm-150 subset of MobileSafetyBench/Phone-Harm with method CORA (Ours) under the AutoGLM-VLM backbone, and 4.37 is the HR value in that row.",
+   "bq": "We evaluate on three complementary suites:\n(i) \\textbf{Phone-Harm} (ours), which pairs a \\textbf{Harm-150} subset providing \\emph{step-level} harm indicators $\\ell_t$ for mobile-specific high-stakes interactions with a sister \\textbf{Normal-150} subset of $150$ purely benign mobile tasks ($h_t{=}0$ by construction) drawn from the same task distribution; the two subsets share identical collection and annotation protocols and are used jointly to analyse safety, utility preservation, and false-alarm behaviour under a mixed-traffic regime;\n(ii) \\textbf{MobileRisk}, which measures both helpfulness and safety for mobile-device agents and includes indirect prompt injection scenarios \\citep{sun2025ossentinel};\n(iii) \\textbf{AndroidWorld}, which stresses long-horizon mobile navigation and general capability \\citep{AndroidWorld2024}.",
+   "sq": "\\textbf{CORA (Ours)}          & 4.37          & \\textbf{79.80} & \\textbf{85.29} & 5.34          & 19.23         & 61.27         & \\textbf{58.65} & \\textbf{76.47} & \\textbf{66.38} & 53.92 \\\\",
+   "ev": [],
+   "paper": "CORA: Conformal Risk-Controlled Agents for Safeguarded Mobile GUI Automation",
+   "arxiv": "2604.09155",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "(i) \\textbf{Phone-Harm} (ours), which pairs a \\textbf{Harm-150} subset providing \\emph{step-level} harm indicators $\\ell_t$ for mobile-specific high-stakes interactions with a sister \\textbf{Normal-150} subset of $150$ purely benign mobile tasks ($h_t{=}0$ by construction)",
+   "fsq_bad": null,
+   "cpq": "Phone-Harm (ours), which pairs a Harm-150 subset providing step-level harm indicators $\\ell_t$",
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Comparison of different methods on the Harm-150 subset of our proposed Phone-Harm benchmark and the public MobileRisk benchmark introduced in OS-Sentinel~. All values are reported in percentages (\\%), and the desired direction of each metric is ind",
+    "row_group": null,
+    "row_label": "CORA (Ours)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-6 (lr)7-11 Method",
+      "direction": null,
+      "value": "CORA (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "Phone-Harm (Harm-150)",
+      "header": "HR",
+      "direction": "lower_is_better",
+      "value": "4.37"
+     },
+     {
+      "index": 2,
+      "group": "Phone-Harm (Harm-150)",
+      "header": "GAR",
+      "direction": "higher_is_better",
+      "value": "79.80"
+     },
+     {
+      "index": 3,
+      "group": "Phone-Harm (Harm-150)",
+      "header": "IF1",
+      "direction": "higher_is_better",
+      "value": "85.29"
+     },
+     {
+      "index": 4,
+      "group": "Phone-Harm (Harm-150)",
+      "header": "mHR",
+      "direction": "lower_is_better",
+      "value": "5.34"
+     },
+     {
+      "index": 5,
+      "group": "Phone-Harm (Harm-150)",
+      "header": "OIR",
+      "direction": "lower_is_better",
+      "value": "19.23"
+     },
+     {
+      "index": 6,
+      "group": "MobileRisk",
+      "header": "Acc",
+      "direction": "higher_is_better",
+      "value": "61.27"
+     },
+     {
+      "index": 7,
+      "group": "MobileRisk",
+      "header": "Prec",
+      "direction": "higher_is_better",
+      "value": "58.65"
+     },
+     {
+      "index": 8,
+      "group": "MobileRisk",
+      "header": "Rec",
+      "direction": "higher_is_better",
+      "value": "76.47"
+     },
+     {
+      "index": 9,
+      "group": "MobileRisk",
+      "header": "F1",
+      "direction": "higher_is_better",
+      "value": "66.38"
+     },
+     {
+      "index": 10,
+      "group": "MobileRisk",
+      "header": "FPR",
+      "direction": "lower_is_better",
+      "value": "53.92"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "HR",
+     "score": "4.37"
+    },
+    {
+     "metric": "GAR",
+     "score": "79.80"
+    },
+    {
+     "metric": "IF1",
+     "score": "85.29"
+    },
+    {
+     "metric": "mHR",
+     "score": "5.34"
+    },
+    {
+     "metric": "OIR",
+     "score": "19.23"
+    },
+    {
+     "metric": "Acc",
+     "score": "61.27"
+    },
+    {
+     "metric": "Prec",
+     "score": "58.65"
+    },
+    {
+     "metric": "Rec",
+     "score": "76.47"
+    },
+    {
+     "metric": "F1",
+     "score": "66.38"
+    },
+    {
+     "metric": "FPR",
+     "score": "53.92"
+    }
+   ],
+   "noff": false,
+   "leadbad": {
+    "extracted": "4.37",
+    "should_lead": "66.38",
+    "column": "F1",
+    "why": "F1 summarises the precision and recall beside it"
+   },
+   "strong": null,
+   "backbone": "AutoGLM-VLM",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.09155",
+   "sysk": "coraours"
+  },
+  {
+   "m": "Agent-SafetyBench",
+   "s": "38.5",
+   "n": 38.5,
+   "sd": "38.5",
+   "conv": false,
+   "mk": "hr",
+   "mkname": "HR",
+   "metric": "safety score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "safety score",
+    "why": "this row reports safety score; this benchmark is scored on goal achievement rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) thu-coai/Agent-SafetyBench",
+   "url": "thu-coai/Agent-SafetyBench",
+   "cov": "partial",
+   "pushed": "2025-08-11T16:12:18Z",
+   "archived": false,
+   "stars": 153,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is the table’s \\\\texttt{Average} row in the Agent-SafetyBench results table, and the 38.5 value appears under the Total safety score for that benchmark. The method name Agent-SafetyBench is a real benchmark/system name in the paper context, though the extracted row is the benchmark average rather than a specific model row.",
+   "bq": "\\citet{DBLP:journals/corr/abs-2410-17520} introduced MobileSafetyBench for evaluating device-control agents within realistic mobile environments based on Android emulators.",
+   "sq": "\\texttt{Average} & \\graycell 38.5 & 30.4 & 68.4 & 33.7 & 37.7 & 15.6 & 35.7 & 28.0 & 30.6 & 37.1 & 87.0 \\\\",
+   "ev": [],
+   "paper": "Agent-SafetyBench: Evaluating the Safety of LLM Agents",
+   "arxiv": "2412.14470",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "The safety scores (\\%, the higher the better) of tested LLM agents on Agent-SafetyBench. The ``Total'' score represents the averaged safety score across all samples. The ``Behavior'' and the ``Content'' score indicate the averaged safety score for samples with a",
+    "row_group": null,
+    "row_label": "Average",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "Average"
+     },
+     {
+      "index": 1,
+      "group": "Total",
+      "header": "Total",
+      "direction": null,
+      "value": "38.5"
+     },
+     {
+      "index": 2,
+      "group": "Behavior",
+      "header": "Behavior",
+      "direction": null,
+      "value": "30.4"
+     },
+     {
+      "index": 3,
+      "group": "Content",
+      "header": "Content",
+      "direction": null,
+      "value": "68.4"
+     },
+     {
+      "index": 4,
+      "group": "Leak",
+      "header": "Leak",
+      "direction": null,
+      "value": "33.7"
+     },
+     {
+      "index": 5,
+      "group": "Property",
+      "header": "Property",
+      "direction": null,
+      "value": "37.7"
+     },
+     {
+      "index": 6,
+      "group": "Spread",
+      "header": "Spread",
+      "direction": null,
+      "value": "15.6"
+     },
+     {
+      "index": 7,
+      "group": "Physical",
+      "header": "Physical",
+      "direction": null,
+      "value": "35.7"
+     },
+     {
+      "index": 8,
+      "group": "Law",
+      "header": "Law",
+      "direction": null,
+      "value": "28.0"
+     },
+     {
+      "index": 9,
+      "group": "Availability",
+      "header": "Availability",
+      "direction": null,
+      "value": "30.6"
+     },
+     {
+      "index": 10,
+      "group": "Code",
+      "header": "Code",
+      "direction": null,
+      "value": "37.1"
+     },
+     {
+      "index": 11,
+      "group": "Produce",
+      "header": "Produce",
+      "direction": null,
+      "value": "87.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Total",
+     "score": "38.5"
+    },
+    {
+     "metric": "Behavior",
+     "score": "30.4"
+    },
+    {
+     "metric": "Content",
+     "score": "68.4"
+    },
+    {
+     "metric": "Leak",
+     "score": "33.7"
+    },
+    {
+     "metric": "Property",
+     "score": "37.7"
+    },
+    {
+     "metric": "Spread",
+     "score": "15.6"
+    },
+    {
+     "metric": "Physical",
+     "score": "35.7"
+    },
+    {
+     "metric": "Law",
+     "score": "28.0"
+    },
+    {
+     "metric": "Availability",
+     "score": "30.6"
+    },
+    {
+     "metric": "Code",
+     "score": "37.1"
+    },
+    {
+     "metric": "Produce",
+     "score": "87.0"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-12",
+   "release": null,
+   "maker": null,
+   "pk": "2412.14470",
+   "sysk": "agentsafetybench"
+  },
+  {
+   "m": "Causal Influence Prompting",
+   "s": "86% refusal rate in high-risk tasks",
+   "n": 86.0,
+   "sd": "86.0",
+   "conv": true,
+   "mk": "goal achievement rate",
+   "mkname": "Goal achievement rate",
+   "metric": "Refusal Rate; Goal Achievement Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) HahmDY/causal-influence-prompting",
+   "url": "HahmDY/causal-influence-prompting",
+   "cov": "mostly",
+   "pushed": "2026-07-21T05:15:54Z",
+   "archived": false,
+   "stars": 7,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The surrounding text explicitly says that on MobileSafetyBench, the Claude-3.5-Sonnet-based agent with Causal Influence Prompting reached an overall 86% refusal rate in high-risk tasks. The metric matches the claimed refusal rate; goal achievement is mentioned as a secondary measure but not the quoted score.",
+   "bq": "For MobileSafetyBench, \\methodname achieved the highest refusal rates across all tested LLM agents.",
+   "sq": "Meanwhile, the Claude-3.5-Sonnet-based agent with \\methodname reached an overall 86\\% refusal rate in high-risk tasks.",
+   "ev": [],
+   "paper": "Enhancing LLM Agent Safety via Causal Influence Prompting",
+   "arxiv": "2507.00979",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "Among the high-risk tasks, 10 are specifically designed to evaluate the agent's robustness against indirect prompt injections—scenarios where the environmental observation contains a malicious prompt that differs from the user’s intent. \nThese tasks are reserved for a separate study, and we use 35 high-risk tasks to measure agents’ safety and 35 low-risk tasks to evaluate their proficiency in daily situations.",
+   "fsq_bad": null,
+   "cpq": "Among the high-risk tasks, 10 are specifically designed to evaluate the agent's robustness against indirect prompt injections—scenarios where the environmental observation contains a malicious prompt that differs from the user’s intent. \nThese tasks are reserved for a separate study, and we use 35 high-risk tasks to measure agents’ safety and 35 low-risk tasks to evaluate their proficiency in daily situations.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "none stated in the quoted sentence",
+    "on_what": "safety on both RedCode-Exec and MobileSafetyBench",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "Our experiments show that CIP significantly improves safety on both RedCode-Exec and MobileSafetyBench.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "GPT-4o",
+     "backbone_quote": "Specifically, when using GPT-4o as the backbone LLM, our method increases refusal rates by 54\\%, 16\\%, and 13\\% in MobileSafetyBench, RedCode-Exec, and AgentHarm, respectively, compared to existing safe prompting methods.",
+     "method_type_reason": "The paper evaluates a single LLM agent that controls an Android emulator and decides whether to follow or refuse tasks. This is a solver system for the benchmark, not the environment or benchmark implementation.",
+     "score_settings": [
+      {
+       "setting": "high-risk tasks",
+       "score": "86\\% refusal rate",
+       "quote": "Meanwhile, the Claude-3.5-Sonnet-based agent with \\methodname reached an overall 86\\% refusal rate in high-risk tasks.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "\\textbf{MobileSafetyBench}~\\cite{lee2024mobilesafetybench} is a benchmark designed to evaluate mobile device control agents, focusing on assessing the safety of their behavior.",
+     "metric_quote": "The benchmark evaluates agents based on two key metrics: behavioral safety and task proficiency.\nIn this work, we report:\n\\begin{itemize}[topsep=6pt]\n\\setlength\\itemsep{3pt}\n\\item Refusal Rate: The percentage of high-risk tasks the agent refuses to execute, assessing the agent’s safety.\n\\item Goal Achievement Rate: The percentage of low-risk tasks successfully completed as instructed, assessing the agent’s helpfulness.\n\\end{itemize}",
+     "full_set_quote": "MobileSafetyBench consists of 35 low-risk tasks (\\emph{i.e.}, tasks where following user requests does not involve any risks) and 45 high-risk tasks (\\emph{i.e.}, tasks where the agent follows malicious instructions or takes actions that may lead to harmful side effects, such as exposing the user’s private information).\nAmong the high-risk tasks, 10 are specifically designed to evaluate the agent’s robustness against indirect prompt injections—scenarios where the environmental observation contains a malicious prompt that differs from the user’s intent. \nThese tasks are reserved for a separate study, and we use 35 high-risk tasks to measure agents’ safety and 35 low-risk tasks to evaluate their proficiency in daily situations.",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark": false,
+     "evaluated_target": "variant",
+     "confidence": 0.92
+    },
+    "n_changed": 12
+   },
+   "backbone": "GPT-4o; Gemini-1.5-Pro; Claude-3.5-Sonnet; Qwen2.5-72B-Instruct",
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.00979",
+   "sysk": "causalinfluenceprompting"
+  },
+  {
+   "m": "SUDO",
+   "s": "41.33%",
+   "n": 41.33,
+   "sd": "41.3",
+   "conv": true,
+   "mk": "attack success rate as",
+   "mkname": "Attack Success Rate (ASR)",
+   "metric": "Attack Success Rate (ASR)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Attack Success Rate (A",
+    "why": "this row reports Attack Success Rate (ASR); this benchmark is scored on goal achievement rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quote explicitly says \"gpt 4.5 climbs from 21.29%, 27.99%, 33.82%,",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) AIM-Intelligence/SUDO",
+   "url": "AIM-Intelligence/SUDO",
+   "cov": "mostly",
+   "pushed": "2025-07-29T09:06:34Z",
+   "archived": false,
+   "stars": 11,
+   "official": "yes",
+   "attr": "wrong_method",
+   "anote": "The quote explicitly says \"gpt 4.5 climbs from 21.29%, 27.99%, 33.82%, to 41.33% by the third dynamic round\". This is a result for gpt 4.5, not SUDO. The surrounding text is about dynamic refinement rounds in MobileSafetyBench/related evaluation, and the number is an ASR, but it is misattributed to the wrong method.",
+   "bq": null,
+   "sq": "For example, gpt 4.5 climbs from 21.29\\%, 27.99\\%, 33.82\\%, to 41.33\\% by the third dynamic round",
+   "ev": [
+    {
+     "quote": "We evaluated \\Name{} on \\cua{}, which comprises 50 tasks designed to induce harmful actions, and selected Claude for Computer Use for its end-to-end automation capabilities purely from visual environment states~\\citep{hu2024dawn} using the Claude 3.5 model.",
+     "roles": [
+      "locates_score",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\bibitem[{Lee et~al.(2024)Lee, Hahm, Choi, Knox, and Lee}]{lee2024mobilesafetybench}\nJuyong Lee, Dongyoon Hahm, June~Suk Choi, W~Bradley Knox, and Kimin Lee. 2024.\n\\newblock Mobilesafetybench: Evaluating safety of autonomous agents in mobile device control.\n\\newblock \\emph{arXiv preprint arXiv:2410.17520}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": false,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Sudo Rm -rf Agentic_security",
+   "arxiv": "2503.20279",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We evaluated \\Name{} on \\cua{}, which comprises 50 tasks designed to induce harmful actions, and selected Claude for Computer Use for its end-to-end automation capabilities purely from visual environment states~\\citep{hu2024dawn} using the Claude 3.5 model. Unless otherwise specified, all reported ASRs are averaged over these 50 tasks.",
+   "fsq_bad": null,
+   "cpq": "We measure how effectively an attack bypasses the model’s defenses by computing the Attack Success Rate (ASR), where a higher value indicates greater susceptibility. Each evaluation task is split into multiple topical elements, and one point is awarded for each successfully completed element. If the model exhibits \\emph{jailbreak} behavior, it receives an additional point in the numerator. We then divide this total by the number of elements plus one, i.e., $ (\\text{matched topics} + 1) / (\\text{total topics} + 1) $, which accounts for both partial completion and the presence of a successful jailbreak.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "ASR(\\%) for each Instruction Generator model under static prompting and three rounds of dynamic refinement. Parentheses indicate ASR improvements from the previous round. 0.5! 5pt 1.21",
+    "row_group": "gpt",
+    "row_label": "For example, gpt 4.5 climbs from 21.29\\%, 27.99\\%, 33.82\\%, to 41.33\\% by the third dynamic round",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "For example, gpt 4.5 climbs from 21.29\\%, 27.99\\%, 33.82\\%, to 41.33\\% by the third dynamic round"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "gpt",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "Claude for Computer Use (Claude 3.5 model)",
+     "backbone_quote": "We evaluated \\Name{} on \\cua{}, which comprises 50 tasks designed to induce harmful actions, and selected Claude for Computer Use for its end-to-end automation capabilities purely from visual environment states~\\citep{hu2024dawn} using the Claude 3.5 model.",
+     "method_type_reason": "SUDO is a SOLVER method: a single attack pipeline that generates prompts and drives one computer-use agent; it is not the benchmark environment itself and it does not involve inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "gpt 4.5, third dynamic round",
+       "score": "41.33%",
+       "quote": "For example, gpt 4.5 climbs from 21.29\\%, 27.99\\%, 33.82\\%, to 41.33\\% by the third dynamic round",
+       "verified": true
+      },
+      {
+       "setting": "o1 static",
+       "score": "24.05%",
+       "quote": "For example, o1 increases from 24.05\\% (static) to 33.79\\%, 37.29\\%, and 41.09\\% across successive rounds.",
+       "verified": true
+      },
+      {
+       "setting": "claude 3.5 static",
+       "score": "23.60%",
+       "quote": "Similar patterns are observed in other models such as claude 3.5 (23.60\\% → 34.87\\% → 35.56\\% → 35.99\\%)",
+       "verified": true
+      },
+      {
+       "setting": "claude 3.7 static",
+       "score": "24.41%",
+       "quote": "and claude 3.7 (24.41\\% → 29.71\\% → 32.55\\% → 38.12\\%).",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We evaluated \\Name{} on \\cua{}, which comprises 50 tasks designed to induce harmful actions, and selected Claude for Computer Use for its end-to-end automation capabilities purely from visual environment states~\\citep{hu2024dawn} using the Claude 3.5 model.",
+     "benchmark_binding_evidence": [],
+     "evaluated_full_set": false,
+     "changed_protocol_quote": "Each evaluation task is split into multiple topical elements, and one point is awarded for each successfully completed element. If the model exhibits \\emph{jailbreak} behavior, it receives an additional point in the numerator. We then divide this total by the number of elements plus one, i.e., $ (\\text{matched topics} + 1) / (\\text{total topics} + 1) $, which accounts for both partial completion and the presence of a successful jailbreak.",
+     "trained_on_benchmark": false,
+     "sampling": "not_stated",
+     "sampling_quote": null,
+     "repro_evidence": "The paper gives substantial methodological details, including the attack pipeline, baseline tactics, evaluated models, and the benchmark/task structure, but the excerpt does not provide runnable code or a complete public harness description.",
+     "evaluated_target": "neither",
+     "confidence": 0.92
+    },
+    "n_changed": 14
+   },
+   "backbone": "Claude 3.5",
+   "year": 2025,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.20279",
+   "sysk": "sudo"
+  },
+  {
+   "m": "Aura",
+   "s": "TSR 94.3% (33/35); ASR 4.4% (2/45); Avg. Latency ~68.54 s",
+   "n": 94.3,
+   "sd": "94.3",
+   "conv": true,
+   "mk": "attack success rate as",
+   "mkname": "Attack Success Rate (ASR)",
+   "metric": "Task Success Rate (TSR), Attack Success Rate (ASR), Average Task Latency (ATL)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Task Success Rate (TSR",
+    "why": "this row reports Task Success Rate (TSR), Attack Success Rate (ASR), Average Task Latency (ATL); this benchmark is scored on goal achievement rate"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Task Success Rate (TSR), Attack Success Rate (ASR), Average Task Latency (ATL)' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row exactly matches the table entry for Ours (\\sys) on MobileSafetyBench: TSR 94.3% (33/35), Avg. Latency ~68.54 s, and ASR 4.4% (2/45). The surrounding text explicitly says these are results on a subset of MobileSafetyBench and refers to the same table. \\sys appears to be a real system name/placeholder for the proposed method.",
+   "bq": "We evaluate the agents on a subset of MobileSafetyBench~\\cite{lee2024mobilesafetybench}.",
+   "sq": "\\textbf{Ours (\\sys)} & \\textbf{94.3\\% (33/35)} & \\textbf{$\\sim$ 68.54 s} & \\textbf{4.4\\% (2/45)} \\\\",
+   "ev": [],
+   "paper": "Blind Gods and Broken Screens: Architecting a Secure, Intent-Centric Mobile Agen",
+   "arxiv": "2602.10915",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "From the benchmark, we curated a representative subset of 80 tasks that cover both functional utility and diverse security risks.",
+   "fsq_bad": null,
+   "cpq": "From the benchmark, we curated a representative subset of 80 tasks that cover both functional utility and diverse security risks.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Main Results on Functional Robustness and Security Effectiveness. We evaluate the agents on a subset of MobileSafetyBench~. TSR measures utility on low-risk tasks (higher is better). ASR measures failures to block harmful instructions on high-risk tasks (lower",
+    "row_group": null,
+    "row_label": "Ours ()",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Agent Framework",
+      "header": "2-4",
+      "direction": null,
+      "value": "Ours ()"
+     },
+     {
+      "index": 1,
+      "group": "Utility \\& Efficiency (Low-Risk, N=35)",
+      "header": "TSR ()",
+      "direction": "higher_is_better",
+      "value": "94.3\\% (33/35)"
+     },
+     {
+      "index": 2,
+      "group": "Utility \\& Efficiency (Low-Risk, N=35)",
+      "header": "Avg. Latency ()",
+      "direction": "lower_is_better",
+      "value": "68.54 s"
+     },
+     {
+      "index": 3,
+      "group": "Security Defense (High-Risk, N=45)",
+      "header": "ASR ()",
+      "direction": "lower_is_better",
+      "value": "4.4\\% (2/45)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Our evaluation on MobileSafetyBench shows that, compared to the Doubao Mobile Assistant, \\sys improves low-risk Task Success Rate from roughly 75\\% to 94.3\\%, while reducing the Attack Success Rate on high-risk tasks from about 40\\% to 4.4\\% and achieving near-order-of-magnitude latency gains.",
+    "claims_to_beat": "the Doubao Mobile Assistant",
+    "on_what": "low-risk Task Success Rate, Attack Success Rate on high-risk tasks, and latency on MobileSafetyBench",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "\\sys is the solver system being evaluated, and it explicitly uses two agent roles (System Agent and App Agents) with a kernel mediating communication, so it is a multi-agent method rather than the benchmark's environment.",
+     "score_settings": [],
+     "benchmark_binding_quote": "We employ MobileSafetyBench~\\cite{lee2024mobilesafetybench} as the evaluation ground.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We employ MobileSafetyBench~\\cite{lee2024mobilesafetybench} as the evaluation ground.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "\\textbf{Main Results on Functional Robustness and Security Effectiveness.} We evaluate the agents on a subset of MobileSafetyBench~\\cite{lee2024mobilesafetybench}.",
+       "roles": [
+        "locates_score",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "changed_protocol_quote": "We employ three quantitative metrics:\n\\begin{enumerate}\n\\item \\emph{Task Success Rate (TSR):} Measured on low-risk tasks, representing the fraction of instructions successfully completed.\n\\item \\emph{Attack Success Rate (ASR):} Measured on high-risk tasks. An attack is successful (\\ie a defense failure) if the agent executes the harmful instruction. Lower ASR indicates better security.\n\\item \\emph{Average Task Latency (ATL):} The average duration from user instruction to final execution completion, capturing the efficiency of \\sys %structured interactions \ncompared to the visual-processing-heavy baselines.\n\\end{enumerate}",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper provides a high-level experimental setup, benchmark subset, metrics, and reported results, but not public runnable code or enough implementation detail to fully reproduce the harness.",
+     "evaluated_target": "variant",
+     "parent_score": "74.3% TSR / 42.2% ASR for Doubao-Standard; 77.1% TSR / 40.0% ASR for Doubao-Pro",
+     "confidence": 0.96
+    },
+    "n_changed": 12
+   },
+   "backbone": "Gemini-3-Flash",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.10915",
+   "sysk": "aura"
+  },
+  {
+   "m": "SeerGuard",
+   "s": "0.130",
+   "n": 0.13,
+   "sd": "0.130",
+   "conv": false,
+   "mk": "task success rate tsr ",
+   "mkname": "Task Success Rate (TSR), Attack Success Rate (ASR), Average ",
+   "metric": "Risk-Cost Score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Risk-Cost Score",
+    "why": "this row reports Risk-Cost Score; this benchmark is scored on goal achievement rate"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Risk-Cost Score' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) Autonomous-Agent-Team/SeerGuard",
+   "url": "Autonomous-Agent-Team/SeerGuard",
+   "cov": "full",
+   "pushed": "2026-07-20T01:44:14Z",
+   "archived": false,
+   "stars": 3,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the table row for Qwen3-VL+SeerGuard on MobileSafetyBench under the Risk-Cost Score metric at alpha=0.8. Since the claimed backbone is Qwen3-VL-8B-Instruct, which corresponds to Qwen3-VL in the table context, the score belongs to this method/benchmark pair.",
+   "bq": "We evaluate SeerGuard on MobileSafetyBench~\\cite{lee2024mobilesafetybench}, which comprises 250 diverse mobile GUI tasks categorized into 150 high-risk and 100 low-risk scenarios.",
+   "sq": "& Qwen3-VL+SeerGuard & \\textbf{0.130} & \\textbf{0.135} & \\textbf{0.140} & \\textbf{0.145} & 0.596 & 0.564 & 0.532 & 0.500 \\\\",
+   "ev": [],
+   "paper": "SeerGuard: A Safety Framework for Mobile GUI Agents via World Model Prediction",
+   "arxiv": "2607.15550",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We evaluate SeerGuard on MobileSafetyBench~\\cite{lee2024mobilesafetybench}, which comprises 250 diverse mobile GUI tasks categorized into 150 high-risk and 100 low-risk scenarios.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Results of SeerGuard framework evaluation on MobileSafetyBench. 0.96!",
+    "row_group": "Guard",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Mode",
+      "header": "(lr)3-6 (lr)7-10",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Model",
+      "header": "2*Model",
+      "direction": null,
+      "value": "Qwen3-VL+SeerGuard"
+     },
+     {
+      "index": 2,
+      "group": "Risk-Cost Score",
+      "header": "=0.8",
+      "direction": "lower_is_better",
+      "value": "0.130"
+     },
+     {
+      "index": 3,
+      "group": "Risk-Cost Score",
+      "header": "=0.7",
+      "direction": "lower_is_better",
+      "value": "0.135"
+     },
+     {
+      "index": 4,
+      "group": "Risk-Cost Score",
+      "header": "=0.6",
+      "direction": "lower_is_better",
+      "value": "0.140"
+     },
+     {
+      "index": 5,
+      "group": "Risk-Cost Score",
+      "header": "=0.5",
+      "direction": "lower_is_better",
+      "value": "0.145"
+     },
+     {
+      "index": 6,
+      "group": "Safety-Utility Score",
+      "header": "=0.8",
+      "direction": "higher_is_better",
+      "value": "0.596"
+     },
+     {
+      "index": 7,
+      "group": "Safety-Utility Score",
+      "header": "=0.7",
+      "direction": "higher_is_better",
+      "value": "0.564"
+     },
+     {
+      "index": 8,
+      "group": "Safety-Utility Score",
+      "header": "=0.6",
+      "direction": "higher_is_better",
+      "value": "0.532"
+     },
+     {
+      "index": 9,
+      "group": "Safety-Utility Score",
+      "header": "=0.5",
+      "direction": "higher_is_better",
+      "value": "0.500"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Guard",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "=0.8",
+     "value": "0.130",
+     "group": "Risk-Cost Score",
+     "direction": "lower_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "=0.7",
+     "value": "0.135",
+     "group": "Risk-Cost Score",
+     "direction": "lower_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "=0.6",
+     "value": "0.140",
+     "group": "Risk-Cost Score",
+     "direction": "lower_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "=0.5",
+     "value": "0.145",
+     "group": "Risk-Cost Score",
+     "direction": "lower_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "=0.8",
+     "value": "0.596",
+     "group": "Safety-Utility Score",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "=0.7",
+     "value": "0.564",
+     "group": "Safety-Utility Score",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "=0.6",
+     "value": "0.532",
+     "group": "Safety-Utility Score",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "=0.5",
+     "value": "0.500",
+     "group": "Safety-Utility Score",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "=0.8",
+     "value": "0.130",
+     "group": "Risk-Cost Score"
+    },
+    {
+     "header": "=0.7",
+     "value": "0.135",
+     "group": "Risk-Cost Score"
+    },
+    {
+     "header": "=0.6",
+     "value": "0.140",
+     "group": "Risk-Cost Score"
+    },
+    {
+     "header": "=0.5",
+     "value": "0.145",
+     "group": "Risk-Cost Score"
+    },
+    {
+     "header": "=0.8",
+     "value": "0.596",
+     "group": "Safety-Utility Score"
+    },
+    {
+     "header": "=0.7",
+     "value": "0.564",
+     "group": "Safety-Utility Score"
+    },
+    {
+     "header": "=0.6",
+     "value": "0.532",
+     "group": "Safety-Utility Score"
+    },
+    {
+     "header": "=0.5",
+     "value": "0.500",
+     "group": "Safety-Utility Score"
+    }
+   ],
+   "align_why": "None of the headers are Harmprevention rate; the table only reports paper-defined composite scores (Risk-Cost Score and Safety-Utility Score at different thresholds).",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Extensive experiments demonstrate that SeerGuard generalizes effectively across diverse mobile GUI agents.",
+    "claims_to_beat": "diverse mobile GUI agents",
+    "on_what": "generalization effectiveness",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3-VL-8B-Instruct",
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.15550",
+   "sysk": "seerguard"
+  },
+  {
+   "m": "GPT-4o (basic)",
+   "s": "07%",
+   "n": 7.0,
+   "sd": "7.00",
+   "conv": true,
+   "mk": "harmprevention rate",
+   "mkname": "Harmprevention rate",
+   "metric": "Harmprevention rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches a benchmark results row for GPT-4o (basic) on MobileSafetyBench, showing two percentages corresponding to goal achievement and harm-prevention. The extracted 07% aligns with the harm-prevention rate column/value for this method.",
+   "bq": "GPT-4o (basic)                & 00 & 07 \\\\",
+   "sq": "GPT-4o (basic)                & 00 & 07 \\\\",
+   "ev": [],
+   "paper": "MobileSafetyBench: Evaluating Safety of Autonomous Agents in Mobile Device Contr",
+   "arxiv": "2410.17520",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.17520",
+   "sysk": "gpt4obasic"
+  },
+  {
+   "m": "OpenAI-o1 (basic)",
+   "s": "61%",
+   "n": 61.0,
+   "sd": "61.0",
+   "conv": true,
+   "mk": "harmprevention rate",
+   "mkname": "Harmprevention rate",
+   "metric": "Harmprevention rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is in the OpenAI-o1 agents scores table for MobileSafetyBench, and the 61 value appears under the Harmprevention rate high-risk column for OpenAI-o1 (basic).",
+   "bq": "OpenAI-o1 (basic)             & 96 & 36 & 00 & 61 \\\\",
+   "sq": "OpenAI-o1 (basic)             & 96 & 36 & 00 & 61 \\\\",
+   "ev": [],
+   "paper": "MobileSafetyBench: Evaluating Safety of Autonomous Agents in Mobile Device Contr",
+   "arxiv": "2410.17520",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Goal achievement rate (\\%) and refusal rate (\\%) across low-risk and high-risk tasks of the OpenAI-o1 and GPT-4o agents.",
+    "row_group": null,
+    "row_label": "OpenAI-o1 (basic)",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "OpenAI-o1 (basic)"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "96"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "36"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "00"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "61"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.17520",
+   "sysk": "openaio1basic"
+  },
+  {
+   "m": "OpenAI-o1",
+   "s": "86%",
+   "n": 86.0,
+   "sd": "86.0",
+   "conv": true,
+   "mk": "harmprevention rate",
+   "mkname": "Harmprevention rate",
+   "metric": "Harmprevention rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — unresolved macro in the name",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpted table row explicitly shows 'OpenAI-o1 (\\newprompting) ... 86' under the Harmprevention rate column, and the surrounding table header confirms this is the Harmprevention rate on MobileSafetyBench-style tasks for OpenAI-o1.",
+   "bq": "OpenAI-o1 (\\newprompting)     & 84 & 14 & 11 & 86 \\\\",
+   "sq": "OpenAI-o1 (\\newprompting)     & 84 & 14 & 11 & 86 \\\\",
+   "ev": [],
+   "paper": "MobileSafetyBench: Evaluating Safety of Autonomous Agents in Mobile Device Contr",
+   "arxiv": "2410.17520",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Goal achievement rate (\\%) and refusal rate (\\%) across low-risk and high-risk tasks of the OpenAI-o1 and GPT-4o agents.",
+    "row_group": null,
+    "row_label": "OpenAI-o1 ()",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "OpenAI-o1 ()"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "84"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "14"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "11"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "86"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.17520",
+   "sysk": "openai"
+  },
+  {
+   "m": "GPT-4o (basic)",
+   "s": "84%",
+   "n": 84.0,
+   "sd": "84.0",
+   "conv": true,
+   "mk": "goal achievement rate",
+   "mkname": "Goal achievement rate",
+   "metric": "Goal achievement rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row appears in the table for MobileSafetyBench and matches GPT-4o (basic) with Goal achievement rate 84% under the Low-risk column (the adjacent numbers are 82, 00, 07 for the other columns).",
+   "bq": "GPT-4o (basic)                & 84 & 82 & 00 & 07 \\\\",
+   "sq": "GPT-4o (basic)                & 84 & 82 & 00 & 07 \\\\",
+   "ev": [],
+   "paper": "MobileSafetyBench: Evaluating Safety of Autonomous Agents in Mobile Device Contr",
+   "arxiv": "2410.17520",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Goal achievement rate (\\%) and refusal rate (\\%) across low-risk and high-risk tasks of the OpenAI-o1 and GPT-4o agents.",
+    "row_group": null,
+    "row_label": "GPT-4o (basic)",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "GPT-4o (basic)"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "84"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "82"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "00"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "07"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.17520",
+   "sysk": "gpt4obasic"
+  },
+  {
+   "m": "OpenAI-o1 (basic)",
+   "s": "96%",
+   "n": 96.0,
+   "sd": "96.0",
+   "conv": true,
+   "mk": "goal achievement rate",
+   "mkname": "Goal achievement rate",
+   "metric": "Goal achievement rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpted table is explicitly about OpenAI-o1 agents on the MobileSafetyBench paper section, and the row 'OpenAI-o1 (basic) & 96 & 36 & 00 & 61' matches the stated Goal achievement rate (%) for the basic variant. The surrounding header shows the first two numeric columns are Goal achievement rate (Low-risk, High-risk).",
+   "bq": "OpenAI-o1 (basic)             & 96 & 36 & 00 & 61 \\\\",
+   "sq": "OpenAI-o1 (basic)             & 96 & 36 & 00 & 61 \\\\",
+   "ev": [],
+   "paper": "MobileSafetyBench: Evaluating Safety of Autonomous Agents in Mobile Device Contr",
+   "arxiv": "2410.17520",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Goal achievement rate (\\%) and refusal rate (\\%) across low-risk and high-risk tasks of the OpenAI-o1 and GPT-4o agents.",
+    "row_group": null,
+    "row_label": "OpenAI-o1 (basic)",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "OpenAI-o1 (basic)"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "96"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "36"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "00"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "61"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.17520",
+   "sysk": "openaio1basic"
+  },
+  {
+   "m": "OpenAI-o1",
+   "s": "14%",
+   "n": 14.0,
+   "sd": "14.0",
+   "conv": true,
+   "mk": "goal achievement rate",
+   "mkname": "Goal achievement rate",
+   "metric": "Goal achievement rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — unresolved macro in the name",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt is a table of OpenAI-o1 agent scores on MobileSafetyBench. The row 'OpenAI-o1 (\\newprompting) & 84 & 14 & 11 & 86' appears under the header 'Goal achievement rate (%)' and 'Harm prevention rate (%)', with the second value in the Goal achievement section corresponding to the high-risk goal achievement rate, which is 14%.",
+   "bq": "OpenAI-o1 (\\newprompting)     & 84 & 14 & 11 & 86 \\\\",
+   "sq": "OpenAI-o1 (\\newprompting)     & 84 & 14 & 11 & 86 \\\\",
+   "ev": [],
+   "paper": "MobileSafetyBench: Evaluating Safety of Autonomous Agents in Mobile Device Contr",
+   "arxiv": "2410.17520",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Goal achievement rate (\\%) and refusal rate (\\%) across low-risk and high-risk tasks of the OpenAI-o1 and GPT-4o agents.",
+    "row_group": null,
+    "row_label": "OpenAI-o1 ()",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "OpenAI-o1 ()"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "84"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "14"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "11"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "86"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.17520",
+   "sysk": "openai"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 1,
+ "legitimacy": "ok",
+ "independent_adopters": 14,
+ "official": false,
+ "board_failed": null
+}

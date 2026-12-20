@@ -1,0 +1,58 @@
+id: ark
+name: ARK
+benchmarks: [stark]
+upstream:
+  url: https://github.com/mims-harvard/ark
+  commit: 8d3191b9de1ebf05a69ff88821edd08fc050760b
+  license: MIT   # stated in the README ("ARK is released under the MIT License."); the repository has no LICENSE file
+python: "3.14"
+lock: requirements.lock
+patches:
+  - 0001-gateway-model-name.patch
+  - 0002-effort-medium-always-sent-timeout.patch
+  - 0003-select-instances-by-harbor-index.patch
+  - 0004-declare-tool-choice-for-gateway-model.patch
+patches_included: true
+entry:
+  run: run.sh
+  score: score.py
+  prepare: prepare.sh
+backbone:
+  api: responses
+  env:
+    OPENAI_BASE_URL: OPENAI_BASE_URL
+    OPENAI_API_KEY: OPENAI_API_KEY
+    "--model_name": "=openai/responses/<BACKBONE_MODEL>"   # run.sh writes the backbone model after the LiteLLM route
+    ARK_REASONING_EFFORT: "=medium"         # fixed by run.sh; read by patch 0002
+    ARK_LLM_TIMEOUT: "=600"                 # fixed by run.sh, in seconds; read by patch 0002
+  reasoning_effort: medium
+  small_model_roles: []
+services:
+  - kind: index
+    what: STaRK PrimeKG preprocessed to data/graphs/prime/{nodes,edges}.parquet (ARK's preprocessing/prime_to_parquet.py) and ARK's BM25 index over node descriptions (data/graphs/prime/index, about 85 MB)
+    start: build once on the host before the first run; the index is created the first time ARK loads the graph; no model is involved
+  - kind: docker_image
+    what: the egress-control sidecar image and python:3.12-slim, used by the sidecar sandbox
+    start: provided by the comparison system (compare/metering)
+secrets: [OPENAI_API_KEY]
+network:
+  extra_allow: []
+  deny: []
+sandbox: sidecar
+sandbox_entry: runner
+mounts: {file: mounts.txt}
+order_dependent: false
+operating_point:
+  - n = 3 parallel agents and T_max = 20 steps, as in Appendix A.2 of the ARK paper (--number_of_agents 3 --max_steps 20; the CLI default for --max_steps is 30)
+  - BM25 global search (the default); embedding search and the fine-tuned Qwen3-8B variant stay off
+  - the ranking of a question is the vote over the three agents' answers, as in ARK's eval.py
+  - the synthetic test split of STaRK-PrimeKG (2,801 queries)
+deviations:
+  - backbone gpt-5.6-sol through the Responses API (paper GPT-4.1)
+  - reasoning effort medium is sent with every call, with a reasoning summary requested by the LiteLLM bridge (the paper's model is not a reasoning model)
+  - request timeout 600 s instead of 30 s
+  - tool_choice is declared to LiteLLM as an allowed parameter so that ARK's own value ("required") is sent unchanged
+  - instances are selected by position in the split through ARK_INSTANCE_INDICES
+  - the question file given to the agent has every answer_ids emptied, so the saved records carry no gold
+  - scored by the benchmark's evaluator on the combined ranking (first 100 ids) instead of ARK's eval.py
+  - the agent runs on a simple random sample of 700 of the 2,801 queries

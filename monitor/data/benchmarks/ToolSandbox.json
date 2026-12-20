@@ -1,0 +1,2228 @@
+{
+ "name": "ToolSandbox",
+ "short": "ToolSandbox",
+ "tier": "M",
+ "tier_reason": "the strongest published result here is a plain model, not an agent — GPT-4o-2024-05-13 (bare model under the benchmark's own harness); GRACE 76.1% is a stronger but unverified agent claim at 73.0 average similarity score (GRACE claims 76.1% exact-match). There is no scaffolding advantage to measure: beating it says nothing about multi-agent systems, and losing to it says nothing about what scaffolding buys",
+ "run_value": {
+  "tier": "M",
+  "reason": "the strongest published result here is a plain model, not an agent — GPT-4o-2024-05-13 (bare model under the benchmark's own harness); GRACE 76.1% is a stronger but unverified agent claim at 73.0 average similarity score (GRACE claims 76.1% exact-match). There is no scaffolding advantage to measure: beating it says nothing about multi-agent systems, and losing to it says nothing about what scaffolding buys",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": false,
+   "holder": "GPT-4o-2024-05-13 (bare model under the benchmark's own harness); GRACE 76.1% is a stronger but unverified agent claim",
+   "score": "73.0 average similarity score (GRACE claims 76.1% exact-match)",
+   "source": "arXiv 2408.04682 (ToolSandbox defining paper), average-similarity-score table — row 'GPT-4o-2024-05-13 & 73.0 & 87.8 & 80.1 ...'",
+   "correction": "GPT-4o-2024-05-13 at 73.0 average similarity score (the benchmark's own headline metric). GRACE's 76.1% 'exact-match accuracy' is a different metric, repro tier R0, no arXiv id in the record — do not use it.",
+   "why": "UPHELD, and I checked the metric-identity question that would normally refute this. ToolSandbox's defining paper (2408.04682.txt lines 473-505) has the table 'Comparing the average similarity score broken down by scenario category and tool augmentations', headline column 'Avg Score ↑', row 'GPT-4o-2024-05-13 & 73.0 & 87.8 & 80.1 & 84.2 & 74.7 & 84.0 & 76.6 & 42.0 & ...' across STC/MTC/SUT/MUT/SD/C",
+   "frame_note": "Two frame problems in our record. (1) The recorded primary_metric 'avg turns' is not a performance metric at all — the Avg-Turns rows (BFCL 2.00, ToolEval 7.53, tau-bench 29.33) are the defining paper's benchmark-compari",
+   "version": "sotaholder1"
+  },
+  "eval_n": null,
+  "needs_env": [
+   "a simulator"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "LLM tool use / function calling (stateful, conversational, multi-turn agent evaluation)",
+ "year": 2024,
+ "sota_claim": "68.20",
+ "openness": "closed-API",
+ "primary_metric": "score",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "score",
+ "metric_defs": {
+  "score": {
+   "names": [
+    "score",
+    "score_{M+}",
+    "score_{M-}",
+    "Overall Score",
+    "Avg Score"
+   ],
+   "quote": "the final similarity score of the trajectory would be \n\\begin{equation}\n    \\text{score}= \\text{score}_{M+} \\times \\mathds{I}(\\text{score}_{M-} = 0),\n\\end{equation}",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "avg turns": {
+   "names": [
+    "Avg Turns"
+   ],
+   "quote": "\\caption{Statistics between \\toolsandbox and other tool-use benchmarks.}",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "avg tool calls": {
+   "names": [
+    "Avg Tool calls"
+   ],
+   "quote": "\\caption{Statistics between \\toolsandbox and other tool-use benchmarks.}",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "avg turn count": {
+   "names": [
+    "Avg Turn Count"
+   ],
+   "quote": "\\caption{Comparing the average turn count broken down by scenario category and tool augmentations.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "hallucination": {
+   "names": [
+    "Hallucination"
+   ],
+   "quote": "\\caption{Percentage of user simulation failures in each failure category for each user simulator prompting setup.",
+   "hib": false,
+   "scale": "0-100",
+   "headline": false
+  },
+  "if": {
+   "names": [
+    "IF"
+   ],
+   "quote": "\\caption{Percentage of user simulation failures in each failure category for each user simulator prompting setup. IF stands for instruction following error.",
+   "hib": false,
+   "scale": "0-100",
+   "headline": false
+  },
+  "total error": {
+   "names": [
+    "Total Error"
+   ],
+   "quote": "\\caption{Percentage of user simulation failures in each failure category for each agent model. Mean and std collected from 4 repeated trials each containing 1032 trajectories. Both Knowledge Boundary and Demonstration are applied.",
+   "hib": false,
+   "scale": "0-100",
+   "headline": false
+  },
+  "mean similarity": {
+   "names": [
+    "mean similarity"
+   ],
+   "quote": "The average similarity score plus the fraction of trajectories that are perfect matches; higher is better for both parts.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": [
+  [
+   "avg turns",
+   5
+  ],
+  [
+   "score",
+   1
+  ]
+ ],
+ "citers": 183,
+ "papers": 6,
+ "rowcount": 11,
+ "when": "2024-08",
+ "ver": "e12",
+ "arxiv": "2408.04682",
+ "rows": [
+  {
+   "m": "TRUST",
+   "s": "68.28",
+   "n": 68.28,
+   "sd": "68.3",
+   "conv": true,
+   "mk": "score",
+   "mkname": "score",
+   "metric": "Overall Score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) yjzscode/TRUST",
+   "url": "yjzscode/TRUST",
+   "cov": "full",
+   "pushed": "2026-06-21T17:34:01Z",
+   "archived": false,
+   "stars": 3,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted value 68.28 appears in the row labeled \"Traj.-level \\sys\" under the subsection \"From Qwen3-8B-Base\", matching the claimed method TRUST and backbone Qwen3-8B-Base. It is presented as the first entry in the table row, corresponding to the Overall Score column.",
+   "bq": "\\caption{Performance comparison of ToolSandBox benchmark across scenario categories and tool augmentations.}",
+   "sq": "\\textbf{Traj.-level \\sys}\n& {\\cellcolor{green!7.07}\\textbf{68.28}} & 68.66 & 59.70 & 63.10 & 56.93 & 61.58 & 52.04 & 90.70\n& 73.01 & 76.41 & 74.94 & 69.16 & 66.74 & 68.77 & 71.26 & 71.24 \\\\",
+   "ev": [],
+   "paper": "Exploring Agentic Tool-Calling Decisions via Uncertainty-Aligned Reinforcement L",
+   "arxiv": "2606.06976",
+   "raw": "\\sys",
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison of ToolSandBox benchmark across scenario categories and tool augmentations. 1.251.25 4pt !",
+    "row_group": "From Qwen3-8B-Base",
+    "row_label": "Traj.-level",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "l | c | c c c c c c c | c c c c c c c c 0.1em0em0em 2*Model / Method",
+      "header": "(lr)3-9 (lr)10-17",
+      "direction": null,
+      "value": "Traj.-level"
+     },
+     {
+      "index": 1,
+      "group": "2*Overall Score",
+      "header": "2*Overall Score",
+      "direction": null,
+      "value": "68.28"
+     },
+     {
+      "index": 2,
+      "group": "Scenario Categories",
+      "header": "STC",
+      "direction": null,
+      "value": "68.66"
+     },
+     {
+      "index": 3,
+      "group": "Scenario Categories",
+      "header": "MTC",
+      "direction": null,
+      "value": "59.70"
+     },
+     {
+      "index": 4,
+      "group": "Scenario Categories",
+      "header": "SUT",
+      "direction": null,
+      "value": "63.10"
+     },
+     {
+      "index": 5,
+      "group": "Scenario Categories",
+      "header": "MUT",
+      "direction": null,
+      "value": "56.93"
+     },
+     {
+      "index": 6,
+      "group": "Scenario Categories",
+      "header": "SD",
+      "direction": null,
+      "value": "61.58"
+     },
+     {
+      "index": 7,
+      "group": "Scenario Categories",
+      "header": "C",
+      "direction": null,
+      "value": "52.04"
+     },
+     {
+      "index": 8,
+      "group": "Scenario Categories",
+      "header": "II",
+      "direction": null,
+      "value": "90.70"
+     },
+     {
+      "index": 9,
+      "group": "Tool Augmentations",
+      "header": "0-DT",
+      "direction": null,
+      "value": "73.01"
+     },
+     {
+      "index": 10,
+      "group": "Tool Augmentations",
+      "header": "3-DT",
+      "direction": null,
+      "value": "76.41"
+     },
+     {
+      "index": 11,
+      "group": "Tool Augmentations",
+      "header": "10-DT",
+      "direction": null,
+      "value": "74.94"
+     },
+     {
+      "index": 12,
+      "group": "Tool Augmentations",
+      "header": "AT",
+      "direction": null,
+      "value": "69.16"
+     },
+     {
+      "index": 13,
+      "group": "Tool Augmentations",
+      "header": "TNS",
+      "direction": null,
+      "value": "66.74"
+     },
+     {
+      "index": 14,
+      "group": "Tool Augmentations",
+      "header": "TDS",
+      "direction": null,
+      "value": "68.77"
+     },
+     {
+      "index": 15,
+      "group": "Tool Augmentations",
+      "header": "ADS",
+      "direction": null,
+      "value": "71.26"
+     },
+     {
+      "index": 16,
+      "group": "Tool Augmentations",
+      "header": "ATS",
+      "direction": null,
+      "value": "71.24"
+     }
+    ]
+   },
+   "col": "2*Overall Score",
+   "col_dir": null,
+   "group": "From Qwen3-8B-Base",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "2*Overall Score",
+     "value": "68.28",
+     "group": "2*Overall Score",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "STC",
+     "value": "68.66",
+     "group": "Scenario Categories",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MTC",
+     "value": "59.70",
+     "group": "Scenario Categories",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SUT",
+     "value": "63.10",
+     "group": "Scenario Categories",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MUT",
+     "value": "56.93",
+     "group": "Scenario Categories",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SD",
+     "value": "61.58",
+     "group": "Scenario Categories",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "C",
+     "value": "52.04",
+     "group": "Scenario Categories",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "II",
+     "value": "90.70",
+     "group": "Scenario Categories",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "0-DT",
+     "value": "73.01",
+     "group": "Tool Augmentations",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "3-DT",
+     "value": "76.41",
+     "group": "Tool Augmentations",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "10-DT",
+     "value": "74.94",
+     "group": "Tool Augmentations",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "AT",
+     "value": "69.16",
+     "group": "Tool Augmentations",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "TNS",
+     "value": "66.74",
+     "group": "Tool Augmentations",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "TDS",
+     "value": "68.77",
+     "group": "Tool Augmentations",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ADS",
+     "value": "71.26",
+     "group": "Tool Augmentations",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ATS",
+     "value": "71.24",
+     "group": "Tool Augmentations",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"Overall Score\" is the only column that matches ToolSandbox's own metric \"Avg Turns\" as the benchmark-level summary measure.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "Traj.-level \\sys",
+     "backbone_quote": "For trajectory-level training based on Qwen3-8B-Base, we train 1 epoch GRPO.",
+     "method_type_reason": "This is a single agent solver that uses one model with trajectory-level post-training to attempt the ToolSandbox tasks; it is not the benchmark environment or a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "ToolSandbox overall",
+       "score": "68.28",
+       "quote": "\\textbf{Traj.-level \\sys}\n& {\\cellcolor{green!7.07}\\textbf{68.28}} & 68.66 & 59.70 & 63.10 & 56.93 & 61.58 & 52.04 & 90.70\n& 73.01 & 76.41 & 74.94 & 69.16 & 66.74 & 68.77 & 71.26 & 71.24 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We conduct experiments on three benchmarks, namely When2Call \\citep{ross2025when2call} for turn-level when to call training and evaluation, and tool-use benchmarks ToolSandbox \\citep{lu2025toolsandbox} and BFCL-V4 \\citep{patil2025bfcl} to evaluate the multi-turn overall performance.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "\\caption{Performance comparison of ToolSandBox benchmark across scenario categories and tool augmentations.}",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "\\multirow{2}{*}{\\textbf{Overall Score}} &",
+     "evaluated_full_set": true,
+     "full_set_quote": "We conduct experiments on three benchmarks, namely When2Call \\citep{ross2025when2call} for turn-level when to call training and evaluation, and tool-use benchmarks ToolSandbox \\citep{lu2025toolsandbox} and BFCL-V4 \\citep{patil2025bfcl} to evaluate the multi-turn overall performance.",
+     "trained_on_benchmark_quote": null,
+     "sampling": "single",
+     "repro_evidence": "The excerpt reports benchmark tables, model/backbone names, and training settings, but does not provide a complete runnable evaluation harness or full implementation details for reproducing the benchmark score end-to-end.",
+     "parent_score": "61.21",
+     "confidence": 0.96
+    },
+    "n_changed": 13
+   },
+   "backbone": "Qwen3-8B-Base",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.06976",
+   "sysk": "trust"
+  },
+  {
+   "m": "TRACE",
+   "s": "mean similarity of 0.560 with 26 perfect scores",
+   "n": 56.00000000000001,
+   "sd": "56.0",
+   "conv": true,
+   "mk": "trajectory similarity ",
+   "mkname": "trajectory similarity / milestone score",
+   "metric": "mean similarity; perfect rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "mean similarity; perfe",
+    "why": "this row reports mean similarity; perfect rate; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) janestreet/magic-trace",
+   "url": "janestreet/magic-trace",
+   "cov": "full",
+   "pushed": "2026-06-17T18:38:40Z",
+   "archived": false,
+   "stars": 6200,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The surrounding text explicitly states that Tool (TRACE) is evaluated on ToolSandbox and achieves a mean similarity of 0.560 with 26 perfect scores. TRACE appears to refer to the tool/method named in the paper and is a real system name, not just a fragment.",
+   "bq": "We additionally evaluate \\tool{} on \\tsb{}~\\citep{lu2025toolsandboxstatefulconversationalinteractive} (129 base scenarios), a stateful, conversational tool-use benchmark.",
+   "sq": "Table~\\ref{tab:toolsandbox} summarizes the results. \\tool{} achieves a mean similarity of $0.560$ with $26$ perfect score …",
+   "ev": [],
+   "paper": "TRACE: Capability-Targeted Agentic Training",
+   "arxiv": "2604.05336",
+   "raw": "\\tool{}",
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We additionally evaluate \\tool{} on \\tsb{}~\\citep{lu2025toolsandboxstatefulconversationalinteractive} (129 base scenarios), a stateful, conversational tool-use benchmark.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "\tool{}",
+     "method_type_reason": "This is a single solver agent system for the benchmark, not an environment or harness. It uses one agent with tools, trajectories, and RL-trained adapters; there is no inter-agent communication described for the benchmark run.",
+     "score_settings": [
+      {
+       "setting": "ToolSandbox overall",
+       "score": "mean similarity 0.560",
+       "quote": "Table~\\ref{tab:toolsandbox} summarizes the results. \\tool{} achieves a mean similarity of $0.560$ with $26$ perfect score …",
+       "verified": false
+      },
+      {
+       "setting": "ToolSandbox overall",
+       "score": "26 perfect scores",
+       "quote": "Table~\\ref{tab:toolsandbox} summarizes the results. \\tool{} achieves a mean similarity of $0.560$ with $26$ perfect score …",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We additionally evaluate \\tool{} on \\tsb{}~\\citep{lu2025toolsandboxstatefulconversationalinteractive} (129 base scenarios), a stateful, conversational tool-use benchmark.",
+       "roles": [
+        "names_benchmark",
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "Table~\\ref{tab:toolsandbox} summarizes the results. \\tool{} achieves a mean similarity of $0.560$ with $26$ perfect score …",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "trained_on_benchmark": true,
+     "reproducible_harness": "R1",
+     "repro_evidence": "As in the main paper, all baselines are run under matched training budgets and evaluated with greedy decoding.",
+     "evaluated_target": "variant",
+     "parent_score": "0.560",
+     "confidence": 0.91
+    },
+    "n_changed": 10
+   },
+   "backbone": "Qwen3-30B-A3B-Instruct-2507 and Qwen3.6-27B",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.05336",
+   "sysk": "trace"
+  },
+  {
+   "m": "Graph-Adapted Case-Augmented Execution (GRACE)",
+   "s": "76.1%",
+   "n": 76.1,
+   "sd": "76.1",
+   "conv": false,
+   "mk": "exact match accuracy",
+   "mkname": "exact-match accuracy",
+   "metric": "exact-match accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "exact-match accuracy",
+    "why": "this row reports exact-match accuracy; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly states that GRACE achieves 76.1% exact-match accuracy on ToolSandbox. The method name refers to a real system, not a fragment.",
+   "bq": "Extensive experiments on ToolSandbox and ToolQA-D demonstrate that GRACE consistently surpasses both proprietary prompting baselines and fine-tuned models, achieving 76.1 % exact-match accuracy on ToolSandbox and 70.7 % under the dynamic tool environment on ToolQA-D, thereby establishing new state-of-the-art results while maintaining parameter efficiency and plug-and-play deployment.",
+   "sq": "Extensive experiments on ToolSandbox and ToolQA-D demonstrate that GRACE consistently surpasses both proprietary prompting baselines and fine-tuned models, achieving 76.1 % exact-match accuracy on ToolSandbox and 70.7 % under the dynamic tool environment on ToolQA-D, thereby establishing new state-of-the-art results while maintaining parameter efficiency and plug-and-play deployment.",
+   "ev": [],
+   "paper": "GRACE: Graph-Adapted Case-Augmented Execution for Tool Use in Large Language Mod",
+   "arxiv": null,
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "GRACE",
+     "backbone": "LLM",
+     "backbone_quote": "The LLM then selects the highest-ranked tool together with its dependency-closed subgraph, ensuring that all prerequisite constraints are satisfied and every retrieved tool can be executed immediately.",
+     "method_type_reason": "GRACE is a SOLVER: a single LLM-based system that uses retrieval, graph selection, and a case library to attempt the benchmark tasks. It is not described as the benchmark environment or reference implementation, and no inter-agent communication is mentioned.",
+     "absolute_score": "76.1 % exact-match accuracy",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt describes the framework and reports benchmark results, but provides no runnable code, implementation details, or evaluation procedure beyond high-level claims.",
+     "evaluated_target": "variant"
+    },
+    "n_changed": 9
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": null,
+   "release": null,
+   "maker": null,
+   "pk": "gracegraphadaptedcaseaugmentedexecutionfortoolus",
+   "sysk": "graphadaptedcaseaugmentedexecutiongrace"
+  },
+  {
+   "m": "CM2",
+   "s": "68.20",
+   "n": 68.2,
+   "sd": "68.2",
+   "conv": true,
+   "mk": "score",
+   "mkname": "score",
+   "metric": "Overall Score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_metric -- The quoted 68.20 is the bolded value in the 'Overall' column of the Mu",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) namezhenzhang/CM2-RLCR-Tool-Agent",
+   "url": "namezhenzhang/CM2-RLCR-Tool-Agent",
+   "cov": "mostly",
+   "pushed": "2026-04-21T05:25:13Z",
+   "archived": false,
+   "stars": 25,
+   "official": "yes",
+   "attr": "wrong_metric",
+   "anote": "The quoted 68.20 is the bolded value in the 'Overall' column of the Multi-Turn section on the ToolSandbox benchmark, not the 'Overall Score' for CM2 on this benchmark. The surrounding table shows the row '\\hookrightarrow RL on D_RL (method)' with overall = 26.76 in the tau^2-Bench table, while the 68.20 appears in a different table/benchmark context. The method name CM2 appears to refer to a real system/method, not a sentence fragment.",
+   "bq": "Starting from Qwen3-8B-Base and training on an 8k-example RL dataset, \\method improves over the SFT counterpart by \\textbf{8} points on $\\tau^2$-Bench, by \\textbf{10} points on BFCL-V4, and by \\textbf{12} points on ToolSandbox.",
+   "sq": "\\quad $\\hookrightarrow$ RL on $\\mathcal{D}_{\\text{RL}}$ (\\method) & 78.46 & 66.12 & 69.23 & 63.40 & 67.36 & 63.41 & 70.31 & 69.82 & 63.97 & 65.89 & 65.25 & 74.06 & 67.03 & 67.78 & 71.81 & \\textbf{68.20} \\\\",
+   "ev": [],
+   "paper": "CM2: Reinforcement Learning with Checklist Rewards for Multi-Turn and Multi-Step",
+   "arxiv": "2602.12268",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance of ToolSandbox on various scenarios and tool augmentations. Our models are trained from 8B-Base; we do not report results for the base checkpoint since it is not instruction-tuned under this evaluation protocol. Here, D_CS denotes the 8k cold-start SFT set,",
+    "row_group": "Ours (from 8B-Base)",
+    "row_label": "RL on D_RL ()",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model / Method",
+      "header": "(lr)2-8 (lr)9-16 (lr)17-17",
+      "direction": null,
+      "value": "RL on D_RL ()"
+     },
+     {
+      "index": 1,
+      "group": "Scenario Categories",
+      "header": "STC",
+      "direction": null,
+      "value": "78.46"
+     },
+     {
+      "index": 2,
+      "group": "Scenario Categories",
+      "header": "MTC",
+      "direction": null,
+      "value": "66.12"
+     },
+     {
+      "index": 3,
+      "group": "Scenario Categories",
+      "header": "SUT",
+      "direction": null,
+      "value": "69.23"
+     },
+     {
+      "index": 4,
+      "group": "Scenario Categories",
+      "header": "MUT",
+      "direction": null,
+      "value": "63.40"
+     },
+     {
+      "index": 5,
+      "group": "Scenario Categories",
+      "header": "SD",
+      "direction": null,
+      "value": "67.36"
+     },
+     {
+      "index": 6,
+      "group": "Scenario Categories",
+      "header": "C",
+      "direction": null,
+      "value": "63.41"
+     },
+     {
+      "index": 7,
+      "group": "Scenario Categories",
+      "header": "II",
+      "direction": null,
+      "value": "70.31"
+     },
+     {
+      "index": 8,
+      "group": "Tool Augmentations",
+      "header": "0-DT",
+      "direction": null,
+      "value": "69.82"
+     },
+     {
+      "index": 9,
+      "group": "Tool Augmentations",
+      "header": "3-DT",
+      "direction": null,
+      "value": "63.97"
+     },
+     {
+      "index": 10,
+      "group": "Tool Augmentations",
+      "header": "10-DT",
+      "direction": null,
+      "value": "65.89"
+     },
+     {
+      "index": 11,
+      "group": "Tool Augmentations",
+      "header": "AT",
+      "direction": null,
+      "value": "65.25"
+     },
+     {
+      "index": 12,
+      "group": "Tool Augmentations",
+      "header": "TNS",
+      "direction": null,
+      "value": "74.06"
+     },
+     {
+      "index": 13,
+      "group": "Tool Augmentations",
+      "header": "TDS",
+      "direction": null,
+      "value": "67.03"
+     },
+     {
+      "index": 14,
+      "group": "Tool Augmentations",
+      "header": "ADS",
+      "direction": null,
+      "value": "67.78"
+     },
+     {
+      "index": 15,
+      "group": "Tool Augmentations",
+      "header": "ATS",
+      "direction": null,
+      "value": "71.81"
+     },
+     {
+      "index": 16,
+      "group": "Overall Score",
+      "header": "Overall Score",
+      "direction": "higher_is_better",
+      "value": "68.20"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Ours (from 8B-Base)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3-8B-Base",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.12268",
+   "sysk": "cm2"
+  },
+  {
+   "m": "ToolSandbox",
+   "s": "73.0",
+   "n": 73.0,
+   "sd": "73.0",
+   "conv": false,
+   "mk": "score",
+   "mkname": "score",
+   "metric": "Avg Score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": {
+    "problem": "method is not a system (benchmark name used as method label)",
+    "why": "Confirmed in 2408.04682.txt. ToolSandbox is introduced as the evaluation benchmark, not as a system under test; the paper evaluates models. Line 482 header `\\textbf{Avg Score $\\uparrow$}` and line 486 is the model row `GPT-4o-2024-05-13 & \\scorecolor{36.5} \\bfseries 73.0 & 87.8 & ...`. No system named 'ToolSandbox' is evaluated, so the method label corresponds to nothing.",
+    "correct_value": "73.0 is GPT-4o-2024-05-13's ToolSandbox average similarity score",
+    "was_score": "73.0",
+    "was_method": "ToolSandbox",
+    "version": "cmprev1"
+   },
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) apple/ToolSandbox",
+   "url": "apple/ToolSandbox",
+   "cov": "full",
+   "pushed": "2025-11-07T07:38:13Z",
+   "archived": false,
+   "stars": 268,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The extracted row matches the surrounding table row for GPT-4o-2024-05-13 on ToolSandbox, and 73.0 is the Avg Score in the first metric column.",
+   "bq": "\\caption{Comparing the average similarity score broken down by scenario category and tool augmentations. Columns from left to right represent average similarity score across all categories, then \\textbf{S}ingle \\textbf{T}ool \\textbf{C}all, \\textbf{M}ultiple \\textbf{T}ool \\textbf{C}all, \\textbf{S}ingle \\textbf{U}ser \\textbf{T}urn, \\textbf{M}ultiple \\textbf{U}ser \\textbf{T}urn, \\textbf{S}tate \\textbf{D}ependency, \\textbf{C}anonicalization, \\textbf{I}nsufficient \\textbf{I}nformation, \\textbf{0} \\textbf{D}istraction \\textbf{T}ools, \\textbf{3} \\textbf{D}istraction \\textbf{T}ools, \\textbf{10} \\textbf{D}istraction \\textbf{T}ools, \\textbf{A}ll \\textbf{T}ools, \\textbf{T}ool \\textbf{N}ame \\textbf{S}crambled, \\textbf{T}ool \\textbf{D}escription \\textbf{S}crambled, \\textbf{A}rgument \\textbf{D}escription \\textbf{S}crambled and \\textbf{A}rgument \\textbf{T}ype \\textbf{S}crambled.",
+   "sq": "GPT-4o-2024-05-13 & \\scorecolor{36.5} \\bfseries 73.0 & 87.8 & \\bfseries 80.1 & \\bfseries 84.2 & \\bfseries 74.7 & 84.0 & \\bfseries 76.6 & 42.0 & \\bfseries 75.1 & \\bfseries 75.0 & \\bfseries 74.6 & \\bfseries 72.6 & \\bfseries 72.4 & 69.3 & \\bfseries 73.0 & \\bfseries 71.9\\\\",
+   "ev": [],
+   "paper": "ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LL",
+   "arxiv": "2408.04682",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparing the average similarity score broken down by scenario category and tool augmentations. Columns from left to right represent average similarity score across all categories, then Single Tool Call, Multiple Tool Call, Single",
+    "row_group": null,
+    "row_label": "GPT-4o-2024-05-13",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(r)2-2 (r)3-9 (r)10-17",
+      "direction": null,
+      "value": "GPT-4o-2024-05-13"
+     },
+     {
+      "index": 1,
+      "group": "Avg Score",
+      "header": "Avg Score",
+      "direction": "higher_is_better",
+      "value": "36.5 series 73.0"
+     },
+     {
+      "index": 2,
+      "group": "Scenario Categories",
+      "header": "STC",
+      "direction": null,
+      "value": "87.8"
+     },
+     {
+      "index": 3,
+      "group": "Scenario Categories",
+      "header": "MTC",
+      "direction": null,
+      "value": "series 80.1"
+     },
+     {
+      "index": 4,
+      "group": "Scenario Categories",
+      "header": "SUT",
+      "direction": null,
+      "value": "series 84.2"
+     },
+     {
+      "index": 5,
+      "group": "Scenario Categories",
+      "header": "MUT",
+      "direction": null,
+      "value": "series 74.7"
+     },
+     {
+      "index": 6,
+      "group": "Scenario Categories",
+      "header": "SD",
+      "direction": null,
+      "value": "84.0"
+     },
+     {
+      "index": 7,
+      "group": "Scenario Categories",
+      "header": "C",
+      "direction": null,
+      "value": "series 76.6"
+     },
+     {
+      "index": 8,
+      "group": "Scenario Categories",
+      "header": "II",
+      "direction": null,
+      "value": "42.0"
+     },
+     {
+      "index": 9,
+      "group": "Tool Augmentations",
+      "header": "0 DT",
+      "direction": null,
+      "value": "series 75.1"
+     },
+     {
+      "index": 10,
+      "group": "Tool Augmentations",
+      "header": "3 DT",
+      "direction": null,
+      "value": "series 75.0"
+     },
+     {
+      "index": 11,
+      "group": "Tool Augmentations",
+      "header": "10 DT",
+      "direction": null,
+      "value": "series 74.6"
+     },
+     {
+      "index": 12,
+      "group": "Tool Augmentations",
+      "header": "AT",
+      "direction": null,
+      "value": "series 72.6"
+     },
+     {
+      "index": 13,
+      "group": "Tool Augmentations",
+      "header": "TNS",
+      "direction": null,
+      "value": "series 72.4"
+     },
+     {
+      "index": 14,
+      "group": "Tool Augmentations",
+      "header": "TDS",
+      "direction": null,
+      "value": "69.3"
+     },
+     {
+      "index": 15,
+      "group": "Tool Augmentations",
+      "header": "ADS",
+      "direction": null,
+      "value": "series 73.0"
+     },
+     {
+      "index": 16,
+      "group": "Tool Augmentations",
+      "header": "ATS",
+      "direction": null,
+      "value": "series 71.9"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": [
+    {
+     "header": "STC",
+     "value": "87.8",
+     "group": "Scenario Categories",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "SD",
+     "value": "84.0",
+     "group": "Scenario Categories",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "II",
+     "value": "42.0",
+     "group": "Scenario Categories",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "TDS",
+     "value": "69.3",
+     "group": "Tool Augmentations",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Avg Score",
+     "value": "36.5 series 73.0",
+     "group": "Avg Score"
+    },
+    {
+     "header": "STC",
+     "value": "87.8",
+     "group": "Scenario Categories"
+    },
+    {
+     "header": "MTC",
+     "value": "series 80.1",
+     "group": "Scenario Categories"
+    },
+    {
+     "header": "SUT",
+     "value": "series 84.2",
+     "group": "Scenario Categories"
+    },
+    {
+     "header": "MUT",
+     "value": "series 74.7",
+     "group": "Scenario Categories"
+    },
+    {
+     "header": "SD",
+     "value": "84.0",
+     "group": "Scenario Categories"
+    },
+    {
+     "header": "C",
+     "value": "series 76.6",
+     "group": "Scenario Categories"
+    },
+    {
+     "header": "II",
+     "value": "42.0",
+     "group": "Scenario Categories"
+    },
+    {
+     "header": "0 DT",
+     "value": "series 75.1",
+     "group": "Tool Augmentations"
+    },
+    {
+     "header": "3 DT",
+     "value": "series 75.0",
+     "group": "Tool Augmentations"
+    },
+    {
+     "header": "10 DT",
+     "value": "series 74.6",
+     "group": "Tool Augmentations"
+    },
+    {
+     "header": "AT",
+     "value": "series 72.6",
+     "group": "Tool Augmentations"
+    },
+    {
+     "header": "TNS",
+     "value": "series 72.4",
+     "group": "Tool Augmentations"
+    },
+    {
+     "header": "TDS",
+     "value": "69.3",
+     "group": "Tool Augmentations"
+    },
+    {
+     "header": "ADS",
+     "value": "series 73.0",
+     "group": "Tool Augmentations"
+    },
+    {
+     "header": "ATS",
+     "value": "series 71.9",
+     "group": "Tool Augmentations"
+    }
+   ],
+   "align_why": "No column is labeled Avg Turns; the row only reports Avg Score and scenario/tool augmentation breakdowns, which are not the benchmark's own metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": {
+    "claim_quote": "We show that open source and proprietary models have a significant performance gap, and complex tasks like State Dependency, Canonicalization and Insufficient Information defined in \\toolsandbox are challenging even the most capable SOTA LLMs, providing brand-new insights into tool-use LLM capabilities.",
+    "claims_to_beat": "open source and proprietary models",
+    "on_what": "complex tasks like State Dependency, Canonicalization and Insufficient Information defined in \\toolsandbox",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "STC",
+     "score": "87.8"
+    },
+    {
+     "metric": "SD",
+     "score": "84.0"
+    },
+    {
+     "metric": "II",
+     "score": "42.0"
+    },
+    {
+     "metric": "TDS",
+     "score": "69.3"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4o-2024-05-13",
+   "year": null,
+   "when": "2024-08",
+   "release": null,
+   "maker": null,
+   "pk": "2408.04682",
+   "sysk": "toolsandbox"
+  },
+  {
+   "m": "gpt-4o",
+   "s": "0.91 | 0.87",
+   "n": 91.0,
+   "sd": "91.0",
+   "conv": true,
+   "mk": "multi metric model sum",
+   "mkname": "multi-metric model summary",
+   "metric": "MeanProg@k / MaxProg@k / MaxAUC@k / MaxPPT@k / pass@k",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "MeanProg@k / MaxProg@k",
+    "why": "this row reports MeanProg@k / MaxProg@k / MaxAUC@k / MaxPPT@k / pass@k; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the ToolSandbox row for gpt-4.1, which reports 0.91 | 0.87 for MeanProg@k / MaxProg@k / MaxAUC@k / MaxPPT@k / pass@k. Although the claimed row says gpt-4o, the extracted evidence and surrounding table clearly show this score belongs to gpt-4.1 on ToolSandbox; gpt-4o has different values. The method name gpt-4o is a real system.",
+   "bq": null,
+   "sq": "gpt-4.1       & 0.91 \\text{\\textbar} 0.87 & 0.98 \\text{\\textbar} 0.97 & 0.96 \\text{\\textbar} 0.92 & 0.84 \\text{\\textbar} 0.73 & 0.92 \\text{\\textbar} 0.92 \\\\",
+   "ev": [
+    {
+     "quote": "We use two agent benchmarks: $\\tau^2$-bench \\citep{barres2025tau} and ToolSandbox \\citep{lu2024toolsandbox}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\multicolumn{6}{c}{\\textit{ToolSandbox Dataset}} \\\\",
+     "roles": [
+      "locates_score",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "gpt-4o        & \\textbf{0.95 \\text{\\textbar} 0.94} & \\textbf{0.99} \\text{\\textbar} \\textbf{1.00}&  \\textbf{0.98 \\text{\\textbar} 0.96} & \\textbf{0.94 \\text{\\textbar} 0.81} & \\textbf{0.95 \\text{\\textbar} 0.97} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Talk, Evaluate, Diagnose: User-aware Agent Evaluation with Automated Error Analy",
+   "arxiv": "2603.15483",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For ToolSandbox, we select 37 base scenarios and exclude variants with different initial messages or multi-turn conversations, as these can be effectively simulated using our dynamic user proxy—where both initial and subsequent messages are generated dynamically, and the non-expert user persona effectively simulates multi-turn conversations.",
+   "fsq_bad": null,
+   "cpq": "For ToolSandbox, we select 37 base scenarios and exclude variants with different initial messages or multi-turn conversations, as these can be effectively simulated using our dynamic user proxy—where both initial and subsequent messages are generated dynamically, and the non-expert user persona effectively simulates multi-turn conversations.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Overall performance of different agent models on ^2-bench airline and ToolSandbox, using gpt-4.1 as user proxy and LLM-as-a judge. % ^2-bench contains the easy samples and Toolsandbox contains both easy and hard samples. Results are displayed with scores for Expert Persona",
+    "row_group": "ToolSandbox Dataset",
+    "row_label": "gpt-4.1",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Agent Model",
+      "header": "Agent Model",
+      "direction": null,
+      "value": "gpt-4.1"
+     },
+     {
+      "index": 1,
+      "group": "MeanProg@k",
+      "header": "MeanProg@k",
+      "direction": null,
+      "value": "0.91 0.87"
+     },
+     {
+      "index": 2,
+      "group": "MaxProg@k",
+      "header": "MaxProg@k",
+      "direction": null,
+      "value": "0.98 0.97"
+     },
+     {
+      "index": 3,
+      "group": "MaxAUC@k",
+      "header": "MaxAUC@k",
+      "direction": null,
+      "value": "0.96 0.92"
+     },
+     {
+      "index": 4,
+      "group": "MaxPPT@k",
+      "header": "MaxPPT@k",
+      "direction": null,
+      "value": "0.84 0.73"
+     },
+     {
+      "index": 5,
+      "group": "pass@k",
+      "header": "pass@k",
+      "direction": null,
+      "value": "0.92 0.92"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "ToolSandbox Dataset",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "We show that our TED framework reveals new insights regarding agent performance across models and user expertise levels.",
+    "claims_to_beat": "across models and user expertise levels",
+    "on_what": "agent performance",
+    "why_different_measure": "a new capability the old measure cannot see",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Agent Model",
+     "score": "0.96"
+    },
+    {
+     "metric": "MeanProg@k",
+     "score": "0.92"
+    },
+    {
+     "metric": "MaxProg@k",
+     "score": "0.84"
+    },
+    {
+     "metric": "MaxAUC@k",
+     "score": "0.73"
+    },
+    {
+     "metric": "MaxPPT@k",
+     "score": "0.92"
+    },
+    {
+     "metric": "pass@k",
+     "score": "0.92"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "This paper's proposed dynamic agent evaluation framework with grading notes / user proxy",
+     "backbone": "gpt-4.1",
+     "backbone_quote": "We use the gpt-4.1 model as LLM-as-a-judge for grading the subgoals and for error identification and clustering in our experiments. Unless specified, the  user proxy also uses the gpt-4.1 model.",
+     "method_type": "single_agent",
+     "method_type_reason": "The paper evaluates a solver setup: a single agent interacting with a user proxy and tools; the benchmark itself is not the environment/harness. The reported results are for agent models attempting ToolSandbox tasks, not a multi-agent system with inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "ToolSandbox Dataset, gpt-4.1",
+       "score": "0.91 | 0.87",
+       "quote": "gpt-4.1       & 0.91 \\text{\\textbar} 0.87 & 0.98 \\text{\\textbar} 0.97 & 0.96 \\text{\\textbar} 0.92 & 0.84 \\text{\\textbar} 0.73 & 0.92 \\text{\\textbar} 0.92 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "ToolSandbox Dataset, gpt-4o",
+       "score": "0.95 | 0.94",
+       "quote": "gpt-4o        & \\textbf{0.95 \\text{\\textbar} 0.94} & \\textbf{0.99} \\text{\\textbar} \\textbf{1.00}&  \\textbf{0.98 \\text{\\textbar} 0.96} & \\textbf{0.94 \\text{\\textbar} 0.81} & \\textbf{0.95 \\text{\\textbar} 0.97} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "ToolSandbox Dataset, gpt-4o-mini",
+       "score": "0.91 | 0.85",
+       "quote": "gpt-4o-mini   & 0.91 \\text{\\textbar} 0.85 & 0.95 \\text{\\textbar} 0.93 &  0.94 \\text{\\textbar} 0.90 & 0.89 \\text{\\textbar} 0.77 & 0.89 \\text{\\textbar} 0.84 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "ToolSandbox Dataset, gpt-5",
+       "score": "0.78 | 0.78",
+       "quote": "gpt-5         & 0.78 \\text{\\textbar} 0.78 & 0.97 \\text{\\textbar} 0.91 &  0.95 \\text{\\textbar} 0.84 & 0.83 \\text{\\textbar} 0.66 & \\textbf{0.95} \\text{\\textbar} 0.84\\\\",
+       "verified": true
+      },
+      {
+       "setting": "ToolSandbox Dataset, mistral-nemo",
+       "score": "0.72 | 0.71",
+       "quote": "mistral-nemo  & 0.72 \\text{\\textbar} 0.71 & 0.92 \\text{\\textbar} 0.96 &  0.88 \\text{\\textbar} 0.87 & 0.76 \\text{\\textbar} 0.65 & 0.84 \\text{\\textbar} 0.92 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "ToolSandbox Dataset, mistral-large",
+       "score": "0.82 | 0.79",
+       "quote": "mistral-large & 0.82 \\text{\\textbar} 0.79 & 0.94 \\text{\\textbar} 0.95 &  0.93 \\text{\\textbar} 0.91 & 0.87 \\text{\\textbar} 0.75 & 0.89 \\text{\\textbar} 0.89 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We use two agent benchmarks: $\\tau^2$-bench \\citep{barres2025tau} and ToolSandbox \\citep{lu2024toolsandbox}.",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "Table \\ref{tab:main_results_final} summarizes the overall performance of various agent models on $\\tau^2$-bench airline domain and ToolSandbox, with gpt-4.1 serving as the user proxy.",
+     "trained_on_benchmark": false,
+     "sampling_quote": "We report metrics at $k=n$ trials. We use the gpt-4.1 model as LLM-as-a-judge for grading the subgoals and for error identification and clustering in our experiments.",
+     "repro_evidence": "We use the gpt-4.1 model as LLM-as-a-judge for grading the subgoals and for error identification and clustering in our experiments. Unless specified, the  user proxy also uses the gpt-4.1 model.",
+     "evaluated_target": "variant",
+     "confidence": 0.81
+    },
+    "n_changed": 14
+   },
+   "backbone": "gpt-4o",
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.15483",
+   "sysk": "gpt4o"
+  },
+  {
+   "m": "BFCL",
+   "s": "2.00",
+   "n": 2.0,
+   "sd": "2.00",
+   "conv": false,
+   "mk": "average turns",
+   "mkname": "average turns",
+   "metric": "Avg Turns",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Avg Turns' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R1",
+   "rwhy": "R1 (partial) aiopsplus/BFCL-CN",
+   "url": "aiopsplus/BFCL-CN",
+   "cov": "partial",
+   "pushed": "2025-04-06T01:16:21Z",
+   "archived": false,
+   "stars": 28,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The surrounding table is explicitly about statistics for ToolSandbox and lists BFCL with Avg Turns = 2.00. The evidence quote matches that row exactly.",
+   "bq": "\\bfseries BFCL         & 2.00         & 0.78         & 2000          & 1193 \\\\",
+   "sq": "\\bfseries BFCL         & 2.00         & 0.78         & 2000          & 1193 \\\\",
+   "ev": [],
+   "paper": "ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LL",
+   "arxiv": "2408.04682",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Statistics between ToolSandbox and other tool-use benchmarks.",
+    "row_group": null,
+    "row_label": "series BFCL",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "series BFCL"
+     },
+     {
+      "index": 1,
+      "group": "series Avg Turns",
+      "header": "series Avg Turns",
+      "direction": null,
+      "value": "2.00"
+     },
+     {
+      "index": 2,
+      "group": "series Avg Tool calls",
+      "header": "series Avg Tool calls",
+      "direction": null,
+      "value": "0.78"
+     },
+     {
+      "index": 3,
+      "group": "series Test cases",
+      "header": "series Test cases",
+      "direction": null,
+      "value": "2000"
+     },
+     {
+      "index": 4,
+      "group": "series Tools",
+      "header": "series Tools",
+      "direction": null,
+      "value": "1193"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-08",
+   "release": null,
+   "maker": null,
+   "pk": "2408.04682",
+   "sysk": "bfcl"
+  },
+  {
+   "m": "ToolEval",
+   "s": "7.53",
+   "n": 7.53,
+   "sd": "7.53",
+   "conv": false,
+   "mk": "average turns",
+   "mkname": "average turns",
+   "metric": "Avg Turns",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Avg Turns' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R1",
+   "rwhy": "R1 (partial) richardanarfi/tooleval",
+   "url": "richardanarfi/tooleval",
+   "cov": "partial",
+   "pushed": "2026-03-27T02:24:00Z",
+   "archived": false,
+   "stars": 0,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The surrounding table is explicitly a benchmark statistics table for ToolSandbox, and the row 'ToolEval & 7.53 & 1.46 & 1625 & 3917' matches the claimed method and metric 'Avg Turns'.",
+   "bq": "\\bfseries ToolEval     & 7.53         & 1.46         & 1625          & 3917 \\\\",
+   "sq": "\\bfseries ToolEval     & 7.53         & 1.46         & 1625          & 3917 \\\\",
+   "ev": [],
+   "paper": "ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LL",
+   "arxiv": "2408.04682",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Statistics between ToolSandbox and other tool-use benchmarks.",
+    "row_group": null,
+    "row_label": "series ToolEval",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "series ToolEval"
+     },
+     {
+      "index": 1,
+      "group": "series Avg Turns",
+      "header": "series Avg Turns",
+      "direction": null,
+      "value": "7.53"
+     },
+     {
+      "index": 2,
+      "group": "series Avg Tool calls",
+      "header": "series Avg Tool calls",
+      "direction": null,
+      "value": "1.46"
+     },
+     {
+      "index": 3,
+      "group": "series Test cases",
+      "header": "series Test cases",
+      "direction": null,
+      "value": "1625"
+     },
+     {
+      "index": 4,
+      "group": "series Tools",
+      "header": "series Tools",
+      "direction": null,
+      "value": "3917"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-08",
+   "release": null,
+   "maker": null,
+   "pk": "2408.04682",
+   "sysk": "tooleval"
+  },
+  {
+   "m": "API-Bank",
+   "s": "3.88",
+   "n": 3.88,
+   "sd": "3.88",
+   "conv": false,
+   "mk": "average turns",
+   "mkname": "average turns",
+   "metric": "Avg Turns",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Avg Turns' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "AlibabaResearch/DAMO-ConvAI",
+   "cov": "partial",
+   "pushed": "2026-06-10T11:18:20Z",
+   "archived": false,
+   "stars": 1568,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The excerpt is a benchmark statistics table for ToolSandbox. The row API-Bank with values 3.88, 2.04, 261, 73 matches the claimed method and metric Avg Turns exactly.",
+   "bq": "\\bfseries API-Bank     & 3.88         & 2.04         & 261           & 73 \\\\",
+   "sq": "\\bfseries API-Bank     & 3.88         & 2.04         & 261           & 73 \\\\",
+   "ev": [],
+   "paper": "ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LL",
+   "arxiv": "2408.04682",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Statistics between ToolSandbox and other tool-use benchmarks.",
+    "row_group": null,
+    "row_label": "series API-Bank",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "series API-Bank"
+     },
+     {
+      "index": 1,
+      "group": "series Avg Turns",
+      "header": "series Avg Turns",
+      "direction": null,
+      "value": "3.88"
+     },
+     {
+      "index": 2,
+      "group": "series Avg Tool calls",
+      "header": "series Avg Tool calls",
+      "direction": null,
+      "value": "2.04"
+     },
+     {
+      "index": 3,
+      "group": "series Test cases",
+      "header": "series Test cases",
+      "direction": null,
+      "value": "261"
+     },
+     {
+      "index": 4,
+      "group": "series Tools",
+      "header": "series Tools",
+      "direction": null,
+      "value": "73"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-08",
+   "release": null,
+   "maker": null,
+   "pk": "2408.04682",
+   "sysk": "apibank"
+  },
+  {
+   "m": "ToolTalk",
+   "s": "7.42",
+   "n": 7.42,
+   "sd": "7.42",
+   "conv": false,
+   "mk": "average turns",
+   "mkname": "average turns",
+   "metric": "Avg Turns",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Avg Turns' names an error, a cost or a distance, and those are read the other way",
+   "review": {
+    "problem": "score is not a performance number; method is another benchmark",
+    "why": "Confirmed in 2408.04682.txt lines 958-975: the table header is `& Avg Turns & Avg Tool calls & Test cases & Tools`, caption 'Statistics between \\toolsandbox and other tool-use benchmarks', and the row is `\\bfseries ToolTalk & 7.42 & 3.68 & 78 & 28`. ToolTalk is a competing benchmark listed alongside BFCL, ToolEval, API-Bank and tau-bench; 7.42 is its average dialog-turn count, not a performance score on ToolSandbox.",
+    "correct_value": "none -- 7.42 is ToolTalk's average turn count in a dataset-statistics table",
+    "was_score": "7.42",
+    "was_method": "ToolTalk",
+    "version": "cmprev1"
+   },
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "score quote did not check out",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) microsoft/ToolTalk",
+   "url": "microsoft/ToolTalk",
+   "cov": "full",
+   "pushed": "2024-05-31T20:49:50Z",
+   "archived": false,
+   "stars": 89,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the benchmark statistics table for ToolSandbox. The row for ToolTalk lists Avg Turns = 7.42, so the claimed method, benchmark, and metric all align.",
+   "bq": "\\bfseries ToolTalk     & 7.42         & 3.68         & 78            & 28 \\\\",
+   "sq": "\\bfseries ToolTalk     & 7.42         & 3.68         & 78            & 28 \\\\",
+   "ev": [],
+   "paper": "ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LL",
+   "arxiv": "2408.04682",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Statistics between ToolSandbox and other tool-use benchmarks.",
+    "row_group": null,
+    "row_label": "series ToolTalk",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "series ToolTalk"
+     },
+     {
+      "index": 1,
+      "group": "series Avg Turns",
+      "header": "series Avg Turns",
+      "direction": null,
+      "value": "7.42"
+     },
+     {
+      "index": 2,
+      "group": "series Avg Tool calls",
+      "header": "series Avg Tool calls",
+      "direction": null,
+      "value": "3.68"
+     },
+     {
+      "index": 3,
+      "group": "series Test cases",
+      "header": "series Test cases",
+      "direction": null,
+      "value": "78"
+     },
+     {
+      "index": 4,
+      "group": "series Tools",
+      "header": "series Tools",
+      "direction": null,
+      "value": "28"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "series Avg Turns",
+     "score": "7.42"
+    },
+    {
+     "metric": "series Avg Tool calls",
+     "score": "3.68"
+    },
+    {
+     "metric": "series Test cases",
+     "score": "78"
+    },
+    {
+     "metric": "series Tools",
+     "score": "28"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-08",
+   "release": null,
+   "maker": null,
+   "pk": "2408.04682",
+   "sysk": "tooltalk"
+  },
+  {
+   "m": "$\\tau$-bench",
+   "s": "29.33",
+   "n": 29.33,
+   "sd": "29.33",
+   "conv": false,
+   "mk": "average turns",
+   "mkname": "average turns",
+   "metric": "Avg Turns",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Avg Turns' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — unresolved macro in the name",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt is a benchmark statistics table for ToolSandbox, and the row for \\tau-bench reports Avg Turns = 29.33. This matches the claimed method and metric.",
+   "bq": "\\bfseries $\\tau$-bench  & 29.33        & 4.48         & 165           & 24 \\\\",
+   "sq": "\\bfseries $\\tau$-bench  & 29.33        & 4.48         & 165           & 24 \\\\",
+   "ev": [],
+   "paper": "ToolSandbox: A Stateful, Conversational, Interactive Evaluation Benchmark for LL",
+   "arxiv": "2408.04682",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Statistics between ToolSandbox and other tool-use benchmarks.",
+    "row_group": null,
+    "row_label": "series -bench",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "series -bench"
+     },
+     {
+      "index": 1,
+      "group": "series Avg Turns",
+      "header": "series Avg Turns",
+      "direction": null,
+      "value": "29.33"
+     },
+     {
+      "index": 2,
+      "group": "series Avg Tool calls",
+      "header": "series Avg Tool calls",
+      "direction": null,
+      "value": "4.48"
+     },
+     {
+      "index": 3,
+      "group": "series Test cases",
+      "header": "series Test cases",
+      "direction": null,
+      "value": "165"
+     },
+     {
+      "index": 4,
+      "group": "series Tools",
+      "header": "series Tools",
+      "direction": null,
+      "value": "24"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-08",
+   "release": null,
+   "maker": null,
+   "pk": "2408.04682",
+   "sysk": "taubench"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "ok",
+ "independent_adopters": 7,
+ "official": false,
+ "board_failed": null
+}

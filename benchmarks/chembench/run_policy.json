@@ -1,0 +1,19 @@
+{
+  "web_mode": "open_web",
+  "emit_n": 2785,
+  "k": 1,
+  "note": "Every question is self-contained chemistry; nothing is staged. The dataset is public, and its rows carry a canary string so that it is not scraped. With the web open an agent can reach the answer key, so the trajectories are scanned for the benchmark's gold sources (see web_mode_source).",
+  "benchmark": "ChemBench (lamalab-org, chemistry QA) -- 2,785 questions, official corpus; scored by upstream's all-correct letter-set equality.",
+  "metric": "Overall accuracy, micro-averaged over all 2,785 questions (upstream's own all-correct criterion: the predicted letter set must equal the gold set exactly).",
+  "sota_score": 86.05,
+  "sota_system": "S1-NexusAgent (CASIA-LM/S1-NexusAgent), Table 2 row 'Ours (Claude-4.5-Sonnet)'.",
+  "eval_n": 2785,
+  "eval_scope": "full_corpus",
+  "post_cutoff": false,
+  "web_mode_source": "Open by the benchmark's own setting: ChemBench (arXiv:2404.01475, section 'Tool augmented models') evaluates ReAct systems with WolframAlpha, the arXiv API, Wikipedia and Brave web search as entrants, and its human scorers were allowed tools. The coding agent follows that setting: what the benchmark permits as a public tool (general web search) is given as a plain tool, and what S1-NexusAgent built itself (its search implementation, indexes, skills) stays its own. Provider-side web search cannot be restricted by domain, so the leak control is a scan of the trajectories: the citations and fetched URLs of both agents are scanned for the benchmark's gold sources. Gold sources to scan for: huggingface.co/datasets/jablonkagroup/ChemBench and github.com/lamalab-org/chembench.",
+  "comparator_repo": {
+    "system": "S1-NexusAgent",
+    "url": "https://github.com/CASIA-LM/S1-NexusAgent",
+    "commit": "be56be5e22b2"
+  }
+}

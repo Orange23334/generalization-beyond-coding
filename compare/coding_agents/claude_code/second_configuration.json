@@ -1,0 +1,124 @@
+{
+ "about": "The paper's second configuration (appendix, 'A second coding agent and backbone'): Claude Code on Claude Opus 5.5 in place of Codex on gpt-5.6-sol. Only the agent and the model differ from the Codex runs; tasks, prompts, images, network rules, time limits (task.toml), scorers and leak checks are the same. Read by check_trials.py and infra.py.",
+ "agent": "claude-code",
+ "model": "anthropic/claude-opus-5-5",
+ "main_model_id": "claude-opus-5-5",
+ "small_model": "claude-haiku-5-5",
+ "small_model_note": "Claude Code's own small-model steps (WebFetch page processing, Explore subagents) through ANTHROPIC_DEFAULT_HAIKU_MODEL; the opus and sonnet aliases point at the main model.",
+ "reasoning_effort": "medium",
+ "claude_code_version": "2.1.319",
+ "claude_code_checksums_sha256": {
+  "darwin-arm64": "1f53587e92dee8e089fa349188a4cda64fa34ace6e7b0ca2ee278ddaa3cc2ebd",
+  "linux-arm64": "a7e687fd1cb054d651c7588223de3786c99d4c682365e3c3ae1e59ce7f3a591f",
+  "linux-x64": "dabafec82ca1319fa43d8be36a10fc61b1d11821cb98ad5df04ad95e199b8eed"
+ },
+ "harbor": {
+  "version": "0.20.0 at commit 66af050 with the patches of compare/third_party/harbor (also applies to the 0.21.0 wheel)",
+  "prompt_patch_marker": "/tmp/claude_prompt.txt"
+ },
+ "allowed_host": "api.anthropic.com",
+ "api_key_env": "ANTHROPIC_API_KEY",
+ "agent_env": {
+  "CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK": "1"
+ },
+ "attempts": 1,
+ "concurrent": 3,
+ "lost_trial_rule": {
+  "lost_to_infrastructure": "a trial that the endpoint, the API or the sandbox ended before an answer was delivered: its attempt never happened, and it is run again on the same id (infra.py)",
+  "refusal": "the agent's attempt: it counts and is not run again",
+  "fallback_model": "never"
+ },
+ "benchmarks": {
+  "sstqa_zh": {
+   "web": "disabled",
+   "n": 191,
+   "ids": "ids/sstqa_zh.txt",
+   "in_second_configuration_table": true
+  },
+  "test_of_time": {
+   "web": "disabled",
+   "n": 280,
+   "ids": "ids/test_of_time.txt",
+   "in_second_configuration_table": true
+  },
+  "elaipbench": {
+   "web": "disabled",
+   "n": 403,
+   "ids": "ids/elaipbench.txt",
+   "in_second_configuration_table": true,
+   "note": "Four prompts (133-157 KB) are over Linux's 131,072-byte limit for one argument string; they need the claude-code prompt patch (compare/third_party/harbor)."
+  },
+  "medagentsbench": {
+   "web": "disabled",
+   "n": 432,
+   "ids": "ids/medagentsbench.txt",
+   "in_second_configuration_table": false
+  },
+  "oolong": {
+   "web": "disabled",
+   "n": 79,
+   "ids": "ids/oolong.txt",
+   "in_second_configuration_table": true,
+   "note": "The largest prompt is 950,865 bytes (about 240k tokens)."
+  },
+  "earthbench": {
+   "web": "disabled",
+   "n": 54,
+   "ids": "ids/earthbench.txt",
+   "in_second_configuration_table": true
+  },
+  "stark": {
+   "web": "disabled",
+   "n": 700,
+   "ids": "ids/stark.txt",
+   "in_second_configuration_table": false,
+   "note": "Closed: every task stages the 129,375-node knowledge base; no network."
+  },
+  "bright": {
+   "web": "disabled",
+   "n": 106,
+   "ids": "ids/bright.txt",
+   "in_second_configuration_table": true,
+   "note": "Closed: each task carries its domain's corpus. Score: nDCG@10 of the answer file, else of the ids named in the final message."
+  },
+  "financemath": {
+   "web": "disabled",
+   "n": 200,
+   "ids": "ids/financemath.txt",
+   "in_second_configuration_table": true
+  },
+  "multihiertt": {
+   "web": "disabled",
+   "n": 261,
+   "ids": "ids/multihiertt.txt",
+   "in_second_configuration_table": true,
+   "note": "Scored with the sign convention of the paper's main table."
+  },
+  "gisa": {
+   "web": "live",
+   "n": 50,
+   "ids": "ids/gisa.txt",
+   "in_second_configuration_table": true,
+   "smoke_requires_search": true
+  },
+  "matscibench": {
+   "web": "live",
+   "n": 244,
+   "ids": "ids/matscibench.txt",
+   "in_second_configuration_table": false
+  },
+  "biomni_eval1": {
+   "web": "live",
+   "n": 203,
+   "ids": "ids/biomni_eval1.txt",
+   "in_second_configuration_table": false,
+   "mount": {
+    "target": "/data/biomni_data/data_lake",
+    "host_dir_env": "BIOMNI_LAKE_DIR",
+    "read_only": true
+   },
+   "note": "The benchmark's official setting: data lake mounted read-only, public network, web tools on; no tool-host allowlist (the top level of the run policy)."
+  }
+ },
+ "not_in_table_reason": "The paper reports no comparison in this configuration for stark, biomni_eval1, matscibench and medagentsbench: Claude Opus 5.5 refused some of the requests of their purpose-built agents."
+}

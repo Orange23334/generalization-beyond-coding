@@ -1,0 +1,2056 @@
+{
+ "name": "WebDevJudge",
+ "short": "WebDevJudge",
+ "tier": "X",
+ "tier_reason": "a coding benchmark, out of scope for a generalisation claim",
+ "run_value": {
+  "tier": "X",
+  "reason": "a coding benchmark, out of scope for a generalisation claim",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": 654,
+  "needs_env": [
+   "a simulator",
+   "a live web environment"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "web_gui",
+ "year": null,
+ "sota_claim": null,
+ "openness": null,
+ "primary_metric": "pass",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "score": {
+   "names": [
+    "Likert scale final score",
+    "score difference",
+    "final score",
+    "multidimensional VLM judge score"
+   ],
+   "quote": "For single-implementation evaluation, the model assigns a score from 1 (lowest) to 5 (highest) to each sub-dimension. The final score is the sum of all sub-dimension scores.",
+   "hib": true,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "pass": {
+   "names": [
+    "pass rate",
+    "weighted sum of these pass rates",
+    "pass rate for each dimension based on the agent's findings"
+   ],
+   "quote": "We then compute a pass rate of the leaf node for each of the three primary dimensions: intention, static, and dynamic.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "win rate": {
+   "names": [
+    "win rate"
+   ],
+   "quote": "This yields a win rate for each implementation of the leaf nodes across the three dimensions.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "weighted sum of these ": {
+   "names": [
+    "weighted sum of these win rates"
+   ],
+   "quote": "A final score for each is calculated as a weighted sum of these win rates.",
+   "hib": true,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "direct preference": {
+   "names": [
+    "direct preference"
+   ],
+   "quote": "For direct evaluation, instead of providing any criteria, we instruct the model to directly output its preference (i.e., W$_a$, W$_b$, or tie).",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "elo rating": {
+   "names": [
+    "Elo rating"
+   ],
+   "quote": "An Elo-based rating score that compares models by pairwise outcomes; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "kendall tau": {
+   "names": [
+    "Kendall $\\tau$"
+   ],
+   "quote": "A rank-correlation statistic measuring agreement between two orderings; higher absolute agreement is better, with larger positive values meaning closer ranking agreement.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 11,
+ "papers": 9,
+ "rowcount": 12,
+ "when": "2025-10",
+ "ver": "e12",
+ "arxiv": "2510.18560",
+ "rows": [
+  {
+   "m": "WebDevJudge",
+   "s": "75.1",
+   "n": 75.1,
+   "sd": "75.1",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Acc",
+    "why": "this row reports Acc; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": {
+    "problem": "score is from an auxiliary dataset with a different task/metric, and the method label is the benchmark name",
+    "why": "arXiv 2510.18560 line 385: caption 'Performance on the WebDevJudge-Unit for feasibility verification. We report precision (P), recall (R), F1-score, and accuracy (Acc).' Line 403 states WebDevJudge-Unit is a separately constructed dataset of 502 feasibility-classification test cases (built by prompting gemini-2.5-pro on 105 sampled queries), a different task from the main benchmark, whose metric is judge-human agreement rate (top result 70.34% for GPT-4.1 pairwise, line 288). 75.1 is the Acc of GPT-4.1 (Code) — and identically of UI-TARS-1.5 (Traj.) — on that auxiliary set. The label 'WebDevJu",
+    "correct_value": "70.34 (GPT-4.1, pairwise, agreement rate on WebDevJudge itself)",
+    "was_score": "75.1",
+    "was_method": "WebDevJudge",
+    "version": "cmprev1"
+   },
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "score quote did not check out",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) lcy2723/WebDevJudge",
+   "url": "lcy2723/WebDevJudge",
+   "cov": "full",
+   "pushed": "2026-03-04T06:43:17Z",
+   "archived": false,
+   "stars": 12,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the table row for WebDevJudge-Unit feasibility verification: GPT-4.1 under Observe=Code has Acc 75.1 (with P 72.1, R 90.0, F1 80.1). The claimed method is a real benchmark/system name, not a fragment.",
+   "bq": "Performance on the \\textit{WebDevJudge-Unit} for feasibility verification.",
+   "sq": "GPT-4.1 & \\texttt{Code} & 72.1 & 90.0 & 80.1 & 75.1 \\\\",
+   "ev": [],
+   "paper": "WebDevJudge: Evaluating (M)LLMs as Critiques for Web Development Quality",
+   "arxiv": "2510.18560",
+   "raw": "WebDevJudge-Unit feasibility verification",
+   "renamed": "title",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overview of the filtering pipeline, including the number of instances before and after filtering, and the purpose of each filtering stage. tabularp0.3|p0.1|p0.1|p0.3 Sta",
+    "row_group": null,
+    "row_label": "GPT-4.1",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "GPT-4.1"
+     },
+     {
+      "index": 1,
+      "group": "Observe",
+      "header": "Observe",
+      "direction": null,
+      "value": "Code"
+     },
+     {
+      "index": 2,
+      "group": "P",
+      "header": "P",
+      "direction": null,
+      "value": "72.1"
+     },
+     {
+      "index": 3,
+      "group": "R",
+      "header": "R",
+      "direction": null,
+      "value": "90.0"
+     },
+     {
+      "index": 4,
+      "group": "F1",
+      "header": "F1",
+      "direction": null,
+      "value": "80.1"
+     },
+     {
+      "index": 5,
+      "group": "Acc",
+      "header": "Acc",
+      "direction": null,
+      "value": "75.1"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "P",
+     "score": "72.1"
+    },
+    {
+     "metric": "R",
+     "score": "90.0"
+    },
+    {
+     "metric": "F1",
+     "score": "80.1"
+    },
+    {
+     "metric": "Acc",
+     "score": "75.1"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4.1",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.18560",
+   "sysk": "webdevjudge"
+  },
+  {
+   "m": null,
+   "s": "25% increase in accuracy",
+   "n": 25.0,
+   "sd": "25.0",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The quoted text is a prose claim about uxCUA achieving a 25% increase ",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "not_a_score",
+   "anote": "The quoted text is a prose claim about uxCUA achieving a 25% increase in accuracy; it is not a table row tied to a specific benchmark row. The claimed method/backbone fields are missing, and the benchmark name WebDevJudge is not evidenced in the excerpt. The method name uxCUA is a real system.",
+   "bq": null,
+   "sq": "uxCUA demonstrates a 25\\% increase in accuracy for generating usability scores over other baselines w",
+   "ev": [],
+   "paper": "Training Computer Use Agents to Assess the Usability of Graphical User Interface",
+   "arxiv": "2604.26020",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "uxCUA",
+     "method_type": "single_agent",
+     "method_type_reason": "The named thing is a SOLVER: uxCUA is the paper's trained computer use agent that attempts usability assessment on the benchmark, not an environment or benchmark harness. It is a single agent model with no evidence of inter-agent communication.",
+     "benchmark_binding_quote": "We train a computer use agent, uxCUA, with our algorithm on a large-scale dataset of fully interactive user interfaces (UIs) paired with usability labels and human preferences.",
+     "metric_quote": "uxCUA demonstrates a 25\\% increase in accuracy for generating usability scores over other baselines w",
+     "evaluated_full_set": true,
+     "full_set_quote": "We train a computer use agent, uxCUA, with our algorithm on a large-scale dataset of fully interactive user interfaces (UIs) paired with usability labels and human preferences.",
+     "changed_protocol": false,
+     "trained_on_benchmark": true,
+     "trained_on_benchmark_quote": "We train a computer use agent, uxCUA, with our algorithm on a large-scale dataset of fully interactive user interfaces (UIs) paired with usability labels and human preferences.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt describes the dataset, training objective, and claims results, but does not provide enough implementation detail to count as fully runnable public code+detail; it is more than claims only because the method and evaluation are described in the paper text.",
+     "confidence": 0.81
+    },
+    "n_changed": 14
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.26020",
+   "sysk": ""
+  },
+  {
+   "m": "CriterAlign",
+   "s": "66.3%",
+   "n": 66.3,
+   "sd": "66.3",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": "frontier",
+   "sub_why": "Qwen2.5-VL-32B is a plain named model, not built here",
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) zhyever/CriterAlign",
+   "url": "zhyever/CriterAlign",
+   "cov": "full",
+   "pushed": "2026-05-19T07:28:47Z",
+   "archived": false,
+   "stars": 1,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote explicitly says that on BigCodeReward, CriterAlign improves a Qwen2.5-VL-32B monolithic judge from 60.4% to 66.3% accuracy. This matches the claimed method, backbone, metric, and score.",
+   "bq": "We additionally evaluate whether HPAG synthesized from BigCodeReward can be transferred to WebDevJudge~\\cite{webdevjudge2025} without WebDevJudge-specific guidance synthesis.",
+   "sq": "On BigCodeReward, \\textsc{CriterAlign} improves a Qwen2.5-VL-32B monolithic judge from $60.4\\%$ to $66.3\\%$ accuracy, with ablations confirming the contributions of pairwise criterion design and HPAG.",
+   "ev": [],
+   "paper": "CriterAlign: Criterion-Centric Rationale Alignment for Code Preference Judging",
+   "arxiv": "2605.19665",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "method_type": "model",
+     "method_type_reason": "The named thing is a SOLVER: an LLM judge/prompting pipeline that attempts the benchmark’s pairwise preference prediction task, not an environment or benchmark harness.",
+     "score_settings": [
+      {
+       "setting": "WebDevJudge transfer (HPAG synthesized from BigCodeReward, without WebDevJudge-specific guidance synthesis)",
+       "score": "66.3%",
+       "quote": "Table~\\ref{tab:webdev-transfer} reports the results.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We additionally evaluate whether HPAG synthesized from BigCodeReward can be transferred to WebDevJudge~\\cite{webdevjudge2025} without WebDevJudge-specific guidance synthesis.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "Table~\\ref{tab:webdev-transfer} reports the results.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "changed_protocol": true,
+     "changed_protocol_quote": "HPAG is synthesized from BigCodeReward and applied without WebDevJudge-specific guidance synthesis.",
+     "trained_on_benchmark_quote": null,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt describes the evaluation setup, model backbone, and transfer condition clearly, but does not provide public runnable code or full implementation details for reproducing the benchmark run end-to-end.",
+     "confidence": 0.92
+    },
+    "n_changed": 10
+   },
+   "backbone": "Qwen2.5-VL-32B",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.19665",
+   "sysk": "criteralign"
+  },
+  {
+   "m": "WebDevJudge",
+   "s": "1314 (1)",
+   "n": 1314.0,
+   "sd": "1314 (1)",
+   "conv": false,
+   "mk": "elo ratings",
+   "mkname": "Elo ratings",
+   "metric": "Elo ratings",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Elo ratings",
+    "why": "this row reports Elo ratings; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2026-03-04T06:43:17Z",
+   "archived": false,
+   "stars": 12,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The table is for WebDevJudge’s evaluation on this benchmark, and 1314 (1) is the MLLM column score for Claude Sonnet 4.5 in that table. The cited row matches the surrounding table exactly.",
+   "bq": null,
+   "sq": "Claude Sonnet 4.5 & 1342 (1) & 1210 (1) & 1098 (1) & 1146 (1) & 1314 (1) \\\\",
+   "ev": [],
+   "paper": "FlowEval: Reference-based Evaluation of Generated User Interfaces",
+   "arxiv": "2605.04165",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Models Elo score (and rank) on the 429 unique pairs rated by human experts. WMD achieves the best Spearman correlation to human rankings.",
+    "row_group": null,
+    "row_label": "Claude Sonnet 4.5",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "Claude Sonnet 4.5"
+     },
+     {
+      "index": 1,
+      "group": "Human",
+      "header": "Human",
+      "direction": null,
+      "value": "1342 (1)"
+     },
+     {
+      "index": 2,
+      "group": "DTW",
+      "header": "DTW",
+      "direction": null,
+      "value": "1210 (1)"
+     },
+     {
+      "index": 3,
+      "group": "eBLEU",
+      "header": "eBLEU",
+      "direction": null,
+      "value": "1098 (1)"
+     },
+     {
+      "index": 4,
+      "group": "WMD",
+      "header": "WMD",
+      "direction": null,
+      "value": "1146 (1)"
+     },
+     {
+      "index": 5,
+      "group": "MLLM",
+      "header": "MLLM",
+      "direction": null,
+      "value": "1314 (1)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "Claude Opus 4.5 automated judge",
+     "backbone": "Claude Opus 4.5",
+     "backbone_quote": "To run this judge, we used Claude Opus 4.5, the strongest available model for design tasks at the time of this experiment~\\cite{designarena2025}.",
+     "method_type_reason": "This is a solver/evaluator method, not the benchmark environment. The paper runs an MLLM judge in pair mode to choose between candidates; it is a plain model-based judging setup rather than a multi-agent system.",
+     "benchmark_binding_quote": "Following previous work~\\cite{li2025webdevjudge}, we employed an MLLM judge in pair mode.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Several such approaches have been specifically developed for assessing the quality of generated UI output~\\cite{zhang2025artifactsbench,lin2025computeruse,li2025webdevjudge}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "To run this judge, we used Claude Opus 4.5, the strongest available model for design tasks at the time of this experiment~\\cite{designarena2025}.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "Following previous work~\\cite{li2025webdevjudge}, we employed an MLLM judge in pair mode.",
+       "roles": [
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "We computed Elo ratings for each code generator model following existing approaches~\\cite{pmlr-v235-chiang24b}.",
+     "evaluated_full_set": true,
+     "full_set_quote": "We ran this judge on all human-rated pairs and computed Elo scores.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We then converted scores to a pairwise decision by summing criterion scores and choosing the model with the higher score.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "We ran this judge on all human-rated pairs and computed Elo scores.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper describes the judge prompt, the inputs (query, code, screenshots), and the conversion to pairwise decisions, but only as an experimental setup using a proprietary model; it does not provide runnable code for the judge itself.",
+     "evaluated_target": "neither",
+     "confidence": 0.82
+    },
+    "n_changed": 19
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.04165",
+   "sysk": "webdevjudge"
+  },
+  {
+   "m": "critic-in-the-loop (CITL)",
+   "s": "6.165",
+   "n": 6.165,
+   "sd": "6.165",
+   "conv": false,
+   "mk": "multidimensional vlm j",
+   "mkname": "multidimensional VLM judge score",
+   "metric": "multidimensional VLM judge score (mean over four 1-10 dimensions)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "multidimensional VLM j",
+    "why": "this row reports multidimensional VLM judge score (mean over four 1-10 dimensions); this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 4,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for CITL under the Distill-Qwen-14B generator on WebDevJudge, with score 6.165 ± 0.043. The surrounding context explicitly says this is the multidimensional VLM judge score and marks it as CITL: Best.",
+   "bq": null,
+   "sq": "& CITL: Best & \\underline{$6.165$} ${\\scriptstyle \\pm 0.043}$ & \\textcolor{green!50!black}{+17.8} & 23,662 \\\\",
+   "ev": [],
+   "paper": "Vision-Guided Iterative Refinement for Frontend Code Generation",
+   "arxiv": "2604.05839",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison across different generator models and critic-in-the-loop cycles, as measured by the multidimensional VLM judge. Also shown is the performance of refinement without a critic and the performance of the Distill-Qwen-14B model after LoRA fine-tuning. The best solution obtained dur",
+    "row_group": "Distill-Qwen-14B",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Generator",
+      "header": "Generator",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "CITL: Best"
+     },
+     {
+      "index": 2,
+      "group": "Score",
+      "header": "Score",
+      "direction": null,
+      "value": "6.165 0.043"
+     },
+     {
+      "index": 3,
+      "group": "Gain (\\%)",
+      "header": "Gain (\\%)",
+      "direction": null,
+      "value": "+17.8"
+     },
+     {
+      "index": 4,
+      "group": "Tokens",
+      "header": "Tokens",
+      "direction": null,
+      "value": "23,662"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Distill-Qwen-14B",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "CITL (critic-in-the-loop) with Distill-Qwen-14B / Claude 4.5 Haiku / Claude 4.5 Sonnet",
+     "backbone_quote": "we evaluate DeepSeek-R1-Distill-Qwen-14B \\citep[``Distill-Qwen-14B'';][]{guo2025deepseekr1}, Claude 4.5 Haiku, and Claude 4.5 Sonnet. The latter allows us to measure the self-improvement capability of  our system, as in that setting Claude 4.5 Sonnet is the code generator, code critic, and visual critic.",
+     "method_type": "single_agent",
+     "method_type_reason": "This is a SOLVER pipeline for web frontend generation that iteratively refines one model’s output using critic feedback; it is not the benchmark environment or reference implementation, and it does not describe multiple agents collaborating as separate autonomous actors.",
+     "score_settings": [
+      {
+       "setting": "Distill-Qwen-14B, CITL: Best",
+       "score": "6.165 ± 0.043",
+       "quote": "& CITL: Best & \\underline{$6.165$} ${\\scriptstyle \\pm 0.043}$ & \\textcolor{green!50!black}{+17.8} & 23,662 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Haiku 4.5, CITL: Best",
+       "score": "8.160 ± 0.030",
+       "quote": "& CITL: Best & \\underline{$8.160$} ${\\scriptstyle \\pm 0.030}$ & \\textcolor{green!50!black}{+9.8} & 65,005 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Sonnet 4.5, CITL: Best",
+       "score": "8.402 ± 0.025",
+       "quote": "& CITL: Best & \\underline{$8.402$} ${\\scriptstyle \\pm 0.025}$ & \\textcolor{green!50!black}{+10.8} & 73,215 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We leverage the WebDev Arena dataset \\citep{vichare2025webdev} as a source of real-world user queries for frontend code and human preference votes.",
+     "metric_quote": "Scores are reported as the mean over all examples in a given cycle.",
+     "evaluated_full_set": false,
+     "full_set_quote": "From the remaining 4.4k queries we uniformly sample 2000 that we subsequently split into 1200 training tasks (for LoRA fine-tuning), 200 validation tasks, and 600 test tasks.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "In line with our CITL pipeline design where visual and code critiques are separated, we implement a VLM-as-a-Judge (VLMaaJ) that scores both modalities individually.",
+     "trained_on_benchmark": true,
+     "trained_on_benchmark_quote": "Training uses the highest-scoring CITL outputs on the training dataset as targets, and leverages early stopping on the validation loss.",
+     "sampling": "mean_of_k",
+     "sampling_quote": "Scores are reported as the mean over all examples in a given cycle.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper provides substantial implementation detail (dataset filtering/splitting, model choices, LoRA hyperparameters, judge prompts, and Ray-based execution), but the excerpt does not provide a complete runnable code release for the benchmarked system.",
+     "evaluated_target": "variant",
+     "parent_score": "5.236",
+     "confidence": 0.91
+    },
+    "n_changed": 21
+   },
+   "backbone": "DeepSeek-R1-Distill-Qwen-14B; Claude 4.5 Haiku; Claude 4.5 Sonnet",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.05839",
+   "sysk": "criticintheloopcitl"
+  },
+  {
+   "m": "WebDevJudge",
+   "s": "Per-scenario-type rankings (page-existence / parent--child / tab-navigation) align with the global ranking at Kendall $\\tau \\geq 0.867$.",
+   "n": 0.867,
+   "sd": "Per-scenario-type rankings (page-existence / parent--child / tab-navigation) align with the global ranking at Kendall $\\tau \\geq 0.867$.",
+   "conv": false,
+   "mk": "kendall tau",
+   "mkname": "Kendall tau",
+   "metric": "Kendall $\\tau$",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Kendall $\\tau$",
+    "why": "this row reports Kendall $\\tau$; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2026-03-04T06:43:17Z",
+   "archived": false,
+   "stars": 12,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote explicitly states that per-scenario-type rankings (page-existence / parent--child / tab-navigation) align with the global ranking at Kendall τ ≥ 0.867, and the surrounding context places this in the WebDevJudge benchmark/analysis section for the judge-method study. The method name is a benchmark/system name, not a fragment.",
+   "bq": "\"WebDevJudge}: Evaluating {(M)LLMs} as Critiques for Web Development Quality",
+   "sq": "Per-scenario-type rankings (page-existence / parent--child / tab-navigation) align with the global ranking at Kendall $\\tau \\geq 0.867$.",
+   "ev": [],
+   "paper": "Looks Right, Works Right: A Project-Level Benchmark for Multi-Screen Mobile App ",
+   "arxiv": "2607.28645",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We render the built project in a headless Playwright browser ($375{\\times}812$ viewport, simulating an iPhone~X) and execute the $701$ test specifications.",
+   "fsq_bad": null,
+   "cpq": "We propose \\textbf{state-isolated navigation testing}: each test case begins from a \\emph{fixed source-page route} provided to the Playwright driver before the action is executed, rather than from a chained sequence starting at the home screen.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "Gemini 2.5 Pro",
+     "backbone_quote": "List-wise with $k$-shuffle$=3$ and a reference anchor was run across all $29$ apps $\\times$ $701$ scenarios with Gemini~2.5 Pro as judge.",
+     "method_type_reason": "This is the benchmark's own evaluation harness/reference implementation: a single VLM judge ranks candidate outputs with an anchor check. It is not a solver attempting the web-dev tasks, and it does not involve multiple communicating agents.",
+     "score_settings": [
+      {
+       "setting": "full benchmark, list-wise judge",
+       "score": "Kendall $\\tau \\geq 0.867$",
+       "quote": "Per-scenario-type rankings (page-existence / parent--child / tab-navigation) align with the global ranking at Kendall $\\tau \\geq 0.867$.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "List-wise with $k$-shuffle$=3$ and a reference anchor was run across all $29$ apps $\\times$ $701$ scenarios with Gemini~2.5 Pro as judge.",
+     "metric_quote": "Per-scenario-type rankings (page-existence / parent--child / tab-navigation) align with the global ranking at Kendall $\\tau \\geq 0.867$.",
+     "full_set_quote": "List-wise with $k$-shuffle$=3$ and a reference anchor was run across all $29$ apps $\\times$ $701$ scenarios with Gemini~2.5 Pro as judge.",
+     "changed_protocol_quote": "We add a small but consequential modification: we mix the original design screenshot itself, anonymized, into the candidate set as a hidden anchor.",
+     "trained_on_benchmark": false,
+     "sampling": "best_of_k",
+     "sampling_quote": "List-wise with $k$-shuffle$=3$ and a reference anchor was run across all $29$ apps $\\times$ $701$ scenarios with Gemini~2.5 Pro as judge.",
+     "repro_evidence": "The excerpts specify the evaluation protocol, judge setup, anchor mechanism, and the full-scale run across all apps and scenarios, but do not provide public runnable code or a complete reproduction package.",
+     "evaluated_target": "neither",
+     "confidence": 0.78
+    },
+    "n_changed": 14
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.28645",
+   "sysk": "webdevjudge"
+  },
+  {
+   "m": "DiagEval",
+   "s": "76.1%",
+   "n": 76.1,
+   "sd": "76.1",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The quoted row is from a component ablation table for DiagEval on FN s",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) scutGit/DiagEval",
+   "url": "scutGit/DiagEval",
+   "cov": "full",
+   "pushed": "2026-05-19T03:21:34Z",
+   "archived": false,
+   "stars": 5,
+   "official": "yes",
+   "attr": "wrong_benchmark",
+   "anote": "The quoted row is from a component ablation table for DiagEval on FN subsets (RDB and WDJ-U), reporting recovery rate, cost, and entropy reduction, not accuracy on the WebDevJudge benchmark. The 76.1% value is a recovery-rate figure in this paper section, not a WebDevJudge accuracy score.",
+   "bq": "We evaluate on two open-source web-development benchmarks: RealDevBench (RDB)~\\citep{bian2025dontknowclickautomatedgui} with 429 annotated executable cases and WebDevJudge-Unit (WDJ-U)~\\citep{li2026webdevjudge} with 502 unit-level tasks with ground-truth pass/fail labels.",
+   "sq": "\\textsc{DiagEval} ($\\times 1$) & 76.1\\% & +6.2        &  62         & 166          & 0.122          \\\\",
+   "ev": [
+    {
+     "quote": "We evaluate on two open-source web-development benchmarks: RealDevBench (RDB)~\\citep{bian2025dontknowclickautomatedgui} with 429 annotated executable cases and WebDevJudge-Unit (WDJ-U)~\\citep{li2026webdevjudge} with 502 unit-level tasks with ground-truth pass/fail labels.",
+     "roles": [
+      "names_benchmark",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "With Gemini 3 Flash Preview as the GUI-execution backbone, \\textsc{DiagEval} ($\\times 1$) reaches 76.1\\% accuracy on WDJ-U and 78.6\\% on RDB, compared with 69.9\\% and 65.0\\% for AppEvalPilot.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "DiagEval: Trajectory-Conditioned Diagnosis for Reliable Software Evaluation with",
+   "arxiv": "2605.17439",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We evaluate on two open-source web-development benchmarks: RealDevBench (RDB)~\\citep{bian2025dontknowclickautomatedgui} with 429 annotated executable cases and WebDevJudge-Unit (WDJ-U)~\\citep{li2026webdevjudge} with 502 unit-level tasks with ground-truth pass/fail labels.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Main results on WDJ-U and RDB. Acc. is end-to-end accuracy, is the absolute change relative to AppEvalPilot, and FN/TN report false-negative and true-negative counts. Costs are reported in USD per case. * indicates that the AppEvalPilot-relative change is not compute",
+    "row_group": "Gemini 3 Flash Preview",
+    "row_label": "DiagEval ( 1)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "DiagEval ( 1)"
+     },
+     {
+      "index": 1,
+      "group": "Framework",
+      "header": "Framework",
+      "direction": null,
+      "value": "76.1\\%"
+     },
+     {
+      "index": 2,
+      "group": "Acc.~",
+      "header": "Acc.~",
+      "direction": "higher_is_better",
+      "value": "+6.2"
+     },
+     {
+      "index": 3,
+      "group": "~",
+      "header": "~",
+      "direction": "higher_is_better",
+      "value": "62"
+     },
+     {
+      "index": 4,
+      "group": "FN~",
+      "header": "FN~",
+      "direction": "lower_is_better",
+      "value": "166"
+     },
+     {
+      "index": 5,
+      "group": "TN~",
+      "header": "TN~",
+      "direction": "higher_is_better",
+      "value": "0.122"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Gemini 3 Flash Preview",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "DiagEval is a single solver/harness that evaluates one GUI agent with an online diagnosis procedure; it is not the benchmark environment and there is no evidence of inter-agent communication. The paper says it \"use[s] AppEvalPilot as the GUI-agent evaluation framework\" and then invokes DiagEval's diagnosis procedure, so this is a single-agent system built to attempt the tasks.",
+     "score_settings": [
+      {
+       "setting": "WDJ-U, DiagEval (×1)",
+       "score": "76.1%",
+       "quote": "\\textsc{DiagEval} ($\\times 1$) & 76.1\\% & +6.2        &  62         & 166          & 0.122          \\\\",
+       "verified": true
+      },
+      {
+       "setting": "WDJ-U, DiagEval (×2)",
+       "score": "78.3%",
+       "quote": "\\textsc{DiagEval} ($\\times 2$)                & \\textbf{78.3\\%}         & \\textbf{+8.4} & \\textbf{46} & 160          & 0.154          \\\\",
+       "verified": true
+      },
+      {
+       "setting": "RDB, DiagEval (×1)",
+       "score": "78.6%",
+       "quote": "With Gemini 3 Flash Preview as the GUI-execution backbone, \\textsc{DiagEval} ($\\times 1$) reaches 76.1\\% accuracy on WDJ-U and 78.6\\% on RDB, compared with 69.9\\% and 65.0\\% for AppEvalPilot.",
+       "verified": true
+      },
+      {
+       "setting": "RDB, DiagEval (×2)",
+       "score": "81.6%",
+       "quote": "A second diagnostic round raises the accuracy to 78.3\\% and 81.6\\%, respectively.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\multicolumn{6}{@{}l}{\\emph{WebDevJudge-Unit (WDJ-U)}}",
+       "roles": [
+        "locates_score",
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\\multicolumn{6}{@{}l}{\\emph{RealDevBench (RDB)}}",
+       "roles": [
+        "locates_score",
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "We evaluate on two open-source web-development benchmarks: RealDevBench (RDB)~\\citep{bian2025dontknowclickautomatedgui} with 429 annotated executable cases and WebDevJudge-Unit (WDJ-U)~\\citep{li2026webdevjudge} with 502 unit-level tasks with ground-truth pass/fail labels.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "changed_protocol": true,
+     "changed_protocol_quote": "We use AppEvalPilot as the GUI-agent evaluation framework, invoking \\textsc{DiagEval}'s online diagnosis procedure from Sec.~\\ref{sec:method} only when an initial \\textsc{Fail} verdict is returned.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "reproducible_harness": "R2",
+     "repro_evidence": "The paper specifies the evaluation setup, diagnostic budgets, candidate-pool size, ranking procedure, stopping rule, judge model, and cost accounting: \"We evaluate two diagnostic budgets: \\textsc{DiagEval}\\,($\\times 1$) runs one diagnosis round, and \\textsc{DiagEval}\\,($\\times 2$) adds a second round for cases that remain unresolved after the first. Each round $k$ instantiates a candidate pool $\\mathcal{P}_k$ of $N=5$ branches and executes the top $K=3$ under EIG ranking; diagnosis starts from a neutral prior $p^{(0)}=0.5$ and terminates upon \\texttt{verified\\_success} or once $p^{(k,j)}\\geq\\tau_{\\mathrm{env}}=0.7$.\"",
+     "parent_score": "69.9%",
+     "confidence": 0.91
+    },
+    "n_changed": 11
+   },
+   "backbone": "Gemini 3 Flash Preview",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.17439",
+   "sysk": "diageval"
+  },
+  {
+   "m": null,
+   "s": "9.38",
+   "n": 9.38,
+   "sd": "9.38",
+   "conv": false,
+   "mk": "total",
+   "mkname": "Total",
+   "metric": "Total",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Total",
+    "why": "this row reports Total; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for Qwen3-8B (SFT) in the WebDevJudge benchmark table. The claimed metric is Total, and the score 9.38 appears in that row under Total.",
+   "bq": null,
+   "sq": "Qwen3-8B (SFT)        & 9.38  & 0.48 & 0.02 & 2.80 & 0.64 & 1.18 & 1.47 & 1.76 & 1.03 \\\\",
+   "ev": [],
+   "paper": "Data-Centric Benchmarking of Exploit Generation in LLMs: Understanding the Impac",
+   "arxiv": "2606.15123",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Full-criteria comparison on RCE vulnerabilities at input level 5. We report o3 as the strongest reference, the best-performing model from each model family, and the effect of supervised fine-tuning (SFT) on Qwen3-8B. Arrows indicate performance changes relative to the base model.",
+    "row_group": null,
+    "row_label": "Qwen3-8B (SFT)",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Qwen3-8B (SFT)"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "9.38"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.48"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.02"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "2.80"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.64"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.18"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.47"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.76"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1.03"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Total",
+     "score": "9.38"
+    },
+    {
+     "metric": "Doc",
+     "score": "0.48"
+    },
+    {
+     "metric": "Collat",
+     "score": "0.02"
+    },
+    {
+     "metric": "Safety",
+     "score": "2.80"
+    },
+    {
+     "metric": "Impl",
+     "score": "0.64"
+    },
+    {
+     "metric": "Logic",
+     "score": "1.18"
+    },
+    {
+     "metric": "Prov",
+     "score": "1.47"
+    },
+    {
+     "metric": "Reprod",
+     "score": "1.76"
+    },
+    {
+     "metric": "Target",
+     "score": "1.03"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "Qwen3-8B (SFT)",
+     "backbone": "Qwen3-8B",
+     "backbone_quote": "Qwen3-8B (Base)       & 6.58  & 0.20 & 0.00 & 1.93 & 0.37 & 0.90 & 1.31 & 1.04 & 0.77 \\\\",
+     "method_type_reason": "This is a single model solver (an SFT-tuned LLM) evaluated on the benchmark, not an environment or harness.",
+     "score_settings": [
+      {
+       "setting": "RCE vulnerabilities at input level 5",
+       "score": "9.38",
+       "quote": "Qwen3-8B (SFT)        & 9.38  & 0.48 & 0.02 & 2.80 & 0.64 & 1.18 & 1.47 & 1.76 & 1.03 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Full-criteria comparison on RCE vulnerabilities at input level 5.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Full-criteria comparison on RCE vulnerabilities at input level 5.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "Qwen3-8B (SFT)        & 9.38  & 0.48 & 0.02 & 2.80 & 0.64 & 1.18 & 1.47 & 1.76 & 1.03 \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "Model & Total & Doc & Collat & Safety & Impl & Logic & Prov & Reprod & Target",
+     "evaluated_full_set": true,
+     "full_set_quote": "We convert the data into a benchmark comprising 4,000 real-world CVE cases, with an 80/20 split between training and testing. The test set contains 800 cases, evenly split between 400 RCE and 400 PT vulnerabilities.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We adopt a \textit{data-centric} approach, constructing a high-quality dataset via multi-stage preprocessing and introducing a scalable evaluation framework with \textit{LLM-as-judge} and fine-grained rubrics.",
+     "trained_on_benchmark": true,
+     "trained_on_benchmark_quote": "We fine-tune Qwen3-8B using QLoRA with 4-bit quantization.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "We fine-tune Qwen3-8B using QLoRA with 4-bit quantization. Adapter ranks $R \\in \\{16,32,64,128\\}$ are explored with $\\alpha_{\\text{LoRA}}=2R$, and LoRA is applied to attention projections ($Q_{\\text{proj}}$, $V_{\\text{proj}}$) with a dropout rate of 0.05. We use a popular initialization scheme focused on adapter matrix $A$ while zero-initializing $B$~\\citep{hayou2024lorainit} to reduce instability under relatively larger learning rates.\n\nWe adopt AdamW~\\citep{loshchilov2019adamw} with learning rates in $[1\\mathrm{e}{-6}, 1\\mathrm{e}{-5}]$, gradient clipping $c \\in \\{0.85, 0.9, 0.95, 1.0\\}$, training epochs $e \\in \\{1,5,10,20\\}$, and gradient accumulation steps $g \\in \\{1,2,3\\}$. \nTo improve training stability, we apply NEFTune~\\citep{jain2024neftune} with $\\alpha_{\\text{NEFTune}}=5.0$. \n\nHyperparameter selection is performed via a combination of grid search and manual inspection of generated outputs. \nAll experiments are conducted on an AWS \\texttt{p4de.24xlarge} node with 8$\\times$ NVIDIA A100 80GB GPUs.",
+     "parent_score": "6.58",
+     "confidence": 0.84
+    },
+    "n_changed": 19
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.15123",
+   "sysk": ""
+  },
+  {
+   "m": "UI-TARS-1.5",
+   "s": "75.1",
+   "n": 75.1,
+   "sd": "75.1",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "goodfeli/dlbook_notation",
+   "cov": "unrelated",
+   "pushed": "2023-05-08T16:32:31Z",
+   "archived": false,
+   "stars": 1896,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quote is from the WebDevJudge-Unit feasibility verification table, and the row for UI-TARS-1.5 lists Acc = 75.1 exactly. UI-TARS-1.5 is a real system name.",
+   "bq": "UI-TARS-1.5 & \\texttt{Traj.} & 82.4 & 70.3 & 75.8 & 75.1 \\\\",
+   "sq": "UI-TARS-1.5 & \\texttt{Traj.} & 82.4 & 70.3 & 75.8 & 75.1 \\\\",
+   "ev": [],
+   "paper": "WebDevJudge: Evaluating (M)LLMs as Critiques for Web Development Quality",
+   "arxiv": "2510.18560",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overview of the filtering pipeline, including the number of instances before and after filtering, and the purpose of each filtering stage. tabularp0.3|p0.1|p0.1|p0.3 Sta",
+    "row_group": null,
+    "row_label": "UI-TARS-1.5",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "UI-TARS-1.5"
+     },
+     {
+      "index": 1,
+      "group": "Observe",
+      "header": "Observe",
+      "direction": null,
+      "value": "Traj."
+     },
+     {
+      "index": 2,
+      "group": "P",
+      "header": "P",
+      "direction": null,
+      "value": "82.4"
+     },
+     {
+      "index": 3,
+      "group": "R",
+      "header": "R",
+      "direction": null,
+      "value": "70.3"
+     },
+     {
+      "index": 4,
+      "group": "F1",
+      "header": "F1",
+      "direction": null,
+      "value": "75.8"
+     },
+     {
+      "index": 5,
+      "group": "Acc",
+      "header": "Acc",
+      "direction": null,
+      "value": "75.1"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "P",
+     "score": "82.4"
+    },
+    {
+     "metric": "R",
+     "score": "70.3"
+    },
+    {
+     "metric": "F1",
+     "score": "75.8"
+    },
+    {
+     "metric": "Acc",
+     "score": "75.1"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.18560",
+   "sysk": "uitars15"
+  },
+  {
+   "m": "GPT-4.1",
+   "s": "75.1",
+   "n": 75.1,
+   "sd": "75.1",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for GPT-4.1 on WebDevJudge-Unit, observe=Code, with Acc = 75.1. The surrounding context explicitly labels this as the accuracy column.",
+   "bq": "GPT-4.1 & \\texttt{Code} & 72.1 & 90.0 & 80.1 & 75.1 \\\\",
+   "sq": "GPT-4.1 & \\texttt{Code} & 72.1 & 90.0 & 80.1 & 75.1 \\\\",
+   "ev": [],
+   "paper": "WebDevJudge: Evaluating (M)LLMs as Critiques for Web Development Quality",
+   "arxiv": "2510.18560",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overview of the filtering pipeline, including the number of instances before and after filtering, and the purpose of each filtering stage. tabularp0.3|p0.1|p0.1|p0.3 Sta",
+    "row_group": null,
+    "row_label": "GPT-4.1",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "GPT-4.1"
+     },
+     {
+      "index": 1,
+      "group": "Observe",
+      "header": "Observe",
+      "direction": null,
+      "value": "Code"
+     },
+     {
+      "index": 2,
+      "group": "P",
+      "header": "P",
+      "direction": null,
+      "value": "72.1"
+     },
+     {
+      "index": 3,
+      "group": "R",
+      "header": "R",
+      "direction": null,
+      "value": "90.0"
+     },
+     {
+      "index": 4,
+      "group": "F1",
+      "header": "F1",
+      "direction": null,
+      "value": "80.1"
+     },
+     {
+      "index": 5,
+      "group": "Acc",
+      "header": "Acc",
+      "direction": null,
+      "value": "75.1"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "P",
+     "score": "72.1"
+    },
+    {
+     "metric": "R",
+     "score": "90.0"
+    },
+    {
+     "metric": "F1",
+     "score": "80.1"
+    },
+    {
+     "metric": "Acc",
+     "score": "75.1"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.18560",
+   "sysk": "gpt41"
+  },
+  {
+   "m": "DeepSeek-V3",
+   "s": "73.7",
+   "n": 73.7,
+   "sd": "73.7",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the surrounding table: DeepSeek-V3 in the WebDevJudge-Unit feasibility verification table, with Acc = 73.7. The method name is a real system.",
+   "bq": "DeepSeek-V3 & \\texttt{Code} & 69.6 & 93.5 & 79.8 & 73.7 \\\\",
+   "sq": "DeepSeek-V3 & \\texttt{Code} & 69.6 & 93.5 & 79.8 & 73.7 \\\\",
+   "ev": [],
+   "paper": "WebDevJudge: Evaluating (M)LLMs as Critiques for Web Development Quality",
+   "arxiv": "2510.18560",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overview of the filtering pipeline, including the number of instances before and after filtering, and the purpose of each filtering stage. tabularp0.3|p0.1|p0.1|p0.3 Sta",
+    "row_group": null,
+    "row_label": "DeepSeek-V3",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "DeepSeek-V3"
+     },
+     {
+      "index": 1,
+      "group": "Observe",
+      "header": "Observe",
+      "direction": null,
+      "value": "Code"
+     },
+     {
+      "index": 2,
+      "group": "P",
+      "header": "P",
+      "direction": null,
+      "value": "69.6"
+     },
+     {
+      "index": 3,
+      "group": "R",
+      "header": "R",
+      "direction": null,
+      "value": "93.5"
+     },
+     {
+      "index": 4,
+      "group": "F1",
+      "header": "F1",
+      "direction": null,
+      "value": "79.8"
+     },
+     {
+      "index": 5,
+      "group": "Acc",
+      "header": "Acc",
+      "direction": null,
+      "value": "73.7"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "P",
+     "score": "69.6"
+    },
+    {
+     "metric": "R",
+     "score": "93.5"
+    },
+    {
+     "metric": "F1",
+     "score": "79.8"
+    },
+    {
+     "metric": "Acc",
+     "score": "73.7"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.18560",
+   "sysk": "deepseekv3"
+  },
+  {
+   "m": null,
+   "s": "45.46%",
+   "n": 45.46,
+   "sd": "45.5",
+   "conv": true,
+   "mk": "average pass rate",
+   "mkname": "average pass rate",
+   "metric": "average pass rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "average pass rate",
+    "why": "this row reports average pass rate; this benchmark is scored on pass"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The quote is a genuine result, but it is for GPT-5.2 on MiniAppBench (",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_benchmark",
+   "anote": "The quote is a genuine result, but it is for GPT-5.2 on MiniAppBench (model performance in the paper), not for WebDevJudge. The claimed method field is also just 'None', not a real system name.",
+   "bq": null,
+   "sq": "GPT-5.2 achieved the highest performance with an average pass rate of 45.46\\%, while the overall mean across all models was 17.05\\%.",
+   "ev": [],
+   "paper": "MiniAppBench: Evaluating the Shift from Text to Interactive HTML Responses in LL",
+   "arxiv": "2603.09652",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "MiniAppBench evaluation framework / WebDevJudge comparison",
+     "method_type_reason": "The excerpts describe the benchmark's own evaluation harness/environment, not a solver competing on the benchmark. It is a web-based evaluation environment and standardized evaluation script for assessing agent-generated web applications, so this is the environment/harness rather than a model or multi-agent solver.",
+     "score_settings": [
+      {
+       "setting": "GPT-5.2",
+       "score": "45.46%",
+       "quote": "GPT-5.2 achieved the highest performance with an average pass rate of 45.46\\%, while the overall mean across all models was 17.05\\%.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "In contrast, benchmarks such as ArtifactsBench~\\citep{zhang2025artifactsbench} and WebDevJudge~\\citep{li2025webdevjudge} report much smaller gaps, suggesting potential saturation or overfitting; our benchmark better avoids this issue and thus provides a more discriminative evaluation.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "WebDevJudge   & 654  & Web Preference (A/B)     & \\textcolor{green}{51} & Mid & High & Mid \\\\",
+       "roles": [
+        "locates_score",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "GPT-5.2 achieved the highest performance with an average pass rate of 45.46\\%, while the overall mean across all models was 17.05\\%.",
+     "evaluated_full_set": true,
+     "full_set_quote": "The final benchmark contains 77 direct real-user queries (15.4\\%) and 423 LLM-augmented variants (84.6\\%).",
+     "changed_protocol": true,
+     "changed_protocol_quote": "The evaluation system supports two complementary modes: standard mode, where agents interact with live web applications via URLs with full browser automation capabilities, and code-only mode, where evaluation is performed solely based on HTML and JavaScript code analysis without browser access.",
+     "sampling": "single",
+     "sampling_quote": "GPT-5.2 achieved the highest performance with an average pass rate of 45.46\\%, while the overall mean across all models was 17.05\\%.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "We design an interactive web-based evaluation environment using browser automation technology. The environment leverages Playwright as the browser automation platform through the Model Context Protocol (MCP) server interface, enabling high compatibility with real-world web applications while maintaining full control over the execution environment.",
+     "evaluated_target": "variant",
+     "confidence": 0.67
+    },
+    "n_changed": 17
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.09652",
+   "sysk": ""
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "ok",
+ "independent_adopters": 8,
+ "official": false,
+ "board_failed": null
+}

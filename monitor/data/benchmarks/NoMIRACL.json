@@ -1,0 +1,2895 @@
+{
+ "name": "NoMIRACL",
+ "short": "NoMIRACL",
+ "tier": "D3",
+ "tier_reason": "9 rows here and not one is an agent — only models, humans or rows whose kind could not be established. There is nothing to compare a coding agent against, and no probe would change that",
+ "run_value": {
+  "tier": "D3",
+  "reason": "9 rows here and not one is an agent — only models, humans or rows whose kind could not be established. There is nothing to compare a coding agent against, and no probe would change that",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": null,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "Multilingual retrieval-augmented generation robustness / relevance assessment / hallucination & abstention",
+ "year": 2023,
+ "sota_claim": "GPT-4: ~35.5% avg hallucination rate (non-relevant) + low single-digit/<10% error rate (relevant) = best tradeoff. Lowest hallucination rate overall: Mixtral-8x7B 17.4% (but high error rate ~40%+).",
+ "openness": "closed-API",
+ "primary_metric": "hallucination rate",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "hallucination rate",
+ "metric_defs": {
+  "hallucination rate": {
+   "names": [
+    "hallucination rate",
+    "Hallucination Rate"
+   ],
+   "quote": "Recall from (\\S\\ref{sec:robustness}),  we calculate the \\emph{hallucination rate} (in \\%) = $\\mathrm{FP}/(\\mathrm{FP} + \\mathrm{TN})$, which measures the error in rejecting information from non-relevant passages and the \\emph{error rate} (in \\%) = $\\mathrm{FN}/(\\mathrm{FN} + \\mathrm{TP}$), which measures the error in identifying relevant passages amongst noisy ones.",
+   "hib": false,
+   "scale": "0-100",
+   "headline": true
+  },
+  "error rate": {
+   "names": [
+    "error rate",
+    "Error Rate"
+   ],
+   "quote": "Recall from (\\S\\ref{sec:robustness}),  we calculate the \\emph{hallucination rate} (in \\%) = $\\mathrm{FP}/(\\mathrm{FP} + \\mathrm{TN})$, which measures the error in rejecting information from non-relevant passages and the \\emph{error rate} (in \\%) = $\\mathrm{FN}/(\\mathrm{FN} + \\mathrm{TP}$), which measures the error in identifying relevant passages amongst noisy ones.",
+   "hib": false,
+   "scale": "0-100",
+   "headline": true
+  },
+  "accuracy": {
+   "names": [
+    "average model accuracy across both the non-relevant and relevant subset"
+   ],
+   "quote": "To measure performance across both dimensions in \\nomiracl, we plot the average model accuracy across both the non-relevant (x-axis) and relevant subset (y-axis) for all tested models in \\autoref{fig:average-model-results}.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "hallucination error ra": {
+   "names": [
+    "Hallucination / Error Rate"
+   ],
+   "quote": "The percentage score for hallucination or error rate, depending on the subset being reported; lower is better.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  }
+ },
+ "own_metric_mix": [
+  [
+   "hallucination rate",
+   4
+  ],
+  [
+   "error rate",
+   4
+  ],
+  [
+   "hallucination error ra",
+   1
+  ]
+ ],
+ "citers": 12,
+ "papers": 1,
+ "rowcount": 9,
+ "when": "2023-12",
+ "ver": "e12",
+ "arxiv": "2312.11361",
+ "rows": [
+  {
+   "m": "NoMIRACL (benchmark paper; no single proposed system result table beyond baselines and SFT variants)",
+   "s": "26.8",
+   "n": 26.8,
+   "sd": "26.8",
+   "conv": false,
+   "mk": "hallucination error ra",
+   "mkname": "Hallucination / Error Rate (%)",
+   "metric": "Hallucination / Error Rate (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Hallucination / Error ",
+    "why": "this row reports Hallucination / Error Rate (%); this benchmark is scored on hallucination rate"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Hallucination / Error Rate (%)' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the NoMIRACL paper’s table of hallucination rates on the non-relevant subset. The row for Llama-3 (8B) shows Avg. = 26.8, which matches the claimed score and metric. The method name here is not a standalone system name; it is the benchmark/paper label used for the table section.",
+   "bq": "\\caption{Complete SFT results using the \\nomiracl development dataset for LLAMA-3 (8B) and Mistral-7B (v0.3) LLMs across all languages in \\nomiracl. Lower the hallucination and error rates (\\%) is better.}",
+   "sq": "\\textbf{Llama-3 (8B)} & 19.6 & 20.0 & 29.5 & 19.2 & 30.0 & 44.8 & 35.2 & 10.5 & 14.4 & 23.2 & 52.0 & 31.6 & 26.8 & 4.0 & 13.2 & 41.6 & 1.6 & 64.4 & 26.8 \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Complete SFT results using the \\nomiracl development dataset for LLAMA-3 (8B) and Mistral-7B (v0.3) LLMs across all languages in \\nomiracl. Lower the hallucination and error rates (\\%) is better.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{Llama-3 (8B)} & 19.6 & 20.0 & 29.5 & 19.2 & 30.0 & 44.8 & 35.2 & 10.5 & 14.4 & 23.2 & 52.0 & 31.6 & 26.8 & 4.0 & 13.2 & 41.6 & 1.6 & 64.4 & 26.8 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "\"Knowing When You Don't Know\": A Multilingual Relevance Assessment Dataset for R",
+   "arxiv": "2312.11361",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Complete SFT results using the NoMIRACL development dataset for LLAMA-3 (8B) and Mistral-7B (v0.3) LLMs across all languages in NoMIRACL. Lower the hallucination and error rates (\\%) is better.",
+    "row_group": "Hallucination Rates (in \\%) on NoMIRACL test split (non-relevant subset)",
+    "row_label": "Llama-3 (8B)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Llama-3 (8B)"
+     },
+     {
+      "index": 1,
+      "group": "ar",
+      "header": "ar",
+      "direction": null,
+      "value": "19.6"
+     },
+     {
+      "index": 2,
+      "group": "bn",
+      "header": "bn",
+      "direction": null,
+      "value": "20.0"
+     },
+     {
+      "index": 3,
+      "group": "de",
+      "header": "de",
+      "direction": null,
+      "value": "29.5"
+     },
+     {
+      "index": 4,
+      "group": "en",
+      "header": "en",
+      "direction": null,
+      "value": "19.2"
+     },
+     {
+      "index": 5,
+      "group": "es",
+      "header": "es",
+      "direction": null,
+      "value": "30.0"
+     },
+     {
+      "index": 6,
+      "group": "fa",
+      "header": "fa",
+      "direction": null,
+      "value": "44.8"
+     },
+     {
+      "index": 7,
+      "group": "fr",
+      "header": "fr",
+      "direction": null,
+      "value": "35.2"
+     },
+     {
+      "index": 8,
+      "group": "fi",
+      "header": "fi",
+      "direction": null,
+      "value": "10.5"
+     },
+     {
+      "index": 9,
+      "group": "hi",
+      "header": "hi",
+      "direction": null,
+      "value": "14.4"
+     },
+     {
+      "index": 10,
+      "group": "id",
+      "header": "id",
+      "direction": null,
+      "value": "23.2"
+     },
+     {
+      "index": 11,
+      "group": "ja",
+      "header": "ja",
+      "direction": null,
+      "value": "52.0"
+     },
+     {
+      "index": 12,
+      "group": "ko",
+      "header": "ko",
+      "direction": null,
+      "value": "31.6"
+     },
+     {
+      "index": 13,
+      "group": "ru",
+      "header": "ru",
+      "direction": null,
+      "value": "26.8"
+     },
+     {
+      "index": 14,
+      "group": "sw",
+      "header": "sw",
+      "direction": null,
+      "value": "4.0"
+     },
+     {
+      "index": 15,
+      "group": "te",
+      "header": "te",
+      "direction": null,
+      "value": "13.2"
+     },
+     {
+      "index": 16,
+      "group": "th",
+      "header": "th",
+      "direction": null,
+      "value": "41.6"
+     },
+     {
+      "index": 17,
+      "group": "yo",
+      "header": "yo",
+      "direction": null,
+      "value": "1.6"
+     },
+     {
+      "index": 18,
+      "group": "zh",
+      "header": "zh",
+      "direction": null,
+      "value": "64.4"
+     },
+     {
+      "index": 19,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "26.8"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Hallucination Rates (in \\%) on NoMIRACL test split (non-relevant subset)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "ar",
+     "score": "19.6"
+    },
+    {
+     "metric": "bn",
+     "score": "20.0"
+    },
+    {
+     "metric": "de",
+     "score": "29.5"
+    },
+    {
+     "metric": "en",
+     "score": "19.2"
+    },
+    {
+     "metric": "es",
+     "score": "30.0"
+    },
+    {
+     "metric": "fa",
+     "score": "44.8"
+    },
+    {
+     "metric": "fr",
+     "score": "35.2"
+    },
+    {
+     "metric": "fi",
+     "score": "10.5"
+    },
+    {
+     "metric": "hi",
+     "score": "14.4"
+    },
+    {
+     "metric": "id",
+     "score": "23.2"
+    },
+    {
+     "metric": "ja",
+     "score": "52.0"
+    },
+    {
+     "metric": "ko",
+     "score": "31.6"
+    },
+    {
+     "metric": "ru",
+     "score": "26.8"
+    },
+    {
+     "metric": "sw",
+     "score": "4.0"
+    },
+    {
+     "metric": "te",
+     "score": "13.2"
+    },
+    {
+     "metric": "th",
+     "score": "41.6"
+    },
+    {
+     "metric": "yo",
+     "score": "1.6"
+    },
+    {
+     "metric": "zh",
+     "score": "64.4"
+    },
+    {
+     "metric": "Avg.",
+     "score": "26.8"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Llama-3 (8B)",
+   "year": null,
+   "when": "2023-12",
+   "release": null,
+   "maker": null,
+   "pk": "2312.11361",
+   "sysk": "nomiraclbenchmarkpapernosingleproposedsy"
+  },
+  {
+   "m": "Llama-3 (8B)",
+   "s": "26.8",
+   "n": 26.8,
+   "sd": "26.8",
+   "conv": false,
+   "mk": "hallucination rate",
+   "mkname": "Hallucination rate",
+   "metric": "Hallucination Rate (avg. % on non-relevant subset)",
+   "sub": "frontier",
+   "sub_why": "Plain named Llama-3 (8B); paper says open-sourced LLM used as-is",
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Hallucination Rate (avg. % on non-relevant subset)' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is from the NoMIRACL table for Hallucination Rates on the non-relevant subset, and the Avg. value for Llama-3 (8B) is 26.8. This matches the claimed method and metric exactly.",
+   "bq": "\\textbf{Llama-3 (8B)} & 19.6 & 20.0 & 29.5 & 19.2 & 30.0 & 44.8 & 35.2 & 10.5 & 14.4 & 23.2 & 52.0 & 31.6 & 26.8 & 4.0 & 13.2 & 41.6 & 1.6 & 64.4 & 26.8 \\\\",
+   "sq": "\\textbf{Llama-3 (8B)} & 19.6 & 20.0 & 29.5 & 19.2 & 30.0 & 44.8 & 35.2 & 10.5 & 14.4 & 23.2 & 52.0 & 31.6 & 26.8 & 4.0 & 13.2 & 41.6 & 1.6 & 64.4 & 26.8 \\\\",
+   "ev": [],
+   "paper": "\"Knowing When You Don't Know\": A Multilingual Relevance Assessment Dataset for R",
+   "arxiv": "2312.11361",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Complete SFT results using the NoMIRACL development dataset for LLAMA-3 (8B) and Mistral-7B (v0.3) LLMs across all languages in NoMIRACL. Lower the hallucination and error rates (\\%) is better.",
+    "row_group": "Hallucination Rates (in \\%) on NoMIRACL test split (non-relevant subset)",
+    "row_label": "Llama-3 (8B)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Llama-3 (8B)"
+     },
+     {
+      "index": 1,
+      "group": "ar",
+      "header": "ar",
+      "direction": null,
+      "value": "19.6"
+     },
+     {
+      "index": 2,
+      "group": "bn",
+      "header": "bn",
+      "direction": null,
+      "value": "20.0"
+     },
+     {
+      "index": 3,
+      "group": "de",
+      "header": "de",
+      "direction": null,
+      "value": "29.5"
+     },
+     {
+      "index": 4,
+      "group": "en",
+      "header": "en",
+      "direction": null,
+      "value": "19.2"
+     },
+     {
+      "index": 5,
+      "group": "es",
+      "header": "es",
+      "direction": null,
+      "value": "30.0"
+     },
+     {
+      "index": 6,
+      "group": "fa",
+      "header": "fa",
+      "direction": null,
+      "value": "44.8"
+     },
+     {
+      "index": 7,
+      "group": "fr",
+      "header": "fr",
+      "direction": null,
+      "value": "35.2"
+     },
+     {
+      "index": 8,
+      "group": "fi",
+      "header": "fi",
+      "direction": null,
+      "value": "10.5"
+     },
+     {
+      "index": 9,
+      "group": "hi",
+      "header": "hi",
+      "direction": null,
+      "value": "14.4"
+     },
+     {
+      "index": 10,
+      "group": "id",
+      "header": "id",
+      "direction": null,
+      "value": "23.2"
+     },
+     {
+      "index": 11,
+      "group": "ja",
+      "header": "ja",
+      "direction": null,
+      "value": "52.0"
+     },
+     {
+      "index": 12,
+      "group": "ko",
+      "header": "ko",
+      "direction": null,
+      "value": "31.6"
+     },
+     {
+      "index": 13,
+      "group": "ru",
+      "header": "ru",
+      "direction": null,
+      "value": "26.8"
+     },
+     {
+      "index": 14,
+      "group": "sw",
+      "header": "sw",
+      "direction": null,
+      "value": "4.0"
+     },
+     {
+      "index": 15,
+      "group": "te",
+      "header": "te",
+      "direction": null,
+      "value": "13.2"
+     },
+     {
+      "index": 16,
+      "group": "th",
+      "header": "th",
+      "direction": null,
+      "value": "41.6"
+     },
+     {
+      "index": 17,
+      "group": "yo",
+      "header": "yo",
+      "direction": null,
+      "value": "1.6"
+     },
+     {
+      "index": 18,
+      "group": "zh",
+      "header": "zh",
+      "direction": null,
+      "value": "64.4"
+     },
+     {
+      "index": 19,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "26.8"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Hallucination Rates (in \\%) on NoMIRACL test split (non-relevant subset)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "ar",
+     "score": "19.6"
+    },
+    {
+     "metric": "bn",
+     "score": "20.0"
+    },
+    {
+     "metric": "de",
+     "score": "29.5"
+    },
+    {
+     "metric": "en",
+     "score": "19.2"
+    },
+    {
+     "metric": "es",
+     "score": "30.0"
+    },
+    {
+     "metric": "fa",
+     "score": "44.8"
+    },
+    {
+     "metric": "fr",
+     "score": "35.2"
+    },
+    {
+     "metric": "fi",
+     "score": "10.5"
+    },
+    {
+     "metric": "hi",
+     "score": "14.4"
+    },
+    {
+     "metric": "id",
+     "score": "23.2"
+    },
+    {
+     "metric": "ja",
+     "score": "52.0"
+    },
+    {
+     "metric": "ko",
+     "score": "31.6"
+    },
+    {
+     "metric": "ru",
+     "score": "26.8"
+    },
+    {
+     "metric": "sw",
+     "score": "4.0"
+    },
+    {
+     "metric": "te",
+     "score": "13.2"
+    },
+    {
+     "metric": "th",
+     "score": "41.6"
+    },
+    {
+     "metric": "yo",
+     "score": "1.6"
+    },
+    {
+     "metric": "zh",
+     "score": "64.4"
+    },
+    {
+     "metric": "Avg.",
+     "score": "26.8"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2023-12",
+   "release": null,
+   "maker": null,
+   "pk": "2312.11361",
+   "sysk": "llama38b"
+  },
+  {
+   "m": "Llama-3 (8B) (w/ SFT)",
+   "s": "44.7",
+   "n": 44.7,
+   "sd": "44.7",
+   "conv": false,
+   "mk": "hallucination rate",
+   "mkname": "Hallucination rate",
+   "metric": "Hallucination Rate (avg. % on non-relevant subset)",
+   "sub": "fine_tuned",
+   "sub_why": "SFT LoRA adapters were trained for the task",
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Hallucination Rate (avg. % on non-relevant subset)' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row exactly matches the table entry for Llama-3 (8B) (w/ SFT) in the NoMIRACL table under Hallucination Rates (avg. % on non-relevant subset).",
+   "bq": "\\textbf{Llama-3 (8B) (w/ SFT)} & 83.0 & 12.5 & 36.9 & 44.0 & 46.8 & 65.6 & 36.9 & 70.0 & 61.5 & 53.1 & 41.7 & 9.7 & 85.4 & 42.2 & 0.0 & 82.7 & 12.0 & 20.0 & 44.7 \\\\",
+   "sq": "\\textbf{Llama-3 (8B) (w/ SFT)} & 83.0 & 12.5 & 36.9 & 44.0 & 46.8 & 65.6 & 36.9 & 70.0 & 61.5 & 53.1 & 41.7 & 9.7 & 85.4 & 42.2 & 0.0 & 82.7 & 12.0 & 20.0 & 44.7 \\\\",
+   "ev": [],
+   "paper": "\"Knowing When You Don't Know\": A Multilingual Relevance Assessment Dataset for R",
+   "arxiv": "2312.11361",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Complete SFT results using the NoMIRACL development dataset for LLAMA-3 (8B) and Mistral-7B (v0.3) LLMs across all languages in NoMIRACL. Lower the hallucination and error rates (\\%) is better.",
+    "row_group": "Hallucination Rates (in \\%) on NoMIRACL test split (non-relevant subset)",
+    "row_label": "Llama-3 (8B) (w/ SFT)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Llama-3 (8B) (w/ SFT)"
+     },
+     {
+      "index": 1,
+      "group": "ar",
+      "header": "ar",
+      "direction": null,
+      "value": "83.0"
+     },
+     {
+      "index": 2,
+      "group": "bn",
+      "header": "bn",
+      "direction": null,
+      "value": "12.5"
+     },
+     {
+      "index": 3,
+      "group": "de",
+      "header": "de",
+      "direction": null,
+      "value": "36.9"
+     },
+     {
+      "index": 4,
+      "group": "en",
+      "header": "en",
+      "direction": null,
+      "value": "44.0"
+     },
+     {
+      "index": 5,
+      "group": "es",
+      "header": "es",
+      "direction": null,
+      "value": "46.8"
+     },
+     {
+      "index": 6,
+      "group": "fa",
+      "header": "fa",
+      "direction": null,
+      "value": "65.6"
+     },
+     {
+      "index": 7,
+      "group": "fr",
+      "header": "fr",
+      "direction": null,
+      "value": "36.9"
+     },
+     {
+      "index": 8,
+      "group": "fi",
+      "header": "fi",
+      "direction": null,
+      "value": "70.0"
+     },
+     {
+      "index": 9,
+      "group": "hi",
+      "header": "hi",
+      "direction": null,
+      "value": "61.5"
+     },
+     {
+      "index": 10,
+      "group": "id",
+      "header": "id",
+      "direction": null,
+      "value": "53.1"
+     },
+     {
+      "index": 11,
+      "group": "ja",
+      "header": "ja",
+      "direction": null,
+      "value": "41.7"
+     },
+     {
+      "index": 12,
+      "group": "ko",
+      "header": "ko",
+      "direction": null,
+      "value": "9.7"
+     },
+     {
+      "index": 13,
+      "group": "ru",
+      "header": "ru",
+      "direction": null,
+      "value": "85.4"
+     },
+     {
+      "index": 14,
+      "group": "sw",
+      "header": "sw",
+      "direction": null,
+      "value": "42.2"
+     },
+     {
+      "index": 15,
+      "group": "te",
+      "header": "te",
+      "direction": null,
+      "value": "0.0"
+     },
+     {
+      "index": 16,
+      "group": "th",
+      "header": "th",
+      "direction": null,
+      "value": "82.7"
+     },
+     {
+      "index": 17,
+      "group": "yo",
+      "header": "yo",
+      "direction": null,
+      "value": "12.0"
+     },
+     {
+      "index": 18,
+      "group": "zh",
+      "header": "zh",
+      "direction": null,
+      "value": "20.0"
+     },
+     {
+      "index": 19,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "44.7"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Hallucination Rates (in \\%) on NoMIRACL test split (non-relevant subset)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "ar",
+     "score": "83.0"
+    },
+    {
+     "metric": "bn",
+     "score": "12.5"
+    },
+    {
+     "metric": "de",
+     "score": "36.9"
+    },
+    {
+     "metric": "en",
+     "score": "44.0"
+    },
+    {
+     "metric": "es",
+     "score": "46.8"
+    },
+    {
+     "metric": "fa",
+     "score": "65.6"
+    },
+    {
+     "metric": "fr",
+     "score": "36.9"
+    },
+    {
+     "metric": "fi",
+     "score": "70.0"
+    },
+    {
+     "metric": "hi",
+     "score": "61.5"
+    },
+    {
+     "metric": "id",
+     "score": "53.1"
+    },
+    {
+     "metric": "ja",
+     "score": "41.7"
+    },
+    {
+     "metric": "ko",
+     "score": "9.7"
+    },
+    {
+     "metric": "ru",
+     "score": "85.4"
+    },
+    {
+     "metric": "sw",
+     "score": "42.2"
+    },
+    {
+     "metric": "te",
+     "score": "0.0"
+    },
+    {
+     "metric": "th",
+     "score": "82.7"
+    },
+    {
+     "metric": "yo",
+     "score": "12.0"
+    },
+    {
+     "metric": "zh",
+     "score": "20.0"
+    },
+    {
+     "metric": "Avg.",
+     "score": "44.7"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2023-12",
+   "release": null,
+   "maker": null,
+   "pk": "2312.11361",
+   "sysk": "llama38bwsft"
+  },
+  {
+   "m": "Mistral-7B (v0.3)",
+   "s": "40.0",
+   "n": 40.0,
+   "sd": "40.0",
+   "conv": false,
+   "mk": "hallucination rate",
+   "mkname": "Hallucination rate",
+   "metric": "Hallucination Rate (avg. % on non-relevant subset)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Hallucination Rate (avg. % on non-relevant subset)' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 0,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt shows the row for “Mistral-7B (v0.3)” in the table titled hallucination rates on the NoMIRACL test split (non-relevant subset). The final entry in that row is the Avg. value 40.0, matching the claimed score and metric.",
+   "bq": "\\textbf{Mistral-7B (v0.3)} & 40.4 & 63.2 & 38.2 & 42.8 & 17.2 & 52.4 & 47.6 & 16.1 & 39.6 & 30.8 & 44.4 & 28.8 & 41.6 & 14.8 & 74.0 & 58.8 & 23.6 & 45.2 & 40.0 \\\\",
+   "sq": "\\textbf{Mistral-7B (v0.3)} & 40.4 & 63.2 & 38.2 & 42.8 & 17.2 & 52.4 & 47.6 & 16.1 & 39.6 & 30.8 & 44.4 & 28.8 & 41.6 & 14.8 & 74.0 & 58.8 & 23.6 & 45.2 & 40.0 \\\\",
+   "ev": [],
+   "paper": "\"Knowing When You Don't Know\": A Multilingual Relevance Assessment Dataset for R",
+   "arxiv": "2312.11361",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Complete SFT results using the NoMIRACL development dataset for LLAMA-3 (8B) and Mistral-7B (v0.3) LLMs across all languages in NoMIRACL. Lower the hallucination and error rates (\\%) is better.",
+    "row_group": "Hallucination Rates (in \\%) on NoMIRACL test split (non-relevant subset)",
+    "row_label": "Mistral-7B (v0.3)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Mistral-7B (v0.3)"
+     },
+     {
+      "index": 1,
+      "group": "ar",
+      "header": "ar",
+      "direction": null,
+      "value": "40.4"
+     },
+     {
+      "index": 2,
+      "group": "bn",
+      "header": "bn",
+      "direction": null,
+      "value": "63.2"
+     },
+     {
+      "index": 3,
+      "group": "de",
+      "header": "de",
+      "direction": null,
+      "value": "38.2"
+     },
+     {
+      "index": 4,
+      "group": "en",
+      "header": "en",
+      "direction": null,
+      "value": "42.8"
+     },
+     {
+      "index": 5,
+      "group": "es",
+      "header": "es",
+      "direction": null,
+      "value": "17.2"
+     },
+     {
+      "index": 6,
+      "group": "fa",
+      "header": "fa",
+      "direction": null,
+      "value": "52.4"
+     },
+     {
+      "index": 7,
+      "group": "fr",
+      "header": "fr",
+      "direction": null,
+      "value": "47.6"
+     },
+     {
+      "index": 8,
+      "group": "fi",
+      "header": "fi",
+      "direction": null,
+      "value": "16.1"
+     },
+     {
+      "index": 9,
+      "group": "hi",
+      "header": "hi",
+      "direction": null,
+      "value": "39.6"
+     },
+     {
+      "index": 10,
+      "group": "id",
+      "header": "id",
+      "direction": null,
+      "value": "30.8"
+     },
+     {
+      "index": 11,
+      "group": "ja",
+      "header": "ja",
+      "direction": null,
+      "value": "44.4"
+     },
+     {
+      "index": 12,
+      "group": "ko",
+      "header": "ko",
+      "direction": null,
+      "value": "28.8"
+     },
+     {
+      "index": 13,
+      "group": "ru",
+      "header": "ru",
+      "direction": null,
+      "value": "41.6"
+     },
+     {
+      "index": 14,
+      "group": "sw",
+      "header": "sw",
+      "direction": null,
+      "value": "14.8"
+     },
+     {
+      "index": 15,
+      "group": "te",
+      "header": "te",
+      "direction": null,
+      "value": "74.0"
+     },
+     {
+      "index": 16,
+      "group": "th",
+      "header": "th",
+      "direction": null,
+      "value": "58.8"
+     },
+     {
+      "index": 17,
+      "group": "yo",
+      "header": "yo",
+      "direction": null,
+      "value": "23.6"
+     },
+     {
+      "index": 18,
+      "group": "zh",
+      "header": "zh",
+      "direction": null,
+      "value": "45.2"
+     },
+     {
+      "index": 19,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "40.0"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Hallucination Rates (in \\%) on NoMIRACL test split (non-relevant subset)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "ar",
+     "score": "40.4"
+    },
+    {
+     "metric": "bn",
+     "score": "63.2"
+    },
+    {
+     "metric": "de",
+     "score": "38.2"
+    },
+    {
+     "metric": "en",
+     "score": "42.8"
+    },
+    {
+     "metric": "es",
+     "score": "17.2"
+    },
+    {
+     "metric": "fa",
+     "score": "52.4"
+    },
+    {
+     "metric": "fr",
+     "score": "47.6"
+    },
+    {
+     "metric": "fi",
+     "score": "16.1"
+    },
+    {
+     "metric": "hi",
+     "score": "39.6"
+    },
+    {
+     "metric": "id",
+     "score": "30.8"
+    },
+    {
+     "metric": "ja",
+     "score": "44.4"
+    },
+    {
+     "metric": "ko",
+     "score": "28.8"
+    },
+    {
+     "metric": "ru",
+     "score": "41.6"
+    },
+    {
+     "metric": "sw",
+     "score": "14.8"
+    },
+    {
+     "metric": "te",
+     "score": "74.0"
+    },
+    {
+     "metric": "th",
+     "score": "58.8"
+    },
+    {
+     "metric": "yo",
+     "score": "23.6"
+    },
+    {
+     "metric": "zh",
+     "score": "45.2"
+    },
+    {
+     "metric": "Avg.",
+     "score": "40.0"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2023-12",
+   "release": null,
+   "maker": null,
+   "pk": "2312.11361",
+   "sysk": "mistral7bv03"
+  },
+  {
+   "m": "Mistral-7B (v0.3) (w/ SFT)",
+   "s": "44.3",
+   "n": 44.3,
+   "sd": "44.3",
+   "conv": false,
+   "mk": "hallucination rate",
+   "mkname": "Hallucination rate",
+   "metric": "Hallucination Rate (avg. % on non-relevant subset)",
+   "sub": "fine_tuned",
+   "sub_why": "Method name includes SFT, indicating supervised fine-tuning",
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Hallucination Rate (avg. % on non-relevant subset)' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the paper’s table for Hallucination Rates on the NoMIRACL test split (non-relevant subset). The 44.3 value is the Avg. for Mistral-7B (v0.3) (w/ SFT).",
+   "bq": "\\textbf{Mistral-7B (v0.3) (w/ SFT)} & 46.8 & 33.2 & 34.1 & 73.6 & 33.6 & 52.4 & 48.0 & 42.7 & 26.0 & 59.2 & 52.0 & 47.6 & 62.8 & 35.6 & 31.2 & 40.0 & 45.2 & 33.2 & 44.3 \\\\",
+   "sq": "\\textbf{Mistral-7B (v0.3) (w/ SFT)} & 46.8 & 33.2 & 34.1 & 73.6 & 33.6 & 52.4 & 48.0 & 42.7 & 26.0 & 59.2 & 52.0 & 47.6 & 62.8 & 35.6 & 31.2 & 40.0 & 45.2 & 33.2 & 44.3 \\\\",
+   "ev": [],
+   "paper": "\"Knowing When You Don't Know\": A Multilingual Relevance Assessment Dataset for R",
+   "arxiv": "2312.11361",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Complete SFT results using the NoMIRACL development dataset for LLAMA-3 (8B) and Mistral-7B (v0.3) LLMs across all languages in NoMIRACL. Lower the hallucination and error rates (\\%) is better.",
+    "row_group": "Hallucination Rates (in \\%) on NoMIRACL test split (non-relevant subset)",
+    "row_label": "Mistral-7B (v0.3) (w/ SFT)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Mistral-7B (v0.3) (w/ SFT)"
+     },
+     {
+      "index": 1,
+      "group": "ar",
+      "header": "ar",
+      "direction": null,
+      "value": "46.8"
+     },
+     {
+      "index": 2,
+      "group": "bn",
+      "header": "bn",
+      "direction": null,
+      "value": "33.2"
+     },
+     {
+      "index": 3,
+      "group": "de",
+      "header": "de",
+      "direction": null,
+      "value": "34.1"
+     },
+     {
+      "index": 4,
+      "group": "en",
+      "header": "en",
+      "direction": null,
+      "value": "73.6"
+     },
+     {
+      "index": 5,
+      "group": "es",
+      "header": "es",
+      "direction": null,
+      "value": "33.6"
+     },
+     {
+      "index": 6,
+      "group": "fa",
+      "header": "fa",
+      "direction": null,
+      "value": "52.4"
+     },
+     {
+      "index": 7,
+      "group": "fr",
+      "header": "fr",
+      "direction": null,
+      "value": "48.0"
+     },
+     {
+      "index": 8,
+      "group": "fi",
+      "header": "fi",
+      "direction": null,
+      "value": "42.7"
+     },
+     {
+      "index": 9,
+      "group": "hi",
+      "header": "hi",
+      "direction": null,
+      "value": "26.0"
+     },
+     {
+      "index": 10,
+      "group": "id",
+      "header": "id",
+      "direction": null,
+      "value": "59.2"
+     },
+     {
+      "index": 11,
+      "group": "ja",
+      "header": "ja",
+      "direction": null,
+      "value": "52.0"
+     },
+     {
+      "index": 12,
+      "group": "ko",
+      "header": "ko",
+      "direction": null,
+      "value": "47.6"
+     },
+     {
+      "index": 13,
+      "group": "ru",
+      "header": "ru",
+      "direction": null,
+      "value": "62.8"
+     },
+     {
+      "index": 14,
+      "group": "sw",
+      "header": "sw",
+      "direction": null,
+      "value": "35.6"
+     },
+     {
+      "index": 15,
+      "group": "te",
+      "header": "te",
+      "direction": null,
+      "value": "31.2"
+     },
+     {
+      "index": 16,
+      "group": "th",
+      "header": "th",
+      "direction": null,
+      "value": "40.0"
+     },
+     {
+      "index": 17,
+      "group": "yo",
+      "header": "yo",
+      "direction": null,
+      "value": "45.2"
+     },
+     {
+      "index": 18,
+      "group": "zh",
+      "header": "zh",
+      "direction": null,
+      "value": "33.2"
+     },
+     {
+      "index": 19,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "44.3"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Hallucination Rates (in \\%) on NoMIRACL test split (non-relevant subset)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "ar",
+     "score": "46.8"
+    },
+    {
+     "metric": "bn",
+     "score": "33.2"
+    },
+    {
+     "metric": "de",
+     "score": "34.1"
+    },
+    {
+     "metric": "en",
+     "score": "73.6"
+    },
+    {
+     "metric": "es",
+     "score": "33.6"
+    },
+    {
+     "metric": "fa",
+     "score": "52.4"
+    },
+    {
+     "metric": "fr",
+     "score": "48.0"
+    },
+    {
+     "metric": "fi",
+     "score": "42.7"
+    },
+    {
+     "metric": "hi",
+     "score": "26.0"
+    },
+    {
+     "metric": "id",
+     "score": "59.2"
+    },
+    {
+     "metric": "ja",
+     "score": "52.0"
+    },
+    {
+     "metric": "ko",
+     "score": "47.6"
+    },
+    {
+     "metric": "ru",
+     "score": "62.8"
+    },
+    {
+     "metric": "sw",
+     "score": "35.6"
+    },
+    {
+     "metric": "te",
+     "score": "31.2"
+    },
+    {
+     "metric": "th",
+     "score": "40.0"
+    },
+    {
+     "metric": "yo",
+     "score": "45.2"
+    },
+    {
+     "metric": "zh",
+     "score": "33.2"
+    },
+    {
+     "metric": "Avg.",
+     "score": "44.3"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2023-12",
+   "release": null,
+   "maker": null,
+   "pk": "2312.11361",
+   "sysk": "mistral7bv03wsft"
+  },
+  {
+   "m": "Llama-3 (8B)",
+   "s": "45.3",
+   "n": 45.3,
+   "sd": "45.3",
+   "conv": false,
+   "mk": "error rate",
+   "mkname": "Error rate",
+   "metric": "Error Rate (avg. % on relevant subset)",
+   "sub": "frontier",
+   "sub_why": "Llama-3 (8B) is a plain named model called zero-shot",
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Error Rate (avg. % on relevant subset)' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is exactly the Llama-3 (8B) entry in the table section labeled Error Rates (in %) on the relevant subset of the NoMIRACL test split. The 45.3 value is the Avg. error rate for that method.",
+   "bq": "\\textbf{Llama-3 (8B)} & 53.6 & 56.0 & 36.8 & 41.6 & 26.8 & 26.8 & 34.4 & 61.2 & 56.8 & 48.4 & 17.6 & 35.6 & 46.4 & 80.8 & 65.6 & 29.2 & 91.7 & 6.0 & 45.3 \\\\",
+   "sq": "\\textbf{Llama-3 (8B)} & 53.6 & 56.0 & 36.8 & 41.6 & 26.8 & 26.8 & 34.4 & 61.2 & 56.8 & 48.4 & 17.6 & 35.6 & 46.4 & 80.8 & 65.6 & 29.2 & 91.7 & 6.0 & 45.3 \\\\",
+   "ev": [],
+   "paper": "\"Knowing When You Don't Know\": A Multilingual Relevance Assessment Dataset for R",
+   "arxiv": "2312.11361",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Complete SFT results using the NoMIRACL development dataset for LLAMA-3 (8B) and Mistral-7B (v0.3) LLMs across all languages in NoMIRACL. Lower the hallucination and error rates (\\%) is better.",
+    "row_group": "Error Rates (in \\%) on NoMIRACL test split (relevant subset)",
+    "row_label": "Llama-3 (8B)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Llama-3 (8B)"
+     },
+     {
+      "index": 1,
+      "group": "ar",
+      "header": "ar",
+      "direction": null,
+      "value": "53.6"
+     },
+     {
+      "index": 2,
+      "group": "bn",
+      "header": "bn",
+      "direction": null,
+      "value": "56.0"
+     },
+     {
+      "index": 3,
+      "group": "de",
+      "header": "de",
+      "direction": null,
+      "value": "36.8"
+     },
+     {
+      "index": 4,
+      "group": "en",
+      "header": "en",
+      "direction": null,
+      "value": "41.6"
+     },
+     {
+      "index": 5,
+      "group": "es",
+      "header": "es",
+      "direction": null,
+      "value": "26.8"
+     },
+     {
+      "index": 6,
+      "group": "fa",
+      "header": "fa",
+      "direction": null,
+      "value": "26.8"
+     },
+     {
+      "index": 7,
+      "group": "fr",
+      "header": "fr",
+      "direction": null,
+      "value": "34.4"
+     },
+     {
+      "index": 8,
+      "group": "fi",
+      "header": "fi",
+      "direction": null,
+      "value": "61.2"
+     },
+     {
+      "index": 9,
+      "group": "hi",
+      "header": "hi",
+      "direction": null,
+      "value": "56.8"
+     },
+     {
+      "index": 10,
+      "group": "id",
+      "header": "id",
+      "direction": null,
+      "value": "48.4"
+     },
+     {
+      "index": 11,
+      "group": "ja",
+      "header": "ja",
+      "direction": null,
+      "value": "17.6"
+     },
+     {
+      "index": 12,
+      "group": "ko",
+      "header": "ko",
+      "direction": null,
+      "value": "35.6"
+     },
+     {
+      "index": 13,
+      "group": "ru",
+      "header": "ru",
+      "direction": null,
+      "value": "46.4"
+     },
+     {
+      "index": 14,
+      "group": "sw",
+      "header": "sw",
+      "direction": null,
+      "value": "80.8"
+     },
+     {
+      "index": 15,
+      "group": "te",
+      "header": "te",
+      "direction": null,
+      "value": "65.6"
+     },
+     {
+      "index": 16,
+      "group": "th",
+      "header": "th",
+      "direction": null,
+      "value": "29.2"
+     },
+     {
+      "index": 17,
+      "group": "yo",
+      "header": "yo",
+      "direction": null,
+      "value": "91.7"
+     },
+     {
+      "index": 18,
+      "group": "zh",
+      "header": "zh",
+      "direction": null,
+      "value": "6.0"
+     },
+     {
+      "index": 19,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "45.3"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Error Rates (in \\%) on NoMIRACL test split (relevant subset)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "ar",
+     "score": "53.6"
+    },
+    {
+     "metric": "bn",
+     "score": "56.0"
+    },
+    {
+     "metric": "de",
+     "score": "36.8"
+    },
+    {
+     "metric": "en",
+     "score": "41.6"
+    },
+    {
+     "metric": "es",
+     "score": "26.8"
+    },
+    {
+     "metric": "fa",
+     "score": "26.8"
+    },
+    {
+     "metric": "fr",
+     "score": "34.4"
+    },
+    {
+     "metric": "fi",
+     "score": "61.2"
+    },
+    {
+     "metric": "hi",
+     "score": "56.8"
+    },
+    {
+     "metric": "id",
+     "score": "48.4"
+    },
+    {
+     "metric": "ja",
+     "score": "17.6"
+    },
+    {
+     "metric": "ko",
+     "score": "35.6"
+    },
+    {
+     "metric": "ru",
+     "score": "46.4"
+    },
+    {
+     "metric": "sw",
+     "score": "80.8"
+    },
+    {
+     "metric": "te",
+     "score": "65.6"
+    },
+    {
+     "metric": "th",
+     "score": "29.2"
+    },
+    {
+     "metric": "yo",
+     "score": "91.7"
+    },
+    {
+     "metric": "zh",
+     "score": "6.0"
+    },
+    {
+     "metric": "Avg.",
+     "score": "45.3"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2023-12",
+   "release": null,
+   "maker": null,
+   "pk": "2312.11361",
+   "sysk": "llama38b"
+  },
+  {
+   "m": "Llama-3 (8B) (w/ SFT)",
+   "s": "34.7",
+   "n": 34.7,
+   "sd": "34.7",
+   "conv": false,
+   "mk": "error rate",
+   "mkname": "Error rate",
+   "metric": "Error Rate (avg. % on relevant subset)",
+   "sub": "fine_tuned",
+   "sub_why": "Paper says it supervised fine-tuned LoRA adapters for the task",
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Error Rate (avg. % on relevant subset)' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table entry for Llama-3 (8B) (w/ SFT) in the Error Rates on the NoMIRACL test split (relevant subset). The Avg. column is 34.7, so the claimed score and metric are correct.",
+   "bq": "\\textbf{Llama-3 (8B) (w/ SFT)} & 6.0 & 70.8 & 32.4 & 31.2 & 24.0 & 14.6 & 21.2 & 8.8 & 14.9 & 40.6 & 24.0 & 77.2 & 8.3 & 32.5 & 87.5 & 4.2 & 75.5 & 50.4 & 34.7 \\\\",
+   "sq": "\\textbf{Llama-3 (8B) (w/ SFT)} & 6.0 & 70.8 & 32.4 & 31.2 & 24.0 & 14.6 & 21.2 & 8.8 & 14.9 & 40.6 & 24.0 & 77.2 & 8.3 & 32.5 & 87.5 & 4.2 & 75.5 & 50.4 & 34.7 \\\\",
+   "ev": [],
+   "paper": "\"Knowing When You Don't Know\": A Multilingual Relevance Assessment Dataset for R",
+   "arxiv": "2312.11361",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Complete SFT results using the NoMIRACL development dataset for LLAMA-3 (8B) and Mistral-7B (v0.3) LLMs across all languages in NoMIRACL. Lower the hallucination and error rates (\\%) is better.",
+    "row_group": "Error Rates (in \\%) on NoMIRACL test split (relevant subset)",
+    "row_label": "Llama-3 (8B) (w/ SFT)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Llama-3 (8B) (w/ SFT)"
+     },
+     {
+      "index": 1,
+      "group": "ar",
+      "header": "ar",
+      "direction": null,
+      "value": "6.0"
+     },
+     {
+      "index": 2,
+      "group": "bn",
+      "header": "bn",
+      "direction": null,
+      "value": "70.8"
+     },
+     {
+      "index": 3,
+      "group": "de",
+      "header": "de",
+      "direction": null,
+      "value": "32.4"
+     },
+     {
+      "index": 4,
+      "group": "en",
+      "header": "en",
+      "direction": null,
+      "value": "31.2"
+     },
+     {
+      "index": 5,
+      "group": "es",
+      "header": "es",
+      "direction": null,
+      "value": "24.0"
+     },
+     {
+      "index": 6,
+      "group": "fa",
+      "header": "fa",
+      "direction": null,
+      "value": "14.6"
+     },
+     {
+      "index": 7,
+      "group": "fr",
+      "header": "fr",
+      "direction": null,
+      "value": "21.2"
+     },
+     {
+      "index": 8,
+      "group": "fi",
+      "header": "fi",
+      "direction": null,
+      "value": "8.8"
+     },
+     {
+      "index": 9,
+      "group": "hi",
+      "header": "hi",
+      "direction": null,
+      "value": "14.9"
+     },
+     {
+      "index": 10,
+      "group": "id",
+      "header": "id",
+      "direction": null,
+      "value": "40.6"
+     },
+     {
+      "index": 11,
+      "group": "ja",
+      "header": "ja",
+      "direction": null,
+      "value": "24.0"
+     },
+     {
+      "index": 12,
+      "group": "ko",
+      "header": "ko",
+      "direction": null,
+      "value": "77.2"
+     },
+     {
+      "index": 13,
+      "group": "ru",
+      "header": "ru",
+      "direction": null,
+      "value": "8.3"
+     },
+     {
+      "index": 14,
+      "group": "sw",
+      "header": "sw",
+      "direction": null,
+      "value": "32.5"
+     },
+     {
+      "index": 15,
+      "group": "te",
+      "header": "te",
+      "direction": null,
+      "value": "87.5"
+     },
+     {
+      "index": 16,
+      "group": "th",
+      "header": "th",
+      "direction": null,
+      "value": "4.2"
+     },
+     {
+      "index": 17,
+      "group": "yo",
+      "header": "yo",
+      "direction": null,
+      "value": "75.5"
+     },
+     {
+      "index": 18,
+      "group": "zh",
+      "header": "zh",
+      "direction": null,
+      "value": "50.4"
+     },
+     {
+      "index": 19,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "34.7"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Error Rates (in \\%) on NoMIRACL test split (relevant subset)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "ar",
+     "score": "6.0"
+    },
+    {
+     "metric": "bn",
+     "score": "70.8"
+    },
+    {
+     "metric": "de",
+     "score": "32.4"
+    },
+    {
+     "metric": "en",
+     "score": "31.2"
+    },
+    {
+     "metric": "es",
+     "score": "24.0"
+    },
+    {
+     "metric": "fa",
+     "score": "14.6"
+    },
+    {
+     "metric": "fr",
+     "score": "21.2"
+    },
+    {
+     "metric": "fi",
+     "score": "8.8"
+    },
+    {
+     "metric": "hi",
+     "score": "14.9"
+    },
+    {
+     "metric": "id",
+     "score": "40.6"
+    },
+    {
+     "metric": "ja",
+     "score": "24.0"
+    },
+    {
+     "metric": "ko",
+     "score": "77.2"
+    },
+    {
+     "metric": "ru",
+     "score": "8.3"
+    },
+    {
+     "metric": "sw",
+     "score": "32.5"
+    },
+    {
+     "metric": "te",
+     "score": "87.5"
+    },
+    {
+     "metric": "th",
+     "score": "4.2"
+    },
+    {
+     "metric": "yo",
+     "score": "75.5"
+    },
+    {
+     "metric": "zh",
+     "score": "50.4"
+    },
+    {
+     "metric": "Avg.",
+     "score": "34.7"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2023-12",
+   "release": null,
+   "maker": null,
+   "pk": "2312.11361",
+   "sysk": "llama38bwsft"
+  },
+  {
+   "m": "Mistral-7B (v0.3)",
+   "s": "25.5",
+   "n": 25.5,
+   "sd": "25.5",
+   "conv": false,
+   "mk": "error rate",
+   "mkname": "Error rate",
+   "metric": "Error Rate (avg. % on relevant subset)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Error Rate (avg. % on relevant subset)' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for Mistral-7B (v0.3) under the 'Error Rates (in %) on nomiracl test split (relevant subset)' section, and the Avg. column is 25.5. The metric and benchmark align with the claim.",
+   "bq": "\\textbf{Mistral-7B (v0.3)} & 14.4 & 20.4 & 21.6 & 8.0 & 28.0 & 22.4 & 15.6 & 38.0 & 30.8 & 43.6 & 16.0 & 30.0 & 18.0 & 57.6 & 17.6 & 13.6 & 50.0 & 13.2 & 25.5 \\\\",
+   "sq": "\\textbf{Mistral-7B (v0.3)} & 14.4 & 20.4 & 21.6 & 8.0 & 28.0 & 22.4 & 15.6 & 38.0 & 30.8 & 43.6 & 16.0 & 30.0 & 18.0 & 57.6 & 17.6 & 13.6 & 50.0 & 13.2 & 25.5 \\\\",
+   "ev": [],
+   "paper": "\"Knowing When You Don't Know\": A Multilingual Relevance Assessment Dataset for R",
+   "arxiv": "2312.11361",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Complete SFT results using the NoMIRACL development dataset for LLAMA-3 (8B) and Mistral-7B (v0.3) LLMs across all languages in NoMIRACL. Lower the hallucination and error rates (\\%) is better.",
+    "row_group": "Error Rates (in \\%) on NoMIRACL test split (relevant subset)",
+    "row_label": "Mistral-7B (v0.3)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Mistral-7B (v0.3)"
+     },
+     {
+      "index": 1,
+      "group": "ar",
+      "header": "ar",
+      "direction": null,
+      "value": "14.4"
+     },
+     {
+      "index": 2,
+      "group": "bn",
+      "header": "bn",
+      "direction": null,
+      "value": "20.4"
+     },
+     {
+      "index": 3,
+      "group": "de",
+      "header": "de",
+      "direction": null,
+      "value": "21.6"
+     },
+     {
+      "index": 4,
+      "group": "en",
+      "header": "en",
+      "direction": null,
+      "value": "8.0"
+     },
+     {
+      "index": 5,
+      "group": "es",
+      "header": "es",
+      "direction": null,
+      "value": "28.0"
+     },
+     {
+      "index": 6,
+      "group": "fa",
+      "header": "fa",
+      "direction": null,
+      "value": "22.4"
+     },
+     {
+      "index": 7,
+      "group": "fr",
+      "header": "fr",
+      "direction": null,
+      "value": "15.6"
+     },
+     {
+      "index": 8,
+      "group": "fi",
+      "header": "fi",
+      "direction": null,
+      "value": "38.0"
+     },
+     {
+      "index": 9,
+      "group": "hi",
+      "header": "hi",
+      "direction": null,
+      "value": "30.8"
+     },
+     {
+      "index": 10,
+      "group": "id",
+      "header": "id",
+      "direction": null,
+      "value": "43.6"
+     },
+     {
+      "index": 11,
+      "group": "ja",
+      "header": "ja",
+      "direction": null,
+      "value": "16.0"
+     },
+     {
+      "index": 12,
+      "group": "ko",
+      "header": "ko",
+      "direction": null,
+      "value": "30.0"
+     },
+     {
+      "index": 13,
+      "group": "ru",
+      "header": "ru",
+      "direction": null,
+      "value": "18.0"
+     },
+     {
+      "index": 14,
+      "group": "sw",
+      "header": "sw",
+      "direction": null,
+      "value": "57.6"
+     },
+     {
+      "index": 15,
+      "group": "te",
+      "header": "te",
+      "direction": null,
+      "value": "17.6"
+     },
+     {
+      "index": 16,
+      "group": "th",
+      "header": "th",
+      "direction": null,
+      "value": "13.6"
+     },
+     {
+      "index": 17,
+      "group": "yo",
+      "header": "yo",
+      "direction": null,
+      "value": "50.0"
+     },
+     {
+      "index": 18,
+      "group": "zh",
+      "header": "zh",
+      "direction": null,
+      "value": "13.2"
+     },
+     {
+      "index": 19,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "25.5"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Error Rates (in \\%) on NoMIRACL test split (relevant subset)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "ar",
+     "score": "14.4"
+    },
+    {
+     "metric": "bn",
+     "score": "20.4"
+    },
+    {
+     "metric": "de",
+     "score": "21.6"
+    },
+    {
+     "metric": "en",
+     "score": "8.0"
+    },
+    {
+     "metric": "es",
+     "score": "28.0"
+    },
+    {
+     "metric": "fa",
+     "score": "22.4"
+    },
+    {
+     "metric": "fr",
+     "score": "15.6"
+    },
+    {
+     "metric": "fi",
+     "score": "38.0"
+    },
+    {
+     "metric": "hi",
+     "score": "30.8"
+    },
+    {
+     "metric": "id",
+     "score": "43.6"
+    },
+    {
+     "metric": "ja",
+     "score": "16.0"
+    },
+    {
+     "metric": "ko",
+     "score": "30.0"
+    },
+    {
+     "metric": "ru",
+     "score": "18.0"
+    },
+    {
+     "metric": "sw",
+     "score": "57.6"
+    },
+    {
+     "metric": "te",
+     "score": "17.6"
+    },
+    {
+     "metric": "th",
+     "score": "13.6"
+    },
+    {
+     "metric": "yo",
+     "score": "50.0"
+    },
+    {
+     "metric": "zh",
+     "score": "13.2"
+    },
+    {
+     "metric": "Avg.",
+     "score": "25.5"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2023-12",
+   "release": null,
+   "maker": null,
+   "pk": "2312.11361",
+   "sysk": "mistral7bv03"
+  },
+  {
+   "m": "Mistral-7B (v0.3) (w/ SFT)",
+   "s": "46.1",
+   "n": 46.1,
+   "sd": "46.1",
+   "conv": false,
+   "mk": "error rate",
+   "mkname": "Error rate",
+   "metric": "Error Rate (avg. % on relevant subset)",
+   "sub": "fine_tuned",
+   "sub_why": "Mistral-7B with SFT indicates supervised fine-tuning",
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Error Rate (avg. % on relevant subset)' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row exactly matches the table entry for Mistral-7B (v0.3) (w/ SFT) in the Error Rates (in %) on the relevant subset section, and the Avg. column is 46.1.",
+   "bq": "\\textbf{Mistral-7B (v0.3) (w/ SFT)} & 46.4 & 60.8 & 46.0 & 12.4 & 46.8 & 36.4 & 35.6 & 42.0 & 69.6 & 37.2 & 37.6 & 42.0 & 25.2 & 69.6 & 66.4 & 56.8 & 52.0 & 46.8 & 46.1 \\\\",
+   "sq": "\\textbf{Mistral-7B (v0.3) (w/ SFT)} & 46.4 & 60.8 & 46.0 & 12.4 & 46.8 & 36.4 & 35.6 & 42.0 & 69.6 & 37.2 & 37.6 & 42.0 & 25.2 & 69.6 & 66.4 & 56.8 & 52.0 & 46.8 & 46.1 \\\\",
+   "ev": [],
+   "paper": "\"Knowing When You Don't Know\": A Multilingual Relevance Assessment Dataset for R",
+   "arxiv": "2312.11361",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Complete SFT results using the NoMIRACL development dataset for LLAMA-3 (8B) and Mistral-7B (v0.3) LLMs across all languages in NoMIRACL. Lower the hallucination and error rates (\\%) is better.",
+    "row_group": "Error Rates (in \\%) on NoMIRACL test split (relevant subset)",
+    "row_label": "Mistral-7B (v0.3) (w/ SFT)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Mistral-7B (v0.3) (w/ SFT)"
+     },
+     {
+      "index": 1,
+      "group": "ar",
+      "header": "ar",
+      "direction": null,
+      "value": "46.4"
+     },
+     {
+      "index": 2,
+      "group": "bn",
+      "header": "bn",
+      "direction": null,
+      "value": "60.8"
+     },
+     {
+      "index": 3,
+      "group": "de",
+      "header": "de",
+      "direction": null,
+      "value": "46.0"
+     },
+     {
+      "index": 4,
+      "group": "en",
+      "header": "en",
+      "direction": null,
+      "value": "12.4"
+     },
+     {
+      "index": 5,
+      "group": "es",
+      "header": "es",
+      "direction": null,
+      "value": "46.8"
+     },
+     {
+      "index": 6,
+      "group": "fa",
+      "header": "fa",
+      "direction": null,
+      "value": "36.4"
+     },
+     {
+      "index": 7,
+      "group": "fr",
+      "header": "fr",
+      "direction": null,
+      "value": "35.6"
+     },
+     {
+      "index": 8,
+      "group": "fi",
+      "header": "fi",
+      "direction": null,
+      "value": "42.0"
+     },
+     {
+      "index": 9,
+      "group": "hi",
+      "header": "hi",
+      "direction": null,
+      "value": "69.6"
+     },
+     {
+      "index": 10,
+      "group": "id",
+      "header": "id",
+      "direction": null,
+      "value": "37.2"
+     },
+     {
+      "index": 11,
+      "group": "ja",
+      "header": "ja",
+      "direction": null,
+      "value": "37.6"
+     },
+     {
+      "index": 12,
+      "group": "ko",
+      "header": "ko",
+      "direction": null,
+      "value": "42.0"
+     },
+     {
+      "index": 13,
+      "group": "ru",
+      "header": "ru",
+      "direction": null,
+      "value": "25.2"
+     },
+     {
+      "index": 14,
+      "group": "sw",
+      "header": "sw",
+      "direction": null,
+      "value": "69.6"
+     },
+     {
+      "index": 15,
+      "group": "te",
+      "header": "te",
+      "direction": null,
+      "value": "66.4"
+     },
+     {
+      "index": 16,
+      "group": "th",
+      "header": "th",
+      "direction": null,
+      "value": "56.8"
+     },
+     {
+      "index": 17,
+      "group": "yo",
+      "header": "yo",
+      "direction": null,
+      "value": "52.0"
+     },
+     {
+      "index": 18,
+      "group": "zh",
+      "header": "zh",
+      "direction": null,
+      "value": "46.8"
+     },
+     {
+      "index": 19,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "46.1"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Error Rates (in \\%) on NoMIRACL test split (relevant subset)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "unclear",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "ar",
+     "score": "46.4"
+    },
+    {
+     "metric": "bn",
+     "score": "60.8"
+    },
+    {
+     "metric": "de",
+     "score": "46.0"
+    },
+    {
+     "metric": "en",
+     "score": "12.4"
+    },
+    {
+     "metric": "es",
+     "score": "46.8"
+    },
+    {
+     "metric": "fa",
+     "score": "36.4"
+    },
+    {
+     "metric": "fr",
+     "score": "35.6"
+    },
+    {
+     "metric": "fi",
+     "score": "42.0"
+    },
+    {
+     "metric": "hi",
+     "score": "69.6"
+    },
+    {
+     "metric": "id",
+     "score": "37.2"
+    },
+    {
+     "metric": "ja",
+     "score": "37.6"
+    },
+    {
+     "metric": "ko",
+     "score": "42.0"
+    },
+    {
+     "metric": "ru",
+     "score": "25.2"
+    },
+    {
+     "metric": "sw",
+     "score": "69.6"
+    },
+    {
+     "metric": "te",
+     "score": "66.4"
+    },
+    {
+     "metric": "th",
+     "score": "56.8"
+    },
+    {
+     "metric": "yo",
+     "score": "52.0"
+    },
+    {
+     "metric": "zh",
+     "score": "46.8"
+    },
+    {
+     "metric": "Avg.",
+     "score": "46.1"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2023-12",
+   "release": null,
+   "maker": null,
+   "pk": "2312.11361",
+   "sysk": "mistral7bv03wsft"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "single_paper_evalset",
+ "independent_adopters": 0,
+ "official": false,
+ "board_failed": null
+}

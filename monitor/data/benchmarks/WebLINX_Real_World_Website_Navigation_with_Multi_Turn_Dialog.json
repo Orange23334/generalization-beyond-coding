@@ -1,0 +1,3189 @@
+{
+ "name": "WebLINX (Real-World Website Navigation with Multi-Turn Dialogue)",
+ "short": "WebLINX (Real-World Website Navigation with…)",
+ "tier": "D1",
+ "tier_reason": "2 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+ "run_value": {
+  "tier": "D1",
+  "reason": "2 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": 2300,
+  "needs_env": [
+   "a live web environment"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "Conversational web navigation / web agents (multi-turn dialogue browser control)",
+ "year": 2024,
+ "sota_claim": "28.88 (overall micro-avg, test-OOD)",
+ "openness": "open-weights",
+ "primary_metric": "score",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "score": {
+   "names": [
+    "overall score",
+    "turn level score"
+   ],
+   "quote": "Finally, we compute the \\textbf{overall score} using the \\textbf{micro-average} of turn-level scores.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "intent match im": {
+   "names": [
+    "Intent Match (IM)"
+   ],
+   "quote": "Given prediction $a'$ and reference $a$, the intent match is $ \\textsc{IM}(a',a)=1$ if the intents are equal, otherwise $\\textsc{IM}(a',a)=0$.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "element similarity usi": {
+   "names": [
+    "Element Similarity using IoU"
+   ],
+   "quote": "For actions with elements as arguments (\\texttt{click}, \\texttt{textinput}, \\texttt{submit}), we compute the \\textbf{intersection over union} (\\textbf{IoU}; \\citealt{jaccard1912distribution}).",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "f1": {
+   "names": [
+    "Text Similarity using F1"
+   ],
+   "quote": "To measure lexical similarity of text arguments in \\texttt{say} and \\texttt{textinput}, we calculate \\textbf{chrF} \\cite{popovic-2015-chrf}, an F1-score for character n-gram matches (we use the default setting of $n=6$).",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "urlf": {
+   "names": [
+    "URLF"
+   ],
+   "quote": "In the case of \\texttt{load} intent, URLs follow a structure that can be consistently segmented, which leads us to apply the F1-score on segments instead of n-grams; we call this measure \\textbf{URLF}.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "overall": {
+   "names": [
+    "Overall"
+   ],
+   "quote": "WebLINX’s composite overall score is a micro-average of turn-level scores across its component criteria; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "recall": {
+   "names": [
+    "Recall@1/5/10"
+   ],
+   "quote": "A top-k recall measure reporting whether the correct item appears in the top 1, 5, or 10 results; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "accuracy": {
+   "names": [
+    "Step Accuracy"
+   ],
+   "quote": "The percentage of steps answered correctly; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "coverage": {
+   "names": [
+    "coverage"
+   ],
+   "quote": "The fraction of relevant cases or outputs that are covered by the system; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 171,
+ "papers": 10,
+ "rowcount": 16,
+ "when": "2024-02",
+ "ver": "e12",
+ "arxiv": "2402.05930",
+ "rows": [
+  {
+   "m": "Replay fine-tuning with generic instruction-following data on WebLINX demonstrations",
+   "s": "32.86% accuracy",
+   "n": 32.86,
+   "sd": "32.9",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": "fine_tuned",
+   "sub_why": "Train with Weblinx demonstrations using original paper hyperparameters",
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly states: 'Without any replay data, we get 32.86% accuracy' on WebLINX while fine-tuning Llama 3.1-8B Instruct. The claimed row describes the no-replay baseline for replay fine-tuning with generic instruction-following data, so the number matches this benchmark and metric. The method name is a descriptive sentence fragment rather than a formal system name.",
+   "bq": "We study supervised agent training and evaluation following Weblinx \\citep{lu2024weblinx} and fine-tuning Llama 3.1 8B Instruct on a fixed number of target demonstrations.",
+   "sq": "Without any replay data, we get 32.86\\% accuracy following the original hyper-parameters.",
+   "ev": [],
+   "paper": "Replaying pre-training data improves fine-tuning",
+   "arxiv": "2603.04964",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "Weblinx replay fine-tuning",
+     "method_type": "single_agent",
+     "method_type_reason": "This is a SOLVER: a single fine-tuned Llama 3.1-8B Instruct model is used to perform web navigation from demonstrations. It is not the benchmark environment and there is no inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "without any replay data, original hyper-parameters",
+       "score": "32.86% accuracy",
+       "quote": "Without any replay data, we get 32.86\\% accuracy following the original hyper-parameters.",
+       "verified": true
+      },
+      {
+       "setting": "with generic instruction-following replay (OpenHermes, UltraChat)",
+       "score": "improves accuracy by up to 4.5%",
+       "quote": "We find that mixing generic instruction following data (OpenHermes, UltraChat) improves accuracy by up to 4.5\\%.",
+       "verified": false
+      },
+      {
+       "setting": "with Mind2Web replay",
+       "score": "less than generic replay; not numerically specified",
+       "quote": "This is even better than replaying demonstrations from an alternative web agent task (Mind2Web).",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "We find that when training on web agents data under the hyperparameters from the original paper, there is a consistent advantage to replaying instruction following data under their offline scoring procedure.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We fine-tune Llama 3.1-8B Instruct on Weblinx demonstrations.",
+       "roles": [
+        "locates_score",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "We find that when training on web agents data under the hyperparameters from the original paper, there is a consistent advantage to replaying instruction following data under their offline scoring procedure.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "trained_on_benchmark_quote": "We fine-tune Llama 3.1-8B Instruct on Weblinx demonstrations.",
+     "repro_evidence": "The paper gives the backbone, training setup, and headline result, but only as a fine-tuning study with limited implementation detail in the excerpt; it does not provide a fully runnable benchmark harness here.",
+     "evaluated_target": "variant",
+     "parent_score": "32.86% accuracy",
+     "confidence": 0.93
+    },
+    "n_changed": 11
+   },
+   "backbone": "Llama 3.1-8B Instruct",
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.04964",
+   "sysk": "replayfinetuningwithgeneric"
+  },
+  {
+   "m": "WebLINX (ours)",
+   "s": "43.0",
+   "n": 43.0,
+   "sd": "43.0",
+   "conv": false,
+   "mk": "overall score",
+   "mkname": "overall score",
+   "metric": "Overall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall",
+    "why": "this row reports Overall; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — named only `Ours`",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row explicitly says \"WebLINX (ours)\" and the number 43.0 appears in the score column for that row; the surrounding context indicates this is the WebLINX benchmark table. The method name refers to the authors' own system, not a fragment.",
+   "bq": "\nWebLINX  (ours)                                      & \\cmark        & \\cmark          & \\cmark          & 155              & 2337              & 1775                            & 43.0                              & Real-world       ",
+   "sq": "WebLINX  (ours)                                      & \\cmark        & \\cmark          & \\cmark          & 155              & 2337              & 1775                            & 43.0                              & Real-world       \\",
+   "ev": [
+    {
+     "quote": "\n    \\caption{WebLINX is the first benchmark featuring real-world websites with multi-turn dialogue. The columns indicate: use of multi-turn dialogue (\\textit{Chat}), if tasks are general or specialized (\\textit{Gener.}), a web browser is used (\\textit{Browse}), number of app/website domains (\\textit{# Dom.}), number of instances (\\textit{# Inst.}), average number of HTML elements per page (\\textit{Avg. \\# El.}), average number of turns per instance (\\textit{Avg. \\# Turns}).",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "WebLINX  (ours)                                      & \\cmark        & \\cmark          & \\cmark          & 155              & 2337              & 1775                            & 43.0                              & Real-world       ",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "WebLINX: Real-World Website Navigation with Multi-Turn Dialogue",
+   "arxiv": "2402.05930",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": null,
+    "row_group": null,
+    "row_label": "WebLINX (ours)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Benchmark",
+      "header": "Benchmark",
+      "direction": null,
+      "value": "WebLINX (ours)"
+     },
+     {
+      "index": 1,
+      "group": "Chat",
+      "header": "Chat",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "Gener.",
+      "header": "Gener.",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 3,
+      "group": "Browse",
+      "header": "Browse",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 4,
+      "group": "\\# Dom.",
+      "header": "\\# Dom.",
+      "direction": null,
+      "value": "155"
+     },
+     {
+      "index": 5,
+      "group": "\\# Inst.",
+      "header": "\\# Inst.",
+      "direction": null,
+      "value": "2337"
+     },
+     {
+      "index": 6,
+      "group": "Avg. \\# El.",
+      "header": "Avg. \\# El.",
+      "direction": null,
+      "value": "1775"
+     },
+     {
+      "index": 7,
+      "group": "Avg. \\# Turns",
+      "header": "Avg. \\# Turns",
+      "direction": null,
+      "value": "43.0"
+     },
+     {
+      "index": 8,
+      "group": "Setting",
+      "header": "Setting",
+      "direction": null,
+      "value": "Real-world \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": [
+    {
+     "header": "\\# Dom.",
+     "value": "155",
+     "group": "\\# Dom.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "\\# Inst.",
+     "value": "2337",
+     "group": "\\# Inst.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg. \\# El.",
+     "value": "1775",
+     "group": "Avg. \\# El.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg. \\# Turns",
+     "value": "43.0",
+     "group": "Avg. \\# Turns",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header names the benchmark’s Overall metric; the row only lists benchmark metadata and no score column.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "previous datasets",
+    "on_what": "task completion with multi-turn dialogue and success without evidence of task-specific training",
+    "why_different_measure": "the paper says the longer demonstrations provide a more accurate, realistic measure of task completion and more opportunities for learning fine-grained skills in a realistic, challenging setting.",
+    "claim_quote_rejected": "WebLINX demonstrations are consistently longer than those of previous datasets, and offer a more accurate, realistic measure of task completion with multi-turn dialogue and success without evidence of task-specific training, and more opportunities for learning fine-grained skills in a realistic, challenging setting.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-02",
+   "release": null,
+   "maker": null,
+   "pk": "2402.05930",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "GAE-Retriever",
+   "s": "Recall@10 of 76.3 on AutoWebGLM and 67.9 on GUIAct",
+   "n": 76.3,
+   "sd": "76.3",
+   "conv": true,
+   "mk": "recall 1 5 10",
+   "mkname": "Recall@1/5/10",
+   "metric": "Recall@1/5/10",
+   "sub": "retrieval",
+   "sub_why": "Contrastive retrieval model built on top of VLM2Vec",
+   "mnote": {
+    "kind": "other",
+    "label": "Recall@1/5/10",
+    "why": "this row reports Recall@1/5/10; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The quoted Recall@10 values (76.3 on AutoWebGLM and 67.9 on GUIAct) ar",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_benchmark",
+   "anote": "The quoted Recall@10 values (76.3 on AutoWebGLM and 67.9 on GUIAct) are from the trajectory retrieval table, not the WebLINX benchmark. The surrounding context explicitly discusses trajectory retrieval models and datasets like AutoWebGLM, GUIAct, and WebArena, which are unrelated to WebLINX.",
+   "bq": null,
+   "sq": "Notably, it reaches a Recall@10 of 76.3 on AutoWebGLM and 67.9 on GUIAct, with Recall@1 consistently above 10.0 across all benchmarks.",
+   "ev": [
+    {
+     "quote": "To create the dataset under a uniform trajectory representation, we collect real-world human trajectories with their action definitions from five GUI sources: Mind2Web \\cite{mind2web}, AutoWebGLM \\cite{autowebglm}, WebArena \\cite{webarena, visualwebarena}, WebLINX \\cite{weblinx}, and GUIAct \\cite{guicourse}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{Overall evaluation. Performance of all methods on each data source, reported in Recall@1/5/10.}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "& \\multicolumn{3}{c}{\\textbf{WebLINX}}",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Universal Retrieval for Multimodal Trajectory Modeling",
+   "arxiv": "2506.22056",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "Evaluation is performed with a batch size of 6 using 8 H800 GPUs on GAE-Bench-lite with the mini candidate sets, requiring 22.5 GPU hours.",
+   "fsq_bad": null,
+   "cpq": "Additionally, textual descriptions are generated for each state, conditioned on the corresponding screenshot, to facilitate subsequent retrieval tasks.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type": "single_agent",
+     "method_type_reason": "GAE-Retriever is a single solver model for the retrieval benchmark, not an environment or benchmark harness, and there is no indication of inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "AutoWebGLM",
+       "score": "Recall@10 of 76.3",
+       "quote": "Notably, it reaches a Recall@10 of 76.3 on AutoWebGLM and 67.9 on GUIAct, with Recall@1 consistently above 10.0 across all benchmarks.",
+       "verified": false
+      },
+      {
+       "setting": "GUIAct",
+       "score": "Recall@10 of 67.9",
+       "quote": "Notably, it reaches a Recall@10 of 76.3 on AutoWebGLM and 67.9 on GUIAct, with Recall@1 consistently above 10.0 across all benchmarks.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "The overview of the GUI Agent Embedding Benchmark (GAE-Bench) series. This table summarizes the six fundamental retrieval tasks and their twelve corresponding subtasks, developed from the predefined extraction schemes in Figure~\\ref{fig:dataset}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Results are given in terms of Recall@1/5/10.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "The overview of the GUI Agent Embedding Benchmark (GAE-Bench) series.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "The retrieval model is trained with Qwen2-VL-Instruct using LoRA with a rank of 8 using 16 NVIDIA H800 GPUs.",
+       "roles": [
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "evaluated_full_set": true,
+     "full_set_quote": "Overall evaluation. Performance of all methods on each data source, reported in Recall@1/5/10.",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark_quote": "We train the model for 256 steps %(equivalent to one epoch) \non GAE-Bench-lite, for 1,044 GPU hours.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper gives implementation details, model choice, and training/evaluation hyperparameters, but no public runnable code or complete end-to-end harness for reproducing the benchmark results is provided in the excerpt.",
+     "evaluated_target": "neither",
+     "confidence": 0.86
+    },
+    "n_changed": 14
+   },
+   "backbone": "Qwen2-VL-Instruct",
+   "year": 2025,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.22056",
+   "sysk": "gaeretriever"
+  },
+  {
+   "m": "InSTA",
+   "s": "+149.0%",
+   "n": 149.0,
+   "sd": "149",
+   "conv": true,
+   "mk": "step accuracy",
+   "mkname": "Step Accuracy",
+   "metric": "Step Accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Step Accuracy",
+    "why": "this row reports Step Accuracy; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted +149.0% appears in the paper’s narrative summary of improve",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "microsoft/playwright",
+   "cov": "unrelated",
+   "pushed": "2026-07-22T21:51:01Z",
+   "archived": false,
+   "stars": 93286,
+   "official": "no_someone_elses",
+   "attr": "wrong_method",
+   "anote": "The quoted +149.0% appears in the paper’s narrative summary of improvement on WebLINX when adding InSTA data to agents trained on all human data. The surrounding context mentions Llama-3.1-70B-Instruct only for a separate zero-shot result and other improvement numbers, not this +149.0% figure as a row for that backbone. So the number is real but does not clearly belong to the claimed method/backbone row.",
+   "bq": "In data-limited settings derived from Mind2Web and WebLINX, we improve Step Accuracy by up to +89.5% and +122.1%, respectively, when training agents on mixtures of data from our pipeline and human data.",
+   "sq": "When training agents with all human data from these benchmarks, agents fail to generalize to diverse real sites, and adding our data improves their generalization by +149.0% for WebLINX and +156.3% for Mind2Web.",
+   "ev": [],
+   "paper": "Towards Internet-Scale Training For Agents",
+   "arxiv": "2502.06776",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "In a data-limited setting derived from WebLINX (Lù et al., 2024 ) and Mind2Web (Deng et al., 2023 ) , agents trained on our data scale faster",
+   "fsq_bad": null,
+   "cpq": "In data-limited settings derived from Mind2Web and WebLINX, we improve Step Accuracy by up to +89.5% and +122.1%, respectively, when training agents on mixtures of data from our pipeline and human data.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "method_type_reason": "InSTA is the paper's SOLVER/data-generation pipeline using language-model agents to attempt the benchmark tasks; it is not the benchmark environment. It dispatches LLM agents to complete tasks and evaluates their trajectories.",
+     "score_settings": [
+      {
+       "setting": "generalization on WebLINX when training agents with all available human data",
+       "score": "+149.0%",
+       "quote": "When training agents with all human data from these benchmarks, agents fail to generalize to diverse real sites, and adding our data improves their generalization by +149.0% for WebLINX and +156.3% for Mind2Web.",
+       "verified": false
+      },
+      {
+       "setting": "data-limited setting derived from WebLINX",
+       "score": "+122.1% Step Accuracy",
+       "quote": "In data-limited settings derived from Mind2Web and WebLINX, we improve Step Accuracy by up to +89.5% and +122.1% respectively, when training agents on mixtures of data from our pipeline, and human data.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "In data-limited settings derived from Mind2Web and WebLINX, we improve Step Accuracy by up to +89.5% and +122.1% respectively, when training agents on mixtures of data from our pipeline, and human data.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We compare the performance of agents trained on data from the InSTA pipeline to agents trained on human demonstrations from WebLINX (Lù et al., 2024 ) and Mind2Web (Deng et al., 2023 ) , two recent and popular benchmarks for web navigation.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "In data-limited settings derived from Mind2Web and WebLINX, we improve Step Accuracy by up to +89.5% and +122.1% respectively, when training agents on mixtures of data from our pipeline, and human data.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "In data-limited settings derived from Mind2Web and WebLINX, we improve Step Accuracy by up to +89.5% and +122.1% respectively, when training agents on mixtures of data from our pipeline, and human data.",
+     "full_set_quote": "These steps produce high-quality demonstrations in which agents successfully completed tasks on diverse websites. We sample 500 demonstrations uniformly at random from this pool to create a diverse test set, and employ the remaining demonstrations to train agents on a mix of real and synthetic data.",
+     "changed_protocol_quote": "We sample 500 demonstrations uniformly at random from this pool to create a diverse test set, and employ the remaining demonstrations to train agents on a mix of real and synthetic data.",
+     "trained_on_benchmark_quote": "We compare the performance of agents trained on data from the InSTA pipeline to agents trained on human demonstrations from WebLINX (Lù et al., 2024 ) and Mind2Web (Deng et al., 2023 ) , two recent and popular benchmarks for web navigation.",
+     "sampling": "single",
+     "sampling_quote": "Llama-3.1-70B-Instruct solves 16.7% of zero-shot tasks with a judge confidence of conf = 1.",
+     "repro_evidence": "Code for the pipeline will be available at: data-for-agents.github.io .",
+     "confidence": 0.91
+    },
+    "n_changed": 12
+   },
+   "backbone": "Llama-3.1-70B-Instruct",
+   "year": 2025,
+   "when": "2025-02",
+   "release": null,
+   "maker": null,
+   "pk": "2502.06776",
+   "sysk": "insta"
+  },
+  {
+   "m": "history compressor approach",
+   "s": "34.72",
+   "n": 34.72,
+   "sd": "34.7",
+   "conv": true,
+   "mk": "overall score",
+   "mkname": "overall score",
+   "metric": "Overall micro average accuracy; overall intent-match accuracy; element-group IoU accuracy; text-group F1 accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall micro average ",
+    "why": "this row reports Overall micro average accuracy; overall intent-match accuracy; element-group IoU accuracy; text-group F1 accuracy; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The quoted row is from the Mind2Web results table (metrics: Element/Ma",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_benchmark",
+   "anote": "The quoted row is from the Mind2Web results table (metrics: Element/Macro Element/Step/Macro Step accuracy), not WebLINX. The claimed WebLINX metrics do not match the surrounding context, so 34.72 is not this method's WebLINX score here. Also, 'history compressor approach' is a sentence fragment, not a named system.",
+   "bq": "Experiments are conducted on the Mind2Web and WebLINX datasets to evaluate the effectiveness of our approach.",
+   "sq": "Ours & {\\textbf{34.72}} & {\\textbf{88.35}} & {\\textbf{37.33}} & {\\textbf{32.57}} \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Results of different approaches on the WebLINX test-iid dataset. MindAct is the baseline approach without history inputs \\cite{deng2024mind2web}. PPruning and LLM correspond to the alternative pruning-based compressor and zero-shot LLM compressor, respectively, see Section \\ref{sec:alter}. Ours indicates our history compressor approach.}",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "{Ours} & {\\textbf{34.72}} & {\\textbf{88.35}} & {\\textbf{37.33}} & {\\textbf{32.57}} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Turbocharging Web Automation: The Impact of Compressed History States",
+   "arxiv": "2507.21369",
+   "raw": "history compressor approach",
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We evaluate our model on the Test\\_iid split, containing 100 demos and 4,318 turns with similar tasks and websites in the training set to test the in-domain generalization of the model.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Results of different approaches on the WebLINX test-iid dataset. MindAct is the baseline approach without history inputs . PPruning and LLM correspond to the alternative pruning-based compressor and zero-shot LLM compressor, respectively, see Section . Ours indi",
+    "row_group": null,
+    "row_label": "Ours",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Ours"
+     },
+     {
+      "index": 1,
+      "group": "Overall",
+      "header": "Micro Avg ()",
+      "direction": "higher_is_better",
+      "value": "34.72"
+     },
+     {
+      "index": 2,
+      "group": "Overall",
+      "header": "Intent-Match ()",
+      "direction": "higher_is_better",
+      "value": "88.35"
+     },
+     {
+      "index": 3,
+      "group": "Element-group",
+      "header": "IoU ()",
+      "direction": "higher_is_better",
+      "value": "37.33"
+     },
+     {
+      "index": 4,
+      "group": "Text-Group",
+      "header": "F1 ()",
+      "direction": "higher_is_better",
+      "value": "32.57"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Micro Avg ()",
+     "score": "34.72"
+    },
+    {
+     "metric": "Intent-Match ()",
+     "score": "88.35"
+    },
+    {
+     "metric": "IoU ()",
+     "score": "37.33"
+    },
+    {
+     "metric": "F1 ()",
+     "score": "32.57"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "Ours",
+     "method_type_reason": "This is a single solver model for the benchmark tasks: the paper’s own web automation system with a history compressor feeding a transformer, not the benchmark environment or a multi-agent setup.",
+     "score_settings": [
+      {
+       "setting": "WebLINX test-iid, Overall Micro Avg",
+       "score": "34.72",
+       "quote": "Ours & {\\textbf{34.72}} & {\\textbf{88.35}} & {\\textbf{37.33}} & {\\textbf{32.57}} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "WebLINX test-iid, Overall Intent-Match",
+       "score": "88.35",
+       "quote": "Ours & {\\textbf{34.72}} & {\\textbf{88.35}} & {\\textbf{37.33}} & {\\textbf{32.57}} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "WebLINX test-iid, Element-Group IoU",
+       "score": "37.33",
+       "quote": "Ours & {\\textbf{34.72}} & {\\textbf{88.35}} & {\\textbf{37.33}} & {\\textbf{32.57}} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "WebLINX test-iid, Text-Group F1",
+       "score": "32.57",
+       "quote": "Ours & {\\textbf{34.72}} & {\\textbf{88.35}} & {\\textbf{37.33}} & {\\textbf{32.57}} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We benchmark our model on the challenging Mind2Web \\cite{deng2024mind2web} and WebLINX \\cite{lu2024WebLINX} datasets.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Results are carried out on the challenging Mind2Web \\cite{deng2024mind2web}, and WebLINX \\cite{lu2024WebLINX} datasets.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "Results of different approaches on the WebLINX test-iid dataset.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "full_set_quote": "We evaluate our model on the Test_iid split, containing 100 demos and 4,318 turns with similar tasks and websites in the training set to test the in-domain generalization of the model.",
+     "trained_on_benchmark": false,
+     "trained_on_benchmark_quote": null,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper provides dataset/split details, metrics, model backbone, and implementation details, but not a public runnable harness or full code in the excerpt.",
+     "confidence": 0.94
+    },
+    "n_changed": 11
+   },
+   "backbone": "flan-T5-base",
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.21369",
+   "sysk": "historycompressorapproach"
+  },
+  {
+   "m": "UEC",
+   "s": "53.33",
+   "n": 53.33,
+   "sd": "53.3",
+   "conv": true,
+   "mk": "mean average precision",
+   "mkname": "Mean Average Precision (MAP)",
+   "metric": "Mean Average Precision (MAP)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Mean Average Precision",
+    "why": "this row reports Mean Average Precision (MAP); this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) MLAI-Yonsei/UEC",
+   "url": "MLAI-Yonsei/UEC",
+   "cov": "partial",
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted table row is the Avg. MAP row for the reranking benchmark, and the final value 53.33 is the UEC column. The surrounding context explicitly says UEC achieves the highest average performance overall.",
+   "bq": null,
+   "sq": "\\rowcolor{avgrowgray}\n\\textbf{Avg. MAP} & 48.11 & 49.21 & 49.28 & \\underline{52.78} & 49.85 & 50.64 & 50.07 & 49.55 & 51.54 & \\textbf{53.33} \\\\",
+   "ev": [
+    {
+     "quote": "Table~\\ref{tab:reranking} presents the results of reranking experiments on five benchmark datasets: Alloprof~\\citep{lefebvre2023alloprof}, T2~\\citep{xie2023t2ranking}, VoyageMMarco~\\citep{clavie2023jacolbert}, WebLINXCandidates~\\citep{lu2024weblinx}, WikipediaReranking.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "WebLINXCandidatesReranking & 13.72 & 10.84 & 13.51 & \\textbf{18.02} & 13.88 & 14.73 & 14.32 & 13.73 & 15.49 & \\underline{17.65} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Uncertainty-driven Embedding Convolution",
+   "arxiv": "2507.20718",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of Reranking performance. The best and second-best results per dataset are bolded and underlined. UEC achieves the hightest average performance overall. avgrowgraygray0.9 width=",
+    "row_group": null,
+    "row_label": "Avg. MAP",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-5 (lr)6-8 (lr)9-10 Dataset",
+      "direction": null,
+      "value": "Avg. MAP"
+     },
+     {
+      "index": 1,
+      "group": "Individual Models",
+      "header": "BGE",
+      "direction": null,
+      "value": "48.11"
+     },
+     {
+      "index": 2,
+      "group": "Individual Models",
+      "header": "E5",
+      "direction": null,
+      "value": "49.21"
+     },
+     {
+      "index": 3,
+      "group": "Individual Models",
+      "header": "GTE",
+      "direction": null,
+      "value": "49.28"
+     },
+     {
+      "index": 4,
+      "group": "Individual Models",
+      "header": "GTE-MB",
+      "direction": null,
+      "value": "52.78"
+     },
+     {
+      "index": 5,
+      "group": "Model Merging",
+      "header": "Uniform",
+      "direction": null,
+      "value": "49.85"
+     },
+     {
+      "index": 6,
+      "group": "Model Merging",
+      "header": "Weighted",
+      "direction": null,
+      "value": "50.64"
+     },
+     {
+      "index": 7,
+      "group": "Model Merging",
+      "header": "TaskArith",
+      "direction": null,
+      "value": "50.07"
+     },
+     {
+      "index": 8,
+      "group": "Ensemble",
+      "header": "Uniform",
+      "direction": null,
+      "value": "49.55"
+     },
+     {
+      "index": 9,
+      "group": "Ensemble",
+      "header": "Weighted",
+      "direction": null,
+      "value": "51.54"
+     },
+     {
+      "index": 10,
+      "group": "2*UEC",
+      "header": "2*UEC",
+      "direction": null,
+      "value": "53.33"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "BGE",
+     "value": "48.11",
+     "group": "Individual Models",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "E5",
+     "value": "49.21",
+     "group": "Individual Models",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "GTE",
+     "value": "49.28",
+     "group": "Individual Models",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "GTE-MB",
+     "value": "52.78",
+     "group": "Individual Models",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Uniform",
+     "value": "49.85",
+     "group": "Model Merging",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Weighted",
+     "value": "50.64",
+     "group": "Model Merging",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "TaskArith",
+     "value": "50.07",
+     "group": "Model Merging",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Uniform",
+     "value": "49.55",
+     "group": "Ensemble",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Weighted",
+     "value": "51.54",
+     "group": "Ensemble",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "2*UEC",
+     "value": "53.33",
+     "group": "2*UEC",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "2*UEC",
+     "value": "53.33",
+     "group": "2*UEC"
+    }
+   ],
+   "align_why": "The row’s only non-standard paper-defined score is the `2*UEC` column, while `Avg. MAP` is not the benchmark WebLINX metric `Overall`.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Extensive experiments on diverse benchmarks demonstrate that UEC consistently improves both performance and robustness by leveraging principled uncertainty modeling.",
+    "claims_to_beat": "None stated in that sentence",
+    "on_what": "performance and robustness",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "BGE, E5, GTE, GTE-MB",
+     "backbone_quote": "\n\\multicolumn{4}{c|}{\\textbf{Individual Models}} \n & \\multicolumn{3}{c|}{\\textbf{Model Merging}} \n & \\multicolumn{2}{c|}{\\textbf{Ensemble}}\n & \\multirow{2}{*}{\\textbf{UEC}}\\\\\n\\cmidrule(lr){2-5} \\cmidrule(lr){6-8} \\cmidrule(lr){9-10}\n\\textbf{Dataset} & \n\\textbf{BGE} & \\textbf{E5} & \\textbf{GTE} & \\textbf{GTE-MB} & \n\\textbf{Uniform} & \\textbf{Weighted} & \\textbf{TaskArith} & \n\\textbf{Uniform}  & \\textbf{Weighted} \\\\",
+     "method_type_reason": "UEC is a solver / scoring method for reranking, not an environment or benchmark harness. The table reports its reranking performance on benchmark datasets.",
+     "score_settings": [
+      {
+       "setting": "Avg. MAP across AlloprofReranking, T2Reranking, VoyageMMarcoReranking, WebLINXCandidatesReranking, WikipediaRerankingMultilingual",
+       "score": "53.33",
+       "quote": "\\rowcolor{avgrowgray}\n\\textbf{Avg. MAP} & 48.11 & 49.21 & 49.28 & \\underline{52.78} & 49.85 & 50.64 & 50.07 & 49.55 & 51.54 & \\textbf{53.33} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Table~\\ref{tab:reranking} presents the results of reranking experiments on five benchmark datasets: Alloprof~\\citep{lefebvre2023alloprof}, T2~\\citep{xie2023t2ranking}, VoyageMMarco~\\citep{clavie2023jacolbert}, WebLINXCandidates~\\citep{lu2024weblinx}, WikipediaReranking.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "WebLINXCandidates~\\citep{lu2024weblinx}",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\\rowcolor{avgrowgray}\n\\textbf{Avg. MAP} & 48.11 & 49.21 & 49.28 & \\underline{52.78} & 49.85 & 50.64 & 50.07 & 49.55 & 51.54 & \\textbf{53.33} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "evaluated_full_set": false,
+     "full_set_quote": "We evaluate the similarity metrics under the MIRACL subset retrieval task described in Section~\\ref{subsec:miracl_subset}.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We evaluate performance using Mean Average Precision (MAP), a standard retrieval metric that reflects both the precision and the ranking quality of relevant items.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt provides benchmark setup details and formulas, plus a results table, but does not indicate public runnable code or a fully specified end-to-end evaluation harness.",
+     "evaluated_target": "parent",
+     "parent_score": "53.33",
+     "confidence": 0.92
+    },
+    "n_changed": 16
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.20718",
+   "sysk": "uec"
+  },
+  {
+   "m": "GEPA (ratio=0.2) and GEPA (ratio=0.6)",
+   "s": "3.1$\\times$ faster on WebLinx while retaining 89%.",
+   "n": 3.1,
+   "sd": "3.10",
+   "conv": true,
+   "mk": "coverage",
+   "mkname": "coverage",
+   "metric": "coverage",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "coverage",
+    "why": "this row reports coverage; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted sentence reports a result for the authors’ optimized prunin",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) gepa-ai/gepa",
+   "url": "gepa-ai/gepa",
+   "cov": "full",
+   "pushed": "2026-07-23T02:20:23Z",
+   "archived": false,
+   "stars": 5724,
+   "official": "yes",
+   "attr": "wrong_method",
+   "anote": "The quoted sentence reports a result for the authors’ optimized pruning program, not specifically for the GEPA (ratio=0.2) and GEPA (ratio=0.6) row. The number is a speedup/retained-performance statement, not a coverage metric value for GEPA. The method name GEPA is a real system, but here it appears to be misattributed from the prose summarizing a different method.",
+   "bq": "Building on this, we optimize a pruning program on MFS training data, achieving 2.2$\\times$ faster per-step latency on WorkArena L1 while retaining 84\\% of the original success rate, and 3.1$\\times$ faster on WebLinx while retaining 89\\%.",
+   "sq": "Building on this, we optimize a pruning program on MFS training data, achieving 2.2$\\times$ faster per-step latency on WorkArena L1 while retaining 84\\% of the original success rate, and 3.1$\\times$ faster on WebLinx while retaining 89\\%.",
+   "ev": [],
+   "paper": "Revisiting Observation Reduction for Web Agents: Comprehensive Evaluation with a",
+   "arxiv": "2605.29397",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "\\textbf{WebLinx}~\\citep{related_work/weblinx} is a step-wise benchmark that evaluates\nsingle-step action prediction; we use 300 instances sampled from the test-iid split.",
+   "fsq_bad": null,
+   "cpq": "\\textbf{WebLinx}~\\citep{related_work/weblinx} is a step-wise benchmark that evaluates\nsingle-step action prediction; we use 300 instances sampled from the test-iid split.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "coverage / Minimal Failure Set (MFS) evaluation",
+     "backbone": "Qwen3.5-122B-A10B",
+     "backbone_quote": "we use two policy models:\nQwen3.5-122B-A10B~\\citep{models/qwen3} and MiniMax-M2.5~\\citep{models/minimax_m25}.",
+     "method_type_reason": "This is a SOLVER-side evaluation method for web-agent tasks, not the environment. The paper’s own method constructs MFSs and measures whether reduction methods retain them; it is a benchmark evaluation framework, not a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "WebLinx",
+       "score": "89\\% of the original success rate",
+       "quote": "Building on this, we optimize a pruning program on MFS training data, achieving 2.2$\\times$ faster per-step latency on WorkArena L1 while retaining 84\\% of the original success rate, and 3.1$\\times$ faster on WebLinx while retaining 89\\%.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We construct it via intervention experiments on successful trajectories on WorkArena L1~\\citep{benchmark/workarena} and WebLinx~\\citep{related_work/weblinx}.",
+     "metric_quote": "We define \\textbf{coverage} as the fraction of instances in which a reduction method fully retains the MFS, and propose it as a lightweight proxy for end-to-end task success rate.",
+     "full_set_quote": "We evaluate on two web-agent benchmarks.\n\\textbf{WorkArena L1}~\\citep{benchmark/workarena} consists of 33 task types on the ServiceNow platform,\nrequiring multi-step interaction with actual web services;\nwe use one seed per task type (33 tasks in total) to reduce evaluation cost.\n\\textbf{WebLinx}~\\citep{related_work/weblinx} is a step-wise benchmark that evaluates\nsingle-step action prediction; we use 300 instances sampled from the test-iid split.",
+     "changed_protocol_quote": "We define \\textbf{coverage} as the fraction of instances in which a reduction method fully retains the MFS, and propose it as a lightweight proxy for end-to-end task success rate.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "The paper gives concrete benchmark subsets, model names, reduction method definitions, prompts, and implementation details in the appendix, indicating a runnable and specified evaluation harness.",
+     "parent_score": "89\\% of the original success rate",
+     "confidence": 0.9
+    },
+    "n_changed": 13
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.29397",
+   "sysk": "geparatio02andgeparatio06"
+  },
+  {
+   "m": "Dense Markup Ranking (DMR)",
+   "s": "54.13",
+   "n": 54.13,
+   "sd": "54.1",
+   "conv": true,
+   "mk": "recall 1 5 10",
+   "mkname": "Recall@1/5/10",
+   "metric": "Recall@10",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Recall@10",
+    "why": "this row reports Recall@10; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is from the Test-OOD table and the highlighted value 54.13 appears in the DMR section as a Recall@10 result. The surrounding text explicitly says DMR uses recall rates, matching the claimed metric.",
+   "bq": "Recently introduced benchmarks such as WebLINX \\citet{pmlr-v235-lu24e} and MT-Mind2Web \\cite{deng2024multi} reflect the pivot towards multi-turn navigation.",
+   "sq": "\\textbf{Test-OOD} & 51.87 & \\textbf{54.13} & 48.16 & \\textbf{50.31} & 48.16 & \\textbf{50.34} \\\\ ",
+   "ev": [
+    {
+     "quote": "In WebLINX, this two-stage process leverages compact text-retrieval architectures based on a dual encoder-based approach called Dense Markup Ranking (DMR) to pair DOM elements with task elements(pictured in Fig \\ref{fig:dmr}), which in turn reduces the input to the action model from the entire web page to a few candidate HTML elements.",
+     "roles": [
+      "locates_score",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Recently introduced benchmarks such as WebLINX \\citet{pmlr-v235-lu24e} and MT-Mind2Web \\cite{deng2024multi} reflect the pivot towards multi-turn navigation.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "From Context to Action: Analysis of the Impact of State Representation and Conte",
+   "arxiv": "2410.23555",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of Recall@10 scores for MiniLM, BGE, and GTE on the Test-OOD split. 0.7!",
+    "row_group": null,
+    "row_label": "Test-OOD",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-3 (lr)4-5 (lr)6-7",
+      "direction": null,
+      "value": "Test-OOD"
+     },
+     {
+      "index": 1,
+      "group": "MiniLM",
+      "header": "Baseline",
+      "direction": null,
+      "value": "51.87"
+     },
+     {
+      "index": 2,
+      "group": "MiniLM",
+      "header": "Ours",
+      "direction": null,
+      "value": "54.13"
+     },
+     {
+      "index": 3,
+      "group": "BGE",
+      "header": "Baseline",
+      "direction": null,
+      "value": "48.16"
+     },
+     {
+      "index": 4,
+      "group": "BGE",
+      "header": "Ours",
+      "direction": null,
+      "value": "50.31"
+     },
+     {
+      "index": 5,
+      "group": "GTE",
+      "header": "Baseline",
+      "direction": null,
+      "value": "48.16"
+     },
+     {
+      "index": 6,
+      "group": "GTE",
+      "header": "Ours",
+      "direction": null,
+      "value": "50.34"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "Baseline",
+     "value": "51.87",
+     "group": "MiniLM",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Ours",
+     "value": "54.13",
+     "group": "MiniLM",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Baseline",
+     "value": "48.16",
+     "group": "BGE",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Ours",
+     "value": "50.31",
+     "group": "BGE",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Baseline",
+     "value": "48.16",
+     "group": "GTE",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Ours",
+     "value": "50.34",
+     "group": "GTE",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column reports WebLINX's Overall metric; the table only shows Recall@10 for Baseline/Ours across model groups.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": null,
+    "on_what": null,
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.23555",
+   "sysk": "densemarkuprankingdmr"
+  },
+  {
+   "m": "FocusAgent",
+   "s": "51.5 \\SE{2.7}",
+   "n": 51.5,
+   "sd": "51.5",
+   "conv": true,
+   "mk": "success rate sr",
+   "mkname": "Success Rate (SR)",
+   "metric": "Success Rate (SR) with Standard Error (\\pmSE)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Success Rate (SR) with",
+    "why": "this row reports Success Rate (SR) with Standard Error (\\pmSE); this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Success Rate (SR) with Standard Error (\\\\pmSE)' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The quoted row appears in the paper's WebArena results: it pairs GPT-4",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "ServiceNow/AgentLab",
+   "cov": "partial",
+   "pushed": "2026-07-17T18:09:43Z",
+   "archived": false,
+   "stars": 610,
+   "official": "no_someone_elses",
+   "attr": "wrong_benchmark",
+   "anote": "The quoted row appears in the paper's WebArena results: it pairs GPT-4.1 with FocusAgent and reports 51.5 ± 2.7 SR. The surrounding text explicitly says the benchmark(s) for these agent results are WorkArena L1 and WebArena, while WebLINX is only mentioned in a separate, commented-out sentence. So this is not a WebLINX score.",
+   "bq": null,
+   "sq": "GPT-4.1 & FocusAgent & 51.5 \\SE{2.7} & 51  \\\\",
+   "ev": [
+    {
+     "quote": "% \\textbf{Weblinx} being a static dataset, the seed is set to 1, we evaluate agents on the \\textit{test-iid} subset, which contains 2650 tasks.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "%     \\caption{Success Rates (SR) with Standard Deviation (\\textcolor{gray}{$\\pm$SE}) and Average Reduction (Avg. Reduc.) of the AxTree compared to the original for the baselines agents and our approach on WorkArena L1, Weblinx and WebArena benchmarks. EmbeddingRetrievalAgent and \\method backbone model is GPT-4.1 for all agents. Due to budget constraints, two cells have been left empty (\\EmptyCell).}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Table \\ref{tab:baselines} shows that using GPT-4.1-mini as a retriever (\\method(\\textit{4.1-mini})) achieves close performance to using the full tree on both benchmarks with both backbone models with a pruning of over 50\\% on average.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "FocusAgent: Simple Yet Effective Ways of Trimming the Large Context of Web Agent",
+   "arxiv": "2510.03204",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "% \\textbf{Weblinx} being a static dataset, the seed is set to 1, we evaluate agents on the \\textit{test-iid} subset, which contains 2650 tasks.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Success Rates (SR) with Standard Error () and average pruning (Prun.) of the reduced AxTree of GenericAgent and FocusAgent on WorkArena L1 and WebArena benchmarks, with variant backbone models and retrieval models. The retrieval model is mentioned in FocusAgent(model",
+    "row_group": null,
+    "row_label": "GPT-4.1",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Backbone",
+      "header": "Backbone",
+      "direction": null,
+      "value": "GPT-4.1"
+     },
+     {
+      "index": 1,
+      "group": "Agent",
+      "header": "Agent",
+      "direction": null,
+      "value": "FocusAgent"
+     },
+     {
+      "index": 2,
+      "group": "WorkArena L1 (330 tasks)",
+      "header": "SR (\\%)",
+      "direction": null,
+      "value": "51.5 2.7"
+     },
+     {
+      "index": 3,
+      "group": "WorkArena L1 (330 tasks)",
+      "header": "Prun. (\\%)",
+      "direction": null,
+      "value": "51"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "SR (%)",
+     "score": "51.5"
+    },
+    {
+     "metric": "Prun. (%)",
+     "score": "51"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "backbone": "GPT-4.1",
+     "backbone_quote": "GPT-4.1 & FocusAgent & 51.5 \\SE{2.7} & 51  \\\\",
+     "method_type_reason": "FocusAgent is a single solver agent using a retriever and a backbone LLM to act in the environment; it is not the benchmark environment or a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "WorkArena L1 (330 tasks), GPT-4.1 backbone",
+       "score": "51.5 \\SE{2.7}",
+       "quote": "GPT-4.1 & FocusAgent & 51.5 \\SE{2.7} & 51  \\\\",
+       "verified": true
+      },
+      {
+       "setting": "WebArena (381 tasks), GPT-4.1 backbone",
+       "score": "32.3 \\SE{2.4}",
+       "quote": "GPT-4.1 & FocusAgent & 51.5 \\SE{2.7} & 51  \\n        GPT-4.1 & FocusAgent & 51.5 \\SE{2.7} & 51  \\\\n        % Claude-Sonnet-3.7 & FocusAgent & 52.7 \\SE{2.7} & 50 & 39.9 \\SE{2.5} & 51 \\\\n        \\bottomrule",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "We run our experiments using the BrowserGym framework \\citep{dechezelles2025browsergymecosystemwebagent}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "For the evaluations, we use 2 benchmarks of the suite whose main objective is to complete a task, given its goal and an accompanying web page, within a specified step limit. \\textbf{(1) WorkArena L1} \\citep{drouinWorkArenaHowCapable2024}, a real-world benchmark focused on routine knowledge work tasks.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "GPT-4.1 & FocusAgent & 51.5 \\SE{2.7} & 51  \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "full_set_quote": "We run WorkArena L1 on 10 seeds for each task, which results in 330 tasks.",
+     "trained_on_benchmark": false,
+     "sampling": "mean_of_k",
+     "sampling_quote": "We run WorkArena L1 on 10 seeds for each task, which results in 330 tasks.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "We use BrowserGym and Agentlab \\citep{dechezelles2025browsergymecosystemwebagent} frameworks to run our experiments as they unify the interface between agents and environments. ",
+     "parent_score": "53.0 \\SE{2.7}",
+     "confidence": 0.89
+    },
+    "n_changed": 14
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.03204",
+   "sysk": "focusagent"
+  },
+  {
+   "m": "LineRetrieverAgent",
+   "s": "14.1",
+   "n": 14.1,
+   "sd": "14.1",
+   "conv": false,
+   "mk": "success rate sr",
+   "mkname": "Success Rate (SR)",
+   "metric": "SR (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "SR (%)",
+    "why": "this row reports SR (%); this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches LineRetrieverAgent on the Weblinx benchmark with GPT-4.1-mini as retriever model; the Weblinx SR column shows 14.1 ± 0.6. The claimed backbone GPT-4.1 is slightly off for this row, but the score itself belongs to this method/benchmark/metric combination in the excerpt.",
+   "bq": "To evaluate our agent we use 3 benchmarks: \\textbf{(1) WorkArena L1} \\cite{drouinWorkArenaHowCapable2024}, \n a real-world benchmark focused on routine knowledge work tasks. The main objective is to complete each task, given its goal and an accompanying web page, within a specified step limit\n\\textbf{(2) Weblinx} \\cite{luWebLINXRealWorldWebsite2024}, a collection of real-world user tasks. This benchmark contains more complex and longer web pages, which require fitting the size of the observation into the LLM context window. \\textbf{(3) WebArena} \\cite{zhouWebArenaRealisticWeb2023}, a real-world tasks benchmark.",
+   "sq": "LineRetrieverAgent & 4.1-mini & LineRetriever & 44.8 \\SE{2.7} & \\textbf{61} & \\textbf{14.1} \\SE{0.6} & \\textbf{72} & 24.9 \\SE{2.2} & \\textbf{73}",
+   "ev": [
+    {
+     "quote": "LineRetrieverAgent & 4.1-mini & LineRetriever & 44.8 \\SE{2.7} & \\textbf{61} & 14.1 \\SE{0.6} & \\textbf{72} & 24.9 \\SE{2.2} & \\textbf{73} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\textbf{(2) Weblinx} \\cite{luWebLINXRealWorldWebsite2024}, a collection of real-world user tasks.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "LineRetriever: Planning-Aware Observation Reduction for Web Agents",
+   "arxiv": "2507.00210",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We run \\textbf{WorkArena L1} on 10 seeds for each task, which results in 330 tasks. \n\\textbf{Weblinx} being a static dataset, the seed is set to 1, we evaluate agents on the \\textit{test-iid} subset, which contains 2650 tasks. \nAnd for \\textbf{WebArena} we run all tasks with 1 seed, which results in 381 tasks.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Success Rates (SR) with Standard Deviation () and Average Reduction (Avg. Reduc.) of the AxTree compared to the original for the baselines agents and our approach on WorkArena L1, Weblinx and WebArena benchmarks. EmbeddingRetrievalAgent and LineRetrieverAgent backbone model",
+    "row_group": null,
+    "row_label": "LineRetrieverAgent",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "-5ex[0pt]Agent",
+      "direction": null,
+      "value": "LineRetrieverAgent"
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "-5ex[0pt]Retriever Model",
+      "direction": null,
+      "value": "4.1-mini"
+     },
+     {
+      "index": 2,
+      "group": "",
+      "header": "-5ex[0pt]Pruning Strategy",
+      "direction": null,
+      "value": "LineRetriever"
+     },
+     {
+      "index": 3,
+      "group": "WorkArena L1",
+      "header": "-5ex[0pt]SR (\\%)",
+      "direction": null,
+      "value": "44.8 2.7"
+     },
+     {
+      "index": 4,
+      "group": "WorkArena L1",
+      "header": "Avg. Reduc. (\\%)",
+      "direction": null,
+      "value": "61"
+     },
+     {
+      "index": 5,
+      "group": "Weblinx",
+      "header": "-5ex[0pt]SR (\\%)",
+      "direction": null,
+      "value": "14.1 0.6"
+     },
+     {
+      "index": 6,
+      "group": "Weblinx",
+      "header": "Avg. Reduc. (\\%)",
+      "direction": null,
+      "value": "72"
+     },
+     {
+      "index": 7,
+      "group": "WebArena",
+      "header": "-5ex[0pt]SR (\\%)",
+      "direction": null,
+      "value": "24.9 2.2"
+     },
+     {
+      "index": 8,
+      "group": "WebArena",
+      "header": "Avg. Reduc. (\\%)",
+      "direction": null,
+      "value": "73"
+     }
+    ]
+   },
+   "col": "-5ex[0pt]SR (\\%)",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Avg. Reduc. (\\%)",
+     "value": "61",
+     "group": "WorkArena L1",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg. Reduc. (\\%)",
+     "value": "72",
+     "group": "Weblinx",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg. Reduc. (\\%)",
+     "value": "73",
+     "group": "WebArena",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The Weblinx benchmark’s metric is Overall success rate, which matches the column header \"SR (%)\" under Weblinx.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4.1",
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.00210",
+   "sysk": "lineretrieveragent"
+  },
+  {
+   "m": "GPT-3.5T",
+   "s": "10.87",
+   "n": 10.87,
+   "sd": "10.9",
+   "conv": true,
+   "mk": "overall score",
+   "mkname": "overall score",
+   "metric": "Overall",
+   "sub": "frontier",
+   "sub_why": "GPT-3.5 Turbo zero-shot and finetuned settings are reported",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the surrounding table for WebLINX: prompt 0S, method GPT-3.5T, Overall = 10.87. GPT-3.5T is a real model/system name.",
+   "bq": "0S & GPT-3.5T & 10.87 & 42.18 & 11.13 & 3.59 \\",
+   "sq": "0S & GPT-3.5T & 10.87 & 42.18 & 11.13 & 3.59 \\",
+   "ev": [],
+   "paper": "WebLINX: Real-World Website Navigation with Multi-Turn Dialogue",
+   "arxiv": "2402.05930",
+   "raw": null,
+   "renamed": null,
+   "board": {
+    "kind": "conflict",
+    "text": "official board #18 says 8.51 (Overall) -- this row says 10.87",
+    "url": "https://mcgill-nlp.github.io/weblinx/leaderboard/"
+   },
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison on the Test_iid split of zero-shot prompt (0S) with prompts that include a description and example (D\\&E) for each action. We do not observe substantial differences.",
+    "row_group": null,
+    "row_label": "0S",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Prompt",
+      "header": "Prompt",
+      "direction": null,
+      "value": "0S"
+     },
+     {
+      "index": 1,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "GPT-3.5T"
+     },
+     {
+      "index": 2,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "10.87"
+     },
+     {
+      "index": 3,
+      "group": "IM",
+      "header": "IM",
+      "direction": null,
+      "value": "42.18"
+     },
+     {
+      "index": 4,
+      "group": "Element Group (IoU)",
+      "header": "Element Group (IoU)",
+      "direction": null,
+      "value": "11.13"
+     },
+     {
+      "index": 5,
+      "group": "Text Group (F1)",
+      "header": "Text Group (F1)",
+      "direction": null,
+      "value": "3.59 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Overall",
+     "score": "10.87"
+    },
+    {
+     "metric": "IM",
+     "score": "42.18"
+    },
+    {
+     "metric": "Element Group (IoU)",
+     "score": "11.13"
+    },
+    {
+     "metric": "Text Group (F1)",
+     "score": "3.59"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-02",
+   "release": null,
+   "maker": null,
+   "pk": "2402.05930",
+   "sysk": "gpt35t"
+  },
+  {
+   "m": "GPT-4T",
+   "s": "12.87",
+   "n": 12.87,
+   "sd": "12.9",
+   "conv": true,
+   "mk": "overall score",
+   "mkname": "overall score",
+   "metric": "Overall",
+   "sub": "frontier",
+   "sub_why": "Plain model name GPT-4T; paper says it is a model, not system",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "sudokim/4th-Bookathon-The-Unbearable-Heaviness-of-GPT",
+   "cov": "unrelated",
+   "pushed": "2023-01-20T08:44:44Z",
+   "archived": false,
+   "stars": 14,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted row matches the table entry for the 0S prompt on WebLINX: GPT-4T has Overall = 12.87. The surrounding table header confirms the metric and benchmark context.",
+   "bq": "& GPT-4T & 12.87 & 42.18 & 13.06 & 7.24 \\",
+   "sq": "& GPT-4T & 12.87 & 42.18 & 13.06 & 7.24 \\",
+   "ev": [],
+   "paper": "WebLINX: Real-World Website Navigation with Multi-Turn Dialogue",
+   "arxiv": "2402.05930",
+   "raw": null,
+   "renamed": null,
+   "board": {
+    "kind": "conflict",
+    "text": "official board #16 says 10.72 (Overall) -- this row says 12.87",
+    "url": "https://mcgill-nlp.github.io/weblinx/leaderboard/"
+   },
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison on the Test_iid split of zero-shot prompt (0S) with prompts that include a description and example (D\\&E) for each action. We do not observe substantial differences.",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Prompt",
+      "header": "Prompt",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "GPT-4T"
+     },
+     {
+      "index": 2,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "12.87"
+     },
+     {
+      "index": 3,
+      "group": "IM",
+      "header": "IM",
+      "direction": null,
+      "value": "42.18"
+     },
+     {
+      "index": 4,
+      "group": "Element Group (IoU)",
+      "header": "Element Group (IoU)",
+      "direction": null,
+      "value": "13.06"
+     },
+     {
+      "index": 5,
+      "group": "Text Group (F1)",
+      "header": "Text Group (F1)",
+      "direction": null,
+      "value": "7.24 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Overall",
+     "score": "12.87"
+    },
+    {
+     "metric": "IM",
+     "score": "42.18"
+    },
+    {
+     "metric": "Element Group (IoU)",
+     "score": "13.06"
+    },
+    {
+     "metric": "Text Group (F1)",
+     "score": "7.24"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-02",
+   "release": null,
+   "maker": null,
+   "pk": "2402.05930",
+   "sysk": "gpt4t"
+  },
+  {
+   "m": "GPT-4V",
+   "s": "13.52",
+   "n": 13.52,
+   "sd": "13.5",
+   "conv": true,
+   "mk": "overall score",
+   "mkname": "overall score",
+   "metric": "Overall",
+   "sub": "frontier",
+   "sub_why": "Paper says zero-shot GPT-4V variant; bare model call",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for GPT-4V under the zero-shot prompt (0S) comparison on the WebLINX benchmark. The surrounding table header shows the metric order includes Overall, and 13.52 is the Overall score for GPT-4V in that row.",
+   "bq": "& GPT-4V & 13.52 & 41.76 & 13.96 & 6.69 \\",
+   "sq": "& GPT-4V & 13.52 & 41.76 & 13.96 & 6.69 \\",
+   "ev": [],
+   "paper": "WebLINX: Real-World Website Navigation with Multi-Turn Dialogue",
+   "arxiv": "2402.05930",
+   "raw": null,
+   "renamed": null,
+   "board": {
+    "kind": "conflict",
+    "text": "official board #17 says 10.45 (Overall) -- this row says 13.52",
+    "url": "https://mcgill-nlp.github.io/weblinx/leaderboard/"
+   },
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison on the Test_iid split of zero-shot prompt (0S) with prompts that include a description and example (D\\&E) for each action. We do not observe substantial differences.",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Prompt",
+      "header": "Prompt",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "GPT-4V"
+     },
+     {
+      "index": 2,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "13.52"
+     },
+     {
+      "index": 3,
+      "group": "IM",
+      "header": "IM",
+      "direction": null,
+      "value": "41.76"
+     },
+     {
+      "index": 4,
+      "group": "Element Group (IoU)",
+      "header": "Element Group (IoU)",
+      "direction": null,
+      "value": "13.96"
+     },
+     {
+      "index": 5,
+      "group": "Text Group (F1)",
+      "header": "Text Group (F1)",
+      "direction": null,
+      "value": "6.69 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Overall",
+     "score": "13.52"
+    },
+    {
+     "metric": "IM",
+     "score": "41.76"
+    },
+    {
+     "metric": "Element Group (IoU)",
+     "score": "13.96"
+    },
+    {
+     "metric": "Text Group (F1)",
+     "score": "6.69"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-02",
+   "release": null,
+   "maker": null,
+   "pk": "2402.05930",
+   "sysk": "gpt4v"
+  },
+  {
+   "m": "GPT-3.5T",
+   "s": "8.50",
+   "n": 8.5,
+   "sd": "8.50",
+   "conv": false,
+   "mk": "overall score",
+   "mkname": "overall score",
+   "metric": "Overall",
+   "sub": "frontier",
+   "sub_why": "Paper says zero-shot GPT-3.5 Turbo, a plain called model",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt explicitly shows the WebLINX table row for prompt template D&E and method GPT-3.5T with Overall = 8.50. This matches the claimed row and metric.",
+   "bq": "D\\&E & GPT-3.5T & 8.50 & 40.36 & 8.87 & 4.00 \\",
+   "sq": "D\\&E & GPT-3.5T & 8.50 & 40.36 & 8.87 & 4.00 \\",
+   "ev": [],
+   "paper": "WebLINX: Real-World Website Navigation with Multi-Turn Dialogue",
+   "arxiv": "2402.05930",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison on the Test_iid split of zero-shot prompt (0S) with prompts that include a description and example (D\\&E) for each action. We do not observe substantial differences.",
+    "row_group": null,
+    "row_label": "D\\&E",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Prompt",
+      "header": "Prompt",
+      "direction": null,
+      "value": "D\\&E"
+     },
+     {
+      "index": 1,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "GPT-3.5T"
+     },
+     {
+      "index": 2,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "8.50"
+     },
+     {
+      "index": 3,
+      "group": "IM",
+      "header": "IM",
+      "direction": null,
+      "value": "40.36"
+     },
+     {
+      "index": 4,
+      "group": "Element Group (IoU)",
+      "header": "Element Group (IoU)",
+      "direction": null,
+      "value": "8.87"
+     },
+     {
+      "index": 5,
+      "group": "Text Group (F1)",
+      "header": "Text Group (F1)",
+      "direction": null,
+      "value": "4.00 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Overall",
+     "score": "8.50"
+    },
+    {
+     "metric": "IM",
+     "score": "40.36"
+    },
+    {
+     "metric": "Element Group (IoU)",
+     "score": "8.87"
+    },
+    {
+     "metric": "Text Group (F1)",
+     "score": "4.00"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-02",
+   "release": null,
+   "maker": null,
+   "pk": "2402.05930",
+   "sysk": "gpt35t"
+  },
+  {
+   "m": "GPT-4V",
+   "s": "13.04",
+   "n": 13.04,
+   "sd": "13.0",
+   "conv": true,
+   "mk": "overall score",
+   "mkname": "overall score",
+   "metric": "Overall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row exactly matches the table row for GPT-4V in the D&E prompt setting on WebLINX, with Overall = 13.04. The surrounding context confirms this is the WebLINX benchmark and the Overall metric.",
+   "bq": "& GPT-4V & 13.04 & 45.99 & 13.96 & 7.76 \\",
+   "sq": "& GPT-4V & 13.04 & 45.99 & 13.96 & 7.76 \\",
+   "ev": [],
+   "paper": "WebLINX: Real-World Website Navigation with Multi-Turn Dialogue",
+   "arxiv": "2402.05930",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison on the Test_iid split of zero-shot prompt (0S) with prompts that include a description and example (D\\&E) for each action. We do not observe substantial differences.",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Prompt",
+      "header": "Prompt",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "GPT-4V"
+     },
+     {
+      "index": 2,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "13.04"
+     },
+     {
+      "index": 3,
+      "group": "IM",
+      "header": "IM",
+      "direction": null,
+      "value": "45.99"
+     },
+     {
+      "index": 4,
+      "group": "Element Group (IoU)",
+      "header": "Element Group (IoU)",
+      "direction": null,
+      "value": "13.96"
+     },
+     {
+      "index": 5,
+      "group": "Text Group (F1)",
+      "header": "Text Group (F1)",
+      "direction": null,
+      "value": "7.76 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Overall",
+     "score": "13.04"
+    },
+    {
+     "metric": "IM",
+     "score": "45.99"
+    },
+    {
+     "metric": "Element Group (IoU)",
+     "score": "13.96"
+    },
+    {
+     "metric": "Text Group (F1)",
+     "score": "7.76"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-02",
+   "release": null,
+   "maker": null,
+   "pk": "2402.05930",
+   "sysk": "gpt4v"
+  },
+  {
+   "m": "GPT-4V (no screenshot)",
+   "s": "12.33",
+   "n": 12.33,
+   "sd": "12.3",
+   "conv": true,
+   "mk": "overall score",
+   "mkname": "overall score",
+   "metric": "Overall",
+   "sub": "frontier",
+   "sub_why": "GPT-4V is named plainly and used without screenshot finetuning",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table entry for GPT-4V (no screenshot) on the WebLINX benchmark. The surrounding table header shows the metric column 'Overall', and 12.33 is the Overall score for that exact row. GPT-4V is a real system.",
+   "bq": "& GPT-4V (no screenshot) & 12.33 & 44.91 & 12.80 & 7.36 \\",
+   "sq": "& GPT-4V (no screenshot) & 12.33 & 44.91 & 12.80 & 7.36 \\",
+   "ev": [],
+   "paper": "WebLINX: Real-World Website Navigation with Multi-Turn Dialogue",
+   "arxiv": "2402.05930",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison on the Test_iid split of zero-shot prompt (0S) with prompts that include a description and example (D\\&E) for each action. We do not observe substantial differences.",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Prompt",
+      "header": "Prompt",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "GPT-4V (no screenshot)"
+     },
+     {
+      "index": 2,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "12.33"
+     },
+     {
+      "index": 3,
+      "group": "IM",
+      "header": "IM",
+      "direction": null,
+      "value": "44.91"
+     },
+     {
+      "index": 4,
+      "group": "Element Group (IoU)",
+      "header": "Element Group (IoU)",
+      "direction": null,
+      "value": "12.80"
+     },
+     {
+      "index": 5,
+      "group": "Text Group (F1)",
+      "header": "Text Group (F1)",
+      "direction": null,
+      "value": "7.36 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Overall",
+     "score": "12.33"
+    },
+    {
+     "metric": "IM",
+     "score": "44.91"
+    },
+    {
+     "metric": "Element Group (IoU)",
+     "score": "12.80"
+    },
+    {
+     "metric": "Text Group (F1)",
+     "score": "7.36"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-02",
+   "release": null,
+   "maker": null,
+   "pk": "2402.05930",
+   "sysk": "gpt4vnoscreenshot"
+  }
+ ],
+ "boards": [
+  {
+   "url": "https://mcgill-nlp.github.io/weblinx/leaderboard/",
+   "kind": "official",
+   "col_metric": "overall score",
+   "by": "the benchmark's own team",
+   "at": "2026-08-11",
+   "n": 20,
+   "only": 20,
+   "col": "Overall",
+   "e": [
+    {
+     "s": "28.88",
+     "sys": "Llama-3-8B-Web",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "25.21",
+     "sys": "Llama-2-13B",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "25.02",
+     "sys": "S-LLaMA-2.7B",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "24.57",
+     "sys": "Llama-2-7B",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "23.77",
+     "sys": "Flan-T5-3B",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "23.73",
+     "sys": "S-LLaMA-1.3B",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "21.22",
+     "sys": "GPT-3.5F",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "20.94",
+     "sys": "MindAct-3B",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "19.97",
+     "sys": "Fuyu-8B",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "17.27",
+     "sys": "Flan-T5-780M",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "16.88",
+     "sys": "Pix2Act-1.3B",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "15.13",
+     "sys": "MindAct-780M",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "14.99",
+     "sys": "Flan-T5-250M",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "12.63",
+     "sys": "MindAct-250M",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "12.51",
+     "sys": "Pix2Act-282M",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "10.72",
+     "sys": "GPT-4T",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "10.45",
+     "sys": "GPT-4V",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "8.51",
+     "sys": "GPT-3.5T",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "5.16",
+     "sys": "Llama-2-13B",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "4.04",
+     "sys": "Llama-2-7B",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    }
+   ]
+  }
+ ],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "ok",
+ "independent_adopters": 7,
+ "official": true,
+ "board_failed": null
+}

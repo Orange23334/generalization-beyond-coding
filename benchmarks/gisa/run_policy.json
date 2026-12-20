@@ -1,0 +1,29 @@
+{
+  "web_mode": "open_web",
+  "emit_n": 373,
+  "k": 1,
+  "benchmark": "GISA (General Information-Seeking Assistant, RUC-NLPIR, arXiv 2602.08543) -- 373 human-authored open-web information needs answered in one of four fixed schemas (item, set, list, table).",
+  "metric": "Per answer type, as the SOTA agent reports it. For the `table` type the comparable columns are Table-Item-F1 and Table-Row-F1, produced by aggregate() under by_answer_type['table'] as table_item_f1 / table_row_f1. The per-instance score is the official metric of the question's answer type (item_em, set_f1, list_content_f1, table_item_f1), as in the paper, because SearchOS publishes per-answer-type scores; aggregate() reports its mean as per_type_score. `global_em`, the only per-row quantity defined across all four formats, is recorded beside it.",
+  "sota_score": 76.9,
+  "sota_system": "SearchOS (antins-labs/SearchOS) -- multi-agent search system with SOCM search-state management. 76.9 is its Table-Item-F1 on GISA; its Table-Row-F1 is 59.7.",
+  "sota_score_alternatives": {
+    "table_row_f1": 59.7,
+    "set_f1": 76.5,
+    "list_f1": 68.1,
+    "item_em": 50.0,
+    "best_baseline_table_item_f1": "ReAct 74.8",
+    "best_baseline_table_row_f1": "ReAct 58.1",
+    "gisa_paper_own_best_overall_em": 19.3
+  },
+  "eval_n": 373,
+  "eval_scope": "full_set_both_subsets",
+  "post_cutoff": false,
+  "k_note": "One attempt per question. SearchOS's published scores are the best of three runs per question ('All scores are max@3'), so its published numbers are measured under an easier protocol than a single attempt.",
+  "web_mode_source": "GISA is an open-web information-seeking benchmark. The SOTA agent SearchOS and GISA's own reference agent run against the live web, so the coding agent does too; closing the network would make the comparison meaningless, not stricter.",
+  "eval_n_source": "373 is the full GISA release at the pinned revision (223 stable + 150 live). SearchOS's README states no instance count for its published scores; its repository ships a 100-question subset (gisa_100).",
+  "comparator_repo": {
+    "system": "SearchOS",
+    "url": "https://github.com/antins-labs/SearchOS",
+    "commit": "31d9e4248f02"
+  }
+}

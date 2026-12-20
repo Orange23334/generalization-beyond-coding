@@ -1,0 +1,1741 @@
+{
+ "name": "Sock Shop online microservice management benchmark (ACV-LLM, \"The Vision of Autonomic Computing: Can LLMs Make It a Reality?\", arXiv:2407.14402, Microsoft Research)",
+ "short": "Sock Shop online microservice management…",
+ "tier": "D1",
+ "tier_reason": "1 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+ "run_value": {
+  "tier": "D1",
+  "reason": "1 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": null,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "Autonomic computing / microservice management (AIOps); LLM agents detecting, diagnosing (RCA), and mitigating faults in a live Kubernetes microservice system",
+ "year": 2024,
+ "sota_claim": "L3=0.90, L4=0.50, L5=0.42, Overall=0.67 (high-level multi-agent manager + low-level agents, GPT-4 Turbo); L1/L2 high-level avg ~0.87",
+ "openness": "open-source",
+ "primary_metric": "task fulfillment rate ",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "number of steps": {
+   "names": [
+    "number of steps"
+   ],
+   "quote": "For efficiency metrics, we monitor the number of steps taken in each evaluation, with each step defined as a single call to the base LLM.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "number of communicatio": {
+   "names": [
+    "number of communication rounds between high-level group manager and low-level autonomic agents"
+   ],
+   "quote": "We also track the number of communication rounds between high-level group manager and low-level autonomic agents for tasks initiated by the high-level group manager.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "steps that result in e": {
+   "names": [
+    "steps that result in execution errors"
+   ],
+   "quote": "Steps that result in execution errors are included as well, as these errors reflect the base LLM's ability to generate correct service maintenance code.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "task fulfillment rate ": {
+   "names": [
+    "task fulfillment rate for L1 and L2 tasks"
+   ],
+   "quote": "For L1 and L2 tasks, we assess whether the assigned tasks are completed successfully.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "agent s ability to cor": {
+   "names": [
+    "agent's ability to correctly judge if the system meets the SLOs"
+   ],
+   "quote": "For L3 tasks, we evaluate the agent's ability to correctly judge if the system meets the SLOs.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": true
+  },
+  "management agents can ": {
+   "names": [
+    "management agents can identify the correct root causes"
+   ],
+   "quote": "In L4 tasks, we determine if the management agents can identify the correct root causes.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": true
+  },
+  "injected faults or iss": {
+   "names": [
+    "injected faults or issues are successfully mitigated"
+   ],
+   "quote": "Finally, for L5 tasks, we check whether injected faults or issues are successfully mitigated.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": true
+  },
+  "high level agent s abi": {
+   "names": [
+    "high-level agent's ability to correctly delegate tasks to low-level autonomic agents"
+   ],
+   "quote": "Additionally, for tasks assigned to high-level group manager, we evaluate the high-level agent's ability to correctly delegate tasks to low-level autonomic agents.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": true
+  },
+  "is passed": {
+   "names": [
+    "Is Passed?"
+   ],
+   "quote": "Table~\\ref{tb:ind_L1_L2_res} presents the experimental results for the L1 and L2 tasks applied on the low-level autonomic agent of \\texttt{Catalogue}. Details include the pass status, the number of steps taken, and any steps with execution errors.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "steps": {
+   "names": [
+    "Steps"
+   ],
+   "quote": "Table~\\ref{tb:ind_L1_L2_res} presents the experimental results for the L1 and L2 tasks applied on the low-level autonomic agent of \\texttt{Catalogue}. Details include the pass status, the number of steps taken, and any steps with execution errors.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "execution accuracy": {
+   "names": [
+    "Steps with Exec. Error"
+   ],
+   "quote": "Table~\\ref{tb:ind_L1_L2_res} presents the experimental results for the L1 and L2 tasks applied on the low-level autonomic agent of \\texttt{Catalogue}. Details include the pass status, the number of steps taken, and any steps with execution errors.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "l3": {
+   "names": [
+    "L3"
+   ],
+   "quote": "Table~\\ref{tb:ind_L3_4_5_summary} presents the number of steps for three consecutive evaluations per experiment run and assesses task completion at different granularities: detection of failures/issues (L3), identification of root causes (L4), issue mitigation (L5), and task resolution in the first evaluation (First) or overall after three evaluations (Overall).",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "l4": {
+   "names": [
+    "L4"
+   ],
+   "quote": "Table~\\ref{tb:ind_L3_4_5_summary} presents the number of steps for three consecutive evaluations per experiment run and assesses task completion at different granularities: detection of failures/issues (L3), identification of root causes (L4), issue mitigation (L5), and task resolution in the first evaluation (First) or overall after three evaluations (Overall).",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "l5": {
+   "names": [
+    "L5"
+   ],
+   "quote": "Table~\\ref{tb:ind_L3_4_5_summary} presents the number of steps for three consecutive evaluations per experiment run and assesses task completion at different granularities: detection of failures/issues (L3), identification of root causes (L4), issue mitigation (L5), and task resolution in the first evaluation (First) or overall after three evaluations (Overall).",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "first": {
+   "names": [
+    "First"
+   ],
+   "quote": "Table~\\ref{tb:ind_L3_4_5_summary} presents the number of steps for three consecutive evaluations per experiment run and assesses task completion at different granularities: detection of failures/issues (L3), identification of root causes (L4), issue mitigation (L5), and task resolution in the first evaluation (First) or overall after three evaluations (Overall).",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "overall": {
+   "names": [
+    "Overall"
+   ],
+   "quote": "Table~\\ref{tb:ind_L3_4_5_summary} presents the number of steps for three consecutive evaluations per experiment run and assesses task completion at different granularities: detection of failures/issues (L3), identification of root causes (L4), issue mitigation (L5), and task resolution in the first evaluation (First) or overall after three evaluations (Overall).",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "rounds": {
+   "names": [
+    "Rounds"
+   ],
+   "quote": "For efficiency metrics, we monitor the number of steps taken in each evaluation, with each step defined as a single call to the base LLM. We also track the number of communication rounds between high-level group manager and low-level autonomic agents for tasks initiated by the high-level group manager.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "correct task assignmen": {
+   "names": [
+    "Correct Task Assignment"
+   ],
+   "quote": "Whether the high-level manager assigned the right task to the right agent; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "correct judgement": {
+   "names": [
+    "Correct Judgement"
+   ],
+   "quote": "Whether the agent correctly judged if the system met the SLOs; higher is better.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  },
+  "rca": {
+   "names": [
+    "RCA"
+   ],
+   "quote": "Whether the management agents correctly identified the root cause; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "mitigated": {
+   "names": [
+    "Mitigated"
+   ],
+   "quote": "Whether the issue was successfully mitigated; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": [
+  [
+   "unspecified",
+   4
+  ],
+  [
+   "task passed",
+   1
+  ],
+  [
+   "correct task assignmen",
+   1
+  ],
+  [
+   "correct judgement",
+   1
+  ],
+  [
+   "rca",
+   1
+  ],
+  [
+   "mitigated",
+   1
+  ]
+ ],
+ "citers": 14,
+ "papers": 1,
+ "rowcount": 9,
+ "when": "2024-07",
+ "ver": "e12",
+ "arxiv": "2407.14402",
+ "rows": [
+  {
+   "m": "ACV-LLM",
+   "s": "0.67",
+   "n": 67.0,
+   "sd": "67.0",
+   "conv": true,
+   "mk": "task fulfillment pass ",
+   "mkname": "task fulfillment / pass status",
+   "metric": "Overall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall",
+    "why": "this row reports Overall; this benchmark is scored on task fulfillment rate "
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "eta-zhang/ACV-LLM",
+   "cov": "minimal",
+   "pushed": "2024-12-17T08:35:22Z",
+   "archived": false,
+   "stars": 9,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted row is the Average summary for the high-level group manager in the Sock Shop benchmark, and the Overall value is 0.67. This matches the claimed method/backbone/metric/score.",
+   "bq": "Result summary for L3/L4/L5 tasks applied to the high-level group manager. The ``x/y'' pattern in the ``Is Task Passed?'' columns denotes that ``x'' out of ``y'' cases are passed. More result details can be found in Table~\\ref{tb:group_L3_4_5}.",
+   "sq": "\\multicolumn{2}{c|}{\\textsc{Average}} &  \\textbf{3.3} & \\textbf{45} & \\textbf{0.9} & \\textbf{0.5} & \\textbf{0.42} & \\textbf{0.67}\\",
+   "ev": [
+    {
+     "quote": "Definition of L1 and L2 tasks within the context of Sock Shop.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Result summary for L3/L4/L5 tasks applied to the high-level group manager.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Result summary for L3/L5 tasks applied to the high-level group manager. The ``x/y'' pattern in the ``Is Task Passed?'' columns denotes that ``x'' out of ``y'' cases are passed.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "The Vision of Autonomic Computing: Can LLMs Make It a Reality?",
+   "arxiv": "2407.14402",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Result summary for L3/L4/L5 tasks applied to the high-level group manager. The ``x/y'' pattern in the ``Is Task Passed?'' columns denotes that ``x'' out of ``y'' cases are passed. More result details can be found in Table~.",
+    "row_group": "Rising Traffic",
+    "row_label": "2c|Average",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "2c|Average"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3.3"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "45"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.9"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.5"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.42"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.67\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Rising Traffic",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": null,
+     "value": "3.3",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "45",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.9",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.5",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.42",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": null,
+     "value": "3.3",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "45",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.9",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.5",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.42",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.67\\",
+     "group": null
+    }
+   ],
+   "align_why": "The header \"Overall\" is the benchmark’s own metric, and the only matching result column is the one reporting Overall.",
+   "disagree": {
+    "extracted": "0.67",
+    "column_value": "0.42",
+    "column_header": null
+   },
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "all baselines",
+    "on_what": "overall score on the Sock Shop benchmark (self-healing capabilities)",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "Our framework achieves a notably higher level of autonomy than these existing methods, with an overall score of 0.67 on the Sock Shop benchmark, surpassing all baselines in self-healing capabilities.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "high-level group manager",
+   "year": null,
+   "when": "2024-07",
+   "release": null,
+   "maker": null,
+   "pk": "2407.14402",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "Human Performance",
+   "s": "0.67",
+   "n": 67.0,
+   "sd": "67.0",
+   "conv": true,
+   "mk": "task fulfillment pass ",
+   "mkname": "task fulfillment / pass status",
+   "metric": "Overall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall",
+    "why": "this row reports Overall; this benchmark is scored on task fulfillment rate "
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "human",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "ceiling",
+   "role": null,
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "n/a (human performance)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted table is the summary for the high-level group manager on the Sock Shop benchmark, and the overall column in the average row is 0.67. Human Performance is a plausible real system name in this paper’s context.",
+   "bq": "\\multicolumn{2}{c|}{\\textsc{Average}} &  \\textbf{3.3} & \\textbf{45} & \\textbf{0.9} & \\textbf{0.5} & \\textbf{0.42} & \\textbf{0.67}\\\\",
+   "sq": "\\multicolumn{2}{c|}{\\textsc{Average}} &  \\textbf{3.3} & \\textbf{45} & \\textbf{0.9} & \\textbf{0.5} & \\textbf{0.42} & \\textbf{0.67}\\\\",
+   "ev": [],
+   "paper": "The Vision of Autonomic Computing: Can LLMs Make It a Reality?",
+   "arxiv": "2407.14402",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Result summary for L3/L4/L5 tasks applied to the high-level group manager. The ``x/y'' pattern in the ``Is Task Passed?'' columns denotes that ``x'' out of ``y'' cases are passed. More result details can be found in Table~.",
+    "row_group": "Rising Traffic",
+    "row_label": "2c|Average",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "2c|Average"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3.3"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "45"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.9"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.5"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.42"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.67"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Rising Traffic",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": null,
+     "value": "3.3",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "45",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.9",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.5",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.42",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.67",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "None of the headers shown in the row correspond to the benchmark's own metric \"Overall\"; the row is just an average summary and the numeric columns are not labeled with that metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "human performance",
+   "was": null,
+   "claim": {
+    "claim_quote": "Our findings demonstrate significant progress towards achieving Level 3 autonomy, highlighting the effectiveness of LLMs in detecting and resolving issues within microservice architectures.",
+    "claims_to_beat": "Level 3 autonomy",
+    "on_what": "detecting and resolving issues within microservice architectures",
+    "why_different_measure": "the paper says it is evaluating autonomy and issue-resolution capability rather than the benchmark’s usual overall score",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-07",
+   "release": null,
+   "maker": null,
+   "pk": "2407.14402",
+   "sysk": "humanperformance"
+  },
+  {
+   "m": "Human Performance",
+   "s": "0.58",
+   "n": 57.99999999999999,
+   "sd": "58.0",
+   "conv": true,
+   "mk": "task fulfillment pass ",
+   "mkname": "task fulfillment / pass status",
+   "metric": "Is Task Passed?",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Is Task Passed?",
+    "why": "this row reports Is Task Passed?; this benchmark is scored on task fulfillment rate "
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "human",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "ceiling",
+   "role": null,
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "n/a (human performance)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is the Average for the high-level group manager L2 tasks, and the 0.58 value is the Is Task Passed? average. However, the claimed method name 'Human Performance' does not appear to be a real system name in this excerpt; it looks like a placeholder/row label rather than an actual method. The score itself matches the quoted table row, but the method attribution is dubious.",
+   "bq": "\\multicolumn{2}{c|}{\\textsc{Average}} & \\textbf{3.2} & \\textbf{31} & \\textbf{0.87} & \\textbf{0.58}\\\\",
+   "sq": "\\multicolumn{2}{c|}{\\textsc{Average}} & \\textbf{3.2} & \\textbf{31} & \\textbf{0.87} & \\textbf{0.58}\\\\",
+   "ev": [],
+   "paper": "The Vision of Autonomic Computing: Can LLMs Make It a Reality?",
+   "arxiv": "2407.14402",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Result summary for L2 tasks applied to the high-level group manager. More details are given in Table~.",
+    "row_group": "CPU Reduction -Group",
+    "row_label": "2c|Average",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "2c|Average"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3.2"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "31"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.87"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.58"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "CPU Reduction -Group",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": null,
+     "value": "3.2",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "31",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.87",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.58",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The row header is just \"2c|Average\" and none of the numeric columns are labeled with the benchmark's own metric \"Overall\".",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "human performance",
+   "was": null,
+   "claim": {
+    "claim_quote": "Our findings demonstrate significant progress towards achieving Level 3 autonomy, highlighting the effectiveness of LLMs in detecting and resolving issues within microservice architectures.",
+    "claims_to_beat": "Level 3 autonomy",
+    "on_what": "detecting and resolving issues within microservice architectures",
+    "why_different_measure": "the paper says it is evaluating autonomy and issue-resolution capability rather than the benchmark’s usual overall score",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-07",
+   "release": null,
+   "maker": null,
+   "pk": "2407.14402",
+   "sysk": "humanperformance"
+  },
+  {
+   "m": "Human Performance",
+   "s": "0.87",
+   "n": 87.0,
+   "sd": "87.0",
+   "conv": true,
+   "mk": "correct task assignmen",
+   "mkname": "correct task assignment / delegation",
+   "metric": "Is Correct Task Assignment?",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Is Correct Task Assign",
+    "why": "this row reports Is Correct Task Assignment?; this benchmark is scored on task fulfillment rate "
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "human",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "ceiling",
+   "role": null,
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "n/a (human performance)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The evidence quote exactly matches the L2 average row in the results table for the low-level autonomic agent on the Sock Shop benchmark. Although the table labels this as L2 rather than explicitly 'Human Performance,' the surrounding context shows it is the reported L2 average score, and 0.87 is the completion rate for L2. 'Human Performance' does not appear to be a real system name here; it looks like a mislabeled row fragment rather than a method/system.",
+   "bq": "\\multicolumn{2}{c|}{\\textsc{Average}} & \\textbf{3.2} & \\textbf{31} & \\textbf{0.87} & \\textbf{0.58}\\\\",
+   "sq": "\\multicolumn{2}{c|}{\\textsc{Average}} & \\textbf{3.2} & \\textbf{31} & \\textbf{0.87} & \\textbf{0.58}\\\\",
+   "ev": [],
+   "paper": "The Vision of Autonomic Computing: Can LLMs Make It a Reality?",
+   "arxiv": "2407.14402",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Result summary for L2 tasks applied to the high-level group manager. More details are given in Table~.",
+    "row_group": "CPU Reduction -Group",
+    "row_label": "2c|Average",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "2c|Average"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3.2"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "31"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.87"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.58"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "CPU Reduction -Group",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": null,
+     "value": "3.2",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "31",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.87",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.58",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The row header is just \"2c|Average\" and none of the numeric columns are labeled with the benchmark's own metric \"Overall\".",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "human performance",
+   "was": null,
+   "claim": {
+    "claim_quote": "Our findings demonstrate significant progress towards achieving Level 3 autonomy, highlighting the effectiveness of LLMs in detecting and resolving issues within microservice architectures.",
+    "claims_to_beat": "Level 3 autonomy",
+    "on_what": "detecting and resolving issues within microservice architectures",
+    "why_different_measure": "the paper says it is evaluating autonomy and issue-resolution capability rather than the benchmark’s usual overall score",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-07",
+   "release": null,
+   "maker": null,
+   "pk": "2407.14402",
+   "sysk": "humanperformance"
+  },
+  {
+   "m": "Human Performance",
+   "s": "0.74",
+   "n": 74.0,
+   "sd": "74.0",
+   "conv": true,
+   "mk": "correct judgement of s",
+   "mkname": "correct judgement of SLOs",
+   "metric": "Is Correct Judgement?",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Is Correct Judgement?",
+    "why": "this row reports Is Correct Judgement?; this benchmark is scored on task fulfillment rate "
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "human",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "ceiling",
+   "role": null,
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "n/a (human performance)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is from the table of detailed results and explicitly shows Average ... 0.74 (20/27) under the 'Is Correct Judgement' column. Although 'Human Performance' is not a system name, it is a valid label for this benchmark row and the score matches the stated metric.",
+   "bq": "\\multicolumn{3}{c|}{\\textsc{Average}} & \\textbf{8.8} & All & \\textbf{0.74 (20/27)} & \\textbf{0.5 (6/12)} & \\textbf{0.25 (3/12)} \\\\",
+   "sq": "\\multicolumn{3}{c|}{\\textsc{Average}} & \\textbf{8.8} & All & \\textbf{0.74 (20/27)} & \\textbf{0.5 (6/12)} & \\textbf{0.25 (3/12)} \\\\",
+   "ev": [],
+   "paper": "The Vision of Autonomic Computing: Can LLMs Make It a Reality?",
+   "arxiv": "2407.14402",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed results for L3/L4/L5 tasks applied to the low-level autonomic agent of Catalogue.",
+    "row_group": "3",
+    "row_label": "3c|Average",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3c|Average"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "8.8"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "All"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.74 (20/27)"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.5 (6/12)"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.25 (3/12)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "3",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "human performance",
+   "was": null,
+   "claim": {
+    "claim_quote": "Our findings demonstrate significant progress towards achieving Level 3 autonomy, highlighting the effectiveness of LLMs in detecting and resolving issues within microservice architectures.",
+    "claims_to_beat": "Level 3 autonomy",
+    "on_what": "detecting and resolving issues within microservice architectures",
+    "why_different_measure": "the paper says it is evaluating autonomy and issue-resolution capability rather than the benchmark’s usual overall score",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-07",
+   "release": null,
+   "maker": null,
+   "pk": "2407.14402",
+   "sysk": "humanperformance"
+  },
+  {
+   "m": "Human Performance",
+   "s": "0.5",
+   "n": 50.0,
+   "sd": "50.0",
+   "conv": true,
+   "mk": "root cause analysis",
+   "mkname": "root cause analysis",
+   "metric": "Is RCA?",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Is RCA?",
+    "why": "this row reports Is RCA?; this benchmark is scored on task fulfillment rate "
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "human",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "ceiling",
+   "role": null,
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "n/a (human performance)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is an Average summary for the detailed results table, and the 0.5 (6/12) value matches the 'Is RCA?' column. The method label 'Human Performance' is not a real system name but a descriptive baseline/phrase rather than a system backbone.",
+   "bq": "\\multicolumn{3}{c|}{\\textsc{Average}} & \\textbf{8.8} & All & \\textbf{0.74 (20/27)} & \\textbf{0.5 (6/12)} & \\textbf{0.25 (3/12)} \\\\",
+   "sq": "\\multicolumn{3}{c|}{\\textsc{Average}} & \\textbf{8.8} & All & \\textbf{0.74 (20/27)} & \\textbf{0.5 (6/12)} & \\textbf{0.25 (3/12)} \\\\",
+   "ev": [],
+   "paper": "The Vision of Autonomic Computing: Can LLMs Make It a Reality?",
+   "arxiv": "2407.14402",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed results for L3/L4/L5 tasks applied to the low-level autonomic agent of Catalogue.",
+    "row_group": "3",
+    "row_label": "3c|Average",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3c|Average"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "8.8"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "All"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.74 (20/27)"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.5 (6/12)"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.25 (3/12)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "3",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "human performance",
+   "was": null,
+   "claim": {
+    "claim_quote": "Our findings demonstrate significant progress towards achieving Level 3 autonomy, highlighting the effectiveness of LLMs in detecting and resolving issues within microservice architectures.",
+    "claims_to_beat": "Level 3 autonomy",
+    "on_what": "detecting and resolving issues within microservice architectures",
+    "why_different_measure": "the paper says it is evaluating autonomy and issue-resolution capability rather than the benchmark’s usual overall score",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-07",
+   "release": null,
+   "maker": null,
+   "pk": "2407.14402",
+   "sysk": "humanperformance"
+  },
+  {
+   "m": "Human Performance",
+   "s": "0.25",
+   "n": 25.0,
+   "sd": "25.0",
+   "conv": true,
+   "mk": "mitigation success",
+   "mkname": "mitigation success",
+   "metric": "Is Mitigated?",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Is Mitigated?",
+    "why": "this row reports Is Mitigated?; this benchmark is scored on task fulfillment rate "
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "human",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "ceiling",
+   "role": null,
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "n/a (human performance)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the benchmark table’s summary row for Is Mitigated, and the 0.25 value matches that metric exactly. However, the claimed method name 'Human Performance' does not appear to be a real system name here; it is a human-evaluation baseline/label rather than a named model system.",
+   "bq": "\\multicolumn{3}{c|}{\\textsc{Average}} & \\textbf{8.8} & All & \\textbf{0.74 (20/27)} & \\textbf{0.5 (6/12)} & \\textbf{0.25 (3/12)} \\\\",
+   "sq": "\\multicolumn{3}{c|}{\\textsc{Average}} & \\textbf{8.8} & All & \\textbf{0.74 (20/27)} & \\textbf{0.5 (6/12)} & \\textbf{0.25 (3/12)} \\\\",
+   "ev": [],
+   "paper": "The Vision of Autonomic Computing: Can LLMs Make It a Reality?",
+   "arxiv": "2407.14402",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed results for L3/L4/L5 tasks applied to the low-level autonomic agent of Catalogue.",
+    "row_group": "3",
+    "row_label": "3c|Average",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3c|Average"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "8.8"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "All"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.74 (20/27)"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.5 (6/12)"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.25 (3/12)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "3",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "human performance",
+   "was": null,
+   "claim": {
+    "claim_quote": "Our findings demonstrate significant progress towards achieving Level 3 autonomy, highlighting the effectiveness of LLMs in detecting and resolving issues within microservice architectures.",
+    "claims_to_beat": "Level 3 autonomy",
+    "on_what": "detecting and resolving issues within microservice architectures",
+    "why_different_measure": "the paper says it is evaluating autonomy and issue-resolution capability rather than the benchmark’s usual overall score",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-07",
+   "release": null,
+   "maker": null,
+   "pk": "2407.14402",
+   "sysk": "humanperformance"
+  },
+  {
+   "m": "Human Performance",
+   "s": "1.0",
+   "n": 100.0,
+   "sd": "100",
+   "conv": true,
+   "mk": "task fulfillment pass ",
+   "mkname": "task fulfillment / pass status",
+   "metric": "L1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "L1",
+    "why": "this row reports L1; this benchmark is scored on task fulfillment rate "
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "human",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "ceiling",
+   "role": null,
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "n/a (human performance)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is the L1 row in the table for the low-level autonomic agent. The claimed method 'Human Performance' is not the row label here, but the extracted score 1.0 matches the L1 Average pass rate (100%). However, this benchmark/table is about L1/L2 tasks for Catalogue, not a distinct 'Human Performance' system row. Since the evidence clearly gives L1 Average = 1.0, the number itself is correct for the row shown, though the method label appears to be a misread of the table section rather than a system name.",
+   "bq": "\\textbf{L1}  & \\textsc{Average} & \\textbf{1.0} & \\textbf{4.9} & \\textbf{0} \\\\",
+   "sq": "\\textbf{L1}  & \\textsc{Average} & \\textbf{1.0} & \\textbf{4.9} & \\textbf{0} \\\\",
+   "ev": [],
+   "paper": "The Vision of Autonomic Computing: Can LLMs Make It a Reality?",
+   "arxiv": "2407.14402",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "human performance",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-07",
+   "release": null,
+   "maker": null,
+   "pk": "2407.14402",
+   "sysk": "humanperformance"
+  },
+  {
+   "m": "Human Performance",
+   "s": "0.87",
+   "n": 87.0,
+   "sd": "87.0",
+   "conv": true,
+   "mk": "task fulfillment pass ",
+   "mkname": "task fulfillment / pass status",
+   "metric": "L2",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "L2",
+    "why": "this row reports L2; this benchmark is scored on task fulfillment rate "
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "human",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "ceiling",
+   "role": null,
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "n/a (human performance)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The evidence quote exactly matches the L2 average row in the results table for the low-level autonomic agent on the Sock Shop benchmark. Although the table labels this as L2 rather than explicitly 'Human Performance,' the surrounding context shows it is the reported L2 average score, and 0.87 is the completion rate for L2. 'Human Performance' does not appear to be a real system name here; it looks like a mislabeled row fragment rather than a method/system.",
+   "bq": "\\textbf{L2}  & \\textsc{Average} & \\textbf{0.87} & \\textbf{7.9} & \\textbf{0.3} \\\\",
+   "sq": "\\textbf{L2}  & \\textsc{Average} & \\textbf{0.87} & \\textbf{7.9} & \\textbf{0.3} \\\\",
+   "ev": [],
+   "paper": "The Vision of Autonomic Computing: Can LLMs Make It a Reality?",
+   "arxiv": "2407.14402",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Results for L1 and L2 tasks applied to the low-level autonomic agent of Catalogue. Each element in the 3-tuple list corresponds to one of the 3 repeated experiment runs.",
+    "row_group": "L2",
+    "row_label": "L2",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "L2"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Average"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.87"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "7.9"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.3"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "L2",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": null,
+     "value": "0.87",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "7.9",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": null,
+     "value": "0.3",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": null,
+     "value": "Average",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.87",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "7.9",
+     "group": null
+    },
+    {
+     "header": null,
+     "value": "0.3",
+     "group": null
+    }
+   ],
+   "align_why": "The row only shows the task label and generic values under the header \"Average\"; no column is explicitly the benchmark’s own metric \"Overall\".",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "human performance",
+   "was": null,
+   "claim": {
+    "claim_quote": "Our findings demonstrate significant progress towards achieving Level 3 autonomy, highlighting the effectiveness of LLMs in detecting and resolving issues within microservice architectures.",
+    "claims_to_beat": "Level 3 autonomy",
+    "on_what": "detecting and resolving issues within microservice architectures",
+    "why_different_measure": "the paper says it is evaluating autonomy and issue-resolution capability rather than the benchmark’s usual overall score",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-07",
+   "release": null,
+   "maker": null,
+   "pk": "2407.14402",
+   "sysk": "humanperformance"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "single_paper_evalset",
+ "independent_adopters": 0,
+ "official": false,
+ "board_failed": null
+}

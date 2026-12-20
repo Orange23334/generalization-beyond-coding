@@ -1,0 +1,1995 @@
+{
+ "name": "MedConceptsQA",
+ "short": "MedConceptsQA",
+ "tier": "D1",
+ "tier_reason": "1 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+ "run_value": {
+  "tier": "D1",
+  "reason": "1 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": true,
+  "sota_holder": null,
+  "eval_n": 800000,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "Medical / clinical knowledge — medical concept understanding across standardized vocabularies (ICD-9/10-CM, ICD-9/10-PROC, ATC)",
+ "year": 2024,
+ "sota_claim": "53.3% (Qwen2.5 + KPPO, overall) / 51.7% (Llama3.1 + KPPO)",
+ "openness": "closed-API",
+ "primary_metric": "accuracy",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "accuracy",
+ "metric_defs": {
+  "accuracy": {
+   "names": [
+    "accuracy"
+   ],
+   "quote": "We use accuracy as the evaluation metric because the datasets in the benchmark are balanced, as we selected the placement of the correct answer randomly during the creation of the benchmark.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "95 confidence interval": {
+   "names": [
+    "95\\% confidence interval"
+   ],
+   "quote": "We repeat each evaluation for each model three times and calculate a 95\\% confidence interval.",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 16,
+ "papers": 2,
+ "rowcount": 8,
+ "when": "2024-05",
+ "ver": "e12",
+ "arxiv": "2405.07348",
+ "rows": [
+  {
+   "m": "KPPO",
+   "s": "51.7%",
+   "n": 51.7,
+   "sd": "51.7",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": null,
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (minimal) xyz9911/KPPO",
+   "url": "xyz9911/KPPO",
+   "cov": "minimal",
+   "pushed": "2025-11-14T04:40:57Z",
+   "archived": false,
+   "stars": 7,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is KPPO (Ours) in the MedConceptsQA table. The 51.7 value appears in the KPPO row under the Llama 3.1 results, matching the extracted score and accuracy metric.",
+   "bq": null,
+   "sq": "\\textbf{KPPO (Ours)} && 77.3 & 55.0 & \\textbf{70.0} & \\textbf{51.7} & 71.0 & \\textbf{58.6} & \\textbf{69.0} & \\textbf{68.7} & 61.0 & \\textbf{75.9} & \\textbf{69.7} & \\textbf{80.8} & \\textbf{71.9} & \\textbf{69.2} & \\textbf{63.6} & \\textbf{67.6} \\\\",
+   "ev": [
+    {
+     "quote": "\\textbf{Medical Domain.} We incorporate three medical benchmarks that collectively assess different facets of medical knowledge: MedQA \\cite{medqa} (USMLE-style clinical vignettes), MedConceptsQA \\cite{medconceptsqa} (medical coding and terminology), and MedMCQA \\cite{medmcqa} (medical entrance exams).",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "            \\item[]  Abbreviations: Case = Case Hold, Med = MedQA, MedC = MedConceptsQA, Anat = Anatomy, Dent = Dental, G\\&O = Gynaecology \\& Obstetrics, Medn = Medicine, Mic = Microbiology, Path = Pathology, Ped = Pediatrics, Phar = Pharmacology, Phys = Physiology, S\\&P = Social \\& Preventive Medicine, Surg = Surgery. `*' denotes methods with optimization iterations aligned to our framework.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "        \\textbf{KPPO (Ours)} && 77.3 & 55.0 & \\textbf{70.0} & \\textbf{51.7} & 71.0 & \\textbf{58.6} & \\textbf{69.0} & \\textbf{68.7} & 61.0 & \\textbf{75.9} & \\textbf{69.7} & \\textbf{80.8} & \\textbf{71.9} & \\textbf{69.2} & \\textbf{63.6} & \\textbf{67.6} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "        \\textbf{KPPO (Ours)} && \\textbf{77.3} & 61.0 & \\textbf{65.0} & \\textbf{53.3} & 60.5 & \\textbf{56.4} & \\textbf{58.9} & \\textbf{66.4} & \\textbf{66.2} & \\textbf{80.5} & 59.8 & \\textbf{80.8} & 66.7 & \\textbf{62.8} & 57.6 & \\textbf{64.9} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Beyond Elicitation: Provision-Based Prompt Optimization for Knowledge-Intensive ",
+   "arxiv": "2511.10465",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "Each task employs approximately 150 training samples, 50 validation samples, and 100 test samples; datasets lacking standard splits use validation sets as test sets.",
+   "fsq_bad": null,
+   "cpq": "Each task employs approximately 150 training samples, 50 validation samples, and 100 test samples; datasets lacking standard splits use validation sets as test sets.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance comparison (accuracy \\%) of prompt optimization methods across 15 tasks from various domains. ! threeparttable",
+    "row_group": "Results on Llama 3.1",
+    "row_label": "KPPO (Ours)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "KPPO (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "FiQA",
+      "header": "FiQA",
+      "direction": null,
+      "value": "77.3"
+     },
+     {
+      "index": 3,
+      "group": "Case",
+      "header": "Case",
+      "direction": null,
+      "value": "55.0"
+     },
+     {
+      "index": 4,
+      "group": "Med",
+      "header": "Med",
+      "direction": null,
+      "value": "70.0"
+     },
+     {
+      "index": 5,
+      "group": "MedC",
+      "header": "MedC",
+      "direction": null,
+      "value": "51.7"
+     },
+     {
+      "index": 6,
+      "group": "Anat",
+      "header": "Anat",
+      "direction": null,
+      "value": "71.0"
+     },
+     {
+      "index": 7,
+      "group": "Dent",
+      "header": "Dent",
+      "direction": null,
+      "value": "58.6"
+     },
+     {
+      "index": 8,
+      "group": "G\\&O",
+      "header": "G\\&O",
+      "direction": null,
+      "value": "69.0"
+     },
+     {
+      "index": 9,
+      "group": "Medn",
+      "header": "Medn",
+      "direction": null,
+      "value": "68.7"
+     },
+     {
+      "index": 10,
+      "group": "Mic",
+      "header": "Mic",
+      "direction": null,
+      "value": "61.0"
+     },
+     {
+      "index": 11,
+      "group": "Path",
+      "header": "Path",
+      "direction": null,
+      "value": "75.9"
+     },
+     {
+      "index": 12,
+      "group": "Ped",
+      "header": "Ped",
+      "direction": null,
+      "value": "69.7"
+     },
+     {
+      "index": 13,
+      "group": "Phar",
+      "header": "Phar",
+      "direction": null,
+      "value": "80.8"
+     },
+     {
+      "index": 14,
+      "group": "Phys",
+      "header": "Phys",
+      "direction": null,
+      "value": "71.9"
+     },
+     {
+      "index": 15,
+      "group": "S\\&P",
+      "header": "S\\&P",
+      "direction": null,
+      "value": "69.2"
+     },
+     {
+      "index": 16,
+      "group": "Surg",
+      "header": "Surg",
+      "direction": null,
+      "value": "63.6"
+     },
+     {
+      "index": 17,
+      "group": "AVG",
+      "header": "AVG",
+      "direction": null,
+      "value": "67.6"
+     }
+    ]
+   },
+   "col": "MedC",
+   "col_dir": null,
+   "group": "Results on Llama 3.1",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "FiQA",
+     "value": "77.3",
+     "group": "FiQA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Case",
+     "value": "55.0",
+     "group": "Case",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Med",
+     "value": "70.0",
+     "group": "Med",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MedC",
+     "value": "51.7",
+     "group": "MedC",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Anat",
+     "value": "71.0",
+     "group": "Anat",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Dent",
+     "value": "58.6",
+     "group": "Dent",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "G\\&O",
+     "value": "69.0",
+     "group": "G\\&O",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Medn",
+     "value": "68.7",
+     "group": "Medn",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Mic",
+     "value": "61.0",
+     "group": "Mic",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Path",
+     "value": "75.9",
+     "group": "Path",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Ped",
+     "value": "69.7",
+     "group": "Ped",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Phar",
+     "value": "80.8",
+     "group": "Phar",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Phys",
+     "value": "71.9",
+     "group": "Phys",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "S\\&P",
+     "value": "69.2",
+     "group": "S\\&P",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Surg",
+     "value": "63.6",
+     "group": "Surg",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "AVG",
+     "value": "67.6",
+     "group": "AVG",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark MedConceptsQA uses accuracy, and the matching table header is the MedC column, which reports accuracy for MedConceptsQA.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "FiQA",
+     "score": "77.3"
+    },
+    {
+     "metric": "Case",
+     "score": "55.0"
+    },
+    {
+     "metric": "Med",
+     "score": "70.0"
+    },
+    {
+     "metric": "MedC",
+     "score": "51.7"
+    },
+    {
+     "metric": "Anat",
+     "score": "71.0"
+    },
+    {
+     "metric": "Dent",
+     "score": "58.6"
+    },
+    {
+     "metric": "G &O",
+     "score": "69.0"
+    },
+    {
+     "metric": "Medn",
+     "score": "68.7"
+    },
+    {
+     "metric": "Mic",
+     "score": "61.0"
+    },
+    {
+     "metric": "Path",
+     "score": "75.9"
+    },
+    {
+     "metric": "Ped",
+     "score": "69.7"
+    },
+    {
+     "metric": "Phar",
+     "score": "80.8"
+    },
+    {
+     "metric": "Phys",
+     "score": "71.9"
+    },
+    {
+     "metric": "S &P",
+     "score": "69.2"
+    },
+    {
+     "metric": "Surg",
+     "score": "63.6"
+    },
+    {
+     "metric": "AVG",
+     "score": "67.6"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "KPPO (Ours)",
+     "method_type": "model",
+     "method_type_reason": "KPPO is the solver method being evaluated on the benchmark; it is a prompt optimization approach run on target LLMs, not an environment or reference implementation.",
+     "score_settings": [
+      {
+       "setting": "MedConceptsQA on Llama 3.1",
+       "score": "51.7%",
+       "quote": "\\textbf{KPPO (Ours)} && 77.3 & 55.0 & \\textbf{70.0} & \\textbf{51.7} & 71.0 & \\textbf{58.6} & \\textbf{69.0} & \\textbf{68.7} & 61.0 & \\textbf{75.9} & \\textbf{69.7} & \\textbf{80.8} & \\textbf{71.9} & \\textbf{69.2} & \\textbf{63.6} & \\textbf{67.6} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "\\textbf{Medical Domain.} We incorporate three medical benchmarks that collectively assess different facets of medical knowledge: MedQA \\cite{medqa} (USMLE-style clinical vignettes), MedConceptsQA \\cite{medconceptsqa} (medical coding and terminology), and MedMCQA \\cite{medmcqa} (medical entrance exams).",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\textbf{KPPO (Ours)} && 77.3 & 55.0 & \\textbf{70.0} & \\textbf{51.7} & 71.0 & \\textbf{58.6} & \\textbf{69.0} & \\textbf{68.7} & 61.0 & \\textbf{75.9} & \\textbf{69.7} & \\textbf{80.8} & \\textbf{71.9} & \\textbf{69.2} & \\textbf{63.6} & \\textbf{67.6} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\\textbf{Medical Domain.} We incorporate three medical benchmarks that collectively assess different facets of medical knowledge: MedQA \\cite{medqa} (USMLE-style clinical vignettes), MedConceptsQA \\cite{medconceptsqa} (medical coding and terminology), and MedMCQA \\cite{medmcqa} (medical entrance exams).",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "Performance comparison (accuracy \\%) of prompt optimization methods across 15 tasks from various domains.",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark_quote": null,
+     "repro_evidence": "We employ Llama~3.1-8B and Qwen~2.5-7B as target language models with a sampling temperature of 0.8, using vLLM with a specified seed for high-throughput inference. ... Each task employs approximately 150 training samples, 50 validation samples, and 100 test samples; datasets lacking standard splits use validation sets as test sets. We utilize a batch size B=5, a recent instance window K=10, and a training budget of T=60 iterations.",
+     "parent_score": "28.3%",
+     "confidence": 0.95
+    },
+    "n_changed": 13
+   },
+   "backbone": "Llama 3.1-8B and Qwen 2.5-7B",
+   "year": 2025,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.10465",
+   "sysk": "kppo"
+  },
+  {
+   "m": "GPT-4-0125-preview",
+   "s": "98.133",
+   "n": 98.133,
+   "sd": "98.1",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": null,
+   "metric": "accuracy",
+   "sub": "frontier",
+   "sub_why": "Plain GPT-4 model called via OpenAI API, no wrapper described",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding text explicitly says GPT-4 (gpt-4-0125-preview) was evaluated on the MedConceptsQA benchmark using accuracy, and the quoted row contains that model name with a 98.133 ± 0.944 value. This matches the claimed method/backbone and metric.",
+   "bq": "We present MedConceptsQA, a dedicated open source benchmark for medical concepts question answering.",
+   "sq": "gpt-4-0125-preview & $80.0 \\pm 4.467$ & $50.8 \\pm 1.814$ & $35.067 \\pm 3.434$ & $98.0 \\pm 1.2$ & $72.4 \\pm 1.814$ & $53.733 \\pm 2.498$ & $46.8 \\pm 3.424$ & $52.267 \\pm 1.458$ & $34.4 \\pm 1.571$ & $98.133 \\pm 0.944$ & $63.867 \\pm 2.498$ & $57.067 \\pm 2.88$ & $92.4 \\pm 0.785$ & $59.467 \\pm 4.543$ & $34.267 \\pm 1.458 \\\\",
+   "ev": [
+    {
+     "quote": "The benchmark comprises of questions of various medical concepts across different vocabularies: diagnoses, procedures, and drugs.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "We present MedConceptsQA, a dedicated open source benchmark for medical concepts question answering.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\n\\begin{table}[h]\n\\centering\n\\resizebox{\\textwidth}{!}{\n\n\\begin{tabular}{l|ccc|ccc|ccc|ccc|ccc}\n\\hline\n& \\multicolumn{3}{c|}{ICD9PROC} & \\multicolumn{3}{c|}{ICD9CM} & \\multicolumn{3}{c|}{ICD10PROC} & \\multicolumn{3}{c|}{ICD10CM} & \\multicolumn{3}{c}{ATC} \\\n& easy & medium & hard & easy & medium & hard & easy & medium & hard & easy & medium & hard & easy & medium & hard \\\n\\hline\nmodel & & & & & & & & & & & & & & & \\\n",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "MedConceptsQA: Open Source Medical Concepts QA Benchmark",
+   "arxiv": "2405.07348",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Few-shot learning full results for all the models, vocabularies, and levels.",
+    "row_group": "ICD9CM & 3c|ICD10PROC & 3c|ICD10CM & 3cATC",
+    "row_label": "gpt-4-0125-preview",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "gpt-4-0125-preview"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "80.0 4.467"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "50.8 1.814"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "35.067 3.434"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "98.0 1.2"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "72.4 1.814"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "53.733 2.498"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "46.8 3.424"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "52.267 1.458"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "34.4 1.571"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "98.133 0.944"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "63.867 2.498"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "57.067 2.88"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "92.4 0.785"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "59.467 4.543"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "34.267 1.458"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "ICD9CM & 3c|ICD10PROC & 3c|ICD10CM & 3cATC",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "gpt-4-0125-preview",
+   "year": null,
+   "when": "2024-05",
+   "release": null,
+   "maker": null,
+   "pk": "2405.07348",
+   "sysk": "gpt40125preview"
+  },
+  {
+   "m": "HuggingFaceH4/zephyr-7b-beta",
+   "s": "26.8",
+   "n": 26.8,
+   "sd": "26.8",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": null,
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is for HuggingFaceH4/zephyr-7b-beta on the MedConceptsQA benchmark, and the last entry in that row is 26.8 ± 3.95. The benchmark context and surrounding table indicate these are accuracy results across datasets/difficulty levels, so the claimed 26.8 accuracy belongs to this method.",
+   "bq": "HuggingFaceH4/zephyr-7b-beta & $23.6 \\pm 2.4$ & $23.2 \\pm 3.18$ & $26.67 \\pm 0.52$ & $25.87 \\pm 4.54$ & $27.07 \\pm 2.33$ & $26.0 \\pm 1.64$ & $25.2 \\pm 3.54$ & $25.33 \\pm 3.02$ & $26.0 \\pm 6.68$ & $26.0 \\pm 2.27$ & $26.13 \\pm 4.36$ & $24.27 \\pm 1.05$ & $26.4 \\pm 3.63$ & $24.53 \\pm 3.02$ & $26.8 \\pm 3.95$ \\\\",
+   "sq": "HuggingFaceH4/zephyr-7b-beta & $23.6 \\pm 2.4$ & $23.2 \\pm 3.18$ & $26.67 \\pm 0.52$ & $25.87 \\pm 4.54$ & $27.07 \\pm 2.33$ & $26.0 \\pm 1.64$ & $25.2 \\pm 3.54$ & $25.33 \\pm 3.02$ & $26.0 \\pm 6.68$ & $26.0 \\pm 2.27$ & $26.13 \\pm 4.36$ & $24.27 \\pm 1.05$ & $26.4 \\pm 3.63$ & $24.53 \\pm 3.02$ & $26.8 \\pm 3.95$ \\\\",
+   "ev": [],
+   "paper": "MedConceptsQA: Open Source Medical Concepts QA Benchmark",
+   "arxiv": "2405.07348",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Zero-shot learning full results for all the models, vocabularies, and levels.",
+    "row_group": null,
+    "row_label": "HuggingFaceH4/zephyr-7b-beta",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "HuggingFaceH4/zephyr-7b-beta"
+     },
+     {
+      "index": 1,
+      "group": "ICD9PROC",
+      "header": "easy",
+      "direction": null,
+      "value": "23.6 2.4"
+     },
+     {
+      "index": 2,
+      "group": "ICD9PROC",
+      "header": "medium",
+      "direction": null,
+      "value": "23.2 3.18"
+     },
+     {
+      "index": 3,
+      "group": "ICD9PROC",
+      "header": "hard",
+      "direction": null,
+      "value": "26.67 0.52"
+     },
+     {
+      "index": 4,
+      "group": "ICD9CM",
+      "header": "easy",
+      "direction": null,
+      "value": "25.87 4.54"
+     },
+     {
+      "index": 5,
+      "group": "ICD9CM",
+      "header": "medium",
+      "direction": null,
+      "value": "27.07 2.33"
+     },
+     {
+      "index": 6,
+      "group": "ICD9CM",
+      "header": "hard",
+      "direction": null,
+      "value": "26.0 1.64"
+     },
+     {
+      "index": 7,
+      "group": "ICD10PROC",
+      "header": "easy",
+      "direction": null,
+      "value": "25.2 3.54"
+     },
+     {
+      "index": 8,
+      "group": "ICD10PROC",
+      "header": "medium",
+      "direction": null,
+      "value": "25.33 3.02"
+     },
+     {
+      "index": 9,
+      "group": "ICD10PROC",
+      "header": "hard",
+      "direction": null,
+      "value": "26.0 6.68"
+     },
+     {
+      "index": 10,
+      "group": "ICD10CM",
+      "header": "easy",
+      "direction": null,
+      "value": "26.0 2.27"
+     },
+     {
+      "index": 11,
+      "group": "ICD10CM",
+      "header": "medium",
+      "direction": null,
+      "value": "26.13 4.36"
+     },
+     {
+      "index": 12,
+      "group": "ICD10CM",
+      "header": "hard",
+      "direction": null,
+      "value": "24.27 1.05"
+     },
+     {
+      "index": 13,
+      "group": "ATC",
+      "header": "easy",
+      "direction": null,
+      "value": "26.4 3.63"
+     },
+     {
+      "index": 14,
+      "group": "ATC",
+      "header": "medium",
+      "direction": null,
+      "value": "24.53 3.02"
+     },
+     {
+      "index": 15,
+      "group": "ATC",
+      "header": "hard",
+      "direction": null,
+      "value": "26.8 3.95"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-05",
+   "release": null,
+   "maker": null,
+   "pk": "2405.07348",
+   "sysk": "huggingfaceh4zephyr7bbeta"
+  },
+  {
+   "m": "PharMolix/BioMedGPT-LM-7B",
+   "s": "29.733",
+   "n": 29.733,
+   "sd": "29.7",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": null,
+   "metric": "accuracy",
+   "sub": "frontier",
+   "sub_why": "Plain model name; paper says it was inferred via OpenAI API",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the surrounding table for MedConceptsQA/zero-shot full results. For PharMolix/BioMedGPT-LM-7B, the value 29.733 ± 7.539 appears in the second column of the row; the claim’s score 29.733 is therefore this method’s result on this benchmark. The method name refers to a real system.",
+   "bq": "PharMolix/BioMedGPT-LM-7B & 23.467 $\\pm$ 2.916 & 29.733 $\\pm$ 7.539 & 24.667 $\\pm$ 1.833 & 24.533 $\\pm$ 5.41 & 24.267 $\\pm$ 3.434 & 24.267 $\\pm$ 2.045 & 24.4 $\\pm$ 1.2 & 22.533 $\\pm$ 3.962 & 24.667 $\\pm$ 5.67 & 24.533 $\\pm$ 1.593 & 22.4 $\\pm$ 2.4 & 23.6 $\\pm$ 1.635 & 26.267 $\\pm$ 3.281 & 26.133 $\\pm$ 4.543 & 28.4 $\\pm$ 2.974 \\\\",
+   "sq": "PharMolix/BioMedGPT-LM-7B & 23.467 $\\pm$ 2.916 & 29.733 $\\pm$ 7.539 & 24.667 $\\pm$ 1.833 & 24.533 $\\pm$ 5.41 & 24.267 $\\pm$ 3.434 & 24.267 $\\pm$ 2.045 & 24.4 $\\pm$ 1.2 & 22.533 $\\pm$ 3.962 & 24.667 $\\pm$ 5.67 & 24.533 $\\pm$ 1.593 & 22.4 $\\pm$ 2.4 & 23.6 $\\pm$ 1.635 & 26.267 $\\pm$ 3.281 & 26.133 $\\pm$ 4.543 & 28.4 $\\pm$ 2.974 \\\\",
+   "ev": [],
+   "paper": "MedConceptsQA: Open Source Medical Concepts QA Benchmark",
+   "arxiv": "2405.07348",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Few-shot learning full results for all the models, vocabularies, and levels.",
+    "row_group": "ICD9CM & 3c|ICD10PROC & 3c|ICD10CM & 3cATC",
+    "row_label": "PharMolix/BioMedGPT-LM-7B",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "PharMolix/BioMedGPT-LM-7B"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "23.467 2.916"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "29.733 7.539"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "24.667 1.833"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "24.533 5.41"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "24.267 3.434"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "24.267 2.045"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "24.4 1.2"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "22.533 3.962"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "24.667 5.67"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "24.533 1.593"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "22.4 2.4"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "23.6 1.635"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "26.267 3.281"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "26.133 4.543"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "28.4 2.974"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "ICD9CM & 3c|ICD10PROC & 3c|ICD10CM & 3cATC",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-05",
+   "release": null,
+   "maker": null,
+   "pk": "2405.07348",
+   "sysk": "pharmolixbiomed"
+  },
+  {
+   "m": "dmis-lab/biobert-v1.1",
+   "s": "27.47",
+   "n": 27.47,
+   "sd": "27.5",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": null,
+   "metric": "accuracy",
+   "sub": "task_specific",
+   "sub_why": "BioBERT is a BERT-based biomedical encoder model",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The extracted row is for dmis-lab/biobert-v1.1 in the MedConceptsQA table, and 27.47 appears as one of its accuracy entries in the quoted row. The surrounding columns indicate this is a benchmark table of accuracy values across difficulty/category splits, not a different metric or method.",
+   "bq": "dmis-lab/biobert-v1.1 & $25.2 \\pm 4.54$ & $25.2 \\pm 3.18$ & $27.73 \\pm 3.43$ & $23.33 \\pm 2.24$ & $27.47 \\pm 5.26$ & $26.13 \\pm 3.34$ & $26.27 \\pm 2.50$ & $24.0 \\pm 5.52$ & $24.93 \\pm 4.54$ & $27.6 \\pm 1.64$ & $28.13 \\pm 5.06$ & $25.33 \\pm 2.58$ & $26.27 \\pm 4.12$ & $26.0 \\pm 2.72$ & $28.67 \\pm 2.92$ \\\\",
+   "sq": "dmis-lab/biobert-v1.1 & $25.2 \\pm 4.54$ & $25.2 \\pm 3.18$ & $27.73 \\pm 3.43$ & $23.33 \\pm 2.24$ & $27.47 \\pm 5.26$ & $26.13 \\pm 3.34$ & $26.27 \\pm 2.50$ & $24.0 \\pm 5.52$ & $24.93 \\pm 4.54$ & $27.6 \\pm 1.64$ & $28.13 \\pm 5.06$ & $25.33 \\pm 2.58$ & $26.27 \\pm 4.12$ & $26.0 \\pm 2.72$ & $28.67 \\pm 2.92$ \\\\",
+   "ev": [],
+   "paper": "MedConceptsQA: Open Source Medical Concepts QA Benchmark",
+   "arxiv": "2405.07348",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Zero-shot learning full results for all the models, vocabularies, and levels.",
+    "row_group": null,
+    "row_label": "dmis-lab/biobert-v1.1",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "dmis-lab/biobert-v1.1"
+     },
+     {
+      "index": 1,
+      "group": "ICD9PROC",
+      "header": "easy",
+      "direction": null,
+      "value": "25.2 4.54"
+     },
+     {
+      "index": 2,
+      "group": "ICD9PROC",
+      "header": "medium",
+      "direction": null,
+      "value": "25.2 3.18"
+     },
+     {
+      "index": 3,
+      "group": "ICD9PROC",
+      "header": "hard",
+      "direction": null,
+      "value": "27.73 3.43"
+     },
+     {
+      "index": 4,
+      "group": "ICD9CM",
+      "header": "easy",
+      "direction": null,
+      "value": "23.33 2.24"
+     },
+     {
+      "index": 5,
+      "group": "ICD9CM",
+      "header": "medium",
+      "direction": null,
+      "value": "27.47 5.26"
+     },
+     {
+      "index": 6,
+      "group": "ICD9CM",
+      "header": "hard",
+      "direction": null,
+      "value": "26.13 3.34"
+     },
+     {
+      "index": 7,
+      "group": "ICD10PROC",
+      "header": "easy",
+      "direction": null,
+      "value": "26.27 2.50"
+     },
+     {
+      "index": 8,
+      "group": "ICD10PROC",
+      "header": "medium",
+      "direction": null,
+      "value": "24.0 5.52"
+     },
+     {
+      "index": 9,
+      "group": "ICD10PROC",
+      "header": "hard",
+      "direction": null,
+      "value": "24.93 4.54"
+     },
+     {
+      "index": 10,
+      "group": "ICD10CM",
+      "header": "easy",
+      "direction": null,
+      "value": "27.6 1.64"
+     },
+     {
+      "index": 11,
+      "group": "ICD10CM",
+      "header": "medium",
+      "direction": null,
+      "value": "28.13 5.06"
+     },
+     {
+      "index": 12,
+      "group": "ICD10CM",
+      "header": "hard",
+      "direction": null,
+      "value": "25.33 2.58"
+     },
+     {
+      "index": 13,
+      "group": "ATC",
+      "header": "easy",
+      "direction": null,
+      "value": "26.27 4.12"
+     },
+     {
+      "index": 14,
+      "group": "ATC",
+      "header": "medium",
+      "direction": null,
+      "value": "26.0 2.72"
+     },
+     {
+      "index": 15,
+      "group": "ATC",
+      "header": "hard",
+      "direction": null,
+      "value": "28.67 2.92"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-05",
+   "release": null,
+   "maker": null,
+   "pk": "2405.07348",
+   "sysk": "dmislabbiobertv11"
+  },
+  {
+   "m": "dmis-lab/meerkat-7b-v1.0",
+   "s": "27.47",
+   "n": 27.47,
+   "sd": "27.5",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": null,
+   "metric": "accuracy",
+   "sub": "frontier",
+   "sub_why": "Plain model name with size/version; nothing built around it",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row clearly contains dmis-lab/meerkat-7b-v1.0, and one of its reported values is 27.47 (with std 3.86). The surrounding table appears to list benchmark accuracies, so this matches the claimed score/metric on MedConceptsQA.",
+   "bq": "dmis-lab/meerkat-7b-v1.0 & $24.67 \\pm 3.67$ & $25.2 \\pm 6.24$ & $22.4 \\pm 4.74$ & $25.2 \\pm 2.08$ & $27.47 \\pm 3.86$ & $25.33 \\pm 2.50$ & $23.73 \\pm 1.39$ & $29.73 \\pm 15.98$ & $27.6 \\pm 2.53$ & $24.67 \\pm 1.14$ & $28.67 \\pm 1.39$ & $25.47 \\pm 6.69$ & $25.2 \\pm 2.97$ & $24.0 \\pm 2.76$ & $25.87 \\pm 1.83$ \\\\",
+   "sq": "dmis-lab/meerkat-7b-v1.0 & $24.67 \\pm 3.67$ & $25.2 \\pm 6.24$ & $22.4 \\pm 4.74$ & $25.2 \\pm 2.08$ & $27.47 \\pm 3.86$ & $25.33 \\pm 2.50$ & $23.73 \\pm 1.39$ & $29.73 \\pm 15.98$ & $27.6 \\pm 2.53$ & $24.67 \\pm 1.14$ & $28.67 \\pm 1.39$ & $25.47 \\pm 6.69$ & $25.2 \\pm 2.97$ & $24.0 \\pm 2.76$ & $25.87 \\pm 1.83$ \\\\",
+   "ev": [],
+   "paper": "MedConceptsQA: Open Source Medical Concepts QA Benchmark",
+   "arxiv": "2405.07348",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Zero-shot learning full results for all the models, vocabularies, and levels.",
+    "row_group": null,
+    "row_label": "dmis-lab/meerkat-7b-v1.0",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "dmis-lab/meerkat-7b-v1.0"
+     },
+     {
+      "index": 1,
+      "group": "ICD9PROC",
+      "header": "easy",
+      "direction": null,
+      "value": "24.67 3.67"
+     },
+     {
+      "index": 2,
+      "group": "ICD9PROC",
+      "header": "medium",
+      "direction": null,
+      "value": "25.2 6.24"
+     },
+     {
+      "index": 3,
+      "group": "ICD9PROC",
+      "header": "hard",
+      "direction": null,
+      "value": "22.4 4.74"
+     },
+     {
+      "index": 4,
+      "group": "ICD9CM",
+      "header": "easy",
+      "direction": null,
+      "value": "25.2 2.08"
+     },
+     {
+      "index": 5,
+      "group": "ICD9CM",
+      "header": "medium",
+      "direction": null,
+      "value": "27.47 3.86"
+     },
+     {
+      "index": 6,
+      "group": "ICD9CM",
+      "header": "hard",
+      "direction": null,
+      "value": "25.33 2.50"
+     },
+     {
+      "index": 7,
+      "group": "ICD10PROC",
+      "header": "easy",
+      "direction": null,
+      "value": "23.73 1.39"
+     },
+     {
+      "index": 8,
+      "group": "ICD10PROC",
+      "header": "medium",
+      "direction": null,
+      "value": "29.73 15.98"
+     },
+     {
+      "index": 9,
+      "group": "ICD10PROC",
+      "header": "hard",
+      "direction": null,
+      "value": "27.6 2.53"
+     },
+     {
+      "index": 10,
+      "group": "ICD10CM",
+      "header": "easy",
+      "direction": null,
+      "value": "24.67 1.14"
+     },
+     {
+      "index": 11,
+      "group": "ICD10CM",
+      "header": "medium",
+      "direction": null,
+      "value": "28.67 1.39"
+     },
+     {
+      "index": 12,
+      "group": "ICD10CM",
+      "header": "hard",
+      "direction": null,
+      "value": "25.47 6.69"
+     },
+     {
+      "index": 13,
+      "group": "ATC",
+      "header": "easy",
+      "direction": null,
+      "value": "25.2 2.97"
+     },
+     {
+      "index": 14,
+      "group": "ATC",
+      "header": "medium",
+      "direction": null,
+      "value": "24.0 2.76"
+     },
+     {
+      "index": 15,
+      "group": "ATC",
+      "header": "hard",
+      "direction": null,
+      "value": "25.87 1.83"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-05",
+   "release": null,
+   "maker": null,
+   "pk": "2405.07348",
+   "sysk": "dmislabmeerkat7bv10"
+  },
+  {
+   "m": "epfl-llm/meditron-70b",
+   "s": "27.87",
+   "n": 27.87,
+   "sd": "27.9",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": null,
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The extracted row matches the quoted method name exactly, and the value 27.87 appears in the meditron-70b row of the benchmark table. The surrounding context is a table of accuracy results across multiple columns, so this is a real score for this system on this benchmark. The extractor appears to have dropped the uncertainty term and selected the 27.87 entry from the row.",
+   "bq": "epfl-llm/meditron-70b & $24.53 \\pm 6.04$ & $26.67 \\pm 5.06$ & $24.4 \\pm 1.36$ & $27.73 \\pm 4.65$ & $25.2 \\pm 2.4$ & $26.53 \\pm 3.69$ & $24.93 \\pm 1.31$ & $27.87 \\pm 2.10$ & $22.53 \\pm 0.52$ & $25.87 \\pm 1.05$ & $23.07 \\pm 0.52$ & $25.6 \\pm 0.79$ & $27.87 \\pm 0.52$ & $23.73 \\pm 2.62$ & $23.87 \\pm 6.81$ \\\\",
+   "sq": "epfl-llm/meditron-70b & $24.53 \\pm 6.04$ & $26.67 \\pm 5.06$ & $24.4 \\pm 1.36$ & $27.73 \\pm 4.65$ & $25.2 \\pm 2.4$ & $26.53 \\pm 3.69$ & $24.93 \\pm 1.31$ & $27.87 \\pm 2.10$ & $22.53 \\pm 0.52$ & $25.87 \\pm 1.05$ & $23.07 \\pm 0.52$ & $25.6 \\pm 0.79$ & $27.87 \\pm 0.52$ & $23.73 \\pm 2.62$ & $23.87 \\pm 6.81$ \\\\",
+   "ev": [],
+   "paper": "MedConceptsQA: Open Source Medical Concepts QA Benchmark",
+   "arxiv": "2405.07348",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Zero-shot learning full results for all the models, vocabularies, and levels.",
+    "row_group": null,
+    "row_label": "epfl-llm/meditron-70b",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "epfl-llm/meditron-70b"
+     },
+     {
+      "index": 1,
+      "group": "ICD9PROC",
+      "header": "easy",
+      "direction": null,
+      "value": "24.53 6.04"
+     },
+     {
+      "index": 2,
+      "group": "ICD9PROC",
+      "header": "medium",
+      "direction": null,
+      "value": "26.67 5.06"
+     },
+     {
+      "index": 3,
+      "group": "ICD9PROC",
+      "header": "hard",
+      "direction": null,
+      "value": "24.4 1.36"
+     },
+     {
+      "index": 4,
+      "group": "ICD9CM",
+      "header": "easy",
+      "direction": null,
+      "value": "27.73 4.65"
+     },
+     {
+      "index": 5,
+      "group": "ICD9CM",
+      "header": "medium",
+      "direction": null,
+      "value": "25.2 2.4"
+     },
+     {
+      "index": 6,
+      "group": "ICD9CM",
+      "header": "hard",
+      "direction": null,
+      "value": "26.53 3.69"
+     },
+     {
+      "index": 7,
+      "group": "ICD10PROC",
+      "header": "easy",
+      "direction": null,
+      "value": "24.93 1.31"
+     },
+     {
+      "index": 8,
+      "group": "ICD10PROC",
+      "header": "medium",
+      "direction": null,
+      "value": "27.87 2.10"
+     },
+     {
+      "index": 9,
+      "group": "ICD10PROC",
+      "header": "hard",
+      "direction": null,
+      "value": "22.53 0.52"
+     },
+     {
+      "index": 10,
+      "group": "ICD10CM",
+      "header": "easy",
+      "direction": null,
+      "value": "25.87 1.05"
+     },
+     {
+      "index": 11,
+      "group": "ICD10CM",
+      "header": "medium",
+      "direction": null,
+      "value": "23.07 0.52"
+     },
+     {
+      "index": 12,
+      "group": "ICD10CM",
+      "header": "hard",
+      "direction": null,
+      "value": "25.6 0.79"
+     },
+     {
+      "index": 13,
+      "group": "ATC",
+      "header": "easy",
+      "direction": null,
+      "value": "27.87 0.52"
+     },
+     {
+      "index": 14,
+      "group": "ATC",
+      "header": "medium",
+      "direction": null,
+      "value": "23.73 2.62"
+     },
+     {
+      "index": 15,
+      "group": "ATC",
+      "header": "hard",
+      "direction": null,
+      "value": "23.87 6.81"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-05",
+   "release": null,
+   "maker": null,
+   "pk": "2405.07348",
+   "sysk": "epflllmmeditron70b"
+  },
+  {
+   "m": "epfl-llm/meditron-7b",
+   "s": "28.27",
+   "n": 28.27,
+   "sd": "28.3",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": null,
+   "metric": "accuracy",
+   "sub": "frontier",
+   "sub_why": "Plain named model; no training, wrapper, or added method described",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is for epfl-llm/meditron-7b, and the 12th numeric entry in the row is 28.27 ± 3.80. The surrounding table appears to be a MedConceptsQA results table with accuracy values, so the claimed score matches this method on this benchmark.",
+   "bq": "epfl-llm/meditron-7b & $25.33 \\pm 3.86$ & $25.87 \\pm 2.05$ & $27.2 \\pm 2.83$ & $26.53 \\pm 0.69$ & $24.93 \\pm 2.28$ & $25.07 \\pm 2.50$ & $23.07 \\pm 4.98$ & $25.47 \\pm 4.07$ & $24.8 \\pm 1.36$ & $25.47 \\pm 1.72$ & $24.67 \\pm 9.13$ & $28.27 \\pm 3.80$ & $26.0 \\pm 2.4$ & $27.73 \\pm 5.16$ & $25.87 \\pm 3.28$ \\\\",
+   "sq": "epfl-llm/meditron-7b & $25.33 \\pm 3.86$ & $25.87 \\pm 2.05$ & $27.2 \\pm 2.83$ & $26.53 \\pm 0.69$ & $24.93 \\pm 2.28$ & $25.07 \\pm 2.50$ & $23.07 \\pm 4.98$ & $25.47 \\pm 4.07$ & $24.8 \\pm 1.36$ & $25.47 \\pm 1.72$ & $24.67 \\pm 9.13$ & $28.27 \\pm 3.80$ & $26.0 \\pm 2.4$ & $27.73 \\pm 5.16$ & $25.87 \\pm 3.28$ \\\\",
+   "ev": [],
+   "paper": "MedConceptsQA: Open Source Medical Concepts QA Benchmark",
+   "arxiv": "2405.07348",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Zero-shot learning full results for all the models, vocabularies, and levels.",
+    "row_group": null,
+    "row_label": "epfl-llm/meditron-7b",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "epfl-llm/meditron-7b"
+     },
+     {
+      "index": 1,
+      "group": "ICD9PROC",
+      "header": "easy",
+      "direction": null,
+      "value": "25.33 3.86"
+     },
+     {
+      "index": 2,
+      "group": "ICD9PROC",
+      "header": "medium",
+      "direction": null,
+      "value": "25.87 2.05"
+     },
+     {
+      "index": 3,
+      "group": "ICD9PROC",
+      "header": "hard",
+      "direction": null,
+      "value": "27.2 2.83"
+     },
+     {
+      "index": 4,
+      "group": "ICD9CM",
+      "header": "easy",
+      "direction": null,
+      "value": "26.53 0.69"
+     },
+     {
+      "index": 5,
+      "group": "ICD9CM",
+      "header": "medium",
+      "direction": null,
+      "value": "24.93 2.28"
+     },
+     {
+      "index": 6,
+      "group": "ICD9CM",
+      "header": "hard",
+      "direction": null,
+      "value": "25.07 2.50"
+     },
+     {
+      "index": 7,
+      "group": "ICD10PROC",
+      "header": "easy",
+      "direction": null,
+      "value": "23.07 4.98"
+     },
+     {
+      "index": 8,
+      "group": "ICD10PROC",
+      "header": "medium",
+      "direction": null,
+      "value": "25.47 4.07"
+     },
+     {
+      "index": 9,
+      "group": "ICD10PROC",
+      "header": "hard",
+      "direction": null,
+      "value": "24.8 1.36"
+     },
+     {
+      "index": 10,
+      "group": "ICD10CM",
+      "header": "easy",
+      "direction": null,
+      "value": "25.47 1.72"
+     },
+     {
+      "index": 11,
+      "group": "ICD10CM",
+      "header": "medium",
+      "direction": null,
+      "value": "24.67 9.13"
+     },
+     {
+      "index": 12,
+      "group": "ICD10CM",
+      "header": "hard",
+      "direction": null,
+      "value": "28.27 3.80"
+     },
+     {
+      "index": 13,
+      "group": "ATC",
+      "header": "easy",
+      "direction": null,
+      "value": "26.0 2.4"
+     },
+     {
+      "index": 14,
+      "group": "ATC",
+      "header": "medium",
+      "direction": null,
+      "value": "27.73 5.16"
+     },
+     {
+      "index": 15,
+      "group": "ATC",
+      "header": "hard",
+      "direction": null,
+      "value": "25.87 3.28"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-05",
+   "release": null,
+   "maker": null,
+   "pk": "2405.07348",
+   "sysk": "epflllmmeditron7b"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "emerging",
+ "independent_adopters": 1,
+ "official": false,
+ "board_failed": null
+}

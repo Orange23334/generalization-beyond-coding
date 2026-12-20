@@ -1,0 +1,2645 @@
+{
+ "name": "DAPR",
+ "short": "DAPR",
+ "tier": "D1",
+ "tier_reason": "1 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+ "run_value": {
+  "tier": "D1",
+  "reason": "1 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": null,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "retrieval_rag",
+ "year": null,
+ "sota_claim": null,
+ "openness": null,
+ "primary_metric": "ndcg 10",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "ndcg 10",
+ "metric_defs": {
+  "ndcg 10": {
+   "names": [
+    "nDCG@10"
+   ],
+   "quote": "Since the judgment can be multi-scale in DAPR, we use nDCG@10 and recall@100 as the evaluation metrics.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "recall": {
+   "names": [
+    "recall@100"
+   ],
+   "quote": "Since the judgment can be multi-scale in DAPR, we use nDCG@10 and recall@100 as the evaluation metrics.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  }
+ },
+ "own_metric_mix": [
+  [
+   "ndcg 10",
+   4
+  ],
+  [
+   "recall",
+   4
+  ]
+ ],
+ "citers": 15,
+ "papers": 7,
+ "rowcount": 14,
+ "when": "2023-05",
+ "ver": "e12",
+ "arxiv": "2305.13915",
+ "rows": [
+  {
+   "m": "GPT-4o and GPT-4o mini as re-rankers (RankGPT prompting)",
+   "s": "0.34",
+   "n": 34.0,
+   "sd": "34.0",
+   "conv": true,
+   "mk": "p 1",
+   "mkname": "P@1",
+   "metric": "P@1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "P@1",
+    "why": "this row reports P@1; this benchmark is scored on ndcg 10"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted table row is from the DRUID partitioned P@1 results and includes the method 'GPT-4o m' (GPT-4o mini) with score 0.34. This matches the claimed method/backbone and metric. The surrounding context explicitly says P@1 is reported for this table.",
+   "bq": null,
+   "sq": "GPT-4o m & $0.34\\ {\\scriptstyle (-0.41)}$ & $0.82\\ {\\scriptstyle (-0.02)}$ \\\\",
+   "ev": [
+    {
+     "quote": "We investigate two known methods previously shown to improve re-ranker performance: prepending page titles (\\texttt{Prepend titles}) \\citep{wang-etal-2024-dapr}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "For datasets such as \\texttt{NQ} and \\texttt{DRUID}, we apply this direct permutation generation strategy without modification.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\caption{Re-ranker zero-shot alignment with gold measured using $\\mathrm{P@1}$ on DRUID partitioned by $D_{\\mathrm{BM25}}$ values. Values in parenthesis indicate $\\Delta \\mathrm{P@1}$ (\\Cref{eq:delta-p}).}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Language Model Re-rankers are Fooled by Lexical Similarities",
+   "arxiv": "2502.17036",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "\\begin{tabular}{lrrrrr}\n    \\toprule\n        Dataset & \\#samples & \\multicolumn{3}{c}{\\#passages/sample} & \\#gold  \\\\\n        & & \\scriptsize{mean} & \\scriptsize{min} & \\scriptsize{max} & /sample \\\\\n    \\midrule\n        NQ & 3,759 & 16 & 4 & 244 & 1 \\\\\n        LitQA2 & 124 & 145 & 33 & 359 & 1 \\\\\n        DRUID & 875 & 4 & 2 & 5 & 2 \\\\\n    \\bottomrule\n    \\end{tabular}",
+   "fsq_bad": null,
+   "cpq": "The prompts used for the prompt adjustment investigations for DRUID are as follows:\n\\begin{itemize}\n    \\item Default prompt: ``<claim>'' \n    \\item Adjusted prompt: ``Is the following claim accurate?\\textbackslash nClaimant: <claimant>\\textbackslash nClaim: <claim>''\n\\end{itemize}\nHere, ``<claim>'' and ``<claimant>'' are replaced by the corresponding values in DRUID. This prompt is tuned to adapt re-rankers to the fact-checking setting, as opposed to a QA setting.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Re-ranker zero-shot alignment with gold measured using P@1 on DRUID partitioned by D_BM25 values. Values in parenthesis indicate P@1 (eq:delta-p).",
+    "row_group": null,
+    "row_label": "GPT-4o m",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "Re-ranker",
+      "direction": null,
+      "value": "GPT-4o m"
+     },
+     {
+      "index": 1,
+      "group": "DRUID",
+      "header": "D_BM25<0.5",
+      "direction": null,
+      "value": "0.34\\ (-0.41)"
+     },
+     {
+      "index": 2,
+      "group": "DRUID",
+      "header": "0.5 D_BM25",
+      "direction": null,
+      "value": "0.82\\ (-0.02)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Our results show that while most methods work well on NQ, they are less effective for LitQA2 and DRUID.",
+    "claims_to_beat": "most methods",
+    "on_what": "NQ versus LitQA2 and DRUID",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "GPT-4o / GPT-4o mini RankGPT re-ranker",
+     "backbone": "GPT-4o (gpt-4o-2024-08-06) and GPT-4o mini (gpt-4o-mini-2024-07-18)",
+     "method_type_reason": "This is a solver: a prompt-based LLM re-ranker that directly outputs a ranking of passages for the benchmark task, not the benchmark environment or reference implementation.",
+     "score_settings": [
+      {
+       "setting": "DRUID, D_{BM25}<0.5",
+       "score": "0.34",
+       "quote": "GPT-4o m & $0.34\\ {\\scriptstyle (-0.41)}$ & $0.82\\ {\\scriptstyle (-0.02)}$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "DRUID, 0.5 \\leq D_{BM25}",
+       "score": "0.82",
+       "quote": "GPT-4o m & $0.34\\ {\\scriptstyle (-0.41)}$ & $0.82\\ {\\scriptstyle (-0.02)}$ \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Re-ranker zero-shot alignment with gold measured using $\\mathrm{P@1}$ on DRUID partitioned by $D_{\\mathrm{BM25}}$ values.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "DRUID & $D_{\\mathrm{BM25}}<-0.5$ & 20 & 0.24 & 0.85 \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "Re-ranker zero-shot alignment with gold measured using $\\mathrm{P@1}$ on DRUID partitioned by $D_{\\mathrm{BM25}}$ values.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "Re-ranker zero-shot alignment with gold measured using $\\mathrm{P@1}$ on DRUID partitioned by $D_{\\mathrm{BM25}}$ values.",
+     "evaluated_full_set": false,
+     "full_set_quote": "DRUID & $D_{\\mathrm{BM25}}<-0.5$ & 20 & 0.24 & 0.85 \\\\",
+     "changed_protocol_quote": "The prompts used for the prompt adjustment investigations for DRUID are as follows:\n\\begin{itemize}\n    \\item Default prompt: ``<claim>'' \n    \\item Adjusted prompt: ``Is the following claim accurate?\\textbackslash nClaimant: <claimant>\\textbackslash nClaim: <claim>''\n\\end{itemize}",
+     "trained_on_benchmark_quote": null,
+     "sampling": "single",
+     "sampling_quote": "The output is a ranked list of identifiers in a format such as \\texttt{[3] > [4] > [1] > [2]}.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "LLMs demonstrate strong capabilities in understanding long texts and handling complex tasks, making them suitable for use as re-rankers in passage re-ranking tasks. Building on the prompting strategies proposed by ~\\citet{sun-etal-2023-chatgpt}, we explore the use of LLM-based re-rankers...",
+     "evaluated_target": "variant",
+     "parent_score": "0.24",
+     "confidence": 0.78
+    },
+    "n_changed": 18
+   },
+   "backbone": "GPT-4o and GPT-4o mini",
+   "year": 2025,
+   "when": "2025-02",
+   "release": null,
+   "maker": null,
+   "pk": "2502.17036",
+   "sysk": "gpt4oandgpt4ominiasrerankersrank"
+  },
+  {
+   "m": "IDentIfy",
+   "s": "R@1 scores by 53.0%, 64.0%, 62.7%, and 25.0% over Abstract, Text-Only, Text \\& Table and Text \\& Image retrieval baselines, respectively",
+   "n": 53.0,
+   "sd": "R@1 scores by 53.0%, 64.0%, 62.7%, and 25.0% over Abstract, Text-Only, Text \\& Table and Text \\& Image retrieval baselines, respectively",
+   "conv": false,
+   "mk": "recall k and mrr k",
+   "mkname": "Recall@K and MRR@K",
+   "metric": "Recall@K (R@K) and MRR@K",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Recall@K (R@K) and MRR",
+    "why": "this row reports Recall@K (R@K) and MRR@K; this benchmark is scored on ndcg 10"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 0,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted sentence explicitly says “our method” achieves the reported R@1 improvements over four baselines, within the document retrieval experiment on Encyclopedic-VQA using the stated VLM backbones. This matches the claimed method and metric family (Recall@K/MRR@K), not a different row or benchmark.",
+   "bq": null,
+   "sq": "We also observe that \\ours achieves the best performance, improving R@1 scores by 53.0\\%, 64.0\\%, 62.7\\%, and 25.0\\% over Abstract, Text-Only, Text \\& Table and Text \\& Image retrieval baselines, respectively, with similar trends observed for other metrics.",
+   "ev": [
+    {
+     "quote": "\\textbf{Text-only} baselines utilize the full textual content of documents for retrieval~\\citep{Caffagni2024wikillava,Wang2024dapr}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "We report retrieval performance on the Encyclopedic-VQA dataset in \\Cref{tab:doc_format}, where queries include both text and images.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Unified Multimodal Interleaved Document Representation for Retrieval",
+   "arxiv": "2410.02729",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "Since downloading contents for all documents across datasets is time- and memory-intensive, we preprocess subsets of each corpus, including documents relevant to queries in the training, evaluation, and test splits, along with unrelated documents.",
+   "fsq_bad": null,
+   "cpq": "For our experiments, we adapt the WikiTableQuestions subset of Open-WikiTable, aiming at identifying the document or document section containing the target table.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Sec + BCE (Ours) & {\\textbf{42.4}} & {\\textbf{53.6}} & {\\textbf{55.7}} & {\\textbf{46.3}}",
+    "claims_to_beat": "Contrastive",
+    "on_what": "MRR@10 and R@K in the reranker training-objective comparison, not DAPR ndcg@10",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Recall@K (R@K)",
+     "score": "62.7"
+    },
+    {
+     "metric": "MRR@K",
+     "score": "25.0"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "method_name": "ours",
+     "method_type_reason": "This is a solver/model for the retrieval benchmark tasks: the paper evaluates its own retriever/reranker on the datasets, rather than describing an environment or benchmark harness.",
+     "score_settings": [
+      {
+       "setting": "Encyclopedic-VQA document retrieval on multimodal queries",
+       "score": "R@1 +53.0% over Abstract, +64.0% over Text-Only, +62.7% over Text & Table, +25.0% over Text & Image",
+       "quote": "We also observe that \\ours achieves the best performance, improving R@1 scores by 53.0\\%, 64.0\\%, 62.7\\%, and 25.0\\% over Abstract, Text-Only, Text \\& Table and Text \\& Image retrieval baselines, respectively, with similar trends observed for other metrics.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate the proposed \\ours on four benchmark datasets designed for multimodal IR that require understanding of both textual and visual cues within queries and documents, as follows: \\textbf{Encyclopedic-VQA}~\\citep{Mensink2023encyc} is a large-scale benchmark for multimodal Visual Question Answering (VQA) with queries linked to specific Wikipedia sections and includes both textual and multimodal queries;",
+     "benchmark_binding_evidence": [],
+     "full_set_quote": "During training, documents are represented using randomly selected four sections, while in inference, we consider all sections within each document.",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark_quote": "During training, documents are represented using randomly selected four sections, while in inference, we consider all sections within each document.",
+     "sampling": "single",
+     "reproducible_harness": "R1",
+     "repro_evidence": "We use LLaVA-NeXT-Interleave~\\citep{Li2024llavanextinterleave} as the basis VLM for both the retriever and reranker, and also use LLaVA-OneVision~\\citep{Li2024llavaov} as an additional basis VLM to show the robustness of \\ours. Following the convention of using the basis of retrieval with less than 1B parameters to balance computational efficiency and retrieval performance~\\citep{Radford2021clip,Zhou2024vista,Wei2023unir}, we choose 0.5B-parameter versions of the VLMs. During training, documents are represented using randomly selected four sections, while in inference, we consider all sections within each document. For section-level retrieval, all sections within the top 25 retrieved documents are reranked. Experiments are conducted on a single H100 GPU.",
+     "evaluated_target": "variant",
+     "confidence": 0.93
+    },
+    "n_changed": 14
+   },
+   "backbone": "LLaVA-NeXT-Interleave; LLaVA-OneVision",
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.02729",
+   "sysk": "identify"
+  },
+  {
+   "m": null,
+   "s": "54.10",
+   "n": 54.1,
+   "sd": "54.1",
+   "conv": true,
+   "mk": "hit k and exact match ",
+   "mkname": "HiT@K and Exact Match (EM)",
+   "metric": "HiT@K and Exact Match (EM)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "HiT@K and Exact Match ",
+    "why": "this row reports HiT@K and Exact Match (EM); this benchmark is scored on ndcg 10"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is the ablation row for H-RCL Summary in the performance evaluation table on DocRAGLib. The 54.10 value is the HiT@1 (part of HiT@K) score, and the table note shows EM separately as 32.28. So the score belongs to this method/benchmark, though the claimed method field is missing.",
+   "bq": null,
+   "sq": "H-RCL Summary         & \\textbf{54.10} & \\textbf{72.44} & \\textbf{76.03} & \\textbf{86.89} & \\textbf{32.28}",
+   "ev": [],
+   "paper": "Mixture-of-RAG: Integrating Text and Tables with Large Language Models",
+   "arxiv": "2504.09554",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance Comparison with Various Baselines",
+    "row_group": "MixRAG",
+    "row_label": "H-RCL Summary",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "(lr)2-5 (- LLM)",
+      "direction": null,
+      "value": "H-RCL Summary"
+     },
+     {
+      "index": 1,
+      "group": "HiT@K(\\%)",
+      "header": "K=1",
+      "direction": null,
+      "value": "54.10"
+     },
+     {
+      "index": 2,
+      "group": "HiT@K(\\%)",
+      "header": "K=3",
+      "direction": null,
+      "value": "72.44"
+     },
+     {
+      "index": 3,
+      "group": "HiT@K(\\%)",
+      "header": "K=5",
+      "direction": null,
+      "value": "76.03"
+     },
+     {
+      "index": 4,
+      "group": "HiT@K(\\%)",
+      "header": "K=10",
+      "direction": null,
+      "value": "86.89"
+     },
+     {
+      "index": 5,
+      "group": "2*EM*(\\%)",
+      "header": "2*EM*(\\%)",
+      "direction": null,
+      "value": "32.28"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "MixRAG",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "MixRAG",
+     "backbone": "GPT-4o",
+     "backbone_quote": "We employ GPT-4o throughout our pipeline to align with model used by baselines, including heterogeneous document representation, LLM-based retrieval, and RECAP execution.",
+     "method_type": "single_agent",
+     "method_type_reason": "MixRAG is a solver pipeline for the benchmark task: one system using retrieval and reasoning components (not an environment and not a multi-agent system). The paper compares it as a baseline/our model on the benchmark.",
+     "score_settings": [
+      {
+       "setting": "HiT@1",
+       "score": "54.1%",
+       "quote": "Across all HiT@K metrics (K=1, 3, 5, 10), \\ourmodel{} consistently achieves the best results, reaching a HiT@1 score of 54.1\\% on GPT-4o, significantly outperforming the strongest baseline (Table Retrieval) by 46\\%.",
+       "verified": true
+      },
+      {
+       "setting": "HiT@3",
+       "score": "72.44%",
+       "quote": "H-RCL Summary         & \\textbf{54.10} & \\textbf{72.44} & \\textbf{76.03} & \\textbf{86.89} & \\textbf{32.28}",
+       "verified": true
+      },
+      {
+       "setting": "HiT@5",
+       "score": "76.03%",
+       "quote": "H-RCL Summary         & \\textbf{54.10} & \\textbf{72.44} & \\textbf{76.03} & \\textbf{86.89} & \\textbf{32.28}",
+       "verified": true
+      },
+      {
+       "setting": "HiT@10",
+       "score": "86.89%",
+       "quote": "H-RCL Summary         & \\textbf{54.10} & \\textbf{72.44} & \\textbf{76.03} & \\textbf{86.89} & \\textbf{32.28}",
+       "verified": true
+      },
+      {
+       "setting": "EM",
+       "score": "32.28%",
+       "quote": "According to the EM results in Table~\\ref{tab:retrieval_baseline}, \\ourmodel{} also achieves the highest QA accuracy, with an EM score of 32.28\\% which corresponds to a 27.1\\% improvement over the second-best baseline, Table Retrieval.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "To evaluate the effectiveness of \\taskname{}, we compare \\ourmodel{} against several representative baselines.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\subsection{Experimental Setup}",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "To evaluate the effectiveness of \\taskname{}, we compare \\ourmodel{} against several representative baselines.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "We adopt HiT@K and Exact Match (EM) as evaluation metrics for retrieval performance and QA accuracy, respectively.",
+     "evaluated_full_set": true,
+     "full_set_quote": "We evaluate the RECAP instance using GPT-4o, GPT-4o mini, Gemini-2.0-Flash and three open-source large language models, Qwen2.5-32B-Instruct, Mistral-Nemo-Instruct-2407, Llama-3.1-8B-Instruct.",
+     "changed_protocol": false,
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "For the QA instance RECAP, the number of examples for all prompt strategies is uniformly set to 1.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "We employ GPT-4o throughout our pipeline to align with model used by baselines, including heterogeneous document representation, LLM-based retrieval, and RECAP execution. For embedding-based retrieval, we use OpenAI’s text-embedding-3-large model as the encoder. According to Appendix~\\ref{Appendix:hyperparameter}, we set the parameters of \\ourmodel{} to $n=40$ and $m=60$ for ensemble retrieval.",
+     "evaluated_target": "variant",
+     "confidence": 0.72
+    },
+    "n_changed": 20
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.09554",
+   "sysk": ""
+  },
+  {
+   "m": "MuISQA",
+   "s": "59.72",
+   "n": 59.72,
+   "sd": "59.72",
+   "conv": false,
+   "mk": "em f1 r 10",
+   "mkname": "EM, F1, R@10",
+   "metric": "EM, F1, R@10",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "EM, F1, R@10",
+    "why": "this row reports EM, F1, R@10; this benchmark is scored on ndcg 10"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) Zhiyuan-Li-John/MuISQA",
+   "url": "Zhiyuan-Li-John/MuISQA",
+   "cov": "mostly",
+   "pushed": "2025-11-21T03:04:53Z",
+   "archived": false,
+   "stars": 3,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row exactly matches the MuSiQue column in the table under 'Our method' with EM/F1/R@10 = 44.03/57.06/89.84; the claimed 59.72 is the HotpotQA EM value for the same row, so the score belongs to this method but not to MuSiQue. The method label 'MuISQA' is not a real system name here; it appears to be a malformed dataset/method fragment rather than a named method.",
+   "bq": "RAG benchmarks~\\cite{yu2024evaluation,fan2024survey} have been central to evaluating systems across question answering~\\cite{talmor2019commonsenseqa,chen2021finqa}, document retrieval~\\cite{wang2024dapr,wasserman2025real}, and summarization~\\cite{wang2020reviewrobot, petroni2021kilt}.",
+   "sq": "Our method                & \\textbf{59.72} & \\textbf{74.10} & \\textbf{97.20}                             & \\textbf{59.07} & \\textbf{66.99} & 91.70                             & \\textbf{44.03} & \\textbf{57.06} & \\textbf{89.84}                             \\\\",
+   "ev": [],
+   "paper": "MuISQA: Multi-Intent Retrieval-Augmented Generation for Scientific Question Answ",
+   "arxiv": "2511.16283",
+   "raw": "Our method",
+   "renamed": "title",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "EM",
+     "score": "44.03"
+    },
+    {
+     "metric": "F1",
+     "score": "57.06"
+    },
+    {
+     "metric": "R@10",
+     "score": "89.84"
+    }
+   ],
+   "noff": false,
+   "leadbad": {
+    "extracted": "59.72",
+    "should_lead": "57.06",
+    "column": "F1",
+    "why": "F1 summarises the precision and recall beside it"
+   },
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "Qwen2.5-72B-Instruct, Qwen3-235B-A22B, DeepSeek-V3-0324, and DeepSeek-R1-0528",
+     "method_type_reason": "The named thing is a SOLVER: a single intent-aware retrieval / RAG framework that generates queries and retrieves passages for answer generation. It is not the benchmark environment or reference implementation, and there is no evidence of multiple interacting agents.",
+     "score_settings": [
+      {
+       "setting": "HotpotQA",
+       "score": "59.72 EM",
+       "quote": "Our method                & \\textbf{59.72} & \\textbf{74.10} & \\textbf{97.20}                             & \\textbf{59.07} & \\textbf{66.99} & 91.70                             & \\textbf{44.03} & \\textbf{57.06} & \\textbf{89.84}                             \\\\",
+       "verified": true
+      },
+      {
+       "setting": "2WikiMQA",
+       "score": "59.07 EM",
+       "quote": "Our method                & \\textbf{59.72} & \\textbf{74.10} & \\textbf{97.20}                             & \\textbf{59.07} & \\textbf{66.99} & 91.70                             & \\textbf{44.03} & \\textbf{57.06} & \\textbf{89.84}                             \\\\",
+       "verified": true
+      },
+      {
+       "setting": "MuSiQue",
+       "score": "44.03 EM",
+       "quote": "Our method                & \\textbf{59.72} & \\textbf{74.10} & \\textbf{97.20}                             & \\textbf{59.07} & \\textbf{66.99} & 91.70                             & \\textbf{44.03} & \\textbf{57.06} & \\textbf{89.84}                             \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We further evaluate on three widely used multi-hop QA benchmarks: HotpotQA~\\cite{yang2018hotpotqa}, 2WikiMQA~\\cite{ho2020constructing}, and MuSiQue~\\cite{trivedi2022musique}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Our method                & \\textbf{59.72} & \\textbf{74.10} & \\textbf{97.20}                             & \\textbf{59.07} & \\textbf{66.99} & 91.70                             & \\textbf{44.03} & \\textbf{57.06} & \\textbf{89.84}                             \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "We further evaluate on three widely used multi-hop QA benchmarks: HotpotQA~\\cite{yang2018hotpotqa}, 2WikiMQA~\\cite{ho2020constructing}, and MuSiQue~\\cite{trivedi2022musique}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "“EM” denotes Exact Match, “F1” denotes F1 score, and “R@10” denotes Recall at top 10 retrieved passages.",
+     "evaluated_full_set": true,
+     "full_set_quote": "We further evaluate on three widely used multi-hop QA benchmarks: HotpotQA~\\cite{yang2018hotpotqa}, 2WikiMQA~\\cite{ho2020constructing}, and MuSiQue~\\cite{trivedi2022musique}.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper provides detailed experimental setup, model names, k and K values, and full result tables, but no public runnable code or complete implementation details are shown in the excerpt.",
+     "evaluated_target": "variant",
+     "confidence": 0.98
+    },
+    "n_changed": 13
+   },
+   "backbone": "Qwen2.5-72B-Instruct; Qwen3-235B-A22B; DeepSeek-V3-0324; DeepSeek-R1-0528",
+   "year": 2025,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.16283",
+   "sysk": "muisqa"
+  },
+  {
+   "m": "CMDR",
+   "s": "56.6",
+   "n": 56.6,
+   "sd": "56.6",
+   "conv": false,
+   "mk": "ndcg 10",
+   "mkname": "nDCG@10",
+   "metric": "nDCG@5",
+   "sub": "retrieval",
+   "sub_why": "Paper says it initialized from a vision-based retrieval model.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is for the contextual model \\cmdrembedqwen (ColQwen backbone), and the last value in the row is 56.6. The surrounding text explicitly says this is the strongest retriever and gives an average improvement of 16.2 points, matching the final column value. This appears to be the nDCG@5 score in the DAPR benchmark table.",
+   "bq": null,
+   "sq": "\\cmdrembedqwen & ColQwen & 2.2B & \\textbf{64.6}$_{\\textcolor{darkgreen}{\\uparrow18.8}}$ & \\textbf{38.4}$_{\\textcolor{darkgreen}{\\uparrow3.6}}$ & \\textbf{64.7}$_{\\textcolor{darkgreen}{\\uparrow26.0}}$ & \\textbf{58.9}$_{\\textcolor{darkgreen}{\\uparrow16.7}}$ & \\textbf{56.6}$_{\\textcolor{darkgreen}{\\uparrow16.2}}$ \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{\\textbf{Contextual retrieval results} (nDCG@5) on \\cmdrdatasetname. The performance gain in \\textcolor{darkgreen}{green} is compared to the same finetuned backbone. Overall performance reports the average scores across four query categories defined in Section~\\ref{para:query_lategory}.} ",
+     "roles": [
+      "locates_score",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Table~\\ref{tab:comparison} compares \\cmdrdatasetname with existing related benchmarks. \\cmdrdatasetname offers three unique key properties: (1) \\textbf{\\cmdrdatasetname is the first benchmark that jointly requires contextual reasoning and multimodal document retrieval}. While DAPR~\\cite{wang2024dapr} and ConTEB~\\cite{conti-etal-2025-context} involve contextual reasoning, they are limited to single-page and text-only retrieval settings.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "CMDR: Contextual Multimodal Document Retrieval",
+   "arxiv": "2607.05927",
+   "raw": "\\cmdrmethodname",
+   "renamed": "title",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "In total, \\cmdrtaskname contains 800 queries across four categories, with 255 documents spanning six different types.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Contextual retrieval results (nDCG@5) on CMDR-Bench. The performance gain in green is compared to the same finetuned backbone. Overall performance reports the average scores across four query categories defined in Section~.",
+    "row_group": "Multimodal Document Retrievers",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "2*Model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Backbone",
+      "header": "2*Backbone",
+      "direction": null,
+      "value": "ColQwen"
+     },
+     {
+      "index": 2,
+      "group": "2*\\#Params",
+      "header": "2*\\#Params",
+      "direction": null,
+      "value": "2.2B"
+     },
+     {
+      "index": 3,
+      "group": "Query Categories",
+      "header": "TC",
+      "direction": null,
+      "value": "64.6_18.8"
+     },
+     {
+      "index": 4,
+      "group": "Query Categories",
+      "header": "CR",
+      "direction": null,
+      "value": "38.4_3.6"
+     },
+     {
+      "index": 5,
+      "group": "Query Categories",
+      "header": "SU",
+      "direction": null,
+      "value": "64.7_26.0"
+     },
+     {
+      "index": 6,
+      "group": "Query Categories",
+      "header": "MR",
+      "direction": null,
+      "value": "58.9_16.7"
+     },
+     {
+      "index": 7,
+      "group": "2*Overall",
+      "header": "2*Overall",
+      "direction": null,
+      "value": "56.6_16.2"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Multimodal Document Retrievers",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "CMDR / contextual multimodal retrieval models (\\cmdrmethodname; \\cmdrembedpali, \\cmdrembedqwen)",
+     "method_type_reason": "This is a solver method (a retriever/model) evaluated on the benchmark, not the benchmark environment or harness.",
+     "score_settings": [
+      {
+       "setting": "TC",
+       "score": "64.6",
+       "quote": "\\cmdrembedqwen & ColQwen & 2.2B & \\textbf{64.6}$_{\\textcolor{darkgreen}{\\uparrow18.8}}$ & \\textbf{38.4}$_{\\textcolor{darkgreen}{\\uparrow3.6}}$ & \\textbf{64.7}$_{\\textcolor{darkgreen}{\\uparrow26.0}}$ & \\textbf{58.9}$_{\\textcolor{darkgreen}{\\uparrow16.7}}$ & \\textbf{56.6}$_{\\textcolor{darkgreen}{\\uparrow16.2}}$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "CR",
+       "score": "38.4",
+       "quote": "\\cmdrembedqwen & ColQwen & 2.2B & \\textbf{64.6}$_{\\textcolor{darkgreen}{\\uparrow18.8}}$ & \\textbf{38.4}$_{\\textcolor{darkgreen}{\\uparrow3.6}}$ & \\textbf{64.7}$_{\\textcolor{darkgreen}{\\uparrow26.0}}$ & \\textbf{58.9}$_{\\textcolor{darkgreen}{\\uparrow16.7}}$ & \\textbf{56.6}$_{\\textcolor{darkgreen}{\\uparrow16.2}}$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "SU",
+       "score": "64.7",
+       "quote": "\\cmdrembedqwen & ColQwen & 2.2B & \\textbf{64.6}$_{\\textcolor{darkgreen}{\\uparrow18.8}}$ & \\textbf{38.4}$_{\\textcolor{darkgreen}{\\uparrow3.6}}$ & \\textbf{64.7}$_{\\textcolor{darkgreen}{\\uparrow26.0}}$ & \\textbf{58.9}$_{\\textcolor{darkgreen}{\\uparrow16.7}}$ & \\textbf{56.6}$_{\\textcolor{darkgreen}{\\uparrow16.2}}$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "MR",
+       "score": "58.9",
+       "quote": "\\cmdrembedqwen & ColQwen & 2.2B & \\textbf{64.6}$_{\\textcolor{darkgreen}{\\uparrow18.8}}$ & \\textbf{38.4}$_{\\textcolor{darkgreen}{\\uparrow3.6}}$ & \\textbf{64.7}$_{\\textcolor{darkgreen}{\\uparrow26.0}}$ & \\textbf{58.9}$_{\\textcolor{darkgreen}{\\uparrow16.7}}$ & \\textbf{56.6}$_{\\textcolor{darkgreen}{\\uparrow16.2}}$ \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Table~\\ref{tab:retrieval_results} shows that multimodal document retrievers achieve strong performance across all categories.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Contextual retrieval results (nDCG@5) on \\cmdrdatasetname.",
+       "roles": [
+        "locates_score",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "trained_on_benchmark": true,
+     "trained_on_benchmark_quote": "To verify the effectiveness of leveraging contextual information, we finetune our backbones on the \\cmdrsynthname dataset (\\textbf{ColPali+Finetune}, \\textbf{ColQwen+Finetune}).",
+     "sampling": "single",
+     "sampling_quote": "We trained \\cmdrmethodname for three epochs on eight A100-80G GPUs with AdamW~\\cite{loshchilov2017decoupled} optimizer and FlashAttention~\\cite{dao2022flashattention}, using batch sizes of 192 and a learning rate of 2e-4.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "We initialized \\cmdrmethodname with the finetuned weights of ColPali~\\cite{faysse2024colpali} or ColQwen~\\cite{faysse2024colpali}, a state-of-the-art vision-based retrieval model. We used LoRA~\\cite{hu2021lora} with $\\alpha$ = 32 and $r$ = 32 for the LLM layers and the final projection layer. We trained \\cmdrmethodname for three epochs on eight A100-80G GPUs with AdamW~\\cite{loshchilov2017decoupled} optimizer and FlashAttention~\\cite{dao2022flashattention}, using batch sizes of 192 and a learning rate of 2e-4.",
+     "evaluated_target": "variant",
+     "parent_score": "32.2",
+     "confidence": 0.93
+    },
+    "n_changed": 14
+   },
+   "backbone": "ColPali or ColQwen",
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.05927",
+   "sysk": "cmdr"
+  },
+  {
+   "m": "AttentionRetriever",
+   "s": "0.5467",
+   "n": 54.669999999999995,
+   "sd": "54.7",
+   "conv": true,
+   "mk": "average",
+   "mkname": "Average",
+   "metric": "Average",
+   "sub": "retrieval",
+   "sub_why": "Paper built a retrieval model and context-aware embeddings",
+   "mnote": {
+    "kind": "other",
+    "label": "Average",
+    "why": "this row reports Average; this benchmark is scored on ndcg 10"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for \\\\textbf{\\name{} (Ours)} under LLaMA-3.2 3B, top_k=3, and the final column is Average = 0.5467. The claimed method name 'AttentionRetriever' appears to be a real system name, but here the extracted row is from the paper's own proposed method rather than AttentionRetriever; however the numeric cell itself belongs to the cited row in the provided context.",
+   "bq": "We conducted experiments on five long document retrieval benchmarks: LongBench-v2-Retrieval (Ours), QASA \\cite{lee_qasa_2023}, Qasper \\cite{dasigi_dataset_2021}, RepLiQA \\cite{monteiro_repliqa_2024}, and DAPR \\cite{wang_dapr_2024}.",
+   "sq": "\\quad \\quad \\texttt{top\\_k=3} & 0.5584 & 0.4618 & 0.8339 & \\underline{0.3526} & 0.5998 & \\underline{0.4738} & \\textbf{0.5467} \\\\",
+   "ev": [
+    {
+     "quote": "For DAPR, we only selected datasets where each query can be answered by a single document, which are ConditionalQA, MS MARCO, and Natural Questions.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "For DAPR, we only selected datasets where each query can be answered by a single document, which are ConditionalQA, MS MARCO, and Natural Questions.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "We conducted experiments on five long document retrieval benchmarks: LongBench-v2-Retrieval (Ours), QASA \\cite{lee_qasa_2023}, Qasper \\cite{dasigi_dataset_2021}, RepLiQA \\cite{monteiro_repliqa_2024}, and DAPR \\cite{wang_dapr_2024}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "AttentionRetriever: Attention Layers are Secretly Long Document Retrievers",
+   "arxiv": "2602.12278",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For DAPR, we only selected datasets where each query can be answered by a single document, which are ConditionalQA, MS MARCO, and Natural Questions. However, we decided not to use MS MARCO because the average paragraph count of documents in the datasets is very limited (as shown in Table \\ref{table:dataset-stat}), and is not suitable for our task.",
+   "fsq_bad": null,
+   "cpq": "For DAPR, we only selected datasets where each query can be answered by a single document, which are ConditionalQA, MS MARCO, and Natural Questions. However, we decided not to use MS MARCO because the average paragraph count of documents in the datasets is very limited (as shown in Table \\ref{table:dataset-stat}), and is not suitable for our task.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Results of the ablation studies. The best performance for each dataset is marked with bold. The ablated settings generally have inferior performance compared to AttentionRetriever, demonstrating the effectiveness of the proposed approach.",
+    "row_group": null,
+    "row_label": "top\\_k=3",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "Average Length",
+      "direction": null,
+      "value": "top\\_k=3"
+     },
+     {
+      "index": 1,
+      "group": "QASA",
+      "header": "4665.09",
+      "direction": null,
+      "value": "0.5584"
+     },
+     {
+      "index": 2,
+      "group": "Qasper",
+      "header": "3442.26",
+      "direction": null,
+      "value": "0.4618"
+     },
+     {
+      "index": 3,
+      "group": "RepLiQA",
+      "header": "970.50",
+      "direction": null,
+      "value": "0.8339"
+     },
+     {
+      "index": 4,
+      "group": "ConditonalQA",
+      "header": "1298.13",
+      "direction": null,
+      "value": "0.3526"
+     },
+     {
+      "index": 5,
+      "group": "NaturalQuestions",
+      "header": "2548.97",
+      "direction": null,
+      "value": "0.5998"
+     },
+     {
+      "index": 6,
+      "group": "LongBench-v2-Retrieval",
+      "header": "106025.49",
+      "direction": null,
+      "value": "0.4738"
+     },
+     {
+      "index": 7,
+      "group": "Average",
+      "header": "Average",
+      "direction": null,
+      "value": "0.5467"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "4665.09",
+     "value": "0.5584",
+     "group": "QASA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "3442.26",
+     "value": "0.4618",
+     "group": "Qasper",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "970.50",
+     "value": "0.8339",
+     "group": "RepLiQA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "1298.13",
+     "value": "0.3526",
+     "group": "ConditonalQA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "2548.97",
+     "value": "0.5998",
+     "group": "NaturalQuestions",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "106025.49",
+     "value": "0.4738",
+     "group": "LongBench-v2-Retrieval",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Average",
+     "value": "0.5467",
+     "group": "Average",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No header in the row reports nDCG@10; the columns are dataset ablation results and Average Length, not the benchmark's own metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Llama-3.2-3B-Instruct and Qwen/Qwen2.5-3B-Instruct",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.12278",
+   "sysk": "attentionretriever"
+  },
+  {
+   "m": "BM25",
+   "s": "44.5",
+   "n": 44.5,
+   "sd": "44.5",
+   "conv": false,
+   "mk": "ndcg 10",
+   "mkname": "nDCG@10",
+   "metric": "nDCG@10",
+   "sub": "task_specific",
+   "sub_why": "BM25 is a classical retrieval baseline, not an LLM method",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 0,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) xhluca/bm25s",
+   "url": "xhluca/bm25s",
+   "cov": "full",
+   "pushed": "2026-07-22T20:53:49Z",
+   "archived": false,
+   "stars": 1742,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted table row shows BM25 with 44.5 in the MS column. The table is reporting benchmark scores for the DAPR paper's datasets, and BM25 is a real baseline system. The surrounding header indicates the metrics are nDCG@10-style retrieval scores for each dataset column, so the extracted value matches the claimed row.",
+   "bq": "BM25           & 44.5          & 24.1          & 12.0          & 32.8              & 28.7            & 28.4                       & 0.0$^*$               \\\\",
+   "sq": "BM25           & 44.5          & 24.1          & 12.0          & 32.8              & 28.7            & 28.4                       & 0.0$^*$               \\\\",
+   "ev": [],
+   "paper": "DAPR: A Benchmark on Document-Aware Passage Retrieval",
+   "arxiv": "2305.13915",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Evaluation using nDCG@10. The best result for each column is in bold. MS, NQ, and CQA stand for MS MARCO, Natural Questions, and ConditionalQA, respectively. Evaluation scores indicated by * are not comparable to the others, as the queries in NQ-hard are selected by making these entries all",
+    "row_group": "Passage-only encoding w/o document context",
+    "row_label": "BM25",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "L2cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm||C1.6cm| -------||- Model",
+      "header": "L2cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm||C1.6cm| -------||- Model",
+      "direction": null,
+      "value": "BM25"
+     },
+     {
+      "index": 1,
+      "group": "MS",
+      "header": "MS",
+      "direction": null,
+      "value": "44.5"
+     },
+     {
+      "index": 2,
+      "group": "NQ",
+      "header": "NQ",
+      "direction": null,
+      "value": "24.1"
+     },
+     {
+      "index": 3,
+      "group": "CQA",
+      "header": "CQA",
+      "direction": null,
+      "value": "12.0"
+     },
+     {
+      "index": 4,
+      "group": "Genomics",
+      "header": "Genomics",
+      "direction": null,
+      "value": "32.8"
+     },
+     {
+      "index": 5,
+      "group": "MIRACL",
+      "header": "MIRACL",
+      "direction": null,
+      "value": "28.7"
+     },
+     {
+      "index": 6,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "28.4"
+     },
+     {
+      "index": 7,
+      "group": "NQ-hard",
+      "header": "NQ-hard",
+      "direction": null,
+      "value": "0.0^*"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Passage-only encoding w/o document context",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MS",
+     "score": "44.5"
+    },
+    {
+     "metric": "NQ",
+     "score": "24.1"
+    },
+    {
+     "metric": "CQA",
+     "score": "12.0"
+    },
+    {
+     "metric": "Genomics",
+     "score": "32.8"
+    },
+    {
+     "metric": "MIRACL",
+     "score": "28.7"
+    },
+    {
+     "metric": "Avg.",
+     "score": "28.4"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2023,
+   "when": "2023-05",
+   "release": null,
+   "maker": null,
+   "pk": "2305.13915",
+   "sysk": "bm25"
+  },
+  {
+   "m": "DRAGON+",
+   "s": "69.5",
+   "n": 69.5,
+   "sd": "69.5",
+   "conv": false,
+   "mk": "ndcg 10",
+   "mkname": "nDCG@10",
+   "metric": "nDCG@10",
+   "sub": "task_specific",
+   "sub_why": "Described as a dense retriever, not a general model",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) facebookresearch/dpr-scale",
+   "url": "facebookresearch/dpr-scale",
+   "cov": "full",
+   "pushed": "2026-07-02T01:27:35Z",
+   "archived": false,
+   "stars": 298,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the table row for DRAGON+ under the DAPR benchmark, with 69.5 appearing in the MS column of the passage-only encoding section. The surrounding headers indicate these are retrieval scores (nDCG@10 in the paper's table context), so the extracted value is correctly attributed to DRAGON+.",
+   "bq": "DRAGON+        & 69.5          & 47.7          & 21.8          & 37.2              & 48.4            & 44.9                       & 0.0$^*$               \\\\",
+   "sq": "DRAGON+        & 69.5          & 47.7          & 21.8          & 37.2              & 48.4            & 44.9                       & 0.0$^*$               \\\\",
+   "ev": [],
+   "paper": "DAPR: A Benchmark on Document-Aware Passage Retrieval",
+   "arxiv": "2305.13915",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Evaluation using nDCG@10. The best result for each column is in bold. MS, NQ, and CQA stand for MS MARCO, Natural Questions, and ConditionalQA, respectively. Evaluation scores indicated by * are not comparable to the others, as the queries in NQ-hard are selected by making these entries all",
+    "row_group": "Passage-only encoding w/o document context",
+    "row_label": "DRAGON+",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "L2cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm||C1.6cm| -------||- Model",
+      "header": "L2cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm||C1.6cm| -------||- Model",
+      "direction": null,
+      "value": "DRAGON+"
+     },
+     {
+      "index": 1,
+      "group": "MS",
+      "header": "MS",
+      "direction": null,
+      "value": "69.5"
+     },
+     {
+      "index": 2,
+      "group": "NQ",
+      "header": "NQ",
+      "direction": null,
+      "value": "47.7"
+     },
+     {
+      "index": 3,
+      "group": "CQA",
+      "header": "CQA",
+      "direction": null,
+      "value": "21.8"
+     },
+     {
+      "index": 4,
+      "group": "Genomics",
+      "header": "Genomics",
+      "direction": null,
+      "value": "37.2"
+     },
+     {
+      "index": 5,
+      "group": "MIRACL",
+      "header": "MIRACL",
+      "direction": null,
+      "value": "48.4"
+     },
+     {
+      "index": 6,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "44.9"
+     },
+     {
+      "index": 7,
+      "group": "NQ-hard",
+      "header": "NQ-hard",
+      "direction": null,
+      "value": "0.0^*"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Passage-only encoding w/o document context",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MS",
+     "score": "69.5"
+    },
+    {
+     "metric": "NQ",
+     "score": "47.7"
+    },
+    {
+     "metric": "CQA",
+     "score": "21.8"
+    },
+    {
+     "metric": "Genomics",
+     "score": "37.2"
+    },
+    {
+     "metric": "MIRACL",
+     "score": "48.4"
+    },
+    {
+     "metric": "Avg.",
+     "score": "44.9"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2023,
+   "when": "2023-05",
+   "release": null,
+   "maker": null,
+   "pk": "2305.13915",
+   "sysk": "dragon"
+  },
+  {
+   "m": "SPLADEv2",
+   "s": "68.1",
+   "n": 68.1,
+   "sd": "68.1",
+   "conv": false,
+   "mk": "ndcg 10",
+   "mkname": "nDCG@10",
+   "metric": "nDCG@10",
+   "sub": "task_specific",
+   "sub_why": "SPLADEv2 is a specialized sparse retrieval model, not a general LLM",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "UKPLab/acl2024-dapr",
+   "cov": "partial",
+   "pushed": "2024-05-27T13:21:44Z",
+   "archived": false,
+   "stars": 28,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row matches the table entry for SPLADEv2 under the 'Passage-only encoding w/o document context' section, and 68.1 is the first numeric value in that row corresponding to the MS benchmark column in this DAPR paper. The metric is consistent with the table's benchmark scores/nDCG@10-style evaluation.",
+   "bq": "SPLADEv2       & 68.1          & 46.7          & 19.5          & 39.2              & 50.8            & 44.9                       & 0.0$^*$               \\\\",
+   "sq": "SPLADEv2       & 68.1          & 46.7          & 19.5          & 39.2              & 50.8            & 44.9                       & 0.0$^*$               \\\\",
+   "ev": [],
+   "paper": "DAPR: A Benchmark on Document-Aware Passage Retrieval",
+   "arxiv": "2305.13915",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Evaluation using nDCG@10. The best result for each column is in bold. MS, NQ, and CQA stand for MS MARCO, Natural Questions, and ConditionalQA, respectively. Evaluation scores indicated by * are not comparable to the others, as the queries in NQ-hard are selected by making these entries all",
+    "row_group": "Passage-only encoding w/o document context",
+    "row_label": "SPLADEv2",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "L2cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm||C1.6cm| -------||- Model",
+      "header": "L2cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm||C1.6cm| -------||- Model",
+      "direction": null,
+      "value": "SPLADEv2"
+     },
+     {
+      "index": 1,
+      "group": "MS",
+      "header": "MS",
+      "direction": null,
+      "value": "68.1"
+     },
+     {
+      "index": 2,
+      "group": "NQ",
+      "header": "NQ",
+      "direction": null,
+      "value": "46.7"
+     },
+     {
+      "index": 3,
+      "group": "CQA",
+      "header": "CQA",
+      "direction": null,
+      "value": "19.5"
+     },
+     {
+      "index": 4,
+      "group": "Genomics",
+      "header": "Genomics",
+      "direction": null,
+      "value": "39.2"
+     },
+     {
+      "index": 5,
+      "group": "MIRACL",
+      "header": "MIRACL",
+      "direction": null,
+      "value": "50.8"
+     },
+     {
+      "index": 6,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "44.9"
+     },
+     {
+      "index": 7,
+      "group": "NQ-hard",
+      "header": "NQ-hard",
+      "direction": null,
+      "value": "0.0^*"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Passage-only encoding w/o document context",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MS",
+     "score": "68.1"
+    },
+    {
+     "metric": "NQ",
+     "score": "46.7"
+    },
+    {
+     "metric": "CQA",
+     "score": "19.5"
+    },
+    {
+     "metric": "Genomics",
+     "score": "39.2"
+    },
+    {
+     "metric": "MIRACL",
+     "score": "50.8"
+    },
+    {
+     "metric": "Avg.",
+     "score": "44.9"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2023,
+   "when": "2023-05",
+   "release": null,
+   "maker": null,
+   "pk": "2305.13915",
+   "sysk": "spladev2"
+  },
+  {
+   "m": "ColBERTv2",
+   "s": "68.7",
+   "n": 68.7,
+   "sd": "68.7",
+   "conv": false,
+   "mk": "ndcg 10",
+   "mkname": "nDCG@10",
+   "metric": "nDCG@10",
+   "sub": "task_specific",
+   "sub_why": "Vector representations for queries and passages; a retrieval encoder.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "UKPLab/beir",
+   "cov": "partial",
+   "pushed": "2025-10-16T06:38:03Z",
+   "archived": false,
+   "stars": 2263,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quote matches the table row for ColBERTv2 under the passage-only encoding setting. The 68.7 value is in the MS column, which in this benchmark table corresponds to nDCG@10 on MS MARCO-style evaluation for the DAPR benchmark. The surrounding table context confirms this is ColBERTv2's result, not a different method or metric.",
+   "bq": "ColBERTv2      & 68.7          & 46.6          & 21.6          & 43.5              & 51.8            & 46.4                       & 0.0$^*$               \\\\",
+   "sq": "ColBERTv2      & 68.7          & 46.6          & 21.6          & 43.5              & 51.8            & 46.4                       & 0.0$^*$               \\\\",
+   "ev": [],
+   "paper": "DAPR: A Benchmark on Document-Aware Passage Retrieval",
+   "arxiv": "2305.13915",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Evaluation using nDCG@10. The best result for each column is in bold. MS, NQ, and CQA stand for MS MARCO, Natural Questions, and ConditionalQA, respectively. Evaluation scores indicated by * are not comparable to the others, as the queries in NQ-hard are selected by making these entries all",
+    "row_group": "Passage-only encoding w/o document context",
+    "row_label": "ColBERTv2",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "L2cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm||C1.6cm| -------||- Model",
+      "header": "L2cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm||C1.6cm| -------||- Model",
+      "direction": null,
+      "value": "ColBERTv2"
+     },
+     {
+      "index": 1,
+      "group": "MS",
+      "header": "MS",
+      "direction": null,
+      "value": "68.7"
+     },
+     {
+      "index": 2,
+      "group": "NQ",
+      "header": "NQ",
+      "direction": null,
+      "value": "46.6"
+     },
+     {
+      "index": 3,
+      "group": "CQA",
+      "header": "CQA",
+      "direction": null,
+      "value": "21.6"
+     },
+     {
+      "index": 4,
+      "group": "Genomics",
+      "header": "Genomics",
+      "direction": null,
+      "value": "43.5"
+     },
+     {
+      "index": 5,
+      "group": "MIRACL",
+      "header": "MIRACL",
+      "direction": null,
+      "value": "51.8"
+     },
+     {
+      "index": 6,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "46.4"
+     },
+     {
+      "index": 7,
+      "group": "NQ-hard",
+      "header": "NQ-hard",
+      "direction": null,
+      "value": "0.0^*"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Passage-only encoding w/o document context",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MS",
+     "score": "68.7"
+    },
+    {
+     "metric": "NQ",
+     "score": "46.6"
+    },
+    {
+     "metric": "CQA",
+     "score": "21.6"
+    },
+    {
+     "metric": "Genomics",
+     "score": "43.5"
+    },
+    {
+     "metric": "MIRACL",
+     "score": "51.8"
+    },
+    {
+     "metric": "Avg.",
+     "score": "46.4"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2023,
+   "when": "2023-05",
+   "release": null,
+   "maker": null,
+   "pk": "2305.13915",
+   "sysk": "colbertv2"
+  },
+  {
+   "m": "BM25",
+   "s": "80.8",
+   "n": 80.8,
+   "sd": "80.8",
+   "conv": false,
+   "mk": "recall 100",
+   "mkname": "recall@100",
+   "metric": "recall@100",
+   "sub": "task_specific",
+   "sub_why": "BM25 is a classical retrieval baseline used directly.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) xhluca/bm25s",
+   "url": "xhluca/bm25s",
+   "cov": "full",
+   "pushed": "2026-07-22T20:53:49Z",
+   "archived": false,
+   "stars": 1742,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt shows a table for DAPR benchmark results with rows for retrieval methods. The BM25 row lists 80.8 under MS / the first benchmark column, and the provided quote matches that row. This is a real system baseline and the score belongs to BM25 on this benchmark, with recall@100 as the reported metric in the table.",
+   "bq": "BM25           &80.8 &63.3 &38.5 &19.5 &71.6 &54.8 &12.2$^*$               \\\\",
+   "sq": "BM25           &80.8 &63.3 &38.5 &19.5 &71.6 &54.8 &12.2$^*$               \\\\",
+   "ev": [],
+   "paper": "DAPR: A Benchmark on Document-Aware Passage Retrieval",
+   "arxiv": "2305.13915",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Evaluation using recall@100. The best result for each column is in bold. MS, NQ, and CQA stand for MS MARCO, Natural Questions, and ConditionalQA, respectively. The corresponding recall@100 results are available in~tbl:main_results_recall. * indicates the evaluation scores are not",
+    "row_group": "Passage-only encoding w/o document context",
+    "row_label": "BM25",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "L2cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm||C1.6cm| -------||- Model",
+      "header": "L2cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm||C1.6cm| -------||- Model",
+      "direction": null,
+      "value": "BM25"
+     },
+     {
+      "index": 1,
+      "group": "MS",
+      "header": "MS",
+      "direction": null,
+      "value": "80.8"
+     },
+     {
+      "index": 2,
+      "group": "NQ",
+      "header": "NQ",
+      "direction": null,
+      "value": "63.3"
+     },
+     {
+      "index": 3,
+      "group": "CQA",
+      "header": "CQA",
+      "direction": null,
+      "value": "38.5"
+     },
+     {
+      "index": 4,
+      "group": "Genomics",
+      "header": "Genomics",
+      "direction": null,
+      "value": "19.5"
+     },
+     {
+      "index": 5,
+      "group": "MIRACL",
+      "header": "MIRACL",
+      "direction": null,
+      "value": "71.6"
+     },
+     {
+      "index": 6,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "54.8"
+     },
+     {
+      "index": 7,
+      "group": "NQ-hard",
+      "header": "NQ-hard",
+      "direction": null,
+      "value": "12.2^*"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Passage-only encoding w/o document context",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MS",
+     "score": "80.8"
+    },
+    {
+     "metric": "NQ",
+     "score": "63.3"
+    },
+    {
+     "metric": "CQA",
+     "score": "38.5"
+    },
+    {
+     "metric": "Genomics",
+     "score": "19.5"
+    },
+    {
+     "metric": "MIRACL",
+     "score": "71.6"
+    },
+    {
+     "metric": "Avg.",
+     "score": "54.8"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2023,
+   "when": "2023-05",
+   "release": null,
+   "maker": null,
+   "pk": "2305.13915",
+   "sysk": "bm25"
+  },
+  {
+   "m": "DRAGON+",
+   "s": "96.9",
+   "n": 96.9,
+   "sd": "96.9",
+   "conv": false,
+   "mk": "recall 100",
+   "mkname": "recall@100",
+   "metric": "recall@100",
+   "sub": "task_specific",
+   "sub_why": "Neural retriever checkpoint used directly as a retriever.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) facebookresearch/dpr-scale",
+   "url": "facebookresearch/dpr-scale",
+   "cov": "full",
+   "pushed": "2026-07-02T01:27:35Z",
+   "archived": false,
+   "stars": 298,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt is a results table for the DAPR benchmark. In the row labeled DRAGON+ under the passage-only encoding section, the first score is 96.9, and the table header indicates this column is MS (not recall@100). So the number is real for DRAGON+ on this benchmark, but the stated metric is wrong.",
+   "bq": "DRAGON+        &96.9 &85.3 &48.0 &19.7 &85.7 &67.1 &39.7$^*$              \\\\",
+   "sq": "DRAGON+        &96.9 &85.3 &48.0 &19.7 &85.7 &67.1 &39.7$^*$              \\\\",
+   "ev": [],
+   "paper": "DAPR: A Benchmark on Document-Aware Passage Retrieval",
+   "arxiv": "2305.13915",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Evaluation using recall@100. The best result for each column is in bold. MS, NQ, and CQA stand for MS MARCO, Natural Questions, and ConditionalQA, respectively. The corresponding recall@100 results are available in~tbl:main_results_recall. * indicates the evaluation scores are not",
+    "row_group": "Passage-only encoding w/o document context",
+    "row_label": "DRAGON+",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "L2cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm||C1.6cm| -------||- Model",
+      "header": "L2cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm||C1.6cm| -------||- Model",
+      "direction": null,
+      "value": "DRAGON+"
+     },
+     {
+      "index": 1,
+      "group": "MS",
+      "header": "MS",
+      "direction": null,
+      "value": "96.9"
+     },
+     {
+      "index": 2,
+      "group": "NQ",
+      "header": "NQ",
+      "direction": null,
+      "value": "85.3"
+     },
+     {
+      "index": 3,
+      "group": "CQA",
+      "header": "CQA",
+      "direction": null,
+      "value": "48.0"
+     },
+     {
+      "index": 4,
+      "group": "Genomics",
+      "header": "Genomics",
+      "direction": null,
+      "value": "19.7"
+     },
+     {
+      "index": 5,
+      "group": "MIRACL",
+      "header": "MIRACL",
+      "direction": null,
+      "value": "85.7"
+     },
+     {
+      "index": 6,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "67.1"
+     },
+     {
+      "index": 7,
+      "group": "NQ-hard",
+      "header": "NQ-hard",
+      "direction": null,
+      "value": "39.7^*"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Passage-only encoding w/o document context",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MS",
+     "score": "96.9"
+    },
+    {
+     "metric": "NQ",
+     "score": "85.3"
+    },
+    {
+     "metric": "CQA",
+     "score": "48.0"
+    },
+    {
+     "metric": "Genomics",
+     "score": "19.7"
+    },
+    {
+     "metric": "MIRACL",
+     "score": "85.7"
+    },
+    {
+     "metric": "Avg.",
+     "score": "67.1"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2023,
+   "when": "2023-05",
+   "release": null,
+   "maker": null,
+   "pk": "2305.13915",
+   "sysk": "dragon"
+  },
+  {
+   "m": "SPLADEv2",
+   "s": "96.2",
+   "n": 96.2,
+   "sd": "96.2",
+   "conv": false,
+   "mk": "recall 100",
+   "mkname": "recall@100",
+   "metric": "recall@100",
+   "sub": "task_specific",
+   "sub_why": "SPLADEv2 is a learned sparse passage retriever, not a general model",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "UKPLab/acl2024-dapr",
+   "cov": "partial",
+   "pushed": "2024-05-27T13:21:44Z",
+   "archived": false,
+   "stars": 28,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt is from the DAPR evaluation table with columns MS, NQ, CQA, Genomics, MIRACL, Avg., and NQ-hard, and the row for SPLADEv2 lists 96.2 under MS in the evaluation using recall@100. This is a real system name and the score matches the row/metric context.",
+   "bq": "SPLADEv2       &96.2 &83.8 &47.0 &23.5 &87.3 &67.6 &31.5$^*$               \\\\",
+   "sq": "SPLADEv2       &96.2 &83.8 &47.0 &23.5 &87.3 &67.6 &31.5$^*$               \\\\",
+   "ev": [],
+   "paper": "DAPR: A Benchmark on Document-Aware Passage Retrieval",
+   "arxiv": "2305.13915",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Evaluation using recall@100. The best result for each column is in bold. MS, NQ, and CQA stand for MS MARCO, Natural Questions, and ConditionalQA, respectively. The corresponding recall@100 results are available in~tbl:main_results_recall. * indicates the evaluation scores are not",
+    "row_group": "Passage-only encoding w/o document context",
+    "row_label": "SPLADEv2",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "L2cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm||C1.6cm| -------||- Model",
+      "header": "L2cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm||C1.6cm| -------||- Model",
+      "direction": null,
+      "value": "SPLADEv2"
+     },
+     {
+      "index": 1,
+      "group": "MS",
+      "header": "MS",
+      "direction": null,
+      "value": "96.2"
+     },
+     {
+      "index": 2,
+      "group": "NQ",
+      "header": "NQ",
+      "direction": null,
+      "value": "83.8"
+     },
+     {
+      "index": 3,
+      "group": "CQA",
+      "header": "CQA",
+      "direction": null,
+      "value": "47.0"
+     },
+     {
+      "index": 4,
+      "group": "Genomics",
+      "header": "Genomics",
+      "direction": null,
+      "value": "23.5"
+     },
+     {
+      "index": 5,
+      "group": "MIRACL",
+      "header": "MIRACL",
+      "direction": null,
+      "value": "87.3"
+     },
+     {
+      "index": 6,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "67.6"
+     },
+     {
+      "index": 7,
+      "group": "NQ-hard",
+      "header": "NQ-hard",
+      "direction": null,
+      "value": "31.5^*"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Passage-only encoding w/o document context",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MS",
+     "score": "96.2"
+    },
+    {
+     "metric": "NQ",
+     "score": "83.8"
+    },
+    {
+     "metric": "CQA",
+     "score": "47.0"
+    },
+    {
+     "metric": "Genomics",
+     "score": "23.5"
+    },
+    {
+     "metric": "MIRACL",
+     "score": "87.3"
+    },
+    {
+     "metric": "Avg.",
+     "score": "67.6"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2023,
+   "when": "2023-05",
+   "release": null,
+   "maker": null,
+   "pk": "2305.13915",
+   "sysk": "spladev2"
+  },
+  {
+   "m": "ColBERTv2",
+   "s": "95.5",
+   "n": 95.5,
+   "sd": "95.5",
+   "conv": false,
+   "mk": "recall 100",
+   "mkname": "recall@100",
+   "metric": "recall@100",
+   "sub": "task_specific",
+   "sub_why": "Vector representations for queries and passages; document-aware retrieval model.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "UKPLab/beir",
+   "cov": "partial",
+   "pushed": "2025-10-16T06:38:03Z",
+   "archived": false,
+   "stars": 2263,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted row matches the table under the DAPR benchmark and the metric is recall@100. ColBERTv2 is a real retrieval system, and 95.5 is its first-column value (MS) in the recall@100 table.",
+   "bq": "ColBERTv2      &95.5 &82.5 &41.9 &23.6 &88.0 &66.3 &24.5$^*$              \\\\",
+   "sq": "ColBERTv2      &95.5 &82.5 &41.9 &23.6 &88.0 &66.3 &24.5$^*$              \\\\",
+   "ev": [],
+   "paper": "DAPR: A Benchmark on Document-Aware Passage Retrieval",
+   "arxiv": "2305.13915",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Evaluation using recall@100. The best result for each column is in bold. MS, NQ, and CQA stand for MS MARCO, Natural Questions, and ConditionalQA, respectively. The corresponding recall@100 results are available in~tbl:main_results_recall. * indicates the evaluation scores are not",
+    "row_group": "Passage-only encoding w/o document context",
+    "row_label": "ColBERTv2",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "L2cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm||C1.6cm| -------||- Model",
+      "header": "L2cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm|C1.6cm||C1.6cm| -------||- Model",
+      "direction": null,
+      "value": "ColBERTv2"
+     },
+     {
+      "index": 1,
+      "group": "MS",
+      "header": "MS",
+      "direction": null,
+      "value": "95.5"
+     },
+     {
+      "index": 2,
+      "group": "NQ",
+      "header": "NQ",
+      "direction": null,
+      "value": "82.5"
+     },
+     {
+      "index": 3,
+      "group": "CQA",
+      "header": "CQA",
+      "direction": null,
+      "value": "41.9"
+     },
+     {
+      "index": 4,
+      "group": "Genomics",
+      "header": "Genomics",
+      "direction": null,
+      "value": "23.6"
+     },
+     {
+      "index": 5,
+      "group": "MIRACL",
+      "header": "MIRACL",
+      "direction": null,
+      "value": "88.0"
+     },
+     {
+      "index": 6,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "66.3"
+     },
+     {
+      "index": 7,
+      "group": "NQ-hard",
+      "header": "NQ-hard",
+      "direction": null,
+      "value": "24.5^*"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Passage-only encoding w/o document context",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MS",
+     "score": "95.5"
+    },
+    {
+     "metric": "NQ",
+     "score": "82.5"
+    },
+    {
+     "metric": "CQA",
+     "score": "41.9"
+    },
+    {
+     "metric": "Genomics",
+     "score": "23.6"
+    },
+    {
+     "metric": "MIRACL",
+     "score": "88.0"
+    },
+    {
+     "metric": "Avg.",
+     "score": "66.3"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2023,
+   "when": "2023-05",
+   "release": null,
+   "maker": null,
+   "pk": "2305.13915",
+   "sysk": "colbertv2"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "ok",
+ "independent_adopters": 6,
+ "official": false,
+ "board_failed": null
+}

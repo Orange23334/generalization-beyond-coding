@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recipe of a purpose-built (SOTA) agent",
+  "description": "The machine-readable part of sota_agents/<id>/recipe.yaml. sota_agents/README.md is the prose contract; compare/sota/recipe.py validates a recipe against this file and adds the checks a schema cannot express (per-benchmark mappings name exactly the recipe's benchmarks, combinations of sandbox keys).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "name", "benchmarks", "upstream", "python", "lock", "patches", "patches_included",
+    "entry", "backbone", "services", "secrets", "network", "sandbox", "order_dependent",
+    "operating_point", "deviations"
+  ],
+  "properties": {
+    "id": {
+      "description": "The folder name under sota_agents/.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "name": {
+      "description": "The agent's name as the paper prints it.",
+      "type": "string",
+      "minLength": 1
+    },
+    "benchmarks": {
+      "description": "Slugs of the benchmarks (folders under benchmarks/) this recipe runs.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/slug"}
+    },
+    "upstream": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "commit", "license"],
+      "properties": {
+        "url": {"type": "string", "pattern": "^https://[^ ]+$"},
+        "commit": {"description": "The pinned commit, full hash.", "type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "license": {"description": "An SPDX identifier, a LicenseRef- name, or the words 'none stated'.", "type": "string", "pattern": "^(none stated|[A-Za-z0-9][A-Za-z0-9.+-]*)$"}
+      }
+    },
+    "python": {
+      "description": "Python version of the agent's environment.",
+      "type": "string",
+      "pattern": "^3\\.[0-9]+$"
+    },
+    "lock": {
+      "description": "The lock file in the recipe folder: a pip requirements list or a conda environment file.",
+      "type": "string",
+      "enum": ["requirements.lock", "environment.yml"]
+    },
+    "patches": {
+      "description": "File names under patches/, in the order they are applied; or a mapping benchmark -> such a list when the series depends on the benchmark (each benchmark then has its own clone).",
+      "oneOf": [
+        {"$ref": "#/$defs/patch_list"},
+        {"type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/slug"}, "additionalProperties": {"$ref": "#/$defs/patch_list"}}
+      ]
+    },
+    "patches_included": {
+      "description": "true: every listed patch is in the repository. false: the patch files are not distributed and the user places them in patches/.",
+      "type": "boolean"
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run", "score"],
+      "properties": {
+        "prepare": {"description": "Host-side step, run before the metered environment and the sandbox start.", "$ref": "#/$defs/script"},
+        "run": {"description": "The agent-specific part of a run.", "$ref": "#/$defs/script"},
+        "score": {"description": "The scorer.", "$ref": "#/$defs/script"}
+      }
+    },
+    "after_run": {
+      "description": "Host-side actions after run.sh has ended, whatever its exit status. prepare_stop: `<entry.prepare> --stop --out <run dir>`. remove_host_dir: delete `<run dir>.host`.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "enum": ["prepare_stop", "remove_host_dir"]}
+    },
+    "backbone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["api", "env", "reasoning_effort", "small_model_roles"],
+      "properties": {
+        "api": {"type": "string", "enum": ["chat", "responses"]},
+        "env": {
+          "description": "What the agent reads (an environment variable, a command-line flag or a configuration key) mapped to what it is set from: the name of a system variable, or a literal written as '=text'.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^(=.*|OPENAI_BASE_URL|OPENAI_API_KEY|BACKBONE_MODEL|SMALL_MODEL|JUDGE_MODEL)$"
+          }
+        },
+        "reasoning_effort": {
+          "description": "The effort sent with the backbone's calls; endpoint_default when the run sends none. One value, or a mapping benchmark -> value.",
+          "oneOf": [
+            {"$ref": "#/$defs/effort"},
+            {"type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/slug"}, "additionalProperties": {"$ref": "#/$defs/effort"}}
+          ]
+        },
+        "small_model_roles": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "what", "start"],
+        "properties": {
+          "kind": {"type": "string", "enum": ["embedding", "gpu", "index", "docker_image", "search", "postgres", "mock_api"]},
+          "what": {"type": "string", "minLength": 1},
+          "start": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "secrets": {
+      "description": "Names of the environment variables that hold credentials this recipe uses. Only these credential variables reach its scripts.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"}
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["extra_allow", "deny"],
+      "properties": {
+        "extra_allow": {
+          "description": "Hosts allowed in addition to the model endpoint and the benchmark's tool_hosts, or [ALL].",
+          "oneOf": [
+            {"$ref": "#/$defs/host_list"},
+            {"type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/slug"}, "additionalProperties": {"$ref": "#/$defs/host_list"}}
+          ]
+        },
+        "deny": {
+          "description": "Hosts the egress proxy refuses, checked before every allow.",
+          "oneOf": [
+            {"$ref": "#/$defs/deny_list"},
+            {"type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/slug"}, "additionalProperties": {"$ref": "#/$defs/deny_list"}}
+          ]
+        }
+      }
+    },
+    "sandbox": {
+      "description": "Where run.sh's agent code runs: host (a host process behind the proxy), sidecar (inside the egress-control sidecar of compare/metering), own (a jail the recipe builds itself).",
+      "oneOf": [
+        {"$ref": "#/$defs/sandbox_mode"},
+        {"type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/slug"}, "additionalProperties": {"$ref": "#/$defs/sandbox_mode"}}
+      ]
+    },
+    "sandbox_entry": {
+      "description": "Who enters the sidecar: runner (the generic runner starts run.sh inside it) or run_sh (run.sh starts on the host side and calls compare/metering/harbor_sandbox.sh itself). Required when a benchmark's sandbox is sidecar.",
+      "oneOf": [
+        {"$ref": "#/$defs/sandbox_entry"},
+        {"type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/slug"}, "additionalProperties": {"$ref": "#/$defs/sandbox_entry"}}
+      ]
+    },
+    "mounts": {
+      "description": "The bind mounts of a runner-entered sidecar. file: a file under the run folder written by entry.prepare, one SRC:DST[:ro] per line. static: entries known without a host-side step; $AGENT_DIR, $AGENT_VENV, $OUT, $RECIPE_DIR and $COMPARE_REPO are expanded.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "file": {"type": "string", "pattern": "^[A-Za-z0-9._][A-Za-z0-9._/-]*$"},
+        "static": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[^ :]+:[^ :]+(:(ro|rw))?$"}}
+      }
+    },
+    "run_image": {
+      "description": "The image of a runner-entered sidecar container when it is not the default of compare/metering/harbor_sandbox.sh.",
+      "oneOf": [
+        {"$ref": "#/$defs/image"},
+        {"type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/slug"}, "additionalProperties": {"$ref": "#/$defs/image"}}
+      ]
+    },
+    "instance_selection": {
+      "description": "Which id lists run.sh accepts: any (default), prefix (the first k instances of the benchmark, or all), all (the whole set only), one_per_sandbox (exactly one id per invocation; the runner starts one sandbox per id).",
+      "oneOf": [
+        {"$ref": "#/$defs/selection"},
+        {"type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/slug"}, "additionalProperties": {"$ref": "#/$defs/selection"}}
+      ]
+    },
+    "meter_strip_keys": {
+      "description": "Top-level request keys the usage meter removes before it forwards a call (METER_STRIP_KEYS). Absent: the runner clears METER_STRIP_KEYS, so every request reaches the endpoint as the agent sent it. One list, or a mapping benchmark -> list.",
+      "oneOf": [
+        {"$ref": "#/$defs/key_list"},
+        {"type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/slug"}, "additionalProperties": {"$ref": "#/$defs/key_list"}}
+      ]
+    },
+    "order_dependent": {
+      "description": "true when the answer to an instance depends on the instances that ran before it.",
+      "type": "boolean"
+    },
+    "operating_point": {
+      "description": "The published configuration the recipe runs: a list of statements, or a mapping of named settings.",
+      "oneOf": [
+        {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        {"type": "object", "minProperties": 1}
+      ]
+    },
+    "deviations": {
+      "description": "Every difference from the agent's published setting.",
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    }
+  },
+  "$defs": {
+    "slug": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "script": {"type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*\\.(sh|py)$"},
+    "host": {"description": "A host name or an IP address. In extra_allow the word ALL (alone in its list) means: allow every host, log every connection.", "type": "string", "pattern": "^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$"},
+    "host_port": {"description": "A host name or an IP address, optionally with :PORT; with a port the proxy admits that port only.", "type": "string", "pattern": "^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?(:[0-9]{1,5})?$"},
+    "host_list": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/host_port"}
+    },
+    "patch_list": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[0-9]{4}-[A-Za-z0-9._-]+\\.patch$"}
+    },
+    "key_list": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"}},
+    "effort": {"type": "string", "enum": ["low", "medium", "high", "endpoint_default"]},
+    "deny_list": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/host"}},
+    "sandbox_mode": {"type": "string", "enum": ["host", "sidecar", "own"]},
+    "sandbox_entry": {"type": "string", "enum": ["runner", "run_sh"]},
+    "selection": {"type": "string", "enum": ["any", "prefix", "all", "one_per_sandbox"]},
+    "image": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._/:@-]*$"}
+  }
+}

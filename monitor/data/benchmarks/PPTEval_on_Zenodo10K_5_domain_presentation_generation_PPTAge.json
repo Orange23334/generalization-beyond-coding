@@ -1,0 +1,1811 @@
+{
+ "name": "PPTEval on Zenodo10K / 5-domain presentation generation (PPTAgent)",
+ "short": "PPTEval on Zenodo10K / 5-domain presentation…",
+ "tier": "C",
+ "tier_reason": "has an opponent (PaperX at 3.92 on ppteval avg) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (PaperX at 3.92 on ppteval avg) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "PaperX",
+   "score": "3.92",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "PaperX",
+   "score": "3.92",
+   "metric": "ppteval avg",
+   "kind": "sas"
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 2,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "our recorded comparator",
+   "why": "PaperX(Gemini-3-Pro) at 3.92 PPTEval Avg is the highest PPTEval score I can find anywhere. I read the source table in arXiv 2602.03866 directly ('Performance comparison of presentation generation methods under existing automatic metrics and PPTEval'): the full column reads DocPres GPT-4o 2.85 / Qwen2.5 2.87, KCTV GPT-4o 3.00 / Qwen2.5 2.95, PPTAgent GPT-4o 3.62 / Qwen2-VL 3.51 / Qwen2.5+Qwen2-VL 3",
+   "version": "sotaholder1"
+  },
+  "eval_n": 500,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "Presentation (slide deck) generation and automatic evaluation",
+ "year": 2026,
+ "sota_claim": "4.44 avg (Constraint 4.70 / Content 4.25 / Style 4.37) with Gemini-3-Pro backbone; commercial Gamma 4.36; DeepPresenter-9B 4.19",
+ "openness": "open-source",
+ "primary_metric": "ppteval",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "success rate": {
+   "names": [
+    "Success Rate (SR)"
+   ],
+   "quote": "\\textbf{Success Rate (SR)} evaluates the robustness of presentation generation \\citep{wu2024gpt}, calculated as the percentage of successfully completed tasks.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "perplexity ppl": {
+   "names": [
+    "Perplexity (PPL)"
+   ],
+   "quote": "\\textbf{Perplexity (PPL)} measures the likelihood of the model generating the given sequence.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "rouge l": {
+   "names": [
+    "Rouge-L"
+   ],
+   "quote": "\\textbf{Rouge-L \\citep{lin-2004-rouge}} evaluates textual similarity by measuring the longest common subsequence between generated and reference texts.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "fid": {
+   "names": [
+    "FID"
+   ],
+   "quote": "\\textbf{FID \\citep{heusel2017gans}} measures the similarity between the generated presentation and the reference presentation in the feature space.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "ppteval": {
+   "names": [
+    "PPTEval"
+   ],
+   "quote": "\\textbf{\\ppteval} employs GPT-4o as the judging model to evaluate presentation quality across three dimensions: content, design, and coherence.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": true
+  },
+  "content": {
+   "names": [
+    "content"
+   ],
+   "quote": "We compute content and design scores by averaging across slides, while coherence is assessed at the presentation level.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "design": {
+   "names": [
+    "design"
+   ],
+   "quote": "We compute content and design scores by averaging across slides, while coherence is assessed at the presentation level.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "coherence": {
+   "names": [
+    "coherence"
+   ],
+   "quote": "We compute content and design scores by averaging across slides, while coherence is assessed at the presentation level.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "kendall s tau": {
+   "names": [
+    "Kendall’s $\\tau$"
+   ],
+   "quote": "Kendall’s tau is a rank-correlation measure of ordering agreement; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 73,
+ "papers": 4,
+ "rowcount": 8,
+ "when": "2025-01",
+ "ver": "e12",
+ "arxiv": "2501.03936",
+ "rows": [
+  {
+   "m": "PaperX",
+   "s": "3.92",
+   "n": 3.92,
+   "sd": "3.92",
+   "conv": false,
+   "mk": "ppteval avg",
+   "mkname": "PPTEval Avg.",
+   "metric": "PPTEval Avg.",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "PPTEval Avg.",
+    "why": "this row reports PPTEval Avg.; this benchmark is scored on ppteval"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": {
+    "problem": "score is another benchmark's column (Paper2Poster PaperQuiz Verbatim)",
+    "why": "2602.03866 L633 sits in the poster table (caption \"Performance comparison of poster generation methods on the Paper2Poster benchmark under PaperQuiz Evaluation\") whose columns are Verbatim / Interpretive / Overall; 45.81 is PaperX(Gemini-3-Pro)'s Verbatim PaperQuiz score. PaperX's PPTEval numbers are in Table tab:performance-comparison (L456-490, columns Content/Design/Coherence/Avg): \"PaperX(Gemini-3-Pro) & -- & 62.47 & 6.45 & -- & 3.69 & 4.23 & 3.84 & 3.92\".",
+    "correct_value": "3.92 (PPTEval Avg.)",
+    "was_score": "45.81",
+    "was_method": "PaperX",
+    "version": "cmprev1"
+   },
+   "reviewed": {
+    "was": "45.81",
+    "value": "3.92",
+    "metric": "PPTEval Avg. ↑",
+    "quote": "\\textbf{PaperX(Gemini-3-Pro)} & -- & \\underline{62.47} & 6.45 & -- & \\textbf{3.69} & \\underline{4.23} & 3.84 & \\textbf{3.92} \\\\",
+    "why": "Paper 2602.03866 (PaperX), Table tab:performance-comparison, 'Performance comparison of presentation generation methods under existing automatic metrics and PPTEval' — the PPTEval slide-generation benchmark (PPTAgent's, with DocPres/KCTV/PPTAgent baselines). The PPTEval block's last column is Avg.; PaperX(Gemini-3-Pro) = 3.92 (bold best), PaperX(GPT-4o) = 3.88. I pick the Gemini-3-Pro variant because the row's prior (wrong) score 45.81 came from the PaperX(Gemini-3-Pro) line of the Paper2Poster PaperQuiz table, so this row tracks that variant. 45.81 was the Paper2Poster 'Verbatim' column — a d",
+    "version": "revscore1"
+   },
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) yutao1024/PaperX",
+   "url": "yutao1024/PaperX",
+   "cov": "mostly",
+   "pushed": "2026-04-13T15:12:51Z",
+   "archived": false,
+   "stars": 72,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the PPTAgent benchmark table under the Ours section: PaperX(Gemini-3-Pro) has PPTEval Avg. = 3.92. PaperX is presented as a real system name in the table.",
+   "bq": "We evaluate the proposed method on three public benchmarks, PPTEVAL, Paper2Poster, and PRBench, which correspond to slide generation, poster generation, and academic PR generation tasks, respectively.",
+   "sq": "\\textbf{PaperX(Gemini-3-Pro)} & -- & \\underline{62.47} & 6.45 & -- & \\textbf{3.69} & \\underline{4.23} & 3.84 & \\textbf{3.92} \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Performance comparison of presentation generation methods under existing automatic metrics and PPTEval.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{PaperX(GPT-4o)} & 90.0 & 44.29 & 15.75 & -- & \\textbf{3.11} & \\textbf{3.16} & 3.08 & \\textbf{3.12} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": false,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\textbf{PaperX(Gemini-3-Pro)} & \\textbf{94.0} & 44.89 & 15.73 & -- & 3.02 & 3.01 & \\textbf{3.13} & 3.05 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": false,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "PaperX: A Unified Framework for Multimodal Academic Presentation Generation with",
+   "arxiv": "2602.03866",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison of presentation generation methods under existing automatic metrics and PPTEval. 0.72!%",
+    "row_group": "Ours",
+    "row_label": "PaperX(Gemini-3-Pro)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*[-0.5ex]Model",
+      "header": "(lr)2-5 (l)6-9",
+      "direction": null,
+      "value": "PaperX(Gemini-3-Pro)"
+     },
+     {
+      "index": 1,
+      "group": "Existing Metrics",
+      "header": "SR(\\%)",
+      "direction": "higher_is_better",
+      "value": "--"
+     },
+     {
+      "index": 2,
+      "group": "Existing Metrics",
+      "header": "PPL",
+      "direction": "lower_is_better",
+      "value": "62.47"
+     },
+     {
+      "index": 3,
+      "group": "Existing Metrics",
+      "header": "ROUGE-L",
+      "direction": "higher_is_better",
+      "value": "6.45"
+     },
+     {
+      "index": 4,
+      "group": "Existing Metrics",
+      "header": "FID",
+      "direction": "lower_is_better",
+      "value": "--"
+     },
+     {
+      "index": 5,
+      "group": "PPTEval",
+      "header": "Content",
+      "direction": "higher_is_better",
+      "value": "3.69"
+     },
+     {
+      "index": 6,
+      "group": "PPTEval",
+      "header": "Design",
+      "direction": "higher_is_better",
+      "value": "4.23"
+     },
+     {
+      "index": 7,
+      "group": "PPTEval",
+      "header": "Coherence",
+      "direction": "higher_is_better",
+      "value": "3.84"
+     },
+     {
+      "index": 8,
+      "group": "PPTEval",
+      "header": "Avg.",
+      "direction": "higher_is_better",
+      "value": "3.92"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Ours",
+   "group_bad": null,
+   "axis": null,
+   "others": [
+    {
+     "header": "Verbatim",
+     "value": "45.81",
+     "group": "Verbatim",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "Interpretive",
+     "value": "74.37",
+     "group": "Interpretive",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "Overall",
+     "value": "60.09",
+     "group": "Overall",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Verbatim",
+     "value": "45.81",
+     "group": "Verbatim"
+    },
+    {
+     "header": "Interpretive",
+     "value": "74.37",
+     "group": "Interpretive"
+    },
+    {
+     "header": "Overall",
+     "value": "60.09",
+     "group": "Overall"
+    }
+   ],
+   "align_why": "None of the headers match the benchmark’s own metric \"Avg.\", and Verbatim/Interpretive/Overall are paper-defined evaluation scores rather than the benchmark metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Comprehensive evaluations demonstrate that our framework achieves the state of the art performance in content fidelity and aesthetic quality while significantly improving cost efficiency compared to specialized single task agents.",
+    "claims_to_beat": "specialized single task agents",
+    "on_what": "content fidelity and aesthetic quality, while also improving cost efficiency",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Verbatim",
+     "score": "45.81"
+    },
+    {
+     "metric": "Interpretive",
+     "score": "74.37"
+    },
+    {
+     "metric": "Overall",
+     "score": "60.09"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.03866",
+   "sysk": "paperx"
+  },
+  {
+   "m": "PPTAgent v2",
+   "s": "50.2",
+   "n": 50.2,
+   "sd": "50.2",
+   "conv": false,
+   "mk": "mean aggregated score",
+   "mkname": "mean aggregated score",
+   "metric": "mean aggregated score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "mean aggregated score",
+    "why": "this row reports mean aggregated score; this benchmark is scored on ppteval"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) xrick/PPTAgent_v2",
+   "url": "xrick/PPTAgent_v2",
+   "cov": "mostly",
+   "pushed": "2025-12-04T10:24:17Z",
+   "archived": false,
+   "stars": 0,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row matches the surrounding table exactly: PPTAgent v2 has Total/mean aggregated score 50.2 on the Zenodo10K five-domain presentation generation benchmark. The table header confirms this is the overall 'Total' metric, described in text as the mean aggregated score.",
+   "bq": null,
+   "sq": "    PPTAgent v2  & 50.2 & 53.3 & 46.7 & 46.1          & 46.1 & 56.6 \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Comparative results across five domains. The highest scores are highlighted in \\first{red}, and the second-highest scores are highlighted in \\second{blue}.}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "As shown in \\cref{tab:domain_results}, across \\BenchmarkSize{} real-world slide deck generation instances, \\Benchmark{} clearly differentiates current systems and reveals substantial room for improvement in grounded, end-to-end slide authoring.",
+     "roles": [
+      "names_benchmark",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "To address these challenges, we propose \\Benchmark{}, a fine-grained, rubric-based, real-world benchmark designed for evaluating automated slide generation.",
+     "roles": [
+      "names_benchmark",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "PresentBench: A Fine-Grained Rubric-Based Benchmark for Slide Generation",
+   "arxiv": "2603.07244",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We follow the metric definition in \\cref{sec:evaluation_metrics} and report the mean aggregated score over \\BenchmarkSize{} instances.",
+   "fsq_bad": null,
+   "cpq": "We use gemini-3-flash-preview as the judge model in all evaluations.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": {
+    "caption": "Comparative results across five domains. The highest scores are highlighted in red, and the second-highest scores are highlighted in blue.",
+    "row_group": null,
+    "row_label": "PPTAgent v2",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "PPTAgent v2"
+     },
+     {
+      "index": 1,
+      "group": "Total",
+      "header": "Total",
+      "direction": null,
+      "value": "50.2"
+     },
+     {
+      "index": 2,
+      "group": "Academia",
+      "header": "Academia",
+      "direction": null,
+      "value": "53.3"
+     },
+     {
+      "index": 3,
+      "group": "Advertising",
+      "header": "Advertising",
+      "direction": null,
+      "value": "46.7"
+     },
+     {
+      "index": 4,
+      "group": "Education",
+      "header": "Education",
+      "direction": null,
+      "value": "46.1"
+     },
+     {
+      "index": 5,
+      "group": "Economics",
+      "header": "Economics",
+      "direction": null,
+      "value": "46.1"
+     },
+     {
+      "index": 6,
+      "group": "Talk",
+      "header": "Talk",
+      "direction": null,
+      "value": "56.6"
+     }
+    ]
+   },
+   "col": "Total",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Total",
+     "value": "50.2",
+     "group": "Total",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Academia",
+     "value": "53.3",
+     "group": "Academia",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Advertising",
+     "value": "46.7",
+     "group": "Advertising",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Education",
+     "value": "46.1",
+     "group": "Education",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Economics",
+     "value": "46.1",
+     "group": "Economics",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Talk",
+     "value": "56.6",
+     "group": "Talk",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s own metric is Avg., which corresponds to the table header Total.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Total",
+     "score": "50.2"
+    },
+    {
+     "metric": "Academia",
+     "score": "53.3"
+    },
+    {
+     "metric": "Advertising",
+     "score": "46.7"
+    },
+    {
+     "metric": "Education",
+     "score": "46.1"
+    },
+    {
+     "metric": "Economics",
+     "score": "46.1"
+    },
+    {
+     "metric": "Talk",
+     "score": "56.6"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.07244",
+   "sysk": "pptagentv2"
+  },
+  {
+   "m": "EffectivePresentationScorer",
+   "s": "0.36",
+   "n": 0.36,
+   "sd": "0.36",
+   "conv": false,
+   "mk": "kendall s tau and pair",
+   "mkname": "Kendall’s tau and pairwise accuracy",
+   "metric": "Kendall’s $\\tau$ and pairwise accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Kendall’s $\\tau$ and p",
+    "why": "this row reports Kendall’s $\\tau$ and pairwise accuracy; this benchmark is scored on ppteval"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "huggingface/sentence-transformers",
+   "cov": "unrelated",
+   "pushed": "2026-07-23T09:13:18Z",
+   "archived": false,
+   "stars": 18936,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted row matches the table entry for PPTEval on the PPTEval benchmark/Zenodo10K presentation-generation evaluation. The extracted 0.36 is the Kendall’s tau value for PPTEval; the paired 0.67 is pairwise accuracy. The claimed method EffectivePresentationScorer is actually a different row with 0.58/0.80 and 0.53/0.76 in the same table, so the quote itself is for PPTEval, not EffectivePresentationScorer.",
+   "bq": null,
+   "sq": "PPTEval~\\cite{zheng-etal-2025-pptagent} \n& 0.36 & 0.67\n& 0.32 & 0.63",
+   "ev": [
+    {
+     "quote": "Recent advances in paper-to-video generation pipelines have made it possible to convert scientific papers into narrated slide/video presentations with minimal human effort \\cite{zhu2025paper2videoautomaticvideogeneration, zheng-etal-2025-pptagent}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\paragraph{RQ3) How do state-of-the-art paper-to-video generation systems compare\nto human-authored videos when evaluated for instructional utility?}",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\paragraph{RQ1) Can \\EffectivePresentationScorer{} reliably predict which scientific videos humans find more instructionally useful?}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "A Good Talk Does not Look Like a Summary, It Teaches You! Measuring Takeaways fr",
+   "arxiv": "2606.28531",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Paper-level Kendall’s and pairwise ranking accuracy with respect to human-measured utility, separated into recall-only and non-recall (reasoning) questions. Rows highlighted in green correspond to EffectivePresentationScorer. Recall questions primarily test content coverage, where qu",
+    "row_group": null,
+    "row_label": "PPTEval~",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Evaluation Method",
+      "header": "(lr)2-3 (lr)4-5",
+      "direction": null,
+      "value": "PPTEval~"
+     },
+     {
+      "index": 1,
+      "group": "RecallQ",
+      "header": "K",
+      "direction": "higher_is_better",
+      "value": "0.36"
+     },
+     {
+      "index": 2,
+      "group": "RecallQ",
+      "header": "PA",
+      "direction": "higher_is_better",
+      "value": "0.67"
+     },
+     {
+      "index": 3,
+      "group": "Non-RecallQ",
+      "header": "K",
+      "direction": "higher_is_better",
+      "value": "0.32"
+     },
+     {
+      "index": 4,
+      "group": "Non-RecallQ",
+      "header": "PA",
+      "direction": "higher_is_better",
+      "value": "0.63"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Evaluation Method",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "K",
+     "value": "0.36",
+     "group": "RecallQ",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "PA",
+     "value": "0.67",
+     "group": "RecallQ",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "K",
+     "value": "0.32",
+     "group": "Non-RecallQ",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "PA",
+     "value": "0.63",
+     "group": "Non-RecallQ",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "None of the headers match the benchmark metric \"Avg.\"; the table only has K and PA under RecallQ and Non-RecallQ, which are different measures.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Across state-of-the-art paper-to-video generation pipelines, \\EffectivePresentationScorer{} reveals systematic failures in explanatory depth and prerequisite satisfaction, even when content coverage and presentation order are correct, relative to human-authored conference videos.",
+    "claims_to_beat": "state-of-the-art paper-to-video generation pipelines",
+    "on_what": "explanatory depth and prerequisite satisfaction, even when content coverage and presentation order are correct, relative to human-authored conference videos",
+    "why_different_measure": "a new capability the old measure cannot see",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.28531",
+   "sysk": "effectivepresentationscorer"
+  },
+  {
+   "m": "pptagent",
+   "s": "3.67",
+   "n": 3.67,
+   "sd": "3.67",
+   "conv": false,
+   "mk": "avg",
+   "mkname": "Avg.",
+   "metric": "Avg.",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Avg.",
+    "why": "this row reports Avg.; this benchmark is scored on ppteval"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": "sas",
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) icip-cas/PPTAgent",
+   "url": "icip-cas/PPTAgent",
+   "cov": "full",
+   "pushed": "2026-07-20T20:44:30Z",
+   "archived": false,
+   "stars": 4842,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt is an ablation table captioned for PPTAgent on the PPTEval/Zenodo10K 5-domain presentation generation setting, and the quoted row exactly matches the claimed method/backbone and Avg. score 3.67.",
+   "bq": "Ablation analysis of \\pptagent utilizing the Qwen2.5$_{\\texttt{LM}}$+Qwen2-VL$_{\\texttt{VM}}$ configuration, demonstrating the contribution of each components.",
+   "sq": "\\pptagent & \\textbf{95.0} & \\textbf{3.28} & 3.27 & \\textbf{4.48} & \\textbf{3.67} \\\\",
+   "ev": [
+    {
+     "quote": "Results demonstrate that \\pptagent significantly outperforms existing automatic presentation generation methods across all three dimensions.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Results are reported using existing metrics, including Success Rate (SR), Perplexity (PPL), Rouge-L, Fr'{e}chet Inception Distance (FID), and PPTEval.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\pptagent & \\textbf{95.0} & \\textbf{3.28} & 3.27 & \\textbf{4.48} & \\textbf{3.67} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "PPTAgent: Generating and Evaluating Presentations Beyond Text-to-Slides",
+   "arxiv": "2501.03936",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Ablation analysis of utilizing the Qwen2.5_LM+Qwen2-VL_VM configuration, demonstrating the contribution of each components.",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Setting",
+      "header": "Setting",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "SR(\\%)",
+      "header": "SR(\\%)",
+      "direction": null,
+      "value": "95.0"
+     },
+     {
+      "index": 2,
+      "group": "Content",
+      "header": "Content",
+      "direction": null,
+      "value": "3.28"
+     },
+     {
+      "index": 3,
+      "group": "Design",
+      "header": "Design",
+      "direction": null,
+      "value": "3.27"
+     },
+     {
+      "index": 4,
+      "group": "Coherence",
+      "header": "Coherence",
+      "direction": null,
+      "value": "4.48"
+     },
+     {
+      "index": 5,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "3.67"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "SR(\\%)",
+     "value": "95.0",
+     "group": "SR(\\%)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Content",
+     "value": "3.28",
+     "group": "Content",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Design",
+     "value": "3.27",
+     "group": "Design",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Coherence",
+     "value": "4.48",
+     "group": "Coherence",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Avg.",
+     "value": "3.67",
+     "group": "Avg.",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Content",
+     "value": "3.28",
+     "group": "Content"
+    },
+    {
+     "header": "Design",
+     "value": "3.27",
+     "group": "Design"
+    },
+    {
+     "header": "Coherence",
+     "value": "4.48",
+     "group": "Coherence"
+    },
+    {
+     "header": "Avg.",
+     "value": "3.67",
+     "group": "Avg."
+    }
+   ],
+   "align_why": "No column is the benchmark’s own mean aggregated score; the headers are Content, Design, Coherence, and Avg., while SR(%) is a different metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": {
+    "claim_quote": "Results demonstrate that \\\\pptagent significantly outperforms existing automatic presentation generation methods across all three dimensions.",
+    "claims_to_beat": "existing automatic presentation generation methods",
+    "on_what": "across all three dimensions: Content, Design, and Coherence",
+    "why_different_measure": "The paper does not say why it uses Avg. instead of the benchmark's usual measure.",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "SR(%)",
+     "score": "95.0"
+    },
+    {
+     "metric": "Content",
+     "score": "3.28"
+    },
+    {
+     "metric": "Design",
+     "score": "3.27"
+    },
+    {
+     "metric": "Coherence",
+     "score": "4.48"
+    },
+    {
+     "metric": "Avg.",
+     "score": "3.67"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5$_{\\texttt{LM}}$ + Qwen2-VL$_{\\texttt{VM}}$",
+   "year": null,
+   "when": "2025-01",
+   "release": null,
+   "maker": null,
+   "pk": "2501.03936",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "GPT-4o",
+   "s": "3.00",
+   "n": 3.0,
+   "sd": "3.00",
+   "conv": false,
+   "mk": "avg",
+   "mkname": "Avg.",
+   "metric": "Avg.",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is for GPT-4o in the pptagent section, and the final value 3.00 matches the Avg. column for that row. The surrounding header shows the PPTEval metrics, including Avg., so this is the claimed method/benchmark/metric.",
+   "bq": "GPT-4o$_{\\texttt{LM}}$ & \\multicolumn{1}{c}{--} \n        & 80.0 & \\underline{68.48} & 10.27 & -- & 2.49 & 2.94 & 3.57 & 3.00 \\\\",
+   "sq": "GPT-4o$_{\\texttt{LM}}$ & \\multicolumn{1}{c}{--} \n        & 80.0 & \\underline{68.48} & 10.27 & -- & 2.49 & 2.94 & 3.57 & 3.00 \\\\",
+   "ev": [],
+   "paper": "PPTAgent: Generating and Evaluating Presentations Beyond Text-to-Slides",
+   "arxiv": "2501.03936",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison of presentation generation methods, including DocPres, KCTV, and our proposed . The best/second-best scores are bolded/underlined. Results are reported using existing metrics, including Success Rate (SR), Perplexity (PPL), Rouge-L, Fr\\'e",
+    "row_group": "KCTV (template-based)",
+    "row_label": "GPT-4o_LM",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Configuration",
+      "header": "(lr)3-6 (lr)7-10 Language Model",
+      "direction": null,
+      "value": "GPT-4o_LM"
+     },
+     {
+      "index": 1,
+      "group": "Configuration",
+      "header": "Vision Model",
+      "direction": null,
+      "value": "1c--"
+     },
+     {
+      "index": 2,
+      "group": "Existing Metrics",
+      "header": "SR(\\%)",
+      "direction": "higher_is_better",
+      "value": "80.0"
+     },
+     {
+      "index": 3,
+      "group": "Existing Metrics",
+      "header": "PPL",
+      "direction": "lower_is_better",
+      "value": "68.48"
+     },
+     {
+      "index": 4,
+      "group": "Existing Metrics",
+      "header": "ROUGE-L",
+      "direction": "higher_is_better",
+      "value": "10.27"
+     },
+     {
+      "index": 5,
+      "group": "Existing Metrics",
+      "header": "FID",
+      "direction": "lower_is_better",
+      "value": "--"
+     },
+     {
+      "index": 6,
+      "group": "",
+      "header": "Content",
+      "direction": "higher_is_better",
+      "value": "2.49"
+     },
+     {
+      "index": 7,
+      "group": "",
+      "header": "Design",
+      "direction": "higher_is_better",
+      "value": "2.94"
+     },
+     {
+      "index": 8,
+      "group": "",
+      "header": "Coherence",
+      "direction": "higher_is_better",
+      "value": "3.57"
+     },
+     {
+      "index": 9,
+      "group": "",
+      "header": "Avg.",
+      "direction": "higher_is_better",
+      "value": "3.00"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "KCTV (template-based)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "SR(%)",
+     "score": "80.0"
+    },
+    {
+     "metric": "PPL",
+     "score": "68.48"
+    },
+    {
+     "metric": "ROUGE-L",
+     "score": "10.27"
+    },
+    {
+     "metric": "Content",
+     "score": "2.49"
+    },
+    {
+     "metric": "Design",
+     "score": "2.94"
+    },
+    {
+     "metric": "Coherence",
+     "score": "3.57"
+    },
+    {
+     "metric": "Avg.",
+     "score": "3.00"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-01",
+   "release": null,
+   "maker": null,
+   "pk": "2501.03936",
+   "sysk": "gpt4o"
+  },
+  {
+   "m": "Qwen2.5",
+   "s": "2.95",
+   "n": 2.95,
+   "sd": "2.95",
+   "conv": false,
+   "mk": "avg",
+   "mkname": "Avg.",
+   "metric": "Avg.",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The extracted 2.95 is the Coherence score for the KCTV template-based ",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The extracted 2.95 is the Coherence score for the KCTV template-based baseline row of Qwen2.5, not the Avg. score. In the same row, Avg. is 2.59. The Qwen2.5 pptagent row has Avg. 3.48.",
+   "bq": "Qwen2.5$_{\\texttt{LM}}$ & \\multicolumn{1}{c}{--} \n        & 88.0 & \\textbf{41.41} & \\textbf{16.76} & -- & 2.55 & 2.95 & 3.36 & 2.95 \\\\",
+   "sq": "Qwen2.5$_{\\texttt{LM}}$ & \\multicolumn{1}{c}{--} \n        & 88.0 & \\textbf{41.41} & \\textbf{16.76} & -- & 2.55 & 2.95 & 3.36 & 2.95 \\\\",
+   "ev": [],
+   "paper": "PPTAgent: Generating and Evaluating Presentations Beyond Text-to-Slides",
+   "arxiv": "2501.03936",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Weighted Performance comparison of presentation generation methods, including DocPres, KCTV, and our proposed . Results are evaluated using Success Rate (SR), Perplexity (PPL), Rouge-L, Fr'echet Inception Distance (FID), and SR-weighted PPTEval.",
+    "row_group": "DocPres (rule-based)",
+    "row_label": "Qwen2.5_LM",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Configuration",
+      "header": "(lr)3-6 (lr)7-10 Language Model",
+      "direction": null,
+      "value": "Qwen2.5_LM"
+     },
+     {
+      "index": 1,
+      "group": "Configuration",
+      "header": "Vision Model",
+      "direction": null,
+      "value": "1c--"
+     },
+     {
+      "index": 2,
+      "group": "Existing Metrics",
+      "header": "SR(\\%)",
+      "direction": "higher_is_better",
+      "value": "88.0"
+     },
+     {
+      "index": 3,
+      "group": "Existing Metrics",
+      "header": "PPL",
+      "direction": "lower_is_better",
+      "value": "41.41"
+     },
+     {
+      "index": 4,
+      "group": "Existing Metrics",
+      "header": "ROUGE-L",
+      "direction": "higher_is_better",
+      "value": "16.76"
+     },
+     {
+      "index": 5,
+      "group": "Existing Metrics",
+      "header": "FID",
+      "direction": "lower_is_better",
+      "value": "--"
+     },
+     {
+      "index": 6,
+      "group": "PPTEval",
+      "header": "Content",
+      "direction": "higher_is_better",
+      "value": "2.55"
+     },
+     {
+      "index": 7,
+      "group": "PPTEval",
+      "header": "Design",
+      "direction": "higher_is_better",
+      "value": "2.95"
+     },
+     {
+      "index": 8,
+      "group": "PPTEval",
+      "header": "Coherence",
+      "direction": "higher_is_better",
+      "value": "3.36"
+     },
+     {
+      "index": 9,
+      "group": "PPTEval",
+      "header": "Avg.",
+      "direction": "higher_is_better",
+      "value": "2.95"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "DocPres (rule-based)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "SR(%)",
+     "score": "88.0"
+    },
+    {
+     "metric": "PPL",
+     "score": "41.41"
+    },
+    {
+     "metric": "ROUGE-L",
+     "score": "16.76"
+    },
+    {
+     "metric": "Content",
+     "score": "2.55"
+    },
+    {
+     "metric": "Design",
+     "score": "2.95"
+    },
+    {
+     "metric": "Coherence",
+     "score": "3.36"
+    },
+    {
+     "metric": "Avg.",
+     "score": "2.95"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-01",
+   "release": null,
+   "maker": null,
+   "pk": "2501.03936",
+   "sysk": "qwen25"
+  },
+  {
+   "m": "GPT-4o",
+   "s": "2.85",
+   "n": 2.85,
+   "sd": "2.85",
+   "conv": false,
+   "mk": "avg",
+   "mkname": "Avg.",
+   "metric": "Avg.",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is GPT-4o under the DocPres (rule-based) section, and the last column is Avg. PPTEval. The extracted 2.85 matches that cell exactly.",
+   "bq": "GPT-4o$_{\\texttt{LM}}$ & \\multicolumn{1}{c}{--} \n        & -- & 76.42 & 13.28 & -- & 2.98 & 2.33 & 3.24 & 2.85 \\\\",
+   "sq": "GPT-4o$_{\\texttt{LM}}$ & \\multicolumn{1}{c}{--} \n        & -- & 76.42 & 13.28 & -- & 2.98 & 2.33 & 3.24 & 2.85 \\\\",
+   "ev": [],
+   "paper": "PPTAgent: Generating and Evaluating Presentations Beyond Text-to-Slides",
+   "arxiv": "2501.03936",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Weighted Performance comparison of presentation generation methods, including DocPres, KCTV, and our proposed . Results are evaluated using Success Rate (SR), Perplexity (PPL), Rouge-L, Fr'echet Inception Distance (FID), and SR-weighted PPTEval.",
+    "row_group": "DocPres (rule-based)",
+    "row_label": "GPT-4o_LM",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Configuration",
+      "header": "(lr)3-6 (lr)7-10 Language Model",
+      "direction": null,
+      "value": "GPT-4o_LM"
+     },
+     {
+      "index": 1,
+      "group": "Configuration",
+      "header": "Vision Model",
+      "direction": null,
+      "value": "1c--"
+     },
+     {
+      "index": 2,
+      "group": "Existing Metrics",
+      "header": "SR(\\%)",
+      "direction": "higher_is_better",
+      "value": "--"
+     },
+     {
+      "index": 3,
+      "group": "Existing Metrics",
+      "header": "PPL",
+      "direction": "lower_is_better",
+      "value": "76.42"
+     },
+     {
+      "index": 4,
+      "group": "Existing Metrics",
+      "header": "ROUGE-L",
+      "direction": "higher_is_better",
+      "value": "13.28"
+     },
+     {
+      "index": 5,
+      "group": "Existing Metrics",
+      "header": "FID",
+      "direction": "lower_is_better",
+      "value": "--"
+     },
+     {
+      "index": 6,
+      "group": "PPTEval",
+      "header": "Content",
+      "direction": "higher_is_better",
+      "value": "2.98"
+     },
+     {
+      "index": 7,
+      "group": "PPTEval",
+      "header": "Design",
+      "direction": "higher_is_better",
+      "value": "2.33"
+     },
+     {
+      "index": 8,
+      "group": "PPTEval",
+      "header": "Coherence",
+      "direction": "higher_is_better",
+      "value": "3.24"
+     },
+     {
+      "index": 9,
+      "group": "PPTEval",
+      "header": "Avg.",
+      "direction": "higher_is_better",
+      "value": "2.85"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "DocPres (rule-based)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "PPL",
+     "score": "76.42"
+    },
+    {
+     "metric": "ROUGE-L",
+     "score": "13.28"
+    },
+    {
+     "metric": "Content",
+     "score": "2.98"
+    },
+    {
+     "metric": "Design",
+     "score": "2.33"
+    },
+    {
+     "metric": "Coherence",
+     "score": "3.24"
+    },
+    {
+     "metric": "Avg.",
+     "score": "2.85"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-01",
+   "release": null,
+   "maker": null,
+   "pk": "2501.03936",
+   "sysk": "gpt4o"
+  },
+  {
+   "m": "Qwen2.5",
+   "s": "2.87",
+   "n": 2.87,
+   "sd": "2.87",
+   "conv": false,
+   "mk": "avg",
+   "mkname": "Avg.",
+   "metric": "Avg.",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the PPTEval results table for presentation generation. The row Qwen2.5$_{LM}$ under the DocPres (rule-based) section has PPTEval scores Content 2.96, Design 2.37, Coherence 3.28, and Avg. 2.87. This matches the claimed method and metric.",
+   "bq": "Qwen2.5$_{\\texttt{LM}}$ & \\multicolumn{1}{c}{--} \n        & -- & 100.4 & 13.09 & -- & 2.96 & 2.37 & 3.28 & 2.87 \\\\",
+   "sq": "Qwen2.5$_{\\texttt{LM}}$ & \\multicolumn{1}{c}{--} \n        & -- & 100.4 & 13.09 & -- & 2.96 & 2.37 & 3.28 & 2.87 \\\\",
+   "ev": [],
+   "paper": "PPTAgent: Generating and Evaluating Presentations Beyond Text-to-Slides",
+   "arxiv": "2501.03936",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Weighted Performance comparison of presentation generation methods, including DocPres, KCTV, and our proposed . Results are evaluated using Success Rate (SR), Perplexity (PPL), Rouge-L, Fr'echet Inception Distance (FID), and SR-weighted PPTEval.",
+    "row_group": "DocPres (rule-based)",
+    "row_label": "Qwen2.5_LM",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Configuration",
+      "header": "(lr)3-6 (lr)7-10 Language Model",
+      "direction": null,
+      "value": "Qwen2.5_LM"
+     },
+     {
+      "index": 1,
+      "group": "Configuration",
+      "header": "Vision Model",
+      "direction": null,
+      "value": "1c--"
+     },
+     {
+      "index": 2,
+      "group": "Existing Metrics",
+      "header": "SR(\\%)",
+      "direction": "higher_is_better",
+      "value": "--"
+     },
+     {
+      "index": 3,
+      "group": "Existing Metrics",
+      "header": "PPL",
+      "direction": "lower_is_better",
+      "value": "100.4"
+     },
+     {
+      "index": 4,
+      "group": "Existing Metrics",
+      "header": "ROUGE-L",
+      "direction": "higher_is_better",
+      "value": "13.09"
+     },
+     {
+      "index": 5,
+      "group": "Existing Metrics",
+      "header": "FID",
+      "direction": "lower_is_better",
+      "value": "--"
+     },
+     {
+      "index": 6,
+      "group": "PPTEval",
+      "header": "Content",
+      "direction": "higher_is_better",
+      "value": "2.96"
+     },
+     {
+      "index": 7,
+      "group": "PPTEval",
+      "header": "Design",
+      "direction": "higher_is_better",
+      "value": "2.37"
+     },
+     {
+      "index": 8,
+      "group": "PPTEval",
+      "header": "Coherence",
+      "direction": "higher_is_better",
+      "value": "3.28"
+     },
+     {
+      "index": 9,
+      "group": "PPTEval",
+      "header": "Avg.",
+      "direction": "higher_is_better",
+      "value": "2.87"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "DocPres (rule-based)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-01",
+   "release": null,
+   "maker": null,
+   "pk": "2501.03936",
+   "sysk": "qwen25"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 2,
+ "legitimacy": "ok",
+ "independent_adopters": 3,
+ "official": false,
+ "board_failed": null
+}

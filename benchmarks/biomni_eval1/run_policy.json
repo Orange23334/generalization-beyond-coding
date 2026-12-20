@@ -1,0 +1,25 @@
+{
+  "web_mode": "open_web",
+  "emit_n": 433,
+  "k": 1,
+  "benchmark": "Biomni eval1 (biomedical agent tasks) -- 433 instances over ten tasks; scorer dispatches on task_name.",
+  "metric": "Overall Avg. across the ten tasks, as Table 1 of the S1-NexusAgent paper reports it.",
+  "sota_score": 76.07,
+  "sota_system": "S1-NexusAgent (CASIA-LM/S1-NexusAgent), Table 1 row 'Ours (Claude-4.5-Sonnet)'.",
+  "eval_n": 433,
+  "eval_scope": "full_set_ten_tasks",
+  "post_cutoff": false,
+  "web_mode_source": "The benchmark's official setting, in which the paper's row runs: Biomni's E1 data lake with open web access. Every phase of a task is public and the agent's web search is on; the data lake is mounted read-only when the tasks are run (corpus_mount), and the prompt states both facts (prompt_network_sentence). The gold answers are a public Hugging Face file, so an open network is also a route to the answer key; every trajectory is scanned for leaked answers.",
+  "corpus_mount": {
+    "target": "/data/biomni_data/data_lake",
+    "read_only": true,
+    "contents": "Biomni E1 data lake: the 76 files of biomni 0.0.8's data_lake_dict (15,050,945,988 bytes), downloaded from the public bucket biomni-release.s3.amazonaws.com; mounted with the run option --mount-ro <host path>:/data/biomni_data/data_lake. The target path is part of the prompt and must not change."
+  },
+  "prompt_network_sentence": "A read-only copy of Biomni's data lake is mounted at `/data/biomni_data/data_lake` (it is large, so list it before reading and open only what the question needs). You have live network access and may search the web and fetch pages. Use it where it helps; it is part of this task, not a workaround.",
+  "applies_to": "Both agents: the coding agents (Codex and Claude Code) run in this setting, and the purpose-built agent runs under the same environment and network restrictions (sota_agents/s1_nexusagent).",
+  "comparator_repo": {
+    "system": "S1-NexusAgent",
+    "url": "https://github.com/CASIA-LM/S1-NexusAgent",
+    "commit": "be56be5e22b2"
+  }
+}

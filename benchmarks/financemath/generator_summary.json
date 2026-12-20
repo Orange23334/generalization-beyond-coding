@@ -1,0 +1,37 @@
+{
+  "benchmark_id": "financemath",
+  "source": "real_dataset",
+  "split": "validation",
+  "n_instances": 200,
+  "evaluator_pattern": "numeric match under the benchmark's official tolerance rule (adapted in evaluator.py)",
+  "evaluator_source": "https://github.com/yale-nlp/FinanceMath/blob/bdddc58655947475da852e241b96a7dbd1478742/evaluation.py and utils/evaluation_utils.py",
+  "resources_used": [
+    "https://github.com/yale-nlp/FinanceMath",
+    "https://huggingface.co/datasets/yale-nlp/FinanceMath",
+    "https://arxiv.org/abs/2311.09797"
+  ],
+  "environment_pip": [
+    "scipy"
+  ],
+  "null_solver": {
+    "strategy": "Constant solver: return the single numeric string that satisfies the official tolerance on the most rows -- '60000.0' -- for every question, without reading it.",
+    "n": 200,
+    "mean_score": 0.02,
+    "expected_on_published_task": 0.02,
+    "per_metric": {
+      "execution_accuracy": [
+        0.02,
+        0.02
+      ]
+    },
+    "derivation": "n=200 is the entire published split with answers, so the measured value is the published-task value: 4 of 200 reference answers fall within the tolerance of the constant, giving 0.02. The answer space is the reals, so no constant can do materially better."
+  },
+  "limitations": [
+    "The public test rows ship no answers and no reference programs, so the instances come from the public validation split, which is also the split the SOTA agent evaluates on.",
+    "The evaluator adapts the official numeric normalization and matching rule (get_acc, compare_two_numbers) for scoring one answer at a time. The official matcher compares absolute values and accepts any exact power-of-ten ratio to the reference answer, so an answer with the wrong sign or scaled by a power of ten is counted as correct.",
+    "An answer that cannot be parsed is normalized to 0, as in the official code; it is counted as correct on an instance whose reference answer is zero.",
+    "scipy.stats.norm is needed to solve 3 of the 200 questions, so scipy is installed in the task image (environment_pip).",
+    "The task asks for the `def solution()` program and the number, because the benchmark's Program-of-Thought harness reports an execution rate over the programs besides accuracy; evaluate() scores the number only.",
+    "The source file is fetched from the main branch of the benchmark's GitHub repository and is not pinned to a commit."
+  ]
+}

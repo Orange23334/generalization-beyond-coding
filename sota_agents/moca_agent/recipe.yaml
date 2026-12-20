@@ -1,0 +1,49 @@
+# Recipe of one purpose-built SOTA agent. Read by `python -m compare sota <setup|run|score>`.
+id: moca_agent
+name: "MoCA*"            # MoCA-Agent as released: its baseline proposer is not in the repository
+benchmarks: [multihiertt, financemath]
+upstream:
+  url: https://github.com/UBC-NLP/MoCA-Agent
+  commit: f8004486749f7061e4f426320f71283e66a649a2
+  license: MIT
+python: "3.12"
+lock: requirements.lock
+patches:
+  - 0001-omit-temperature.patch
+  - 0002-reasoning-effort-medium.patch
+patches_included: true
+entry: {run: run.sh, score: score.py}
+backbone:
+  api: chat
+  env:                   # variable the agent reads: system variable it is set from ("=x" is the literal x)
+    LLM_BACKEND: "=vllm"
+    VLLM_BASE_URL: OPENAI_BASE_URL
+    VLLM_API_KEY: OPENAI_API_KEY
+    VLLM_MODEL_NAME: BACKBONE_MODEL
+    VLLM_DISABLE_CHAT_TEMPLATE_KWARGS: "=1"
+    MOCAFIN_OMIT_TEMPERATURE: "=1"
+    MOCAFIN_REASONING_EFFORT: "=medium"   # read by patch 0002
+  reasoning_effort: medium
+  small_model_roles: []
+services:
+  - kind: docker_image
+    what: Harbor egress-control sidecar image and the python:3.12-slim run image (multihiertt only)
+    start: started and removed per run by compare/metering/harbor_sandbox.sh, which run.sh calls
+secrets: [OPENAI_API_KEY]
+network: {extra_allow: [], deny: []}
+sandbox: {multihiertt: sidecar, financemath: host}
+sandbox_entry: run_sh        # multihiertt: run.sh builds the gold-free input on the host, enters the sidecar, restores the gold afterwards
+instance_selection: {multihiertt: any, financemath: prefix}   # mocafin.evaluate has no id selector; multihiertt reads a subset file
+order_dependent: false
+operating_point:
+  - "the commands of upstream docs/datasets.md: python -m mocafin.evaluate --dataset <financemath|multihiertt>, eval_protocol default, no --percent_normalize, vision transcription off"
+  - "multihiertt: development split (dev.json, 1,044 questions, public answers), 4 workers, --no_resume"
+  - "financemath: validation split (200 questions), 8 workers"
+deviations:
+  - "The baseline proposer (package `agent`, class FinCodeAgent) is not released, so the selector committee and the conflict arbiter are never reached; every answer comes from the market-of-claims path."
+  - "temperature is not sent (upstream sends 0.2 by default and 0.0 on its deterministic call sites)."
+  - "reasoning_effort=medium is sent on every call on both benchmarks (patch 0002; upstream sends none)."
+  - "Backbone gpt-5.6-sol through an OpenAI-compatible endpoint instead of Qwen3.6-27B served by vLLM; chat-template arguments are switched off with upstream's own VLLM_DISABLE_CHAT_TEMPLATE_KWARGS."
+  - "multihiertt: the run reads a subset file without gold answers inside a container; MoCA's own accuracy is recomputed on the host afterwards."
+  - "8 and 4 workers instead of the 16 of the upstream command."
+  - "FinanceMath data file taken from the benchmark's public GitHub repository, because the Hugging Face copy that upstream's download script uses is gated."

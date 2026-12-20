@@ -1,0 +1,74 @@
+id: rarg
+name: RARG
+benchmarks: [bright]
+upstream:
+  url: https://github.com/LeqsNaN/RARG
+  commit: 58ba60e93b868db928c0297e44713da4368a09c5
+  license: MIT
+python: "3.12"
+lock: requirements.lock
+patches:
+  - 0001-responses-api-adapter.patch
+  - 0002-activate-local-ripgrep.patch
+patches_included: true
+entry:
+  prepare: prepare.sh
+  run: run.sh
+  score: score.py
+backbone:
+  api: responses
+  env:
+    BASE_URL: OPENAI_BASE_URL
+    API_KEY: OPENAI_API_KEY
+    MODEL: BACKBONE_MODEL
+  reasoning_effort: medium
+  small_model_roles: []
+services:
+  - kind: index
+    what: >-
+      One FAISS index per BRIGHT domain (biology, earth_science, economics, robotics; 290,789 documents,
+      3072 dimensions) and the exported corpus directories that ripgrep searches. The release does not
+      include the index.
+    start: build_indices.sh, which runs RARG's own export and index scripts and then bright_index_sanity.py.
+  - kind: embedding
+    what: >-
+      nvidia/llama-nv-embed-reasoning-3b, loaded by RARG's own model server (one per domain run) for
+      the query encoder; the same model builds the index. No shared embedding service is used.
+    start: Download the model into HF_HOME once; the run is offline (HF_HUB_OFFLINE=1).
+  - kind: gpu
+    what: One GPU with at least 14 GB free for the model server (16 GB for the index build).
+    start: none
+  - kind: docker_image
+    what: >-
+      The run image inside the egress-control sidecar must expose the GPU: image/Dockerfile is
+      python:3.12-slim with NVIDIA_VISIBLE_DEVICES and NVIDIA_DRIVER_CAPABILITIES set, for a Docker
+      daemon whose default runtime is nvidia.
+    start: docker build -t rarg-run:gpu-env sota_agents/rarg/image (the tag is this recipe's run_image; RUN_IMAGE names another image).
+secrets: [OPENAI_API_KEY]
+network:
+  extra_allow: []
+  deny: []
+sandbox: sidecar
+sandbox_entry: runner
+mounts: {file: mounts.txt}
+run_image: rarg-run:gpu-env
+instance_selection: any
+order_dependent: false
+operating_point:
+  source: >-
+    The configuration "RARG" of the RARG paper (arXiv:2607.24223, Table 3; 51.75 nDCG@10 with GPT-5.4-mini),
+    as set by the repository's own wrapper scripts scripts/bright/run_ts_mirror_agent_<domain>_no_rerank_nemo_prompt.sh
+    (robotics: ..._no_rerank_nemo_prompt_rerun2.sh).
+  variant: RARG, not RARG+ or RARG++ (PARAGRAPH_RERANK_MODEL=none, RG_RERANK_MATCH=0)
+  retriever: nvidia/llama-nv-embed-reasoning-3b, EMBED_TOP_K 10000, maximum 8192 tokens
+  loop: MAX_TURNS 41, FORCE_ANSWER_TURNS 40, MAX_RETRIEVED_DOCS 10, MAX_CONCURRENCY 1
+  thinking_level: medium
+  other: every other wrapper setting at the authors' default; an inherited environment variable for any of them is refused
+deviations:
+  - The agent runs on the shared backbone instead of GPT-5.4-mini.
+  - Model calls go through the Responses API instead of chat completions (patch 0001), because the backbone refuses function tools on chat completions; the reasoning effort is medium, as in the published configuration.
+  - The configuration is RARG; the stronger RARG+ of the same paper cannot be run, because its entry-point module is not in the release.
+  - The retrieval index is built with the authors' script on one GPU at batch size 8; the authors' own index is not released.
+  - The query rows given to the agent carry no gold fields, the query files with gold and the repository history are hidden from it, and the run executes inside an egress-control sidecar.
+  - The bundled ripgrep binary is put on the PATH (patch 0002).
+  - The paper's results table scores the ranked list after repairing two parsing defects of RARG's own extraction (one query changes); the comparison with RARG's published score uses RARG's own extraction.

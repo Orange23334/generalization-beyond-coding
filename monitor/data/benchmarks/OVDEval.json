@@ -1,0 +1,1741 @@
+{
+ "name": "OVDEval",
+ "short": "OVDEval",
+ "tier": "D1",
+ "tier_reason": "1 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+ "run_value": {
+  "tier": "D1",
+  "reason": "1 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": null,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "Computer vision — open-vocabulary / language-based object detection",
+ "year": 2023,
+ "sota_claim": "43.6 overall NMS-AP (data-side agent; not an inference-time agent)",
+ "openness": "open-weights",
+ "primary_metric": "nms ap",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "nms ap",
+ "metric_defs": {
+  "nms ap": {
+   "names": [
+    "NMS-AP"
+   ],
+   "quote": "To address the aforementioned issue, we propose a simple fix for the COCO AP metric, which we refer to as NMS-AP.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "ap": {
+   "names": [
+    "AP"
+   ],
+   "quote": null,
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "map": {
+   "names": [
+    "mAP"
+   ],
+   "quote": null,
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "ap 5 95": {
+   "names": [
+    "AP@[.5:.95]"
+   ],
+   "quote": "AP@[.5:.95] represents the average AP for IoU values ranging from 0.5 to 0.95, with a step size of 0.05.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "precision": {
+   "names": [
+    "Precision"
+   ],
+   "quote": "As a result, the precision and recall for each category can be derived using the following equation:",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "recall": {
+   "names": [
+    "Recall"
+   ],
+   "quote": "As a result, the precision and recall for each category can be derived using the following equation:",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 22,
+ "papers": 8,
+ "rowcount": 8,
+ "when": "2023-08",
+ "ver": "e12",
+ "arxiv": "2308.13177",
+ "rows": [
+  {
+   "m": "RL Model 3B",
+   "s": "31.01",
+   "n": 31.01,
+   "sd": "31.0",
+   "conv": true,
+   "mk": "nms ap",
+   "mkname": "NMS-AP",
+   "metric": "Overall NMS-AP",
+   "sub": "fine_tuned",
+   "sub_why": "Paper uses Qwen2.5VL-3B-Instruct as base model, then RL-trained",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "om-ai-lab/VLM-R1",
+   "cov": "full",
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote exactly matches the OVDEval table row for RL Model 3B, and the surrounding context confirms OVDEval as the benchmark and Overall NMS-AP as the reported score. RL Model 3B is a real system/model row, not a fragment.",
+   "bq": "\\caption{Results of OVD task on OVDEval. Base denotes the Qwen2.5VL-3B-Instruct, and Base 7B denotes the 7B model. $\\Delta_{RL-SFT}$ denotes the improved value of the RL model compared to the SFT model. We also list the performance of OmDet, the current state-of-the-art in specialized open-vocabulary detection, for the comprehensive comparison.}",
+   "sq": "RL Model 3B & \\vline & \\textbf{55.0} & 34.6 & 47.9 & \\textbf{4.5} & 9.7 & 42.9 & \\textbf{21.5} & 37.7  & \\vline & \\textbf{31.01} \\\\",
+   "ev": [],
+   "paper": "VLM-R1: A Stable and Generalizable R1-style Large Vision-Language Model",
+   "arxiv": "2504.07615",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "For OVDEval evaluation, we keep the official evaluation setting.",
+   "fsq_bad": null,
+   "cpq": "All output boxes generated from VLM are assigned a \\textbf{confidence score of 1} when calculating AP.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": {
+    "caption": "Results of OVD task on OVDEval. Base denotes the Qwen2.5VL-3B-Instruct, and Base 7B denotes the 7B model. _RL-SFT denotes the improved value of the RL model compared to the SFT model. We also list the performance of OmDet, the current state-of-the-art in specialized open-vocabulary detecti",
+    "row_group": null,
+    "row_label": "RL Model 3B",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "RL Model 3B"
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "Celebrity",
+      "header": "Celebrity",
+      "direction": null,
+      "value": "55.0"
+     },
+     {
+      "index": 3,
+      "group": "Logo",
+      "header": "Logo",
+      "direction": null,
+      "value": "34.6"
+     },
+     {
+      "index": 4,
+      "group": "Landmark",
+      "header": "Landmark",
+      "direction": null,
+      "value": "47.9"
+     },
+     {
+      "index": 5,
+      "group": "Color",
+      "header": "Color",
+      "direction": null,
+      "value": "4.5"
+     },
+     {
+      "index": 6,
+      "group": "Material",
+      "header": "Material",
+      "direction": null,
+      "value": "9.7"
+     },
+     {
+      "index": 7,
+      "group": "Position",
+      "header": "Position",
+      "direction": null,
+      "value": "42.9"
+     },
+     {
+      "index": 8,
+      "group": "Relationship",
+      "header": "Relationship",
+      "direction": null,
+      "value": "21.5"
+     },
+     {
+      "index": 9,
+      "group": "Negation",
+      "header": "Negation",
+      "direction": null,
+      "value": "37.7"
+     },
+     {
+      "index": 10,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 11,
+      "group": "Overall NMS-AP",
+      "header": "Overall NMS-AP",
+      "direction": null,
+      "value": "31.01"
+     }
+    ]
+   },
+   "col": "Overall NMS-AP",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Celebrity",
+     "value": "55.0",
+     "group": "Celebrity",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Logo",
+     "value": "34.6",
+     "group": "Logo",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Landmark",
+     "value": "47.9",
+     "group": "Landmark",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Color",
+     "value": "4.5",
+     "group": "Color",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Material",
+     "value": "9.7",
+     "group": "Material",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Position",
+     "value": "42.9",
+     "group": "Position",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Relationship",
+     "value": "21.5",
+     "group": "Relationship",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Negation",
+     "value": "37.7",
+     "group": "Negation",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Overall NMS-AP",
+     "value": "31.01",
+     "group": "Overall NMS-AP",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"Overall NMS-AP\" matches the benchmark metric \"NMS-AP / AP\".",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Celebrity",
+     "score": "55.0"
+    },
+    {
+     "metric": "Logo",
+     "score": "34.6"
+    },
+    {
+     "metric": "Landmark",
+     "score": "47.9"
+    },
+    {
+     "metric": "Color",
+     "score": "4.5"
+    },
+    {
+     "metric": "Material",
+     "score": "9.7"
+    },
+    {
+     "metric": "Position",
+     "score": "42.9"
+    },
+    {
+     "metric": "Relationship",
+     "score": "21.5"
+    },
+    {
+     "metric": "Negation",
+     "score": "37.7"
+    },
+    {
+     "metric": "Overall NMS-AP",
+     "score": "31.01"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone_quote": "Base denotes the Qwen2.5VL-3B-Instruct, and Base 7B denotes the 7B model.",
+     "method_type_reason": "This is a SOLVER row: a VLM evaluated on OVDEval, not the benchmark harness or an environment. It is a single model (RL Model 3B) rather than a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "Overall NMS-AP",
+       "score": "31.01",
+       "quote": "RL Model 3B & \\vline & \\textbf{55.0} & 34.6 & 47.9 & \\textbf{4.5} & 9.7 & 42.9 & \\textbf{21.5} & 37.7  & \\vline & \\textbf{31.01} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Results of OVD task on OVDEval.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Results of OVD task on OVDEval.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "RL Model 3B & \\vline & \\textbf{55.0} & 34.6 & 47.9 & \\textbf{4.5} & 9.7 & 42.9 & \\textbf{21.5} & 37.7  & \\vline & \\textbf{31.01} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "\\textbf{Model} &  & \\textbf{Celebrity} & \\textbf{Logo} & \\textbf{Landmark} & \\textbf{Color} & \\textbf{Material} & \\textbf{Position} & \\textbf{Relationship} & \\textbf{Negation} &  & \\textbf{Overall NMS-AP}",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark_quote": null,
+     "sampling": "single",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper provides the prompt template, states that they use the official OVDEval evaluation setting, and reports benchmark results, but it does not provide full runnable code or a complete end-to-end harness description.",
+     "parent_score": "29.08",
+     "confidence": 0.95
+    },
+    "n_changed": 14
+   },
+   "backbone": "Qwen2.5VL-3B-Instruct",
+   "year": 2025,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.07615",
+   "sysk": "rlmodel3b"
+  },
+  {
+   "m": "SIFThinker",
+   "s": "37.8",
+   "n": 37.8,
+   "sd": "37.8",
+   "conv": false,
+   "mk": "nms ap",
+   "mkname": "NMS-AP",
+   "metric": "NMS-AP",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (minimal) zhangquanchen/SIFThinker",
+   "url": "zhangquanchen/SIFThinker",
+   "cov": "minimal",
+   "pushed": "2025-12-02T07:27:22Z",
+   "archived": false,
+   "stars": 22,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote explicitly states that SIFThinker achieves 37.8 vs 25.9 on OVDEval using NMS-AP, and attributes the 37.8 to \"our method\". This appears to be the method's own result on that benchmark/metric.",
+   "bq": "To further assess multi-object grounding performance of our method, we adopt OVDEval~\\cite{ovdeval} with NMS-AP as the evaluation metric.",
+   "sq": "Empowered by our proposed $HIoU$, \\method exhibits promising robustness in multi-object scenarios, outperforming VisRL by \\textbf{45.9\\%} (37.8 vs. 25.9).",
+   "ev": [],
+   "paper": "SIFThinker: Spatially-Aware Image Focus for Visual Reasoning",
+   "arxiv": "2508.06259",
+   "raw": "\\method",
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "SOTA performance",
+    "on_what": "REC, OVD, as well as general visual reasoning benchmarks like V* and MMStar",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "We achieve SOTA performance on REC, OVD, as well as general visual reasoning benchmarks like V* and MMStar.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "The named thing is a solver/method that performs the benchmark task by producing detections/grounding outputs; it is not the benchmark environment or a multi-agent system. The excerpt describes one model with prompting and RL, not inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "OVDEval with NMS-AP",
+       "score": "37.8",
+       "quote": "Empowered by our proposed $HIoU$, \\method exhibits promising robustness in multi-object scenarios, outperforming VisRL by \\textbf{45.9\\%} (37.8 vs. 25.9).",
+       "verified": true
+      }
+     ],
+     "evaluated_full_set": true,
+     "full_set_quote": "OVDEval supports multi-object grounding with multiple bounding box annotations.",
+     "trained_on_benchmark_quote": null,
+     "repro_evidence": "The excerpt gives the benchmark name, metric, prompt templates, and implementation details, but does not provide full runnable evaluation code or enough detail to fully reproduce the benchmark harness end-to-end.",
+     "evaluated_target": "variant",
+     "parent_score": "25.9",
+     "confidence": 0.92
+    },
+    "n_changed": 9
+   },
+   "backbone": "Qwen2.5-VL-7B",
+   "year": 2025,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.06259",
+   "sysk": "sifthinker"
+  },
+  {
+   "m": "VLM-FO1-3B",
+   "s": "25.9",
+   "n": 25.9,
+   "sd": "25.9",
+   "conv": false,
+   "mk": "map",
+   "mkname": "mAP",
+   "metric": "mAP",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "mAP",
+    "why": "this row reports mAP; this benchmark is scored on nms ap"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted row ends with OmDet-Turbo and the OVDEval value 25.9. VLM-F",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quoted row ends with OmDet-Turbo and the OVDEval value 25.9. VLM-FO1-3B is a different row later in the table, with OVDEval = 43.7, not 25.9.",
+   "bq": "As shown in Table~\\ref{tab:object_grounding_benchmark}, we benchmark VLM-FO1 on standard object detection with COCO~\\cite{lin2014microsoft}, open-vocabulary detection in real-world settings with ODinW13~\\cite{li2022elevater}, and challenging language-based detection with hard negatives on OVDEval~\\cite{yao2024evaluate}.",
+   "sq": "& OmDet-Turbo\\cite{zhao2024real} & 53.4 & 54.1 & 25.9 \\\\",
+   "ev": [
+    {
+     "quote": "The most compelling results are on OVDEval, which evaluates performance on linguistic labels with hard negatives.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& \\textbf{VLM-FO1-3B (Ours)} & 87.8 & \\textbf{86.0}\\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\begin{tabular}{l|l|l|c|c|c}\n\\toprule\n\\textbf{Type} & \\textbf{Sub-type} & \\textbf{Model} & \\textbf{MSCOCO val2017} & \\textbf{ODinW13} & \\textbf{OVDEval} \\\\",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "VLM-FO1: Bridging the Gap Between High-Level Reasoning and Fine-Grained Percepti",
+   "arxiv": "2509.25916",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Object Grounding performance on OD benchmarks. * indicates evaluation under a simplified setting where only ground-truth categories are queried.",
+    "row_group": "OVD",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Type",
+      "header": "Type",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Sub-type",
+      "header": "Sub-type",
+      "direction": null,
+      "value": "OmDet-Turbo"
+     },
+     {
+      "index": 2,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "53.4"
+     },
+     {
+      "index": 3,
+      "group": "MSCOCO val2017",
+      "header": "MSCOCO val2017",
+      "direction": null,
+      "value": "54.1"
+     },
+     {
+      "index": 4,
+      "group": "ODinW13",
+      "header": "ODinW13",
+      "direction": null,
+      "value": "25.9"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "OVD",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "method_name": "VLM-FO1-3B (Ours)",
+     "method_type_reason": "This is a solver model, not an evaluation environment or harness. The paper reports its own VLM-FO1-3B method as the system being tested on OVDEval.",
+     "score_settings": [
+      {
+       "setting": "OVDEval",
+       "score": "25.9",
+       "quote": "& OmDet-Turbo\\cite{zhao2024real} & 53.4 & 54.1 & 25.9 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We first evaluate the model's core ability to ground language in objects through detection tasks. As shown in Table~\\ref{tab:object_grounding_benchmark}, we benchmark VLM-FO1 on standard object detection with COCO~\\cite{lin2014microsoft}, open-vocabulary detection in real-world settings with ODinW13~\\cite{li2022elevater}, and challenging language-based detection with hard negatives on OVDEval~\\cite{yao2024evaluate}.",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "the highest score despite being tested under the rigorous, standard mAP protocol",
+     "evaluated_full_set": true,
+     "full_set_quote": "we benchmark VLM-FO1 on standard object detection with COCO~\\cite{lin2014microsoft}, open-vocabulary detection in real-world settings with ODinW13~\\cite{li2022elevater}, and challenging language-based detection with hard negatives on OVDEval~\\cite{yao2024evaluate}.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper gives the backbone, the benchmark name, and the reported result table, but not a full runnable evaluation harness; it describes the setup and evaluation at a paper level only.",
+     "confidence": 0.88
+    },
+    "n_changed": 12
+   },
+   "backbone": "Qwen2.5-VL",
+   "year": 2025,
+   "when": "2025-09",
+   "release": null,
+   "maker": null,
+   "pk": "2509.25916",
+   "sysk": "vlmf"
+  },
+  {
+   "m": null,
+   "s": "25.86 / 39.15",
+   "n": 25.86,
+   "sd": "25.9",
+   "conv": true,
+   "mk": "nms ap",
+   "mkname": "NMS-AP",
+   "metric": "NMS-AP / AP",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is the Total Average row in the OVDEval NMS-AP/AP table. The last column corresponds to OmDet, whose Total Average score is 25.86 / 39.15, matching the claim. The extractor’s method field is blank/None, but the score itself belongs to the final method column in this table.",
+   "bq": "\\caption{Statistics of OVDEval for the 9 sub-datasets. OVDEval provides fine-grained annotations with hard negatives.}",
+   "sq": "\\textbf{Total Average}    &     & 18.37 / 29.91        & 17.96 / 26.95   & 25.30 / 33.69     & 16.02 / 16.74         & 9.06 / 17.52       & \\textbf{25.86} / 39.15        \\\\",
+   "ev": [],
+   "paper": "How to Evaluate the Generalization of Detection? A Benchmark for Comprehensive O",
+   "arxiv": "2308.13177",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "The NMS-AP and traditional AP evaluation results (\\%), * represents supervised score, otherwise it's zero-shot. Total average is averaged over the 9 subtasks.",
+    "row_group": null,
+    "row_label": "Total Average",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Aspects",
+      "header": "(l)3-8",
+      "direction": null,
+      "value": "Total Average"
+     },
+     {
+      "index": 1,
+      "group": "Sub-datasets",
+      "header": "Sub-datasets",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "GLIP",
+      "header": "NMS-AP/AP",
+      "direction": null,
+      "value": "18.37 / 29.91"
+     },
+     {
+      "index": 3,
+      "group": "FIBER",
+      "header": "NMS-AP/AP",
+      "direction": null,
+      "value": "17.96 / 26.95"
+     },
+     {
+      "index": 4,
+      "group": "Grounding DINO",
+      "header": "NMS-AP/AP",
+      "direction": null,
+      "value": "25.30 / 33.69"
+     },
+     {
+      "index": 5,
+      "group": "Detic",
+      "header": "NMS-AP/AP",
+      "direction": null,
+      "value": "16.02 / 16.74"
+     },
+     {
+      "index": 6,
+      "group": "MDETR",
+      "header": "NMS-AP/AP",
+      "direction": null,
+      "value": "9.06 / 17.52"
+     },
+     {
+      "index": 7,
+      "group": "OmDet",
+      "header": "NMS-AP/AP",
+      "direction": null,
+      "value": "25.86 / 39.15"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "ConvNext-B",
+   "year": null,
+   "when": "2023-08",
+   "release": null,
+   "maker": null,
+   "pk": "2308.13177",
+   "sysk": ""
+  },
+  {
+   "m": "NegToMe",
+   "s": "+10.8 mAP in NMS-AP",
+   "n": 10.8,
+   "sd": "10.8",
+   "conv": true,
+   "mk": "nms ap",
+   "mkname": "NMS-AP",
+   "metric": "standard AP and NMS-AP",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly states that NegToMe boosts the Grounding-DINO by +10.8 mAP in NMS-AP on OVDEval, matching the claimed row. The method name is a real system, not a fragment.",
+   "bq": "For \\textit{OVDEval Negation Subset}~\\citep{Yao2023OVDEval}, we report both standard AP and the NMS-AP.",
+   "sq": "Our method boosts the Grounding-DINO by a substantial \\textbf{+10.8} mAP in NMS-AP and improves the Qwen-2.5-VL-3B by +7.3 in mAP and +3.8 in NMS-AP.",
+   "ev": [],
+   "paper": "What \"Not\" to Detect: Negation-Aware VLMs via Structured Reasoning and Token Mer",
+   "arxiv": "2510.13232",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For \\textit{OVDEval Negation Subset}~\\citep{Yao2023OVDEval}, we report both standard AP and the NMS-AP.",
+   "fsq_bad": null,
+   "cpq": "Additionally, we employ a practical yet challenging evaluation by performing class-ignored NMS separately after predicting each caption individually. (see the Appendix~\\ref{sec:nms-ap}.)",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "CoVAND + NegToMe (lightweight LoRA adaptation recipe)",
+     "backbone": "Grounding-DINO",
+     "backbone_quote": "When applied to Grounding-DINO, our method improves the overall mAP by +6.6 points, with a notable gain of \\textbf{+7.2 mAP} on the challenging absence subset.",
+     "method_type_reason": "This is a solver method that fine-tunes a vision-language detector with LoRA and a negation-handling tokenizer change; it is not an environment/harness or a benchmark reference implementation.",
+     "score_settings": [
+      {
+       "setting": "Grounding-DINO on OVDEval Negation Subset",
+       "score": "+10.8 mAP in NMS-AP",
+       "quote": "In contrast, our lightweight adaptation recipe yields significant performance gains across all tested architectures, particularly on the stricter NMS-AP metric. Our method boosts the Grounding-DINO by a substantial \\textbf{+10.8} mAP in NMS-AP and improves the Qwen-2.5-VL-3B by +7.3 in mAP and +3.8 in NMS-AP.",
+       "verified": false
+      },
+      {
+       "setting": "Qwen-2.5-VL-3B on OVDEval Negation Subset",
+       "score": "+7.3 mAP and +3.8 in NMS-AP",
+       "quote": "Our method boosts the Grounding-DINO by a substantial \\textbf{+10.8} mAP in NMS-AP and improves the Qwen-2.5-VL-3B by +7.3 in mAP and +3.8 in NMS-AP.",
+       "verified": false
+      }
+     ],
+     "changed_protocol_quote": "the standard AP score can be misleadingly inflated when a model, confused by fragmented tokens, predicts overlapping boxes for contradictory pairs like \\textit{``black dog''} and \\textit{``dog that is \\textbf{not} black''}. In contrast, NMS-AP~\\citep{Yao2023OVDEval} applies stricter filtering by removing overlapping predictions on contradictory pairs with IoU$>$0.5, effectively penalizing affirmative bias and accurately measuring negation understanding",
+     "sampling": "single",
+     "sampling_quote": "All models are only trained with the \\textsc{CoVAND} dataset using the AdamW optimizer~\\citep{loshchilov2017decoupled}, freezing all backbone parameters except the LoRA layers.",
+     "repro_evidence": "We implement parameter-efficient fine-tuning through LoRA~\\citep{Hu2021LoRA} applied to the deep cross-attention layers in the vision-language fusion module with $r=4$. VLM-based detectors are trained for $5,000$ iterations with a batch size of $24$ for the Grounding DINO model, and $6,000$ iterations with a batch size of $4$ for the APE-Ti model. Training is conducted on two NVIDIA A6000 GPUs with mixed precision with a learning rate of $5 \\times 10^{-4}$. Qwen-2.5-VL~\\citep{qwen} is trained for 1 epoch batch size of $32$ with a learning rate of $5 \\times 10^{-5}$.",
+     "evaluated_target": "parent",
+     "confidence": 0.88
+    },
+    "n_changed": 11
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.13232",
+   "sysk": "negtome"
+  },
+  {
+   "m": "V-Triune",
+   "s": "60.36",
+   "n": 60.36,
+   "sd": "60.4",
+   "conv": true,
+   "mk": "nms ap",
+   "mkname": "NMS-AP",
+   "metric": "NMS-AP (task-wide mAP)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "TriuneVA/TriuneVA",
+   "cov": "unrelated",
+   "pushed": "2022-05-03T14:04:35Z",
+   "archived": false,
+   "stars": 0,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The table caption and row indicate OVDEval is evaluated with NMS-AP, and the last column under the 32B Qwen2.5-VL-32B-Instruct / Orsta-32B-0326 pair is 60.36. The claimed row matches that entry; V-Triune is the paper’s method/system name (not a fragment).",
+   "bq": "(c, d) Comparison between rule-based IoU reward and dynamic IoU reward on the COCO multi-object subset and the OVDEval negation subset.",
+   "sq": "OVDEval                 & 52.23          &  57.52              & 3.84               &  35.65              &  56.80             &  60.36              \\\\",
+   "ev": [
+    {
+     "quote": "For visual perception evaluation, we include \\textbf{COCO} (val-2017)\\cite{lin2014microsoft}, \\textbf{OVDEval}\\cite{yao2023evaluate}, \\textbf{CountBench}\\cite{paiss2023teaching}, \\textbf{OCRBench} (v2)\\cite{fu2024ocrbench}, and \\textbf{ScreenSpot-Pro}~",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "(c, d) Comparison between rule-based IoU reward and dynamic IoU reward on the COCO multi-object subset and the OVDEval negation subset.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "One RL to See Them All: Visual Triple Unified Reinforcement Learning",
+   "arxiv": "2505.18129",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "the OVDEval negation subset",
+   "fsq_bad": null,
+   "cpq": "(c, d) Comparison between rule-based IoU reward and dynamic IoU reward on the COCO multi-object subset and the OVDEval negation subset.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Benchmarking Orsta Against Baselines on Common Visual Reasoning and Perception Tasks. For COCO, we report both mAP and mAP@50 as evaluation metrics (mAP|mAP@50), while OVDEval is evaluated using NMS-AP (task-wide mAP). Accuracy serves as the evaluation metric for all remaining tasks. \\",
+    "row_group": "Visual Perception",
+    "row_label": "OVDEval",
+    "n_header_rows": 5,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Tasks",
+      "header": "0326",
+      "direction": null,
+      "value": "OVDEval"
+     },
+     {
+      "index": 1,
+      "group": "7B",
+      "header": "Orsta-32B",
+      "direction": null,
+      "value": "52.23"
+     },
+     {
+      "index": 2,
+      "group": "7B",
+      "header": "7B",
+      "direction": null,
+      "value": "57.52"
+     },
+     {
+      "index": 3,
+      "group": "32B",
+      "header": "32B",
+      "direction": null,
+      "value": "3.84"
+     },
+     {
+      "index": 4,
+      "group": "32B",
+      "header": "32B",
+      "direction": null,
+      "value": "35.65"
+     },
+     {
+      "index": 5,
+      "group": "32B",
+      "header": "32B",
+      "direction": null,
+      "value": "56.80"
+     },
+     {
+      "index": 6,
+      "group": "32B",
+      "header": "32B",
+      "direction": null,
+      "value": "60.36"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Visual Perception",
+   "group_bad": null,
+   "axis": null,
+   "others": [
+    {
+     "header": "Orsta-32B",
+     "value": "52.23",
+     "group": "7B",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "7B",
+     "value": "57.52",
+     "group": "7B",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "32B",
+     "value": "3.84",
+     "group": "32B",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "32B",
+     "value": "35.65",
+     "group": "32B",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "32B",
+     "value": "56.80",
+     "group": "32B",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "32B",
+     "value": "60.36",
+     "group": "32B",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No header names OVDEval's metric (NMS-AP / AP); the table row only shows task/model columns rather than an OVDEval score column.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "On the comprehensive MEGA-Bench core benchmark~\\cite{chen2024mega}, which covers over 400 real-world visual tasks, Orsta demonstrates substantial performance gains.",
+    "claims_to_beat": "substantial performance gains",
+    "on_what": "the comprehensive MEGA-Bench core benchmark",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-VL-7B-Instruct and Qwen2.5-VL-32B-Instruct",
+   "year": 2025,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.18129",
+   "sysk": "vtriune"
+  },
+  {
+   "m": "black#1Real-Model",
+   "s": "43.6",
+   "n": 43.6,
+   "sd": "43.6",
+   "conv": false,
+   "mk": "nms ap",
+   "mkname": "NMS-AP",
+   "metric": "AP (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted table row is explicitly from the OVDEval benchmark and reports AP (%). The claimed score 43.6 matches the final Avg value in the row for Swin-B. The method label appears to be a redacted/placeholder name rather than a real system name in the paper text.",
+   "bq": "In this subsection, we show evaluation results in OVDEval benchmark~\\citep{yao2024evaluate}.",
+   "sq": "\\sota{\\textbf{\\modelname{}}} & \\sota{Swin-B} & \\sota{\\dataname{}} & \\sota{0.18M} &\\sota{\\textbf{25.7}} & \\sota{\\textbf{22.5}} & \\sota{\\textbf{59.3}} & \\sota{41.9} & \\sota{\\textbf{68.4}} & \\sota{\\textbf{43.6}}\\\\",
+   "ev": [
+    {
+     "quote": "\\caption{State-of-the-art comparison on OVDEval benchmark. We report evaluation results AP (\\%) of each sub-dataset. `Source' refers to the source of training images. `\\#Img' refers to the number of images.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\sota{\\textbf{\\modelname{}}} & \\sota{Swin-B} & \\sota{\\dataname{}} & \\sota{0.18M} &\\sota{\\textbf{25.7}} & \\sota{\\textbf{22.5}} & \\sota{\\textbf{59.3}} & \\sota{41.9} & \\sota{\\textbf{68.4}} & \\sota{\\textbf{43.6}}\\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Re-Aligning Language to Visual Objects with an Agentic Workflow",
+   "arxiv": "2503.23508",
+   "raw": "\\modelname{}",
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We select a language-based sub-dataset to compare our \\modelname{} model with other detectors.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "State-of-the-art comparison on OVDEval benchmark. We report evaluation results AP (\\%) of each sub-dataset. `Source' refers to the source of training images. `\\#Img' refers to the number of images.",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Swin-B"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.18M"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "25.7"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "22.5"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "59.3"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "41.9"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "68.4"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "43.6"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "color",
+     "score": "25.7"
+    },
+    {
+     "metric": "material",
+     "score": "22.5"
+    },
+    {
+     "metric": "Position",
+     "score": "59.3"
+    },
+    {
+     "metric": "Relationship",
+     "score": "41.9"
+    },
+    {
+     "metric": "Negation",
+     "score": "68.4"
+    },
+    {
+     "metric": "Avg",
+     "score": "43.6"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "§modelname{}",
+     "backbone_quote": "\\sota{Swin-B} & \\sota{\\dataname{}} & \\sota{0.18M} &\\sota{\\textbf{25.7}} & \\sota{\\textbf{22.5}} & \\sota{\\textbf{59.3}} & \\sota{41.9} & \\sota{\\textbf{68.4}} & \\sota{\\textbf{43.6}}\\\\",
+     "method_type_reason": "The excerpt describes a single detection model/system being evaluated on the benchmark, not an environment or a multi-agent setup. It is the solver itself (\"Our \\modelname{}\"), with architecture details and training data, but no inter-agent communication is described.",
+     "score_settings": [
+      {
+       "setting": "color",
+       "score": "25.7",
+       "quote": "\\sota{\\textbf{25.7}}",
+       "verified": true
+      },
+      {
+       "setting": "material",
+       "score": "22.5",
+       "quote": "\\sota{\\textbf{22.5}}",
+       "verified": true
+      },
+      {
+       "setting": "Position",
+       "score": "59.3",
+       "quote": "\\sota{\\textbf{59.3}}",
+       "verified": true
+      },
+      {
+       "setting": "Relationship",
+       "score": "41.9",
+       "quote": "\\sota{41.9}",
+       "verified": false
+      },
+      {
+       "setting": "Negation",
+       "score": "68.4",
+       "quote": "\\sota{\\textbf{68.4}}",
+       "verified": true
+      },
+      {
+       "setting": "Avg",
+       "score": "43.6",
+       "quote": "\\sota{\\textbf{43.6}}",
+       "verified": true
+      }
+     ],
+     "score_evidence_quote": "\\sota{\\textbf{25.7}} & \\sota{\\textbf{22.5}} & \\sota{\\textbf{59.3}} & \\sota{41.9} & \\sota{\\textbf{68.4}} & \\sota{\\textbf{43.6}}\\\\",
+     "benchmark_binding_quote": "\\subsection{Comparisons with state-of-the-art LOD models on OVDEval benchmark",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "In this subsection, we show evaluation results in OVDEval benchmark~\\citep{yao2024evaluate}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "\\caption{State-of-the-art comparison on OVDEval benchmark. We report evaluation results AP (\\%) of each sub-dataset. `Source' refers to the source of training images. `\\#Img' refers to the number of images.}",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "\\sota{\\textbf{\\modelname{}}} & \\sota{Swin-B} & \\sota{\\dataname{}} & \\sota{0.18M} &\\sota{\\textbf{25.7}} & \\sota{\\textbf{22.5}} & \\sota{\\textbf{59.3}} & \\sota{41.9} & \\sota{\\textbf{68.4}} & \\sota{\\textbf{43.6}}\\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "We report evaluation results AP (\\%) of each sub-dataset.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "repro_evidence": "The paper provides benchmark-specific results and sufficient comparison-table details plus model/backbone/training-data information, but the excerpt does not provide runnable code or full procedural details for reproducing the evaluation end-to-end.",
+     "evaluated_target": "variant",
+     "parent_score": "40.4",
+     "confidence": 0.95
+    },
+    "n_changed": 14
+   },
+   "backbone": "Swin-B",
+   "year": 2025,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.23508",
+   "sysk": "black1realmodel"
+  },
+  {
+   "m": "OmDet-Turbo-B",
+   "s": "26.9",
+   "n": 26.9,
+   "sd": "26.9",
+   "conv": false,
+   "mk": "nms ap",
+   "mkname": "NMS-AP",
+   "metric": "NMS-AP",
+   "sub": "task_specific",
+   "sub_why": "Paper-built real-time transformer-based open-vocabulary detection method.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 0,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted table row for OmDet-Turbo-B lists OVDEval = 26.9 under the NMS-AP metric, matching the claim exactly. OmDet-Turbo-B is a real method/system.",
+   "bq": null,
+   "sq": "OmDet-Turbo-B (ours)   &  175M      & 53.4  & 34.7       & \\textbf{30.1} & \\textbf{26.9} & \\textbf{18.6(100.2)} \\\\",
+   "ev": [
+    {
+     "quote": "To evaluate the OVD ability of our model, we assess its zero-shot performance on four benchmark datasets: COCO, LVIS, ODinW and OVDEval.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\toprule\nModel  & Model Size & COCO       & LVIS minival          & ODinW         & OVDEval        & FPS             \\\\ \\midrule",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "OmDet-Turbo-B (ours)   &  175M      & 53.4  & 34.7       & \\textbf{30.1} & \\textbf{26.9} & \\textbf{18.6(100.2)} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Real-time Transformer-based Open-Vocabulary Detection with Efficient Fusion Head",
+   "arxiv": "2403.06892",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "OVDEval~\\cite{yao2023evaluate} serves as a benchmark specifically designed to assess the comprehensive zero-shot ability of OVD models. It comprises 9 datasets that encompass 6 linguistic aspects.",
+   "fsq_bad": null,
+   "cpq": "In our study, we adopt the OVDEval setting and evaluate our model using the NMS-AP metric, which provides a more accurate score.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": {
+    "caption": "Zero-shot Results of OmDet-Turbo-Base. * represents supervised score, otherwise it's zero-shot. The FPS for all models were estimated on the COCO val2017 dataset using an A100 GPU. Inference speed without brackets was measured using PyTorch, and speed within brackets was measured using TensorRT.",
+    "row_group": null,
+    "row_label": "OmDet-Turbo-B (ours)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "OmDet-Turbo-B (ours)"
+     },
+     {
+      "index": 1,
+      "group": "Model Size",
+      "header": "Model Size",
+      "direction": null,
+      "value": "175M"
+     },
+     {
+      "index": 2,
+      "group": "COCO",
+      "header": "COCO",
+      "direction": null,
+      "value": "53.4"
+     },
+     {
+      "index": 3,
+      "group": "LVIS minival",
+      "header": "LVIS minival",
+      "direction": null,
+      "value": "34.7"
+     },
+     {
+      "index": 4,
+      "group": "ODinW",
+      "header": "ODinW",
+      "direction": null,
+      "value": "30.1"
+     },
+     {
+      "index": 5,
+      "group": "OVDEval",
+      "header": "OVDEval",
+      "direction": null,
+      "value": "26.9"
+     },
+     {
+      "index": 6,
+      "group": "FPS",
+      "header": "FPS",
+      "direction": null,
+      "value": "18.6(100.2)"
+     }
+    ]
+   },
+   "col": "OVDEval",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "COCO",
+     "value": "53.4",
+     "group": "COCO",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "LVIS minival",
+     "value": "34.7",
+     "group": "LVIS minival",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ODinW",
+     "value": "30.1",
+     "group": "ODinW",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "OVDEval",
+     "value": "26.9",
+     "group": "OVDEval",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The OVDEval column reports the benchmark’s own metric, NMS-AP / AP.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "COCO",
+     "score": "53.4"
+    },
+    {
+     "metric": "LVIS minival",
+     "score": "34.7"
+    },
+    {
+     "metric": "ODinW",
+     "score": "30.1"
+    },
+    {
+     "metric": "OVDEval",
+     "score": "26.9"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "OmDet-Turbo-Base (ours)",
+     "backbone": "ConvNext Base; CLIP ViT-B/16",
+     "method_type_reason": "This is a SOLVER/model evaluated on the benchmark, not the benchmark environment or reference implementation. The paper reports its own OmDet-Turbo-Base results on OVDEval.",
+     "absolute_score": "26.86",
+     "score_settings": [
+      {
+       "setting": "OVDEval (NMS-AP)",
+       "score": "26.86",
+       "quote": "OmDet-Turbo-Base exhibited a strong understanding and proficiency in OVD tasks when evaluated on this challenging benchmark, achieving a new State-of-the-Art (SOTA) score on OVDEval with an NMS-AP score of 26.86.",
+       "verified": true
+      }
+     ],
+     "score_evidence_quote": "OmDet-Turbo-Base exhibited a strong understanding and proficiency in OVD tasks when evaluated on this challenging benchmark, achieving a new State-of-the-Art (SOTA) score on OVDEval with an NMS-AP score of 26.86.",
+     "benchmark_binding_quote": "OVDEval~\\cite{yao2023evaluate} serves as a benchmark specifically designed to assess the comprehensive zero-shot ability of OVD models.",
+     "benchmark_binding_evidence": [],
+     "full_set_quote": "It comprises 9 datasets that encompass 6 linguistic aspects.",
+     "trained_on_benchmark_quote": null,
+     "repro_evidence": "The paper gives enough setup detail to understand the evaluation at a high level (model/backbones, benchmark, metric), but not a public runnable harness or full protocol code in the excerpt.",
+     "parent_score": null,
+     "confidence": 0.97
+    },
+    "n_changed": 13
+   },
+   "backbone": "ConvNext Base image backbone and CLIP ViT-B/16 text encoder",
+   "year": 2024,
+   "when": "2024-03",
+   "release": null,
+   "maker": null,
+   "pk": "2403.06892",
+   "sysk": "omdet"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "ok",
+ "independent_adopters": 5,
+ "official": false,
+ "board_failed": null
+}

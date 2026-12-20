@@ -1,0 +1,62 @@
+# Recipe of the purpose-built agent CacheRAG (paper row: CRAG (KG)).
+# backbone.env maps each variable the agent reads to the system variable it is set from;
+# a value written as "=text" is a constant.
+id: cacherag
+name: CacheRAG
+benchmarks: [crag]
+upstream:
+  url: https://github.com/ysunbp/CacheRAG-code
+  commit: db58ba5f5cfdde70ea64080f0a5fc3020d48449e
+  license: none stated
+python: "3.11"
+lock: requirements.lock
+patches:
+  - 0001-env-endpoint-model-router-paths.patch
+  - 0002-rate-limit-backoff-fail-loudly.patch
+  - 0003-reasoning-effort-switch.patch
+patches_included: false
+entry: {run: run.sh, score: score.py}
+backbone:
+  api: chat
+  env:
+    OPENAI_BASE_URL: OPENAI_BASE_URL          # the usage meter (patch 0001 reads it; upstream hard-codes a placeholder)
+    OPENAI_API_KEY: OPENAI_API_KEY
+    CRAG_LLM_MODEL: BACKBONE_MODEL            # the role upstream gives to deepseek-chat: planning, chained planning, answering
+    CRAG_OMIT_TEMPERATURE: "=1"               # upstream sends temperature 0.0; the backbone accepts only its default
+    CRAG_REASONING_EFFORT: "=medium"          # patch 0003 sends it on every call; run.sh sets it
+    CRAG_RATE_LIMIT_RETRIES: "=10"            # patch 0002 default
+  reasoning_effort: medium
+  small_model_roles: []
+services:
+  - kind: gpu
+    what: "one GPU with about 16 GB of memory for the per-question router, Llama-3.1-8B-Instruct (about 15 GB of weights), loaded by the driver as a local text-generation pipeline in bfloat16, from the ungated mirror unsloth/Llama-3.1-8B-Instruct at revision 4699cc75b550f9c6f3173fb80f4703b62d946aa5"
+    start: "download the weights once into $HF_HOME (default $COMPARE_WORK/services/hf_cache) or set CRAG_ROUTER_MODEL_DIR to a local snapshot; the driver loads them itself"
+  - kind: docker_image
+    what: "CRAG mock API server of KDD Cup 2024, image aicrowd/kdd-cup-24-crag-mock-api:v1 (about 5 GB)"
+    start: "docker run -d --name crag-mock-api -p 127.0.0.1:8000:8000 aicrowd/kdd-cup-24-crag-mock-api:v1"
+  - kind: mock_api
+    what: "the image's apiwrapper/ and cragkg/ folders (about 4.3 GB) on disk as <clone>/mockapi/crag-mock-api/: the driver imports pycragapi from there and reads the knowledge-graph files directly; CRAG_SERVER names the server (default http://127.0.0.1:8000)"
+    start: "copy the two folders out of the image once and link or place them at <clone>/mockapi/crag-mock-api"
+  - kind: index
+    what: "upstream's data archive (193 MB, in the repository root, named in its README): data/crag-htt-updated/*.jsonl, results/time_extracted.json and results/kg_preprocessed.json (knowledge-graph results retrieved offline by the authors)"
+    start: "unzip it in the clone, as the upstream README says"
+secrets: [OPENAI_API_KEY]
+network: {extra_allow: [], deny: []}
+sandbox: host
+instance_selection: all                   # the driver has no instance selector; CRAG_LIMIT (NOTES.md) is its smoke switch
+order_dependent: true
+operating_point:
+  - "upstream's released experiment driver scripts/crag-cacherag-deepseek-exp.py, run unchanged apart from the patches; it has no command-line options"
+  - "lambda 0.5 (output suffix -2) and up to five planning rounds per question: constants of the released driver"
+  - "initial plan caches: the two files shipped in auto-gen-cache/"
+  - "all three splits (head, torso, tail), each from its first item, in file order"
+deviations:
+  - "Backbone is the comparison's model through an OpenAI-compatible endpoint in the role upstream gives to deepseek-chat."
+  - "temperature 0.0 is not sent (CRAG_OMIT_TEMPERATURE=1); the backbone samples at its default."
+  - "reasoning_effort=medium is sent on every call (patch 0003; upstream sends none)."
+  - "The router runs from an ungated mirror of the same Llama-3.1-8B-Instruct weights, in bfloat16 on one GPU."
+  - "The structure plan cache is read from the file shipped in the repository (auto-gen-cache/updated_example_cache_crag.pkl); upstream reads it from an absolute path on the authors' machine. That the two files are the same is an assumption."
+  - "A one-line plan no longer crashes the parser: the split on the newline is guarded and any parsing error gives an empty argument set."
+  - "Rate-limit errors are waited out with backoff and exhausted retries raise; upstream retries three times without a pause and returns None, which crashes two calls later."
+  - "Answers are written to the run folder, never over the answer files upstream released."
+  - "Scores come from the benchmark's grader (repaired official CRAG scorer with the benchmark's judge model), not from upstream's own evaluation script, which also accepts substring matches."

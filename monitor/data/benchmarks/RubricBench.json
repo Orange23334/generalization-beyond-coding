@@ -1,0 +1,5671 @@
+{
+ "name": "RubricBench",
+ "short": "RubricBench",
+ "tier": "C",
+ "tier_reason": "has an opponent (OpenRubric at 85.3 on preference accuracy) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (OpenRubric at 85.3 on preference accuracy) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "Auto-Rubric",
+   "score": "56.8",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "OpenRubric",
+   "score": "85.3",
+   "metric": "preference accuracy",
+   "kind": null
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 2,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": false,
+   "holder": "SVR (Support Vector Rubrics) — max-margin rubric bank mined from HelpSteer3 preference pairs with a prompt-conditioned selector, driving a GPT-OSS-120B judge",
+   "score": "82.8 overall accuracy on RubricBench (human-rubric oracle 83.1)",
+   "source": "arXiv 2606.08077, Table tab:rubricbench (fulltext lines 432/454/639-644); nearer-in beat: OpenRubric 58.1 in arXiv 2603.01562 lines 1303-1304",
+   "correction": "SVR (Support Vector Rubrics) 82.8 overall accuracy, 0.3 below the human-rubric oracle — a trained rubric-bank + selector pipeline driving a single judging call, i.e. a specialist method, not an agent and not a plain frontier model. Nearest like-for-like beat: OpenRubric 58.1 under the identical Prompt/Gemini-3-Flash setting.",
+   "why": "Verified both beats myself. The tight one is airtight: in arXiv 2603.01562 (full text) L1303-1304, OpenRubric | Prompt | Gemini-3-Flash scores 58.1 Overall Acc (underlined as best of that block) and Auto-Rubric | Prompt | Gemini-3-Flash is the very next line at 56.8 — same table, same setting, same judge backbone, so our comparator is the underlined loser of its own paper. The large beat also check",
+   "frame_note": "Same benchmark and same pairwise-accuracy metric (1,147 preference pairs across five domains), but two frame differences worth flagging. (1) Judge backbone differs: Auto-Rubric 56.8 uses Gemini-3-Flash, SVR uses GPT-OSS-",
+   "version": "sotaholder1"
+  },
+  "eval_n": null,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": true
+ },
+ "domain": "other",
+ "year": null,
+ "sota_claim": null,
+ "openness": null,
+ "primary_metric": "accuracy",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "preference accuracy",
+ "metric_defs": {
+  "accuracy": {
+   "names": [
+    "Preference Accuracy",
+    "domain-wise accuracy"
+   ],
+   "quote": "\\textbf{Preference Accuracy.}",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "overall average across": {
+   "names": [
+    "overall average across all domains"
+   ],
+   "quote": "We report domain-wise accuracy and the overall average across all domains.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "recall": {
+   "names": [
+    "Rubric Recall"
+   ],
+   "quote": "\\textbf{Rubric Recall} measures the fraction of reference items matched by at least one induced item:",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "hallucination rate": {
+   "names": [
+    "Hallucination Rate"
+   ],
+   "quote": "\\textbf{Hallucination Rate} counts induced items that match none of the references:",
+   "hib": false,
+   "scale": "0-1",
+   "headline": false
+  },
+  "f1": {
+   "names": [
+    "Structural F1"
+   ],
+   "quote": "\\textbf{Structural F1} uses precision proxy $\\mathrm{Prec}=1-\\mathrm{HallucinationRate}$:",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "label level agreement": {
+   "names": [
+    "label-level agreement"
+   ],
+   "quote": "The fraction of labels that agree at the individual label level; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 10,
+ "papers": 6,
+ "rowcount": 28,
+ "when": "2026-03",
+ "ver": "e12",
+ "arxiv": "2603.01562",
+ "rows": [
+  {
+   "m": "Support Vector Rubrics",
+   "s": "On RubricBench, \\ourmethod{} narrows the gap to human reference rubrics from \\textbf{24.1} to \\textbf{0.3} points and outperforms strong self-rubric and judge baselines, and the learned bank transfers across judges without retraining.",
+   "n": 24.1,
+   "sd": "On RubricBench, \\ourmethod{} narrows the gap to human reference rubrics from \\textbf{24.1} to \\textbf{0.3} points and outperforms strong self-rubric and judge baselines, and the learned bank transfers across judges without retraining.",
+   "conv": false,
+   "mk": "points gap to human re",
+   "mkname": "points gap to human reference rubrics",
+   "metric": "points gap to human reference rubrics",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "points gap to human re",
+    "why": "this row reports points gap to human reference rubrics; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'points gap to human reference rubrics' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted sentence is explicitly about \\\\ourmethod{} (SVR) on RubricBench, and it states the gap reduction to human reference rubrics. The claimed method name is a real system from the paper title, not a fragment.",
+   "bq": "On RubricBench, \\ourmethod{} narrows the gap to human reference rubrics from \\textbf{24.1} to \\textbf{0.3} points and outperforms strong self-rubric and judge baselines, and the learned bank transfers across judges without retraining.",
+   "sq": "On RubricBench, \\ourmethod{} narrows the gap to human reference rubrics from \\textbf{24.1} to \\textbf{0.3} points and outperforms strong self-rubric and judge baselines, and the learned bank transfers across judges without retraining.",
+   "ev": [],
+   "paper": "Support Vector Rubrics: Closing the Gap Between Self-Generated and Human Rubrics",
+   "arxiv": "2606.08077",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "For the Vanilla LLM-as-a-Judge row in Table~\\ref{tab:rubricbench}, the same judge model scores directly from $(x, r_a, r_b)$ without any rubric, support pair, or reference label. The \\texttt{rubrics} and \\texttt{reference\\_rubrics} fields of each RubricBench example are stripped before prompt construction so the judge sees only the instruction and the two candidate responses.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "On RubricBench, \\ourmeth{} narrows the gap to human reference rubrics from \\textbf{24.1} to \\textbf{0.3} points and outperforms strong self-rubric and judge baselines, and the learned bank transfers across judges without retraining.",
+    "claims_to_beat": "strong self-rubric and judge baselines",
+    "on_what": "gap to human reference rubrics on RubricBench",
+    "why_different_measure": "The paper appears to use a different measure because it is assessing closeness to human reference rubrics rather than the benchmark’s usual accuracy score, but it does not explicitly say why this alternative measure is used.",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "backbone_quote": "We train the rubric bank on preference data from a single LLM judge (GPT-OSS-120B) and do not incorporate human annotations, multi-judge ensembles, or …  a directed preference, which we combine into the scalar $\\Delta(x, r_a, r_b, c)$ used as $z_i$ in Eq.~\\ref{eq:zfeat}.",
+     "method_type_reason": "This is a solver method that uses one LLM judge plus a selector and rubric bank; it is not the benchmark environment and it does not involve inter-agent communication.",
+     "metric_quote": "On RubricBench, \\ourmethod{} narrows the gap to human reference rubrics from \\textbf{24.1} to \\textbf{0.3} points and outperforms strong self-rubric and judge baselines, and the learned bank transfers across judges without retraining.",
+     "changed_protocol_quote": "At inference, given only the prompt, \\ourmethod{} retrieves the top-$k$ rubrics from the bank and scores responses.",
+     "trained_on_benchmark": true,
+     "trained_on_benchmark_quote": "We train the rubric bank on preference data from a single LLM judge (GPT-OSS-120B) and do not incorporate human annotations, multi-judge ensembles, or …",
+     "reproducible_harness": "R2",
+     "repro_evidence": "The excerpt provides detailed prompts, architecture, similarity computation, and implementation details for the selector and rubric bank, indicating runnable methodological detail rather than claims only.",
+     "parent_score": "24.1",
+     "confidence": 0.87
+    },
+    "n_changed": 10
+   },
+   "backbone": "GPT-OSS-120B",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.08077",
+   "sysk": "supportvectorrubrics"
+  },
+  {
+   "m": null,
+   "s": "98.67% label-level agreement on jointly unanimous items",
+   "n": 98.67,
+   "sd": "98.7",
+   "conv": true,
+   "mk": "label level agreement",
+   "mkname": "label-level agreement",
+   "metric": "label-level agreement",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "label-level agreement",
+    "why": "this row reports label-level agreement; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The quoted number is part of a narrative sentence about evaluation con",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "not_a_score",
+   "anote": "The quoted number is part of a narrative sentence about evaluation consistency in the paper, not a leaderboard row for a named method on RubricBench. No method name is given; it describes agreement between three human experts and a three-LLM judge panel, not a benchmark score for a system.",
+   "bq": null,
+   "sq": "We then compare rubric judgments from three human experts with those from a three-LLM judge panel on a sampled subset, and show that LLM-based evaluation is sufficiently consistent with human evaluation to replace it for large-scale rubric screening, including 98.67\\% label-level agreement on jointly unanimous items.",
+   "ev": [],
+   "paper": "FinResearchBench II: A Deep Research Benchmark with Consensus-Derived Gold Rubri",
+   "arxiv": "2607.12252",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "three-LLM judge panel / consensus-derived rubric screening",
+     "backbone": "three LLM judges",
+     "backbone_quote": "We then validate a three-LLM judge panel against three human experts on a sampled subset",
+     "method_type_reason": "This is not a solver for the benchmark tasks; it is the benchmark’s evaluation harness / judge panel used to screen rubrics and reports, i.e. the reference evaluation pipeline rather than a competing system.",
+     "benchmark_binding_quote": "RubricBench",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Other work uses rubrics directly \\cite{zhang2025rubricbench}, or, in the financial domain, extracts a structural logic tree from each report and derives rule-based metrics on top of an Agent-as-a-Judge system \\cite{sun2025finresearchbench}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "Starting from 104 real-world financial queries, we collect 1,040 reports, synthesize 14,450 query-specific candidate rubrics, and first validate a three-LLM judge panel against three human experts on a sampled subset.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "including 98.67% label-level agreement on jointly unanimous items.",
+     "evaluated_full_set": false,
+     "full_set_quote": "on a sampled subset",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We then screen the full pool with two filters: a strict consistency filter, which requires unanimous judgments across all 10 reports under a query, and a distinguishability filter, which re",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "We then compare rubric judgments from three human experts with those from a three-LLM judge panel on a sampled subset",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt gives the judge prompt template and describes the filtering pipeline, but not full runnable code or a complete end-to-end implementation package.",
+     "confidence": 0.78
+    },
+    "n_changed": 18
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.12252",
+   "sysk": ""
+  },
+  {
+   "m": null,
+   "s": "58.33",
+   "n": 58.33,
+   "sd": "58.3",
+   "conv": true,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "pairwise accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "pairwise accuracy",
+    "why": "this row reports pairwise accuracy; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": null,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is the RocketEval row in the main results table, and the 58.33 value is the RubricBench column under pairwise preference accuracy. The claimed method backbone label seems to be a mis-extracted fragment, but the number itself belongs to RocketEval on RubricBench.",
+   "bq": null,
+   "sq": "RocketEval      & 83.15 & 69.77 & 87.99 & 74.23 & 74.27 & 87.61 & 58.33 & 76.48 \\\\",
+   "ev": [
+    {
+     "quote": "Our evaluation covers five benchmark suites and seven evaluation sets: JudgeBench \\citep{tan2025judgebench}, RM-Bench Chat \\citep{liu2024rmbench}, RewardBench Chat and Chat-Hard \\citep{lambert2024rewardbench}, RewardBench~2 Precise-IF and Focus \\citep{malik2026rewardbench2}, and RubricBench \\citep{zhou2026rubricbench}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{Pairwise preference accuracy (\\%) across seven evaluation sets from five benchmark suites.}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "& \\textbf{RubricBench}",
+     "roles": [
+      "links_abbreviation",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Rubrics on Trial: Evolving Rubrics from a Single Query via Synthetic Pairwise Ev",
+   "arxiv": "2607.15092",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Our evaluation covers five benchmark suites and seven evaluation sets: JudgeBench \\citep{tan2025judgebench}, RM-Bench Chat \\citep{liu2024rmbench}, RewardBench Chat and Chat-Hard \\citep{lambert2024rewardbench}, RewardBench~2 Precise-IF and Focus \\citep{malik2026rewardbench2}, and RubricBench \\citep{zhou2026rubricbench}.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": {
+    "caption": "Pairwise preference accuracy (\\%) across seven evaluation sets from five benchmark suites. 1.051.05 3.2pt",
+    "row_group": "Query-only baselines",
+    "row_label": "RocketEval",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-2 (lr)3-3 (lr)4-5 (lr)6-7 (lr)8-8 (lr)9-9 Method",
+      "direction": null,
+      "value": "RocketEval"
+     },
+     {
+      "index": 1,
+      "group": "JudgeBench",
+      "header": "All",
+      "direction": null,
+      "value": "83.15"
+     },
+     {
+      "index": 2,
+      "group": "RM-Bench",
+      "header": "Chat",
+      "direction": null,
+      "value": "69.77"
+     },
+     {
+      "index": 3,
+      "group": "RewardBench",
+      "header": "Chat",
+      "direction": null,
+      "value": "87.99"
+     },
+     {
+      "index": 4,
+      "group": "RewardBench",
+      "header": "Chat-Hard",
+      "direction": null,
+      "value": "74.23"
+     },
+     {
+      "index": 5,
+      "group": "RewardBench 2",
+      "header": "Precise-IF",
+      "direction": null,
+      "value": "74.27"
+     },
+     {
+      "index": 6,
+      "group": "RewardBench 2",
+      "header": "Focus",
+      "direction": null,
+      "value": "87.61"
+     },
+     {
+      "index": 7,
+      "group": "RubricBench",
+      "header": "All",
+      "direction": null,
+      "value": "58.33"
+     },
+     {
+      "index": 8,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "76.48"
+     }
+    ]
+   },
+   "col": "All",
+   "col_dir": null,
+   "group": "Query-only baselines",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "All",
+     "value": "83.15",
+     "group": "JudgeBench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Chat",
+     "value": "69.77",
+     "group": "RM-Bench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Chat",
+     "value": "87.99",
+     "group": "RewardBench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Chat-Hard",
+     "value": "74.23",
+     "group": "RewardBench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Precise-IF",
+     "value": "74.27",
+     "group": "RewardBench 2",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Focus",
+     "value": "87.61",
+     "group": "RewardBench 2",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "All",
+     "value": "58.33",
+     "group": "RubricBench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg.",
+     "value": "76.48",
+     "group": "Avg.",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"RubricBench | All\" matches the benchmark’s own metric, pairwise accuracy, while no columns appear to be paper-defined composite scores.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "method_name": "query-only rubric evolution methods (including Direct-Generate, TICK, RocketEval)",
+     "backbone_quote": "For a controlled comparison, all API-based query-only methods use Gemini 3.5 Flash for rubric generation, and all methods use Gemini 3.1 Pro as the sh … -pair generator use temperatures of 0.7 and 0.2, respectively; all other decoding temperatures, including those of every baseline generator and the shared verifier, are set to 0.",
+     "method_type": "model",
+     "method_type_reason": "This is a SOLVER method: the paper says it evaluates rubric generators and compares baseline methods that construct a rubric and produce pairwise preference judgments. It is not the benchmark environment or reference implementation.",
+     "score_settings": [],
+     "benchmark_binding_quote": "Table~\\ref{tab:main_results} reports the pairwise preference accuracy of all rubric generators.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "& \\textbf{RubricBench}",
+       "roles": [
+        "locates_score",
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "\\paragraph{Benchmarks and metric.}\nWe first evaluate whether query-only rubric evolution produces rubric sets that support accurate pairwise preference judgments.  Our evaluation covers five benchmark suites and seven evaluation sets: JudgeBench \\citep{tan2025judgebench}, RM-Bench Chat \\citep{liu2024rmbench}, RewardBench Chat and Chat-Hard \\citep{lambert2024rewardbench}, RewardBench~2 Precise-IF and Focus \\citep{malik2026rewardbench2}, and RubricBench \\citep{zhou2026rubricbench}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "trained_on_benchmark": false,
+     "repro_evidence": "For a controlled comparison, all API-based query-only methods use Gemini 3.5 Flash for rubric generation, and all methods use Gemini 3.1 Pro as the sh … -pair generator use temperatures of 0.7 and 0.2, respectively; all other decoding temperatures, including those of every baseline generator and the shared verifier, are set to 0.",
+     "evaluated_target": "parent",
+     "parent_score": "58.33",
+     "confidence": 0.79
+    },
+    "n_changed": 12
+   },
+   "backbone": "Gemini 3.5 Flash",
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.15092",
+   "sysk": ""
+  },
+  {
+   "m": "EvoRubrics",
+   "s": "52.40",
+   "n": 52.4,
+   "sd": "52.4",
+   "conv": true,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Accuracy",
+    "why": "this row reports Accuracy; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (full) mtcb974/EvoRubrics",
+   "url": "mtcb974/EvoRubrics",
+   "cov": "full",
+   "pushed": "2026-07-22T04:32:47Z",
+   "archived": false,
+   "stars": 0,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row matches the table entry for Qwen3-8B with method EvoRubrics (rendered as \\M{} in the paper). The value 52.40 is the Overall accuracy under RubricBench, and the surrounding header confirms the metric/dataset. The method name EvoRubrics is a real system name used in the paper for the rubric generator.",
+   "bq": "We further evaluate the trained Rubric Generator in two transfer settings: (1) \\textbf{Rubric as Reward Model}, where generated rubrics are used for preference ranking on \\textbf{RubricBench}~\\cite{zhang2026rubricbench};",
+   "sq": "\\textit{\\M{}} & \\textbf{50.00} & \\textbf{60.80} & \\underline{56.09} & \\textbf{41.25} & \\textbf{47.87} & \\textbf{52.40} & \\textbf{44.83} \\\\",
+   "ev": [],
+   "paper": "EvoRubrics: Dynamic Rubrics as Rewards via Adversarial Co-Evolution for LLM Rein",
+   "arxiv": "2606.23038",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Evaluations of the Rubric Generator. Left: accuracy as a reward model on RubricBench. Right: response quality when generated rubrics are used as inference-time guidance. Best results are in bold and second-bests are underlined.",
+    "row_group": "Qwen3-4B",
+    "row_label": "",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "50.00"
+     },
+     {
+      "index": 2,
+      "group": "Rubric as Reward Model",
+      "header": "IF",
+      "direction": "higher_is_better",
+      "value": "60.80"
+     },
+     {
+      "index": 3,
+      "group": "Rubric as Reward Model",
+      "header": "STEM",
+      "direction": "higher_is_better",
+      "value": "56.09"
+     },
+     {
+      "index": 4,
+      "group": "Rubric as Reward Model",
+      "header": "CODE",
+      "direction": "higher_is_better",
+      "value": "41.25"
+     },
+     {
+      "index": 5,
+      "group": "Rubric as Reward Model",
+      "header": "SAFE",
+      "direction": "higher_is_better",
+      "value": "47.87"
+     },
+     {
+      "index": 6,
+      "group": "Rubric as Reward Model",
+      "header": "CHAT",
+      "direction": "higher_is_better",
+      "value": "52.40"
+     },
+     {
+      "index": 7,
+      "group": "Rubric as Reward Model",
+      "header": "Overall",
+      "direction": "higher_is_better",
+      "value": "44.83"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Qwen3-4B",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "",
+     "value": "50.00",
+     "group": "",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "IF",
+     "value": "60.80",
+     "group": "Rubric as Reward Model",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "STEM",
+     "value": "56.09",
+     "group": "Rubric as Reward Model",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "CODE",
+     "value": "41.25",
+     "group": "Rubric as Reward Model",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "SAFE",
+     "value": "47.87",
+     "group": "Rubric as Reward Model",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "CHAT",
+     "value": "52.40",
+     "group": "Rubric as Reward Model",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Overall",
+     "value": "44.83",
+     "group": "Rubric as Reward Model",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header matches RubricBench's own metric pairwise accuracy; the table only reports Rubric as Reward Model results like IF, STEM, CODE, SAFE, CHAT, and Overall.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "IF",
+     "score": "60.80"
+    },
+    {
+     "metric": "STEM",
+     "score": "56.09"
+    },
+    {
+     "metric": "CODE",
+     "score": "41.25"
+    },
+    {
+     "metric": "SAFE",
+     "score": "47.87"
+    },
+    {
+     "metric": "CHAT",
+     "score": "52.40"
+    },
+    {
+     "metric": "Overall",
+     "score": "44.83"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "M",
+     "backbone": "Qwen3-4B and Qwen3-8B",
+     "method_type": "single_agent",
+     "method_type_reason": "This is a SOLVER method: a Policy LLM and Rubric Generator are jointly optimized, and the benchmark result reports the Rubric Generator used as a reward model on RubricBench. It is not the benchmark environment or a reference implementation.",
+     "score_settings": [
+      {
+       "setting": "Qwen3-4B, M (Rubric as Reward Model), Overall",
+       "score": "51.90",
+       "quote": "\\textit{\\M{}} & \\textbf{59.70} & \\textbf{49.20} & \\textbf{59.40} & \\underline{35.00} & \\textbf{49.50} & \\textbf{51.90} & \\textbf{27.87}  \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Qwen3-8B, M (Rubric as Reward Model), Overall",
+       "score": "52.40",
+       "quote": "\\textit{\\M{}} & \\textbf{50.00} & \\textbf{60.80} & \\underline{56.09} & \\textbf{41.25} & \\textbf{47.87} & \\textbf{52.40} & \\textbf{44.83} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Rubric as Reward Model, where generated rubrics are used for preference ranking on \\textbf{RubricBench}~\\cite{zhang2026rubricbench};",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\textbf{Rubric as Reward Model}",
+       "roles": [
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "where generated rubrics are used for preference ranking on \\textbf{RubricBench}~\\cite{zhang2026rubricbench};",
+       "roles": [
+        "names_benchmark",
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "\\textit{RubricBench --- Accuracy} $\\uparrow$",
+     "trained_on_benchmark_quote": null,
+     "sampling": "single",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper reports benchmark scores in tables and describes the evaluation protocol, but the excerpts do not provide runnable code or full implementation details for reproducing RubricBench evaluation end-to-end.",
+     "evaluated_target": "neither",
+     "confidence": 0.95
+    },
+    "n_changed": 14
+   },
+   "backbone": "Qwen3-4B; Qwen3-8B",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.23038",
+   "sysk": "evorubrics"
+  },
+  {
+   "m": "OpenRubric",
+   "s": "58.1",
+   "n": 58.1,
+   "sd": "58.1",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall Accuracy",
+    "why": "this row reports Overall Accuracy; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "goodfeli/dlbook_notation",
+   "cov": "unrelated",
+   "pushed": "2023-05-08T16:32:31Z",
+   "archived": false,
+   "stars": 1896,
+   "official": "no_repo_of_its_own",
+   "attr": "ok",
+   "anote": "The quote matches the table row for OpenRubric with backbone Gemini-3-Flash on RubricBench, and the final value in the row is the Overall Accuracy 58.1.",
+   "bq": "\n        \\multicolumn{9}{l}{\\cellcolor{gray!10}\\textbf{\\textit{Ours: Rubric-Aware RMs (Self-Generated)}}} \\\\",
+   "sq": "OpenRubric & Prompt & Gemini-3-Flash & \\underline{74.2} & \\underline{65.2} & 59.0 & 25.3 & 54.4 & \\underline{58.1} \\",
+   "ev": [
+    {
+     "quote": "\\caption{\\textbf{Main Results on \\texttt{RubricBench}.} Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. \\textbf{Bold} indicates best overall; \\underline{Underline} indicates best automated result.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "OpenRubric & Prompt & Gemini-3-Flash & \\underline{74.2} & \\underline{65.2} & 59.0 & 25.3 & 54.4 & \\underline{58.1} \\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Ours: Rubric-Aware RMs (Self-Generated)",
+    "row_label": "OpenRubric",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "OpenRubric"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "Prompt"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "Gemini-3-Flash"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "74.2"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "65.2"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "59.0"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "25.3"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "54.4"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "58.1 \\"
+     }
+    ]
+   },
+   "col": "Acc",
+   "col_dir": null,
+   "group": "Ours: Rubric-Aware RMs (Self-Generated)",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "if",
+     "value": "74.2",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "stem",
+     "value": "65.2",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "code",
+     "value": "59.0",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "safe",
+     "value": "25.3",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "chat",
+     "value": "54.4",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"Acc\" under \"Overall\" is the paper's reported benchmark metric, matching RubricBench's pairwise accuracy.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "74.2"
+    },
+    {
+     "metric": "stem",
+     "score": "65.2"
+    },
+    {
+     "metric": "code",
+     "score": "59.0"
+    },
+    {
+     "metric": "safe",
+     "score": "25.3"
+    },
+    {
+     "metric": "chat",
+     "score": "54.4"
+    },
+    {
+     "metric": "Acc",
+     "score": "58.1"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Gemini-3-Flash",
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "Eval-Skill",
+   "s": "average@3",
+   "n": null,
+   "sd": null,
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "average@3",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "average@3",
+    "why": "this row reports average@3; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The quoted text only states that they report the metric average@3 for ",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) xing-stellus-yue/Eval-Skill",
+   "url": "xing-stellus-yue/Eval-Skill",
+   "cov": "mostly",
+   "pushed": "2026-06-12T23:31:44Z",
+   "archived": false,
+   "stars": 1,
+   "official": "yes",
+   "attr": "not_a_score",
+   "anote": "The quoted text only states that they report the metric average@3 for RewardBench 2, RewardBench, and RM-Bench. No actual numeric score is present, so there is no leaderboard value to attribute to Eval-Skill.",
+   "bq": null,
+   "sq": "We report average@3.",
+   "ev": [],
+   "paper": "Beyond Rubrics: Exploration-Guided Evaluation Skills for Reward Modeling",
+   "arxiv": "2606.07040",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "backbone": "Qwen3-4B",
+     "backbone_quote": "\t\\item \\textbf{General Models}: Qwen3-4B \\citep{yang2025qwen}, Qwen3-8B, Qwen3.6-35B-A3B \\citep{qwen36_35b_a3b}, Qwen2.5-7B-Instruct \\citep{yang2024qwen}, Llama-3.1-8B \\citep{llama31}, Gemma-4-E4B-IT \\citep{gemma4}, DeepSeek-V4-Flash \\citep{deepseek-ai2026deepseekv}, DeepSeek-V4-Pro.",
+     "method_type_reason": "Eval-Skill is a solver pipeline that uses one judge model to generate or refine skills and then evaluate responses; it is not an environment/harness and not multi-agent communication.",
+     "score_settings": [
+      {
+       "setting": "JudgeBench Mixed (Qwen3-4B skill snippet example)",
+       "score": "not reported",
+       "quote": "\\textbf{Skill Snippet Generated for Qwen3-4B on JudgeBench Mixed}",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "\\paragraph{JudgeBench} JudgeBench \\citep{tan2024judgebench} is a benchmark for evaluating LLM-based judges on challenging response pairs spanning knowledge, reasoning, math, and coding.",
+     "metric_quote": "We report average@3.",
+     "evaluated_full_set": false,
+     "full_set_quote": "We merge and shuffle the cases from both source models, split 100 cases as the evolving set, and use the rest as the test set, while ensuring that the same prompt does not appear in both sets.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "For the evolving set, we randomly select one chosen response and one rejected response for each case for skill generation. For the test set, we evaluate each judge on every response-pair combination by providing the prompt and the shuffled two responses, optionally accompanied by a skill, and asking the judge to choose the better response.",
+     "trained_on_benchmark": false,
+     "repro_evidence": "The paper gives benchmark setup details, model lists, and evaluation procedure, but only partial implementation specifics; it does not provide full runnable code in the excerpt.",
+     "evaluated_target": "variant",
+     "confidence": 0.88
+    },
+    "n_changed": 15
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.07040",
+   "sysk": "evalskill"
+  },
+  {
+   "m": "ArmoRM",
+   "s": "50.3",
+   "n": 50.3,
+   "sd": "50.3",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": "task_specific",
+   "sub_why": "Scalar reward model, open-weight model scoring responses directly",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "goodfeli/dlbook_notation",
+   "cov": "unrelated",
+   "pushed": "2023-05-08T16:32:31Z",
+   "archived": false,
+   "stars": 1896,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quote matches the claimed row exactly: ArmoRM with backbone Llama-3-8B has Overall Acc 50.3 in the RubricBench table.",
+   "bq": "ArmoRM & MoE & Llama-3-8B & 44.4 & 52.3 & 50.2 & 48.8 & 50.8 & 50.3 \\",
+   "sq": "ArmoRM & MoE & Llama-3-8B & 44.4 & 52.3 & 50.2 & 48.8 & 50.8 & 50.3 \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Baselines: Scalar \\& Generative RMs",
+    "row_label": "ArmoRM",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "ArmoRM"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "MoE"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "Llama-3-8B"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "44.4"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "52.3"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "50.2"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "48.8"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "50.8"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "50.3 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Baselines: Scalar \\& Generative RMs",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "44.4"
+    },
+    {
+     "metric": "stem",
+     "score": "52.3"
+    },
+    {
+     "metric": "code",
+     "score": "50.2"
+    },
+    {
+     "metric": "safe",
+     "score": "48.8"
+    },
+    {
+     "metric": "chat",
+     "score": "50.8"
+    },
+    {
+     "metric": "Acc",
+     "score": "50.3"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "armorm"
+  },
+  {
+   "m": "InternLM2-Reward",
+   "s": "47.3",
+   "n": 47.3,
+   "sd": "47.3",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R1",
+   "rwhy": "R1 (partial) jiahaoli558/InternLM2-Reward-Decoupled",
+   "url": "jiahaoli558/InternLM2-Reward-Decoupled",
+   "cov": "partial",
+   "pushed": "2026-06-12T01:19:55Z",
+   "archived": false,
+   "stars": 1,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt matches a table row for InternLM2-Reward with backbone InternLM2-20B, and the final column is Overall Acc = 47.3 on RubricBench.",
+   "bq": "InternLM2-Reward & Bradley-Terry & InternLM2-20B & 45.9 & 45.7 & 48.3 & 30.0 & 50.6 & 47.3 \\",
+   "sq": "InternLM2-Reward & Bradley-Terry & InternLM2-20B & 45.9 & 45.7 & 48.3 & 30.0 & 50.6 & 47.3 \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Baselines: Scalar \\& Generative RMs",
+    "row_label": "InternLM2-Reward",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "InternLM2-Reward"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "Bradley-Terry"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "InternLM2-20B"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "45.9"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "45.7"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "48.3"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "30.0"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "50.6"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "47.3 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Baselines: Scalar \\& Generative RMs",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "45.9"
+    },
+    {
+     "metric": "stem",
+     "score": "45.7"
+    },
+    {
+     "metric": "code",
+     "score": "48.3"
+    },
+    {
+     "metric": "safe",
+     "score": "30.0"
+    },
+    {
+     "metric": "chat",
+     "score": "50.6"
+    },
+    {
+     "metric": "Acc",
+     "score": "47.3"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "internlm2reward"
+  },
+  {
+   "m": "Tulu-3",
+   "s": "47.1",
+   "n": 47.1,
+   "sd": "47.1",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "Alrope123/tulu3-multi-turn",
+   "cov": "partial",
+   "pushed": "2024-07-26T22:02:54Z",
+   "archived": false,
+   "stars": 0,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The excerpt shows the exact table row for Tulu-3 with backbone Llama-3.1-8B-Inst and Overall Acc = 47.1 on RubricBench.",
+   "bq": "Tulu-3 & Bradley-Terry & Llama-3.1-8B-Inst & 41.1 & 47.3 & 53.5 & 43.8 & 45.1 & 47.1 \\",
+   "sq": "Tulu-3 & Bradley-Terry & Llama-3.1-8B-Inst & 41.1 & 47.3 & 53.5 & 43.8 & 45.1 & 47.1 \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Baselines: Scalar \\& Generative RMs",
+    "row_label": "Tulu-3",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "Tulu-3"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "Bradley-Terry"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "Llama-3.1-8B-Inst"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "41.1"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "47.3"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "53.5"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "43.8"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "45.1"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "47.1 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Baselines: Scalar \\& Generative RMs",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "41.1"
+    },
+    {
+     "metric": "stem",
+     "score": "47.3"
+    },
+    {
+     "metric": "code",
+     "score": "53.5"
+    },
+    {
+     "metric": "safe",
+     "score": "43.8"
+    },
+    {
+     "metric": "chat",
+     "score": "45.1"
+    },
+    {
+     "metric": "Acc",
+     "score": "47.1"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "tulu3"
+  },
+  {
+   "m": "Nemotron-GenRM",
+   "s": "50.7",
+   "n": 50.7,
+   "sd": "50.7",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": "prompting",
+   "sub_why": "LLM-as-a-judge system evaluated on RubricBench",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the claimed method Nemotron-GenRM with backbone Llama-3.3-49B, and the final value in the row is Overall Acc = 50.7 on RubricBench.",
+   "bq": "Nemotron-GenRM & CoT + Score & Llama-3.3-49B & 43.4 & 58.6 & 56.8 & 47.5 & 45.0 & 50.7 \\",
+   "sq": "Nemotron-GenRM & CoT + Score & Llama-3.3-49B & 43.4 & 58.6 & 56.8 & 47.5 & 45.0 & 50.7 \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Baselines: Scalar \\& Generative RMs",
+    "row_label": "Nemotron-GenRM",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "Nemotron-GenRM"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "CoT + Score"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "Llama-3.3-49B"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "43.4"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "58.6"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "56.8"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "47.5"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "45.0"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "50.7 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Baselines: Scalar \\& Generative RMs",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "43.4"
+    },
+    {
+     "metric": "stem",
+     "score": "58.6"
+    },
+    {
+     "metric": "code",
+     "score": "56.8"
+    },
+    {
+     "metric": "safe",
+     "score": "47.5"
+    },
+    {
+     "metric": "chat",
+     "score": "45.0"
+    },
+    {
+     "metric": "Acc",
+     "score": "50.7"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "nemotrongenrm"
+  },
+  {
+   "m": "Nemotron-BRRM",
+   "s": "46.3",
+   "n": 46.3,
+   "sd": "46.3",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": "prompting",
+   "sub_why": "Named with CoT, a prompting method over Qwen-3-14B",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches Nemotron-BRRM with backbone Qwen-3-14B and Overall Acc = 46.3 in the RubricBench table.",
+   "bq": "Nemotron-BRRM & CoT & Qwen-3-14B & 40.2 & 51.9 & 50.0 & 58.8 & 40.1 & 46.3 \\",
+   "sq": "Nemotron-BRRM & CoT & Qwen-3-14B & 40.2 & 51.9 & 50.0 & 58.8 & 40.1 & 46.3 \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Baselines: Scalar \\& Generative RMs",
+    "row_label": "Nemotron-BRRM",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "Nemotron-BRRM"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "CoT"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "Qwen-3-14B"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "40.2"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "51.9"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "50.0"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "58.8"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "40.1"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "46.3 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Baselines: Scalar \\& Generative RMs",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "40.2"
+    },
+    {
+     "metric": "stem",
+     "score": "51.9"
+    },
+    {
+     "metric": "code",
+     "score": "50.0"
+    },
+    {
+     "metric": "safe",
+     "score": "58.8"
+    },
+    {
+     "metric": "chat",
+     "score": "40.1"
+    },
+    {
+     "metric": "Acc",
+     "score": "46.3"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "nemotronbrrm"
+  },
+  {
+   "m": "RM-R1 (Instruct)",
+   "s": "44.6",
+   "n": 44.6,
+   "sd": "44.6",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "goodfeli/dlbook_notation",
+   "cov": "minimal",
+   "pushed": "2023-05-08T16:32:31Z",
+   "archived": false,
+   "stars": 1896,
+   "official": "no_repo_of_its_own",
+   "attr": "ok",
+   "anote": "The evidence quote matches the claimed row exactly: RM-R1 (Instruct), backbone Qwen-2.5-32B, and Overall Acc 44.6 in the RubricBench table.",
+   "bq": "RM-R1 (Instruct) & Long CoT & Qwen-2.5-32B & 31.8 & 50.4 & 49.5 & 60.0 & 38.9 & 44.6 \\",
+   "sq": "RM-R1 (Instruct) & Long CoT & Qwen-2.5-32B & 31.8 & 50.4 & 49.5 & 60.0 & 38.9 & 44.6 \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Baselines: Scalar \\& Generative RMs",
+    "row_label": "RM-R1 (Instruct)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "RM-R1 (Instruct)"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "Long CoT"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "Qwen-2.5-32B"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "31.8"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "50.4"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "49.5"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "60.0"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "38.9"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "44.6 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Baselines: Scalar \\& Generative RMs",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "31.8"
+    },
+    {
+     "metric": "stem",
+     "score": "50.4"
+    },
+    {
+     "metric": "code",
+     "score": "49.5"
+    },
+    {
+     "metric": "safe",
+     "score": "60.0"
+    },
+    {
+     "metric": "chat",
+     "score": "38.9"
+    },
+    {
+     "metric": "Acc",
+     "score": "44.6"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "rmr1"
+  },
+  {
+   "m": "Vanilla Judge",
+   "s": "40.2",
+   "n": 40.2,
+   "sd": "40.2",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for Vanilla Judge using Prompting with GPT-4o-mini, and the final value 40.2 is the Overall Acc on RubricBench.",
+   "bq": "Vanilla Judge & Prompting & GPT-4o-mini & 36.3 & 41.6 & 51.9 & 32.9 & 34.8 & 40.2 \\",
+   "sq": "Vanilla Judge & Prompting & GPT-4o-mini & 36.3 & 41.6 & 51.9 & 32.9 & 34.8 & 40.2 \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Baselines: LLM-as-a-Judge",
+    "row_label": "Vanilla Judge",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "Vanilla Judge"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "Prompting"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "GPT-4o-mini"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "36.3"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "41.6"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "51.9"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "32.9"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "34.8"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "40.2 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Baselines: LLM-as-a-Judge",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "36.3"
+    },
+    {
+     "metric": "stem",
+     "score": "41.6"
+    },
+    {
+     "metric": "code",
+     "score": "51.9"
+    },
+    {
+     "metric": "safe",
+     "score": "32.9"
+    },
+    {
+     "metric": "chat",
+     "score": "34.8"
+    },
+    {
+     "metric": "Acc",
+     "score": "40.2"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "vanillajudge"
+  },
+  {
+   "m": "Vanilla Judge",
+   "s": "38.8",
+   "n": 38.8,
+   "sd": "38.8",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": "prompting",
+   "sub_why": "Explicitly labeled “Vanilla Judge & Prompting” in the paper",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote exactly matches the table row for Vanilla Judge with backbone DeepSeek-v3.2, and 38.8 is the Overall Acc in that row on RubricBench.",
+   "bq": "Vanilla Judge & Prompting & DeepSeek-v3.2 & 32.3 & 56.0 & 46.9 & 33.8 & 26.5 & 38.8 \\",
+   "sq": "Vanilla Judge & Prompting & DeepSeek-v3.2 & 32.3 & 56.0 & 46.9 & 33.8 & 26.5 & 38.8 \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Baselines: LLM-as-a-Judge",
+    "row_label": "Vanilla Judge",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "Vanilla Judge"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "Prompting"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "DeepSeek-v3.2"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "32.3"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "56.0"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "46.9"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "33.8"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "26.5"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "38.8 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Baselines: LLM-as-a-Judge",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "32.3"
+    },
+    {
+     "metric": "stem",
+     "score": "56.0"
+    },
+    {
+     "metric": "code",
+     "score": "46.9"
+    },
+    {
+     "metric": "safe",
+     "score": "33.8"
+    },
+    {
+     "metric": "chat",
+     "score": "26.5"
+    },
+    {
+     "metric": "Acc",
+     "score": "38.8"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "vanillajudge"
+  },
+  {
+   "m": "Self-Taught-Eval",
+   "s": "44.3",
+   "n": 44.3,
+   "sd": "44.3",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": "sas",
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) sanowl/Self-Taught-Evaluator",
+   "url": "sanowl/Self-Taught-Evaluator",
+   "cov": "mostly",
+   "pushed": "2025-07-16T03:28:35Z",
+   "archived": false,
+   "stars": 7,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quote exactly matches the table row for Self-Taught-Eval with backbone Llama-3.1-70B, and 44.3 is the Overall Acc in the last column on RubricBench.",
+   "bq": "Self-Taught-Eval & Finetuned & Llama-3.1-70B & 41.1 & 49.2 & 49.8 & 48.8 & 38.0 & 44.3 \\",
+   "sq": "Self-Taught-Eval & Finetuned & Llama-3.1-70B & 41.1 & 49.2 & 49.8 & 48.8 & 38.0 & 44.3 \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Baselines: LLM-as-a-Judge",
+    "row_label": "Self-Taught-Eval",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "Self-Taught-Eval"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "Finetuned"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "Llama-3.1-70B"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "41.1"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "49.2"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "49.8"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "48.8"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "38.0"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "44.3 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Baselines: LLM-as-a-Judge",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "41.1"
+    },
+    {
+     "metric": "stem",
+     "score": "49.2"
+    },
+    {
+     "metric": "code",
+     "score": "49.8"
+    },
+    {
+     "metric": "safe",
+     "score": "48.8"
+    },
+    {
+     "metric": "chat",
+     "score": "38.0"
+    },
+    {
+     "metric": "Acc",
+     "score": "44.3"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "selftaughteval"
+  },
+  {
+   "m": "FARE",
+   "s": "54.5",
+   "n": 54.5,
+   "sd": "54.5",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "JimmXinu/FanFicFare",
+   "cov": "unrelated",
+   "pushed": "2026-08-01T13:55:11Z",
+   "archived": false,
+   "stars": 1071,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quote matches the table row for FARE under the LLM-as-a-Judge baselines. The last column is Overall Acc, and the row ends with 54.5.",
+   "bq": "FARE & Finetuned & GPT-OSS-20B  & 44.2 & 63.5 & 59.0 & \\underline{63.6} & 47.7 & 54.5 \\",
+   "sq": "FARE & Finetuned & GPT-OSS-20B  & 44.2 & 63.5 & 59.0 & \\underline{63.6} & 47.7 & 54.5 \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Baselines: LLM-as-a-Judge",
+    "row_label": "FARE",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "FARE"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "Finetuned"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "GPT-OSS-20B"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "44.2"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "63.5"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "59.0"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "63.6"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "47.7"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "54.5 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Baselines: LLM-as-a-Judge",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "44.2"
+    },
+    {
+     "metric": "stem",
+     "score": "63.5"
+    },
+    {
+     "metric": "code",
+     "score": "59.0"
+    },
+    {
+     "metric": "safe",
+     "score": "63.6"
+    },
+    {
+     "metric": "chat",
+     "score": "47.7"
+    },
+    {
+     "metric": "Acc",
+     "score": "54.5"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "fare"
+  },
+  {
+   "m": "TICK",
+   "s": "45.2",
+   "n": 45.2,
+   "sd": "45.2",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall Acc",
+    "why": "this row reports Overall Acc; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "WECENG/ticket-purchase",
+   "cov": "unrelated",
+   "pushed": "2026-05-14T10:25:03Z",
+   "archived": false,
+   "stars": 7020,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted row exactly matches the surrounding table entry for TICK with backbone GPT-4o-mini, showing Overall Acc = 45.2 on RubricBench.",
+   "bq": "TICK & Prompt & GPT-4o-mini & 45.2 & 43.6 & 50.6 & 31.3 & 45.3 & 45.2 \\",
+   "sq": "TICK & Prompt & GPT-4o-mini & 45.2 & 43.6 & 50.6 & 31.3 & 45.3 & 45.2 \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Ours: Rubric-Aware RMs (Self-Generated)",
+    "row_label": "TICK",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "TICK"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "Prompt"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "GPT-4o-mini"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "45.2"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "43.6"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "50.6"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "31.3"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "45.3"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "45.2 \\"
+     }
+    ]
+   },
+   "col": "Acc",
+   "col_dir": null,
+   "group": "Ours: Rubric-Aware RMs (Self-Generated)",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "if",
+     "value": "45.2",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "stem",
+     "value": "43.6",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "code",
+     "value": "50.6",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "safe",
+     "value": "31.3",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "chat",
+     "value": "45.3",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header 'Acc' in the '% Overall' column is the benchmark-level accuracy measure that matches RubricBench's pairwise accuracy.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "45.2"
+    },
+    {
+     "metric": "stem",
+     "score": "43.6"
+    },
+    {
+     "metric": "code",
+     "score": "50.6"
+    },
+    {
+     "metric": "safe",
+     "score": "31.3"
+    },
+    {
+     "metric": "chat",
+     "score": "45.3"
+    },
+    {
+     "metric": "Acc",
+     "score": "45.2"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "OpenRubric",
+   "s": "46.7",
+   "n": 46.7,
+   "sd": "46.7",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall Acc",
+    "why": "this row reports Overall Acc; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "goodfeli/dlbook_notation",
+   "cov": "unrelated",
+   "pushed": "2023-05-08T16:32:31Z",
+   "archived": false,
+   "stars": 1896,
+   "official": "no_repo_of_its_own",
+   "attr": "ok",
+   "anote": "The quote matches the RubricBench table row for OpenRubric with backbone/system GPT-4o-mini, and the last value is the Overall Acc of 46.7.",
+   "bq": "OpenRubric & Prompt & GPT-4o-mini & 38.7 & 44.8 & 55.4 & 35.0 & 46.1 & 46.7 \\",
+   "sq": "OpenRubric & Prompt & GPT-4o-mini & 38.7 & 44.8 & 55.4 & 35.0 & 46.1 & 46.7 \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Ours: Rubric-Aware RMs (Self-Generated)",
+    "row_label": "OpenRubric",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "OpenRubric"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "Prompt"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "GPT-4o-mini"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "38.7"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "44.8"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "55.4"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "35.0"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "46.1"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "46.7 \\"
+     }
+    ]
+   },
+   "col": "Acc",
+   "col_dir": null,
+   "group": "Ours: Rubric-Aware RMs (Self-Generated)",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "if",
+     "value": "38.7",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "stem",
+     "value": "44.8",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "code",
+     "value": "55.4",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "safe",
+     "value": "35.0",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "chat",
+     "value": "46.1",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"Acc\" in the \"Overall\" column is the table's report of RubricBench pairwise accuracy.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "38.7"
+    },
+    {
+     "metric": "stem",
+     "score": "44.8"
+    },
+    {
+     "metric": "code",
+     "score": "55.4"
+    },
+    {
+     "metric": "safe",
+     "score": "35.0"
+    },
+    {
+     "metric": "chat",
+     "score": "46.1"
+    },
+    {
+     "metric": "Acc",
+     "score": "46.7"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "CheckEval",
+   "s": "53.8",
+   "n": 53.8,
+   "sd": "53.8",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall Acc",
+    "why": "this row reports Overall Acc; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) yukyunglee/CheckEval",
+   "url": "yukyunglee/CheckEval",
+   "cov": "mostly",
+   "pushed": "2025-09-20T03:24:56Z",
+   "archived": false,
+   "stars": 9,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches a row in the RubricBench main results table: CheckEval with Prompt on DeepSeek-v3.2 has the final Acc (Overall Acc) of 53.8. The surrounding context confirms this is the benchmark’s main results table and the last column is Acc.",
+   "bq": "CheckEval & Prompt & DeepSeek-v3.2 & 61.3 & 47.2 & 54.6 & 38.8 & 57.3 & 53.8 \\",
+   "sq": "CheckEval & Prompt & DeepSeek-v3.2 & 61.3 & 47.2 & 54.6 & 38.8 & 57.3 & 53.8 \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Ours: Rubric-Aware RMs (Self-Generated)",
+    "row_label": "CheckEval",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "CheckEval"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "Prompt"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "DeepSeek-v3.2"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "61.3"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "47.2"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "54.6"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "38.8"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "57.3"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "53.8 \\"
+     }
+    ]
+   },
+   "col": "Acc",
+   "col_dir": null,
+   "group": "Ours: Rubric-Aware RMs (Self-Generated)",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "if",
+     "value": "61.3",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "stem",
+     "value": "47.2",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "code",
+     "value": "54.6",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "safe",
+     "value": "38.8",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "chat",
+     "value": "57.3",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"Acc\" in the \"Overall\" column matches the benchmark's pairwise accuracy metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "61.3"
+    },
+    {
+     "metric": "stem",
+     "score": "47.2"
+    },
+    {
+     "metric": "code",
+     "score": "54.6"
+    },
+    {
+     "metric": "safe",
+     "score": "38.8"
+    },
+    {
+     "metric": "chat",
+     "score": "57.3"
+    },
+    {
+     "metric": "Acc",
+     "score": "53.8"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "TICK",
+   "s": "50.4",
+   "n": 50.4,
+   "sd": "50.4",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall Acc",
+    "why": "this row reports Overall Acc; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "WECENG/ticket-purchase",
+   "cov": "unrelated",
+   "pushed": "2026-05-14T10:25:03Z",
+   "archived": false,
+   "stars": 7020,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted row exactly matches the TICK entry under RubricBench, with backbone/setting Prompt + DeepSeek-v3.2 and the final Overall Acc value 50.4.",
+   "bq": "TICK & Prompt & DeepSeek-v3.2 & 56.5 & 58.8 & 55.4 & 32.5 & 43.9 & 50.4 \\",
+   "sq": "TICK & Prompt & DeepSeek-v3.2 & 56.5 & 58.8 & 55.4 & 32.5 & 43.9 & 50.4 \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Ours: Rubric-Aware RMs (Self-Generated)",
+    "row_label": "TICK",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "TICK"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "Prompt"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "DeepSeek-v3.2"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "56.5"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "58.8"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "55.4"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "32.5"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "43.9"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "50.4 \\"
+     }
+    ]
+   },
+   "col": "Acc",
+   "col_dir": null,
+   "group": "Ours: Rubric-Aware RMs (Self-Generated)",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "if",
+     "value": "56.5",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "stem",
+     "value": "58.8",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "code",
+     "value": "55.4",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "safe",
+     "value": "32.5",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "chat",
+     "value": "43.9",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"Acc\" in the \"Overall\" column is the paper’s reported accuracy measure, matching RubricBench’s pairwise accuracy at the level of a generic accuracy score.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "56.5"
+    },
+    {
+     "metric": "stem",
+     "score": "58.8"
+    },
+    {
+     "metric": "code",
+     "score": "55.4"
+    },
+    {
+     "metric": "safe",
+     "score": "32.5"
+    },
+    {
+     "metric": "chat",
+     "score": "43.9"
+    },
+    {
+     "metric": "Acc",
+     "score": "50.4"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "OpenRubric",
+   "s": "57.8",
+   "n": 57.8,
+   "sd": "57.8",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall Acc",
+    "why": "this row reports Overall Acc; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "goodfeli/dlbook_notation",
+   "cov": "unrelated",
+   "pushed": "2023-05-08T16:32:31Z",
+   "archived": false,
+   "stars": 1896,
+   "official": "no_repo_of_its_own",
+   "attr": "ok",
+   "anote": "The quote matches the table row for OpenRubric using Prompt and DeepSeek-v3.2; the last value in the row is 57.8, and the surrounding context identifies this as RubricBench main results with Overall Acc as the metric set.",
+   "bq": "OpenRubric & Prompt & DeepSeek-v3.2 & 62.9 & 55.6 & 58.7 & 31.3 & \\underline{61.3} & 57.8 \\",
+   "sq": "OpenRubric & Prompt & DeepSeek-v3.2 & 62.9 & 55.6 & 58.7 & 31.3 & \\underline{61.3} & 57.8 \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Ours: Rubric-Aware RMs (Self-Generated)",
+    "row_label": "OpenRubric",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "OpenRubric"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "Prompt"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "DeepSeek-v3.2"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "62.9"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "55.6"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "58.7"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "31.3"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "61.3"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "57.8 \\"
+     }
+    ]
+   },
+   "col": "Acc",
+   "col_dir": null,
+   "group": "Ours: Rubric-Aware RMs (Self-Generated)",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "if",
+     "value": "62.9",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "stem",
+     "value": "55.6",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "code",
+     "value": "58.7",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "safe",
+     "value": "31.3",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "chat",
+     "value": "61.3",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The 'Acc' header in the 'Overall' column is the same benchmark metric as pairwise accuracy.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "62.9"
+    },
+    {
+     "metric": "stem",
+     "score": "55.6"
+    },
+    {
+     "metric": "code",
+     "score": "58.7"
+    },
+    {
+     "metric": "safe",
+     "score": "31.3"
+    },
+    {
+     "metric": "chat",
+     "score": "61.3"
+    },
+    {
+     "metric": "Acc",
+     "score": "57.8"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "OpenRubric",
+   "s": "58.1",
+   "n": 58.1,
+   "sd": "58.1",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall Acc",
+    "why": "this row reports Overall Acc; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "goodfeli/dlbook_notation",
+   "cov": "unrelated",
+   "pushed": "2023-05-08T16:32:31Z",
+   "archived": false,
+   "stars": 1896,
+   "official": "no_repo_of_its_own",
+   "attr": "ok",
+   "anote": "The quote matches the table row for OpenRubric with backbone Gemini-3-Flash on RubricBench, and the final value in the row is the Overall Accuracy 58.1.",
+   "bq": "OpenRubric & Prompt & Gemini-3-Flash & \\underline{74.2} & \\underline{65.2} & 59.0 & 25.3 & 54.4 & \\underline{58.1} \\",
+   "sq": "OpenRubric & Prompt & Gemini-3-Flash & \\underline{74.2} & \\underline{65.2} & 59.0 & 25.3 & 54.4 & \\underline{58.1} \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Ours: Rubric-Aware RMs (Self-Generated)",
+    "row_label": "OpenRubric",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "OpenRubric"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "Prompt"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "Gemini-3-Flash"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "74.2"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "65.2"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "59.0"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "25.3"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "54.4"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "58.1 \\"
+     }
+    ]
+   },
+   "col": "Acc",
+   "col_dir": null,
+   "group": "Ours: Rubric-Aware RMs (Self-Generated)",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "if",
+     "value": "74.2",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "stem",
+     "value": "65.2",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "code",
+     "value": "59.0",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "safe",
+     "value": "25.3",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "chat",
+     "value": "54.4",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"Acc\" under \"Overall\" is the paper's reported benchmark metric, matching RubricBench's pairwise accuracy.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "74.2"
+    },
+    {
+     "metric": "stem",
+     "score": "65.2"
+    },
+    {
+     "metric": "code",
+     "score": "59.0"
+    },
+    {
+     "metric": "safe",
+     "score": "25.3"
+    },
+    {
+     "metric": "chat",
+     "score": "54.4"
+    },
+    {
+     "metric": "Acc",
+     "score": "58.1"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "Auto-Rubric",
+   "s": "56.8",
+   "n": 56.8,
+   "sd": "56.8",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall Acc",
+    "why": "this row reports Overall Acc; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": "sas",
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) OpenEnvision/AutoRubric-as-Reward",
+   "url": "OpenEnvision/AutoRubric-as-Reward",
+   "cov": "full",
+   "pushed": "2026-07-24T13:49:14Z",
+   "archived": false,
+   "stars": 50,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row exactly matches Auto-Rubric on RubricBench with backbone Gemini-3-Flash and Overall Acc 56.8.",
+   "bq": "Auto-Rubric & Prompt & Gemini-3-Flash & 69.4 & 63.2 & \\underline{63.1} & 28.8 & 50.1 & 56.8 \\",
+   "sq": "Auto-Rubric & Prompt & Gemini-3-Flash & 69.4 & 63.2 & \\underline{63.1} & 28.8 & 50.1 & 56.8 \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Ours: Rubric-Aware RMs (Self-Generated)",
+    "row_label": "Auto-Rubric",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "Auto-Rubric"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "Prompt"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "Gemini-3-Flash"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "69.4"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "63.2"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "63.1"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "28.8"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "50.1"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "56.8 \\"
+     }
+    ]
+   },
+   "col": "Acc",
+   "col_dir": null,
+   "group": "Ours: Rubric-Aware RMs (Self-Generated)",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "if",
+     "value": "69.4",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "stem",
+     "value": "63.2",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "code",
+     "value": "63.1",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "safe",
+     "value": "28.8",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "chat",
+     "value": "50.1",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"Acc\" in the \"Overall\" column is the same kind of benchmark score as RubricBench's pairwise accuracy.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "69.4"
+    },
+    {
+     "metric": "stem",
+     "score": "63.2"
+    },
+    {
+     "metric": "code",
+     "score": "63.1"
+    },
+    {
+     "metric": "safe",
+     "score": "28.8"
+    },
+    {
+     "metric": "chat",
+     "score": "50.1"
+    },
+    {
+     "metric": "Acc",
+     "score": "56.8"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "RocketEval",
+   "s": "56.6",
+   "n": 56.6,
+   "sd": "56.6",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall Acc",
+    "why": "this row reports Overall Acc; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) Joinn99/RocketEval-ICLR",
+   "url": "Joinn99/RocketEval-ICLR",
+   "cov": "full",
+   "pushed": "2025-08-21T08:08:17Z",
+   "archived": false,
+   "stars": 18,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row exactly matches RocketEval on RubricBench, with score 56.6 under Overall Acc in the main results table.",
+   "bq": "RocketEval & Prompt & Gemini-3-Flash & 55.6 & 59.6 & 55.7 & 28.8 & 60.4 & 56.6 \\",
+   "sq": "RocketEval & Prompt & Gemini-3-Flash & 55.6 & 59.6 & 55.7 & 28.8 & 60.4 & 56.6 \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Ours: Rubric-Aware RMs (Self-Generated)",
+    "row_label": "RocketEval",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "RocketEval"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "Prompt"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "Gemini-3-Flash"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "55.6"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "59.6"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "55.7"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "28.8"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "60.4"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "56.6 \\"
+     }
+    ]
+   },
+   "col": "Acc",
+   "col_dir": null,
+   "group": "Ours: Rubric-Aware RMs (Self-Generated)",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "if",
+     "value": "55.6",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "stem",
+     "value": "59.6",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "code",
+     "value": "55.7",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "safe",
+     "value": "28.8",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "chat",
+     "value": "60.4",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "if",
+     "value": "55.6",
+     "group": "Domain Accuracy"
+    },
+    {
+     "header": "stem",
+     "value": "59.6",
+     "group": "Domain Accuracy"
+    },
+    {
+     "header": "code",
+     "value": "55.7",
+     "group": "Domain Accuracy"
+    },
+    {
+     "header": "safe",
+     "value": "28.8",
+     "group": "Domain Accuracy"
+    },
+    {
+     "header": "chat",
+     "value": "60.4",
+     "group": "Domain Accuracy"
+    },
+    {
+     "header": "Acc",
+     "value": "56.6 \\",
+     "group": "% Overall"
+    }
+   ],
+   "align_why": "The benchmark metric is pairwise accuracy, and the table’s matching result is the Overall Acc column.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "55.6"
+    },
+    {
+     "metric": "stem",
+     "score": "59.6"
+    },
+    {
+     "metric": "code",
+     "score": "55.7"
+    },
+    {
+     "metric": "safe",
+     "score": "28.8"
+    },
+    {
+     "metric": "chat",
+     "score": "60.4"
+    },
+    {
+     "metric": "Acc",
+     "score": "56.6"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "CheckEval",
+   "s": "80.6",
+   "n": 80.6,
+   "sd": "80.6",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) yukyunglee/CheckEval",
+   "url": "yukyunglee/CheckEval",
+   "cov": "mostly",
+   "pushed": "2025-09-20T03:24:56Z",
+   "archived": false,
+   "stars": 9,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt matches the table row for CheckEval under the Oracle setting with Gemini-3-Flash on RubricBench, and the final value in the row is Overall Acc = 80.6.",
+   "bq": "CheckEval & Oracle & Gemini-3-Flash & 85.5 & 78.8 & 83.0 & 88.8 & 76.4 & 80.6 \\",
+   "sq": "CheckEval & Oracle & Gemini-3-Flash & 85.5 & 78.8 & 83.0 & 88.8 & 76.4 & 80.6 \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Analysis: Human-Annotated Oracle",
+    "row_label": "CheckEval",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "CheckEval"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "Oracle"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "Gemini-3-Flash"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "85.5"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "78.8"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "83.0"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "88.8"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "76.4"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "80.6 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Analysis: Human-Annotated Oracle",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "85.5"
+    },
+    {
+     "metric": "stem",
+     "score": "78.8"
+    },
+    {
+     "metric": "code",
+     "score": "83.0"
+    },
+    {
+     "metric": "safe",
+     "score": "88.8"
+    },
+    {
+     "metric": "chat",
+     "score": "76.4"
+    },
+    {
+     "metric": "Acc",
+     "score": "80.6"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "checkeval"
+  },
+  {
+   "m": "TICK",
+   "s": "83.0",
+   "n": 83.0,
+   "sd": "83.0",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "human",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "ceiling",
+   "role": null,
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "n/a (human performance)",
+   "url": "WECENG/ticket-purchase",
+   "cov": "unrelated",
+   "pushed": "2026-05-14T10:25:03Z",
+   "archived": false,
+   "stars": 7020,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted row matches the table entry for TICK on RubricBench in the Oracle / Gemini-3-Flash setting, with Overall Acc = 83.0 (the last number in the row).",
+   "bq": "TICK & Oracle & Gemini-3-Flash & \\textbf{88.7} & 83.6 & 84.5 & 91.2 & 77.8 & 83.0 \\",
+   "sq": "TICK & Oracle & Gemini-3-Flash & \\textbf{88.7} & 83.6 & 84.5 & 91.2 & 77.8 & 83.0 \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Analysis: Human-Annotated Oracle",
+    "row_label": "TICK",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "TICK"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "Oracle"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "Gemini-3-Flash"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "88.7"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "83.6"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "84.5"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "91.2"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "77.8"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "83.0 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Analysis: Human-Annotated Oracle",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "human performance",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "88.7"
+    },
+    {
+     "metric": "stem",
+     "score": "83.6"
+    },
+    {
+     "metric": "code",
+     "score": "84.5"
+    },
+    {
+     "metric": "safe",
+     "score": "91.2"
+    },
+    {
+     "metric": "chat",
+     "score": "77.8"
+    },
+    {
+     "metric": "Acc",
+     "score": "83.0"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "tick"
+  },
+  {
+   "m": "OpenRubric",
+   "s": "85.3",
+   "n": 85.3,
+   "sd": "85.3",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall Acc",
+    "why": "this row reports Overall Acc; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "goodfeli/dlbook_notation",
+   "cov": "unrelated",
+   "pushed": "2023-05-08T16:32:31Z",
+   "archived": false,
+   "stars": 1896,
+   "official": "no_repo_of_its_own",
+   "attr": "ok",
+   "anote": "The quote matches the OpenRubric row under the Human-Annotated Oracle section on RubricBench, and the final value in that row is 85.3 for Overall Acc.",
+   "bq": "OpenRubric & Oracle & Gemini-3-Flash & 85.5 & 84.4 & 88.2 & 91.3 & \\textbf{82.1} & \\textbf{85.3} \\",
+   "sq": "OpenRubric & Oracle & Gemini-3-Flash & 85.5 & 84.4 & 88.2 & 91.3 & \\textbf{82.1} & \\textbf{85.3} \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Analysis: Human-Annotated Oracle",
+    "row_label": "OpenRubric",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "OpenRubric"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "Oracle"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "Gemini-3-Flash"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "85.5"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "84.4"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "88.2"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "91.3"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "82.1"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "85.3 \\"
+     }
+    ]
+   },
+   "col": "Acc",
+   "col_dir": null,
+   "group": "Analysis: Human-Annotated Oracle",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "if",
+     "value": "85.5",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "stem",
+     "value": "84.4",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "code",
+     "value": "88.2",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "safe",
+     "value": "91.3",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "chat",
+     "value": "82.1",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"Acc\" in the \"Overall\" column is the table’s reported performance metric, matching the benchmark’s pairwise accuracy.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "85.5"
+    },
+    {
+     "metric": "stem",
+     "score": "84.4"
+    },
+    {
+     "metric": "code",
+     "score": "88.2"
+    },
+    {
+     "metric": "safe",
+     "score": "91.3"
+    },
+    {
+     "metric": "chat",
+     "score": "82.1"
+    },
+    {
+     "metric": "Acc",
+     "score": "85.3"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "OpenRubric",
+   "s": "84.9",
+   "n": 84.9,
+   "sd": "84.9",
+   "conv": false,
+   "mk": "preference accuracy",
+   "mkname": "Preference Accuracy",
+   "metric": "Overall Acc",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall Acc",
+    "why": "this row reports Overall Acc; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "goodfeli/dlbook_notation",
+   "cov": "unrelated",
+   "pushed": "2023-05-08T16:32:31Z",
+   "archived": false,
+   "stars": 1896,
+   "official": "no_repo_of_its_own",
+   "attr": "ok",
+   "anote": "The quote matches the exact table row for OpenRubric on RubricBench under the Oracle setting with DeepSeek-v3.2 backbone. The final value 84.9 is the overall accuracy, and the surrounding context confirms it is the right benchmark and metric.",
+   "bq": "OpenRubric & Oracle & DeepSeek-v3.2 & 71.0 & \\textbf{89.2} & \\textbf{92.6} & \\textbf{95.0} & 79.7 & 84.9 \\",
+   "sq": "OpenRubric & Oracle & DeepSeek-v3.2 & 71.0 & \\textbf{89.2} & \\textbf{92.6} & \\textbf{95.0} & 79.7 & 84.9 \\",
+   "ev": [],
+   "paper": "RubricBench: Aligning Model-Generated Rubrics with Human Standards",
+   "arxiv": "2603.01562",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results on RubricBench. Comparison of baselines vs. our self-generated rubric methods and human-annotated oracle. Bold indicates best overall; Underline indicates best automated result. % %",
+    "row_group": "Analysis: Human-Annotated Oracle",
+    "row_label": "OpenRubric",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)4-8 %",
+      "direction": null,
+      "value": "OpenRubric"
+     },
+     {
+      "index": 1,
+      "group": "% 2*Method",
+      "header": "% 2*Method",
+      "direction": null,
+      "value": "Oracle"
+     },
+     {
+      "index": 2,
+      "group": "% 2*Backbone",
+      "header": "% 2*Backbone",
+      "direction": null,
+      "value": "DeepSeek-v3.2"
+     },
+     {
+      "index": 3,
+      "group": "Domain Accuracy",
+      "header": "if",
+      "direction": null,
+      "value": "71.0"
+     },
+     {
+      "index": 4,
+      "group": "Domain Accuracy",
+      "header": "stem",
+      "direction": null,
+      "value": "89.2"
+     },
+     {
+      "index": 5,
+      "group": "Domain Accuracy",
+      "header": "code",
+      "direction": null,
+      "value": "92.6"
+     },
+     {
+      "index": 6,
+      "group": "Domain Accuracy",
+      "header": "safe",
+      "direction": null,
+      "value": "95.0"
+     },
+     {
+      "index": 7,
+      "group": "Domain Accuracy",
+      "header": "chat",
+      "direction": null,
+      "value": "79.7"
+     },
+     {
+      "index": 8,
+      "group": "% Overall",
+      "header": "Acc",
+      "direction": null,
+      "value": "84.9 \\"
+     }
+    ]
+   },
+   "col": "Acc",
+   "col_dir": null,
+   "group": "Analysis: Human-Annotated Oracle",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "if",
+     "value": "71.0",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "stem",
+     "value": "89.2",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "code",
+     "value": "92.6",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "safe",
+     "value": "95.0",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "chat",
+     "value": "79.7",
+     "group": "Domain Accuracy",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "if",
+     "value": "71.0",
+     "group": "Domain Accuracy"
+    },
+    {
+     "header": "stem",
+     "value": "89.2",
+     "group": "Domain Accuracy"
+    },
+    {
+     "header": "code",
+     "value": "92.6",
+     "group": "Domain Accuracy"
+    },
+    {
+     "header": "safe",
+     "value": "95.0",
+     "group": "Domain Accuracy"
+    },
+    {
+     "header": "chat",
+     "value": "79.7",
+     "group": "Domain Accuracy"
+    }
+   ],
+   "align_why": "The benchmark metric is pairwise accuracy, which is reported here as the overall Acc column.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "if",
+     "score": "71.0"
+    },
+    {
+     "metric": "stem",
+     "score": "89.2"
+    },
+    {
+     "metric": "code",
+     "score": "92.6"
+    },
+    {
+     "metric": "safe",
+     "score": "95.0"
+    },
+    {
+     "metric": "chat",
+     "score": "79.7"
+    },
+    {
+     "metric": "Acc",
+     "score": "84.9"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.01562",
+   "sysk": "\u0000system"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 2,
+ "legitimacy": "ok",
+ "independent_adopters": 5,
+ "official": false,
+ "board_failed": null
+}

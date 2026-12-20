@@ -1,0 +1,26 @@
+Patch against S1-NexusAgent, https://github.com/CASIA-LM/S1-NexusAgent, commit
+be56be5e22b2ca1f4e28011bd81a8e55796b4b73. S1-NexusAgent is licensed under the Apache License, Version 2.0, Copyright 2026
+S1-NexusAgent Contributors (licenses/Apache-2.0.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/workflow/nodes/execute.py b/workflow/nodes/execute.py
+index c85d293..40aca6b 100644
+--- a/workflow/nodes/execute.py
++++ b/workflow/nodes/execute.py
+@@ -208,7 +208,14 @@ async def execute(state: WorkflowTeamState, config: RunnableConfig):
+             )
+             parts = []
+             if last_ai:
+-                parts.append(last_ai.content)
++                # patch 0009: under the Responses API (patch 0001) an assistant turn that
++                # made a tool call keeps a LIST content (text + function_call blocks; the shim deliberately leaves
++                # those unflattened), and without this the join below raises "sequence item 0: expected str
++                # instance, list found". Only this join's input is flattened; the message is untouched.
++                _c = last_ai.content
++                if isinstance(_c, list):
++                    _c = "".join(b.get("text", "") if isinstance(b, dict) else str(b) for b in _c)
++                parts.append(_c)
+             if last_observe:
+                 parts.append(str(last_observe.content))
+             result = "\n".join(parts) if parts else str(messages_list[-1].content)

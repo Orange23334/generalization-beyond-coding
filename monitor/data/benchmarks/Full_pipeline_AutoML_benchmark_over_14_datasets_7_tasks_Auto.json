@@ -1,0 +1,1080 @@
+{
+ "name": "Full-pipeline AutoML benchmark over 14 datasets / 7 tasks (AutoML-Agent benchmark, deepauto-ai/automl-agent)",
+ "short": "Full-pipeline AutoML benchmark over 14…",
+ "tier": "D2",
+ "tier_reason": "3 agent row(s) here, none of which passed the evidence gates. Re-extracting them is what would decide this benchmark",
+ "run_value": {
+  "tier": "D2",
+  "reason": "3 agent row(s) here, none of which passed the evidence gates. Re-extracting them is what would decide this benchmark",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": 14,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "AutoML / data science agents / full ML pipeline (data retrieval to model deployment)",
+ "year": 2024,
+ "sota_claim": "Avg SR 87.1% (constraint-aware); CS 0.612 (vs SELA 0.599); best avg CS/NPS/SR across the 14 datasets",
+ "openness": "open-source",
+ "primary_metric": "score",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "normalized performance",
+ "metric_defs": {
+  "success rate": {
+   "names": [
+    "Success Rate (SR)"
+   ],
+   "quote": "We employ the success rate \\citep{DSAgent_ICML, DataInterpreter_2024}, which evaluates whether the models built by an LLM agent are executable in the given runtime environment.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "score": {
+   "names": [
+    "Normalized Performance Score (NPS)",
+    "Comprehensive Score (CS)"
+   ],
+   "quote": "For performance metrics where lower values indicate better performance, such as loss-based metrics, we normalize all performance values $s$ using the following transformation: $\\text{NPS} = \\frac{1}{1 + s}$.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  }
+ },
+ "own_metric_mix": [
+  [
+   "score",
+   2
+  ],
+  [
+   "leaderboard quantile",
+   1
+  ]
+ ],
+ "citers": 93,
+ "papers": 4,
+ "rowcount": 6,
+ "when": "2024-10",
+ "ver": "e12",
+ "arxiv": "2410.02958",
+ "rows": [
+  {
+   "m": "AutoML-Agent",
+   "s": "0.612",
+   "n": 61.199999999999996,
+   "sd": "61.2",
+   "conv": true,
+   "mk": "normalized performance",
+   "mkname": "Normalized Performance Score",
+   "metric": "Normalized Performance Score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Normalized Performance",
+    "why": "this row reports Normalized Performance Score; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 4,
+   "st": "unverified",
+   "why": "attribution never checked for this row",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) deepauto-ai/automl-agent",
+   "url": "deepauto-ai/automl-agent",
+   "cov": "full",
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": null,
+   "anote": null,
+   "bq": "\\caption{Comparison of search time and normalized performance score between MCTS-based SELA and our AutoML-Agent.}",
+   "sq": "\\textit{\\textbf{Average}} & 2037.18 & \\textbf{249.91} & 0.599 & \\textbf{0.612} \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Comparison of search time and normalized performance score between MCTS-based SELA and our AutoML-Agent.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textit{\\textbf{Average}} & 2037.18 & \\textbf{249.91} & 0.599 & \\textbf{0.612} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "AutoML-Agent: A Multi-Agent LLM Framework for Full-Pipeline AutoML",
+   "arxiv": "2410.02958",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of search time and normalized performance score between MCTS-based SELA and our AutoML-Agent. !%",
+    "row_group": "Regression",
+    "row_label": "Average",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Dataset",
+      "header": "(l)2-5",
+      "direction": null,
+      "value": "Average"
+     },
+     {
+      "index": 1,
+      "group": "Search Time (seconds)",
+      "header": "SELA (MCTS)",
+      "direction": "lower_is_better",
+      "value": "2037.18"
+     },
+     {
+      "index": 2,
+      "group": "Search Time (seconds)",
+      "header": "AutoML-Agent (Ours)",
+      "direction": "lower_is_better",
+      "value": "249.91"
+     },
+     {
+      "index": 3,
+      "group": "Normalized Performance Score",
+      "header": "SELA (MCTS)",
+      "direction": "higher_is_better",
+      "value": "0.599"
+     },
+     {
+      "index": 4,
+      "group": "Normalized Performance Score",
+      "header": "AutoML-Agent (Ours)",
+      "direction": "higher_is_better",
+      "value": "0.612"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Regression",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "LLM multi-agent framework",
+   "year": null,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.02958",
+   "sysk": "automlagent"
+  },
+  {
+   "m": "ShapleyPipe",
+   "s": "0.920",
+   "n": 92.0,
+   "sd": "92.0",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "unknown",
+   "ag": null,
+   "st": "unverified",
+   "why": "attribution never checked for this row",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) shappipe/shapleypipe",
+   "url": "shappipe/shapleypipe",
+   "cov": "full",
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": null,
+   "anote": null,
+   "bq": null,
+   "sq": "avila            & 0.916        & 0.598       & 0.593          & 0.633          & 0.754           & 0.630           & 0.759            & 0.609             & 0.679             & 0.739          & 0.570             & \\textbf{0.920} (±3.6\\%) \\\\",
+   "ev": [
+    {
+     "quote": "\\item \\textbf{LLM-based AutoML}: A suite of recent approaches that leverage Large Language Models (LLMs) to generate pipelines: \n    CatDB~\\cite{catdb} and AutoML-Agent(ML-Agent)~\\cite{automlagent} represent LLM-based approaches, using GPT-4o to generate pipelines based on dataset characteristics.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{Datasets.} We evaluate on 18 datasets from the DiffPrep benchmark~\\cite{li2023diffprep}, a standard collection for automated data preparation research.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\caption{Performance Comparison on Search Space ($M=6, N=25$). Values show mean accuracy ± standard deviation (in accuracy units) across 7 runs with different \nrandom seeds. Best performance is in \\textbf{bold}. N/A indicates method failure (timeout).}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "abalone          & 0.287        & 0.243       & \\textbf{0.289} & 0.271          & 0.276           & 0.260           & 0.287            & 0.267             & 0.250             & 0.258          & 0.273             & 0.272          (±0.5\\%) \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "ShapleyPipe: Hierarchical Shapley Search for Data Preparation Pipeline Construct",
+   "arxiv": "2510.27168",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "\\textbf{Datasets.} We evaluate on 18 datasets from the DiffPrep benchmark~\\cite{li2023diffprep}, a standard collection for automated data preparation research.",
+   "fsq_bad": null,
+   "cpq": "To ensure fair and meaningful comparison with CtxPipe, we adopt their experimental configuration. We construct pipelines of length \n$M=6$ from a library of $N=25$ operators organized into $K=5$ functional \ncategories. All methods use prediction accuracy on a 80/20 train-validation \nsplit with LogisticRegression~\\cite{ruppert2004elements} as the base learner.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance Comparison on Search Space (M=6, N=25). Values show mean accuracy ± standard deviation (in accuracy units) across 7 runs with different random seeds. Best performance is in bold. N/A indicates method failure (timeout). 2pt",
+    "row_group": null,
+    "row_label": "avila",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Dataset",
+      "header": "Dataset",
+      "direction": null,
+      "value": "avila"
+     },
+     {
+      "index": 1,
+      "group": "ES*",
+      "header": "ES*",
+      "direction": null,
+      "value": "0.916"
+     },
+     {
+      "index": 2,
+      "group": "RS",
+      "header": "RS",
+      "direction": null,
+      "value": "0.598"
+     },
+     {
+      "index": 3,
+      "group": "TPOT",
+      "header": "TPOT",
+      "direction": null,
+      "value": "0.593"
+     },
+     {
+      "index": 4,
+      "group": "SAGA",
+      "header": "SAGA",
+      "direction": null,
+      "value": "0.633"
+     },
+     {
+      "index": 5,
+      "group": "Greedy",
+      "header": "Greedy",
+      "direction": null,
+      "value": "0.754"
+     },
+     {
+      "index": 6,
+      "group": "HAI-AI",
+      "header": "HAI-AI",
+      "direction": null,
+      "value": "0.630"
+     },
+     {
+      "index": 7,
+      "group": "CtxPipe",
+      "header": "CtxPipe",
+      "direction": null,
+      "value": "0.759"
+     },
+     {
+      "index": 8,
+      "group": "GPT4o-ZS",
+      "header": "GPT4o-ZS",
+      "direction": null,
+      "value": "0.609"
+     },
+     {
+      "index": 9,
+      "group": "GPT4o-FS",
+      "header": "GPT4o-FS",
+      "direction": null,
+      "value": "0.679"
+     },
+     {
+      "index": 10,
+      "group": "CatDB",
+      "header": "CatDB",
+      "direction": null,
+      "value": "0.739"
+     },
+     {
+      "index": 11,
+      "group": "ML-Agent",
+      "header": "ML-Agent",
+      "direction": null,
+      "value": "0.570"
+     },
+     {
+      "index": 12,
+      "group": "ShapleyPipe",
+      "header": "ShapleyPipe",
+      "direction": null,
+      "value": "0.920 (±3.6\\%)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "ES*",
+     "score": "0.916"
+    },
+    {
+     "metric": "RS",
+     "score": "0.598"
+    },
+    {
+     "metric": "TPOT",
+     "score": "0.593"
+    },
+    {
+     "metric": "SAGA",
+     "score": "0.633"
+    },
+    {
+     "metric": "Greedy",
+     "score": "0.754"
+    },
+    {
+     "metric": "HAI-AI",
+     "score": "0.630"
+    },
+    {
+     "metric": "CtxPipe",
+     "score": "0.759"
+    },
+    {
+     "metric": "GPT4o-ZS",
+     "score": "0.609"
+    },
+    {
+     "metric": "GPT4o-FS",
+     "score": "0.679"
+    },
+    {
+     "metric": "CatDB",
+     "score": "0.739"
+    },
+    {
+     "metric": "ML-Agent",
+     "score": "0.570"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "LogisticRegression",
+     "backbone_quote": "All methods use prediction accuracy on a 80/20 train-validation split with LogisticRegression~\\cite{ruppert2004elements} as the base learner.",
+     "method_type_reason": "ShapleyPipe is a SOLVER method in the benchmark, not the environment or reference harness. It runs a single automated pipeline-search procedure over the benchmark tasks, rather than a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "avila",
+       "score": "0.920",
+       "quote": "avila            & 0.916        & 0.598       & 0.593          & 0.633          & 0.754           & 0.630           & 0.759            & 0.609             & 0.679             & 0.739          & 0.570             & \\textbf{0.920} (±3.6\\%) \\\\",
+       "verified": true
+      },
+      {
+       "setting": "connect-4",
+       "score": "0.794",
+       "quote": "connect-4        & 0.792        & 0.671       & 0.658          & 0.702          & \\textbf{0.794}  & 0.775           & 0.763            & 0.713             & 0.657             & 0.759          & N/A               & \\textbf{0.794} (±0.0\\%) \\\\",
+       "verified": true
+      },
+      {
+       "setting": "google",
+       "score": "0.677",
+       "quote": "google           & 0.672        & 0.627       & 0.602          & 0.661          & 0.676           & 0.550           & 0.590            & 0.548             & 0.648             & 0.602          & N/A               & \\textbf{0.677} (±0.6\\%) \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate on 18 datasets from the DiffPrep benchmark~\\cite{li2023diffprep}, a standard collection for automated data preparation research.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We compare ShapleyPipePipe against a comprehensive suite of baselines that represent different AutoML paradigms:",
+       "roles": [
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\n\\begin{table*}[t]\n\\centering\n\\caption{Performance Comparison on Search Space ($M=6, N=25$). Values show mean accuracy ± standard deviation (in accuracy units) across 7 runs with different \nrandom seeds. Best performance is in \\textbf{bold}. N/A indicates method failure (timeout).}",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "We evaluate on 18 datasets from the DiffPrep benchmark~\\cite{li2023diffprep}, a standard collection for automated data preparation research.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "evaluated_full_set": true,
+     "full_set_quote": "We evaluate on 18 datasets from the DiffPrep benchmark~\\cite{li2023diffprep}, a standard collection for automated data preparation research.",
+     "changed_protocol_quote": "All methods use prediction accuracy on a 80/20 train-validation split with LogisticRegression~\\cite{ruppert2004elements} as the base learner.",
+     "trained_on_benchmark": false,
+     "sampling_quote": "Values show mean accuracy ± standard deviation (in accuracy units) across 7 runs with different \nrandom seeds.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "\\textbf{Hyperparameter Configuration.} \nTo ensure fair and meaningful comparison with CtxPipe, we adopt their experimental configuration. We construct pipelines of length \n$M=6$ from a library of $N=25$ operators organized into $K=5$ functional \ncategories. All methods use prediction accuracy on a 80/20 train-validation \nsplit with LogisticRegression~\\cite{ruppert2004elements} as the base learner. For Shapley value estimation, we sample $n_{\\text{perm}}=75$ \npermutations in both Stage 1 and Stage 2. The MAB component uses UCB with exploration constant $c=\\sqrt{2}$ \nand 2,000 pretrain samples for initialization. Experiments run on AMD EPYC 7543 CPUs with 128-core (16-worker parallelization).",
+     "evaluated_target": "variant",
+     "parent_score": "0.794",
+     "confidence": 0.77
+    },
+    "n_changed": 16
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.27168",
+   "sysk": "shapleypipe"
+  },
+  {
+   "m": "AutoIAD",
+   "s": "63.69%",
+   "n": 63.69,
+   "sd": "63.7",
+   "conv": true,
+   "mk": "auroc",
+   "mkname": "AUROC",
+   "metric": "AUROC",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "AUROC",
+    "why": "this row reports AUROC; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": null,
+   "st": "unverified",
+   "why": "attribution never checked for this row",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": null,
+   "anote": null,
+   "bq": null,
+   "sq": "\\texttt{ours} & \\textbf{88.3} & 335.01 & 1,557,258 & 18,797 & \\textbf{63.69} \\\\",
+   "ev": [
+    {
+     "quote": "This section details the comparison between our framework and an existing AutoML agent designed for automated machine learning pipeline creation.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "The evaluation spans 15 carefully defined model-building tasks aligned with MVTec AD's object and texture categories, such as bottle, cable, metal nut, carpet, tile, etc.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\texttt{AutoML-Agent} & 0 & 318.37 & 77,709 & 17,233 & - \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "AutoIAD: Manager-Driven Multi-Agent Collaboration for Automated Industrial Anoma",
+   "arxiv": "2508.05503",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "The evaluation spans 15 carefully defined model-building tasks aligned with MVTec AD's object and texture categories, such as bottle, cable, metal nut, carpet, tile, etc.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Ablation study and comparison with other agentic collaboration frameworks (using Gemini as core LLM). A dash (-) indicates that the framework failed to complete the full pipeline, thus no AUROC could be computed.",
+    "row_group": null,
+    "row_label": "ours",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Name",
+      "header": "Name",
+      "direction": null,
+      "value": "ours"
+     },
+     {
+      "index": 1,
+      "group": "Success Rate (\\%)",
+      "header": "Success Rate (\\%)",
+      "direction": null,
+      "value": "88.3"
+     },
+     {
+      "index": 2,
+      "group": "Time (s)",
+      "header": "Time (s)",
+      "direction": null,
+      "value": "335.01"
+     },
+     {
+      "index": 3,
+      "group": "Completion Tokens",
+      "header": "Completion Tokens",
+      "direction": null,
+      "value": "1,557,258"
+     },
+     {
+      "index": 4,
+      "group": "Prompt Tokens",
+      "header": "Prompt Tokens",
+      "direction": null,
+      "value": "18,797"
+     },
+     {
+      "index": 5,
+      "group": "AUROC (\\%)",
+      "header": "AUROC (\\%)",
+      "direction": null,
+      "value": "63.69"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "backbone": "Gemini-2.5-Flash-Preview",
+     "backbone_quote": "Gemini-2.5-Flash-Preview achieves the highest success rate (87.3\\%) and the best AUROC (63.69\\%),",
+     "method_type_reason": "AutoIAD is a solver system for the benchmark tasks, not the benchmark harness. The paper describes it as a \"multi-agent framework\" with a central Manager and specialized agents, so it is a multi-agent competitor rather than an environment or reference implementation.",
+     "score_settings": [
+      {
+       "setting": "MVTec AD / 15 tasks",
+       "score": "63.69%",
+       "quote": "\\texttt{ours} & \\textbf{88.3} & 335.01 & 1,557,258 & 18,797 & \\textbf{63.69} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "MVTec AD / 15 tasks (Gemini-2.5-Flash-Preview)",
+       "score": "63.69%",
+       "quote": "Gemini-2.5-Flash-Preview achieves the highest success rate (87.3\\%) and the best AUROC (63.69\\%),",
+       "verified": true
+      },
+      {
+       "setting": "MVTec AD / 15 tasks (ablation/comparison table, Gemini as core LLM)",
+       "score": "63.69%",
+       "quote": "\\texttt{ours} & \\textbf{88.3} & 335.01 & 1,557,258 & 18,797 & \\textbf{63.69} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "The evaluation spans 15 carefully defined model-building tasks aligned with MVTec AD's object and texture categories, such as bottle, cable, metal nut, carpet, tile, etc.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "The evaluation spans 15 carefully defined model-building tasks aligned with MVTec AD's object and texture categories, such as bottle, cable, metal nut, carpet, tile, etc.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\\texttt{ours} & \\textbf{88.3} & 335.01 & 1,557,258 & 18,797 & \\textbf{63.69} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "Name & Success Rate (\\%) & Time (s) & Completion Tokens & Prompt Tokens & AUROC (\\%)",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper provides task counts, tables, and some setup details, but the excerpt does not expose runnable code or enough complete implementation detail to classify as fully reproducible; it is more than claims-only because it reports extensive experimental setup and results.",
+     "evaluated_target": "variant",
+     "parent_score": "53.88%",
+     "confidence": 0.84
+    },
+    "n_changed": 13
+   },
+   "backbone": "Gemini",
+   "year": 2025,
+   "when": "2025-08",
+   "release": null,
+   "maker": null,
+   "pk": "2508.05503",
+   "sysk": "autoiad"
+  },
+  {
+   "m": "\\method{}",
+   "s": "71.90%",
+   "n": 71.9,
+   "sd": "71.9",
+   "conv": true,
+   "mk": "exceeds of human",
+   "mkname": "Exceeds % of Human",
+   "metric": "Exceeds % of Human",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Exceeds % of Human",
+    "why": "this row reports Exceeds % of Human; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": null,
+   "st": "unverified",
+   "why": "attribution never checked for this row",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": null,
+   "anote": null,
+   "bq": "We evaluate on \\textbf{Weco-Kaggle Lite}~\\citep{jiang_aide_2025}, a 16-competition benchmark of Kaggle tabular machine learning tasks.",
+   "sq": "\\textbf{AgentGA (Ours)} & \\textbf{Kimi K2.5} & \\textbf{71.90} \\\\",
+   "ev": [],
+   "paper": "AgentGA: Evolving Code Solutions in Agent-Seed Space",
+   "arxiv": "2604.14655",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Across the full benchmark, \\method{} averages \\meanagentgaexceeds\\%{} \\emph{Exceeds \\% of Human} versus \\meanaideexceeds\\%{} for the AIDE reference, winning \\completedwinscount{}/\\completedcount{} competitions.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Kimi K2.5",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.14655",
+   "sysk": "method"
+  },
+  {
+   "m": "SELA (MCTS)",
+   "s": "0.599",
+   "n": 59.9,
+   "sd": "59.9",
+   "conv": true,
+   "mk": "normalized performance",
+   "mkname": "Normalized Performance Score",
+   "metric": "Normalized Performance Score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": null,
+   "ag": null,
+   "st": "unverified",
+   "why": "attribution never checked for this row",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": null,
+   "anote": null,
+   "bq": "\\textit{\\textbf{Average}} & 2037.18 & 249.91 & 0.599 & \\textbf{0.612} \\\\",
+   "sq": "\\textit{\\textbf{Average}} & 2037.18 & 249.91 & 0.599 & \\textbf{0.612} \\\\",
+   "ev": [],
+   "paper": "AutoML-Agent: A Multi-Agent LLM Framework for Full-Pipeline AutoML",
+   "arxiv": "2410.02958",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison of search time and normalized performance score between MCTS-based SELA and our AutoML-Agent. !%",
+    "row_group": "Regression",
+    "row_label": "Average",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Dataset",
+      "header": "(l)2-5",
+      "direction": null,
+      "value": "Average"
+     },
+     {
+      "index": 1,
+      "group": "Search Time (seconds)",
+      "header": "SELA (MCTS)",
+      "direction": "lower_is_better",
+      "value": "2037.18"
+     },
+     {
+      "index": 2,
+      "group": "Search Time (seconds)",
+      "header": "AutoML-Agent (Ours)",
+      "direction": "lower_is_better",
+      "value": "249.91"
+     },
+     {
+      "index": 3,
+      "group": "Normalized Performance Score",
+      "header": "SELA (MCTS)",
+      "direction": "higher_is_better",
+      "value": "0.599"
+     },
+     {
+      "index": 4,
+      "group": "Normalized Performance Score",
+      "header": "AutoML-Agent (Ours)",
+      "direction": "higher_is_better",
+      "value": "0.612"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Regression",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.02958",
+   "sysk": "selamcts"
+  },
+  {
+   "m": "Agent K",
+   "s": "57",
+   "n": 57.0,
+   "sd": "57.0",
+   "conv": true,
+   "mk": "leaderboard quantile",
+   "mkname": "Leaderboard Quantile",
+   "metric": "Leaderboard Quantile",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": null,
+   "ag": null,
+   "st": "unverified",
+   "why": "attribution never checked for this row",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": null,
+   "anote": null,
+   "bq": "restaurant-revenue-prediction (↓) & 8$\\sim$9 & 57 & 2279272.777$\\sim$2280826.272 & 1859766.392 \\\\",
+   "sq": "restaurant-revenue-prediction (↓) & 8$\\sim$9 & 57 & 2279272.777$\\sim$2280826.272 & 1859766.392 \\\\",
+   "ev": [],
+   "paper": "AutoML-Agent: A Multi-Agent LLM Framework for Full-Pipeline AutoML",
+   "arxiv": "2410.02958",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.02958",
+   "sysk": "agentk"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "ok",
+ "independent_adopters": 4,
+ "official": false,
+ "board_failed": null
+}

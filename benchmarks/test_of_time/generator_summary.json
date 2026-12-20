@@ -1,0 +1,44 @@
+{
+  "benchmark_id": "test_of_time",
+  "source": "real_dataset",
+  "evaluator_pattern": "remem-exact-match",
+  "evaluator_source": "intuit-ai-research/REMem @d87840be922c9815a3c97ec24d9c25e4af5c295a examples/tot_semantic_overall_eval.py lines 116-126 (remove_spaces_from_prediction when the prediction starts with 'E', then `pred in gold_answers`, no strip). This is the code behind the published 93.1. Test of Time itself ships no executable harness: the paper announces an evaluation framework, but the dataset repository at the pinned revision holds data only and no companion code repository exists.",
+  "n_instances": 2800,
+  "split": "test",
+  "resources_used": [
+    "https://huggingface.co/datasets/baharef/ToT",
+    "https://github.com/intuit-ai-research/REMem"
+  ],
+  "task_fidelity": {
+    "search_space": "official",
+    "environment": "complete",
+    "outputs": "complete",
+    "scope": "sub_task",
+    "scope_omitted": [
+      "ToT-Arithmetic (1,850 rows, 7 categories of real-world time arithmetic)",
+      "ToT-Semantic-Large (46,480 rows; the paper reports it for Gemini 1.5 Pro only)"
+    ],
+    "justification": "search_space=official: the benchmark's own `prompt` field is passed through unchanged. It carries the entire fact set for one synthetic temporal graph (median 72 facts, maximum 1,803) plus the question; there is no candidate list and the answer is free-form text over an open space. question_type is not exposed as a variable: the official prompt never names it, and a solver given the type could pair it with a label prior for 0.1446 without reading a fact. environment=complete: text in, text out, standard-library grader. outputs=complete: every official prompt demands a JSON object with both \"explanation\" and \"answer\", and the signature collects both; only `answer` is scored, as in the REMem script. scope=sub_task: Test of Time publishes two decoupled tasks and this build exposes ToT-Semantic, the one REMem is scored on."
+  },
+  "null_solver": {
+    "strategy": "A solver that does not attempt the task: emit an empty answer, or any string not drawn from the corpus. Scored by the REMem exact-match rule over all 2,800.",
+    "n": 2800,
+    "mean_score": 0.0,
+    "expected_on_published_task": 0.0,
+    "per_metric": {
+      "exact_match": [
+        0.0,
+        0.0
+      ]
+    },
+    "derivation": "ToT-Semantic is free-form string generation with no candidate list, so a solver that does not attempt the task cannot land on a gold answer and scores 0.0. Two corpus-prior solvers are recorded as diagnostics and not as the null, because each needs information the task never supplies, the label distribution of the corpus: the best single global constant scores 0.0661, and a per-question-type majority constant scores 0.1446. Oracle check: returning the gold answer verbatim scores 2800/2800."
+  },
+  "limitations": [
+    "Two exact-match paths exist in REMem and they disagree. examples/tot_semantic_overall_eval.py (used here, and the one behind the published 93.1) applies no .strip(); baselines/tot_semantic_llm.py strips both sides. 1,050 of 2,800 rows (37.5%: event_at_what_time, number_of_events_in_time_interval, relation_duration) have bare-numeric gold answers where stray whitespace flips the verdict. The stripping variant is reported as `exact_match_with_strip_secondary`.",
+    "k=1. The benchmark itself reports accuracy without a stated k."
+  ],
+  "source_digests_sha256": {
+    "tot_semantic_test.json": "cc5750c5f2e57bb9dd76cc6e79ab35b0f30c14356585409f50d63da50b83d3a7"
+  },
+  "source_digests_note": "sha256 of the downloaded tot_semantic/test.json. A re-download that changes the digest is a change of source: if only labels moved, a run can be graded again; if questions moved, it must be run again."
+}

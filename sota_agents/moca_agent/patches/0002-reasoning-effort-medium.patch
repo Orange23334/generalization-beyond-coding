@@ -1,0 +1,42 @@
+Patch against MoCA-Agent, https://github.com/UBC-NLP/MoCA-Agent, commit
+f8004486749f7061e4f426320f71283e66a649a2. MoCA-Agent is licensed under the MIT License, Copyright (c) 2026 The MoCA-Fin Authors
+(licenses/MIT-MoCA-Agent.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/mocafin/llm_client.py b/mocafin/llm_client.py
+--- a/mocafin/llm_client.py
++++ b/mocafin/llm_client.py
+@@ -143,9 +143,32 @@
+         # be read as "the scaffold does not help" without saying which was measured.
+         _omit_temp = os.environ.get("MOCAFIN_OMIT_TEMPERATURE", "1") != "0"
+ 
++        # `reasoning_effort` (patch 0002). The comparison pins the reasoning
++        # effort to medium on BOTH agents of every benchmark: medium is the coding agent's operating point, and
++        # upstream MoCA sends no effort field at all, so without this the agent runs at
++        # whatever the endpoint happens to default to with nothing in the artifacts recording it.
++        #
++        # The shape is the one of the effort patches of the other agents in this repository
++        # (tabfact_dspy, gsem): an UNSET *or* an explicitly EMPTY MOCAFIN_REASONING_EFFORT both mean
++        # "medium", and the parameter is ALWAYS sent. It fails closed -- no value of the environment
++        # makes it disappear. MOCAFIN_REASONING_EFFORT=low|high changes it deliberately.
++        #
++        # Scoped to the vllm / OpenAI-compatible backend, exactly as tabfact_dspy/0004 scoped it to
++        # its `api_base` branch: that is the path this comparison runs on, while the azure branch
++        # defaults to gpt-4o, which does not accept the field. MoCA binds no function tools, so this
++        # goes out on `/chat/completions` as the top-level `reasoning_effort` field, which the meter
++        # records in req_params -- the pin is provable from artifacts, not only from source.
++        _effort = os.environ.get("MOCAFIN_REASONING_EFFORT", "medium").strip() or "medium"
++        _send_effort = self.backend == "vllm"
++
+         while True:
+             try:
+                 _call_kwargs = dict(kwargs)
++                if _send_effort:
++                    # Unconditional rather than setdefault: at f800448 no call site passes
++                    # reasoning_effort (chat_text / chat_json are the only callers and neither
++                    # forwards one), so this is the pin itself, not an override of a caller.
++                    _call_kwargs["reasoning_effort"] = _effort
+                 if not _omit_temp:
+                     _call_kwargs["temperature"] = (
+                         self.temperature if temperature is None else temperature)

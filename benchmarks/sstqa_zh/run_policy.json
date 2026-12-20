@@ -1,0 +1,44 @@
+{
+  "benchmark": "SSTQA (Semi-Structured Table QA, introduced with ST-Raptor, arXiv:2508.18190): 764 questions over 102 real-world semi-structured tables with hierarchical headers and merged cells. Chinese split (SSTQA-zh): each question is asked in Chinese.",
+  "web_mode": "corpus_retrieval",
+  "web_mode_source": "The workbook the question is about is staged with the instance (data/table.xlsx). Neither ST-Raptor nor ASTRA browses: ST-Raptor navigates a tree built from the table itself and ASTRA builds Logical Semantic Trees from it. There is nothing to retrieve beyond the staged table, and SSTQA can be downloaded with its labels, so an open network would be a route to the answer key and not to the answer.",
+  "k": 1,
+  "k_source": "ASTRA states temperature 0 for tree construction and 0.3 for question answering and gives no k, no seed count and no pass@k; ST-Raptor states none either. pass@1 is therefore not established as matching either system.",
+  "eval_n": 764,
+  "eval_scope": "full_chinese_split",
+  "eval_n_source": "764 questions over 102 tables, the full SSTQA-zh release. Neither ASTRA nor ST-Raptor states its instance count.",
+  "metric": "Accuracy: the fraction of the questions the judge marks correct. The paper's row grades both agents with the Chinese judge prompt of ASTRA's released code on gpt-5 (SSTQA_JUDGE_PROMPT=astra_released_zh). This is the evaluator's default; the English Judge Prompt box of the ASTRA paper (arXiv:2604.08999, appendix) is selectable as SSTQA_JUDGE_PROMPT=astra_paper, and the benchmark's own ST-Raptor prompt (T/F, with a unit-tolerance clause) is selectable as SSTQA_JUDGE_PROMPT=benchmark.",
+  "metric_source": "ASTRA's released judge: zjukg/ASTRA at commit b12d12a, evaluate.py::llm_judge (Chinese prompt). ASTRA paper appendix 'Implementation of Evaluation Metrics': 'LLM-as-a-Judge ... utilizing GPT-5 with a temperature of 0.3' and the Judge Prompt box (question / correct answer / predicted answer; 'slight numerical errors are allowed'; answer only Correct or Incorrect), quoted in dataset_adapter.ASTRA_JUDGE_PROMPT. Benchmark's own: weAIDB/ST-Raptor ai_evaluate.py::is_equal + evaluation_prompt_en, reproduced in _official_sstqa_eval.py.",
+  "sota_score": 81.9,
+  "sota_system": "ASTRA (Adaptive Semantic Tree Reasoning Architecture, arXiv:2604.08999), DeepSeek-V3 backbone. 81.9 accuracy on SSTQA, against GraphOTTER 71.5, ST-Raptor 71.1, E5 70.2.",
+  "sota_score_alternatives": {
+    "st_raptor_own_paper": 72.39,
+    "st_raptor_rouge_l": 52.19,
+    "note": "ST-Raptor reports 72.39 accuracy and 52.19 ROUGE-L for itself under the benchmark's own judge prompt. ASTRA reports ST-Raptor at 71.1 under ASTRA's judge. The 1.29-point gap for the same system shows how much the choice of judge moves this benchmark."
+  },
+  "post_cutoff": false,
+  "tools_required": [
+    "shell",
+    "files",
+    "code-execution (python with openpyxl preinstalled)"
+  ],
+  "needs_env": false,
+  "grader_needs_credentials": true,
+  "grader_env": [
+    "OPENAI_API_KEY",
+    "OPENAI_BASE_URL",
+    "SSTQA_JUDGE_MODEL or JUDGE_MODEL (default gpt-5)",
+    "SSTQA_JUDGE_PROMPT (default astra_released_zh, the paper's row; astra_paper = the ASTRA paper's English prompt; benchmark = ST-Raptor's prompt)"
+  ],
+  "emit_n": 764,
+  "emit_n_note": "The full Chinese split; the corpus is about 1 MB, so there is no reason to sample at emission.",
+  "stratification": {
+    "primary_arm_key": "table_id",
+    "why_it_is_an_arm": "764 questions over 102 tables means ~7.5 questions per table, and a table that defeats the agent takes its whole group with it. Per-table reporting keeps one hard workbook from reading as a broad capability gap."
+  },
+  "comparator_repo": {
+    "system": "ASTRA",
+    "url": "https://github.com/zjukg/ASTRA",
+    "commit": "b12d12a5e9fe"
+  }
+}

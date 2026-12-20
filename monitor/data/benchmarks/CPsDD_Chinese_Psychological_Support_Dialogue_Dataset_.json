@@ -1,0 +1,2909 @@
+{
+ "name": "CPsDD (Chinese Psychological Support Dialogue Dataset)",
+ "short": "CPsDD (Chinese Psychological Support Dialogue…)",
+ "tier": "C",
+ "tier_reason": "has an opponent (MindChat at 12.79 on ppl) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (MindChat at 12.79 on ppl) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "MindChat",
+   "score": "12.79",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "MindChat",
+   "score": "12.79",
+   "metric": "ppl",
+   "kind": "sas"
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 1,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "CADSS (Comprehensive Agent Dialogue Support System) — co-evolving multi-agent system with fine-tuned Qwen2.5-7B agents",
+   "score": "80.98 ACC (also BLEU-4 16.54, ROUGE-L 37.97)",
+   "source": "arXiv:2507.07509 (defining paper), Table 2 — recorded in this benchmark's audit record as the top leaderboard row",
+   "correction": "CADSS 80.98 ACC (BLEU-1 37.08, BLEU-4 16.54, ROUGE-L 37.97), arXiv:2507.07509 Table 'results'. Minor correction to the audit's wording: MindChat's 12.79 is the BOLDED BEST perplexity in the table (PPL is lower-is-better), not 'the single worst row' — but it has '-' in the ACC column, i.e. it is not measured on the record's primary metric at all.",
+   "why": "Verified the table at lines 398-420 of 2507.07509. Header is Models | ACC↑ | PPL↓ | B-1..B-4 | D-1..D-3 | R-L | L-R. MindChat row: ACC '-', PPL 12.79 (bold). CADSS row: ACC 80.98 (bold), and it also beats MindChat on every shared higher-is-better metric (B-1 37.08 vs 20.32, B-4 16.54 vs 2.77, R-L 37.97 vs 19.64); it only loses on PPL (21.57 vs 12.79), which is a lower-is-better generation-confiden",
+   "frame_note": "Two different metrics are mixed inside the same record: PPL rows (MindChat 12.79, CPsyCounX 13.17, EmoLLM 14.09 …) and ACC rows (CADSS 80.98, CKPI 47.93, GPT-4o 33.17). PPL and ACC are not comparable and PPL is lower-is-",
+   "version": "sotaholder1"
+  },
+  "eval_n": 68136,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": true
+ },
+ "domain": "Mental health / psychological support dialogue; Chinese emotional support counseling",
+ "year": 2025,
+ "sota_claim": "80.98 ACC (also BLEU-4 16.54, ROUGE-L 37.97 in Table 2)",
+ "openness": "closed-proprietary-agent",
+ "primary_metric": "accuracy",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "acc",
+ "metric_defs": {
+  "accuracy": {
+   "names": [
+    "ACC"
+   ],
+   "quote": "We use several automatic evaluation metrics: (ACC) measures accuracy in the strategy prediction task;",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "ppl": {
+   "names": [
+    "PPL"
+   ],
+   "quote": "(PPL) \\citep{brown1992estimate} reflects the model's perplexity;",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "bleu n": {
+   "names": [
+    "BLEU-n"
+   ],
+   "quote": "BLEU-n (B-n) \\citep{papineni2002bleu} and ROUGE-L (R-L) assess response quality;",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "rouge l": {
+   "names": [
+    "ROUGE-L"
+   ],
+   "quote": "BLEU-n (B-n) \\citep{papineni2002bleu} and ROUGE-L (R-L) assess response quality;",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "distinct n": {
+   "names": [
+    "Distinct-n"
+   ],
+   "quote": "Distinct-n (D-n) \\citep{li2015diversity} evaluates the proportion of unique n-grams;",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "length ratio": {
+   "names": [
+    "Length-Ratio"
+   ],
+   "quote": "and Length-Ratio (L-R) \\citep{tian2017make} calculates the ratio of response length to ground-truth length, helping determine whether the response is too concise or lengthy.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "helpfulness": {
+   "names": [
+    "Helpfulness"
+   ],
+   "quote": "\\textbf{Models} & \\textbf{Helpfulness}& \\textbf{Understanding}& \\textbf{Consistency}& \\textbf{Coherence}& \\textbf{Informativeness}&\\textbf{Empathy}&  \\textbf{Overall}\\\\",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "understanding": {
+   "names": [
+    "Understanding"
+   ],
+   "quote": "\\textbf{Models} & \\textbf{Helpfulness}& \\textbf{Understanding}& \\textbf{Consistency}& \\textbf{Coherence}& \\textbf{Informativeness}&\\textbf{Empathy}&  \\textbf{Overall}\\\\",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "consistency": {
+   "names": [
+    "Consistency"
+   ],
+   "quote": "\\textbf{Models} & \\textbf{Helpfulness}& \\textbf{Understanding}& \\textbf{Consistency}& \\textbf{Coherence}& \\textbf{Informativeness}&\\textbf{Empathy}&  \\textbf{Overall}\\\\",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "coherence": {
+   "names": [
+    "Coherence"
+   ],
+   "quote": "\\textbf{Models} & \\textbf{Helpfulness}& \\textbf{Understanding}& \\textbf{Consistency}& \\textbf{Coherence}& \\textbf{Informativeness}&\\textbf{Empathy}&  \\textbf{Overall}\\\\",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "informativeness": {
+   "names": [
+    "Informativeness"
+   ],
+   "quote": "\\textbf{Models} & \\textbf{Helpfulness}& \\textbf{Understanding}& \\textbf{Consistency}& \\textbf{Coherence}& \\textbf{Informativeness}&\\textbf{Empathy}&  \\textbf{Overall}\\\\",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "empathy": {
+   "names": [
+    "Empathy"
+   ],
+   "quote": "\\textbf{Models} & \\textbf{Helpfulness}& \\textbf{Understanding}& \\textbf{Consistency}& \\textbf{Coherence}& \\textbf{Informativeness}&\\textbf{Empathy}&  \\textbf{Overall}\\\\",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "overall": {
+   "names": [
+    "Overall"
+   ],
+   "quote": "\\textbf{Models} & \\textbf{Helpfulness}& \\textbf{Understanding}& \\textbf{Consistency}& \\textbf{Coherence}& \\textbf{Informativeness}&\\textbf{Empathy}&  \\textbf{Overall}\\\\",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  }
+ },
+ "own_metric_mix": [
+  [
+   "ppl",
+   7
+  ],
+  [
+   "accuracy",
+   5
+  ]
+ ],
+ "citers": 2,
+ "papers": 1,
+ "rowcount": 12,
+ "when": "2025-07",
+ "ver": "e12",
+ "arxiv": "2507.07509",
+ "rows": [
+  {
+   "m": "CADSS",
+   "s": "80.98",
+   "n": 80.98,
+   "sd": "81.0",
+   "conv": true,
+   "mk": "acc",
+   "mkname": "ACC",
+   "metric": "ACC",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "ACC",
+    "why": "this row reports ACC; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 4,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt is the CPsDD results table, and the row 'CADSS(ours) & 80.98 ...' matches the claimed method and ACC value exactly. CADSS is a real model/system name in the paper.",
+   "bq": "\n\\caption{Overall experimental results of different models on the Strategy Prediction and ESC tasks on CPsDD dataset. The upward and downward arrows represent which metric is better when higher or lower, respectively.}",
+   "sq": "CADSS(ours) &\\textbf{80.98} &21.57 &\\textbf{37.08} &\\textbf{26.50} &20.47 &\\textbf{16.54} &81.92 &98.92 &\\textbf{99.90} &\\textbf{37.97} &\\textbf{1.00}  \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Overall experimental results of different models on the Strategy Prediction and ESC tasks on CPsDD dataset. The upward and downward arrows represent which metric is better when higher or lower, respectively.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "CADSS(ours) &\\textbf{80.98} &21.57 &\\textbf{37.08} &\\textbf{26.50} &20.47 &\\textbf{16.54} &81.92 &98.92 &\\textbf{99.90} &\\textbf{37.97} &\\textbf{1.00}  \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Toward Real-World Chinese Psychological Support Dialogues: CPsDD Dataset and a C",
+   "arxiv": "2507.07509",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall experimental results of different models on the Strategy Prediction and ESC tasks on CPsDD dataset. The upward and downward arrows represent which metric is better when higher or lower, respectively.",
+    "row_group": null,
+    "row_label": "CADSS(ours)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": "CADSS(ours)"
+     },
+     {
+      "index": 1,
+      "group": "ACC",
+      "header": "ACC",
+      "direction": "higher_is_better",
+      "value": "80.98"
+     },
+     {
+      "index": 2,
+      "group": "PPL",
+      "header": "PPL",
+      "direction": "lower_is_better",
+      "value": "21.57"
+     },
+     {
+      "index": 3,
+      "group": "B-1",
+      "header": "B-1",
+      "direction": "higher_is_better",
+      "value": "37.08"
+     },
+     {
+      "index": 4,
+      "group": "B-2",
+      "header": "B-2",
+      "direction": "higher_is_better",
+      "value": "26.50"
+     },
+     {
+      "index": 5,
+      "group": "B-3",
+      "header": "B-3",
+      "direction": "higher_is_better",
+      "value": "20.47"
+     },
+     {
+      "index": 6,
+      "group": "B-4",
+      "header": "B-4",
+      "direction": "higher_is_better",
+      "value": "16.54"
+     },
+     {
+      "index": 7,
+      "group": "D-1",
+      "header": "D-1",
+      "direction": "higher_is_better",
+      "value": "81.92"
+     },
+     {
+      "index": 8,
+      "group": "D-2",
+      "header": "D-2",
+      "direction": "higher_is_better",
+      "value": "98.92"
+     },
+     {
+      "index": 9,
+      "group": "D-3",
+      "header": "D-3",
+      "direction": "higher_is_better",
+      "value": "99.90"
+     },
+     {
+      "index": 10,
+      "group": "R-L",
+      "header": "R-L",
+      "direction": "higher_is_better",
+      "value": "37.97"
+     },
+     {
+      "index": 11,
+      "group": "L-R",
+      "header": "L-R",
+      "direction": null,
+      "value": "1.00"
+     }
+    ]
+   },
+   "col": "PPL",
+   "col_dir": "lower_is_better",
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "ACC",
+     "value": "80.98",
+     "group": "ACC",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "PPL",
+     "value": "21.57",
+     "group": "PPL",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "B-1",
+     "value": "37.08",
+     "group": "B-1",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "B-2",
+     "value": "26.50",
+     "group": "B-2",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "B-3",
+     "value": "20.47",
+     "group": "B-3",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "B-4",
+     "value": "16.54",
+     "group": "B-4",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "D-1",
+     "value": "81.92",
+     "group": "D-1",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "D-2",
+     "value": "98.92",
+     "group": "D-2",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "D-3",
+     "value": "99.90",
+     "group": "D-3",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "R-L",
+     "value": "37.97",
+     "group": "R-L",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "L-R",
+     "value": "1.00",
+     "group": "L-R",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header 'PPL' exactly matches the benchmark's own metric PPL.",
+   "disagree": {
+    "extracted": "80.98",
+    "column_value": "21.57",
+    "column_header": "PPL"
+   },
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": {
+    "claim_quote": "The experimental results of the Strategy Prediction and Emotional Support Conversation (ESC) tasks demonstrate that CADSS achieves state-of-the-art performance on both CPsDD and ESConv datasets.",
+    "claims_to_beat": "state-of-the-art performance on both CPsDD and ESConv datasets",
+    "on_what": "the Strategy Prediction and Emotional Support Conversation (ESC) tasks",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "ACC",
+     "score": "80.98"
+    },
+    {
+     "metric": "PPL",
+     "score": "21.57"
+    },
+    {
+     "metric": "B-1",
+     "score": "37.08"
+    },
+    {
+     "metric": "B-2",
+     "score": "26.50"
+    },
+    {
+     "metric": "B-3",
+     "score": "20.47"
+    },
+    {
+     "metric": "B-4",
+     "score": "16.54"
+    },
+    {
+     "metric": "D-1",
+     "score": "81.92"
+    },
+    {
+     "metric": "D-2",
+     "score": "98.92"
+    },
+    {
+     "metric": "D-3",
+     "score": "99.90"
+    },
+    {
+     "metric": "R-L",
+     "score": "37.97"
+    },
+    {
+     "metric": "L-R",
+     "score": "1.00"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.07509",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "Qwen2.5",
+   "s": "26.01",
+   "n": 26.01,
+   "sd": "26.0",
+   "conv": true,
+   "mk": "acc",
+   "mkname": "ACC",
+   "metric": "ACC",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 4,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The table header shows ACC as the first metric column, and the Qwen2.5 row begins with 26.01 under ACC on the CPsDD benchmark. Qwen2.5 is a real model/system name.",
+   "bq": "Qwen2.5& 26.01 &26.59 &20.27 &7.97 &4.51 &2.82 &81.83 &98.71 &99.75 &19.19 &1.12\\\\",
+   "sq": "Qwen2.5& 26.01 &26.59 &20.27 &7.97 &4.51 &2.82 &81.83 &98.71 &99.75 &19.19 &1.12\\\\",
+   "ev": [],
+   "paper": "Toward Real-World Chinese Psychological Support Dialogues: CPsDD Dataset and a C",
+   "arxiv": "2507.07509",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall experimental results of different models on the Strategy Prediction and ESC tasks on CPsDD dataset. The upward and downward arrows represent which metric is better when higher or lower, respectively.",
+    "row_group": null,
+    "row_label": "Qwen2.5",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": "Qwen2.5"
+     },
+     {
+      "index": 1,
+      "group": "ACC",
+      "header": "ACC",
+      "direction": "higher_is_better",
+      "value": "26.01"
+     },
+     {
+      "index": 2,
+      "group": "PPL",
+      "header": "PPL",
+      "direction": "lower_is_better",
+      "value": "26.59"
+     },
+     {
+      "index": 3,
+      "group": "B-1",
+      "header": "B-1",
+      "direction": "higher_is_better",
+      "value": "20.27"
+     },
+     {
+      "index": 4,
+      "group": "B-2",
+      "header": "B-2",
+      "direction": "higher_is_better",
+      "value": "7.97"
+     },
+     {
+      "index": 5,
+      "group": "B-3",
+      "header": "B-3",
+      "direction": "higher_is_better",
+      "value": "4.51"
+     },
+     {
+      "index": 6,
+      "group": "B-4",
+      "header": "B-4",
+      "direction": "higher_is_better",
+      "value": "2.82"
+     },
+     {
+      "index": 7,
+      "group": "D-1",
+      "header": "D-1",
+      "direction": "higher_is_better",
+      "value": "81.83"
+     },
+     {
+      "index": 8,
+      "group": "D-2",
+      "header": "D-2",
+      "direction": "higher_is_better",
+      "value": "98.71"
+     },
+     {
+      "index": 9,
+      "group": "D-3",
+      "header": "D-3",
+      "direction": "higher_is_better",
+      "value": "99.75"
+     },
+     {
+      "index": 10,
+      "group": "R-L",
+      "header": "R-L",
+      "direction": "higher_is_better",
+      "value": "19.19"
+     },
+     {
+      "index": 11,
+      "group": "L-R",
+      "header": "L-R",
+      "direction": null,
+      "value": "1.12"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "ACC",
+     "score": "26.01"
+    },
+    {
+     "metric": "PPL",
+     "score": "26.59"
+    },
+    {
+     "metric": "B-1",
+     "score": "20.27"
+    },
+    {
+     "metric": "B-2",
+     "score": "7.97"
+    },
+    {
+     "metric": "B-3",
+     "score": "4.51"
+    },
+    {
+     "metric": "B-4",
+     "score": "2.82"
+    },
+    {
+     "metric": "D-1",
+     "score": "81.83"
+    },
+    {
+     "metric": "D-2",
+     "score": "98.71"
+    },
+    {
+     "metric": "D-3",
+     "score": "99.75"
+    },
+    {
+     "metric": "R-L",
+     "score": "19.19"
+    },
+    {
+     "metric": "L-R",
+     "score": "1.12"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.07509",
+   "sysk": "qwen25"
+  },
+  {
+   "m": "DeepSeek-R1",
+   "s": "27.78",
+   "n": 27.78,
+   "sd": "27.8",
+   "conv": true,
+   "mk": "acc",
+   "mkname": "ACC",
+   "metric": "ACC",
+   "sub": "frontier",
+   "sub_why": "Plain named model DeepSeek-R1, not paper-built architecture",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table entry for DeepSeek-R1 on CPsDD, and 27.78 is the ACC value in the first numeric column.",
+   "bq": "DeepSeek-R1 &27.78 &-  & 18.92& 6.77& 3.51&1.74 &75.68 &97.96 & 99.85&18.52 &3.23\\\\",
+   "sq": "DeepSeek-R1 &27.78 &-  & 18.92& 6.77& 3.51&1.74 &75.68 &97.96 & 99.85&18.52 &3.23\\\\",
+   "ev": [],
+   "paper": "Toward Real-World Chinese Psychological Support Dialogues: CPsDD Dataset and a C",
+   "arxiv": "2507.07509",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall experimental results of different models on the Strategy Prediction and ESC tasks on CPsDD dataset. The upward and downward arrows represent which metric is better when higher or lower, respectively.",
+    "row_group": null,
+    "row_label": "DeepSeek-R1",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": "DeepSeek-R1"
+     },
+     {
+      "index": 1,
+      "group": "ACC",
+      "header": "ACC",
+      "direction": "higher_is_better",
+      "value": "27.78"
+     },
+     {
+      "index": 2,
+      "group": "PPL",
+      "header": "PPL",
+      "direction": "lower_is_better",
+      "value": "-"
+     },
+     {
+      "index": 3,
+      "group": "B-1",
+      "header": "B-1",
+      "direction": "higher_is_better",
+      "value": "18.92"
+     },
+     {
+      "index": 4,
+      "group": "B-2",
+      "header": "B-2",
+      "direction": "higher_is_better",
+      "value": "6.77"
+     },
+     {
+      "index": 5,
+      "group": "B-3",
+      "header": "B-3",
+      "direction": "higher_is_better",
+      "value": "3.51"
+     },
+     {
+      "index": 6,
+      "group": "B-4",
+      "header": "B-4",
+      "direction": "higher_is_better",
+      "value": "1.74"
+     },
+     {
+      "index": 7,
+      "group": "D-1",
+      "header": "D-1",
+      "direction": "higher_is_better",
+      "value": "75.68"
+     },
+     {
+      "index": 8,
+      "group": "D-2",
+      "header": "D-2",
+      "direction": "higher_is_better",
+      "value": "97.96"
+     },
+     {
+      "index": 9,
+      "group": "D-3",
+      "header": "D-3",
+      "direction": "higher_is_better",
+      "value": "99.85"
+     },
+     {
+      "index": 10,
+      "group": "R-L",
+      "header": "R-L",
+      "direction": "higher_is_better",
+      "value": "18.52"
+     },
+     {
+      "index": 11,
+      "group": "L-R",
+      "header": "L-R",
+      "direction": null,
+      "value": "3.23"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "ACC",
+     "score": "27.78"
+    },
+    {
+     "metric": "B-1",
+     "score": "18.92"
+    },
+    {
+     "metric": "B-2",
+     "score": "6.77"
+    },
+    {
+     "metric": "B-3",
+     "score": "3.51"
+    },
+    {
+     "metric": "B-4",
+     "score": "1.74"
+    },
+    {
+     "metric": "D-1",
+     "score": "75.68"
+    },
+    {
+     "metric": "D-2",
+     "score": "97.96"
+    },
+    {
+     "metric": "D-3",
+     "score": "99.85"
+    },
+    {
+     "metric": "R-L",
+     "score": "18.52"
+    },
+    {
+     "metric": "L-R",
+     "score": "3.23"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.07509",
+   "sysk": "deepseekr1"
+  },
+  {
+   "m": "GPT-4o",
+   "s": "33.17",
+   "n": 33.17,
+   "sd": "33.2",
+   "conv": true,
+   "mk": "acc",
+   "mkname": "ACC",
+   "metric": "ACC",
+   "sub": "frontier",
+   "sub_why": "GPT-4o is named as a plain model, not a built system",
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for GPT-4o on CPsDD, and 33.17 is the ACC value in the first metric column.",
+   "bq": "GPT-4o &33.17 & -& 21.26 &7.33 &3.44 &1.87 &74.31 &98.69 &99.89 &17.93 &1.83\\\\",
+   "sq": "GPT-4o &33.17 & -& 21.26 &7.33 &3.44 &1.87 &74.31 &98.69 &99.89 &17.93 &1.83\\\\",
+   "ev": [],
+   "paper": "Toward Real-World Chinese Psychological Support Dialogues: CPsDD Dataset and a C",
+   "arxiv": "2507.07509",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall experimental results of different models on the Strategy Prediction and ESC tasks on CPsDD dataset. The upward and downward arrows represent which metric is better when higher or lower, respectively.",
+    "row_group": null,
+    "row_label": "GPT-4o",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": "GPT-4o"
+     },
+     {
+      "index": 1,
+      "group": "ACC",
+      "header": "ACC",
+      "direction": "higher_is_better",
+      "value": "33.17"
+     },
+     {
+      "index": 2,
+      "group": "PPL",
+      "header": "PPL",
+      "direction": "lower_is_better",
+      "value": "-"
+     },
+     {
+      "index": 3,
+      "group": "B-1",
+      "header": "B-1",
+      "direction": "higher_is_better",
+      "value": "21.26"
+     },
+     {
+      "index": 4,
+      "group": "B-2",
+      "header": "B-2",
+      "direction": "higher_is_better",
+      "value": "7.33"
+     },
+     {
+      "index": 5,
+      "group": "B-3",
+      "header": "B-3",
+      "direction": "higher_is_better",
+      "value": "3.44"
+     },
+     {
+      "index": 6,
+      "group": "B-4",
+      "header": "B-4",
+      "direction": "higher_is_better",
+      "value": "1.87"
+     },
+     {
+      "index": 7,
+      "group": "D-1",
+      "header": "D-1",
+      "direction": "higher_is_better",
+      "value": "74.31"
+     },
+     {
+      "index": 8,
+      "group": "D-2",
+      "header": "D-2",
+      "direction": "higher_is_better",
+      "value": "98.69"
+     },
+     {
+      "index": 9,
+      "group": "D-3",
+      "header": "D-3",
+      "direction": "higher_is_better",
+      "value": "99.89"
+     },
+     {
+      "index": 10,
+      "group": "R-L",
+      "header": "R-L",
+      "direction": "higher_is_better",
+      "value": "17.93"
+     },
+     {
+      "index": 11,
+      "group": "L-R",
+      "header": "L-R",
+      "direction": null,
+      "value": "1.83"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "ACC",
+     "score": "33.17"
+    },
+    {
+     "metric": "B-1",
+     "score": "21.26"
+    },
+    {
+     "metric": "B-2",
+     "score": "7.33"
+    },
+    {
+     "metric": "B-3",
+     "score": "3.44"
+    },
+    {
+     "metric": "B-4",
+     "score": "1.87"
+    },
+    {
+     "metric": "D-1",
+     "score": "74.31"
+    },
+    {
+     "metric": "D-2",
+     "score": "98.69"
+    },
+    {
+     "metric": "D-3",
+     "score": "99.89"
+    },
+    {
+     "metric": "R-L",
+     "score": "17.93"
+    },
+    {
+     "metric": "L-R",
+     "score": "1.83"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.07509",
+   "sysk": "gpt4o"
+  },
+  {
+   "m": "CKPI",
+   "s": "47.93",
+   "n": 47.93,
+   "sd": "47.9",
+   "conv": true,
+   "mk": "acc",
+   "mkname": "ACC",
+   "metric": "ACC",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted table row shows CKPI on CPsDD with ACC = 47.93, matching the claimed method, benchmark, and metric.",
+   "bq": "CKPI\\cite{hao-kong-2025-enhancing} & 47.93&22.76 &35.82  &26.47 &\\textbf{20.62} &14.92 &48.48 & 87.53&95.35 &25.19 &0.63\\\\",
+   "sq": "CKPI\\cite{hao-kong-2025-enhancing} & 47.93&22.76 &35.82  &26.47 &\\textbf{20.62} &14.92 &48.48 & 87.53&95.35 &25.19 &0.63\\\\",
+   "ev": [],
+   "paper": "Toward Real-World Chinese Psychological Support Dialogues: CPsDD Dataset and a C",
+   "arxiv": "2507.07509",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall experimental results of different models on the Strategy Prediction and ESC tasks on CPsDD dataset. The upward and downward arrows represent which metric is better when higher or lower, respectively.",
+    "row_group": null,
+    "row_label": "CKPI",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": "CKPI"
+     },
+     {
+      "index": 1,
+      "group": "ACC",
+      "header": "ACC",
+      "direction": "higher_is_better",
+      "value": "47.93"
+     },
+     {
+      "index": 2,
+      "group": "PPL",
+      "header": "PPL",
+      "direction": "lower_is_better",
+      "value": "22.76"
+     },
+     {
+      "index": 3,
+      "group": "B-1",
+      "header": "B-1",
+      "direction": "higher_is_better",
+      "value": "35.82"
+     },
+     {
+      "index": 4,
+      "group": "B-2",
+      "header": "B-2",
+      "direction": "higher_is_better",
+      "value": "26.47"
+     },
+     {
+      "index": 5,
+      "group": "B-3",
+      "header": "B-3",
+      "direction": "higher_is_better",
+      "value": "20.62"
+     },
+     {
+      "index": 6,
+      "group": "B-4",
+      "header": "B-4",
+      "direction": "higher_is_better",
+      "value": "14.92"
+     },
+     {
+      "index": 7,
+      "group": "D-1",
+      "header": "D-1",
+      "direction": "higher_is_better",
+      "value": "48.48"
+     },
+     {
+      "index": 8,
+      "group": "D-2",
+      "header": "D-2",
+      "direction": "higher_is_better",
+      "value": "87.53"
+     },
+     {
+      "index": 9,
+      "group": "D-3",
+      "header": "D-3",
+      "direction": "higher_is_better",
+      "value": "95.35"
+     },
+     {
+      "index": 10,
+      "group": "R-L",
+      "header": "R-L",
+      "direction": "higher_is_better",
+      "value": "25.19"
+     },
+     {
+      "index": 11,
+      "group": "L-R",
+      "header": "L-R",
+      "direction": null,
+      "value": "0.63"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "ACC",
+     "score": "47.93"
+    },
+    {
+     "metric": "PPL",
+     "score": "22.76"
+    },
+    {
+     "metric": "B-1",
+     "score": "35.82"
+    },
+    {
+     "metric": "B-2",
+     "score": "26.47"
+    },
+    {
+     "metric": "B-3",
+     "score": "20.62"
+    },
+    {
+     "metric": "B-4",
+     "score": "14.92"
+    },
+    {
+     "metric": "D-1",
+     "score": "48.48"
+    },
+    {
+     "metric": "D-2",
+     "score": "87.53"
+    },
+    {
+     "metric": "D-3",
+     "score": "95.35"
+    },
+    {
+     "metric": "R-L",
+     "score": "25.19"
+    },
+    {
+     "metric": "L-R",
+     "score": "0.63"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.07509",
+   "sysk": "ckpi"
+  },
+  {
+   "m": "SoulChat",
+   "s": "25.93",
+   "n": 25.93,
+   "sd": "25.93",
+   "conv": false,
+   "mk": "ppl",
+   "mkname": "PPL",
+   "metric": "PPL",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'PPL' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R2",
+   "rwhy": "R2 (full) scutcyr/SoulChat",
+   "url": "scutcyr/SoulChat",
+   "cov": "full",
+   "pushed": "2024-06-15T18:05:18Z",
+   "archived": false,
+   "stars": 753,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the table row for SoulChat on CPsDD, with PPL = 25.93. SoulChat is a real system name.",
+   "bq": "SoulChat\\cite{chen-etal-2023-soulchat}&-&25.93&20.86&7.82&4.00&2.33& 78.17&98.34& 99.68& 19.47& 1.10\\\\",
+   "sq": "SoulChat\\cite{chen-etal-2023-soulchat}&-&25.93&20.86&7.82&4.00&2.33& 78.17&98.34& 99.68& 19.47& 1.10\\\\",
+   "ev": [],
+   "paper": "Toward Real-World Chinese Psychological Support Dialogues: CPsDD Dataset and a C",
+   "arxiv": "2507.07509",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall experimental results of different models on the Strategy Prediction and ESC tasks on CPsDD dataset. The upward and downward arrows represent which metric is better when higher or lower, respectively.",
+    "row_group": null,
+    "row_label": "SoulChat",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": "SoulChat"
+     },
+     {
+      "index": 1,
+      "group": "ACC",
+      "header": "ACC",
+      "direction": "higher_is_better",
+      "value": "-"
+     },
+     {
+      "index": 2,
+      "group": "PPL",
+      "header": "PPL",
+      "direction": "lower_is_better",
+      "value": "25.93"
+     },
+     {
+      "index": 3,
+      "group": "B-1",
+      "header": "B-1",
+      "direction": "higher_is_better",
+      "value": "20.86"
+     },
+     {
+      "index": 4,
+      "group": "B-2",
+      "header": "B-2",
+      "direction": "higher_is_better",
+      "value": "7.82"
+     },
+     {
+      "index": 5,
+      "group": "B-3",
+      "header": "B-3",
+      "direction": "higher_is_better",
+      "value": "4.00"
+     },
+     {
+      "index": 6,
+      "group": "B-4",
+      "header": "B-4",
+      "direction": "higher_is_better",
+      "value": "2.33"
+     },
+     {
+      "index": 7,
+      "group": "D-1",
+      "header": "D-1",
+      "direction": "higher_is_better",
+      "value": "78.17"
+     },
+     {
+      "index": 8,
+      "group": "D-2",
+      "header": "D-2",
+      "direction": "higher_is_better",
+      "value": "98.34"
+     },
+     {
+      "index": 9,
+      "group": "D-3",
+      "header": "D-3",
+      "direction": "higher_is_better",
+      "value": "99.68"
+     },
+     {
+      "index": 10,
+      "group": "R-L",
+      "header": "R-L",
+      "direction": "higher_is_better",
+      "value": "19.47"
+     },
+     {
+      "index": 11,
+      "group": "L-R",
+      "header": "L-R",
+      "direction": null,
+      "value": "1.10"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "PPL",
+     "score": "25.93"
+    },
+    {
+     "metric": "B-1",
+     "score": "20.86"
+    },
+    {
+     "metric": "B-2",
+     "score": "7.82"
+    },
+    {
+     "metric": "B-3",
+     "score": "4.00"
+    },
+    {
+     "metric": "B-4",
+     "score": "2.33"
+    },
+    {
+     "metric": "D-1",
+     "score": "78.17"
+    },
+    {
+     "metric": "D-2",
+     "score": "98.34"
+    },
+    {
+     "metric": "D-3",
+     "score": "99.68"
+    },
+    {
+     "metric": "R-L",
+     "score": "19.47"
+    },
+    {
+     "metric": "L-R",
+     "score": "1.10"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.07509",
+   "sysk": "soul"
+  },
+  {
+   "m": "MeChat",
+   "s": "23.59",
+   "n": 23.59,
+   "sd": "23.59",
+   "conv": false,
+   "mk": "ppl",
+   "mkname": "PPL",
+   "metric": "PPL",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'PPL' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "qiuhuachuan/smile",
+   "cov": "full",
+   "pushed": "2024-11-17T01:55:24Z",
+   "archived": false,
+   "stars": 535,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row in the CPsDD results table lists MeChat with PPL = 23.59, matching the claimed method, score, and metric.",
+   "bq": "MeChat\\cite{qiu-etal-2024-smile}&-&23.59&19.86&7.42& 3.99& 2.43& 80.35& 98.60& 99.78& 19.25& 1.03\\\\",
+   "sq": "MeChat\\cite{qiu-etal-2024-smile}&-&23.59&19.86&7.42& 3.99& 2.43& 80.35& 98.60& 99.78& 19.25& 1.03\\\\",
+   "ev": [],
+   "paper": "Toward Real-World Chinese Psychological Support Dialogues: CPsDD Dataset and a C",
+   "arxiv": "2507.07509",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall experimental results of different models on the Strategy Prediction and ESC tasks on CPsDD dataset. The upward and downward arrows represent which metric is better when higher or lower, respectively.",
+    "row_group": null,
+    "row_label": "MeChat",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": "MeChat"
+     },
+     {
+      "index": 1,
+      "group": "ACC",
+      "header": "ACC",
+      "direction": "higher_is_better",
+      "value": "-"
+     },
+     {
+      "index": 2,
+      "group": "PPL",
+      "header": "PPL",
+      "direction": "lower_is_better",
+      "value": "23.59"
+     },
+     {
+      "index": 3,
+      "group": "B-1",
+      "header": "B-1",
+      "direction": "higher_is_better",
+      "value": "19.86"
+     },
+     {
+      "index": 4,
+      "group": "B-2",
+      "header": "B-2",
+      "direction": "higher_is_better",
+      "value": "7.42"
+     },
+     {
+      "index": 5,
+      "group": "B-3",
+      "header": "B-3",
+      "direction": "higher_is_better",
+      "value": "3.99"
+     },
+     {
+      "index": 6,
+      "group": "B-4",
+      "header": "B-4",
+      "direction": "higher_is_better",
+      "value": "2.43"
+     },
+     {
+      "index": 7,
+      "group": "D-1",
+      "header": "D-1",
+      "direction": "higher_is_better",
+      "value": "80.35"
+     },
+     {
+      "index": 8,
+      "group": "D-2",
+      "header": "D-2",
+      "direction": "higher_is_better",
+      "value": "98.60"
+     },
+     {
+      "index": 9,
+      "group": "D-3",
+      "header": "D-3",
+      "direction": "higher_is_better",
+      "value": "99.78"
+     },
+     {
+      "index": 10,
+      "group": "R-L",
+      "header": "R-L",
+      "direction": "higher_is_better",
+      "value": "19.25"
+     },
+     {
+      "index": 11,
+      "group": "L-R",
+      "header": "L-R",
+      "direction": null,
+      "value": "1.03"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "PPL",
+     "score": "23.59"
+    },
+    {
+     "metric": "B-1",
+     "score": "19.86"
+    },
+    {
+     "metric": "B-2",
+     "score": "7.42"
+    },
+    {
+     "metric": "B-3",
+     "score": "3.99"
+    },
+    {
+     "metric": "B-4",
+     "score": "2.43"
+    },
+    {
+     "metric": "D-1",
+     "score": "80.35"
+    },
+    {
+     "metric": "D-2",
+     "score": "98.60"
+    },
+    {
+     "metric": "D-3",
+     "score": "99.78"
+    },
+    {
+     "metric": "R-L",
+     "score": "19.25"
+    },
+    {
+     "metric": "L-R",
+     "score": "1.03"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.07509",
+   "sysk": "me"
+  },
+  {
+   "m": "PsyChat",
+   "s": "20.85",
+   "n": 20.85,
+   "sd": "20.85",
+   "conv": false,
+   "mk": "ppl",
+   "mkname": "PPL",
+   "metric": "PPL",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'PPL' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) qiuhuachuan/PsyChat",
+   "url": "qiuhuachuan/PsyChat",
+   "cov": "mostly",
+   "pushed": "2024-09-04T01:23:27Z",
+   "archived": false,
+   "stars": 66,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote is a table row for PsyChat on the CPsDD dataset, and the value 20.85 appears under the PPL column in that row. PsyChat is a real system (a cited model/paper), not a fragment.",
+   "bq": "PsyChat\\cite{qiu2024psychatclientcentricdialoguemental}&- &20.85 &18.29 &6.09 &2.86 &1.62 &76.20 &97.30 &99.10 &17.76 &1.16 \\\\",
+   "sq": "PsyChat\\cite{qiu2024psychatclientcentricdialoguemental}&- &20.85 &18.29 &6.09 &2.86 &1.62 &76.20 &97.30 &99.10 &17.76 &1.16 \\\\",
+   "ev": [],
+   "paper": "Toward Real-World Chinese Psychological Support Dialogues: CPsDD Dataset and a C",
+   "arxiv": "2507.07509",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall experimental results of different models on the Strategy Prediction and ESC tasks on CPsDD dataset. The upward and downward arrows represent which metric is better when higher or lower, respectively.",
+    "row_group": null,
+    "row_label": "PsyChat",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": "PsyChat"
+     },
+     {
+      "index": 1,
+      "group": "ACC",
+      "header": "ACC",
+      "direction": "higher_is_better",
+      "value": "-"
+     },
+     {
+      "index": 2,
+      "group": "PPL",
+      "header": "PPL",
+      "direction": "lower_is_better",
+      "value": "20.85"
+     },
+     {
+      "index": 3,
+      "group": "B-1",
+      "header": "B-1",
+      "direction": "higher_is_better",
+      "value": "18.29"
+     },
+     {
+      "index": 4,
+      "group": "B-2",
+      "header": "B-2",
+      "direction": "higher_is_better",
+      "value": "6.09"
+     },
+     {
+      "index": 5,
+      "group": "B-3",
+      "header": "B-3",
+      "direction": "higher_is_better",
+      "value": "2.86"
+     },
+     {
+      "index": 6,
+      "group": "B-4",
+      "header": "B-4",
+      "direction": "higher_is_better",
+      "value": "1.62"
+     },
+     {
+      "index": 7,
+      "group": "D-1",
+      "header": "D-1",
+      "direction": "higher_is_better",
+      "value": "76.20"
+     },
+     {
+      "index": 8,
+      "group": "D-2",
+      "header": "D-2",
+      "direction": "higher_is_better",
+      "value": "97.30"
+     },
+     {
+      "index": 9,
+      "group": "D-3",
+      "header": "D-3",
+      "direction": "higher_is_better",
+      "value": "99.10"
+     },
+     {
+      "index": 10,
+      "group": "R-L",
+      "header": "R-L",
+      "direction": "higher_is_better",
+      "value": "17.76"
+     },
+     {
+      "index": 11,
+      "group": "L-R",
+      "header": "L-R",
+      "direction": null,
+      "value": "1.16"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "PPL",
+     "score": "20.85"
+    },
+    {
+     "metric": "B-1",
+     "score": "18.29"
+    },
+    {
+     "metric": "B-2",
+     "score": "6.09"
+    },
+    {
+     "metric": "B-3",
+     "score": "2.86"
+    },
+    {
+     "metric": "B-4",
+     "score": "1.62"
+    },
+    {
+     "metric": "D-1",
+     "score": "76.20"
+    },
+    {
+     "metric": "D-2",
+     "score": "97.30"
+    },
+    {
+     "metric": "D-3",
+     "score": "99.10"
+    },
+    {
+     "metric": "R-L",
+     "score": "17.76"
+    },
+    {
+     "metric": "L-R",
+     "score": "1.16"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.07509",
+   "sysk": "psy"
+  },
+  {
+   "m": "MindChat",
+   "s": "12.79",
+   "n": 12.79,
+   "sd": "12.79",
+   "conv": false,
+   "mk": "ppl",
+   "mkname": "PPL",
+   "metric": "PPL",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'PPL' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": "sas",
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R2",
+   "rwhy": "R2 (full) X-D-Lab/MindChat",
+   "url": "X-D-Lab/MindChat",
+   "cov": "full",
+   "pushed": "2024-09-13T07:11:30Z",
+   "archived": false,
+   "stars": 716,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt is from the CPsDD results table, and the row for MindChat shows PPL = 12.79. MindChat is a real system (GitHub-linked in the row).",
+   "bq": "MindChat\\footnote{https://github.com/X-D-Lab/MindChat}&- &\\textbf{12.79} &20.32 &8.18 &4.53 &2.77 &74.42 &97.05 &99.14 &19.64 &1.43 \\\\",
+   "sq": "MindChat\\footnote{https://github.com/X-D-Lab/MindChat}&- &\\textbf{12.79} &20.32 &8.18 &4.53 &2.77 &74.42 &97.05 &99.14 &19.64 &1.43 \\\\",
+   "ev": [],
+   "paper": "Toward Real-World Chinese Psychological Support Dialogues: CPsDD Dataset and a C",
+   "arxiv": "2507.07509",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall experimental results of different models on the Strategy Prediction and ESC tasks on CPsDD dataset. The upward and downward arrows represent which metric is better when higher or lower, respectively.",
+    "row_group": null,
+    "row_label": "MindChat",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": "MindChat"
+     },
+     {
+      "index": 1,
+      "group": "ACC",
+      "header": "ACC",
+      "direction": "higher_is_better",
+      "value": "-"
+     },
+     {
+      "index": 2,
+      "group": "PPL",
+      "header": "PPL",
+      "direction": "lower_is_better",
+      "value": "12.79"
+     },
+     {
+      "index": 3,
+      "group": "B-1",
+      "header": "B-1",
+      "direction": "higher_is_better",
+      "value": "20.32"
+     },
+     {
+      "index": 4,
+      "group": "B-2",
+      "header": "B-2",
+      "direction": "higher_is_better",
+      "value": "8.18"
+     },
+     {
+      "index": 5,
+      "group": "B-3",
+      "header": "B-3",
+      "direction": "higher_is_better",
+      "value": "4.53"
+     },
+     {
+      "index": 6,
+      "group": "B-4",
+      "header": "B-4",
+      "direction": "higher_is_better",
+      "value": "2.77"
+     },
+     {
+      "index": 7,
+      "group": "D-1",
+      "header": "D-1",
+      "direction": "higher_is_better",
+      "value": "74.42"
+     },
+     {
+      "index": 8,
+      "group": "D-2",
+      "header": "D-2",
+      "direction": "higher_is_better",
+      "value": "97.05"
+     },
+     {
+      "index": 9,
+      "group": "D-3",
+      "header": "D-3",
+      "direction": "higher_is_better",
+      "value": "99.14"
+     },
+     {
+      "index": 10,
+      "group": "R-L",
+      "header": "R-L",
+      "direction": "higher_is_better",
+      "value": "19.64"
+     },
+     {
+      "index": 11,
+      "group": "L-R",
+      "header": "L-R",
+      "direction": null,
+      "value": "1.43"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "PPL",
+     "score": "12.79"
+    },
+    {
+     "metric": "B-1",
+     "score": "20.32"
+    },
+    {
+     "metric": "B-2",
+     "score": "8.18"
+    },
+    {
+     "metric": "B-3",
+     "score": "4.53"
+    },
+    {
+     "metric": "B-4",
+     "score": "2.77"
+    },
+    {
+     "metric": "D-1",
+     "score": "74.42"
+    },
+    {
+     "metric": "D-2",
+     "score": "97.05"
+    },
+    {
+     "metric": "D-3",
+     "score": "99.14"
+    },
+    {
+     "metric": "R-L",
+     "score": "19.64"
+    },
+    {
+     "metric": "L-R",
+     "score": "1.43"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.07509",
+   "sysk": "mind"
+  },
+  {
+   "m": "EmoLLM",
+   "s": "14.09",
+   "n": 14.09,
+   "sd": "14.09",
+   "conv": false,
+   "mk": "ppl",
+   "mkname": "PPL",
+   "metric": "PPL",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'PPL' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2024-06-24T07:00:53Z",
+   "archived": false,
+   "stars": 19,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The evidence quote matches the CPsDD table row for EmoLLM exactly, with PPL = 14.09. EmoLLM is a real system name, not a fragment.",
+   "bq": "EmoLLM\\cite{liu2024emollms} &- &14.09 &20.90 &9.71 &5.53 &3.31 &72.29 &97.82 &99.54 &21.48 &2.51 \\\\",
+   "sq": "EmoLLM\\cite{liu2024emollms} &- &14.09 &20.90 &9.71 &5.53 &3.31 &72.29 &97.82 &99.54 &21.48 &2.51 \\\\",
+   "ev": [],
+   "paper": "Toward Real-World Chinese Psychological Support Dialogues: CPsDD Dataset and a C",
+   "arxiv": "2507.07509",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall experimental results of different models on the Strategy Prediction and ESC tasks on CPsDD dataset. The upward and downward arrows represent which metric is better when higher or lower, respectively.",
+    "row_group": null,
+    "row_label": "EmoLLM",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": "EmoLLM"
+     },
+     {
+      "index": 1,
+      "group": "ACC",
+      "header": "ACC",
+      "direction": "higher_is_better",
+      "value": "-"
+     },
+     {
+      "index": 2,
+      "group": "PPL",
+      "header": "PPL",
+      "direction": "lower_is_better",
+      "value": "14.09"
+     },
+     {
+      "index": 3,
+      "group": "B-1",
+      "header": "B-1",
+      "direction": "higher_is_better",
+      "value": "20.90"
+     },
+     {
+      "index": 4,
+      "group": "B-2",
+      "header": "B-2",
+      "direction": "higher_is_better",
+      "value": "9.71"
+     },
+     {
+      "index": 5,
+      "group": "B-3",
+      "header": "B-3",
+      "direction": "higher_is_better",
+      "value": "5.53"
+     },
+     {
+      "index": 6,
+      "group": "B-4",
+      "header": "B-4",
+      "direction": "higher_is_better",
+      "value": "3.31"
+     },
+     {
+      "index": 7,
+      "group": "D-1",
+      "header": "D-1",
+      "direction": "higher_is_better",
+      "value": "72.29"
+     },
+     {
+      "index": 8,
+      "group": "D-2",
+      "header": "D-2",
+      "direction": "higher_is_better",
+      "value": "97.82"
+     },
+     {
+      "index": 9,
+      "group": "D-3",
+      "header": "D-3",
+      "direction": "higher_is_better",
+      "value": "99.54"
+     },
+     {
+      "index": 10,
+      "group": "R-L",
+      "header": "R-L",
+      "direction": "higher_is_better",
+      "value": "21.48"
+     },
+     {
+      "index": 11,
+      "group": "L-R",
+      "header": "L-R",
+      "direction": null,
+      "value": "2.51"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "PPL",
+     "score": "14.09"
+    },
+    {
+     "metric": "B-1",
+     "score": "20.90"
+    },
+    {
+     "metric": "B-2",
+     "score": "9.71"
+    },
+    {
+     "metric": "B-3",
+     "score": "5.53"
+    },
+    {
+     "metric": "B-4",
+     "score": "3.31"
+    },
+    {
+     "metric": "D-1",
+     "score": "72.29"
+    },
+    {
+     "metric": "D-2",
+     "score": "97.82"
+    },
+    {
+     "metric": "D-3",
+     "score": "99.54"
+    },
+    {
+     "metric": "R-L",
+     "score": "21.48"
+    },
+    {
+     "metric": "L-R",
+     "score": "2.51"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.07509",
+   "sysk": "emollm"
+  },
+  {
+   "m": "CPsyCounX",
+   "s": "13.17",
+   "n": 13.17,
+   "sd": "13.17",
+   "conv": false,
+   "mk": "ppl",
+   "mkname": "PPL",
+   "metric": "PPL",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'PPL' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) CAS-SIAT-XinHai/CPsyCoun",
+   "url": "CAS-SIAT-XinHai/CPsyCoun",
+   "cov": "mostly",
+   "pushed": "2025-05-21T11:44:39Z",
+   "archived": false,
+   "stars": 253,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the table row for CPsyCounX on the CPsDD benchmark. In the table header, the second numeric column after ACC is PPL, and CPsyCounX has PPL = 13.17. CPsyCounX is a real system name (a cited method), not a fragment.",
+   "bq": "CPsyCounX\\cite{zhang-etal-2024-cpsycoun} &- &13.17 &20.59 &8.51 &4.57 &2.73 &78.54 &97.87 &99.49 &19.41 &1.34 \\\\",
+   "sq": "CPsyCounX\\cite{zhang-etal-2024-cpsycoun} &- &13.17 &20.59 &8.51 &4.57 &2.73 &78.54 &97.87 &99.49 &19.41 &1.34 \\\\",
+   "ev": [],
+   "paper": "Toward Real-World Chinese Psychological Support Dialogues: CPsDD Dataset and a C",
+   "arxiv": "2507.07509",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall experimental results of different models on the Strategy Prediction and ESC tasks on CPsDD dataset. The upward and downward arrows represent which metric is better when higher or lower, respectively.",
+    "row_group": null,
+    "row_label": "CPsyCounX",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": "CPsyCounX"
+     },
+     {
+      "index": 1,
+      "group": "ACC",
+      "header": "ACC",
+      "direction": "higher_is_better",
+      "value": "-"
+     },
+     {
+      "index": 2,
+      "group": "PPL",
+      "header": "PPL",
+      "direction": "lower_is_better",
+      "value": "13.17"
+     },
+     {
+      "index": 3,
+      "group": "B-1",
+      "header": "B-1",
+      "direction": "higher_is_better",
+      "value": "20.59"
+     },
+     {
+      "index": 4,
+      "group": "B-2",
+      "header": "B-2",
+      "direction": "higher_is_better",
+      "value": "8.51"
+     },
+     {
+      "index": 5,
+      "group": "B-3",
+      "header": "B-3",
+      "direction": "higher_is_better",
+      "value": "4.57"
+     },
+     {
+      "index": 6,
+      "group": "B-4",
+      "header": "B-4",
+      "direction": "higher_is_better",
+      "value": "2.73"
+     },
+     {
+      "index": 7,
+      "group": "D-1",
+      "header": "D-1",
+      "direction": "higher_is_better",
+      "value": "78.54"
+     },
+     {
+      "index": 8,
+      "group": "D-2",
+      "header": "D-2",
+      "direction": "higher_is_better",
+      "value": "97.87"
+     },
+     {
+      "index": 9,
+      "group": "D-3",
+      "header": "D-3",
+      "direction": "higher_is_better",
+      "value": "99.49"
+     },
+     {
+      "index": 10,
+      "group": "R-L",
+      "header": "R-L",
+      "direction": "higher_is_better",
+      "value": "19.41"
+     },
+     {
+      "index": 11,
+      "group": "L-R",
+      "header": "L-R",
+      "direction": null,
+      "value": "1.34"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "PPL",
+     "score": "13.17"
+    },
+    {
+     "metric": "B-1",
+     "score": "20.59"
+    },
+    {
+     "metric": "B-2",
+     "score": "8.51"
+    },
+    {
+     "metric": "B-3",
+     "score": "4.57"
+    },
+    {
+     "metric": "B-4",
+     "score": "2.73"
+    },
+    {
+     "metric": "D-1",
+     "score": "78.54"
+    },
+    {
+     "metric": "D-2",
+     "score": "97.87"
+    },
+    {
+     "metric": "D-3",
+     "score": "99.49"
+    },
+    {
+     "metric": "R-L",
+     "score": "19.41"
+    },
+    {
+     "metric": "L-R",
+     "score": "1.34"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.07509",
+   "sysk": "cpsycounx"
+  },
+  {
+   "m": "PsyDTLLM",
+   "s": "29.93",
+   "n": 29.93,
+   "sd": "29.93",
+   "conv": false,
+   "mk": "ppl",
+   "mkname": "PPL",
+   "metric": "PPL",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'PPL' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "scutcyr/SoulChat2.0",
+   "cov": "partial",
+   "pushed": "2025-09-29T09:05:25Z",
+   "archived": false,
+   "stars": 249,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The evidence quote exactly matches the PsyDTLLM row in the CPsDD results table, and the 29.93 value is under the PPL column for that method.",
+   "bq": "PsyDTLLM\\cite{xie2024psydtusingllmsconstruct} &- &29.93 &19.62 &7.10 &3.51 &2.06 &\\textbf{82.49} &98.91 &99.87 &19.14 &1.13  \\\\",
+   "sq": "PsyDTLLM\\cite{xie2024psydtusingllmsconstruct} &- &29.93 &19.62 &7.10 &3.51 &2.06 &\\textbf{82.49} &98.91 &99.87 &19.14 &1.13  \\\\",
+   "ev": [],
+   "paper": "Toward Real-World Chinese Psychological Support Dialogues: CPsDD Dataset and a C",
+   "arxiv": "2507.07509",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall experimental results of different models on the Strategy Prediction and ESC tasks on CPsDD dataset. The upward and downward arrows represent which metric is better when higher or lower, respectively.",
+    "row_group": null,
+    "row_label": "PsyDTLLM",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Models",
+      "header": "Models",
+      "direction": null,
+      "value": "PsyDTLLM"
+     },
+     {
+      "index": 1,
+      "group": "ACC",
+      "header": "ACC",
+      "direction": "higher_is_better",
+      "value": "-"
+     },
+     {
+      "index": 2,
+      "group": "PPL",
+      "header": "PPL",
+      "direction": "lower_is_better",
+      "value": "29.93"
+     },
+     {
+      "index": 3,
+      "group": "B-1",
+      "header": "B-1",
+      "direction": "higher_is_better",
+      "value": "19.62"
+     },
+     {
+      "index": 4,
+      "group": "B-2",
+      "header": "B-2",
+      "direction": "higher_is_better",
+      "value": "7.10"
+     },
+     {
+      "index": 5,
+      "group": "B-3",
+      "header": "B-3",
+      "direction": "higher_is_better",
+      "value": "3.51"
+     },
+     {
+      "index": 6,
+      "group": "B-4",
+      "header": "B-4",
+      "direction": "higher_is_better",
+      "value": "2.06"
+     },
+     {
+      "index": 7,
+      "group": "D-1",
+      "header": "D-1",
+      "direction": "higher_is_better",
+      "value": "82.49"
+     },
+     {
+      "index": 8,
+      "group": "D-2",
+      "header": "D-2",
+      "direction": "higher_is_better",
+      "value": "98.91"
+     },
+     {
+      "index": 9,
+      "group": "D-3",
+      "header": "D-3",
+      "direction": "higher_is_better",
+      "value": "99.87"
+     },
+     {
+      "index": 10,
+      "group": "R-L",
+      "header": "R-L",
+      "direction": "higher_is_better",
+      "value": "19.14"
+     },
+     {
+      "index": 11,
+      "group": "L-R",
+      "header": "L-R",
+      "direction": null,
+      "value": "1.13"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "PPL",
+     "score": "29.93"
+    },
+    {
+     "metric": "B-1",
+     "score": "19.62"
+    },
+    {
+     "metric": "B-2",
+     "score": "7.10"
+    },
+    {
+     "metric": "B-3",
+     "score": "3.51"
+    },
+    {
+     "metric": "B-4",
+     "score": "2.06"
+    },
+    {
+     "metric": "D-1",
+     "score": "82.49"
+    },
+    {
+     "metric": "D-2",
+     "score": "98.91"
+    },
+    {
+     "metric": "D-3",
+     "score": "99.87"
+    },
+    {
+     "metric": "R-L",
+     "score": "19.14"
+    },
+    {
+     "metric": "L-R",
+     "score": "1.13"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.07509",
+   "sysk": "psydtllm"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 1,
+ "legitimacy": "single_paper_evalset",
+ "independent_adopters": 0,
+ "official": false,
+ "board_failed": null
+}

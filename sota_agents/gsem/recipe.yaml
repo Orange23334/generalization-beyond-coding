@@ -1,0 +1,72 @@
+# Recipe of the purpose-built agent GSEM (paper row: MedAgentsBench).
+# backbone.env maps each variable the agent reads to the system variable it is set from;
+# a value written as "=text" is a constant.
+id: gsem
+name: GSEM
+benchmarks: [medagentsbench]
+upstream:
+  url: https://github.com/unname797/gsem
+  commit: 9feffd2ff59010d48e579fc819224647aef6f390
+  license: none stated
+python: "3.11"
+lock: requirements.lock
+patches:
+  - 0001-omit-temperature-and-traversal-max-tokens.patch
+  - 0002-omit-temperature-on-the-ttl-path.patch
+  - 0003-ttl-retrieval-multi-start-over-the-live-graph.patch
+  - 0004-ttl-retrieval-per-run-embedding-cache.patch
+  - 0005-explicit-reasoning-effort-medium.patch
+  - 0006-effort-empty-means-medium.patch
+patches_included: false
+entry: {prepare: prepare.sh, run: run.sh, score: score.py}
+after_run: [prepare_stop]                  # prepare.sh starts the host half of the embedding relay; this stops it
+backbone:
+  api: chat
+  env:
+    DEEPSEEK_BASE_URL: OPENAI_BASE_URL        # GSEM reads its endpoint under these names; gsem_run.py sets them
+    DEEPSEEK_API_KEY: OPENAI_API_KEY
+    DEEPSEEK_MODEL_NAME: BACKBONE_MODEL       # through GSEM_MODEL: traversal, entity extraction and answering
+    GSEM_OMIT_TEMPERATURE: "=1"               # patch 0001: the backbone accepts only its default temperature
+    GSEM_TRAVERSAL_MAX_TOKENS: "=4096"        # patch 0001: upstream caps traversal replies at 256 tokens
+    GSEM_REASONING_EFFORT: "=medium"          # patches 0005, 0006 and gsem_run.py; empty also means medium
+    EMBEDDING_BASE_URL: "=http://127.0.0.1:8900/v1"   # the sandbox end of the relay to the embedding service
+    EMBEDDING_MODEL: "=nvidia/NV-Embed-v2"
+    EMBEDDING_API_KEY: "=dummy"
+  reasoning_effort: medium
+  small_model_roles: []
+services:
+  - kind: embedding
+    what: nvidia/NV-Embed-v2 (4,096-d) behind an OpenAI-compatible embeddings endpoint on the host (GSEM_EMBEDDING_SERVICE, default 127.0.0.1:8900); one query embedding per instance, and the one-time rebuild of the memory's embedding cache
+    start: the shared embedding service of the comparison system (compare/services); prepare.sh checks that it serves the model at 4,096 dimensions and starts the host half of the relay
+  - kind: gpu
+    what: one GPU for the embedding model
+    start: used by the embedding service
+  - kind: docker_image
+    what: the egress-control sidecar image and python:3.12-slim, used by the sidecar sandbox
+    start: provided by the comparison system (compare/metering)
+secrets: [OPENAI_API_KEY]
+network:
+  extra_allow: ["127.0.0.2:18900"]            # the host relay, address and port; they must equal GSEM_RELAY_BIND:GSEM_RELAY_PORT of prepare.sh
+  deny: []
+sandbox: sidecar
+sandbox_entry: runner
+mounts: {file: mounts.txt}
+instance_selection: any
+order_dependent: false
+operating_point:
+  - "static mode: the shipped memory of 1,465 experiences is read-only; GSEM's test-time-learning loop, which reads the gold label of each case, is not run"
+  - "retrieval by GSEMAgent (FindStartTwoStage start nodes, then multi-start LLM traversal), the final method of the GSEM paper"
+  - "--top-k 5 start nodes, the default of the release"
+  - "one answering call per question with GSEM's experience-injection system prompt and its multiple-choice user prompt"
+deviations:
+  - "GSEM releases no MedAgentsBench driver or evaluation code; gsem_run.py assembles the multiple-choice path from GSEM's own retrieval, prompts and memory."
+  - "Instances are the benchmark's test_hard split (the instances the coding agent gets), not the 300-case reformulation shipped in the GSEM repository."
+  - "Backbone is the comparison's model for traversal, entity extraction and answering; GSEM's code names a DeepSeek model."
+  - "Explicit temperatures (0.0 and 0.8) are not sent; the backbone samples at its default."
+  - "The traversal's reply limit is 4,096 tokens instead of 256."
+  - "reasoning_effort medium is sent on every call."
+  - "Embedding model: nvidia/NV-Embed-v2 instead of the hosted text-embedding-v4 the shipped vectors come from; the memory is re-embedded and queries use the same model."
+  - "The entity graph is copied into the retrieval data folder with GSEM's own setup_data(); the release looks for it at a path that does not exist."
+  - "task_type is passed as \"diagnosis\" for every question; retrieval does not filter on it."
+  - "The agent runs in a sandbox that holds the questions and options but not the answer key."
+  - "Scores are the benchmark's exact match on the option letter parsed from the \"Final Answer:\" line; GSEM's own LLM judge is not used."

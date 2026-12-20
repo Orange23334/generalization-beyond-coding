@@ -1,0 +1,27 @@
+{
+  "benchmark": "OOLONG-synth at a 262,144-token context (the first 192 aggregation questions of the test split, labels-off condition)",
+  "web_mode": "none",
+  "k": 1,
+  "budget_turns": 24,
+  "eval_n": 192,
+  "eval_scope": "first_192_at_context_len_262144_test_split_labels_off",
+  "metric": "OOLONG official partial-credit mean: exact match, a substring rule for the three comparison wordings, 0.75 ** |gold - predicted| on numeric answers, dateutil equality on dates; reported with breakdowns by answer_type, task_group and dataset",
+  "sota_score": 71.84,
+  "sota_system": "EnSI-RAG with GPT-4.1 + GPT-4.1-mini, 71.84 on this slice (OOLONG-synth, test split, 262144-token context, first 192 queries), arXiv:2608.21252 Table 2. The published figure grades the non-numeric answers with a model judge, so it is not on OOLONG's official metric.",
+  "post_cutoff": false,
+  "tools_required": [],
+  "needs_env": false,
+  "emit_n": 192,
+  "web_mode_source": "OOLONG is a closed long-context task: every answer is a property of the provided context window, and the SOTA agent (EnSI-RAG) indexes and queries that context only. Neither agent uses the web.",
+  "context_delivery": "in_prompt",
+  "prompt_order": [
+    "context",
+    "context_chars",
+    "question"
+  ],
+  "comparator_repo": {
+    "system": "EnSI-RAG",
+    "url": "https://github.com/RamonMeng/EnSI-RAG",
+    "commit": "021ffa60883a"
+  }
+}

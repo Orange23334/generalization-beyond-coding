@@ -1,0 +1,3123 @@
+{
+ "name": "SpreadsheetBench",
+ "short": "SpreadsheetBench",
+ "tier": "C",
+ "tier_reason": "has an opponent (HarnessOpt at 85.8 on overall) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (HarnessOpt at 85.8 on overall) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "SkillOpt",
+   "score": "80.7",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "HarnessOpt",
+   "score": "85.8",
+   "metric": "overall",
+   "kind": null
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 3,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "Qingqiu Agent (Kingsoft Office / WPS) — a specialized commercial spreadsheet agent, top of the official board on both V1 boards",
+   "score": "98.25 (V1-verified board) / 83.11 (V1-full 912-task board)",
+   "source": "https://spreadsheetbench.github.io/data/leaderboard-v1-verified.json and /leaderboard-v1-full.json, fetched 2026-08-05 (leaderboard_official in this benchmark's audit record)",
+   "correction": "Official board (fetched 2026-08-05): V1-verified — Qingqiu Agent 98.25, WPS AI 96.75, ByteDance Data Analysis Agent 96.5, arito 95.5; V1-full (912 tasks) — Qingqiu Agent 83.11, WPS AI (Seed 2.0) 73.46, Gemini in Google Sheets 70.48. V2-full is a separate board topped by Claude Opus 4.6 at 34.89 under a Bash-Agent scaffold and must never be mixed with V1.",
+   "why": "Leaderboard-first settles it: I confirmed all three official boards are present in leaderboard_official with retrieved_at 2026-08-05, published by the benchmark's own site. Our comparators are SkillTTA at 0.443 Pass@1 (a 200-task half of Verified-400, full_set=False) and SheetBrain at 36.4 — an order of magnitude below the verified board leaders and roughly half the V1-full leader. Even confining ",
+   "frame_note": "Three distinct frames exist and our comparator is in none of the official ones. SkillTTA's 0.443 is Pass@1 on a 200-task test half of Verified-400 (split with seed 0, following Trace2Skill) — not the 912-task V1-full set",
+   "version": "sotaholder1"
+  },
+  "eval_n": 912,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "office agent",
+ "year": null,
+ "sota_claim": "83.11%",
+ "openness": "",
+ "primary_metric": "overall",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "overall",
+ "metric_defs": {
+  "overall": {
+   "names": [
+    "Overall"
+   ],
+   "quote": "\\caption{Performance of representative models on \\bench (\\%).}",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "cell level": {
+   "names": [
+    "Cell-Level"
+   ],
+   "quote": "\\multirow{2}{*}[-3pt]{Model} & \\multicolumn{3}{c}{Soft Restriction ($\\uparrow$)} & \\multicolumn{3}{c}{Hard Restriction ($\\uparrow$)}\\\\",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "sheet level": {
+   "names": [
+    "Sheet-Level"
+   ],
+   "quote": "\\multirow{2}{*}[-3pt]{Model} & \\multicolumn{3}{c}{Soft Restriction ($\\uparrow$)} & \\multicolumn{3}{c}{Hard Restriction ($\\uparrow$)}\\\\",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "soft restriction": {
+   "names": [
+    "Soft Restriction"
+   ],
+   "quote": "\\caption{Impact of different inference settings on the performance of GPT-3.5 and GPT-4o (\\%).}",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "hard restriction": {
+   "names": [
+    "Hard Restriction"
+   ],
+   "quote": "\\caption{Impact of different inference settings on the performance of GPT-3.5 and GPT-4o (\\%).}",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "exact match": {
+   "names": [
+    "OJ-style EM"
+   ],
+   "quote": "Evaluation & Exact Match (EM) & EM \\& Similarity & Sub-task EM & Ours OJ-style EM \\\\",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "accuracy": {
+   "names": [
+    "SpreadsheetBench-Verified accuracy"
+   ],
+   "quote": "The verified accuracy on the held-out SpreadsheetBench set; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "hit rate": {
+   "names": [
+    "hit rate"
+   ],
+   "quote": "The fraction of cases that were hit; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 63,
+ "papers": 14,
+ "rowcount": 14,
+ "when": "2024-06",
+ "ver": "e12",
+ "arxiv": "2406.14991",
+ "rows": [
+  {
+   "m": "SkillTTA",
+   "s": "0.443",
+   "n": 44.3,
+   "sd": "44.3",
+   "conv": true,
+   "mk": "pass 1",
+   "mkname": "Pass@1",
+   "metric": "Pass@1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Pass@1",
+    "why": "this row reports Pass@1; this benchmark is scored on overall"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) Hydr0pon1c/Skills-on-the-fly",
+   "url": "Hydr0pon1c/Skills-on-the-fly",
+   "cov": "full",
+   "pushed": "2026-07-30T01:29:10Z",
+   "archived": false,
+   "stars": 0,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the main-results table row for SkillTTA under GPT-5.4-mini on SpreadsheetBench, and the 0.443 value is the SpreadsheetBench Pass@1 entry.",
+   "bq": "We evaluate the method on SpreadsheetBench, ALFWorld, and BigCodeBench.",
+   "sq": "SkillTTA & 0.879 & \\textbf{9.03} & \\textbf{0.443} & \\textbf{0.606} & \\textbf{0.664} \\\\",
+   "ev": [
+    {
+     "quote": "SpreadsheetBench evaluates real-world spreadsheet manipulation with test-case-based grading \\citep{spreadsheetbench2024}; we follow Trace2Skill by splitting Verified-400 with seed 0 into 200 training tasks and 200 test tasks, and report Pass@1.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "SkillTTA & 0.872 & \\textbf{8.88} & \\textbf{0.505} & \\textbf{0.651} & \\textbf{0.673} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\textbf{Method} &\n        \\multicolumn{2}{c}{\\textbf{ALFWorld}} &\n        \\textbf{SpreadsheetBench} &\n        \\multicolumn{2}{c}{\\textbf{BigCodeBench}} \\\\",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Skills on the Fly: Test-Time Adaptive Skill Synthesis for LLM Agents",
+   "arxiv": "2605.16986",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "SpreadsheetBench evaluates real-world spreadsheet manipulation with test-case-based grading \\citep{spreadsheetbench2024}; we follow Trace2Skill by splitting Verified-400 with seed 0 into 200 training tasks and 200 test tasks, and report Pass@1.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Main results. ALFWorld reports success rate and average steps on successful episodes. SpreadsheetBench reports Pass@1 in [0,1]. BigCodeBench reports Pass@1 and Pass@3. Trace2Skill uses the best result among its error-only, success-only, and all-trajectory variants.",
+    "row_group": "GPT-5.4-mini Skill Synthesis",
+    "row_label": "SkillTTA",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "(lr)2-3(lr)4-4(l)5-6",
+      "direction": null,
+      "value": "SkillTTA"
+     },
+     {
+      "index": 1,
+      "group": "ALFWorld",
+      "header": "Success",
+      "direction": null,
+      "value": "0.879"
+     },
+     {
+      "index": 2,
+      "group": "ALFWorld",
+      "header": "Avg. Steps",
+      "direction": null,
+      "value": "9.03"
+     },
+     {
+      "index": 3,
+      "group": "SpreadsheetBench",
+      "header": "Pass@1",
+      "direction": null,
+      "value": "0.443"
+     },
+     {
+      "index": 4,
+      "group": "BigCodeBench",
+      "header": "Pass@1",
+      "direction": null,
+      "value": "0.606"
+     },
+     {
+      "index": 5,
+      "group": "BigCodeBench",
+      "header": "Pass@3",
+      "direction": null,
+      "value": "0.664"
+     }
+    ]
+   },
+   "col": "Pass@1",
+   "col_dir": null,
+   "group": "GPT-5.4-mini Skill Synthesis",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Success",
+     "value": "0.879",
+     "group": "ALFWorld",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg. Steps",
+     "value": "9.03",
+     "group": "ALFWorld",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass@1",
+     "value": "0.443",
+     "group": "SpreadsheetBench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass@1",
+     "value": "0.606",
+     "group": "BigCodeBench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass@3",
+     "value": "0.664",
+     "group": "BigCodeBench",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The SpreadsheetBench benchmark’s metric is Pass@1, which is exactly the header of column 3.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "SkillTTA is a single solver that retrieves trajectories and synthesizes a temporary skill; it is the solver system attempting the benchmark tasks, not the environment or benchmark reference implementation.",
+     "score_settings": [
+      {
+       "setting": "SpreadsheetBench, GPT-5.4-mini skill synthesis",
+       "score": "0.443",
+       "quote": "SkillTTA & 0.879 & \\textbf{9.03} & \\textbf{0.443} & \\textbf{0.606} & \\textbf{0.664} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "SpreadsheetBench, GPT-5.5 skill synthesis",
+       "score": "0.505",
+       "quote": "SkillTTA & 0.872 & \\textbf{8.88} & \\textbf{0.505} & \\textbf{0.651} & \\textbf{0.673} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate SkillTTA on three task families with different agentic failure modes. SpreadsheetBench evaluates real-world spreadsheet manipulation with test-case-based grading \\citep{spreadsheetbench2024}; we follow Trace2Skill by splitting Verified-400 with seed 0 into 200 training tasks and 200 test tasks, and report Pass@1.",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "SpreadsheetBench reports Pass@1 in $[0,1]$.",
+     "full_set_quote": "we follow Trace2Skill by splitting Verified-400 with seed 0 into 200 training tasks and 200 test tasks",
+     "changed_protocol": true,
+     "changed_protocol_quote": "we follow Trace2Skill by splitting Verified-400 with seed 0 into 200 training tasks and 200 test tasks",
+     "trained_on_benchmark_quote": null,
+     "sampling_quote": "SpreadsheetBench reports Pass@1 in $[0,1].",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper provides dataset split details, metric, backbone, and implementation settings, but the excerpt does not include runnable code or a complete public harness description.",
+     "parent_score": "0.397",
+     "confidence": 0.95
+    },
+    "n_changed": 14
+   },
+   "backbone": "GPT-5.4-mini",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.16986",
+   "sysk": "skilltta"
+  },
+  {
+   "m": "Claude Opus 4.6 under the unified multi-turn agent scaffold",
+   "s": "34.89% overall accuracy",
+   "n": 34.89,
+   "sd": "34.9",
+   "conv": true,
+   "mk": "overall",
+   "mkname": "Overall",
+   "metric": "overall task accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly says Claude Opus 4.6 is the best-performing model with 34.89% overall accuracy in Table main_results on SpreadsheetBench 2, matching the claimed method/backbone and metric.",
+   "bq": "We evaluate eight frontier large language models under a unified multi-turn agent scaffold, and additionally include several LLM-based spreadsheet products as complementary baselines. Results show that current systems remain far from reliable on real-world workflows: the best model achieves 34.89\\% overall task accuracy, and debugging accuracy is as low as 12.00\\%.",
+   "sq": "As shown in Table~\\ref{tab:main_results}, the best-performing model, Claude Opus 4.6, achieves only 34.89\\% overall accuracy, and six of the eight evaluated models fall below 25\\%.",
+   "ev": [],
+   "paper": "SpreadsheetBench 2: Evaluating Agents on End-to-End Business Spreadsheet Workflo",
+   "arxiv": "2606.29955",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "The benchmark contains 321 tasks;",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "Claude Opus 4.6",
+     "backbone_quote": "We evaluate eight large language models via API-based inference, including five open-source models (GLM-5.0~\\cite{zeng2026glm}, MiniMax M2.5~\\footnote{\\url{https://www.minimax.io/news/minimax-m25}}, Kimi K2.5~\\cite{team2026kimi}, Qwen3.5-397B-A17B~\\cite{qwen35blog}, and DeepSeek-V3.2~\\cite{liu2025deepseek}) and three closed-source models (GPT-5.2~\\footnote{\\url{https://openai.com/index/introducing-gpt-5-2/}}, Gemini 3.1 Pro~\\footnote{\\url{https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/}}, and Claude Opus 4.6~\\footnote{\\url{https://www.anthropic.com/news/claude-opus-4-6}}).",
+     "method_type_reason": "This is a solver: a single LLM evaluated in a unified multi-turn agent scaffold with tools, not an environment or benchmark implementation. The paper says the agent interacts through three tools and reports model performance on the benchmark.",
+     "absolute_score": "34.89%",
+     "score_settings": [
+      {
+       "setting": "overall",
+       "score": "34.89%",
+       "quote": "the best model achieves 34.89\\% overall task accuracy",
+       "verified": true
+      },
+      {
+       "setting": "Financial Modeling",
+       "score": "34.00% Accuracy",
+       "quote": "Claude Opus~4.6 achieves 89.69\\% Modification but only 34.00\\% Accuracy on Financial Modeling",
+       "verified": true
+      },
+      {
+       "setting": "Debugging",
+       "score": "12.00% Accuracy",
+       "quote": "Claude Opus~4.6 achieves 50.38\\% Modification but only 12.00\\% Accuracy on Debugging",
+       "verified": true
+      },
+      {
+       "setting": "Visualization",
+       "score": "62.5% Accuracy",
+       "quote": "visualization tasks exhibit the lowest difficulty, with Claude Opus 4.6 achieving the highest accuracy of 62.5\\%",
+       "verified": true
+      }
+     ],
+     "score_evidence_quote": "the best model achieves 34.89\\% overall task accuracy, and debugging accuracy is as low as 12.00\\%.",
+     "benchmark_binding_quote": "\\textsc{SpreadsheetBench 2} is designed to evaluate spreadsheet agents on realistic, workflow-level tasks in business settings.",
+     "full_set_quote": "The benchmark contains 321 tasks; each instance averages 11.8 worksheets and requires 593.5 cell modifications, reflecting large multi-sheet workbooks with cross-sheet dependencies.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "In addition, we include several LLM-based spreadsheet tools (Kimi Sheet, GLM in Excel, Claude for Excel, and ChatGPT for Excel) for complementary comparison; as these products do not expose a unified API interface compatible with our evaluation pipeline, we evaluate them through manual execution on a subset of 30 representative examples.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "We evaluate eight large language models via API-based inference",
+     "repro_evidence": "Our agent scaffold is built on SWE-agent~\\cite{yang2024swe} and retains its iterative observe--reason--act workflow~\\cite{yao2023react}. In the main setting, the agent interacts with spreadsheets through three tools: \\texttt{bash}, \\texttt{view\\_xlsx}, and \\texttt{submit}.",
+     "evaluated_target": "parent",
+     "parent_score": "34.89%",
+     "confidence": 0.95
+    },
+    "n_changed": 17
+   },
+   "backbone": "Claude Opus 4.6",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.29955",
+   "sysk": "claudeopus46undertheunifiedmultiturnagen"
+  },
+  {
+   "m": "HarnessOpt",
+   "s": "0.8577",
+   "n": 85.77,
+   "sd": "85.8",
+   "conv": true,
+   "mk": "overall",
+   "mkname": "Overall",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "EvolvingLMMs-Lab/SkillOpt-Lite",
+   "cov": "full",
+   "pushed": "2026-07-22T06:47:53Z",
+   "archived": false,
+   "stars": 134,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted table row is exactly for “HarnessOpt w. skill” on SpreadsheetBench, and the last column under GPT5.5 is 0.8577. The stated metric is accuracy, consistent with the table values.",
+   "bq": null,
+   "sq": "\\textbf{HarnessOpt w. skill} & \\textbf{0.7758} & \\textbf{0.8256} & \\textbf{0.8505} & \\textbf{0.8577} \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Optimization results on \\texttt{SpreadsheetBench} across different LLM baselines.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{HarnessOpt w. skill} & \\textbf{0.7758} & \\textbf{0.8256} & \\textbf{0.8505} & \\textbf{0.8577} \\\\ \\hline",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "SkillOpt-Lite: Better and Faster Agent Self-evolution via One Line of Vibe",
+   "arxiv": "2607.03451",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Optimization results on SpreadsheetBench across different LLM baselines.",
+    "row_group": null,
+    "row_label": "HarnessOpt w. skill",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "HarnessOpt w. skill"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.7758"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.8256"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.8505"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.8577"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": null,
+     "value": "0.7758",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.8256",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.8505",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.8577",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header corresponding to the benchmark’s own metric is the first numeric column (0.7758), which reports overall task accuracy.",
+   "disagree": {
+    "extracted": "0.8577",
+    "column_value": "0.7758",
+    "column_header": null
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "both the initialization stage and the full SkillOpt framework",
+    "on_what": "optimization performance across all evaluated model scales",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "Our method, SkillOpt-Lite, consistently outperforms both the initialization stage and the full SkillOpt framework across all evaluated model scales in terms of optimization performance, demonstrating superior task adaptation capability and significantly reduced computational cost.",
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "GPT5.4-nano",
+     "score": "0.7758"
+    },
+    {
+     "metric": "GPT5.4-mini",
+     "score": "0.8256"
+    },
+    {
+     "metric": "GPT5.4",
+     "score": "0.8505"
+    },
+    {
+     "metric": "GPT5.5",
+     "score": "0.8577"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "GPT5.4-nano, GPT5.4-mini, GPT5.4, and GPT5.5",
+     "backbone_quote": "We conduct evaluations across four language models of varying capacities: \\texttt{GPT5.4-nano}, \\texttt{GPT5.4-mini}, \\texttt{GPT5.4}, and \\texttt{GPT5.5}.",
+     "method_type_reason": "HarnessOpt is a single solver pipeline that modifies the benchmark harness/environment rather than a multi-agent system; it is not the benchmark's reference implementation. The paper describes it as optimizing the execution environment and directly reports its benchmark performance.",
+     "score_settings": [
+      {
+       "setting": "GPT5.4-nano",
+       "score": "0.7758",
+       "quote": "\\textbf{HarnessOpt w. skill} & \\textbf{0.7758} & \\textbf{0.8256} & \\textbf{0.8505} & \\textbf{0.8577} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT5.4-mini",
+       "score": "0.8256",
+       "quote": "\\textbf{HarnessOpt w. skill} & \\textbf{0.7758} & \\textbf{0.8256} & \\textbf{0.8505} & \\textbf{0.8577} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT5.4",
+       "score": "0.8505",
+       "quote": "\\textbf{HarnessOpt w. skill} & \\textbf{0.7758} & \\textbf{0.8256} & \\textbf{0.8505} & \\textbf{0.8577} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT5.5",
+       "score": "0.8577",
+       "quote": "\\textbf{HarnessOpt w. skill} & \\textbf{0.7758} & \\textbf{0.8256} & \\textbf{0.8505} & \\textbf{0.8577} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "In our preliminary experiments, we observed that for the majority of the six datasets used in our skill optimization benchmark, the existing infrastructure was already sufficient, or harness optimization yielded minimal changes. Therefore, we focus our evaluation on \\texttt{SpreadsheetBench} as a representative and challenging case study to analyze the efficacy of \\textbf{HarnessOpt}.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "In our preliminary experiments, we observed that for the majority of the six datasets used in our skill optimization benchmark, the existing infrastructure was already sufficient, or harness optimization yielded minimal changes.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "Therefore, we focus our evaluation on \\texttt{SpreadsheetBench} as a representative and challenging case study to analyze the efficacy of \\textbf{HarnessOpt}.",
+       "roles": [
+        "locates_score",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "evaluated_full_set": true,
+     "full_set_quote": "Under the original dataset splits, LiveMath and OfficeQA contain only 10 to 20 validation instances, resulting in high validation variance. To mitigate this empirical instability, we adjust the train-validation-test split for these two benchmarks from $2:1:7$ to $2:2:6$. For OfficeQA, we implement an offline evaluation variant due to the absence of active search tool APIs.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "Therefore, we focus our evaluation on \\texttt{SpreadsheetBench} as a representative and challenging case study to analyze the efficacy of \\textbf{HarnessOpt}.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "repro_evidence": "The paper gives a concrete invocation and describes code edits within a VS Code/Copilot extension, but the excerpts do not show fully public runnable benchmark code or complete reproduction details for the benchmark itself.",
+     "parent_score": "0.7620",
+     "confidence": 0.95
+    },
+    "n_changed": 15
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.03451",
+   "sysk": "harnessopt"
+  },
+  {
+   "m": "Spreadsheet-RL",
+   "s": "23.4%",
+   "n": 23.4,
+   "sd": "23.4",
+   "conv": false,
+   "mk": "pass 1",
+   "mkname": "Pass@1",
+   "metric": "Pass@1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Pass@1",
+    "why": "this row reports Pass@1; this benchmark is scored on overall"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (full) Spreadsheet-RL/Spreadsheet-RL",
+   "url": "Spreadsheet-RL/Spreadsheet-RL",
+   "cov": "full",
+   "pushed": "2026-07-14T20:42:33Z",
+   "archived": false,
+   "stars": 38,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote explicitly says Spreadsheet-RL post-training reaches 23.4% Pass@1 on SpreadsheetBench, matching the claimed row exactly.",
+   "bq": "Table~\\ref{tab:spreadsheet_bench} reports Pass@1 on SpreadsheetBench. Starting from the raw Qwen3-4B-Thinking-2507 base model at 12.0\\%, Spreadsheet-native interaction harnessing raises accuracy to 15.6\\%, comprehensive spreadsheet-tool access further raises it to 19.3\\%, and Spreadsheet-RL post-training reaches 23.4\\%.",
+   "sq": "Table~\\ref{tab:spreadsheet_bench} reports Pass@1 on SpreadsheetBench. Starting from the raw Qwen3-4B-Thinking-2507 base model at 12.0\\%, Spreadsheet-native interaction harnessing raises accuracy to 15.6\\%, comprehensive spreadsheet-tool access further raises it to 19.3\\%, and Spreadsheet-RL post-training reaches 23.4\\%.",
+   "ev": [],
+   "paper": "Spreadsheet-RL: Advancing Large Language Model Agents on Realistic Spreadsheet T",
+   "arxiv": "2605.22642",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "\\item \\textbf{SpreadsheetBench}~\\citep{spreadsheetbench} contains \\textbf{\\textbf{912}} unique tasks, each with an initial--final spreadsheet pair, and each task is further instantiated into three distinct but highly similar test cases. We strictly follow this dataset's evaluation protocol, using our Excel-based environment and the same LLM decoding settings as in training rollouts.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Benefits of Spreadsheet-RL",
+    "claims_to_beat": "Representative open-source and closed-sourced baselines are provided for scale reference.",
+    "on_what": "Accuracy Score",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "This is a single solver agent (Spreadsheet-RL / Spreadsheet Gym) that attempts the benchmark tasks using tools and RL; it is not the benchmark environment itself and there is no evidence of multiple communicating agents.",
+     "score_settings": [
+      {
+       "setting": "SpreadsheetBench",
+       "score": "12.0\\%",
+       "quote": "Starting from the raw Qwen3-4B-Thinking-2507 base model at 12.0\\%, Spreadsheet-native interaction harnessing raises accuracy to 15.6\\%, comprehensive spreadsheet-tool access further raises it to 19.3\\%, and Spreadsheet-RL post-training reaches 23.4\\%.",
+       "verified": true
+      },
+      {
+       "setting": "SpreadsheetBench",
+       "score": "15.6\\%",
+       "quote": "Starting from the raw Qwen3-4B-Thinking-2507 base model at 12.0\\%, Spreadsheet-native interaction harnessing raises accuracy to 15.6\\%, comprehensive spreadsheet-tool access further raises it to 19.3\\%, and Spreadsheet-RL post-training reaches 23.4\\%.",
+       "verified": true
+      },
+      {
+       "setting": "SpreadsheetBench",
+       "score": "19.3\\%",
+       "quote": "Starting from the raw Qwen3-4B-Thinking-2507 base model at 12.0\\%, Spreadsheet-native interaction harnessing raises accuracy to 15.6\\%, comprehensive spreadsheet-tool access further raises it to 19.3\\%, and Spreadsheet-RL post-training reaches 23.4\\%.",
+       "verified": true
+      },
+      {
+       "setting": "SpreadsheetBench",
+       "score": "23.4\\%",
+       "quote": "Starting from the raw Qwen3-4B-Thinking-2507 base model at 12.0\\%, Spreadsheet-native interaction harnessing raises accuracy to 15.6\\%, comprehensive spreadsheet-tool access further raises it to 19.3\\%, and Spreadsheet-RL post-training reaches 23.4\\%.",
+       "verified": true
+      }
+     ],
+     "score_evidence_quote": "Starting from the raw Qwen3-4B-Thinking-2507 base model at 12.0\\%, Spreadsheet-native interaction harnessing raises accuracy to 15.6\\%, comprehensive spreadsheet-tool access further raises it to 19.3\\%, and Spreadsheet-RL post-training reaches 23.4\\%.",
+     "benchmark_binding_quote": "\\item \\textbf{SpreadsheetBench}~\\citep{spreadsheetbench} contains \\textbf{\\textbf{912}} unique tasks, each with an initial--final spreadsheet pair, and each task is further instantiated into three distinct but highly similar test cases. We strictly follow this dataset's evaluation protocol, using our Excel-based environment and the same LLM decoding settings as in training rollouts.",
+     "metric": "accuracy under exact spreadsheet manipulation–region success, i.e., $\\mathrm{allcellsmatch}(D_{\\text{pred}}, D_o)$ (Eq.~\\ref{eq:reward}), for which we report Pass@1.",
+     "full_set_quote": "SpreadsheetBench~\\citep{spreadsheetbench} contains \\textbf{\\textbf{912}} unique tasks, each with an initial--final spreadsheet pair, and each task is further instantiated into three distinct but highly similar test cases. We strictly follow this dataset's evaluation protocol, using our Excel-based environment and the same LLM decoding settings as in training rollouts.",
+     "trained_on_benchmark_quote": null,
+     "sampling_quote": "for which we report Pass@1",
+     "reproducible_harness": "R2",
+     "repro_evidence": "RL Training is conducted in our \\textit{Spreadsheet Gym} ... implemented via the agent loop in VeRL framework~\\citep{verl} to support multi-turn asynchronous RL, with Microsoft Excel 365 (version 2512) as the execution environment. ... We strictly follow this dataset's evaluation protocol, using our Excel-based environment and the same LLM decoding settings as in training rollouts.",
+     "evaluated_target": "variant",
+     "parent_score": "12.0\\%"
+    },
+    "n_changed": 12
+   },
+   "backbone": "Qwen3-4B-Thinking-2507",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.22642",
+   "sysk": "spreadsheetrl"
+  },
+  {
+   "m": "SkillCAT",
+   "s": "55.50%",
+   "n": 55.5,
+   "sd": "55.5",
+   "conv": true,
+   "mk": "held out spreadsheetbe",
+   "mkname": "Held-out SpreadsheetBench-Verified accuracy",
+   "metric": "\\vrf{} (held-out SpreadsheetBench-Verified accuracy)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "\\vrf{} (held-out Sprea",
+    "why": "this row reports \\vrf{} (held-out SpreadsheetBench-Verified accuracy); this benchmark is scored on overall"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (minimal) biswas-sid/SkillCat",
+   "url": "biswas-sid/SkillCat",
+   "cov": "minimal",
+   "pushed": "2024-08-11T13:52:31Z",
+   "archived": false,
+   "stars": 0,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quote explicitly states that for Qwen3.5-35B-A3B as both skill author and skill user, SkillCAT Full reaches 55.50% \\\\vrf{} on SpreadsheetBench-Verified accuracy, matching the claimed row. SkillCAT is a real system/method name.",
+   "bq": "On SpreadsheetBench~\\cite{spreadsheetbench2024}, when initialized from the human-written skill, \\method{} reaches 55.50\\% \\vrf{} with Qwen3.5-35B-A3B, 25.83 percentage points above Trace2Skill, and 69.50\\% \\vrf{} with Qwen3.5-122B-A10B.",
+   "sq": "When Qwen3.5-35B-A3B is both the skill author and the skill user, \\method{} Full reaches 55.50\\% \\vrf{}, 25.83 points above Trace2Skill +Combined (29.67\\%) and 45.83 points above Human-Written (9.67\\%).",
+   "ev": [],
+   "paper": "SkillCAT: Contrastive Assessment and Topology-Aware Skill Self-Evolution for LLM",
+   "arxiv": "2606.13317",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "Following Trace2Skill~\\cite{ni2026trace2skill}, we split its 400 samples into 200 evolution samples and 200 held-out test samples; test samples are never used during evolution.",
+   "fsq_bad": null,
+   "cpq": "Following Trace2Skill~\\cite{ni2026trace2skill}, we split its 400 samples into 200 evolution samples and 200 held-out test samples; test samples are never used during evolution.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "Qwen3.5-35B-A3B",
+     "backbone_quote": "Main experiments use Qwen3.5-35B-A3B and Qwen3.5-122B-A10B~\\cite{qwen3.5} as matched skill authors and users; cross-model analysis reuses the evolved Deepening skills with gemma-4-31B-it~\\cite{googledeepmind2026gemma4} and gpt-5.4-mini~\\cite{singh2025openai} as skill users.",
+     "method_type_reason": "The named thing is a solver framework for spreadsheet tasks, not the environment or benchmark reference implementation. It is a single agent with tools (ReAct-style harness) rather than multiple communicating agents.",
+     "score_settings": [
+      {
+       "setting": "SpreadsheetBench-Verified, Qwen3.5-35B-A3B Skill Deepening",
+       "score": "55.50\\%",
+       "quote": "When Qwen3.5-35B-A3B is both the skill author and the skill user, \\method{} Full reaches 55.50\\% \\vrf{}, 25.83 points above Trace2Skill +Combined (29.67\\%) and 45.83 points above Human-Written (9.67\\%).",
+       "verified": true
+      },
+      {
+       "setting": "SpreadsheetBench-Verified, Qwen3.5-122B-A10B Skill Deepening",
+       "score": "69.50\\%",
+       "quote": "When Qwen3.5-122B-A10B is used in both roles, \\method{} is slightly below Trace2Skill on \\vrf{} (69.50\\% vs.\\ 69.83\\%), but higher on \\soft{}, \\hard{}, WikiTQ, and the average score.",
+       "verified": true
+      },
+      {
+       "setting": "SpreadsheetBench-Verified, Qwen3.5-35B-A3B Skill Creation",
+       "score": "54.50\\%",
+       "quote": "In Skill Creation, Trace2Skill changes \\vrf{} little (Qwen3.5-35B-A3B: $-0.17$; Qwen3.5-122B-A10B: $+0.16$), whereas \\method{} reaches 54.50\\% and 64.50\\%, gaining 34.33 and 38.33 points over Parametric.",
+       "verified": true
+      },
+      {
+       "setting": "SpreadsheetBench-Verified, Qwen3.5-122B-A10B Skill Creation",
+       "score": "64.50\\%",
+       "quote": "In Skill Creation, Trace2Skill changes \\vrf{} little (Qwen3.5-35B-A3B: $-0.17$; Qwen3.5-122B-A10B: $+0.16$), whereas \\method{} reaches 54.50\\% and 64.50\\%, gaining 34.33 and 38.33 points over Parametric.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Our main benchmark is SpreadsheetBench-Verified~\\cite{spreadsheetbench2024}.",
+     "metric_quote": "\\vrf{} is held-out SpreadsheetBench-Verified accuracy; \\soft{} and \\hard{} are measured on full SpreadsheetBench; WikiTQ tests OOD generalization.",
+     "changed_protocol_quote": "For multimodal transfer, we use the DocVQA~\\cite{mathew2021docvqa} validation split, with the first 2,700 question-image pairs for evolution and the remaining 2,649 for evaluation, and report ANLS and Acc (ANLS $\\geq$ 0.5).",
+     "trained_on_benchmark_quote": null,
+     "sampling": "single",
+     "sampling_quote": "All agents run in a ReAct-style~\\cite{yao2023react} harness with filesystem and spreadsheet tools.",
+     "repro_evidence": "All agents run in a ReAct-style~\\cite{yao2023react} harness with filesystem and spreadsheet tools. CCE samples 5 trajectory seeds per evolution task and uses 128 parallel inference workers to collect success/failure evidence. AAE evaluates candidate patches on source-task clones and keeps only patches with $a_j \\geq 2.0$ before hierarchical merging. The final TTE setting uses the prompt-based \\texttt{llm\\_graph\\_router} with \\texttt{top\\_k}=7, followed by runtime node validation, dependency expansion, and foundational-node injection.",
+     "parent_score": "29.67\\%"
+    },
+    "n_changed": 12
+   },
+   "backbone": "Qwen3.5-35B-A3B and Qwen3.5-122B-A10B",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.13317",
+   "sysk": "skillcat"
+  },
+  {
+   "m": "SkillLens",
+   "s": "37.17",
+   "n": 37.17,
+   "sd": "37.17",
+   "conv": false,
+   "mk": "average delta in perce",
+   "mkname": "Average delta in percentage points",
+   "metric": "performance deltas / average \\sdelta in percentage points",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "performance deltas / a",
+    "why": "this row reports performance deltas / average \\sdelta in percentage points; this benchmark is scored on overall"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) microsoft/SkillLens",
+   "url": "microsoft/SkillLens",
+   "cov": "full",
+   "pushed": "2026-05-25T19:49:05Z",
+   "archived": false,
+   "stars": 150,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt is from the SpreadsheetBench section, and the 37.17 value appears as the Base score for the GPT-5.4 row. The claimed metric is the average performance delta (+9.66), which matches the row's final column, not the 37.17 base score.",
+   "bq": null,
+   "sq": "\\gptmodel{5.4}      & 37.17 & \\textcolor{green!50!black}{+4.33} & \\textcolor{green!50!black}{+9.00} & \\textcolor{green!50!black}{+14.00} & \\textcolor{green!50!black}{+14.66} & \\textcolor{green!50!black}{+6.33} & \\textbf{+9.66}",
+   "ev": [
+    {
+     "quote": "\\rowcolor{blue!8} \\multicolumn{8}{c}{Productivity: \\textit{SpreadsheetBench}} \\\\[2pt]",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\gptmodel{5.4}      & 37.17 & \\textcolor{green!50!black}{+4.33} & \\textcolor{green!50!black}{+9.00} & \\textcolor{green!50!black}{+14.00} & \\textcolor{green!50!black}{+14.66} & \\textcolor{green!50!black}{+6.33} & \\textbf{+9.66} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\item \\textbf{SpreadsheetBench}~\\citep{spreadsheetbench}: spreadsheet manipulation tasks involving table inspection, formula reasoning, filtering, and value editing.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "From Raw Experience to Skill Consumption: A Systematic Study of Model-Generated ",
+   "arxiv": "2605.23899",
+   "raw": "model-generated, domain-level skills",
+   "renamed": "title",
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For each domain $\\domain$, we split task instances 1:1 into a experience-generation split $Q^{\\text{train}}_\\domain$ and a held-out test split $Q^{\\text{test}}_\\domain$; if an official training split exists, $Q^{\\text{train}}_\\domain$ is sampled from it at the same proportion.",
+   "fsq_bad": null,
+   "cpq": "For each domain $\\domain$, we split task instances 1:1 into a experience-generation split $Q^{\\text{train}}_\\domain$ and a held-out test split $Q^{\\text{test}}_\\domain$; if an official training split exists, $Q^{\\text{train}}_\\domain$ is sampled from it at the same proportion.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Skill-induced performance gain () across domains. Base is the no-skill baseline. TE denotes Target Evolvability, averaged across extractors, and EE denotes Extraction Efficacy, averaged across targets. Green: > 0;",
+    "row_group": "Productivity: SpreadsheetBench",
+    "row_label": "5.4",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Target",
+      "header": "Target",
+      "direction": null,
+      "value": "5.4"
+     },
+     {
+      "index": 1,
+      "group": "Base",
+      "header": "Base",
+      "direction": null,
+      "value": "37.17"
+     },
+     {
+      "index": 2,
+      "group": "5.4",
+      "header": "5.4",
+      "direction": null,
+      "value": "+4.33"
+     },
+     {
+      "index": 3,
+      "group": "5.4-mini",
+      "header": "5.4-mini",
+      "direction": null,
+      "value": "+9.00"
+     },
+     {
+      "index": 4,
+      "group": "3.1-Pro",
+      "header": "3.1-Pro",
+      "direction": null,
+      "value": "+14.00"
+     },
+     {
+      "index": 5,
+      "group": "3.1-FL",
+      "header": "3.1-FL",
+      "direction": null,
+      "value": "+14.66"
+     },
+     {
+      "index": 6,
+      "group": "3.5-35B",
+      "header": "3.5-35B",
+      "direction": null,
+      "value": "+6.33"
+     },
+     {
+      "index": 7,
+      "group": "TE",
+      "header": "TE",
+      "direction": null,
+      "value": "+9.66"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Productivity: SpreadsheetBench",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "Target",
+     "value": "5.4",
+     "group": "Target",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Base",
+     "value": "37.17",
+     "group": "Base",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "5.4",
+     "value": "+4.33",
+     "group": "5.4",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "5.4-mini",
+     "value": "+9.00",
+     "group": "5.4-mini",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "3.1-Pro",
+     "value": "+14.00",
+     "group": "3.1-Pro",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "3.1-FL",
+     "value": "+14.66",
+     "group": "3.1-FL",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "3.5-35B",
+     "value": "+6.33",
+     "group": "3.5-35B",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "TE",
+     "value": "+9.66",
+     "group": "TE",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "5.4",
+     "value": "+4.33",
+     "group": "5.4"
+    },
+    {
+     "header": "5.4-mini",
+     "value": "+9.00",
+     "group": "5.4-mini"
+    },
+    {
+     "header": "3.1-Pro",
+     "value": "+14.00",
+     "group": "3.1-Pro"
+    },
+    {
+     "header": "3.1-FL",
+     "value": "+14.66",
+     "group": "3.1-FL"
+    },
+    {
+     "header": "3.5-35B",
+     "value": "+6.33",
+     "group": "3.5-35B"
+    },
+    {
+     "header": "TE",
+     "value": "+9.66",
+     "group": "TE"
+    }
+   ],
+   "align_why": "The table reports skill-induced performance gain relative to the no-skill baseline, not SpreadsheetBench’s overall task accuracy, so no column matches the benchmark’s own metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Target",
+     "score": "5.4"
+    },
+    {
+     "metric": "Base",
+     "score": "37.17"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "Agent skill extraction / extracted skills",
+     "backbone": "GPT-5.4, GPT-5.4-mini, Gemini-3.1-Pro, Gemini-3.1-Flash-Lite, Qwen3.5-35B",
+     "backbone_quote": "We select models spanning different families and scales: \\textbf{GPT} (GPT-5.4, GPT-5.4-mini)~\\citep{openai2026gpt54}, \\textbf{Gemini} (Gemini-3.1-Pro~\\citep{google2026gemini31pro}, Gemini-3.1-Flash-Lite~\\citep{google2026gemini31flashlite}), and \\textbf{Qwen} (Qwen3.5-35B, Qwen3.5-9B)~\\citep{qwen3.5}. All six models serve as targets.",
+     "method_type_reason": "This is a SOLVER setup: a single target model is evaluated on benchmark tasks, with extracted skills supplied in the system prompt. It is not the benchmark environment or a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "base / no extracted skill (target baseline)",
+       "score": "37.17",
+       "quote": "\\gptmodel{5.4}      & 37.17 & \\textcolor{green!50!black}{+4.33} & \\textcolor{green!50!black}{+9.00} & \\textcolor{green!50!black}{+14.00} & \\textcolor{green!50!black}{+14.66} & \\textcolor{green!50!black}{+6.33} & \\textbf{+9.66}",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "\\rowcolor{blue!8} \\multicolumn{8}{c}{Productivity: \\textit{SpreadsheetBench}} \\[2pt]",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\rowcolor{blue!8} \\multicolumn{8}{c}{Productivity: \\textit{SpreadsheetBench}} \\[2pt]",
+       "roles": [
+        "locates_score",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "\\item \\textbf{SpreadsheetBench}~\\citep{spreadsheetbench}: spreadsheet manipulation tasks involving table inspection, formula reasoning, filtering, and value editing.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "evaluated_full_set": true,
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark_quote": null,
+     "repro_evidence": "The paper gives substantial evaluation details and split construction, but not public runnable code in the excerpt; it reports the protocol and repeated-run averaging rather than a fully released harness.",
+     "evaluated_target": "neither"
+    },
+    "n_changed": 13
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.23899",
+   "sysk": "skilllens"
+  },
+  {
+   "m": "CostCraft",
+   "s": "Full CostCraft has the lowest regression rate ($17%$) and matches No-prune on win rate ($10%$).",
+   "n": 17.0,
+   "sd": "17.0",
+   "conv": true,
+   "mk": "quality preservation w",
+   "mkname": "Quality preservation / win rate / regression rate",
+   "metric": "quality regression rate / win rate / quality preservation",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "quality regression rat",
+    "why": "this row reports quality regression rate / win rate / quality preservation; this benchmark is scored on overall"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The extracted text is a sentence fragment from the figure caption, not",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) epsilla-cloud/clawtrace",
+   "url": "epsilla-cloud/clawtrace",
+   "cov": "mostly",
+   "pushed": "2026-07-05T21:59:11Z",
+   "archived": false,
+   "stars": 42,
+   "official": "yes",
+   "attr": "not_a_score",
+   "anote": "The extracted text is a sentence fragment from the figure caption, not a standalone table row value. It does describe Full CostCraft on SpreadsheetBench, but the claimed row fields are not a proper scored entry and the quote bundles multiple metrics.",
+   "bq": "We evaluate on SpreadsheetBench \\cite{ma2024spreadsheetbenchchallengingrealworld}, a 912-task benchmark where the agent must produce a spreadsheet and a deterministic grader checks each cell against the gold answer.",
+   "sq": "Full CostCraft has the lowest regression rate ($17\\%$) and matches No-prune on win rate ($10\\%$).",
+   "ev": [],
+   "paper": "ClawTrace: Cost-Aware Tracing for LLM Agent Skill Distillation",
+   "arxiv": "2604.23853",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "First, we run 50 tasks sampled from the 200-task professional subset, stratified by difficulty, with no skill and record each trajectory. Second, we split the 50 tasks into an evolve set of 10 for training, a held-out set of 30 for evaluation, and 10 reserved for pipeline development.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "OpenClaw",
+     "backbone_quote": "though we have only validated the OpenClaw path end-to-end.",
+     "method_type_reason": "CostCraft is the solver/analysis pipeline that reads TraceCards and writes skill patches for the benchmark tasks; it is not the benchmark environment. The excerpt describes one agent session/trajectory per task, with ClawTrace as the harness and CostCraft as the method applied to those traces, not a multi-agent solver with inter-agent communication.",
+     "score_settings": [],
+     "metric_quote": "Each held-out task is compared to its own baseline under the same seed. A task regresses when $Q_{\\mathrm{skill}} < Q_{\\mathrm{baseline}} - 0.01$; a win is the reverse.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "Per-task quality $Q \\in [0,1]$ is the fraction of rubric items satisfied. $Q{=}1.0$ means every cell matches; $Q{=}0$ means no scorable file was produced. Per-task cost is the cache-aware USD total from ClawTrace.",
+     "trained_on_benchmark": false,
+     "trained_on_benchmark_quote": null,
+     "sampling_quote": "On 30 held-out SpreadsheetBench tasks across two seeds and the full 84-task SkillsBench transfer, CostCraft saves no aggregate cost.",
+     "repro_evidence": "We release ClawTrace, the TraceCard schema, and the full set of typed skills.",
+     "parent_score": "83.3%",
+     "confidence": 0.74
+    },
+    "n_changed": 13
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.23853",
+   "sysk": "costcraft"
+  },
+  {
+   "m": "SheetBrain",
+   "s": "36.4",
+   "n": 36.4,
+   "sd": "36.4",
+   "conv": false,
+   "mk": "hit rate",
+   "mkname": "Hit rate",
+   "metric": "hit rate percentages",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "hit rate percentages",
+    "why": "this row reports hit rate percentages; this benchmark is scored on overall"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": {
+    "problem": "score is another dataset's column",
+    "why": "Confirmed in 2510.19247. Main table header (line 407-409): `Model | multihiertt | \\multicolumn{3}{c}{spreadsheetbench} (cell-level, sheet-level, Overall) | \\multicolumn{4}{c}{realhitbench} | sheetbench`, and the row `\\textbf{SheetBrain (ours)} & 62.6 & 35.4 & 37.8 & 36.4 & 85.5 & 71.8 & 73.6 & 78.3 & 80.3` (line 422). 80.3 is the final SheetBench column (the paper's own new benchmark); SpreadsheetBench Overall is 36.4. The ablation quote `\\ding{51} & \\ding{51} & 78.3 & 80.3` (line 471) is likewise RealHitBench/SheetBench (header line 469).",
+    "correct_value": "36.4 (SpreadsheetBench Overall; cell-level 35.4, sheet-level 37.8)",
+    "was_score": "80.3",
+    "was_method": "SheetBrain",
+    "version": "cmprev1"
+   },
+   "reviewed": {
+    "was": "80.3",
+    "value": "36.4",
+    "metric": "Overall (spreadsheetbench group; cell-level 35.4, sheet-level 37.8)",
+    "quote": "\\textbf{SheetBrain (ours)} & 62.6 & 35.4 & 37.8 & 36.4 & 85.5 & 71.8 & 73.6 & 78.3 & 80.3\\\\",
+    "why": "Paper 2510.19247 (SheetBrain), Main Results table (line 422). The header spans four datasets; the spreadsheetbench group has three sub-columns cell-level | sheet-level | Overall. On the 'SheetBrain (ours)' row those are 35.4 | 37.8 | 36.4. The old value 80.3 was the last cell of the same line, the sheetbench (the authors' own benchmark) column -- a different dataset. 36.4 is SheetBrain's own SpreadsheetBench Overall, scored with SpreadsheetBench's official evaluators over the official 200 samples, so it is writable. Picked Overall rather than the cell-/sheet-level splits to match this row's si",
+    "version": "revscore1"
+   },
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) microsoft/SheetBrain",
+   "url": "microsoft/SheetBrain",
+   "cov": "mostly",
+   "pushed": "2026-04-24T03:01:01Z",
+   "archived": false,
+   "stars": 31,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the table row for “SheetBrain (ours)” under the spreadsheetbench benchmark. In the row, the four spreadsheetbench columns are cell-level, sheet-level, and Overall, with the claimed 36.4 appearing in the Overall column. So 36.4 is correctly attributed to SheetBrain on SpreadsheetBench, and it is an actual system name.",
+   "bq": "As shown in Table~\\ref{tab:hierarchical-benchmark}, across all benchmarks, SheetBrain achieves substantial performance gains over existing methods.",
+   "sq": "\\textbf{SheetBrain (ours)} & 62.6 & 35.4 & 37.8 & 36.4 & 85.5 & 71.8 & 73.6 & 78.3 & 80.3\\\\",
+   "ev": [
+    {
+     "quote": "Additionally, we introduce our own benchmark, SheetBench, specifically designed to address the challenges posed by large, multi-table, and structurally complex spreadsheets.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\paragraph{Ablations on Understanding and Validation Modules.} We assess the contributions of the understanding and validation modules. The results show that removing the understanding module leads to a 3.3\\% performance drop on both RealHitBench and SheetBench.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\ding{51} & \\ding{51} & 78.3 & 80.3 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "SheetBrain: A Neuro-Symbolic Agent for Accurate Reasoning over Complex and Large",
+   "arxiv": "2510.19247",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main Results: Performance of various models across four evaluation datasets. Each dataset may have multiple sub-tasks (e.g., cell/sheet, fact-checking, etc.). The evaluation for sheetbench focuses solely on question-answering tasks, and the visualization category has been excluded from realhitbench.",
+    "row_group": "Other Models",
+    "row_label": "SheetBrain (ours)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "(lr)2-2 (lr)3-5 (lr)6-9 (lr)10-10",
+      "direction": null,
+      "value": "SheetBrain (ours)"
+     },
+     {
+      "index": 1,
+      "group": "multihiertt",
+      "header": "multihiertt",
+      "direction": null,
+      "value": "62.6"
+     },
+     {
+      "index": 2,
+      "group": "spreadsheetbench",
+      "header": "cell-level",
+      "direction": null,
+      "value": "35.4"
+     },
+     {
+      "index": 3,
+      "group": "spreadsheetbench",
+      "header": "sheet-level",
+      "direction": null,
+      "value": "37.8"
+     },
+     {
+      "index": 4,
+      "group": "spreadsheetbench",
+      "header": "Overall",
+      "direction": null,
+      "value": "36.4"
+     },
+     {
+      "index": 5,
+      "group": "realhitbench",
+      "header": "Fact Checking",
+      "direction": null,
+      "value": "85.5"
+     },
+     {
+      "index": 6,
+      "group": "realhitbench",
+      "header": "Data Analysis",
+      "direction": null,
+      "value": "71.8"
+     },
+     {
+      "index": 7,
+      "group": "realhitbench",
+      "header": "Numerical Reasoning",
+      "direction": null,
+      "value": "73.6"
+     },
+     {
+      "index": 8,
+      "group": "realhitbench",
+      "header": "Overall",
+      "direction": null,
+      "value": "78.3"
+     },
+     {
+      "index": 9,
+      "group": "sheetbench",
+      "header": "sheetbench",
+      "direction": null,
+      "value": "80.3"
+     }
+    ]
+   },
+   "col": "Overall",
+   "col_dir": null,
+   "group": "Other Models",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "multihiertt",
+     "value": "62.6",
+     "group": "multihiertt",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "cell-level",
+     "value": "35.4",
+     "group": "spreadsheetbench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "sheet-level",
+     "value": "37.8",
+     "group": "spreadsheetbench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Overall",
+     "value": "36.4",
+     "group": "spreadsheetbench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Fact Checking",
+     "value": "85.5",
+     "group": "realhitbench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Data Analysis",
+     "value": "71.8",
+     "group": "realhitbench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Numerical Reasoning",
+     "value": "73.6",
+     "group": "realhitbench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Overall",
+     "value": "78.3",
+     "group": "realhitbench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "sheetbench",
+     "value": "80.3",
+     "group": "sheetbench",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s own metric is overall task accuracy, which corresponds to the table header \"Overall\" under SpreadsheetBench.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Experimental results show that SheetBrain significantly improves accuracy on both existing benchmarks and the more challenging scenarios presented in SheetBench.",
+    "claims_to_beat": "existing benchmarks",
+    "on_what": "accuracy on the more challenging scenarios presented in SheetBench",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "method_type_reason": "SheetBrain is a single solver agent with tools/code sandbox used to perform the benchmark tasks; it is not merely the environment, and no inter-agent communication is described.",
+     "score_settings": [
+      {
+       "setting": "SheetBench",
+       "score": "80.3",
+       "quote": "✓ & ✓ & 78.3 & 80.3",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "Our evaluation covers three public datasets: MultiHiertt~\\cite{zhao2021multihiertt} (for numerical reasoning over multi-hierarchical tabular and textual data), RealHiTBench~\\cite{wu2025realhitbench} (featuring complex, real-world hierarchical tables for LLM-based table analysis), and SpreadsheetBench~\\cite{ma2024spreadsheetbenchchallengingrealworld} (a challenging benchmark for real-world spreadsheet manipulation tasks), all of which allowed us to evaluate capabilities in table-based reasoning and operations.",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "Results are shown as hit rate percentages.",
+     "evaluated_full_set": true,
+     "full_set_quote": "The results show that removing the understanding module leads to a 3.3\\% performance drop on both RealHitBench and SheetBench.",
+     "trained_on_benchmark": false,
+     "repro_evidence": "The paper states it uses the official evaluators for SpreadsheetBench and provides implementation details for SheetBrain, but the excerpts do not show public runnable code for reproducing the benchmark run itself.",
+     "parent_score": "73.8",
+     "confidence": 0.84
+    },
+    "n_changed": 11
+   },
+   "backbone": "GPT-4.1",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.19247",
+   "sysk": "sheetbrain"
+  },
+  {
+   "m": "SpreadsheetAgent",
+   "s": "41.67%",
+   "n": 41.67,
+   "sd": "41.7",
+   "conv": true,
+   "mk": "overall",
+   "mkname": "Overall",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quote says \"\\name with Qwen3-480B-A35B reaches 41.67% and with GPT",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quote says \"\\name with Qwen3-480B-A35B reaches 41.67% and with GPT-OSS-120B reaches 38.16%\". So 41.67% belongs to \\name with the Qwen3-480B-A35B backbone, not to the claimed backbone GLM-4.5V and Qwen3-Coder-480B. The method token \\name is a placeholder/fragment, not a real system name by itself.",
+   "bq": "We evaluate our method on SpreadsheetBench~\\cite{SpreadsheetBench2024Zeyao}, a benchmark constructed from 912 real-world questions collected from Excel user forums.",
+   "sq": "In particular, \\name with Qwen3-480B-A35B reaches 41.67\\% and with GPT-OSS-120B reaches 38.16\\%, surpassing the ChatGPT Agent across different model scales and demonstrating the robustness of our design.",
+   "ev": [],
+   "paper": "Towards Robust Real-World Spreadsheet Understanding with Multi-Agent Multi-Forma",
+   "arxiv": "2604.12282",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We evaluate our method on SpreadsheetBench~\\cite{SpreadsheetBench2024Zeyao}, a benchmark constructed from 912 real-world questions collected from Excel user forums.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "Qwen3-Coder-480B",
+     "method_type_reason": "The paper describes \\name as a \"two-stage multi-agent framework\" and the solver uses multiple agents/modules (exploration agent, verification, tools). This is a competitor solver, not merely the benchmark environment.",
+     "score_settings": [
+      {
+       "setting": "SpreadsheetBench, soft restriction",
+       "score": "41.67\\%",
+       "quote": "In particular, \\name with Qwen3-480B-A35B reaches 41.67\\% and with GPT-OSS-120B reaches 38.16\\%, surpassing the ChatGPT Agent across different model scales and demonstrating the robustness of our design.",
+       "verified": true
+      },
+      {
+       "setting": "SpreadsheetBench, hard restriction",
+       "score": "18.42\\%",
+       "quote": "Table~\\ref{tab:ablation} presents the ablation results of \\name on SpreadsheetBench. Based on the results, several important findings can be drawn.\nFirst, the full model achieves the highest overall accuracy (22.37\\% / 18.42\\%), indicating that the joint use of all modules yields the strongest performance.",
+       "verified": true
+      }
+     ],
+     "metric_quote": "For the Spreadsheet Bench, we report accuracy as the evaluation metric, while for the RealHiT Bench, we adopt Exact Match (EM) and F1 scores.",
+     "trained_on_benchmark": false,
+     "repro_evidence": "For inference acceleration, we adopt vLLM~\\cite{vLLM2025Thomas}, using greedy decoding with temperature set to 0 and top-p set to 1. Spreadsheet content is serialized into structured text and appended to the prompt. All models are evaluated with the same prompt template to ensure fairness, using a maximum context length of 4K tokens per round and allowing at most 20 rounds of tool calls in total.",
+     "evaluated_target": "variant",
+     "confidence": 0.92
+    },
+    "n_changed": 8
+   },
+   "backbone": "GLM-4.5V and Qwen3-Coder-480B",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.12282",
+   "sysk": "spreadsheetagent"
+  },
+  {
+   "m": "SkillOpt",
+   "s": "80.7",
+   "n": 80.7,
+   "sd": "80.7",
+   "conv": false,
+   "mk": "overall",
+   "mkname": "Overall",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) EvolvingLMMs-Lab/SkillOpt-Lite",
+   "url": "EvolvingLMMs-Lab/SkillOpt-Lite",
+   "cov": "mostly",
+   "pushed": "2026-07-22T06:47:53Z",
+   "archived": false,
+   "stars": 134,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote explicitly says that with GPT-5.5 in direct chat, SkillOpt lifts SpreadsheetBench from 41.8 to 80.7. This matches the claimed method, backbone, benchmark, score, and metric context.",
+   "bq": "With GPT--5.5 in direct chat, it lifts SearchQA from 77.7 to 87.3, SpreadsheetBench from 41.8 to 80.7, OfficeQA from 33.1 to 72.1, DocVQA from 78.8 to 91.2, LiveMathematicianBench from 37.6 to 66.9, and ALFWorld from 83.6 to 95.5",
+   "sq": "With GPT--5.5 in direct chat, it lifts SearchQA from 77.7 to 87.3, SpreadsheetBench from 41.8 to 80.7, OfficeQA from 33.1 to 72.1, DocVQA from 78.8 to 91.2, LiveMathematicianBench from 37.6 to 66.9, and ALFWorld from 83.6 to 95.5 (a $+23.5$ point average gain over no skill)",
+   "ev": [],
+   "paper": "SkillOpt: Executive Strategy for Self-Evolving Agent Skills",
+   "arxiv": "2605.23904",
+   "raw": "\\ourmethod{}",
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "GPT--5.5",
+     "backbone_quote": "With GPT--5.5 in direct chat, it lifts SearchQA from 77.7 to 87.3, SpreadsheetBench from 41.8 to 80.7, OfficeQA from 33.1 to 72.1, DocVQA from 78.8 to 91.2, LiveMathematicianBench from 37.6 to 66.9, and ALFWorld from 83.6 to 95.5 (a $+23.5$ point average gain over no skill)",
+     "method_type": "model",
+     "method_type_reason": "The named system is a text skill optimizer that produces and evaluates a single skill document for a frozen target model. It is a solver/optimization method, not the benchmark environment or a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "GPT--5.5 in direct chat",
+       "score": "80.7",
+       "quote": "With GPT--5.5 in direct chat, it lifts SearchQA from 77.7 to 87.3, SpreadsheetBench from 41.8 to 80.7, OfficeQA from 33.1 to 72.1, DocVQA from 78.8 to 91.2, LiveMathematicianBench from 37.6 to 66.9, and ALFWorld from 83.6 to 95.5 (a $+23.5$ point average gain over no skill)",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "With GPT--5.5 in direct chat, it lifts SearchQA from 77.7 to 87.3, SpreadsheetBench from 41.8 to 80.7, OfficeQA from 33.1 to 72.1, DocVQA from 78.8 to 91.2, LiveMathematicianBench from 37.6 to 66.9, and ALFWorld from 83.6 to 95.5 (a $+23.5$ point average gain over no skill)",
+     "metric_quote": "r(s) \\in [0,1]",
+     "trained_on_benchmark": false,
+     "trained_on_benchmark_quote": null,
+     "sampling": "single",
+     "repro_evidence": "The paper describes the benchmark evaluation at a high level and reports results in tables, but the excerpts do not provide runnable code or full benchmark implementation details.",
+     "parent_score": "41.8",
+     "confidence": 0.95
+    },
+    "n_changed": 13
+   },
+   "backbone": "GPT--5.5; GPT--5.4; GPT--5.4-mini; GPT--5.4-nano",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.23904",
+   "sysk": "skillopt"
+  },
+  {
+   "m": "GraphMind",
+   "s": "19.1±1.9% Pass@1",
+   "n": 19.1,
+   "sd": "19.1",
+   "conv": true,
+   "mk": "pass 1",
+   "mkname": "Pass@1",
+   "metric": "Pass@1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Pass@1",
+    "why": "this row reports Pass@1; this benchmark is scored on overall"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly says \\\\textbf{\\sysname} achieved 19.1±1.9% Pass@1 on SpreadsheetBench, compared against Trace-RAG, which matches the claimed method/benchmark/metric.",
+   "bq": "To evaluate whether \\textbf{\\sysname} generalizes beyond the incident investigation scenario, we applied the same architecture to a completely different domain: SpreadsheetBench~\\cite{ma2024spreadsheetbench}, a spreadsheet formula benchmark (124 held-out samples, 6 runs). \\textbf{\\sysname} achieved $19.1{\\pm}1.9$\\% Pass@1 compared to $17.2{\\pm}1.5$\\% for \\textbf{Trace-RAG}.",
+   "sq": "\\textbf{\\sysname} achieved $19.1{\\pm}1.9$\\% Pass@1 compared to $17.2{\\pm}1.5$\\% for \\textbf{Trace-RAG}.",
+   "ev": [],
+   "paper": "GraphMind: From Operational Traces to Self-Evolving Workflow Automation",
+   "arxiv": "2605.17617",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "SpreadsheetBench~\\cite{ma2024spreadsheetbench}, a spreadsheet formula benchmark (124 held-out samples, 6 runs).",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Deployed across four production cloud database services, \\sysname outperforms an Agentic Summary-RAG baseline that shares the same iterative agent orchestration in mitigation reach, hallucination rate, and expert-rated quality while requiring 8$\\times$ less retrieval context (mean 3.9K vs. 32K tokens per graph load), demonstrating that workflow graphs can continuously learn and improve from autonomous agent execution at scale.",
+    "claims_to_beat": "an Agentic Summary-RAG baseline",
+    "on_what": "mitigation reach, hallucination rate, expert-rated quality, and retrieval context (mean 3.9K vs. 32K tokens per graph load)",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "\\sysname",
+     "method_type_reason": "The excerpt reports a single system (“\\sysname”) as a solver evaluated on SpreadsheetBench; it is not describing the benchmark’s own environment or reference implementation, and there is no evidence of multiple communicating agents.",
+     "score_settings": [
+      {
+       "setting": "SpreadsheetBench (124 held-out samples, 6 runs)",
+       "score": "19.1±1.9% Pass@1",
+       "quote": "\\textbf{\\sysname} achieved $19.1{\\pm}1.9$\\% Pass@1 compared to $17.2{\\pm}1.5$\\% for \\textbf{Trace-RAG}.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "To evaluate whether \\textbf{\\sysname} generalizes beyond the incident investigation scenario, we applied the same architecture to a completely different domain: SpreadsheetBench~\\cite{ma2024spreadsheetbench}, a spreadsheet formula benchmark (124 held-out samples, 6 runs).",
+     "metric_quote": "\\textbf{\\sysname} achieved $19.1{\\pm}1.9$\\% Pass@1 compared to $17.2{\\pm}1.5$\\% for \\textbf{Trace-RAG}.",
+     "full_set_quote": "124 held-out samples, 6 runs",
+     "changed_protocol": false,
+     "sampling_quote": "124 held-out samples, 6 runs",
+     "repro_evidence": "The excerpt gives only a reported result and a high-level description of applying the architecture to SpreadsheetBench; it does not provide runnable code, detailed setup, or enough implementation detail to classify as partial/public harness.",
+     "confidence": 0.95
+    },
+    "n_changed": 10
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.17617",
+   "sysk": "graphmind"
+  },
+  {
+   "m": "SkillGrad",
+   "s": "71.11%",
+   "n": 71.11,
+   "sd": "71.1",
+   "conv": true,
+   "mk": "overall",
+   "mkname": "Overall",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": null,
+   "st": "unverified",
+   "why": "attribution never checked for this row",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": null,
+   "anote": null,
+   "bq": "We construct one canonical split from SpreadsheetBench Verified and use it throughout the paper.",
+   "sq": "& \\textbf{\\method (Ours)} \n& \\textbf{71.11} \\scorestd{1.73}\n& \\textbf{82.38} \\scorestd{1.78} \n& \\textbf{54.17} \\scorestd{3.54}\n& \\textbf{73.65} \\scorestd{2.50} \\\\",
+   "ev": [],
+   "paper": "SkillGrad: Optimizing Agent Skills Like Gradient Descent",
+   "arxiv": "2605.27760",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We first sample 200 tasks as the training candidate pool and reserve another 200 tasks as held-out tasks. The held-out tasks are shuffled once with a fixed seed. The first 20 tasks form the validation set used by EvoSkill, and the next 120 tasks form the fixed test set used for all reported SpreadsheetBench results. The remaining held-out tasks are kept unused.",
+   "fsq_bad": null,
+   "cpq": "We first sample 200 tasks as the training candidate pool and reserve another 200 tasks as held-out tasks. The held-out tasks are shuffled once with a fixed seed. The first 20 tasks form the validation set used by EvoSkill, and the next 120 tasks form the fixed test set used for all reported SpreadsheetBench results. The remaining held-out tasks are kept unused.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Main experimental results on SpreadsheetBench Verified and WikiTableQuestions. For training-based methods, we report mean with standard deviation over three random seeds used for training-set selection. Results on both benchmarks are reported as accuracy (\\%). ``LLM-gen.'' denotes the default LLM-g",
+    "row_group": "LLM-gen.",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Init.",
+      "header": "(lr)3-4 (lr)5-6",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "(Ours)"
+     },
+     {
+      "index": 2,
+      "group": "GPT-5.4",
+      "header": "SpreadsheetBench",
+      "direction": null,
+      "value": "71.11 1.73"
+     },
+     {
+      "index": 3,
+      "group": "GPT-5.4",
+      "header": "WikiTQ (OOD)",
+      "direction": null,
+      "value": "82.38 1.78"
+     },
+     {
+      "index": 4,
+      "group": "GPT-4.1",
+      "header": "SpreadsheetBench",
+      "direction": null,
+      "value": "54.17 3.54"
+     },
+     {
+      "index": 5,
+      "group": "GPT-4.1",
+      "header": "WikiTQ (OOD)",
+      "direction": null,
+      "value": "73.65 2.50"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "LLM-gen.",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "gpt-5.4",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.27760",
+   "sysk": "skillgrad"
+  },
+  {
+   "m": "BREW",
+   "s": "48.50",
+   "n": 48.5,
+   "sd": "48.5",
+   "conv": true,
+   "mk": "task success first tes",
+   "mkname": "Task success / first-testcase pass rate",
+   "metric": "first-testcase pass rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "first-testcase pass ra",
+    "why": "this row reports first-testcase pass rate; this benchmark is scored on overall"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "attribution never checked for this row",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "Homebrew/brew",
+   "cov": "unrelated",
+   "pushed": "2026-07-23T01:53:55Z",
+   "archived": false,
+   "stars": 48909,
+   "official": null,
+   "attr": null,
+   "anote": null,
+   "bq": "\\caption{Comparison against baselines -- task success rate, ratio of independent successes, and first-testcase pass rate for OSWorld Verified, $\\tau^2$ Bench, and SpreadsheetBench,",
+   "sq": "\\textbf{Method} & \\textbf{OSWorld Verified} & \\textbf{OSWorld Verified} & \\textbf{$\\tau^2$ Bench} & \\textbf{SpreadsheetBench} \\\\ \n & GTA1-7B + o3 & GTA1-7B + GPT5.2 & o4-mini & o4-mini\\\\ \\midrule\nBaseline       & 53.30 & 63.04 & 56.63 & 44.30 \\\\\nCognee         & 46.70 & 58.55 & 57.71 & 42.10 \\\\\nAgent-Mem      & 43.83 & 57.28 & 52.69 & 42.00 \\\\ \\midrule\n\\method~ & \\textbf{61.70} & \\textbf{68.34} & \\textbf{62.50} & \\textbf{48.50} \\\\",
+   "ev": [],
+   "paper": "Improving Language Agents through BREW",
+   "arxiv": "2511.20297",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "\\caption{Comparison against baselines -- task success rate, ratio of independent successes, and first-testcase pass rate for OSWorld Verified, $\\tau^2$ Bench, and SpreadsheetBench,",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparison against baselines -- task success rate, ratio of independent successes, and first-testcase pass rate for OSWorld Verified, ^2 Bench, and SpreadsheetBench, respectively.",
+    "row_group": null,
+    "row_label": "Method",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "Method"
+     },
+     {
+      "index": 1,
+      "group": "OSWorld Verified",
+      "header": "GTA1-7B + o3",
+      "direction": null,
+      "value": "OSWorld Verified"
+     },
+     {
+      "index": 2,
+      "group": "OSWorld Verified",
+      "header": "GTA1-7B + GPT5.2",
+      "direction": null,
+      "value": "OSWorld Verified"
+     },
+     {
+      "index": 3,
+      "group": "^2 Bench",
+      "header": "o4-mini",
+      "direction": null,
+      "value": "^2 Bench"
+     },
+     {
+      "index": 4,
+      "group": "SpreadsheetBench",
+      "header": "o4-mini",
+      "direction": null,
+      "value": "SpreadsheetBench"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "GTA1-7B + o3"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "GTA1-7B + GPT5.2"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "o4-mini"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "o4-mini Baseline"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "53.30"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "63.04"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "56.63"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "44.30 Cognee"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "46.70"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "58.55"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "57.71"
+     },
+     {
+      "index": 16,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "42.10 Agent-Mem"
+     },
+     {
+      "index": 17,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "43.83"
+     },
+     {
+      "index": 18,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "57.28"
+     },
+     {
+      "index": 19,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "52.69"
+     },
+     {
+      "index": 20,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "42.00 ~"
+     },
+     {
+      "index": 21,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "61.70"
+     },
+     {
+      "index": 22,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "68.34"
+     },
+     {
+      "index": 23,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "62.50"
+     },
+     {
+      "index": 24,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "48.50"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "GTA1-7B",
+     "backbone_quote": "Table~\\ref{tab:main_comparison} summarizes performance across all three benchmarks. \\method~outperforms every baseline on every benchmark, achieving absolute gains of +8.4 on \\benchosworld~(GTA1-7B+o3), +5.3 (GTA1-7B+GPT5.2), +5.87 on \\benchtau, and +4.2 on \\benchss.",
+     "method_type_reason": "BREW is a single agent system that constructs and uses a knowledge base for agent-environment tasks; it is not an environment/harness and no inter-agent communication is described. It is the solver being evaluated on SpreadsheetBench.",
+     "score_settings": [
+      {
+       "setting": "o4-mini",
+       "score": "48.50",
+       "quote": "Baseline       & 53.30 & 63.04 & 56.63 & 44.30 \\\\\nCognee         & 46.70 & 58.55 & 57.71 & 42.10 \\\\\nAgent-Mem      & 43.83 & 57.28 & 52.69 & 42.00 \\\\ \\midrule\n\\method~ & \\textbf{61.70} & \\textbf{68.34} & \\textbf{62.50} & \\textbf{48.50} \\\\",
+       "verified": true
+      }
+     ],
+     "score_evidence_quote": "Baseline       & 53.30 & 63.04 & 56.63 & 44.30 \\\\\nCognee         & 46.70 & 58.55 & 57.71 & 42.10 \\\\\nAgent-Mem      & 43.83 & 57.28 & 52.69 & 42.00 \\\\ \\midrule\n\\method~ & \\textbf{61.70} & \\textbf{68.34} & \\textbf{62.50} & \\textbf{48.50} \\\\",
+     "benchmark_binding_quote": "Table~\\ref{tab:main_comparison} summarizes performance across all three benchmarks.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\textbf{Method} & \\textbf{OSWorld Verified} & \\textbf{OSWorld Verified} & \\textbf{$\\tau^2$ Bench} & \\textbf{SpreadsheetBench} \\\\ ",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "Baseline       & 53.30 & 63.04 & 56.63 & 44.30 \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "We report task success rate for OSWorld, ratio of independent successes, and first-testcase pass rate for OSWorld Verified, $\\tau^2$ Bench, and SpreadsheetBench,",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "sampling": "single",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt reports benchmark results and setup, but does not provide runnable code or enough detail to reproduce the full evaluation harness.",
+     "parent_score": "44.30",
+     "confidence": 0.93
+    },
+    "n_changed": 15
+   },
+   "backbone": "o4-mini",
+   "year": 2025,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.20297",
+   "sysk": "brew"
+  },
+  {
+   "m": "TabClaw",
+   "s": "0.288",
+   "n": 28.799999999999997,
+   "sd": "28.8",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": null,
+   "metric": "Soft Acc.; Hard Acc.",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Soft Acc.; Hard Acc.",
+    "why": "this row reports Soft Acc.; Hard Acc.; this benchmark is scored on overall"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) fishsure/TabClaw",
+   "url": "fishsure/TabClaw",
+   "cov": "mostly",
+   "pushed": "2026-06-10T08:22:24Z",
+   "archived": false,
+   "stars": 60,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row exactly matches the surrounding table entry for Ours / TabClaw on SpreadsheetBench, with Soft Acc. 0.288 and Hard Acc. 0.245. TabClaw is a real system name, not a fragment.",
+   "bq": "The evaluation covers SpreadsheetBench~\\cite{ma2024spreadsheetbench} for spreadsheet manipulation and reasoning, SheetCopilot~\\cite{li2023sheetcopilot} for executable spreadsheet operations, and WikiTQ~\\cite{pasupat2015compositional}, TabFact~\\cite{chen2019tabfact}, and HiTab~\\cite{cheng2021hitab} for table question answering, fact verification, and hierarchical table reasoning.",
+   "sq": "Ours & TabClaw        & 0.288 & 0.245 & 0.998 & 0.774 & 0.752 & 0.921 & 0.698 \\\\",
+   "ev": [
+    {
+     "quote": "The evaluation covers SpreadsheetBench~\\cite{ma2024spreadsheetbench} for spreadsheet manipulation and reasoning, SheetCopilot~\\cite{li2023sheetcopilot} for executable spreadsheet operations, and WikiTQ~\\cite{pasupat2015compositional}, TabFact~\\cite{chen2019tabfact}, and HiTab~\\cite{cheng2021hitab} for table question answering, fact verification, and hierarchical table reasoning.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Table~\\ref{tab:performance} summarizes the results.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "TabClaw: An Interactive and Self-Evolving Agent for Spreadsheet Manipulation and",
+   "arxiv": "2606.10316",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison on table and spreadsheet benchmarks.",
+    "row_group": "[l]Autonomous Agent",
+    "row_label": "Ours",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Category",
+      "header": "(lr)3-4 (lr)5-6",
+      "direction": null,
+      "value": "Ours"
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "TabClaw"
+     },
+     {
+      "index": 2,
+      "group": "SpreadsheetBench",
+      "header": "Soft Acc.",
+      "direction": null,
+      "value": "0.288"
+     },
+     {
+      "index": 3,
+      "group": "SpreadsheetBench",
+      "header": "Hard Acc.",
+      "direction": null,
+      "value": "0.245"
+     },
+     {
+      "index": 4,
+      "group": "SheetCopilot",
+      "header": "Exec@1",
+      "direction": null,
+      "value": "0.998"
+     },
+     {
+      "index": 5,
+      "group": "SheetCopilot",
+      "header": "Pass@1",
+      "direction": null,
+      "value": "0.774"
+     },
+     {
+      "index": 6,
+      "group": "2*WikiTQ",
+      "header": "2*WikiTQ",
+      "direction": null,
+      "value": "0.752"
+     },
+     {
+      "index": 7,
+      "group": "2*TabFact",
+      "header": "2*TabFact",
+      "direction": null,
+      "value": "0.921"
+     },
+     {
+      "index": 8,
+      "group": "2*HiTab",
+      "header": "2*HiTab",
+      "direction": null,
+      "value": "0.698"
+     }
+    ]
+   },
+   "col": "Soft Acc.",
+   "col_dir": null,
+   "group": "[l]Autonomous Agent",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Soft Acc.",
+     "value": "0.288",
+     "group": "SpreadsheetBench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Hard Acc.",
+     "value": "0.245",
+     "group": "SpreadsheetBench",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Exec@1",
+     "value": "0.998",
+     "group": "SheetCopilot",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass@1",
+     "value": "0.774",
+     "group": "SheetCopilot",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "2*WikiTQ",
+     "value": "0.752",
+     "group": "2*WikiTQ",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "2*TabFact",
+     "value": "0.921",
+     "group": "2*TabFact",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "2*HiTab",
+     "value": "0.698",
+     "group": "2*HiTab",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark metric is overall task accuracy, which matches the table’s \"Soft Acc.\" column.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "DeepSeek-v3.2",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.10316",
+   "sysk": "tabclaw"
+  }
+ ],
+ "boards": [
+  {
+   "url": "https://spreadsheetbench.github.io/data/leaderboard-v1-verified.json",
+   "kind": "official",
+   "col_metric": "Overall",
+   "by": "the benchmark's own team",
+   "at": "2026-08-11",
+   "n": 13,
+   "only": 13,
+   "col": "score",
+   "e": [
+    {
+     "s": "98.25",
+     "sys": "Qingqiu Agent",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "96.75",
+     "sys": "WPS AI",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "96.5",
+     "sys": "Data Analysis Agent",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "95.5",
+     "sys": "arito",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "94.25",
+     "sys": "Tetra-Beta-2",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "92.5",
+     "sys": "GPT for Excel",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "91.25",
+     "sys": "Leni",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "91.25",
+     "sys": "GRID Agent",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "91",
+     "sys": "Nobie Agent",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "86",
+     "sys": "Shortcut.ai",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "84.25",
+     "sys": "Kyra",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "82.5",
+     "sys": "Decide Agent",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "82.5",
+     "sys": "fabric-rlm (MiniMax M3)",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    }
+   ]
+  },
+  {
+   "url": "https://spreadsheetbench.github.io/data/leaderboard-v1-full.json",
+   "kind": "official",
+   "col_metric": null,
+   "by": "the benchmark's own team",
+   "at": "2026-08-11",
+   "n": 12,
+   "only": 12,
+   "col": "score",
+   "e": [
+    {
+     "s": "83.11",
+     "sys": "Qingqiu Agent",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "73.46",
+     "sys": "WPS AI (Seed 2.0)",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "70.48",
+     "sys": "Gemini in Google Sheets",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "68.86",
+     "sys": "Univer",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "66.89",
+     "sys": "灵犀",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "62.9",
+     "sys": "Bluebox",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "59.25",
+     "sys": "Shortcut.ai",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "57.2",
+     "sys": "Copilot in Excel (Agent Mode)",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "45.5",
+     "sys": "ChatGPT Agent w/ .xlsx",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "42.9",
+     "sys": "Claude Files Opus 4.1",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "35.3",
+     "sys": "ChatGPT Agent",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "23.3",
+     "sys": "OpenAI o3",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    }
+   ]
+  },
+  {
+   "url": "https://spreadsheetbench.github.io/data/leaderboard-v2-full.json",
+   "kind": "official",
+   "col_metric": null,
+   "by": "the benchmark's own team",
+   "at": "2026-08-11",
+   "n": 8,
+   "only": 8,
+   "col": "score",
+   "e": [
+    {
+     "s": "34.89",
+     "sys": "Claude Opus 4.6",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "26.79",
+     "sys": "GPT-5.2",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "23.68",
+     "sys": "Gemini 3.1 Pro",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "17.14",
+     "sys": "GLM-5.0",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "15.58",
+     "sys": "Deepseek-V3.2",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "14.64",
+     "sys": "Kimi K2.5",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "11.22",
+     "sys": "Qwen3.5-397B-A17B",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "7.17",
+     "sys": "MiniMax M2.5",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    }
+   ]
+  }
+ ],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 3,
+ "legitimacy": "ok",
+ "independent_adopters": 14,
+ "official": true,
+ "board_failed": null
+}

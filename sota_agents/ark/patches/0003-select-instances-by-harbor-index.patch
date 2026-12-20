@@ -1,0 +1,22 @@
+Patch against ARK, https://github.com/mims-harvard/ark, commit
+8d3191b9de1ebf05a69ff88821edd08fc050760b. The upstream repository has no LICENSE file; its README
+states: "ARK is released under the MIT License." The context and removed lines are upstream code;
+the added lines are modifications made for the paper's comparison.
+
+diff --git a/utils.py b/utils.py
+index 02e5294..baa6358 100644
+--- a/utils.py
++++ b/utils.py
+@@ -120,6 +120,12 @@ def iterate_qas(graph_name: str, split: str | None = None, limit=None):
+             int(line.strip()) for line in open(base / "split" / f"{split}.index")
+         ]
+         qas = qas.iloc[split_indices]
++        # patch 0003: ARK_INSTANCE_INDICES="i,j,k" selects positions in the split, in the
++        # given order. Position i is benchmark instance i (instance i = the i-th line of test.index), so each
++        # record joins the coding agent's trial by id, and a seeded sample drawn before the run fixes which ones run.
++        sel = os.environ.get("ARK_INSTANCE_INDICES")
++        if sel:
++            qas = qas.iloc[[int(x) for x in sel.split(",") if x.strip()]]
+ 
+     question_ids = qas["id"].tolist()
+     questions = qas["query"].tolist()

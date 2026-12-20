@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Alignment record of a SOTA agent",
+  "description": "Which experimental variables are held equal between this purpose-built agent and the coding agent, and for the ones that are not, why. The point is that 'is the comparison fair' becomes something a checker reads rather than something a paragraph asserts. A variable left out of `variables` is treated as UNDECLARED and reported as such -- silence is not alignment.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["comparator_id", "benchmark", "reference_arm", "variables"],
+  "properties": {
+    "comparator_id": { "type": "string" },
+    "benchmark": { "type": "string" },
+    "reference_arm": {
+      "type": "string",
+      "description": "The arm this is aligned AGAINST, e.g. 'codex@gpt-5.6-sol,effort=medium'. Alignment is a relation, so it is meaningless without naming the other side."
+    },
+    "variables": {
+      "type": "object",
+      "description": "One entry per controlled variable. The keys below are the minimum set; an agent may add its own.",
+      "additionalProperties": { "$ref": "#/$defs/variable" },
+      "required": [
+        "benchmark_instances",
+        "answer_key",
+        "grader",
+        "backbone_model",
+        "reasoning_effort",
+        "sampling",
+        "execution_environment",
+        "network_policy",
+        "tool_surface",
+        "compute_budget"
+      ]
+    },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "variable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "detail"],
+      "properties": {
+        "status": {
+          "enum": ["identical", "equivalent", "differs", "not_applicable"],
+          "description": "identical: literally the same artifact or setting. equivalent: different mechanism, same effect, and you can say why. differs: not aligned -- `reason` is then required and the difference must reach the write-up. not_applicable: the variable does not exist for this agent."
+        },
+        "detail": {
+          "type": "string",
+          "description": "What the value actually is on both sides. 'aligned' on its own is not a detail."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Required when status is `differs`: why it was not aligned, and whether the difference is part of the method under test or an unpaid debt."
+        },
+        "is_method_boundary": {
+          "type": "boolean",
+          "description": "True when the difference IS the thing being measured -- an agent's own embedding model, evolved population or optimized prompt. Such a difference must not be 'fixed' by giving the same component to the coding agent; doing so would compare two copies of the purpose-built agent. False or absent means the difference is environmental and should have been aligned."
+        },
+        "evidence": {
+          "type": "string",
+          "description": "Where this was checked: a file path, a command, a config key."
+        }
+      }
+    }
+  }
+}

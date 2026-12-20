@@ -1,0 +1,58 @@
+{
+  "benchmark_id": "multihiertt",
+  "source": "real_dataset",
+  "split": "dev",
+  "n_instances": 1044,
+  "evaluator_pattern": "dual scorer: the SOTA agent's answers_match (headline) + the official MultiHiertt EM/F1 (alongside)",
+  "evaluator_source": "Both scorers are vendored and called; neither is reimplemented. (1) Headline, the column the published 71.17 sits on: UBC-NLP/MoCA-Agent @f8004486749f7061e4f426320f71283e66a649a2, mocafin/executor.py::answers_match with mocafin/config.py for its EXECUTION_TIMEOUT import, vendored as _official_moca_executor.py and _official_moca_config.py and loaded under a synthetic `mocafin` package so the relative import resolves. It is called as mocafin/evaluate.py::_run_one calls it for this track: source='multihiertt', eval_protocol='default', tolerance=0.01, no --percent_normalize. (2) Alongside, the benchmark's own metric: psunlpgroup/MultiHiertt @45bd9ccdf3142ea059bd5e69c0afb83437fa539c, evaluate.py::evaluation_prediction_result plus utils/utils.py, utils/program_generation_utils.py and utils/span_selection_utils.py, vendored as _official_mh_*.py and loaded under a synthetic `utils` package. The official top-level entry point is invoked per instance on a one-item dataset; it loops over examples independently and divides by their count, so a one-item call returns that item's contribution to the full-set score. The official str_to_num is not patched; gold_is_negative is recorded per instance instead.",
+  "arms": {
+    "key": "instance_result.arm",
+    "values": {
+      "arithmetic": 842,
+      "span_selection": 202
+    },
+    "ordering": "released dev.json order, in which the two arms are interleaved (index 0 is span_selection, index 1 is arithmetic)",
+    "note": "MultiHiertt divides into an arithmetic arm (gold is a number, gold DSL program non-empty) and a span_selection arm (gold is a string, gold program empty), and the official scorer takes a different branch for each. The emitter refuses a prefix that would drop a whole arm. The arm is stored in gold only, never in the agent-visible instance, because it tells whether the answer is a number or a span."
+  },
+  "resources_used": [
+    "https://huggingface.co/datasets/yilunzhao/MultiHiertt (revision f18473da528dede3d9ce2274366d9ee8102ea0fd, multihiertt_data/dev.json, 36,118,558 bytes, md5 aa73b7ebb90f93de0f7ae13381055921)",
+    "https://github.com/psunlpgroup/MultiHiertt (commit 45bd9ccdf3142ea059bd5e69c0afb83437fa539c)",
+    "https://github.com/UBC-NLP/MoCA-Agent (commit f8004486749f7061e4f426320f71283e66a649a2)"
+  ],
+  "environment_pip": [],
+  "source_digests_sha256": {
+    "multihiertt_dev.json": "0100d9d6832901d0c8ffa3141e548e51c98ecf3ac144407f90d8182ab3bcb0a7"
+  },
+  "null_solver": {
+    "strategy": "A solver that never reads the document. Three variants were run end to end through this evaluator over all 1,044 instances: submit nothing; submit one fixed constant for every item (sweeping every distinct gold string plus the usual constants); and read only the question and echo the last year it names.",
+    "n": 1044,
+    "mean_score": 0.0766,
+    "expected_on_published_task": 0.0766,
+    "per_metric": {
+      "moca_answer_accuracy": [
+        0.0,
+        7.66
+      ],
+      "official_em_score": [
+        0.0,
+        1.15
+      ],
+      "official_f1_score": [
+        0.0,
+        1.17
+      ]
+    },
+    "derivation": "Headline (moca_answer_accuracy): the best constant answer scores 80/1044 = 7.66%, because the scorer's 1% relative tolerance accepts every gold value within 1% of the constant. Official columns: the best constant scores EM 1.15 / F1 1.17. A solver that submits nothing scores 0.00 on every column, and a question-only solver that echoes the last year named in the question scores below the best constant. Read a headline number against 7.66, not against 0. The pair in each per_metric entry is [measured on the materialized set, expected on the published task].",
+    "units": "per_metric holds percentages, matching the columns aggregate() returns. mean_score and expected_on_published_task are the headline floor on the 0-1 mean-reward scale, because the run report compares those two fields against a mean of per-instance rewards."
+  },
+  "limitations": [
+    "The headline is the SOTA agent's scorer, not the benchmark's, because the published 71.17 is measured with it. MoCA-Agent's 'Answer Accuracy' (answers_match: 1% relative tolerance, x100 and /100 both accepted, whole-string equality for spans) is neither MultiHiertt EM nor F1. aggregate() returns moca_answer_accuracy and reports official_em and official_f1 alongside, per arm and overall. Do not compare an official EM or F1 number with 71.17, or a headline number with MultiHiertt's own published EM/F1 figures.",
+    "The official columns are capped at 90.61. The submission format is a final answer with no DSL program, which is the SOTA agent's output shape. On that branch the official str_to_num strips the minus sign before math.isclose, so no negative gold of the arithmetic arm can match. A perfect oracle scores official EM 90.61 / F1 90.61 and headline 100.00. The vendored scorer is not patched.",
+    "The official scorer disagrees with its own answer key on 20 of the 842 arithmetic items, because str_to_num also strips '-' and '%' from program literals. With answer-only submissions every instance is scored against the stored answer, never against a re-executed program.",
+    "MoCA-Agent counts an item as correct only if its synthesized program executed and the answer matched. This task reads one answer from /workspace/answer.json and cannot check that a program produced it, so that condition is not applied to the coding agent.",
+    "data/document.json carries the released table_description map (cell id -> sentence), which the SOTA agent's loader does not read. It is official input, contains no gold, and is derived from the tables.",
+    "The answer conventions in the task instruction are the SOTA agent's own, quoted from mocafin/prompts.py: one final value, decimal fraction rather than percentage points, yes/no rather than booleans, no tuples or lists, at least 4 significant figures.",
+    "k=1: one pass per instance, no sampling and no voting, as in the SOTA agent's published run.",
+    "The split is dev because the test answers are private; dev is also what the SOTA agent reports, so eval_n and emit_n are both the full 1,044."
+  ]
+}

@@ -1,0 +1,49 @@
+Patch against MoCA-Agent, https://github.com/UBC-NLP/MoCA-Agent, commit
+f8004486749f7061e4f426320f71283e66a649a2. MoCA-Agent is licensed under the MIT License, Copyright (c) 2026 The MoCA-Fin Authors
+(licenses/MIT-MoCA-Agent.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/mocafin/llm_client.py b/mocafin/llm_client.py
+index 6157d49..dc14f23 100644
+--- a/mocafin/llm_client.py
++++ b/mocafin/llm_client.py
+@@ -10,6 +10,7 @@ the rest of the agent code path is unchanged.
+ 
+ from __future__ import annotations
+ 
++import os
+ import time
+ from typing import Any
+ 
+@@ -130,13 +131,28 @@ class AzureChatClient:
+         if effective_max_tokens and effective_max_tokens > 0:
+             kwargs["max_tokens"] = effective_max_tokens
+ 
++        # `temperature` is omitted when the endpoint refuses it. Added for the
++        # comparison with a coding agent, not upstream. gpt-5.6-sol serves only its default and
++        # 400s on any explicit value; MOCAFIN_TEMPERATURE alone cannot help because call sites
++        # pass 0.0 explicitly for the deterministic paths, overriding the default.
++        #
++        # DEVIATION: upstream varies temperature by call site (0.2 default, 0.0 where it wants
++        # determinism) and none of that survives. This is MoCA-Agent's scaffold under a backbone
++        # with no temperature, not MoCA-Agent's configuration. The coding agent runs under the
++        # identical constraint, so it does not make the comparison unfair -- but a result must not
++        # be read as "the scaffold does not help" without saying which was measured.
++        _omit_temp = os.environ.get("MOCAFIN_OMIT_TEMPERATURE", "1") != "0"
++
+         while True:
+             try:
++                _call_kwargs = dict(kwargs)
++                if not _omit_temp:
++                    _call_kwargs["temperature"] = (
++                        self.temperature if temperature is None else temperature)
+                 response = self.client.chat.completions.create(
+                     model=self.deployment_name,
+                     messages=messages,
+-                    temperature=self.temperature if temperature is None else temperature,
+-                    **kwargs,
++                    **_call_kwargs,
+                 )
+                 msg = response.choices[0].message
+                 content = msg.content or ""

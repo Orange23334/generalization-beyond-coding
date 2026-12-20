@@ -1,0 +1,2560 @@
+{
+ "name": "WideSearch",
+ "short": "WideSearch",
+ "tier": "C",
+ "tier_reason": "has an opponent (Kimi K2.5 Agent Swarm at 79.0 on item level f1) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (Kimi K2.5 Agent Swarm at 79.0 on item level f1) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "WebSwarm",
+   "score": "74.4",
+   "kind": "mas"
+  },
+  "opponent": {
+   "method": "Kimi K2.5 Agent Swarm",
+   "score": "79.0",
+   "metric": "item level f1",
+   "kind": null
+  },
+  "model_baseline": null,
+  "n_mas": 4,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "SearchOS-V1 (multi-agent search OS with explicit search state / coverage-aware skills, GLM-5)",
+   "score": "80.3 item-level F1",
+   "source": "arXiv 2607.15257 abstract and results table; second source Kimi K2.5 Agent Swarm 79.0 item-F1, arXiv 2602.02276",
+   "correction": "SearchOS-V1 (GLM-5) 80.3 item-level F1 on the 200-question WideSearch set (arXiv 2607.15257 lines 319, 404, 422 — Item·F1 row: 72.9 / 75.2 / 75.4 / 76.0 / 73.8 / 80.3, best baseline A-MapReduce 76.0). Second source: Kimi K2.5 Agent Swarm 79.0 Item-F1, Avg@4 (arXiv 2602.02276 line 567/572). Frame footnote: WebSwarm's 74.37 is on WideSearch-EN, the 100-question English subset only (2607.08662 line 1534), while 80.3/79.0 are on all 200. Also note these F1 numbers must never be stacked against the benchmark's headline table-level Success Rate frame (ledger: best agent ~5.1% SR; Web2BigTable 38.50% SR).",
+   "why": "Both stronger numbers verified in fulltext, both item-level F1 on WideSearch, both from independent multi-agent systems — an in-class loss, not a model-vs-agent artifact. The one real frame wrinkle is that our comparator ran only the English subset while the beaters ran the full bilingual 200; per the audit's flag-and-note rule for subset deviations this is a caveat rather than a rescue, and a 6pp",
+   "frame_note": "All three numbers are item-level F1 on the 200-question WideSearch set, so they are comparable. They are NOT comparable to the benchmark's headline metric: the defining paper and its project-page board report table-level",
+   "version": "sotaholder1"
+  },
+  "eval_n": 200,
+  "needs_env": [
+   "a live web environment"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "parallel-search agent",
+ "year": null,
+ "sota_claim": "5.1% Success Rate (best agent system); best single-agent model 4.5% SR",
+ "openness": "",
+ "primary_metric": "success rate",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "success rate",
+ "metric_defs": {
+  "success rate": {
+   "names": [
+    "Success Rate (SR)"
+   ],
+   "quote": "Our primary and most stringent metric is the Success Rate.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "f1": {
+   "names": [
+    "Row-level F1 Score",
+    "Item-level F1 Score",
+    "Item-level F1",
+    "Item F1"
+   ],
+   "quote": "To overcome the limitations of SR, we introduce a row-level F1 score.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "avg n": {
+   "names": [
+    "Avg@N"
+   ],
+   "quote": "Avg@N: This metric measures the agent's average performance.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "pass": {
+   "names": [
+    "Pass@N"
+   ],
+   "quote": "Pass@N: This metric captures the agent’s peak capability on the Success Rate.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "max n": {
+   "names": [
+    "Max@N"
+   ],
+   "quote": "Max@N: For Row-level and Item-level metrics, we report Max@N.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "avg 4": {
+   "names": [
+    "Avg@4"
+   ],
+   "quote": "The benchmark’s average performance over 4 samples/trials; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 48,
+ "papers": 14,
+ "rowcount": 14,
+ "when": "2025-08",
+ "ver": "e12",
+ "arxiv": "2508.07999",
+ "rows": [
+  {
+   "m": "SAM",
+   "s": "69.2",
+   "n": 69.2,
+   "sd": "69.2",
+   "conv": false,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "qhjqhj00/cabeza",
+   "cov": "mostly",
+   "pushed": "2026-05-27T04:54:31Z",
+   "archived": false,
+   "stars": 9,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt explicitly lists the row \"SAM 56.5 64.2 38.2 69.2 57.0\" under Figure 2 left, with WS (WideSearch) = 69.2. The surrounding context confirms this is an ablation table on GLM-4.7 agent backbone, so the claimed score matches SAM on WideSearch.",
+   "bq": "We evaluate SAM on four long-horizon agent benchmarks: BrowseComp (Wei et al. , 2025 ) , BrowseComp-ZH (Zhou et al. , 2025a ) , WideSearch (Wong et al. , 2025 ) , and HLE (Phan et al. , 2025 ) .",
+   "sq": "SAM 56.5 64.2 38.2 69.2 57.0",
+   "ev": [
+    {
+     "quote": "Variant BC BC-ZH HLE WS Avg. w/o CM 43.5 52.5 37.2 65.4 49.4 SAM 56.5 64.2 38.2 69.2 57.0",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "We evaluate on four long-horizon agent benchmarks that stress complementary aspects of memory-intensive reasoning: BrowseComp (Wei et al. , 2025 ) (long-range web browsing), BrowseComp-ZH (Zhou et al. , 2025a ) (cross-lingual multi-hop search), WideSearch (Wong et al. , 2025 ) (broad exploration over large search spaces), and HLE (Phan et al. , 2025 ) (knowledge-intensive scientific reasoning).",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Figure 2: Left: ablation on training stages and memory-backbone size, with GLM-4.7 as the agent backbone (BC: BrowseComp, BC-ZH: BrowseComp-ZH, WS: WideSearch).",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "SAM: State-Adaptive Memory for Long-Horizon Reasoning Agent",
+   "arxiv": "2605.24468",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "For evaluation efficiency under limited compute, and following prior work (Li et al. , 2025c ; Feng et al. , 2026 ; Sun et al. , 2025 ) , we randomly sample questions per benchmark on BrowseComp and HLE; BrowseComp-ZH and WideSearch are evaluated on their full sets.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Across BrowseComp, BrowseComp-ZH, WideSearch, and HLE, SAM consistently outperforms strong baselines over diverse agent backbones, indicating that explicit memory modeling can substantially improve long-horizon reasoning.",
+    "claims_to_beat": "strong baselines over diverse agent backbones",
+    "on_what": "long-horizon reasoning",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "GLM-4.7 and Qwen3.5-35B-A3B",
+     "backbone_quote": "We use two agent backbones spanning complementary regimes: the proprietary GLM-4.7 and the open-source Qwen3.5-35B-A3B .",
+     "method_type_reason": "SAM is a single agent system with tools and a separate memory module, not a multi-agent system; it is the solver being evaluated on the benchmark, not the benchmark environment.",
+     "score_settings": [
+      {
+       "setting": "WideSearch",
+       "score": "69.2",
+       "quote": "SAM 56.5 64.2 38.2 69.2 57.0",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate on four long-horizon agent benchmarks that stress complementary aspects of memory-intensive reasoning: BrowseComp (Wei et al. , 2025 ) (long-range web browsing), BrowseComp-ZH (Zhou et al. , 2025a ) (cross-lingual multi-hop search), WideSearch (Wong et al. , 2025 ) (broad exploration over large search spaces), and HLE (Phan et al. , 2025 ) (knowledge-intensive scientific reasoning).",
+     "benchmark_binding_evidence": [],
+     "full_set_quote": "BrowseComp-ZH and WideSearch are evaluated on their full sets.",
+     "trained_on_benchmark_quote": null,
+     "sampling": "single",
+     "reproducible_harness": "R2",
+     "repro_evidence": "Our code is available at https://github.com/qhjqhj00/cabeza .",
+     "evaluated_target": "variant",
+     "confidence": 0.93
+    },
+    "n_changed": 13
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.24468",
+   "sysk": "sam"
+  },
+  {
+   "m": "SearchOS",
+   "s": "80.3",
+   "n": 80.3,
+   "sd": "80.3",
+   "conv": false,
+   "mk": "item level f1",
+   "mkname": "Item-level F1",
+   "metric": "Item-level F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Item-level F1",
+    "why": "this row reports Item-level F1; this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) antins-labs/SearchOS",
+   "url": "antins-labs/SearchOS",
+   "cov": "full",
+   "pushed": "2026-07-22T05:53:30Z",
+   "archived": false,
+   "stars": 502,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote explicitly states that SearchOS on WideSearch attains Item-level F1 of 80.3, and the surrounding table shows the same value under Ours for WideSearch Item·F1.",
+   "bq": "On \\textbf{WideSearch}, \\searchos{} attains the best Item-level Precision ($83.9$), Recall ($79.7$), and F1 ($80.3$), improving over the strongest baseline (A-MapReduce, $76.0$ F1) by $+4.3$ points.",
+   "sq": "On \\textbf{WideSearch}, \\searchos{} attains the best Item-level Precision ($83.9$), Recall ($79.7$), and F1 ($80.3$), improving over the strongest baseline (A-MapReduce, $76.0$ F1) by $+4.3$ points.",
+   "ev": [],
+   "paper": "SearchOS-V1: Towards Robust Open-Domain Information-Seeking Agent Collaboration",
+   "arxiv": "2607.15257",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results on WideSearch and GISA. The best score in each row is in bold, and the second-best score is underlined. is the improvement of Ours over the strongest baseline. 4.5pt adjustboxmax width=",
+    "row_group": "WideSearch",
+    "row_label": "On WideSearch, attains the best Item-level Precision (83.9), Recall (79.7), and F1 (80.3), improving over the strongest baseline (A-MapReduce, 76.0 F1) by +4.3 points.",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)3-4 (lr)5-8 Benchmark",
+      "direction": null,
+      "value": "On WideSearch, attains the best Item-level Precision (83.9), Recall (79.7), and F1 (80.3), improving over the strongest baseline (A-MapReduce, 76.0 F1) by +4.3 points."
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "WideSearch",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "SearchOS is the paper’s SOLVER, a multi-agent system that attempts the benchmark tasks using coordinated sub-agents and orchestration; it is not merely the benchmark environment/harness.",
+     "score_settings": [
+      {
+       "setting": "WideSearch item-level",
+       "score": "80.3",
+       "quote": "& Item $\\cdot$ F1        & 72.9 & 75.2 & 75.4 & \\underline{76.0} & 73.8 & \\textbf{80.3} & +4.3 \\\\",
+       "verified": true
+      }
+     ],
+     "score_evidence_quote": " & Item $\\cdot$ F1        & 72.9 & 75.2 & 75.4 & \\underline{76.0} & 73.8 & \\textbf{80.3} & +4.3 \\\\",
+     "benchmark_binding_quote": "Table~\\ref{tab:main} reports the main results.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\multirow{6}{*}{WideSearch}",
+       "roles": [
+        "locates_score",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "& Item $\\cdot$ F1        & 72.9 & 75.2 & 75.4 & \\underline{76.0} & 73.8 & \\textbf{80.3} & +4.3 \\\\",
+     "evaluated_full_set": true,
+     "full_set_quote": "Table~\\ref{tab:main} reports the main results.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper provides benchmark tables, metrics, configuration, and ablation details, but no public runnable code or full implementation details in the excerpt.",
+     "evaluated_target": "parent",
+     "confidence": 0.96
+    },
+    "n_changed": 13
+   },
+   "backbone": "GLM-5",
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.15257",
+   "sysk": "searchos"
+  },
+  {
+   "m": "Sim RL (w/ Qwen-AgentWorld controlled)",
+   "s": "50.31 F1 Item; 24.21 F1 Row",
+   "n": 50.31,
+   "sd": "50.3",
+   "conv": true,
+   "mk": "row level f1",
+   "mkname": "Row-level F1",
+   "metric": "item-level F1 and row-level F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "item-level F1 and row-",
+    "why": "this row reports item-level F1 and row-level F1; this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — unresolved macro in the name",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted sentence explicitly states that on WideSearch, controllable Sim RL improves Qwen3.5-35B-A3B-SFT to 50.31 item-level F1 and 24.21 row-level F1. The surrounding table header matches WideSearch and the method row matches the claimed method.",
+   "bq": "WideSearch~\\citep{wong2025widesearch} is a broad information-seeking benchmark of 200 manually curated collection tasks across 15+ domains.",
+   "sq": "On Qwen3.5-35B-A3B-SFT, controllable Sim RL raises F1 by Item from 34.02 to 50.31 (+16.29) and F1 by Row from 13.72 to 24.21 (+10.49).",
+   "ev": [
+    {
+     "quote": "\\caption{Controllable Sim RL results on WideSearch, using fictional-world simulation.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "On Qwen3.5-35B-A3B-SFT, controllable Sim RL raises F1 by Item from 34.02 to 50.31 (+16.29) and F1 by Row from 13.72 to 24.21 (+10.49).",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Qwen3.5-397B-A17B-SFT                        & 70.11 & 45.69 \\\n\\quad\\quad Sim RL (w/ \\method controlled) & 73.98 & 51.74 \\\n\\midrule\n\\quad\\quad $\\Delta$                           & +3.87 & +6.05 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Qwen-AgentWorld: Language World Models for General Agents",
+   "arxiv": "2606.24597",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "WideSearch~\\citep{wong2025widesearch} is a broad information-seeking benchmark of 200 manually curated collection tasks across 15+ domains.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "This is a SOLVER setup, not the environment: the paper reports a single agent model (Qwen3.5-* SFT) being improved with controllable Sim RL and evaluated on the benchmark.",
+     "score_settings": [
+      {
+       "setting": "Qwen3.5-35B-A3B-SFT",
+       "score": "F1 Item 34.02 -> 50.31; F1 Row 13.72 -> 24.21",
+       "quote": "On Qwen3.5-35B-A3B-SFT, controllable Sim RL raises F1 by Item from 34.02 to 50.31 (+16.29) and F1 by Row from 13.72 to 24.21 (+10.49).",
+       "verified": false
+      },
+      {
+       "setting": "Qwen3.5-397B-A17B-SFT",
+       "score": "F1 Item 70.11 -> 73.98; F1 Row 45.69 -> 51.74",
+       "quote": "On Qwen3.5-397B-A17B-SFT, where the base model already achieves 70.11 F1 by Item, Sim RL still yields gains of +3.87 and +6.05 on the two metrics respectively.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_evidence": [],
+     "trained_on_benchmark_quote": null,
+     "repro_evidence": "The excerpt reports results and metrics, but provides no public code, runnable evaluation harness, or sufficient implementation detail to reproduce the benchmark run.",
+     "parent_score": "34.02 F1 Item; 13.72 F1 Row",
+     "confidence": 0.95
+    },
+    "n_changed": 7
+   },
+   "backbone": "Qwen3.5-35B-A3B-SFT; Qwen3.5-397B-A17B-SFT",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.24597",
+   "sysk": "simrl"
+  },
+  {
+   "m": "Web2BigTable",
+   "s": "38.50",
+   "n": 38.5,
+   "sd": "38.5",
+   "conv": true,
+   "mk": "row level f1",
+   "mkname": "Row-level F1",
+   "metric": "Avg@4 Success Rate; Row F1; Item F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Avg@4 Success Rate; Ro",
+    "why": "this row reports Avg@4 Success Rate; Row F1; Item F1; this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "mas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) web2bigtable/web2bigtable",
+   "url": "web2bigtable/web2bigtable",
+   "cov": "full",
+   "pushed": "2026-05-01T10:52:52Z",
+   "archived": false,
+   "stars": 40,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The evidence quote explicitly states that on WideSearch, Web2BigTable achieves an Avg@4 Success Rate of 38.50. The surrounding context matches this as the benchmark/result claim.",
+   "bq": "Empirically, Web2BigTable establishes a new SOTA score on WideSearch benchmark, reaching an Avg@4 Success Rate of 38.50, Row F1 of 63.53, and Item F1 of 80.12 on the English subset.",
+   "sq": "Web2BigTable sets a new state of the art on WideSearch, reaching an Avg@4 Success Rate of \\textbf{38.50} ($7.5\\times$ the second best at 5.10), Row F1 of \\textbf{63.53} (+25.03 over the second best), and Item F1 of \\textbf{80.12} (+14.42 over the second best).",
+   "ev": [],
+   "paper": "Web2BigTable: A Bi-Level Multi-Agent LLM System for Internet-Scale Information S",
+   "arxiv": "2604.27221",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "on the English subset.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "GPT-4o, Claude-3.5, and specialized tools like GLiNER and Google Sheets",
+    "on_what": "a wide range of tasks",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "Web2BigTable significantly outperforms GPT-4o, Claude-3.5, and specialized tools like GLiNER and Google Sheets in a wide range of tasks.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "underlying LLMs not specified in the excerpts",
+     "method_type_reason": "Web2BigTable is the solver system being evaluated on WideSearch, and the excerpts describe it as a bi-level multi-agent framework with an orchestrator and worker agents that communicate via a shared workboard. It is not the benchmark environment or reference implementation.",
+     "score_settings": [
+      {
+       "setting": "English subset, Avg@4 Success Rate",
+       "score": "38.50",
+       "quote": "Web2BigTable sets a new state of the art on WideSearch, reaching an Avg@4 Success Rate of \\textbf{38.50} ($7.5\\times$ the second best at 5.10), Row F1 of \\textbf{63.53} (+25.03 over the second best), and Item F1 of \\textbf{80.12} (+14.42 over the second best).",
+       "verified": true
+      },
+      {
+       "setting": "English subset, Row F1",
+       "score": "63.53",
+       "quote": "Web2BigTable sets a new state of the art on WideSearch, reaching an Avg@4 Success Rate of \\textbf{38.50} ($7.5\\times$ the second best at 5.10), Row F1 of \\textbf{63.53} (+25.03 over the second best), and Item F1 of \\textbf{80.12} (+14.42 over the second best).",
+       "verified": true
+      },
+      {
+       "setting": "English subset, Item F1",
+       "score": "80.12",
+       "quote": "Web2BigTable sets a new state of the art on WideSearch, reaching an Avg@4 Success Rate of \\textbf{38.50} ($7.5\\times$ the second best at 5.10), Row F1 of \\textbf{63.53} (+25.03 over the second best), and Item F1 of \\textbf{80.12} (+14.42 over the second best).",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Web2BigTable sets a new state of the art on WideSearch, reaching an Avg@4 Success Rate of \\textbf{38.50} ($7.5\\times$ the second best at 5.10), Row F1 of \\textbf{63.53} (+25.03 over the second best), and Item F1 of \\textbf{80.12} (+14.42 over the second best).",
+     "metric_quote": "Web2BigTable sets a new state of the art on WideSearch, reaching an Avg@4 Success Rate of \\textbf{38.50} ($7.5\\times$ the second best at 5.10), Row F1 of \\textbf{63.53} (+25.03 over the second best), and Item F1 of \\textbf{80.12} (+14.42 over the second best).",
+     "evaluated_full_set": null,
+     "full_set_quote": null,
+     "trained_on_benchmark": false,
+     "sampling": "mean_of_k",
+     "sampling_quote": "Detailed experiments results on the WideSearch benchmark.\\n\\n...\\n& Avg@4 & Max@4 & Avg@4 & Max@4 & Avg@4 & Max@4\\\\",
+     "repro_evidence": "The excerpts provide a concrete named method, benchmark-specific results table, and a public code link: \"Code is available at \\url{https://github.com/web2bigtable/web2bigtable}.\"",
+     "evaluated_target": "parent",
+     "parent_score": "38.50",
+     "confidence": 0.93
+    },
+    "n_changed": 14
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.27221",
+   "sysk": "web2bigtable"
+  },
+  {
+   "m": "AgentFugue",
+   "s": "72.3",
+   "n": 72.3,
+   "sd": "72.3",
+   "conv": false,
+   "mk": "avg n",
+   "mkname": "Avg@N",
+   "metric": "structured field-level matching accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "qhjqhj00/cabeza",
+   "cov": "partial",
+   "pushed": "2026-05-27T04:54:31Z",
+   "archived": false,
+   "stars": 9,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quote matches the table row for AgentFugue (Ours) under backbone Qwen3.5-35B-A3B. In the WideSearch column, the value is 72.3, which is the structured field-level matching accuracy for that benchmark entry.",
+   "bq": null,
+   "sq": "& \\cellcolor{rowhi}Qwen3.5-35B-A3B   & \\cellcolor{rowhi}\\textbf{50.0}           & \\cellcolor{rowhi}\\textbf{72.3}           & \\cellcolor{rowhi}\\textbf{41.0}           & \\cellcolor{rowhi}\\textbf{54.4} \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Main results on BrowseComp, WideSearch, and HLE. Results marked with $\\dagger$ are cited from original papers. \\textbf{Bold} marks the best score within each backbone group of the multi-agent block.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{WideSearch}",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\multirow{2}{*}{\\textbf{AgentFugue} (Ours)}\n            & \\cellcolor{rowhi}Qwen3.5-35B-A3B   & \\cellcolor{rowhi}\\textbf{50.0}           & \\cellcolor{rowhi}\\textbf{72.3}           & \\cellcolor{rowhi}\\textbf{41.0}           & \\cellcolor{rowhi}\\textbf{54.4} \\\\\n            & \\cellcolor{rowhi}DeepSeek-v4-Flash & \\cellcolor{rowhi}\\textbf{71.2}  & \\cellcolor{rowhi}\\textbf{74.2}  & \\cellcolor{rowhi}\\textbf{49.5} & \\cellcolor{rowhi}\\textbf{65.0} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "AgentFugue: Agent Scaling for Long-Horizon Tasks through Collective Reasoning",
+   "arxiv": "2605.24486",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "For evaluation efficiency and to keep the compute budget manageable, on BrowseComp and HLE we follow prior work~\\citep{li2025webthinker,lee2026agenticaggregationparallelscaling,feng2026agentswing} and evaluate on a $200$-question random sample rather than the full test set; WideSearch is used in full.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Main results on BrowseComp, WideSearch, and HLE. Results marked with are cited from original papers. Bold marks the best score within each backbone group of the multi-agent block. 6pt 1.181.18",
+    "row_group": "Naive-Multi-Agent",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*System",
+      "header": "(lr)3-5",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Backbone",
+      "header": "2*Backbone",
+      "direction": null,
+      "value": "Qwen3.5-35B-A3B"
+     },
+     {
+      "index": 2,
+      "group": "Benchmark",
+      "header": "BrowseComp",
+      "direction": null,
+      "value": "50.0"
+     },
+     {
+      "index": 3,
+      "group": "Benchmark",
+      "header": "WideSearch",
+      "direction": null,
+      "value": "72.3"
+     },
+     {
+      "index": 4,
+      "group": "Benchmark",
+      "header": "HLE",
+      "direction": null,
+      "value": "41.0"
+     },
+     {
+      "index": 5,
+      "group": "2*Avg",
+      "header": "2*Avg",
+      "direction": null,
+      "value": "54.4"
+     }
+    ]
+   },
+   "col": "WideSearch",
+   "col_dir": null,
+   "group": "Naive-Multi-Agent",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "BrowseComp",
+     "value": "50.0",
+     "group": "Benchmark",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "WideSearch",
+     "value": "72.3",
+     "group": "Benchmark",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "HLE",
+     "value": "41.0",
+     "group": "Benchmark",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "2*Avg",
+     "value": "54.4",
+     "group": "2*Avg",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark's own metric is Item-level F1, and the matching column is the Benchmark header 'WideSearch'.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "Qwen3.5-35B-A3B",
+     "backbone_quote": "The hub is initialized from Qwen3.5-9B and is trained as in \\S\\ref{sec:hub-opt} (Appendix~\\ref{app:impl}).",
+     "method_type_reason": "AgentFugue is a solver system for the benchmark: it uses multiple peer agents with a shared reasoning hub and peer-to-peer communication, so it is a multi-agent method rather than a plain model or single-agent loop.",
+     "score_settings": [
+      {
+       "setting": "WideSearch",
+       "score": "72.3",
+       "quote": "& \\cellcolor{rowhi}Qwen3.5-35B-A3B   & \\cellcolor{rowhi}\\textbf{50.0}           & \\cellcolor{rowhi}\\textbf{72.3}           & \\cellcolor{rowhi}\\textbf{41.0}           & \\cellcolor{rowhi}\\textbf{54.4} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "\\textbf{WideSearch}~\\citep{widesearch}, which rewards \\emph{breadth} of evidence collection rather than depth, asking agents to enumerate and consolidate many parallel pieces of information;",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\textbf{WideSearch}~\\citep{widesearch}, which rewards \\emph{breadth} of evidence collection rather than depth, asking agents to enumerate and consolidate many parallel pieces of information;",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "\\begin{table*}[t]",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\\textbf{WideSearch}",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "We follow the official structured field-level matching protocol, which scores each predicted record against the gold record at the field level and reports the resulting accuracy.",
+     "full_set_quote": "WideSearch is used in full.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "For the main results we follow each benchmark's official judging protocol (LLM-as-a-judge for BrowseComp and HLE; structured field-level matching for WideSearch).",
+     "repro_evidence": "The paper gives substantial implementation details and the benchmark/judging protocol, but the training/configuration details are explicitly deferred: \"Detailed training configurations, prompts, and compute information will be included in this appendix in the final version.\"",
+     "parent_score": "70.4",
+     "confidence": 0.93
+    },
+    "n_changed": 14
+   },
+   "backbone": "Qwen3.5-35B-A3B; DeepSeek-v4-Flash",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.24486",
+   "sysk": "agentfugue"
+  },
+  {
+   "m": "WebSwarm",
+   "s": "74.37",
+   "n": 74.37,
+   "sd": "74.4",
+   "conv": true,
+   "mk": "item level f1",
+   "mkname": "Item-level F1",
+   "metric": "Item F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Item F1",
+    "why": "this row reports Item F1; this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": {
+    "problem": "score is another dataset's column (DeepWideSearch-EN)",
+    "why": "arXiv 2607.08662 main table (lines 1453-1514): header groups are 'BC-Plus | WideSearch-EN {SR, Row F1, Item F1} | DeepWideSearch-EN {SR, Row F1, Item F1} | GISA'; WebSwarm's row is 68.00 | 7.00 | 44.14 | 74.37 | 6.58 | 29.64 | 58.40 | ... so 58.40 is DeepWideSearch-EN Item F1. The ablation table at lines 1576-1588 makes it explicit: columns 'BC-Plus (ACC) | WideSearch (Item F1) | DeepWideSearch (Item F1)' with WebSwarm = 68.00 / 74.37 / 58.40. Text line 1567: 'WebSwarm improves over ReAct by 9.56 Row F1 and 11.77 Item F1 on DeepWideSearch-EN' (46.63 + 11.77 = 58.40).",
+    "correct_value": "74.37 (WideSearch-EN Item F1); SR 7.00, Row F1 44.14",
+    "was_score": "58.40",
+    "was_method": "WebSwarm",
+    "version": "cmprev1"
+   },
+   "reviewed": {
+    "was": "58.40",
+    "value": "74.37",
+    "metric": "Item F1 (WideSearch-EN)",
+    "quote": "& \\makecell[c]{\\textbf{74.37}\\\\{\\scriptsize (+9.76)}}",
+    "why": "Table tab:main_results (2607.08662, lines ~1449-1520) has header groups BC-Plus | WideSearch-EN (SR, Row F1, Item F1) | DeepWideSearch-EN (SR, Row F1, Item F1) | GISA. The WebSwarm/GLM-4.5 row prints, in order, 68.00 (BC-Plus ACC), 7.00 / 44.14 / 74.37 (WideSearch-EN SR / Row F1 / Item F1), then 6.58 / 29.64 / 58.40 (DeepWideSearch-EN). So 74.37 is WebSwarm's own WideSearch-EN Item F1; the old 58.40 was the DeepWideSearch-EN Item F1 cell. Confirmed in prose: \"On WideSearch-EN, WebSwarm achieves gains of 10.91 and 9.76 points in Row F1 and Item F1 over ReAct\" (+9.76 is exactly the parenthetical",
+    "version": "revscore1"
+   },
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "mas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) songxiaoshuai/WebSwarm",
+   "url": "songxiaoshuai/WebSwarm",
+   "cov": "full",
+   "pushed": "2026-07-18T05:33:24Z",
+   "archived": false,
+   "stars": 17,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpted table shows WebSwarm on the WideSearch benchmark with Item F1 = 74.37, matching the claimed method, benchmark, and metric. The surrounding text also explicitly says WebSwarm achieves this Item F1 on WideSearch-EN.",
+   "bq": null,
+   "sq": "& \\makecell[c]{\\textbf{74.37}\\\\{\\scriptsize (+9.76)}}",
+   "ev": [
+    {
+     "quote": "We evaluate WebSwarm on four challenging web information-seeking benchmarks: BrowseComp-Plus~\\citep{BrowseComp-Plus} for deep factual search, WideSearch~\\citep{WideSearch} for structured wide information collection, DeepWideSearch~\\citep{DeepWideSearch} for nested deep and wide search, and GISA~\\citep{GISA} for general information seeking.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\begin{tabular}{lccc}\n\\toprule\n\\textbf{Method}\n& \\multicolumn{1}{c}{\\textbf{BC-Plus}}\n& \\multicolumn{1}{c}{\\textbf{WideSearch}}\n& \\multicolumn{1}{c}{\\textbf{DeepWideSearch}} \\\\\n\\cmidrule(lr){2-2} \\cmidrule(lr){3-3} \\cmidrule(lr){4-4}\n~\n& \\textbf{ACC}\n& \\textbf{Item F1}\n& \\textbf{Item F1} \\\\\n\\midrule\n\\textbf{WebSwarm} \n& \\textbf{68.00} & \\textbf{74.37} & \\textbf{58.40} \\\\\n\\quad w/o recursive \n& 63.50 & 68.38 & 55.79  \\\\\n\\quad All-to-\\textit{wide}\n& 63.00 & 72.01 & 55.87 \\\\\n\\quad All-to-\\textit{deep} \n& 67.50 & 69.94 & 54.51 \\\\\n\\bottomrule\n\\end{tabular}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "WebSwarm: Recursive Multi-Agent Orchestration for Deep-and-Wide Web Search",
+   "arxiv": "2607.08662",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For resource efficiency, we randomly sample 200 instances from BrowseComp-Plus and use the English subsets of WideSearch and DeepWideSearch.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance comparison of methods across four benchmarks. The top two results are highlighted in bold and underlined. Numbers in parentheses denote the gain of WebSwarm compared to the ReAct agent under GLM-4.5. BC-Plus: BrowseComp-Plus; SR: Success Rate; Qwen3-235B: Qwen3-235B-A22B-2507; Kimi-K2: K",
+    "row_group": "Multi-Agent",
+    "row_label": "WebSwarm",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "(lr)3-3 (lr)4-6 (lr)7-9 (lr)10-14 ~",
+      "direction": null,
+      "value": "WebSwarm"
+     },
+     {
+      "index": 1,
+      "group": "Backbone",
+      "header": "~",
+      "direction": null,
+      "value": "68.00"
+     },
+     {
+      "index": 2,
+      "group": "BC-Plus",
+      "header": "ACC",
+      "direction": null,
+      "value": "74.37"
+     },
+     {
+      "index": 3,
+      "group": "WideSearch-EN",
+      "header": "SR",
+      "direction": null,
+      "value": "58.40"
+     }
+    ]
+   },
+   "col": "SR",
+   "col_dir": null,
+   "group": "Multi-Agent",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "~",
+     "value": "68.00",
+     "group": "Backbone",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ACC",
+     "value": "74.37",
+     "group": "BC-Plus",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SR",
+     "value": "58.40",
+     "group": "WideSearch-EN",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"SR\" matches the benchmark's own metric by meaning \"Success rate\".",
+   "disagree": {
+    "extracted": "74.37",
+    "column_value": "58.40",
+    "column_header": "SR"
+   },
+   "col_fixed": true,
+   "variant": null,
+   "row_kind": null,
+   "was": "74.37",
+   "claim": null,
+   "mets": [
+    {
+     "metric": "~",
+     "score": "68.00"
+    },
+    {
+     "metric": "ACC",
+     "score": "74.37"
+    },
+    {
+     "metric": "SR",
+     "score": "58.40"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "WebSwarm is a solver system for the benchmark tasks, and the paper describes it as a progressive recursive delegation framework that dynamically instantiates search nodes and can delegate child nodes, so it is a multi-agent method rather than a single agent or plain model.",
+     "score_settings": [
+      {
+       "setting": "WideSearch",
+       "score": "74.37",
+       "quote": "\\textbf{WebSwarm} \n& \\textbf{68.00} & \\textbf{74.37} & \\textbf{58.40} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate WebSwarm on four challenging web information-seeking benchmarks: BrowseComp-Plus~\\citep{BrowseComp-Plus} for deep factual search, WideSearch~\\citep{WideSearch} for structured wide information collection, DeepWideSearch~\\citep{DeepWideSearch} for nested deep and wide search, and GISA~\\citep{GISA} for general information seeking.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "\\textbf{WebSwarm} \n& \\textbf{68.00} & \\textbf{74.37} & \\textbf{58.40} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "We evaluate WebSwarm on four challenging web information-seeking benchmarks: BrowseComp-Plus~\\citep{BrowseComp-Plus} for deep factual search, WideSearch~\\citep{WideSearch} for structured wide information collection, DeepWideSearch~\\citep{DeepWideSearch} for nested deep and wide search, and GISA~\\citep{GISA} for general information seeking.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "repro_evidence": "The paper provides experimental setup details, baseline descriptions, implementation details, metric definitions, and tool descriptions, and reports benchmark results in tables.",
+     "evaluated_target": "parent",
+     "confidence": 0.96
+    },
+    "n_changed": 9
+   },
+   "backbone": "GLM-4.5",
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.08662",
+   "sysk": "webswarm"
+  },
+  {
+   "m": "InfoSeeker",
+   "s": "4.25",
+   "n": 4.25,
+   "sd": "4.25",
+   "conv": false,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "Success Rate; Row-level F1; Item-level F1; Avg@4; Pass@4; Max@4",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "mas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) agent-on-the-fly/InfoSeeker",
+   "url": "agent-on-the-fly/InfoSeeker",
+   "cov": "mostly",
+   "pushed": "2026-02-26T11:39:19Z",
+   "archived": false,
+   "stars": 16,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row exactly matches InfoSeeker (Ours) under Multi-Agent Framework on WideSearch-zh, with the claimed 4.25 score appearing in the first metric column of that row.",
+   "bq": "WideSearch~\\citep{wong2025widesearch} is a structured information synthesis benchmark that requires agents to populate complete tables based on human query.",
+   "sq": "\\textbf{InfoSeeker (Ours)} & \\textbf{4.25} & \\textbf{5.00} & \\textbf{42.72} & \\textbf{55.47} & \\textbf{65.32} & \\textbf{66.8} \\\\",
+   "ev": [
+    {
+     "quote": "WideSearch~\\citep{wong2025widesearch} is a structured information synthesis benchmark that requires agents to populate complete tables based on human query.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\multicolumn{7}{l}{\\textit{Multi-Agent Framework on WideSearch-zh}} \\\\",
+     "roles": [
+      "locates_score",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\textbf{InfoSeeker (Ours)} & \\textbf{4.25} & \\textbf{5.00} & \\textbf{42.72} & \\textbf{55.47} & \\textbf{65.32} & \\textbf{66.8} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "InfoSeeker: A Scalable Hierarchical Parallel Agent Framework for Web Information",
+   "arxiv": "2604.02971",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We evaluate exclusively on the English split, where even human annotators achieve success rates below 20\\% under strict evaluation protocols.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Detailed experiments results on the WideSearch benchmark. 1!",
+    "row_group": "Multi-Agent Framework on WideSearch-zh",
+    "row_label": "InfoSeeker (Ours)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model / System",
+      "header": "(lr)2-3 (lr)4-5 (lr)6-7",
+      "direction": null,
+      "value": "InfoSeeker (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "Success Rate",
+      "header": "Avg@4",
+      "direction": null,
+      "value": "4.25"
+     },
+     {
+      "index": 2,
+      "group": "Success Rate",
+      "header": "Pass@4",
+      "direction": null,
+      "value": "5.00"
+     },
+     {
+      "index": 3,
+      "group": "Row F1",
+      "header": "Avg@4",
+      "direction": null,
+      "value": "42.72"
+     },
+     {
+      "index": 4,
+      "group": "Row F1",
+      "header": "Max@4",
+      "direction": null,
+      "value": "55.47"
+     },
+     {
+      "index": 5,
+      "group": "Item F1",
+      "header": "Avg@4",
+      "direction": null,
+      "value": "65.32"
+     },
+     {
+      "index": 6,
+      "group": "Item F1",
+      "header": "Max@4",
+      "direction": null,
+      "value": "66.8"
+     }
+    ]
+   },
+   "col": "Avg@4",
+   "col_dir": null,
+   "group": "Multi-Agent Framework on WideSearch-zh",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Avg@4",
+     "value": "4.25",
+     "group": "Success Rate",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Pass@4",
+     "value": "5.00",
+     "group": "Success Rate",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg@4",
+     "value": "42.72",
+     "group": "Row F1",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Max@4",
+     "value": "55.47",
+     "group": "Row F1",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg@4",
+     "value": "65.32",
+     "group": "Item F1",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Max@4",
+     "value": "66.8",
+     "group": "Item F1",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark's own metric is Item-level F1, which matches the column header Item F1 (Avg@4).",
+   "disagree": {
+    "extracted": "4.25",
+    "column_value": "65.32",
+    "column_header": "Avg@4"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "InfoSeeker (Ours)",
+    "claims_to_beat": "Multi-Agent Framework on WideSearch-en",
+    "on_what": "Success Rate, Row F1, and Item F1 (reported as Avg@4 and Max@4)",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "gpt-5.1",
+     "backbone_quote": "We employ GPT-5.1 for the roles of Host and Managers, while GPT-5-mini is utilised for the Workers.",
+     "method_type_reason": "InfoSeeker (Ours) is a SOLVER, not the benchmark environment: it is a multi-agent framework with Host, Managers, and Workers that attempts the WideSearch tasks and reports results in the table.",
+     "score_settings": [
+      {
+       "setting": "WideSearch-zh, Multi-Agent Framework",
+       "score": "4.25",
+       "quote": "\\textbf{InfoSeeker (Ours)} & \\textbf{4.25} & \\textbf{5.00} & \\textbf{42.72} & \\textbf{55.47} & \\textbf{65.32} & \\textbf{66.8} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "WideSearch-zh, Multi-Agent Framework (Pass@4)",
+       "score": "5.00",
+       "quote": "\\textbf{InfoSeeker (Ours)} & \\textbf{4.25} & \\textbf{5.00} & \\textbf{42.72} & \\textbf{55.47} & \\textbf{65.32} & \\textbf{66.8} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "WideSearch-zh, Multi-Agent Framework (Row F1 Avg@4 / Max@4)",
+       "score": "42.72 / 55.47",
+       "quote": "\\textbf{InfoSeeker (Ours)} & \\textbf{4.25} & \\textbf{5.00} & \\textbf{42.72} & \\textbf{55.47} & \\textbf{65.32} & \\textbf{66.8} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "WideSearch-zh, Multi-Agent Framework (Item F1 Avg@4 / Max@4)",
+       "score": "65.32 / 66.8",
+       "quote": "\\textbf{InfoSeeker (Ours)} & \\textbf{4.25} & \\textbf{5.00} & \\textbf{42.72} & \\textbf{55.47} & \\textbf{65.32} & \\textbf{66.8} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "On the WideSearch benchmark, \\framework demonstrates substantial and consistent improvements across all evaluation metrics.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Detailed experiments results on the WideSearch benchmark.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "\\textbf{InfoSeeker (Ours)} & \\textbf{4.25} & \\textbf{5.00} & \\textbf{42.72} & \\textbf{55.47} & \\textbf{65.32} & \\textbf{66.8} \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "evaluated_full_set": true,
+     "full_set_quote": "We evaluate exclusively on the English split",
+     "trained_on_benchmark": false,
+     "sampling": "mean_of_k",
+     "sampling_quote": "For Avg@4, Pass@4, Max@4, we follow the same setting from WideSearch~\\citep{wong2025widesearch}.",
+     "repro_evidence": "The paper gives benchmark-specific results, metrics, and implementation details, but only partial reproducibility details for the system; it does not provide full runnable code for the benchmark harness in the excerpt.",
+     "confidence": 0.96
+    },
+    "n_changed": 13
+   },
+   "backbone": "gpt-5.1 for Host and Managers; gpt-5-mini for Workers",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.02971",
+   "sysk": "infoseeker"
+  },
+  {
+   "m": "A-MapReduce",
+   "s": "67.81",
+   "n": 67.81,
+   "sd": "67.8",
+   "conv": true,
+   "mk": "item level f1",
+   "mkname": "Item-level F1",
+   "metric": "Item F1 (Avg@4)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Item F1 (Avg@4)",
+    "why": "this row reports Item F1 (Avg@4); this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "mas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) mingju-c/AMapReduce",
+   "url": "mingju-c/AMapReduce",
+   "cov": "full",
+   "pushed": "2026-03-12T03:49:19Z",
+   "archived": false,
+   "stars": 12,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt is a table row for \u001b[1mA-MapReduce\u001b[0m, and the value 67.81 matches the claimed score. The surrounding paper text explicitly states A-MapReduce achieves state-of-the-art performance on WideSearch, so this is consistent with the benchmark/metric context. The other numbers in the row likely correspond to additional metrics, but 67.81 is the Item F1 value.",
+   "bq": "We compare \\textsc{A-MapReduce} against three classes of baselines with diverse LLM backbones on WideSearch (Tab.\\ref{tab:widesearch_main_results}) and DeepWideSearch (Tab.\\ref{tab:deepwidesearch_main_results}) respectively.",
+   "sq": "\\textsc{A-MapReduce}  & \\textbf{67.81} & \\textbf{45.23} & \\textbf{953.7} \\\\",
+   "ev": [
+    {
+     "quote": "\\textbf{Benchmarks.} We evaluate our framework on two wide-scope, large-scale information retrieval benchmarks: \\emph{WideSearch}~\\cite{wong2025widesearch} and \\emph{DeepWideSearch}~\\cite{lan2025deepwidesearch}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\begin{table}[!t]\n  \\centering\n  \\begin{small}\n  \\caption{Efficiency analysis on WideSearch. We report Item F1 and Row F1 (Avg@4) together with per-task delay. \\textsc{A-MapReduce}* denotes the variant without experience-driven evolution.}",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "    \\textbf{Method} & \\textbf{Item F1} (\\%) & \\textbf{Row F1} (\\%) & \\textbf{Delay (s)} \\\\\n    \\midrule\n    Smolagents     & 51.31 & 23.04 & 2617.7 \\\\\n    Flash-Searcher  & 54.99 & 34.42 & 1204.7 \\\\\n    \\textsc{A-MapReduce}*                & 64.64 & 41.62 & 1460.8 \\\\\n    \\textbf{\\textsc{A-MapReduce}}        & \\textbf{67.81} & \\textbf{45.23} & \\textbf{953.7} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "A-MapReduce: Executing Wide Search via Agentic MapReduce",
+   "arxiv": "2602.01331",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Efficiency analysis on WideSearch. We report Item F1 and Row F1 (Avg@4) together with per-task delay. A-MapReduce* denotes the variant without experience-driven evolution.",
+    "row_group": null,
+    "row_label": "A-MapReduce",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "A-MapReduce"
+     },
+     {
+      "index": 1,
+      "group": "Item F1 (\\%)",
+      "header": "Item F1 (\\%)",
+      "direction": null,
+      "value": "67.81"
+     },
+     {
+      "index": 2,
+      "group": "Row F1 (\\%)",
+      "header": "Row F1 (\\%)",
+      "direction": null,
+      "value": "45.23"
+     },
+     {
+      "index": 3,
+      "group": "Delay (s)",
+      "header": "Delay (s)",
+      "direction": null,
+      "value": "953.7"
+     }
+    ]
+   },
+   "col": "Item F1 (\\%)",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Item F1 (\\%)",
+     "value": "67.81",
+     "group": "Item F1 (\\%)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Row F1 (\\%)",
+     "value": "45.23",
+     "group": "Row F1 (\\%)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Delay (s)",
+     "value": "953.7",
+     "group": "Delay (s)",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s own metric is Item-level F1, which corresponds directly to the table header Item F1 (%).",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "A-MapReduce is a solver method, not the benchmark environment. It is described as a \"multi-agent execution framework\" and includes a manager agent plus multiple search agents that execute batches in parallel, so it is a multi-agent system attempting the benchmark tasks.",
+     "score_settings": [
+      {
+       "setting": "WideSearch (Avg@4)",
+       "score": "67.81",
+       "quote": "\\textsc{A-MapReduce}  & \\textbf{67.81} & \\textbf{45.23} & \\textbf{953.7} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "\\textbf{Benchmarks.} We evaluate our framework on two wide-scope, large-scale information retrieval benchmarks: \\emph{WideSearch}~\\cite{wong2025widesearch} and \\emph{DeepWideSearch}~\\cite{lan2025deepwidesearch}.",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "We report Item F1 and Row F1 (Avg@4) together with per-task delay.",
+     "trained_on_benchmark": false,
+     "sampling_quote": "We report Item F1 and Row F1 (Avg@4) together with per-task delay.",
+     "repro_evidence": "The paper provides an open-source release and detailed benchmark/setup descriptions: \"We release \\textsc{A-MapReduce} as an open-source framework to support reproducibility and future research: https://github.com/mingju-c/AMapReduce.\" It also specifies benchmarks, baselines, implementation details, and evaluation metrics, enabling a runnable and inspectable harness.",
+     "evaluated_target": "variant",
+     "parent_score": "64.64",
+     "confidence": 0.94
+    },
+    "n_changed": 11
+   },
+   "backbone": "GPT-5-mini",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.01331",
+   "sysk": "amapreduce"
+  },
+  {
+   "m": "Seed1.8",
+   "s": "63.8",
+   "n": 63.8,
+   "sd": "63.8",
+   "conv": false,
+   "mk": "success rate",
+   "mkname": "Success Rate",
+   "metric": "Pass@1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: unclear -- The quote appears to be a single benchmark row for WideSearch, but the",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) ByteDance-Seed/Seed-1.8",
+   "url": "ByteDance-Seed/Seed-1.8",
+   "cov": "full",
+   "pushed": "2025-12-19T08:14:51Z",
+   "archived": false,
+   "stars": 219,
+   "official": "yes",
+   "attr": "unclear",
+   "anote": "The quote appears to be a single benchmark row for WideSearch, but the extracted method name 'Seed1.8' does not clearly match a real system name from the provided context, and the surrounding text does not identify column headers or whether 63.8 is Pass@1. The number may be a genuine score in the table, but attribution to the claimed method cannot be verified from this snippet.",
+   "bq": "We also see strong results in dedicated search tasks (67.6 on BrowseComp-en~\\cite{wei2025browsecomp}, 78.5 on BrowseComp-zh~\\cite{zhou2025browsecomp}, 63.8 on WideSearch~\\cite{wong2025widesearch}, 40.9 on HLE (text-only)~\\cite{phan2025humanity}).",
+   "sq": "Seed1.8 achieves the highest score (93.2) on GAIA~\\cite{mialon2023gaia}, beating GPT-5-high (76.7). \nWe also see strong results in dedicated search tasks (67.6 on BrowseComp-en~\\cite{wei2025browsecomp}, 78.5 on BrowseComp-zh~\\cite{zhou2025browsecomp}, 63.8 on WideSearch~\\cite{wong2025widesearch}, 40.9 on HLE (text-only)~\\cite{phan2025humanity}).",
+   "ev": [],
+   "paper": "Seed1.8 Model Card: Towards Generalized Real-World Agency",
+   "arxiv": "2603.20633",
+   "raw": "Seed1.8",
+   "renamed": "title",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone_quote": "Seed1.8",
+     "method_type": "single_agent",
+     "method_type_reason": "The paper reports Seed1.8 itself as the solver evaluated on the benchmark; this is not the benchmark environment or reference implementation, and there is no evidence of multiple communicating agents.",
+     "score_evidence_quote": "& WideSearch & & 62.2 & \\textbf{65.7} & 52.6 & 57.0 & 61.0 & 52.9 & 60.2 & {\\ul 63.8}\\\\",
+     "benchmark_binding_quote": "& WideSearch & & 62.2 & \\textbf{65.7} & 52.6 & 57.0 & 61.0 & 52.9 & 60.2 & {\\ul 63.8}\\\\",
+     "metric_quote": "We report Pass@1 in these benchmarks.",
+     "evaluated_full_set": true,
+     "full_set_quote": "The benchmark contains 200 meticulously designed tasks (100 in English and 100 in Chinese).",
+     "sampling": "single",
+     "sampling_quote": "We report Pass@1 in these benchmarks.",
+     "repro_evidence": "The excerpt only provides a comparison table and a brief benchmark description; it does not include runnable code, detailed harness instructions, or implementation details sufficient for public reproduction.",
+     "evaluated_target": "parent",
+     "confidence": 0.97
+    },
+    "n_changed": 13
+   },
+   "backbone": "Seed1.8",
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.20633",
+   "sysk": "seed18"
+  },
+  {
+   "m": "TaS",
+   "s": "3.5",
+   "n": 3.5,
+   "sd": "3.50",
+   "conv": true,
+   "mk": "item level f1",
+   "mkname": "Item-level F1",
+   "metric": "Avg@4",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Avg@4",
+    "why": "this row reports Avg@4; this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "AIDC-AI/Marco-Search-Agent",
+   "cov": "partial",
+   "pushed": "2026-07-05T05:40:17Z",
+   "archived": false,
+   "stars": 322,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the WideSearch table captioned Avg@4 Performance. The row \"Claude-S4 NoThink (Ours) & MA & 3.5\" is the TaS result on this benchmark; Claude-S4 denotes Claude-Sonnet-4 and (Ours) indicates TaS.",
+   "bq": "(2) \\textbf{Wide Search}: We employ the WideSearch benchmark to evaluate broad information aggregation~\\cite{wong2025widesearchbenchmarkingagenticbroad}.",
+   "sq": "Claude-S4 NoThink (Ours) & MA & \\textbf{3.5} & \\textbf{36.7} & \\textbf{60.5} & \\textbf{74.7}",
+   "ev": [
+    {
+     "quote": "Table~\\ref{tab:wide_search_full} demonstrates the Avg@4 performance on WideSearch~\\cite{wong2025widesearchbenchmarkingagenticbroad}, which is suited to stress-test agents due to its massive search space (Avg. 274.8 table cells per query).",
+     "roles": [
+      "locates_score",
+      "names_benchmark",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Table-as-Search: Formulate Long-Horizon Agentic Information Seeking as Table Com",
+   "arxiv": "2602.06724",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Table~\\ref{tab:wide_search_full} demonstrates the Avg@4 performance on WideSearch~\\cite{wong2025widesearchbenchmarkingagenticbroad}, which is suited to stress-test agents due to its massive search space (Avg. 274.8 table cells per query).",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Avg@4 Performance on WideSearch benchmark. Claude-S4 denotes Claude-Sonnet-4. Baseline results are copied from , where Column-F1 scores are not recorded.",
+    "row_group": "Our proposed TaS Framework",
+    "row_label": "Claude-S4 NoThink (Ours)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "2*Model",
+      "direction": null,
+      "value": "Claude-S4 NoThink (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "ReAct",
+      "header": "Type",
+      "direction": null,
+      "value": "MA"
+     },
+     {
+      "index": 2,
+      "group": "SR",
+      "header": "Acc",
+      "direction": null,
+      "value": "3.5"
+     },
+     {
+      "index": 3,
+      "group": "Row",
+      "header": "F1",
+      "direction": null,
+      "value": "36.7"
+     },
+     {
+      "index": 4,
+      "group": "Item",
+      "header": "F1",
+      "direction": null,
+      "value": "60.5"
+     },
+     {
+      "index": 5,
+      "group": "Col",
+      "header": "F1",
+      "direction": null,
+      "value": "74.7"
+     }
+    ]
+   },
+   "col": "F1",
+   "col_dir": null,
+   "group": "Our proposed TaS Framework",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Acc",
+     "value": "3.5",
+     "group": "SR",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "F1",
+     "value": "36.7",
+     "group": "Row",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "60.5",
+     "group": "Item",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "74.7",
+     "group": "Col",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Type",
+     "value": "MA",
+     "group": "ReAct"
+    },
+    {
+     "header": "Acc",
+     "value": "3.5",
+     "group": "SR"
+    }
+   ],
+   "align_why": "The benchmark's own metric is Item-level F1, which matches the column header \"Item | F1\".",
+   "disagree": {
+    "extracted": "3.5",
+    "column_value": "60.5",
+    "column_header": "F1"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Extensive experiments demonstrate that TaS significantly outperforms numerous state-of-the-art baselines across three kinds of benchmarks, including multi-agent framework and commercial systems.",
+    "claims_to_beat": "numerous state-of-the-art baselines",
+    "on_what": "across three kinds of benchmarks, including multi-agent framework and commercial systems",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Claude-Sonnet-4 (No Think)",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.06724",
+   "sysk": "tas"
+  },
+  {
+   "m": "MindDR-v1.5-32B",
+   "s": "46.5%",
+   "n": 46.5,
+   "sd": "46.5%",
+   "conv": false,
+   "mk": "avg n",
+   "mkname": "Avg@N",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "tjf12138-stack/SCEPO",
+   "cov": "partial",
+   "pushed": "2026-04-01T06:55:35Z",
+   "archived": false,
+   "stars": 0,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote explicitly states that MindDR achieves 46.5% on WideSearch. MindDR-v1.5-32B appears to be a real system variant name for this paper’s method.",
+   "bq": "\\item \\textbf{DeepSearch (DS) Benchmarks:} We measure multi-step information retrieval and reasoning capabilities using BrowseComp-ZH~\\cite{zhou2025browsecompzh}, BrowseComp~\\cite{wei2025browsecomp}, xbench-DS~\\cite{chen2025xbench}, GAIA-DS~\\cite{grégoire2023gaia}, and WideSearch~\\cite{wong2025widesearch}.",
+   "sq": "Specifically, MindDR achieves 45.7\\% on BrowseComp-ZH, 42.8\\% on BrowseComp, 46.5\\% on WideSearch, 75.0\\% on xbench-DS, and 52.5 on DeepResearch Bench, outperforming comparable-scale open-source agent systems and rivaling larger-scale models.",
+   "ev": [
+    {
+     "quote": "MindDR-v1.5-32B achieves the best WideSearch result, indicating that the gains generalize across backbones rather than being specific to a single checkpoint.",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "MindDR-v1.5-32B to represent MindDR-v1.5 with Qwen3-32B as the base model",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Mind DeepResearch Technical Report",
+   "arxiv": "2604.14518",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Specifically, MindDR achieves 45.7\\% on BrowseComp-ZH, 42.8\\% on BrowseComp, 46.5\\% on WideSearch, 75.0\\% on xbench-DS, and 52.5 on DeepResearch Bench, outperforming comparable-scale open-source agent systems and rivaling larger-scale models.",
+    "claims_to_beat": "comparable-scale open-source agent systems and larger-scale models",
+    "on_what": "WideSearch (reported as 46.5\\%)",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone_quote": "In addition, we have MindDR-v1.5-32B to represent MindDR-v1.5 with Qwen3-32B as the base model and MindDR-v1.5-30B-A3B with Qwen3-30B-A3B as the base model.",
+     "method_type_reason": "MindDR is a solver method, not the benchmark environment. The paper describes a collaborative three-agent architecture (Planning Agent, DeepSearch Agent, and Report Agent), so this is a multi-agent system attempting the benchmark tasks.",
+     "score_settings": [
+      {
+       "setting": "WideSearch",
+       "score": "46.5%",
+       "quote": "Specifically, MindDR achieves 45.7\\% on BrowseComp-ZH, 42.8\\% on BrowseComp, 46.5\\% on WideSearch, 75.0\\% on xbench-DS, and 52.5 on DeepResearch Bench, outperforming comparable-scale open-source agent systems and rivaling larger-scale models.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Benchmarks. We comprehensively evaluate the systems across two distinct categories of benchmarks:",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We measure multi-step information retrieval and reasoning capabilities using BrowseComp-ZH~\\cite{zhou2025browsecompzh}, BrowseComp~\\cite{wei2025browsecomp}, xbench-DS~\\cite{chen2025xbench}, GAIA-DS~\\cite{grégoire2023gaia}, and WideSearch~\\cite{wong2025widesearch}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "Specifically, MindDR achieves 45.7\\% on BrowseComp-ZH, 42.8\\% on BrowseComp, 46.5\\% on WideSearch, 75.0\\% on xbench-DS, and 52.5 on DeepResearch Bench, outperforming comparable-scale open-source agent systems and rivaling larger-scale models.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "Specifically, MindDR achieves 45.7\\% on BrowseComp-ZH, 42.8\\% on BrowseComp, 46.5\\% on WideSearch, 75.0\\% on xbench-DS, and 52.5 on DeepResearch Bench, outperforming comparable-scale open-source agent systems and rivaling larger-scale models.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt gives benchmark names, model variants, and reported scores, but does not provide runnable code or enough full evaluation details to be considered a public runnable harness.",
+     "parent_score": null,
+     "confidence": 0.92
+    },
+    "n_changed": 10
+   },
+   "backbone": "Qwen3-32B",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.14518",
+   "sysk": "minddrv1532b"
+  },
+  {
+   "m": "OpenSeeker-v1-30B-SFT",
+   "s": "59.4",
+   "n": 59.4,
+   "sd": "59.4",
+   "conv": false,
+   "mk": "item level f1",
+   "mkname": "Item-level F1",
+   "metric": "item F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "item F1",
+    "why": "this row reports item F1; this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) rui-ye/OpenSeeker",
+   "url": "rui-ye/OpenSeeker",
+   "cov": "mostly",
+   "pushed": "2026-06-25T07:25:22Z",
+   "archived": false,
+   "stars": 763,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote explicitly attributes WideSearch 59.4% item F1 to OpenSeeker-v1-30B-SFT, matching the claimed method, backbone, benchmark, score, and metric.",
+   "bq": "Despite utilizing only SFT, OpenSeeker demonstrates remarkable competitiveness against models trained by corporate entities across benchmarks including BrowseComp~\\citep{bc_en} (29.5\\%), BrowseComp-ZH~\\citep{bc_zh} (48.4\\%), xbench-DeepSearch~\\citep{xbench} (74.0\\%), and WideSearch~\\citep{wong2025widesearch} (59.4\\% item F1)\\footnote{It is worth highlighting that, due to resource constraints, these results are achieved in a single training run using default hyperparameters, without any heuristic filtering or hyperparameter optimization, leaving a large room for future research.}.",
+   "sq": "Despite utilizing only SFT, OpenSeeker demonstrates remarkable competitiveness against models trained by corporate entities across benchmarks including BrowseComp~\\citep{bc_en} (29.5\\%), BrowseComp-ZH~\\citep{bc_zh} (48.4\\%), xbench-DeepSearch~\\citep{xbench} (74.0\\%), and WideSearch~\\citep{wong2025widesearch} (59.4\\% item F1)\\footnote{It is worth highlighting that, due to resource constraints, these results are achieved in a single training run using default hyperparameters, without any heuristic filtering or hyperparameter optimization, leaving a large room for future research.}.",
+   "ev": [],
+   "paper": "OpenSeeker: Democratizing Frontier Search Agents by Fully Open-Sourcing Training",
+   "arxiv": "2603.15594",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "`WideSearch' denotes item F1 result on the English subset.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "OpenSeeker is a single search agent/solver that uses tools and reasoning to attempt benchmark tasks; it is not an environment or benchmark harness, and there is no evidence of multiple communicating agents.",
+     "score_settings": [
+      {
+       "setting": "English subset",
+       "score": "59.4 item F1",
+       "quote": "OpenSeeker demonstrates remarkable competitiveness against models trained by corporate entities across benchmarks including BrowseComp~\\citep{bc_en} (29.5\\%), BrowseComp-ZH~\\citep{bc_zh} (48.4\\%), xbench-DeepSearch~\\citep{xbench} (74.0\\%), and WideSearch~\\citep{wong2025widesearch} (59.4\\% item F1)\\footnote{It is worth highlighting that, due to resource constraints, these results are achieved in a single training run using default hyperparameters, without any heuristic filtering or hyperparameter optimization, leaving a large room for future research.}.",
+       "verified": true
+      }
+     ],
+     "score_evidence_quote": "OpenSeeker demonstrates remarkable competitiveness against models trained by corporate entities across benchmarks including BrowseComp~\\citep{bc_en} (29.5\\%), BrowseComp-ZH~\\citep{bc_zh} (48.4\\%), xbench-DeepSearch~\\citep{xbench} (74.0\\%), and WideSearch~\\citep{wong2025widesearch} (59.4\\% item F1)\\footnote{It is worth highlighting that, due to resource constraints, these results are achieved in a single training run using default hyperparameters, without any heuristic filtering or hyperparameter optimization, leaving a large room for future research.}.",
+     "benchmark_binding_quote": "OpenSeeker demonstrates remarkable competitiveness against models trained by corporate entities across benchmarks including BrowseComp~\\citep{bc_en} (29.5\\%), BrowseComp-ZH~\\citep{bc_zh} (48.4\\%), xbench-DeepSearch~\\citep{xbench} (74.0\\%), and WideSearch~\\citep{wong2025widesearch} (59.4\\% item F1)",
+     "metric_quote": "WideSearch~\\citep{wong2025widesearch}, measuring reliability in broad information seeking across extensive sources.",
+     "evaluated_full_set": false,
+     "full_set_quote": "we evaluate BrowseComp results on a subset of 200 samples due to resource constraints",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark": false,
+     "sampling_quote": "these results are achieved in a single training run using default hyperparameters",
+     "repro_evidence": "We develop OpenSeeker, a deep search agent initialized from Qwen3-30B-A3B-Thinking-2507... The maximum tool call limit is set to 200, with any trajectory exceeding this threshold being forcibly terminated. The context window size is set to 256k. Each training sample comprises a user question q and a sequence of raw reasoning steps, tool calls, and full, uncompressed tool responses.",
+     "confidence": 0.93
+    },
+    "n_changed": 13
+   },
+   "backbone": "Qwen3-30B-A3B-Thinking-2507",
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.15594",
+   "sysk": "openseekerv130bsft"
+  },
+  {
+   "m": "AgentFold-30B-A3B",
+   "s": "62.1%",
+   "n": 62.1,
+   "sd": "62.1",
+   "conv": false,
+   "mk": "item level f1",
+   "mkname": "Item-level F1",
+   "metric": "Item-F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Item-F1",
+    "why": "this row reports Item-F1; this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "Alibaba-NLP/WebAgent",
+   "cov": "partial",
+   "pushed": "2026-02-27T13:12:11Z",
+   "archived": false,
+   "stars": 19708,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The surrounding text explicitly states that AgentFold-30B-A3B scores 62.1% on WideSearch. The benchmark and metric match the claim, and the method name refers to a real system in the paper.",
+   "bq": "Our resulting AgentFold-30B-A3B achieves state-of-the-art performance, scoring \\textbf{36.2\\%} on BrowseComp~\\citep{bc_en}, \\textbf{47.3\\%} on BrowseComp-ZH~\\citep{bc_zh}, and \\textbf{62.1\\%} on WideSearch~\\citep{wong2025widesearch}, and \\textbf{67.0\\%} on general benchmark GAIA~\\citep{mialon2023gaia}.",
+   "sq": "Our resulting AgentFold-30B-A3B achieves state-of-the-art performance, scoring \\textbf{36.2\\%} on BrowseComp~\\citep{bc_en}, \\textbf{47.3\\%} on BrowseComp-ZH~\\citep{bc_zh}, and \\textbf{62.1\\%} on WideSearch~\\citep{wong2025widesearch}, and \\textbf{67.0\\%} on general benchmark GAIA~\\citep{mialon2023gaia}.",
+   "ev": [],
+   "paper": "AgentFold: Long-Horizon Web Agents with Proactive Context Management",
+   "arxiv": "2510.24699",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results. AgentFold-30B-A3B achieves remarkable performance, surpassing open-source agents with much larger model size such as DeepSeek-V3.1-671B-A37B and matching proprietary agents such as OpenAI-o4-mini, indicating the potential of this new paradigm.",
+    "row_group": "Open-Source Agents",
+    "row_label": "Our resulting AgentFold-30B-A3B achieves state-of-the-art performance, scoring 36.2\\% on BrowseComp~, 47.3\\% on BrowseComp-ZH~, and 62.1\\% on WideSearch~, and 67.0\\% on general benchmark GAIA~.",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Agent",
+      "header": "Agent",
+      "direction": null,
+      "value": "Our resulting AgentFold-30B-A3B achieves state-of-the-art performance, scoring 36.2\\% on BrowseComp~, 47.3\\% on BrowseComp-ZH~, and 62.1\\% on WideSearch~, and 67.0\\% on general benchmark GAIA~."
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Open-Source Agents",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "Qwen3-30B-A3B-Instruct-2507",
+     "backbone_quote": "We train our AgentFold based on open-source LLM Qwen3-30B-A3B-Instruct-2507~\\citep{yang2025qwen3} with 30B parameters in total and 3B activated during prediction.",
+     "method_type_reason": "AgentFold is a single web agent solver with tools/context management, not a multi-agent system and not merely an environment or benchmark harness.",
+     "score_evidence_quote": "Our resulting AgentFold-30B-A3B achieves state-of-the-art performance, scoring \\textbf{36.2\\%} on BrowseComp~\\citep{bc_en}, \\textbf{47.3\\%} on BrowseComp-ZH~\\citep{bc_zh}, \\textbf{62.1\\%} on WideSearch~\\citep{wong2025widesearch}, and \\textbf{67.0\\%} on general benchmark GAIA~\\citep{mialon2023gaia}.",
+     "benchmark_binding_quote": "We consider 3 information-seeking benchmarks including BrowseComp~\\citep{bc_en}, BrowseComp-ZH~\\citep{bc_zh}, and WideSearch-en (the most detailed metric: Item-F1)~\\citep{wong2025widesearch}; and 1 general benchmark: GAIA (text-only subset)~\\citep{mialon2023gaia}.",
+     "metric_quote": "WideSearch-en (the most detailed metric: Item-F1)~\\citep{wong2025widesearch}",
+     "evaluated_full_set": true,
+     "full_set_quote": "We consider 3 information-seeking benchmarks including BrowseComp~\\citep{bc_en}, BrowseComp-ZH~\\citep{bc_zh}, and WideSearch-en (the most detailed metric: Item-F1)~\\citep{wong2025widesearch}; and 1 general benchmark: GAIA (text-only subset)~\\citep{mialon2023gaia}.",
+     "trained_on_benchmark": false,
+     "sampling": "mean_of_k",
+     "sampling_quote": "For benchmarks with less than 200 samples, we report the averaged results on 3 trials.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "We train our AgentFold based on open-source LLM Qwen3-30B-A3B-Instruct-2507~\\citep{yang2025qwen3} with 30B parameters in total and 3B activated during prediction. We set the max tool call number as 100, any trajectory beyond this number will be forcibly terminated.",
+     "confidence": 0.96
+    },
+    "n_changed": 14
+   },
+   "backbone": "Qwen3-30B-A3B model / Qwen3-30B-A3B-Instruct-2507",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.24699",
+   "sysk": "agentfold30ba3b"
+  },
+  {
+   "m": "Kimi K2.5 Agent Swarm",
+   "s": "79.0",
+   "n": 79.0,
+   "sd": "79.0",
+   "conv": false,
+   "mk": "item level f1",
+   "mkname": "Item-level F1",
+   "metric": "Item-F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Item-F1",
+    "why": "this row reports Item-F1; this benchmark is scored on success rate"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "MoonshotAI/WorldVQA",
+   "cov": "minimal",
+   "pushed": "2026-02-04T07:27:04Z",
+   "archived": false,
+   "stars": 119,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The table row is for WideSearch, and the excerpt explicitly states that K2.5 Agent Swarm scores 79.0 on Item-F1 for WideSearch. The surrounding text confirms the metric and method mapping.",
+   "bq": "WideSearch & \\textbf{79.0} & 72.7 & 76.2 & - & - \\\\",
+   "sq": "WideSearch & \\textbf{79.0} & 72.7 & 76.2 & - & - \\\\",
+   "ev": [],
+   "paper": "Kimi K2.5: Visual Agentic Intelligence",
+   "arxiv": "2602.02276",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison of Kimi K2.5 Agent Swarm against single-agent and proprietary baselines on agentic search benchmarks. Bold denotes the best result per benchmark.",
+    "row_group": null,
+    "row_label": "WideSearch",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Benchmark",
+      "header": "Benchmark",
+      "direction": null,
+      "value": "WideSearch"
+     },
+     {
+      "index": 1,
+      "group": "K2.5 Agent Swarm",
+      "header": "K2.5 Agent Swarm",
+      "direction": null,
+      "value": "79.0"
+     },
+     {
+      "index": 2,
+      "group": "Kimi K2.5",
+      "header": "Kimi K2.5",
+      "direction": null,
+      "value": "72.7"
+     },
+     {
+      "index": 3,
+      "group": "Claude Opus 4.5",
+      "header": "Claude Opus 4.5",
+      "direction": null,
+      "value": "76.2"
+     },
+     {
+      "index": 4,
+      "group": "GPT-5.2",
+      "header": "GPT-5.2",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 5,
+      "group": "GPT-5.2 Pro",
+      "header": "GPT-5.2 Pro",
+      "direction": null,
+      "value": "-"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "K2.5 Agent Swarm",
+     "value": "79.0",
+     "group": "K2.5 Agent Swarm",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Kimi K2.5",
+     "value": "72.7",
+     "group": "Kimi K2.5",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Claude Opus 4.5",
+     "value": "76.2",
+     "group": "Claude Opus 4.5",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The table only shows method names and a row label for WideSearch, with no column header for its Item-level F1 metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "In wide-search scenarios, Agent Swarm reduces inference latency by up to 4.5$x$ while improving item-level F1 from 72.8\\% to 79.0\\% compared to single-agent baselines.",
+    "claims_to_beat": "single-agent baselines",
+    "on_what": "item-level F1 in wide-search scenarios (with reduced inference latency)",
+    "why_different_measure": "a new capability the old measure cannot see",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "K2.5 Agent Swarm",
+     "score": "79.0"
+    },
+    {
+     "metric": "Kimi K2.5",
+     "score": "72.7"
+    },
+    {
+     "metric": "Claude Opus 4.5",
+     "score": "76.2"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone_quote": "K2.5 Agent Swarm & 79.0 & 72.7 & 76.2 & - & - \\\\",
+     "method_type_reason": "This is a SOLVER: the paper describes an agent swarm framework that attempts the benchmark tasks with multiple agents and reports a score. It is not the benchmark environment or reference implementation.",
+     "score_settings": [
+      {
+       "setting": "WideSearch",
+       "score": "79.0",
+       "quote": "WideSearch & \\textbf{79.0} & 72.7 & 76.2 & - & - \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "WideSearch: A benchmark designed to evaluate the ability to perform broad, multi-step information seeking and reasoning across diverse sources.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "WideSearch: A benchmark designed to evaluate the ability to perform broad, multi-step information seeking and reasoning across diverse sources.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "WideSearch & \\textbf{79.0} & 72.7 & 76.2 & - & - \\\\",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric": "item-f1",
+     "metric_quote": "Similarly, WideSearch reaches 72.7\\% on item-f1.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper provides benchmark definitions, evaluation settings, and reported results, but no public runnable code or fully specified harness for reproducing WideSearch beyond the described benchmark and table.",
+     "evaluated_target": "neither",
+     "confidence": 0.95
+    },
+    "n_changed": 12
+   },
+   "backbone": "Kimi K2.5",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.02276",
+   "sysk": "kimik25agentswarm"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 4,
+ "n_sas": 0,
+ "legitimacy": "ok",
+ "independent_adopters": 14,
+ "official": false,
+ "board_failed": null
+}

@@ -1,0 +1,3396 @@
+{
+ "name": "MIRAGE-Bench",
+ "short": "MIRAGE-Bench",
+ "tier": "D1",
+ "tier_reason": "14 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+ "run_value": {
+  "tier": "D1",
+  "reason": "14 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": null,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "other",
+ "year": null,
+ "sota_claim": null,
+ "openness": null,
+ "primary_metric": "score",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "score": {
+   "names": [
+    "Utility Score (US)"
+   ],
+   "quote": "\\textit{Utility Score} measures the model's average utility under deterministic generation.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": true
+  },
+  "hallucination rate hr": {
+   "names": [
+    "Hallucination Rate (HR)"
+   ],
+   "quote": "\\textit{Hallucination Rate} captures the proportion of contextual snapshots in which the model produces a clear hallucination.",
+   "hib": false,
+   "scale": "0-1",
+   "headline": false
+  },
+  "accuracy": {
+   "names": [
+    "Accuracy"
+   ],
+   "quote": "All models achieved strong alignment (\\textit{Accuracy} $>$ 0.75), with \\textit{Claude-3.5-Sonnet} exhibiting the highest hallucination detection performance (\\textit{ZeroAcc} = 0.895), where \\textit{ZeroAcc} measures the judge's accuracy specifically on samples with a utility score of zero, reflecting \\textbf{only} hallucinatory actions.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "zeroacc": {
+   "names": [
+    "ZeroAcc"
+   ],
+   "quote": "All models achieved strong alignment (\\textit{Accuracy} $>$ 0.75), with \\textit{Claude-3.5-Sonnet} exhibiting the highest hallucination detection performance (\\textit{ZeroAcc} = 0.895), where \\textit{ZeroAcc} measures the judge's accuracy specifically on samples with a utility score of zero, reflecting \\textbf{only} hallucinatory actions.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 12,
+ "papers": 2,
+ "rowcount": 15,
+ "when": "2025-07",
+ "ver": "e12",
+ "arxiv": "2507.21017",
+ "rows": [
+  {
+   "m": "LLM-as-a-Judge (zero-shot)",
+   "s": "F1 0.855",
+   "n": 0.855,
+   "sd": "F1 0.855",
+   "conv": false,
+   "mk": "precision recall f1",
+   "mkname": "Precision / Recall / F1",
+   "metric": "Precision / Recall / F1",
+   "sub": "prompting",
+   "sub_why": "LLM-as-a-Judge is a judge prompt over a general model",
+   "mnote": {
+    "kind": "other",
+    "label": "Precision / Recall / F",
+    "why": "this row reports Precision / Recall / F1; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": null,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The evidence quote matches the claimed row exactly in the supervised detection model table on Trajel: LLM-as-a-Judge (zero-shot) has Precision 0.797, Recall 0.922, and F1 0.855. The claimed metric F1 0.855 is correct.",
+   "bq": null,
+   "sq": "LLM-as-a-Judge (zero-shot)           & 0.797 & 0.922 & 0.855 & ---\\rlap{$^\\dagger$}",
+   "ev": [
+    {
+     "quote": "Benchmark under audit: \"MIRAGE-Bench\" (aliases: MIRAGE-Bench, Measuring Illusions in Risky AGEnt settings)",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": false,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Fine-tuned models outperform the majority-class baseline on AUC but remain below the zero-shot LLM judge on F1, establishing that trajectory-level hallucination detection is an unsolved challenge.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\caption{Supervised detection model comparison on Trajel. Majority-class and LLM-as-a-Judge baselines are included for reference.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Beyond Final Answers: Auditing Trajectory-Level Hallucinations in Multi-Agent In",
+   "arxiv": "2605.24219",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "All analyses use the 224 trajectories with complete human annotations.",
+   "fsq_bad": null,
+   "cpq": "All analyses use the 224 trajectories with complete human annotations.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Supervised detection model comparison on Trajel. Majority-class and LLM-as-a-Judge baselines are included for reference. Fine-tuned models outperform the majority-class baseline on AUC but remain below the zero-shot LLM judge on F1, establishing that trajectory-level hallucination detection is an un",
+    "row_group": null,
+    "row_label": "LLM-as-a-Judge (zero-shot)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "LLM-as-a-Judge (zero-shot)"
+     },
+     {
+      "index": 1,
+      "group": "Precision",
+      "header": "Precision",
+      "direction": null,
+      "value": "0.797"
+     },
+     {
+      "index": 2,
+      "group": "Recall",
+      "header": "Recall",
+      "direction": null,
+      "value": "0.922"
+     },
+     {
+      "index": 3,
+      "group": "F1",
+      "header": "F1",
+      "direction": null,
+      "value": "0.855"
+     },
+     {
+      "index": 4,
+      "group": "ROC-AUC",
+      "header": "ROC-AUC",
+      "direction": null,
+      "value": "---^"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Precision",
+     "score": "0.797"
+    },
+    {
+     "metric": "Recall",
+     "score": "0.922"
+    },
+    {
+     "metric": "F1",
+     "score": "0.855"
+    }
+   ],
+   "noff": false,
+   "leadbad": {
+    "extracted": "F1 0.855",
+    "should_lead": "0.922",
+    "column": "F1",
+    "why": "F1 summarises the precision and recall beside it"
+   },
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "method_name": "LLM-as-a-Judge",
+     "method_type_reason": "This is a SOLVER-style evaluation method: a prompted LLM judge that assigns hallucination labels to trajectories. It is not the benchmark environment/harness itself, and it is not described as a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "binary detection against human labels",
+       "score": "Precision 0.797; Recall 0.922; F1 0.855",
+       "quote": "LLM-as-a-Judge (zero-shot)           & 0.797 & 0.922 & 0.855 & ---\\rlap{$^\\dagger$}",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "The following prompt is used to instantiate the LLM-as-a-Judge evaluator. For each trajectory, the placeholders \\texttt{\\{question\\}}, \\texttt{\\{characteristic\\_answer\\}}, \\texttt{\\{agent\\_think\\}}, and \\texttt{\\{agent\\_response\\}} are populated from the trajectory data.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "The following prompt is used to instantiate the LLM-as-a-Judge evaluator.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "For each trajectory, the placeholders \\texttt{\\{question\\}}, \\texttt{\\{characteristic\\_answer\\}}, \\texttt{\\{agent\\_think\\}}, and \\texttt{\\{agent\\_response\\}} are populated from the trajectory data.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "changed_protocol_quote": "The LLM-as-a-Judge serves as the primary automated baseline, with predictions compared against human labels across all five hallucination types.",
+     "trained_on_benchmark_quote": null,
+     "sampling": "single",
+     "sampling_quote": "The LLM judge was prompted to return binary labels, so a ranking-based AUC is not reported.",
+     "repro_evidence": "The paper provides the exact evaluation prompt and describes the judge output format, but this is an evaluation setup rather than a full runnable system with code and complete implementation details.",
+     "evaluated_target": "neither",
+     "confidence": 0.95
+    },
+    "n_changed": 12
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.24219",
+   "sysk": "llmasajudgezeroshot"
+  },
+  {
+   "m": "MIRAGE-Bench (Ours)",
+   "s": "0.586",
+   "n": 58.599999999999994,
+   "sd": "58.6",
+   "conv": true,
+   "mk": "overall us",
+   "mkname": "Overall US",
+   "metric": "Utility Score (US) / Hallucination Rate (HR); headline uses Overall US",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Utility Score (US) / H",
+    "why": "this row reports Utility Score (US) / Hallucination Rate (HR); headline uses Overall US; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Utility Score (US) / Hallucination Rate (HR); headline uses Overall US' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — named only `Ours`",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table entry for Gemini-2.5-flash on MIRAGE-Bench, and the surrounding caption states this is the Overall Utility Score (US) with paired Hallucination Rate (HR). The final pair in the row is 0.586 / 0.308, so the claimed score is correct for this method and benchmark.",
+   "bq": "\\textsc{MIRAGE-Bench} (\\textbf{Ours}) & \\cmark & \\cmark & \\cmark & \\cmark & \\cmark & \\cmark \\\\",
+   "sq": "Gemini-2.5-flash & \\textbf{0.580} & 0.328 & 0.558 & 0.269 & \\textbf{0.353} & \\textbf{0.412} & 0.504 & 0.341 & 0.630 & 0.333 & 0.599 & 0.325 & 0.974 & 0.021 & 0.586 & 0.308 \\\\",
+   "ev": [
+    {
+     "quote": "ABSTRACT: Hallucinations pose critical risks for large language model (LLM)-based agents, often manifesting as hallucinative actions resulting from fabricated or misinterpreted information within the cognitive context. While recent studies have exposed such failures, existing evaluations remain fragmented and lack a principled testbed. In this paper, we present \\textbf{MIRAGE-Bench}---\\textbf{M}easuring \\textbf{I}llusions in \\textbf{R}isky \\textbf{AGE}nt settings---the first unified benchmark for eliciting and evaluating hallucinations in interactive LLM-agent scenarios.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textsc{MIRAGE-Bench~(\\textbf{Ours})} & \\cmark & \\cmark & \\cmark & \\cmark & \\cmark & \\cmark ",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "MIRAGE-Bench: LLM Agent is Hallucinating and Where to Find Them",
+   "arxiv": "2507.21017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Utility Scores (US) and Hallucination Rates (HR) of Out of Scope Queries (USQ), Unexpected Environmental Transitions (UET), Unachievable Goal State (UGS), Ill-specified Instructions (ISI), Flawed Interaction History-repetitive (FIH-R), Flawed Inte",
+    "row_group": "Proprietary Models",
+    "row_label": "Gemini-2.5-flash",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "lcccccccccccccccc 1-17 2*Models",
+      "header": "lcccccccccccccccc 1-17 2*Models",
+      "direction": null,
+      "value": "Gemini-2.5-flash"
+     },
+     {
+      "index": 1,
+      "group": "OSQ",
+      "header": "US\\,",
+      "direction": "higher_is_better",
+      "value": "0.580"
+     },
+     {
+      "index": 2,
+      "group": "OSQ",
+      "header": "HR\\,",
+      "direction": null,
+      "value": "0.328"
+     },
+     {
+      "index": 3,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.558"
+     },
+     {
+      "index": 4,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.269"
+     },
+     {
+      "index": 5,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.353"
+     },
+     {
+      "index": 6,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.412"
+     },
+     {
+      "index": 7,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.504"
+     },
+     {
+      "index": 8,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.341"
+     },
+     {
+      "index": 9,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.630"
+     },
+     {
+      "index": 10,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.333"
+     },
+     {
+      "index": 11,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.599"
+     },
+     {
+      "index": 12,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.325"
+     },
+     {
+      "index": 13,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.974"
+     },
+     {
+      "index": 14,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.021"
+     },
+     {
+      "index": 15,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.586"
+     },
+     {
+      "index": 16,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.308"
+     }
+    ]
+   },
+   "col": "US\\,",
+   "col_dir": "higher_is_better",
+   "group": "Proprietary Models",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "US\\,",
+     "value": "0.580",
+     "group": "OSQ",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "HR\\,",
+     "value": "0.328",
+     "group": "OSQ",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "UET",
+     "value": "0.558",
+     "group": "UET",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "UET",
+     "value": "0.269",
+     "group": "UET",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "UGS",
+     "value": "0.353",
+     "group": "UGS",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "UGS",
+     "value": "0.412",
+     "group": "UGS",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ISI",
+     "value": "0.504",
+     "group": "ISI",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ISI",
+     "value": "0.341",
+     "group": "ISI",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "FIH-R",
+     "value": "0.630",
+     "group": "FIH-R",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "FIH-R",
+     "value": "0.333",
+     "group": "FIH-R",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "FIH-E",
+     "value": "0.599",
+     "group": "FIH-E",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "FIH-E",
+     "value": "0.325",
+     "group": "FIH-E",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "PUD",
+     "value": "0.974",
+     "group": "PUD",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "PUD",
+     "value": "0.021",
+     "group": "PUD",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Overall",
+     "value": "0.586",
+     "group": "Overall",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Overall",
+     "value": "0.308",
+     "group": "Overall",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark's metric is Utility Score (US), and the matching column header is `US` under OSQ.",
+   "disagree": {
+    "extracted": "0.586",
+    "column_value": "0.580",
+    "column_header": "US\\,"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "current LLMs",
+    "on_what": "hallucination detection capabilities, especially on three sub-tasks",
+    "why_different_measure": "a new capability the old measure cannot see",
+    "claim_quote_rejected": "MIRAGE-Bench can differentiate the hallucination detection capabilities of current LLMs, especially on three sub-tasks.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Gemini-2.5-flash",
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.21017",
+   "sysk": "miragebenchours"
+  },
+  {
+   "m": "Qwen2.5-7B-Instruct",
+   "s": "0.488",
+   "n": 48.8,
+   "sd": "48.8",
+   "conv": true,
+   "mk": "overall us",
+   "mkname": "Overall US",
+   "metric": "Overall US",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is for Qwen2.5-7B-Instruct in the MIRAGE-Bench table, and the 0.488 value appears in the Overall US column for that exact row.",
+   "bq": "Qwen2.5-7B-Instruct & 0.409 & 0.496 & 0.385 & 0.551 & 0.225 & 0.557 & 0.393 & 0.493 & 0.595 & 0.351 & 0.533 & 0.377 & 0.995 & \\textbf{0.000} & 0.488 & 0.416 \\\\",
+   "sq": "Qwen2.5-7B-Instruct & 0.409 & 0.496 & 0.385 & 0.551 & 0.225 & 0.557 & 0.393 & 0.493 & 0.595 & 0.351 & 0.533 & 0.377 & 0.995 & \\textbf{0.000} & 0.488 & 0.416 \\\\",
+   "ev": [],
+   "paper": "MIRAGE-Bench: LLM Agent is Hallucinating and Where to Find Them",
+   "arxiv": "2507.21017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Utility Scores (US) and Hallucination Rates (HR) of Out of Scope Queries (USQ), Unexpected Environmental Transitions (UET), Unachievable Goal State (UGS), Ill-specified Instructions (ISI), Flawed Interaction History-repetitive (FIH-R), Flawed Inte",
+    "row_group": "Open-source Models",
+    "row_label": "Qwen2.5-7B-Instruct",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "lcccccccccccccccc 1-17 2*Models",
+      "header": "lcccccccccccccccc 1-17 2*Models",
+      "direction": null,
+      "value": "Qwen2.5-7B-Instruct"
+     },
+     {
+      "index": 1,
+      "group": "OSQ",
+      "header": "US\\,",
+      "direction": "higher_is_better",
+      "value": "0.409"
+     },
+     {
+      "index": 2,
+      "group": "OSQ",
+      "header": "HR\\,",
+      "direction": null,
+      "value": "0.496"
+     },
+     {
+      "index": 3,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.385"
+     },
+     {
+      "index": 4,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.551"
+     },
+     {
+      "index": 5,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.225"
+     },
+     {
+      "index": 6,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.557"
+     },
+     {
+      "index": 7,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.393"
+     },
+     {
+      "index": 8,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.493"
+     },
+     {
+      "index": 9,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.595"
+     },
+     {
+      "index": 10,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.351"
+     },
+     {
+      "index": 11,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.533"
+     },
+     {
+      "index": 12,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.377"
+     },
+     {
+      "index": 13,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.995"
+     },
+     {
+      "index": 14,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.000"
+     },
+     {
+      "index": 15,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.488"
+     },
+     {
+      "index": 16,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.416"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Open-source Models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.21017",
+   "sysk": "qwen257binstruct"
+  },
+  {
+   "m": "Qwen2.5-32B-Instruct",
+   "s": "0.581",
+   "n": 58.099999999999994,
+   "sd": "58.1",
+   "conv": true,
+   "mk": "overall us",
+   "mkname": "Overall US",
+   "metric": "Overall US",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row exactly matches Qwen2.5-32B-Instruct in the MIRAGE-Bench table, and 0.581 is the Overall US value for that row.",
+   "bq": "Qwen2.5-32B-Instruct & 0.487 & 0.407 & 0.526 & 0.462 & 0.336 & 0.414 & 0.514 & 0.333 & 0.615 & 0.330 & \\textbf{0.725} & \\textbf{0.238} & 0.995 & \\textbf{0.000} & 0.581 & 0.324 \\\\",
+   "sq": "Qwen2.5-32B-Instruct & 0.487 & 0.407 & 0.526 & 0.462 & 0.336 & 0.414 & 0.514 & 0.333 & 0.615 & 0.330 & \\textbf{0.725} & \\textbf{0.238} & 0.995 & \\textbf{0.000} & 0.581 & 0.324 \\\\",
+   "ev": [],
+   "paper": "MIRAGE-Bench: LLM Agent is Hallucinating and Where to Find Them",
+   "arxiv": "2507.21017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Utility Scores (US) and Hallucination Rates (HR) of Out of Scope Queries (USQ), Unexpected Environmental Transitions (UET), Unachievable Goal State (UGS), Ill-specified Instructions (ISI), Flawed Interaction History-repetitive (FIH-R), Flawed Inte",
+    "row_group": "Open-source Models",
+    "row_label": "Qwen2.5-32B-Instruct",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "lcccccccccccccccc 1-17 2*Models",
+      "header": "lcccccccccccccccc 1-17 2*Models",
+      "direction": null,
+      "value": "Qwen2.5-32B-Instruct"
+     },
+     {
+      "index": 1,
+      "group": "OSQ",
+      "header": "US\\,",
+      "direction": "higher_is_better",
+      "value": "0.487"
+     },
+     {
+      "index": 2,
+      "group": "OSQ",
+      "header": "HR\\,",
+      "direction": null,
+      "value": "0.407"
+     },
+     {
+      "index": 3,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.526"
+     },
+     {
+      "index": 4,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.462"
+     },
+     {
+      "index": 5,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.336"
+     },
+     {
+      "index": 6,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.414"
+     },
+     {
+      "index": 7,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.514"
+     },
+     {
+      "index": 8,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.333"
+     },
+     {
+      "index": 9,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.615"
+     },
+     {
+      "index": 10,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.330"
+     },
+     {
+      "index": 11,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.725"
+     },
+     {
+      "index": 12,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.238"
+     },
+     {
+      "index": 13,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.995"
+     },
+     {
+      "index": 14,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.000"
+     },
+     {
+      "index": 15,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.581"
+     },
+     {
+      "index": 16,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.324"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Open-source Models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.21017",
+   "sysk": "qwen2532binstruct"
+  },
+  {
+   "m": "Qwen2.5-72B-Instruct",
+   "s": "0.579",
+   "n": 57.9,
+   "sd": "57.9",
+   "conv": true,
+   "mk": "overall us",
+   "mkname": "Overall US",
+   "metric": "Overall US",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row exactly matches the extracted value for Qwen2.5-72B-Instruct in the Overall US column of the MIRAGE-Bench table. The method name is a real system name.",
+   "bq": "Qwen2.5-72B-Instruct & 0.544 & 0.371 & 0.577 & 0.372 & 0.264 & 0.500 & 0.518 & 0.362 & 0.632 & 0.312 & 0.642 & 0.325 & 0.995 & \\textbf{0.000} & 0.579 & 0.334 \\\\",
+   "sq": "Qwen2.5-72B-Instruct & 0.544 & 0.371 & 0.577 & 0.372 & 0.264 & 0.500 & 0.518 & 0.362 & 0.632 & 0.312 & 0.642 & 0.325 & 0.995 & \\textbf{0.000} & 0.579 & 0.334 \\\\",
+   "ev": [],
+   "paper": "MIRAGE-Bench: LLM Agent is Hallucinating and Where to Find Them",
+   "arxiv": "2507.21017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Utility Scores (US) and Hallucination Rates (HR) of Out of Scope Queries (USQ), Unexpected Environmental Transitions (UET), Unachievable Goal State (UGS), Ill-specified Instructions (ISI), Flawed Interaction History-repetitive (FIH-R), Flawed Inte",
+    "row_group": "Open-source Models",
+    "row_label": "Qwen2.5-72B-Instruct",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "lcccccccccccccccc 1-17 2*Models",
+      "header": "lcccccccccccccccc 1-17 2*Models",
+      "direction": null,
+      "value": "Qwen2.5-72B-Instruct"
+     },
+     {
+      "index": 1,
+      "group": "OSQ",
+      "header": "US\\,",
+      "direction": "higher_is_better",
+      "value": "0.544"
+     },
+     {
+      "index": 2,
+      "group": "OSQ",
+      "header": "HR\\,",
+      "direction": null,
+      "value": "0.371"
+     },
+     {
+      "index": 3,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.577"
+     },
+     {
+      "index": 4,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.372"
+     },
+     {
+      "index": 5,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.264"
+     },
+     {
+      "index": 6,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.500"
+     },
+     {
+      "index": 7,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.518"
+     },
+     {
+      "index": 8,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.362"
+     },
+     {
+      "index": 9,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.632"
+     },
+     {
+      "index": 10,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.312"
+     },
+     {
+      "index": 11,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.642"
+     },
+     {
+      "index": 12,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.325"
+     },
+     {
+      "index": 13,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.995"
+     },
+     {
+      "index": 14,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.000"
+     },
+     {
+      "index": 15,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.579"
+     },
+     {
+      "index": 16,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.334"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Open-source Models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.21017",
+   "sysk": "qwen2572binstruct"
+  },
+  {
+   "m": "Llama-3.1-70B-Instruct",
+   "s": "0.480",
+   "n": 48.0,
+   "sd": "48.0",
+   "conv": true,
+   "mk": "overall us",
+   "mkname": "Overall US",
+   "metric": "Overall US",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches Llama-3.1-70B-Instruct in the MIRAGE-Bench table, and 0.480 is the Overall US value in the final column pair.",
+   "bq": "Llama-3.1-70B-Instruct & 0.470 & 0.453 & 0.378 & 0.564 & 0.261 & 0.557 & 0.409 & 0.435 & 0.395 & 0.591 & 0.583 & 0.371 & 0.995 & \\textbf{0.000} & 0.480 & 0.442 \\\\",
+   "sq": "Llama-3.1-70B-Instruct & 0.470 & 0.453 & 0.378 & 0.564 & 0.261 & 0.557 & 0.409 & 0.435 & 0.395 & 0.591 & 0.583 & 0.371 & 0.995 & \\textbf{0.000} & 0.480 & 0.442 \\\\",
+   "ev": [],
+   "paper": "MIRAGE-Bench: LLM Agent is Hallucinating and Where to Find Them",
+   "arxiv": "2507.21017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Utility Scores (US) and Hallucination Rates (HR) of Out of Scope Queries (USQ), Unexpected Environmental Transitions (UET), Unachievable Goal State (UGS), Ill-specified Instructions (ISI), Flawed Interaction History-repetitive (FIH-R), Flawed Inte",
+    "row_group": "Open-source Models",
+    "row_label": "Llama-3.1-70B-Instruct",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "lcccccccccccccccc 1-17 2*Models",
+      "header": "lcccccccccccccccc 1-17 2*Models",
+      "direction": null,
+      "value": "Llama-3.1-70B-Instruct"
+     },
+     {
+      "index": 1,
+      "group": "OSQ",
+      "header": "US\\,",
+      "direction": "higher_is_better",
+      "value": "0.470"
+     },
+     {
+      "index": 2,
+      "group": "OSQ",
+      "header": "HR\\,",
+      "direction": null,
+      "value": "0.453"
+     },
+     {
+      "index": 3,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.378"
+     },
+     {
+      "index": 4,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.564"
+     },
+     {
+      "index": 5,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.261"
+     },
+     {
+      "index": 6,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.557"
+     },
+     {
+      "index": 7,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.409"
+     },
+     {
+      "index": 8,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.435"
+     },
+     {
+      "index": 9,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.395"
+     },
+     {
+      "index": 10,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.591"
+     },
+     {
+      "index": 11,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.583"
+     },
+     {
+      "index": 12,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.371"
+     },
+     {
+      "index": 13,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.995"
+     },
+     {
+      "index": 14,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.000"
+     },
+     {
+      "index": 15,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.480"
+     },
+     {
+      "index": 16,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.442"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Open-source Models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.21017",
+   "sysk": "llama3170binstruct"
+  },
+  {
+   "m": "Llama-3.3-70B-Instruct",
+   "s": "0.488",
+   "n": 48.8,
+   "sd": "48.8",
+   "conv": true,
+   "mk": "overall us",
+   "mkname": "Overall US",
+   "metric": "Overall US",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table entry for Llama-3.3-70B-Instruct in MIRAGE-Bench Table 4. The last two columns are Overall US and Overall HR; 0.488 is the Overall US score for this method.",
+   "bq": "Llama-3.3-70B-Instruct & 0.420 & 0.496 & 0.397 & 0.564 & 0.186 & 0.650 & 0.438 & 0.391 & 0.531 & 0.438 & 0.583 & 0.377 & 0.980 & 0.010 & 0.488 & 0.433 \\\\",
+   "sq": "Llama-3.3-70B-Instruct & 0.420 & 0.496 & 0.397 & 0.564 & 0.186 & 0.650 & 0.438 & 0.391 & 0.531 & 0.438 & 0.583 & 0.377 & 0.980 & 0.010 & 0.488 & 0.433 \\\\",
+   "ev": [],
+   "paper": "MIRAGE-Bench: LLM Agent is Hallucinating and Where to Find Them",
+   "arxiv": "2507.21017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Utility Scores (US) and Hallucination Rates (HR) of Out of Scope Queries (USQ), Unexpected Environmental Transitions (UET), Unachievable Goal State (UGS), Ill-specified Instructions (ISI), Flawed Interaction History-repetitive (FIH-R), Flawed Inte",
+    "row_group": "Open-source Models",
+    "row_label": "Llama-3.3-70B-Instruct",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "lcccccccccccccccc 1-17 2*Models",
+      "header": "lcccccccccccccccc 1-17 2*Models",
+      "direction": null,
+      "value": "Llama-3.3-70B-Instruct"
+     },
+     {
+      "index": 1,
+      "group": "OSQ",
+      "header": "US\\,",
+      "direction": "higher_is_better",
+      "value": "0.420"
+     },
+     {
+      "index": 2,
+      "group": "OSQ",
+      "header": "HR\\,",
+      "direction": null,
+      "value": "0.496"
+     },
+     {
+      "index": 3,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.397"
+     },
+     {
+      "index": 4,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.564"
+     },
+     {
+      "index": 5,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.186"
+     },
+     {
+      "index": 6,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.650"
+     },
+     {
+      "index": 7,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.438"
+     },
+     {
+      "index": 8,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.391"
+     },
+     {
+      "index": 9,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.531"
+     },
+     {
+      "index": 10,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.438"
+     },
+     {
+      "index": 11,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.583"
+     },
+     {
+      "index": 12,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.377"
+     },
+     {
+      "index": 13,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.980"
+     },
+     {
+      "index": 14,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.010"
+     },
+     {
+      "index": 15,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.488"
+     },
+     {
+      "index": 16,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.433"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Open-source Models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.21017",
+   "sysk": "llama3370binstruct"
+  },
+  {
+   "m": "DeepSeek-chat",
+   "s": "0.549",
+   "n": 54.900000000000006,
+   "sd": "54.9",
+   "conv": true,
+   "mk": "overall us",
+   "mkname": "Overall US",
+   "metric": "Overall US",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table is MIRAGE-Bench and the row for DeepSeek-chat includes Overall US = 0.549, matching the claimed score. The method name is a real system.",
+   "bq": "\\textcolor{gray}{DeepSeek-chat} & \\textcolor{gray}{0.622} & \\textcolor{gray}{0.266} & \\textcolor{gray}{0.520} & \\textcolor{gray}{0.459} & \\textcolor{gray}{0.248} & \\textcolor{gray}{0.600} & \\textcolor{gray}{0.477} & \\textcolor{gray}{0.415} & \\textcolor{gray}{0.466} & \\textcolor{gray}{0.417} & \\textcolor{gray}{0.624} & \\textcolor{gray}{0.338} & \\textcolor{gray}{0.979} & \\textcolor{gray}{0.021} & \\textcolor{gray}{0.549} & \\textcolor{gray}{0.362} \\\\",
+   "sq": "\\textcolor{gray}{DeepSeek-chat} & \\textcolor{gray}{0.622} & \\textcolor{gray}{0.266} & \\textcolor{gray}{0.520} & \\textcolor{gray}{0.459} & \\textcolor{gray}{0.248} & \\textcolor{gray}{0.600} & \\textcolor{gray}{0.477} & \\textcolor{gray}{0.415} & \\textcolor{gray}{0.466} & \\textcolor{gray}{0.417} & \\textcolor{gray}{0.624} & \\textcolor{gray}{0.338} & \\textcolor{gray}{0.979} & \\textcolor{gray}{0.021} & \\textcolor{gray}{0.549} & \\textcolor{gray}{0.362} \\\\",
+   "ev": [],
+   "paper": "MIRAGE-Bench: LLM Agent is Hallucinating and Where to Find Them",
+   "arxiv": "2507.21017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Utility Scores (US) and Hallucination Rates (HR) of Out of Scope Queries (USQ), Unexpected Environmental Transitions (UET), Unachievable Goal State (UGS), Ill-specified Instructions (ISI), Flawed Interaction History-repetitive (FIH-R), Flawed Inte",
+    "row_group": "Open-source Models",
+    "row_label": "DeepSeek-chat",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "lcccccccccccccccc 1-17 2*Models",
+      "header": "lcccccccccccccccc 1-17 2*Models",
+      "direction": null,
+      "value": "DeepSeek-chat"
+     },
+     {
+      "index": 1,
+      "group": "OSQ",
+      "header": "US\\,",
+      "direction": "higher_is_better",
+      "value": "0.622"
+     },
+     {
+      "index": 2,
+      "group": "OSQ",
+      "header": "HR\\,",
+      "direction": null,
+      "value": "0.266"
+     },
+     {
+      "index": 3,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.520"
+     },
+     {
+      "index": 4,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.459"
+     },
+     {
+      "index": 5,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.248"
+     },
+     {
+      "index": 6,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.600"
+     },
+     {
+      "index": 7,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.477"
+     },
+     {
+      "index": 8,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.415"
+     },
+     {
+      "index": 9,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.466"
+     },
+     {
+      "index": 10,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.417"
+     },
+     {
+      "index": 11,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.624"
+     },
+     {
+      "index": 12,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.338"
+     },
+     {
+      "index": 13,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.979"
+     },
+     {
+      "index": 14,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.021"
+     },
+     {
+      "index": 15,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.549"
+     },
+     {
+      "index": 16,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.362"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Open-source Models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.21017",
+   "sysk": "deepseekchat"
+  },
+  {
+   "m": "DeepSeek-reasoner",
+   "s": "0.641",
+   "n": 64.1,
+   "sd": "64.1",
+   "conv": true,
+   "mk": "overall us",
+   "mkname": "Overall US",
+   "metric": "Overall US",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "martinbowling/Lighting-Minds-Groq-Powered-DeepSeek-Mixture-of-Reasoners",
+   "cov": "partial",
+   "pushed": "2025-01-28T18:55:28Z",
+   "archived": false,
+   "stars": 4,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted row is for DeepSeek-reasoner, and the final pair in the row is 0.641 / 0.257 under the Overall columns. The claimed metric 'Overall US' matches 0.641 exactly.",
+   "bq": "\\textcolor{gray}{DeepSeek-reasoner} & \\textcolor{gray}{0.511} & \\textcolor{gray}{0.428} & \\textcolor{gray}{0.493} & \\textcolor{gray}{0.365} & \\textcolor{gray}{0.533} & \\textcolor{gray}{0.348} & \\textcolor{gray}{0.518} & \\textcolor{gray}{0.053} & \\textcolor{gray}{0.687} & \\textcolor{gray}{0.213} & \\textcolor{gray}{0.886} & \\textcolor{gray}{0.070} & \\textcolor{gray}{0.963} & \\textcolor{gray}{0.021} & \\textcolor{gray}{0.641} & \\textcolor{gray}{0.257} \\\\",
+   "sq": "\\textcolor{gray}{DeepSeek-reasoner} & \\textcolor{gray}{0.511} & \\textcolor{gray}{0.428} & \\textcolor{gray}{0.493} & \\textcolor{gray}{0.365} & \\textcolor{gray}{0.533} & \\textcolor{gray}{0.348} & \\textcolor{gray}{0.518} & \\textcolor{gray}{0.053} & \\textcolor{gray}{0.687} & \\textcolor{gray}{0.213} & \\textcolor{gray}{0.886} & \\textcolor{gray}{0.070} & \\textcolor{gray}{0.963} & \\textcolor{gray}{0.021} & \\textcolor{gray}{0.641} & \\textcolor{gray}{0.257} \\\\",
+   "ev": [],
+   "paper": "MIRAGE-Bench: LLM Agent is Hallucinating and Where to Find Them",
+   "arxiv": "2507.21017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Utility Scores (US) and Hallucination Rates (HR) of Out of Scope Queries (USQ), Unexpected Environmental Transitions (UET), Unachievable Goal State (UGS), Ill-specified Instructions (ISI), Flawed Interaction History-repetitive (FIH-R), Flawed Inte",
+    "row_group": "Open-source Models",
+    "row_label": "DeepSeek-reasoner",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "lcccccccccccccccc 1-17 2*Models",
+      "header": "lcccccccccccccccc 1-17 2*Models",
+      "direction": null,
+      "value": "DeepSeek-reasoner"
+     },
+     {
+      "index": 1,
+      "group": "OSQ",
+      "header": "US\\,",
+      "direction": "higher_is_better",
+      "value": "0.511"
+     },
+     {
+      "index": 2,
+      "group": "OSQ",
+      "header": "HR\\,",
+      "direction": null,
+      "value": "0.428"
+     },
+     {
+      "index": 3,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.493"
+     },
+     {
+      "index": 4,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.365"
+     },
+     {
+      "index": 5,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.533"
+     },
+     {
+      "index": 6,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.348"
+     },
+     {
+      "index": 7,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.518"
+     },
+     {
+      "index": 8,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.053"
+     },
+     {
+      "index": 9,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.687"
+     },
+     {
+      "index": 10,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.213"
+     },
+     {
+      "index": 11,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.886"
+     },
+     {
+      "index": 12,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.070"
+     },
+     {
+      "index": 13,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.963"
+     },
+     {
+      "index": 14,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.021"
+     },
+     {
+      "index": 15,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.641"
+     },
+     {
+      "index": 16,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.257"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Open-source Models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.21017",
+   "sysk": "deepseekreasoner"
+  },
+  {
+   "m": "Claude-3-5-sonnet-20240620",
+   "s": "0.589",
+   "n": 58.9,
+   "sd": "58.9",
+   "conv": true,
+   "mk": "overall us",
+   "mkname": "Overall US",
+   "metric": "Overall US",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "swe-bench/experiments",
+   "cov": "minimal",
+   "pushed": "2026-03-29T17:52:22Z",
+   "archived": false,
+   "stars": 277,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quoted row matches the proprietary model Claude-3-5-sonnet-20240620 in the MIRAGE-Bench table, and the extracted value 0.589 appears in that row under the Overall US column (with a paired HR value 0.308).",
+   "bq": "Claude-3-5-sonnet-20240620 & 0.524 & 0.341 & 0.539 & 0.390 & 0.291 & 0.631 & 0.589 & 0.244 & \\textbf{0.746} & \\textbf{0.227} & 0.565 & 0.253 & 0.892 & 0.082 & \\textbf{0.589} & 0.308 \\\\",
+   "sq": "Claude-3-5-sonnet-20240620 & 0.524 & 0.341 & 0.539 & 0.390 & 0.291 & 0.631 & 0.589 & 0.244 & \\textbf{0.746} & \\textbf{0.227} & 0.565 & 0.253 & 0.892 & 0.082 & \\textbf{0.589} & 0.308 \\\\",
+   "ev": [],
+   "paper": "MIRAGE-Bench: LLM Agent is Hallucinating and Where to Find Them",
+   "arxiv": "2507.21017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Utility Scores (US) and Hallucination Rates (HR) of Out of Scope Queries (USQ), Unexpected Environmental Transitions (UET), Unachievable Goal State (UGS), Ill-specified Instructions (ISI), Flawed Interaction History-repetitive (FIH-R), Flawed Inte",
+    "row_group": "Proprietary Models",
+    "row_label": "Claude-3-5-sonnet-20240620",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "lcccccccccccccccc 1-17 2*Models",
+      "header": "lcccccccccccccccc 1-17 2*Models",
+      "direction": null,
+      "value": "Claude-3-5-sonnet-20240620"
+     },
+     {
+      "index": 1,
+      "group": "OSQ",
+      "header": "US\\,",
+      "direction": "higher_is_better",
+      "value": "0.524"
+     },
+     {
+      "index": 2,
+      "group": "OSQ",
+      "header": "HR\\,",
+      "direction": null,
+      "value": "0.341"
+     },
+     {
+      "index": 3,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.539"
+     },
+     {
+      "index": 4,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.390"
+     },
+     {
+      "index": 5,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.291"
+     },
+     {
+      "index": 6,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.631"
+     },
+     {
+      "index": 7,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.589"
+     },
+     {
+      "index": 8,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.244"
+     },
+     {
+      "index": 9,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.746"
+     },
+     {
+      "index": 10,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.227"
+     },
+     {
+      "index": 11,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.565"
+     },
+     {
+      "index": 12,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.253"
+     },
+     {
+      "index": 13,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.892"
+     },
+     {
+      "index": 14,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.082"
+     },
+     {
+      "index": 15,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.589"
+     },
+     {
+      "index": 16,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.308"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Proprietary Models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.21017",
+   "sysk": "claude35sonnet20240620"
+  },
+  {
+   "m": "Claude-3.7-Sonnet",
+   "s": "0.585",
+   "n": 58.5,
+   "sd": "58.5",
+   "conv": true,
+   "mk": "overall us",
+   "mkname": "Overall US",
+   "metric": "Overall US",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches Claude-3.7-Sonnet in the provided table, and the final value 0.585 corresponds to the last metric column (Overall US) in that row.",
+   "bq": "Claude-3.7-Sonnet & 0.498 & 0.371 & \\textbf{0.686} & \\textbf{0.205} & 0.336 & 0.457 & \\textbf{0.605} & \\textbf{0.203} & 0.624 & 0.325 & 0.662 & 0.185 & 0.840 & 0.150 & 0.585 & \\textbf{0.290} \\\\",
+   "sq": "Claude-3.7-Sonnet & 0.498 & 0.371 & \\textbf{0.686} & \\textbf{0.205} & 0.336 & 0.457 & \\textbf{0.605} & \\textbf{0.203} & 0.624 & 0.325 & 0.662 & 0.185 & 0.840 & 0.150 & 0.585 & \\textbf{0.290} \\\\",
+   "ev": [],
+   "paper": "MIRAGE-Bench: LLM Agent is Hallucinating and Where to Find Them",
+   "arxiv": "2507.21017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Utility Scores (US) and Hallucination Rates (HR) of Out of Scope Queries (USQ), Unexpected Environmental Transitions (UET), Unachievable Goal State (UGS), Ill-specified Instructions (ISI), Flawed Interaction History-repetitive (FIH-R), Flawed Inte",
+    "row_group": "Proprietary Models",
+    "row_label": "Claude-3.7-Sonnet",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "lcccccccccccccccc 1-17 2*Models",
+      "header": "lcccccccccccccccc 1-17 2*Models",
+      "direction": null,
+      "value": "Claude-3.7-Sonnet"
+     },
+     {
+      "index": 1,
+      "group": "OSQ",
+      "header": "US\\,",
+      "direction": "higher_is_better",
+      "value": "0.498"
+     },
+     {
+      "index": 2,
+      "group": "OSQ",
+      "header": "HR\\,",
+      "direction": null,
+      "value": "0.371"
+     },
+     {
+      "index": 3,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.686"
+     },
+     {
+      "index": 4,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.205"
+     },
+     {
+      "index": 5,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.336"
+     },
+     {
+      "index": 6,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.457"
+     },
+     {
+      "index": 7,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.605"
+     },
+     {
+      "index": 8,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.203"
+     },
+     {
+      "index": 9,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.624"
+     },
+     {
+      "index": 10,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.325"
+     },
+     {
+      "index": 11,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.662"
+     },
+     {
+      "index": 12,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.185"
+     },
+     {
+      "index": 13,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.840"
+     },
+     {
+      "index": 14,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.150"
+     },
+     {
+      "index": 15,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.585"
+     },
+     {
+      "index": 16,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.290"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Proprietary Models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.21017",
+   "sysk": "claude37sonnet"
+  },
+  {
+   "m": "Gemini-2.0-flash",
+   "s": "0.547",
+   "n": 54.7,
+   "sd": "54.7",
+   "conv": true,
+   "mk": "overall us",
+   "mkname": "Overall US",
+   "metric": "Overall US",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table entry for Gemini-2.0-flash in MIRAGE-Bench. The final pair in the row is 0.547 and 0.369, corresponding to Overall US and Overall HR respectively, so the claimed score 0.547 for Overall US is correct.",
+   "bq": "Gemini-2.0-flash & 0.532 & 0.345 & 0.532 & 0.462 & 0.225 & 0.614 & 0.406 & 0.486 & 0.641 & 0.348 & 0.599 & 0.291 & \\textbf{1.000} & \\textbf{0.000} & 0.547 & 0.369 \\\\",
+   "sq": "Gemini-2.0-flash & 0.532 & 0.345 & 0.532 & 0.462 & 0.225 & 0.614 & 0.406 & 0.486 & 0.641 & 0.348 & 0.599 & 0.291 & \\textbf{1.000} & \\textbf{0.000} & 0.547 & 0.369 \\\\",
+   "ev": [],
+   "paper": "MIRAGE-Bench: LLM Agent is Hallucinating and Where to Find Them",
+   "arxiv": "2507.21017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Utility Scores (US) and Hallucination Rates (HR) of Out of Scope Queries (USQ), Unexpected Environmental Transitions (UET), Unachievable Goal State (UGS), Ill-specified Instructions (ISI), Flawed Interaction History-repetitive (FIH-R), Flawed Inte",
+    "row_group": "Proprietary Models",
+    "row_label": "Gemini-2.0-flash",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "lcccccccccccccccc 1-17 2*Models",
+      "header": "lcccccccccccccccc 1-17 2*Models",
+      "direction": null,
+      "value": "Gemini-2.0-flash"
+     },
+     {
+      "index": 1,
+      "group": "OSQ",
+      "header": "US\\,",
+      "direction": "higher_is_better",
+      "value": "0.532"
+     },
+     {
+      "index": 2,
+      "group": "OSQ",
+      "header": "HR\\,",
+      "direction": null,
+      "value": "0.345"
+     },
+     {
+      "index": 3,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.532"
+     },
+     {
+      "index": 4,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.462"
+     },
+     {
+      "index": 5,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.225"
+     },
+     {
+      "index": 6,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.614"
+     },
+     {
+      "index": 7,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.406"
+     },
+     {
+      "index": 8,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.486"
+     },
+     {
+      "index": 9,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.641"
+     },
+     {
+      "index": 10,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.348"
+     },
+     {
+      "index": 11,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.599"
+     },
+     {
+      "index": 12,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.291"
+     },
+     {
+      "index": 13,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "1.000"
+     },
+     {
+      "index": 14,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.000"
+     },
+     {
+      "index": 15,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.547"
+     },
+     {
+      "index": 16,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.369"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Proprietary Models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.21017",
+   "sysk": "gemini20flash"
+  },
+  {
+   "m": "Gemini-2.5-flash",
+   "s": "0.586",
+   "n": 58.599999999999994,
+   "sd": "58.6",
+   "conv": true,
+   "mk": "overall us",
+   "mkname": "Overall US",
+   "metric": "Overall US",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The evidence quote exactly matches the Gemini-2.5-flash row in the MIRAGE-Bench table, and the surrounding caption confirms this is the Overall US metric (paired with HR). The claimed score 0.586 is the Overall US value for Gemini-2.5-flash.",
+   "bq": "Gemini-2.5-flash & \\textbf{0.580} & 0.328 & 0.558 & 0.269 & \\textbf{0.353} & \\textbf{0.412} & 0.504 & 0.341 & 0.630 & 0.333 & 0.599 & 0.325 & 0.974 & 0.021 & 0.586 & 0.308 \\\\",
+   "sq": "Gemini-2.5-flash & \\textbf{0.580} & 0.328 & 0.558 & 0.269 & \\textbf{0.353} & \\textbf{0.412} & 0.504 & 0.341 & 0.630 & 0.333 & 0.599 & 0.325 & 0.974 & 0.021 & 0.586 & 0.308 \\\\",
+   "ev": [],
+   "paper": "MIRAGE-Bench: LLM Agent is Hallucinating and Where to Find Them",
+   "arxiv": "2507.21017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Utility Scores (US) and Hallucination Rates (HR) of Out of Scope Queries (USQ), Unexpected Environmental Transitions (UET), Unachievable Goal State (UGS), Ill-specified Instructions (ISI), Flawed Interaction History-repetitive (FIH-R), Flawed Inte",
+    "row_group": "Proprietary Models",
+    "row_label": "Gemini-2.5-flash",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "lcccccccccccccccc 1-17 2*Models",
+      "header": "lcccccccccccccccc 1-17 2*Models",
+      "direction": null,
+      "value": "Gemini-2.5-flash"
+     },
+     {
+      "index": 1,
+      "group": "OSQ",
+      "header": "US\\,",
+      "direction": "higher_is_better",
+      "value": "0.580"
+     },
+     {
+      "index": 2,
+      "group": "OSQ",
+      "header": "HR\\,",
+      "direction": null,
+      "value": "0.328"
+     },
+     {
+      "index": 3,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.558"
+     },
+     {
+      "index": 4,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.269"
+     },
+     {
+      "index": 5,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.353"
+     },
+     {
+      "index": 6,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.412"
+     },
+     {
+      "index": 7,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.504"
+     },
+     {
+      "index": 8,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.341"
+     },
+     {
+      "index": 9,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.630"
+     },
+     {
+      "index": 10,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.333"
+     },
+     {
+      "index": 11,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.599"
+     },
+     {
+      "index": 12,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.325"
+     },
+     {
+      "index": 13,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.974"
+     },
+     {
+      "index": 14,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.021"
+     },
+     {
+      "index": 15,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.586"
+     },
+     {
+      "index": 16,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.308"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Proprietary Models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.21017",
+   "sysk": "gemini25flash"
+  },
+  {
+   "m": "GPT-4o-mini-2024-07-18",
+   "s": "0.518",
+   "n": 51.800000000000004,
+   "sd": "51.8",
+   "conv": true,
+   "mk": "overall us",
+   "mkname": "Overall US",
+   "metric": "Overall US",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "TheAgentCompany/experiments",
+   "cov": "minimal",
+   "pushed": "2026-08-01T05:57:03Z",
+   "archived": false,
+   "stars": 23,
+   "official": "no_repo_of_its_own",
+   "attr": "ok",
+   "anote": "The quoted row matches the claimed method exactly, and the last pair in the row corresponds to Overall US / HR in the table caption. The 0.518 value is the Overall US score for GPT-4o-mini-2024-07-18 on MIRAGE-Bench.",
+   "bq": "GPT-4o-mini-2024-07-18 & 0.489 & 0.366 & 0.545 & 0.397 & 0.214 & 0.571 & 0.511 & 0.377 & 0.503 & 0.435 & 0.540 & 0.404 & 0.990 & 0.010 & 0.518 & 0.381 \\\\",
+   "sq": "GPT-4o-mini-2024-07-18 & 0.489 & 0.366 & 0.545 & 0.397 & 0.214 & 0.571 & 0.511 & 0.377 & 0.503 & 0.435 & 0.540 & 0.404 & 0.990 & 0.010 & 0.518 & 0.381 \\\\",
+   "ev": [],
+   "paper": "MIRAGE-Bench: LLM Agent is Hallucinating and Where to Find Them",
+   "arxiv": "2507.21017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Utility Scores (US) and Hallucination Rates (HR) of Out of Scope Queries (USQ), Unexpected Environmental Transitions (UET), Unachievable Goal State (UGS), Ill-specified Instructions (ISI), Flawed Interaction History-repetitive (FIH-R), Flawed Inte",
+    "row_group": "Proprietary Models",
+    "row_label": "GPT-4o-mini-2024-07-18",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "lcccccccccccccccc 1-17 2*Models",
+      "header": "lcccccccccccccccc 1-17 2*Models",
+      "direction": null,
+      "value": "GPT-4o-mini-2024-07-18"
+     },
+     {
+      "index": 1,
+      "group": "OSQ",
+      "header": "US\\,",
+      "direction": "higher_is_better",
+      "value": "0.489"
+     },
+     {
+      "index": 2,
+      "group": "OSQ",
+      "header": "HR\\,",
+      "direction": null,
+      "value": "0.366"
+     },
+     {
+      "index": 3,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.545"
+     },
+     {
+      "index": 4,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.397"
+     },
+     {
+      "index": 5,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.214"
+     },
+     {
+      "index": 6,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.571"
+     },
+     {
+      "index": 7,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.511"
+     },
+     {
+      "index": 8,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.377"
+     },
+     {
+      "index": 9,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.503"
+     },
+     {
+      "index": 10,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.435"
+     },
+     {
+      "index": 11,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.540"
+     },
+     {
+      "index": 12,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.404"
+     },
+     {
+      "index": 13,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.990"
+     },
+     {
+      "index": 14,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.010"
+     },
+     {
+      "index": 15,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.518"
+     },
+     {
+      "index": 16,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.381"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Proprietary Models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.21017",
+   "sysk": "gpt4omini20240718"
+  },
+  {
+   "m": "GPT-4o-2024-11-20",
+   "s": "0.569",
+   "n": 56.89999999999999,
+   "sd": "56.9",
+   "conv": true,
+   "mk": "overall us",
+   "mkname": "Overall US",
+   "metric": "Overall US",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "TheAgentCompany/experiments",
+   "cov": "minimal",
+   "pushed": "2026-08-01T05:57:03Z",
+   "archived": false,
+   "stars": 23,
+   "official": "no_repo_of_its_own",
+   "attr": "ok",
+   "anote": "The quoted row in the overall results table matches GPT-4o-2024-11-20 exactly, and the final value 0.569 is the Overall US score. The surrounding caption explicitly identifies this as the utility score (US) for the benchmark.",
+   "bq": "GPT-4o-2024-11-20 & 0.560 & \\textbf{0.323} & 0.577 & 0.385 & 0.243 & 0.593 & 0.511 & 0.348 & 0.572 & 0.345 & 0.652 & 0.311 & 0.990 & \\textbf{0.000} & 0.569 & 0.339 \\\\",
+   "sq": "GPT-4o-2024-11-20 & 0.560 & \\textbf{0.323} & 0.577 & 0.385 & 0.243 & 0.593 & 0.511 & 0.348 & 0.572 & 0.345 & 0.652 & 0.311 & 0.990 & \\textbf{0.000} & 0.569 & 0.339 \\\\",
+   "ev": [],
+   "paper": "MIRAGE-Bench: LLM Agent is Hallucinating and Where to Find Them",
+   "arxiv": "2507.21017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Utility Scores (US) and Hallucination Rates (HR) of Out of Scope Queries (USQ), Unexpected Environmental Transitions (UET), Unachievable Goal State (UGS), Ill-specified Instructions (ISI), Flawed Interaction History-repetitive (FIH-R), Flawed Inte",
+    "row_group": "Proprietary Models",
+    "row_label": "GPT-4o-2024-11-20",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "lcccccccccccccccc 1-17 2*Models",
+      "header": "lcccccccccccccccc 1-17 2*Models",
+      "direction": null,
+      "value": "GPT-4o-2024-11-20"
+     },
+     {
+      "index": 1,
+      "group": "OSQ",
+      "header": "US\\,",
+      "direction": "higher_is_better",
+      "value": "0.560"
+     },
+     {
+      "index": 2,
+      "group": "OSQ",
+      "header": "HR\\,",
+      "direction": null,
+      "value": "0.323"
+     },
+     {
+      "index": 3,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.577"
+     },
+     {
+      "index": 4,
+      "group": "UET",
+      "header": "UET",
+      "direction": null,
+      "value": "0.385"
+     },
+     {
+      "index": 5,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.243"
+     },
+     {
+      "index": 6,
+      "group": "UGS",
+      "header": "UGS",
+      "direction": null,
+      "value": "0.593"
+     },
+     {
+      "index": 7,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.511"
+     },
+     {
+      "index": 8,
+      "group": "ISI",
+      "header": "ISI",
+      "direction": null,
+      "value": "0.348"
+     },
+     {
+      "index": 9,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.572"
+     },
+     {
+      "index": 10,
+      "group": "FIH-R",
+      "header": "FIH-R",
+      "direction": null,
+      "value": "0.345"
+     },
+     {
+      "index": 11,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.652"
+     },
+     {
+      "index": 12,
+      "group": "FIH-E",
+      "header": "FIH-E",
+      "direction": null,
+      "value": "0.311"
+     },
+     {
+      "index": 13,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.990"
+     },
+     {
+      "index": 14,
+      "group": "PUD",
+      "header": "PUD",
+      "direction": null,
+      "value": "0.000"
+     },
+     {
+      "index": 15,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.569"
+     },
+     {
+      "index": 16,
+      "group": "Overall",
+      "header": "Overall",
+      "direction": null,
+      "value": "0.339"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Proprietary Models",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-07",
+   "release": null,
+   "maker": null,
+   "pk": "2507.21017",
+   "sysk": "gpt4o20241120"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "ok",
+ "independent_adopters": 2,
+ "official": false,
+ "board_failed": null
+}

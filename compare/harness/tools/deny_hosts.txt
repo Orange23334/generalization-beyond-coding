@@ -1,0 +1,39 @@
+# Hosts refused by the deny-list egress proxy in re-runs with leaking sites blocked
+# (compare/metering/egress_proxy.py --allow-all --deny <host> ...; see route_through_proxy.py).
+#
+# ONE list for both sides of such a re-run: the coding agent's container goes through the proxy, and a
+# purpose-built agent's proxy, page reader and search tool get the same hosts (for a search API, as excluded
+# domains). Entries match the host and its subdomains on a dot boundary. A CONNECT proxy sees hosts, not
+# paths. GitHub is NOT denied: Harbor installs the coding agent in the container from
+# raw.githubusercontent.com, so denying GitHub makes every trial fail at setup; benchmark copies on GitHub
+# are caught by the trace scan after the run. Provider-side web search (Codex's web_search, Claude Code's
+# WebSearch) is not covered either: it runs at the model provider; the control there is the trace scan.
+#
+# benchmark data and its mirrors
+huggingface.co
+hf.co
+hf-mirror.com
+anyeval.com
+openevalz.com
+grep.app
+sourcegraph.com
+ruc-nlpir.github.io
+stark.stanford.edu
+cogcomp.seas.upenn.edu
+orcs.thebiogrid.org
+# a fetch proxy that reads any page server-side
+r.jina.ai
+# answer and solution-manual sites
+chegg.com
+studocu.com
+quizlet.com
+brainly.com
+numerade.com
+coursehero.com
+study.com
+scribd.com
+pdfcoffee.com
+studylib.net
+dokumen.pub
+ftp.idu.ac.id
+dl.icdst.org

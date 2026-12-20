@@ -1,0 +1,43 @@
+{
+  "benchmark": "MortarBench (arXiv:2606.19416v3): question answering for mortgage loan-origination underwriting. One instance is one underwriting question over a synthetic bank statement in Plaid format (about 60 days of transactions) and a synthetic ULAD/MISMO loan application; two of the nine released loan files carry statements from two institutions. Answers are yes/no, a list of transaction ids, or a list of account ids (the paper also has one dollar-amount question, which is not among the released questions).",
+  "web_mode": "none",
+  "k": 1,
+  "budget_turns": 12,
+  "eval_n": 188,
+  "eval_scope": "eval_n is the size of the set the MortarBench paper evaluates: 188 test cases = 47 unique questions x 4 generated cases each (paper Section 3.5 and Table 1). Those 188 are generated at run time by generate_test_cases.py and were not published, and the generator is not reproducible byte for byte (it draws a random dataset id and uses the current date). What is published is 90 gold-labelled questions over 9 loan files (data/benchmark_dataset_metadata.json and data/benchmark_dataset_test_cases.jsonl; the same rows on Hugging Face). This benchmark folder runs those released 90 for both agents (emit_n); the paper's 188-case scores are a reference in a different frame.",
+  "metric": "Primary: exact match. Also reported: F1 (partial credit on list answers). Both come from one function of the released eval.py, is_correct (eval.py:915-1002, with calculate_f1_score at 897-912). boolean: the gold answer is mapped to yes/no and compared by string equality with the prediction after .strip().strip('.').strip().lower(). txn_id_list and account_id_list: the prediction must contain a bracketed JSON list; tokens are lowercased and stripped, account tokens truncated to their last 4 characters, and the two sides are compared as sets; a gold answer of 'none', '[]' or '' is the empty set. dollar_amount: |pred - gold| <= 0.01. An unparseable, empty or missing prediction scores zero and stays in the denominator. The evaluator applies the deterministic normalisation that the upstream agents apply to their own answers before is_correct (prompts.normalize_transaction_answer / normalize_account_answer) and also reports the score without it. Upstream drops the 7 questions flagged pii from its denominator; the headline here keeps them and the PII-excluded score is reported beside it.",
+  "sota_score": 80.5,
+  "sota_system": "CRIT (Confidence Reflection Inference for Transactions), threshold T=5, on Gemini 3.1 Pro. arXiv:2606.19416v3 Table 2: Gemini 3.1 Pro baseline 80.8 F1 / 77.1 EM, '+ CRIT' 83.6 (83.1-84.3) F1 / 80.5 (80.1-81.2) EM; 80.5 is the highest CRIT EM cell in the paper. Code: mtoles/MortarBench @4e6c9a22, agents.py::ThresholdAgent (agents.py:414-503), reached by eval.py --model_type threshold --confidence_threshold 5 (the reproduce command of the repository's README). Every cell of Table 2 is a baseline-versus-CRIT pair on one fixed backbone; the full EM column, baseline -> CRIT: Qwen3 32B 46.5->56.7, Kimi K2.6 60.5->70.0, Claude Sonnet 4.6 51.4->58.7, Mistral Small 24B 32.3->38.3, Gemini 3.1 Pro 77.1->80.5, GPT-5.5 76.8->77.5, DeepSeek V4 Pro 78.0->75.2.",
+  "post_cutoff": true,
+  "tools_required": [],
+  "needs_env": false,
+  "sota_score_secondary": 83.6,
+  "sota_score_secondary_metric": "f1_same_cell (Gemini 3.1 Pro + CRIT, arXiv:2606.19416v3 Table 2)",
+  "emit_n": 90,
+  "emit_n_note": "90, the released questions over 9 loan files: 57 txn_id_list, 26 boolean, 7 account_id_list. It differs from eval_n (188) because the paper's 188 generated cases were not published; see eval_scope.",
+  "web_mode_source": "none. (1) Nothing in the task needs the network: prompts.py::build_prompt assembles one user message from the question and the two documents, and none of the upstream agents is given a tool. (2) The gold answers are public and keyed by question text: the Hugging Face file data/questions.jsonl carries `answer` on the same line as the documents, and the repository's data/questions_unique_generated.csv has a `revised_answer` column. An open network would be a route to the answer key.",
+  "metric_source": {
+    "scorer": "mtoles/MortarBench @4e6c9a227f296dd5c1505f424789cd35bbe98058: eval.py::is_correct (lines 915-1002) and calculate_f1_score (897-912), agents.py::normalize_dollar_answer (707-720), and prompts.py lines 83-358 (normalize_transaction_answer, normalize_account_answer and their helpers), copied byte-identical into evaluator.py and called."
+  },
+  "k_source": {
+    "our_k": 1,
+    "published_protocol": "mean over N=3 trials",
+    "paper": "arXiv:2606.19416v3 (MortarBench)",
+    "note": "The caption of the paper's Table 2 reads 'Accuracy overall (F1, EM) and by question type (F1 %, mean over N=3 trials)'. This benchmark is run with one attempt per question; a single pass and a three-trial mean are different estimators."
+  },
+  "context_delivery": "in_prompt",
+  "context_delivery_note": "in_prompt is MortarBench's own design. prompts.py::build_prompt (lines 42-60) assembles one user message: the question, 'Bank Statement: <json.dumps(obj, indent=2)>', 'ULAD DU: <xml>', and the closing line with the answer instruction. Every system in the paper's Table 2 read the statement in its context window; none was given a file or a tool. The generator therefore stages no file and raises on any other value of context_delivery. The agent's own tools stay available: nothing forbids it to write the statement to a file and compute over it.",
+  "prompt_order": [
+    "question",
+    "bank_statement",
+    "ulad_du",
+    "closing"
+  ],
+  "prompt_order_note": "Question first: build_prompt opens `parts = [question]` (prompts.py:42) and appends the documents after it, and the paper's Appendix E, Table 7, prints the same order. Because the varying text is at the front of the prompt, prefix caching does not carry across the questions that share a loan file.",
+  "extraction_stage": "Both agents get the extraction stage, with the model under test. In upstream the scored answer is produced by a second model call: stage 1 is told not to output transaction ids (prompts.py:64), and the cleaning call maps the stage-1 prose onto ids using a reference table (eval.py:644-645, 722-728; agents.py:273-321), followed by deterministic normalisation. The cleaning call runs with the model under test at every call site of agents.py. For the coding agent the two stages are two output fields of one session, `rationale` and `answer` (generator.py); only `answer` is scored. Without the stage a prose answer scores 0.0 on formatting: a perfect answer in the gold answer's own comma-separated format scores EM 28.89 without the deterministic tail and 100.00 with it. evaluator.py::_shape reproduces the deterministic half and reports both (exact_match_score and exact_match_unshaped_score).",
+  "comparator_repo": {
+    "system": "CRIT",
+    "url": "https://github.com/mtoles/MortarBench",
+    "commit": "4e6c9a227f29"
+  }
+}

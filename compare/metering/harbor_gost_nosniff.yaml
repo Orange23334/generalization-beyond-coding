@@ -1,0 +1,35 @@
+# Adapted from Harbor (https://github.com/harbor-framework/harbor, commit
+# 66af0501016cb69dd1bb186010d7b02632c7f63b, Apache License 2.0), file
+# src/harbor/environments/docker/harbor-docker-egress-control-sidecar/gost.yaml. Modified: the three
+# `sniffing` keys of the handler's metadata are removed; nothing else differs.
+#
+# gost config of Harbor's egress-control sidecar for the network jail of a purpose-built agent
+# (harbor_sandbox.sh mounts it over the image's /opt/egress-sidecar/gost.yaml).
+# Why sniffing is off: with sniffing on, gost parses plain-HTTP connections and gives up on any response
+# slower than about 15 s. The jailed agent talks plain HTTP to the usage meter, and a reasoning model often
+# takes longer than that, so every slow call is cut (a broken pipe at the meter, "Server disconnected" at the
+# client). HTTPS is only SNI-sniffed and relayed, which is why the coding agent's own traffic is not affected.
+# Sniffing exists to match DOMAIN allowlist entries; these jails allow only IP:PORT entries (the meter and
+# the proxy), which gost matches on the original destination without sniffing. Enforcement is unchanged:
+# nftables still redirects all outbound TCP to gost, gost still admits only the allowlist, non-TCP is still
+# rejected.
+# addr, so_mark, and file.path must stay in sync with the constants in
+# bin/network-policy (GOST_PORT, GOST_MARK, ALLOWLIST); the `reload` interval
+# must stay below RELOAD_WAIT there.
+services:
+  - name: transparent-egress
+    addr: ":12345"
+    bypass: allowlist
+    metadata:
+      so_mark: 114514
+    handler:
+      type: red
+    listener:
+      type: red
+
+bypasses:
+  - name: allowlist
+    whitelist: true
+    reload: 1s
+    file:
+      path: /opt/egress-sidecar/allowlist.txt

@@ -1,0 +1,3286 @@
+{
+ "name": "Paper2Poster academic poster generation benchmark (repo Paper2Poster/Paper2Poster)",
+ "short": "Paper2Poster academic poster generation…",
+ "tier": "C",
+ "tier_reason": "has an opponent (4o-HTML at 56.6 on raw accuracy) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (4o-HTML at 56.6 on raw accuracy) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "PPTAgent-4o",
+   "score": "31.2",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "4o-HTML",
+   "score": "56.6",
+   "metric": "raw accuracy",
+   "kind": null
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 2,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "PaperX (multi-agent Scholar-DAG paper-to-poster framework) with Gemini-3-Pro backbone; PosterAgent (the defining paper's own agentic system) also beats it",
+   "score": "60.09 PaperQuiz Overall (Verbatim 45.81 / Interpretive 74.37); PosterAgent-4o 58.21",
+   "source": "arXiv 2602.03866, poster-table-quiz; arXiv 2505.21497 (defining paper baseline table)",
+   "correction": "",
+   "why": "Upheld; I verified the table in the LaTeX source myself. arXiv 2602.03866 (full text) lines 593-637, caption 'Performance comparison of poster generation methods on the Paper2Poster benchmark under PaperQuiz Evaluation', columns Verbatim/Interpretive/Overall: PPTAgent-4o 25.81 / 36.68 / 31.25 (our comparator, and the lowest system in the table), PosterAgent-4o 51.06/65.35/58.21,",
+   "frame_note": "Two cautions. (1) The audit record's PaperX row for this benchmark reads 79.27 'Overall' — that is MIS-BOUND: I checked line 585 of 2602.03866 and 79.27 is from the PRBench table (Fidelity/Engagement/Alignment for academ",
+   "version": "sotaholder1"
+  },
+  "eval_n": null,
+  "needs_env": [],
+  "codex_covered": [
+   "ResearchStudio-Reel / Claude Code configuration"
+  ],
+  "codex_covered_clean": true,
+  "software_domain": false,
+  "author_reported_only": true
+ },
+ "domain": "Automated academic poster / multimodal presentation generation from scientific papers",
+ "year": 2025,
+ "sota_claim": "PaperQuiz Overall 60.09% (Verbatim 45.81 / Interpretive 74.37); VLM-as-Judge Overall 3.80; Visual Similarity 0.72; PPL 5.69 — PaperX(Gemini-3-Pro)",
+ "openness": "open-source",
+ "primary_metric": "accuracy",
+ "primary_metric_source": "the defining paper",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "visual similarity": {
+   "names": [
+    "Visual Similarity"
+   ],
+   "quote": "Visual Similarity is computed as the cosine similarity between the CLIP image embeddings of the generated poster $\\hat{P}$ and the ground‑truth poster $P^{\\ast}$.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "figure relevance": {
+   "names": [
+    "Figure Relevance"
+   ],
+   "quote": "Figure Relevance assesses whether each figure in the generated poster is contextually appropriate.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "perplexity ppl": {
+   "names": [
+    "Perplexity (PPL)"
+   ],
+   "quote": "We quantify textual coherence by computing the standard perplexity (PPL) of the poster text under the \\texttt{Llama-2-7b-hf} language model.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "element quality": {
+   "names": [
+    "Element Quality"
+   ],
+   "quote": "This criterion evaluates the visual clarity, resolution, and stylistic consistency of individual graphic elements (figures, charts, icons).",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "layout balance": {
+   "names": [
+    "Layout Balance"
+   ],
+   "quote": "This criterion assesses the overall arrangement, alignment, and spacing of text and graphics to ensure a coherent and readable poster structure.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "engagement": {
+   "names": [
+    "Engagement"
+   ],
+   "quote": "This criterion judges how effectively the poster’s design elements—color, typography, and composition—capture and sustain viewer attention.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "clarity": {
+   "names": [
+    "Clarity"
+   ],
+   "quote": "This criterion evaluates sentence-level readability, grammar, and phrasing to ensure the text is polished and error-free.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "content completeness": {
+   "names": [
+    "Content Completeness"
+   ],
+   "quote": "This criterion measures whether all key sections are included and richly detailed, reflecting comprehensive coverage of the paper’s main contributions.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "paperquiz": {
+   "names": [
+    "PaperQuiz"
+   ],
+   "quote": "The benchmark’s quiz-style score over paper understanding; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "instruction fulfillmen": {
+   "names": [
+    "Instruction Fulfillment"
+   ],
+   "quote": "A composite score tracking how well the generated poster follows instructions, how much it changes, and how visually consistent it remains; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "overall quality": {
+   "names": [
+    "Overall quality"
+   ],
+   "quote": "An overall aesthetic-quality rating of the poster; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "vlm as judge": {
+   "names": [
+    "VLM-as-Judge"
+   ],
+   "quote": "A vision-language model’s judgment score for the poster; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": [
+  [
+   "accuracy",
+   6
+  ],
+  [
+   "vlm as judge",
+   4
+  ]
+ ],
+ "citers": 44,
+ "papers": 6,
+ "rowcount": 15,
+ "when": "2025-05",
+ "ver": "e12",
+ "arxiv": "2505.21497",
+ "rows": [
+  {
+   "m": "SciFig",
+   "s": "2.3",
+   "n": 2.3,
+   "sd": "2.3",
+   "conv": false,
+   "mk": "c c sim rel ocr f1 avg",
+   "mkname": "C&C / Sim / Rel / OCR-F1 / Avg / Tech / Clarity / Cons / Rea",
+   "metric": "C&C / Sim / Rel / OCR-F1 / Avg / Tech / Clarity / Cons / Read / Avg",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "C&C / Sim / Rel / OCR-",
+    "why": "this row reports C&C / Sim / Rel / OCR-F1 / Avg / Tech / Clarity / Cons / Read / Avg; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) Techd81/SciFig",
+   "url": "Techd81/SciFig",
+   "cov": "partial",
+   "pushed": "2026-07-13T02:26:41Z",
+   "archived": false,
+   "stars": 6,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quoted row is explicitly the Paper2Poster baseline in the Paper2Poster benchmark table, and the first score under C&C is 2.3. The surrounding header confirms this is the correct metric table for the benchmark.",
+   "bq": null,
+   "sq": "Paper2Poster~\\cite{paper2poster} & 2.3 & 2.3 & \\underline{1.5} & 1.2 & 1.7 & 3.3 & 5.0 & 2.8 & 3.0 & 3.5 \\\\",
+   "ev": [
+    {
+     "quote": "Beyond generation, reliably evaluating methodology figures also remains challenging: a good figure must preserve key components, relationships, and information flow while allowing multiple valid layouts. Existing evaluation in automatic poster~\\cite{paper2poster, zhang2025postergen}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Paper2Poster~\\cite{paper2poster} & 2.3 & 2.3 & \\underline{1.5} & 1.2 & 1.7 & 3.3 & 5.0 & 2.8 & 3.0 & 3.5 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "To evaluate \\method{} across diverse pipeline figures, we construct a filtered, human-verified benchmark where each sample contains: ($i$) methodology text describing the proposed system, ($ii$) the corresponding author-drawn figure, and ($iii$) its caption.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "SciFig: Towards Automating Editable Figure Generation for Scientific Papers",
+   "arxiv": "2601.04390",
+   "raw": "\\method{}",
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "This yields 2,219 valid samples, from which we randomly select 435 for the final evaluation set and use the remaining 1,784 to develop evaluation rubrics (Section~\\ref{sec:evaluation_protocol}).",
+   "fsq_bad": null,
+   "cpq": "We therefore introduce \\eval{}, a decomposed evaluation protocol with four axes: \\emph{Completeness and Correctness} via cross-model question answering, \\emph{Rubric-Based Content Quality} via 20 binary questions derived from real figures, \\emph{Perceptual Design Quality} via deterministic heuristic metrics, and \\emph{Reference-Based Fidelity} via visual, cross-modal, and te",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Main results on SciFig-Bench across three axes of SciFig-Eval (0--10 scale). C\\&C measures information coverage via cross-model VQA over 50 yes/no questions. Reference-Based Fidelity compares each figure against the author-drawn original through Sim (DINOv2 cosine), Rel (S",
+    "row_group": "Agentic Frameworks",
+    "row_label": "Paper2Poster~",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "2*Model",
+      "direction": null,
+      "value": "Paper2Poster~"
+     },
+     {
+      "index": 1,
+      "group": "2*C\\&C",
+      "header": "2*C\\&C",
+      "direction": null,
+      "value": "2.3"
+     },
+     {
+      "index": 2,
+      "group": "Reference-Based Fidelity",
+      "header": "Sim",
+      "direction": null,
+      "value": "2.3"
+     },
+     {
+      "index": 3,
+      "group": "Reference-Based Fidelity",
+      "header": "Rel",
+      "direction": null,
+      "value": "1.5"
+     },
+     {
+      "index": 4,
+      "group": "Reference-Based Fidelity",
+      "header": "OCR-F1",
+      "direction": null,
+      "value": "1.2"
+     },
+     {
+      "index": 5,
+      "group": "Reference-Based Fidelity",
+      "header": "Avg",
+      "direction": null,
+      "value": "1.7"
+     },
+     {
+      "index": 6,
+      "group": "Rubric-Based Content Quality",
+      "header": "Tech",
+      "direction": null,
+      "value": "3.3"
+     },
+     {
+      "index": 7,
+      "group": "Rubric-Based Content Quality",
+      "header": "Clarity",
+      "direction": null,
+      "value": "5.0"
+     },
+     {
+      "index": 8,
+      "group": "Rubric-Based Content Quality",
+      "header": "Cons",
+      "direction": null,
+      "value": "2.8"
+     },
+     {
+      "index": 9,
+      "group": "Rubric-Based Content Quality",
+      "header": "Read",
+      "direction": null,
+      "value": "3.0"
+     },
+     {
+      "index": 10,
+      "group": "Rubric-Based Content Quality",
+      "header": "Avg",
+      "direction": null,
+      "value": "3.5"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Agentic Frameworks",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "2*C\\&C",
+     "value": "2.3",
+     "group": "2*C\\&C",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Sim",
+     "value": "2.3",
+     "group": "Reference-Based Fidelity",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Rel",
+     "value": "1.5",
+     "group": "Reference-Based Fidelity",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "OCR-F1",
+     "value": "1.2",
+     "group": "Reference-Based Fidelity",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Avg",
+     "value": "1.7",
+     "group": "Reference-Based Fidelity",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Tech",
+     "value": "3.3",
+     "group": "Rubric-Based Content Quality",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Clarity",
+     "value": "5.0",
+     "group": "Rubric-Based Content Quality",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Cons",
+     "value": "2.8",
+     "group": "Rubric-Based Content Quality",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Read",
+     "value": "3.0",
+     "group": "Rubric-Based Content Quality",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Avg",
+     "value": "3.5",
+     "group": "Rubric-Based Content Quality",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "2*C\\&C",
+     "value": "2.3",
+     "group": "2*C\\&C"
+    },
+    {
+     "header": "Sim",
+     "value": "2.3",
+     "group": "Reference-Based Fidelity"
+    },
+    {
+     "header": "Rel",
+     "value": "1.5",
+     "group": "Reference-Based Fidelity"
+    },
+    {
+     "header": "OCR-F1",
+     "value": "1.2",
+     "group": "Reference-Based Fidelity"
+    },
+    {
+     "header": "Avg",
+     "value": "1.7",
+     "group": "Reference-Based Fidelity"
+    },
+    {
+     "header": "Tech",
+     "value": "3.3",
+     "group": "Rubric-Based Content Quality"
+    },
+    {
+     "header": "Clarity",
+     "value": "5.0",
+     "group": "Rubric-Based Content Quality"
+    },
+    {
+     "header": "Cons",
+     "value": "2.8",
+     "group": "Rubric-Based Content Quality"
+    },
+    {
+     "header": "Read",
+     "value": "3.0",
+     "group": "Rubric-Based Content Quality"
+    },
+    {
+     "header": "Avg",
+     "value": "3.5",
+     "group": "Rubric-Based Content Quality"
+    }
+   ],
+   "align_why": "The table only reports C&C, Reference-Based Fidelity, and Rubric-Based Content Quality scores, not the benchmark’s own Raw Accuracy / Verbatim V-Avg metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Across seven single-agent and agentic baselines, \\method{} achieves the best performance on all four \\eval{} axes and generates editable figures in about 10 minutes on average.",
+    "claims_to_beat": "seven single-agent and agentic baselines",
+    "on_what": "all four \\eval{} axes",
+    "why_different_measure": "a new capability the old measure cannot see",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.04390",
+   "sysk": "scifig"
+  },
+  {
+   "m": "PaperX",
+   "s": "79.27",
+   "n": 79.27,
+   "sd": "79.27",
+   "conv": false,
+   "mk": "overall",
+   "mkname": "Overall",
+   "metric": "Overall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall",
+    "why": "this row reports Overall; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) yutao1024/PaperX",
+   "url": "yutao1024/PaperX",
+   "cov": "mostly",
+   "pushed": "2026-04-13T15:12:51Z",
+   "archived": false,
+   "stars": 72,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The evidence quote exactly matches the row for PaperX(Gemini-3-Pro) in the Paper2Poster benchmark table, and the last column is Overall = 79.27. The claimed backbone list is slightly broader than the extracted row, but the score itself belongs to PaperX on this benchmark.",
+   "bq": "We evaluate the proposed method on three public benchmarks, PPTEVAL, Paper2Poster, and PRBench, which correspond to slide generation, poster generation, and academic PR generation tasks, respectively.",
+   "sq": "\\textbf{PaperX(Gemini-3-Pro)} & \\textbf{100.00} & 64.35 & \\underline{92.23} & 66.07 & 74.74 & \\underline{97.09} & 82.94 & 95.24 & 61.51 & \\textbf{87.17} & 60.05 & 70.24 & \\textbf{79.27} \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Performance comparison of poster generation methods on the Paper2Poster benchmark.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{PaperX(Gemini-3-Pro)} & \\textbf{100.00} & 64.35 & \\underline{92.23} & 66.07 & 74.74 & \\underline{97.09} & 82.94 & 95.24 & 61.51 & \\textbf{87.17} & 60.05 & 70.24 & \\textbf{79.27} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\caption{Performance comparison of poster generation methods on the Paper2Poster benchmark under PaperQuiz Evaluation.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{PaperX(Gemini-3-Pro)}       & 45.81 & \\textbf{74.37} & \\underline{60.09} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "PaperX: A Unified Framework for Multimodal Academic Presentation Generation with",
+   "arxiv": "2602.03866",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "For the performance of baseline methods, we directly adopt the original scores reported in the respective benchmarks.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison of PaperX and AutoPR on the PRBench benchmark. 0.95!",
+    "row_group": "Ours",
+    "row_label": "PaperX(Gemini-3-Pro)",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*[-2ex]Model",
+      "header": "2*[-2ex]Model",
+      "direction": null,
+      "value": "PaperX(Gemini-3-Pro)"
+     },
+     {
+      "index": 1,
+      "group": "Fidelity",
+      "header": "Acc.",
+      "direction": "higher_is_better",
+      "value": "100.00"
+     },
+     {
+      "index": 2,
+      "group": "Fidelity",
+      "header": "Score",
+      "direction": "higher_is_better",
+      "value": "64.35"
+     },
+     {
+      "index": 3,
+      "group": "Engagement",
+      "header": "Engagement",
+      "direction": "higher_is_better",
+      "value": "92.23"
+     },
+     {
+      "index": 4,
+      "group": "Engagement",
+      "header": "Attr.",
+      "direction": "higher_is_better",
+      "value": "66.07"
+     },
+     {
+      "index": 5,
+      "group": "Engagement",
+      "header": "Attr.",
+      "direction": "higher_is_better",
+      "value": "74.74"
+     },
+     {
+      "index": 6,
+      "group": "Engagement",
+      "header": "Engagement",
+      "direction": "higher_is_better",
+      "value": "97.09"
+     },
+     {
+      "index": 7,
+      "group": "Engagement",
+      "header": "Pref.",
+      "direction": "higher_is_better",
+      "value": "82.94"
+     },
+     {
+      "index": 8,
+      "group": "Engagement",
+      "header": "Pref.",
+      "direction": "higher_is_better",
+      "value": "95.24"
+     },
+     {
+      "index": 9,
+      "group": "Alignment",
+      "header": "Rel.",
+      "direction": "higher_is_better",
+      "value": "61.51"
+     },
+     {
+      "index": 10,
+      "group": "Alignment",
+      "header": "Int.",
+      "direction": "higher_is_better",
+      "value": "87.17"
+     },
+     {
+      "index": 11,
+      "group": "Alignment",
+      "header": "Alignment",
+      "direction": "higher_is_better",
+      "value": "60.05"
+     },
+     {
+      "index": 12,
+      "group": "Alignment",
+      "header": "Pref.",
+      "direction": "higher_is_better",
+      "value": "70.24"
+     },
+     {
+      "index": 13,
+      "group": "2*[-2ex]Overall",
+      "header": "2*[-2ex]Overall",
+      "direction": "higher_is_better",
+      "value": "79.27"
+     }
+    ]
+   },
+   "col": "2*[-2ex]Overall",
+   "col_dir": "higher_is_better",
+   "group": "Ours",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "Acc.",
+     "value": "100.00",
+     "group": "Fidelity",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Score",
+     "value": "64.35",
+     "group": "Fidelity",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "Engagement",
+     "value": "92.23",
+     "group": "Engagement",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Attr.",
+     "value": "66.07",
+     "group": "Engagement",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Attr.",
+     "value": "74.74",
+     "group": "Engagement",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Engagement",
+     "value": "97.09",
+     "group": "Engagement",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Pref.",
+     "value": "82.94",
+     "group": "Engagement",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Pref.",
+     "value": "95.24",
+     "group": "Engagement",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Rel.",
+     "value": "61.51",
+     "group": "Alignment",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Int.",
+     "value": "87.17",
+     "group": "Alignment",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Alignment",
+     "value": "60.05",
+     "group": "Alignment",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "Pref.",
+     "value": "70.24",
+     "group": "Alignment",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "2*[-2ex]Overall",
+     "value": "79.27",
+     "group": "2*[-2ex]Overall",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Score",
+     "value": "64.35",
+     "group": "Fidelity"
+    },
+    {
+     "header": "Alignment",
+     "value": "60.05",
+     "group": "Alignment"
+    },
+    {
+     "header": "2*[-2ex]Overall",
+     "value": "79.27",
+     "group": "2*[-2ex]Overall"
+    }
+   ],
+   "align_why": "No header names the benchmark’s own metric (Raw Accuracy / Verbatim V-Avg); the closest field metrics are the paper-specific aggregate scores like 'Score', 'Alignment', and 'Overall'.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Comprehensive evaluations demonstrate that our framework achieves the state of the art performance in content fidelity and aesthetic quality while significantly improving cost efficiency compared to specialized single task agents.",
+    "claims_to_beat": "specialized single task agents",
+    "on_what": "content fidelity and aesthetic quality, while significantly improving cost efficiency",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.03866",
+   "sysk": "paperx"
+  },
+  {
+   "m": "EfficientPosterGen",
+   "s": "119.51 and 152.74",
+   "n": 119.51,
+   "sd": "119.51 and 152.74",
+   "conv": false,
+   "mk": "vlm as judge overall",
+   "mkname": "VLM-as-Judge / Overall",
+   "metric": "PaperQuiz",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "PaperQuiz",
+    "why": "this row reports PaperQuiz; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted numbers 119.51 and 152.74 are described as overall scores o",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) vinsontang1/EfficientPosterGen-Code",
+   "url": "vinsontang1/EfficientPosterGen-Code",
+   "cov": "full",
+   "pushed": "2026-02-25T05:38:16Z",
+   "archived": false,
+   "stars": 6,
+   "official": "yes",
+   "attr": "wrong_method",
+   "anote": "The quoted numbers 119.51 and 152.74 are described as overall scores on PaperQuiz for the GPT-5 and Qwen variants of the authors' framework, not for EfficientPosterGen. The extractor likely mapped “\framework” to the claimed method. The method name EfficientPosterGen does not appear in the provided context as the source of these scores.",
+   "bq": "Paper2Poster~\\cite{pang2025paperposter} pioneers the systematic exploration of multimodal poster automation from scientific papers, establishing an end-to-end framework for this task.",
+   "sq": "the GPT-5 and Qwen variants of \\framework\\ obtain overall scores of 119.51 and 152.74, surpassing PosterAgent by 9.49 and 7.11 points, respectively.",
+   "ev": [
+    {
+     "quote": "Paper2Poster~\\cite{pang2025paperposter} pioneers the systematic exploration of multimodal poster automation from scientific papers, establishing an end-to-end framework for this task.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Following Paper2Poster, we evaluate the visual and content quality of generated posters across four complementary dimensions.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Furthermore, owing to the efficient information extraction capability of \\Mone\\ (SKIR), which identifies and retains the most key semantic segments within a constrained token budget, our framework achieves strong performance on the PaperQuiz evaluation, where the GPT-5 and Qwen variants of \\framework\\ obtain overall scores of 119.51 and 152.74, surpassing PosterAgent by 9.49 and 7.11 points, respectively.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "EfficientPosterGen: Semantic-aware Efficient Poster Generation via Token Compres",
+   "arxiv": "2603.00155",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "\\textbf{(4) PaperQuiz.} Using the question set provided by Paper2Poster~\\cite{pang2025paperposter} (generated by GPT-o3), each poster is presented to two readers: GPT-4o mini, and GPT-o3 to answer questions based solely on the poster content. The Raw Accuracy $s_r$ is computed as the proportion of correctly matched answers. To discourage excessive verbosity, a length-based penalty is incorporated to produce an \\textit{Adjusted Score} $s_a$: $s_a = s_r \\left(1 + \\frac{1}{\\max(1, L/W)}\\right)$, where $L$ denotes the total text length of the generated poster, and $W$ is the median text length of human-designed posters.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.00155",
+   "sysk": "efficientpostergen"
+  },
+  {
+   "m": "APEX",
+   "s": "7.97",
+   "n": 7.97,
+   "sd": "7.97",
+   "conv": false,
+   "mk": "instruction fulfillmen",
+   "mkname": "Instruction Fulfillment / Modification Scope / Visual Consis",
+   "metric": "Instruction Fulfillment (I.F.), Modification Scope (M.S.), Visual Consistency (V.C.)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Instruction Fulfillmen",
+    "why": "this row reports Instruction Fulfillment (I.F.), Modification Scope (M.S.), Visual Consistency (V.C.); this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) Breesiu/APEX",
+   "url": "Breesiu/APEX",
+   "cov": "mostly",
+   "pushed": "2026-01-19T16:53:06Z",
+   "archived": false,
+   "stars": 14,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the table row for the method labeled as ours/APEX (shown as \\method (Full)) on the Paper2Poster benchmark. The surrounding caption explicitly defines I.F., M.S., and V.C., and the score 7.97 is the I.F. value for this method in the main results table; the ablation table repeats the same 7.97 under the full method.",
+   "bq": null,
+   "sq": "\\textbf{\\method (Full)} & \\textbf{7.97} & \\underline{9.04} & \\textbf{7.18} & 0.022 \\\\",
+   "ev": [],
+   "paper": "APEX: Academic Poster Editing Agentic Expert",
+   "arxiv": "2601.04794",
+   "raw": null,
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison on APEX-Bench. I.F.: Instruction Fulfillment, M.S.: Modification Scope, V.C.: Visual Consistency. Cost denotes the average dollar cost per edit.",
+    "row_group": null,
+    "row_label": "(Full)",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "(Full)"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "7.97"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "9.04"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "7.18"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.022"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Instruction Fulfillment (I.F.)",
+     "score": "9.04"
+    },
+    {
+     "metric": "Modification Scope (M.S.)",
+     "score": "7.18"
+    },
+    {
+     "metric": "Visual Consistency (V.C.)",
+     "score": "0.022"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.04794",
+   "sysk": "apex"
+  },
+  {
+   "m": "ResearchStudio-Reel / Claude Code configuration",
+   "s": "3.56",
+   "n": 3.56,
+   "sd": "3.56",
+   "conv": false,
+   "mk": "vlm as judge overall",
+   "mkname": "VLM-as-Judge / Overall",
+   "metric": "Overall quality (aesthetic overall)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall quality (aesth",
+    "why": "this row reports Overall quality (aesthetic overall); this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote exactly matches the claimed row for ResearchStudio-Reel (Claude Code configuration): the Aesthetic Overall value is 3.56 in the Claude Code row of the Paper2Poster benchmark table.",
+   "bq": "On the Paper2Poster benchmark, our Claude Code configuration achieves the best scores among automated systems on all three aesthetic sub-criteria and the best or tied-best scores on two of three information sub-criteria.",
+   "sq": "\\textbf{\\reelword{} (Claude Code)} & \\textbf{3.53} & \\textbf{3.17} & \\textbf{3.99} & \\textbf{3.56} & \\textbf{3.99} & \\textbf{4.03} & 3.41 & 3.81 & 56.79 & 92.16 && \\cmark & \\cmark & \\cmark & \\cmark \\\\",
+   "ev": [],
+   "paper": "ResearchStudio-Reel: Automate the Last Mile of Research from Paper to Poster, Vi",
+   "arxiv": "2607.04438",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "wins on overall quality on 74 and 95 of the 100 papers under the two judges.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "ResearchStudio-Reel vs.\\ baselines and author ground-truth. Poster quality tested on the Paper2Poster benchmark , broken into six aesthetic/information sub-criteria (1--5, higher is better) and PaperQuiz reading comprehension, alongside pipeline capability. Each",
+    "row_group": null,
+    "row_label": "(Claude Code)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-5(lr)6-9(lr)10-11(lr)13-16 System",
+      "direction": null,
+      "value": "(Claude Code)"
+     },
+     {
+      "index": 1,
+      "group": "Aesthetic",
+      "header": "Elem.",
+      "direction": null,
+      "value": "3.53"
+     },
+     {
+      "index": 2,
+      "group": "Aesthetic",
+      "header": "Engag.",
+      "direction": null,
+      "value": "3.17"
+     },
+     {
+      "index": 3,
+      "group": "Aesthetic",
+      "header": "Layout",
+      "direction": null,
+      "value": "3.99"
+     },
+     {
+      "index": 4,
+      "group": "Aesthetic",
+      "header": "Overall^",
+      "direction": null,
+      "value": "3.56"
+     },
+     {
+      "index": 5,
+      "group": "Information",
+      "header": "Low",
+      "direction": null,
+      "value": "3.99"
+     },
+     {
+      "index": 6,
+      "group": "Information",
+      "header": "Logic",
+      "direction": null,
+      "value": "4.03"
+     },
+     {
+      "index": 7,
+      "group": "Information",
+      "header": "Cont.",
+      "direction": null,
+      "value": "3.41"
+     },
+     {
+      "index": 8,
+      "group": "Information",
+      "header": "Overall^",
+      "direction": null,
+      "value": "3.81"
+     },
+     {
+      "index": 9,
+      "group": "Quiz",
+      "header": "Detail^",
+      "direction": null,
+      "value": "56.79"
+     },
+     {
+      "index": 10,
+      "group": "Quiz",
+      "header": "Underst.^",
+      "direction": null,
+      "value": "92.16"
+     },
+     {
+      "index": 11,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 12,
+      "group": "Pipeline Artifacts",
+      "header": "HTML",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 13,
+      "group": "Pipeline Artifacts",
+      "header": "PPTX",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 14,
+      "group": "Pipeline Artifacts",
+      "header": "Video",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 15,
+      "group": "Pipeline Artifacts",
+      "header": "Blog",
+      "direction": null,
+      "value": ""
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Information & 2cQuiz && 4cPipeline Artifacts",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "Elem.",
+     "value": "3.53",
+     "group": "Aesthetic",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Engag.",
+     "value": "3.17",
+     "group": "Aesthetic",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Layout",
+     "value": "3.99",
+     "group": "Aesthetic",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Overall^",
+     "value": "3.56",
+     "group": "Aesthetic",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Low",
+     "value": "3.99",
+     "group": "Information",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Logic",
+     "value": "4.03",
+     "group": "Information",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Cont.",
+     "value": "3.41",
+     "group": "Information",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Overall^",
+     "value": "3.81",
+     "group": "Information",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Detail^",
+     "value": "56.79",
+     "group": "Quiz",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Underst.^",
+     "value": "92.16",
+     "group": "Quiz",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Elem.",
+     "value": "3.53",
+     "group": "Aesthetic"
+    },
+    {
+     "header": "Engag.",
+     "value": "3.17",
+     "group": "Aesthetic"
+    },
+    {
+     "header": "Layout",
+     "value": "3.99",
+     "group": "Aesthetic"
+    },
+    {
+     "header": "Overall^",
+     "value": "3.56",
+     "group": "Aesthetic"
+    },
+    {
+     "header": "Low",
+     "value": "3.99",
+     "group": "Information"
+    },
+    {
+     "header": "Logic",
+     "value": "4.03",
+     "group": "Information"
+    },
+    {
+     "header": "Cont.",
+     "value": "3.41",
+     "group": "Information"
+    },
+    {
+     "header": "Overall^",
+     "value": "3.81",
+     "group": "Information"
+    },
+    {
+     "header": "Detail^",
+     "value": "56.79",
+     "group": "Quiz"
+    },
+    {
+     "header": "Underst.^",
+     "value": "92.16",
+     "group": "Quiz"
+    }
+   ],
+   "align_why": "None of the headers match the benchmark’s own metric Raw Accuracy / Verbatim V-Avg; the table only reports Aesthetic, Information, and Quiz scores plus artifacts.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Claude Code",
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.04438",
+   "sysk": "researchstudioreel"
+  },
+  {
+   "m": "PosterAgent",
+   "s": "3.72",
+   "n": 3.72,
+   "sd": "3.72",
+   "conv": false,
+   "mk": "vlm as judge overall",
+   "mkname": "VLM-as-Judge / Overall",
+   "metric": "VLM-as-Judge / Overall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "VLM-as-Judge / Overall",
+    "why": "this row reports VLM-as-Judge / Overall; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R1",
+   "rwhy": "R1 (minimal) dean-ran/PosterAgent",
+   "url": "dean-ran/PosterAgent",
+   "cov": "minimal",
+   "pushed": "2026-07-09T09:35:07Z",
+   "archived": false,
+   "stars": 0,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quoted row is for \\ouralg-4o, i.e. PosterAgent using GPT-4o, and the extracted 3.72 appears as the rightmost value in the row. The surrounding text says this is in the main results table for the VLM-as-Judge evaluation, so the score matches the claimed method/backbone/metric on this benchmark.",
+   "bq": "\\textbf{Detailed evaluation of \\ourbench\\ across four categories of baselines,} including \\textit{Visual Quality \\& Text Coherence} and \\textit{VLM-as-Judge} for fine-grained assessments.",
+   "sq": "\\texttt{\\ouralg-4o}\n      & 0.75 & 8.31 & \\textbf{0.24}\n      & 3.95 & 3.86 & \\textbf{2.93} & \\cellcolor{poster_agent}\\textbf{3.58}\n      & \\underline{4.03} & \\underline{3.96} & 3.60 & \\cellcolor{poster_agent}3.86\n      & \\cellcolor{poster_agent}{3.72}",
+   "ev": [
+    {
+     "quote": "\\textbf{Detailed evaluation of \\ourbench\\ across four categories of baselines,} including \\textit{Visual Quality \\& Text Coherence} and \\textit{VLM-as-Judge} for fine-grained assessments.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\texttt{\\ouralg-4o}\n      & 0.75 & 8.31 & \\textbf{0.24}\n      & 3.95 & 3.86 & \\textbf{2.93} & \\cellcolor{poster_agent}\\textbf{3.58}\n      & \\underline{4.03} & \\underline{3.96} & 3.60 & \\cellcolor{poster_agent}3.86\n      & \\cellcolor{poster_agent}{3.72}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Paper2Poster: Towards Multimodal Poster Automation from Scientific Papers",
+   "arxiv": "2505.21497",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed evaluation of Paper2Poster\\ across four categories of baselines, including Visual Quality \\& Text Coherence and VLM-as-Judge for fine-grained assessments. Oracle methods together (Paper or author-designed poster) serve as upper bounds in theory and strong baselin",
+    "row_group": null,
+    "row_label": "-4o",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "5*Model",
+      "header": "[1ex] (lr)5-8(lr)9-12",
+      "direction": null,
+      "value": "-4o"
+     },
+     {
+      "index": 1,
+      "group": "Vis. quality \\& Txt. coherence",
+      "header": "Vis. quality \\& Txt. coherence",
+      "direction": "higher_is_better",
+      "value": "0.75"
+     },
+     {
+      "index": 2,
+      "group": "Vis. quality \\& Txt. coherence",
+      "header": "Vis. quality \\& Txt. coherence",
+      "direction": "lower_is_better",
+      "value": "8.31"
+     },
+     {
+      "index": 3,
+      "group": "Vis. quality \\& Txt. coherence",
+      "header": "Vis. quality \\& Txt. coherence",
+      "direction": "higher_is_better",
+      "value": "0.24"
+     },
+     {
+      "index": 4,
+      "group": "VLM-as-Judge",
+      "header": "Element",
+      "direction": "higher_is_better",
+      "value": "3.95"
+     },
+     {
+      "index": 5,
+      "group": "VLM-as-Judge",
+      "header": "Layout",
+      "direction": "higher_is_better",
+      "value": "3.86"
+     },
+     {
+      "index": 6,
+      "group": "VLM-as-Judge",
+      "header": "Engage.",
+      "direction": "higher_is_better",
+      "value": "2.93"
+     },
+     {
+      "index": 7,
+      "group": "VLM-as-Judge",
+      "header": "Avg.",
+      "direction": "higher_is_better",
+      "value": "3.58"
+     },
+     {
+      "index": 8,
+      "group": "VLM-as-Judge",
+      "header": "Clarity",
+      "direction": "higher_is_better",
+      "value": "4.03"
+     },
+     {
+      "index": 9,
+      "group": "VLM-as-Judge",
+      "header": "Content",
+      "direction": "higher_is_better",
+      "value": "3.96"
+     },
+     {
+      "index": 10,
+      "group": "VLM-as-Judge",
+      "header": "Logic",
+      "direction": "higher_is_better",
+      "value": "3.60"
+     },
+     {
+      "index": 11,
+      "group": "VLM-as-Judge",
+      "header": "Avg.",
+      "direction": "higher_is_better",
+      "value": "3.86"
+     },
+     {
+      "index": 12,
+      "group": "VLM-as-Judge",
+      "header": "VLM-as-Judge",
+      "direction": "higher_is_better",
+      "value": "3.72"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "Vis. quality \\& Txt. coherence",
+     "value": "0.75",
+     "group": "Vis. quality \\& Txt. coherence",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "Vis. quality \\& Txt. coherence",
+     "value": "8.31",
+     "group": "Vis. quality \\& Txt. coherence",
+     "direction": "lower_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "Vis. quality \\& Txt. coherence",
+     "value": "0.24",
+     "group": "Vis. quality \\& Txt. coherence",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "Element",
+     "value": "3.95",
+     "group": "VLM-as-Judge",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "Layout",
+     "value": "3.86",
+     "group": "VLM-as-Judge",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "Engage.",
+     "value": "2.93",
+     "group": "VLM-as-Judge",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "Avg.",
+     "value": "3.58",
+     "group": "VLM-as-Judge",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "Clarity",
+     "value": "4.03",
+     "group": "VLM-as-Judge",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "Content",
+     "value": "3.96",
+     "group": "VLM-as-Judge",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "Logic",
+     "value": "3.60",
+     "group": "VLM-as-Judge",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "Avg.",
+     "value": "3.86",
+     "group": "VLM-as-Judge",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    },
+    {
+     "header": "VLM-as-Judge",
+     "value": "3.72",
+     "group": "VLM-as-Judge",
+     "direction": "higher_is_better",
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Vis. quality \\& Txt. coherence",
+     "value": "0.75",
+     "group": "Vis. quality \\& Txt. coherence"
+    },
+    {
+     "header": "Vis. quality \\& Txt. coherence",
+     "value": "8.31",
+     "group": "Vis. quality \\& Txt. coherence"
+    },
+    {
+     "header": "Vis. quality \\& Txt. coherence",
+     "value": "0.24",
+     "group": "Vis. quality \\& Txt. coherence"
+    },
+    {
+     "header": "Element",
+     "value": "3.95",
+     "group": "VLM-as-Judge"
+    },
+    {
+     "header": "Layout",
+     "value": "3.86",
+     "group": "VLM-as-Judge"
+    },
+    {
+     "header": "Engage.",
+     "value": "2.93",
+     "group": "VLM-as-Judge"
+    },
+    {
+     "header": "Avg.",
+     "value": "3.58",
+     "group": "VLM-as-Judge"
+    },
+    {
+     "header": "Clarity",
+     "value": "4.03",
+     "group": "VLM-as-Judge"
+    },
+    {
+     "header": "Content",
+     "value": "3.96",
+     "group": "VLM-as-Judge"
+    },
+    {
+     "header": "Logic",
+     "value": "3.60",
+     "group": "VLM-as-Judge"
+    },
+    {
+     "header": "Avg.",
+     "value": "3.86",
+     "group": "VLM-as-Judge"
+    },
+    {
+     "header": "VLM-as-Judge",
+     "value": "3.72",
+     "group": "VLM-as-Judge"
+    }
+   ],
+   "align_why": "No header matches the benchmark’s own metric \"Raw Accuracy / Verbatim V-Avg\"; the table only reports Vis. quality & Txt. coherence and VLM-as-Judge scores.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": {
+    "claim_quote": "Our fully open-source variants (e.g., based on the Qwen-2.5 series) outperform existing 4o-driven multi-agent systems across nearly all metrics, while using 87% fewer tokens.",
+    "claims_to_beat": "existing 4o-driven multi-agent systems",
+    "on_what": "across nearly all metrics; the paper says the benchmark evaluates Visual Quality, Textual Coherence, Holistic Assessment, and PaperQuiz",
+    "why_different_measure": "the paper says the new capability the old measure cannot see: it adds PaperQuiz to measure whether the poster conveys core paper content, beyond the benchmark’s usual accuracy-style scoring.",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4o",
+   "year": null,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.21497",
+   "sysk": "posteragent"
+  },
+  {
+   "m": "Paper",
+   "s": "67.20",
+   "n": 67.2,
+   "sd": "67.2",
+   "conv": true,
+   "mk": "raw accuracy",
+   "mkname": "Raw Accuracy",
+   "metric": "Raw Accuracy / Verbatim V-Avg",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — named only `Ours`",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt is from the benchmark table and the row label \"Paper\" corresponds to the oracle method in the table. The cited value 67.20 is the Verbatim V-Avg under Raw Accuracy for that row. \"Paper\" here is not a real standalone system name; it denotes the paper/oracle baseline rather than a distinct method.",
+   "bq": "Paper\n      & 51.45 & \\textbf{82.95}       & \\cellcolor{gt_models}\\textbf{67.20}",
+   "sq": "Paper\n      & 51.45 & \\textbf{82.95}       & \\cellcolor{gt_models}\\textbf{67.20}",
+   "ev": [],
+   "paper": "Paper2Poster: Towards Multimodal Poster Automation from Scientific Papers",
+   "arxiv": "2505.21497",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "PaperQuiz\\ Evaluation on Paper2Poster based on 6 different Readers, including open-source and closed-source VLMs. Both Raw Accuracy and Density-Augmented Score are included for Verbatim and Interpretive settings. Oracle methods together (Paper or au",
+    "row_group": null,
+    "row_label": "Paper",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "[0.5ex]",
+      "direction": null,
+      "value": "Paper"
+     },
+     {
+      "index": 1,
+      "group": "Raw Accuracy",
+      "header": "open-source",
+      "direction": "higher_is_better",
+      "value": "51.45"
+     },
+     {
+      "index": 2,
+      "group": "Raw Accuracy",
+      "header": "closed-source",
+      "direction": "higher_is_better",
+      "value": "82.95"
+     },
+     {
+      "index": 3,
+      "group": "Raw Accuracy",
+      "header": "V-Avg",
+      "direction": "higher_is_better",
+      "value": "67.20"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "open-source",
+     "score": "51.45"
+    },
+    {
+     "metric": "closed-source",
+     "score": "82.95"
+    },
+    {
+     "metric": "V-Avg",
+     "score": "67.20"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.21497",
+   "sysk": "paper"
+  },
+  {
+   "m": "GT Poster",
+   "s": "59.15",
+   "n": 59.15,
+   "sd": "59.1",
+   "conv": true,
+   "mk": "raw accuracy",
+   "mkname": "Raw Accuracy",
+   "metric": "Raw Accuracy / Overall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "nkrupen/gtfs-schedule-poster-a3-map",
+   "cov": "unrelated",
+   "pushed": "2026-04-09T05:58:25Z",
+   "archived": false,
+   "stars": 1,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The excerpt is from the Raw Accuracy table on the Paper2Poster benchmark, and the GT Poster row’s Overall score is 59.15. This matches the claimed method and metric.",
+   "bq": "GT Poster\n      & 51.75 & \\underline{58.10}    & \\cellcolor{gt_models}\\underline{54.93}\n      & 49.19 & 77.55                & \\cellcolor{gt_models}63.37\n      & \\cellcolor{gt_models}\\underline{59.15}",
+   "sq": "GT Poster\n      & 51.75 & \\underline{58.10}    & \\cellcolor{gt_models}\\underline{54.93}\n      & 49.19 & 77.55                & \\cellcolor{gt_models}63.37\n      & \\cellcolor{gt_models}\\underline{59.15}",
+   "ev": [],
+   "paper": "Paper2Poster: Towards Multimodal Poster Automation from Scientific Papers",
+   "arxiv": "2505.21497",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "PaperQuiz\\ Evaluation on Paper2Poster based on 6 different Readers, including open-source and closed-source VLMs. Both Raw Accuracy and Density-Augmented Score are included for Verbatim and Interpretive settings. Oracle methods together (Paper or au",
+    "row_group": null,
+    "row_label": "GT Poster",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "[0.5ex]",
+      "direction": null,
+      "value": "GT Poster"
+     },
+     {
+      "index": 1,
+      "group": "Raw Accuracy",
+      "header": "open-source",
+      "direction": "higher_is_better",
+      "value": "51.75"
+     },
+     {
+      "index": 2,
+      "group": "Raw Accuracy",
+      "header": "closed-source",
+      "direction": "higher_is_better",
+      "value": "58.10"
+     },
+     {
+      "index": 3,
+      "group": "Raw Accuracy",
+      "header": "V-Avg",
+      "direction": "higher_is_better",
+      "value": "54.93"
+     },
+     {
+      "index": 4,
+      "group": "Raw Accuracy",
+      "header": "open-source",
+      "direction": "higher_is_better",
+      "value": "49.19"
+     },
+     {
+      "index": 5,
+      "group": "Raw Accuracy",
+      "header": "closed-source",
+      "direction": "higher_is_better",
+      "value": "77.55"
+     },
+     {
+      "index": 6,
+      "group": "Raw Accuracy",
+      "header": "I-Avg",
+      "direction": "higher_is_better",
+      "value": "63.37"
+     },
+     {
+      "index": 7,
+      "group": "Raw Accuracy",
+      "header": "Raw Accuracy",
+      "direction": "higher_is_better",
+      "value": "59.15"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.21497",
+   "sysk": "gtposter"
+  },
+  {
+   "m": "4o-HTML",
+   "s": "56.59",
+   "n": 56.59,
+   "sd": "56.6",
+   "conv": true,
+   "mk": "raw accuracy",
+   "mkname": "Raw Accuracy",
+   "metric": "Raw Accuracy / Overall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Raw Accuracy / Overall",
+    "why": "this row reports Raw Accuracy / Overall; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2019-08-19T16:48:26Z",
+   "archived": false,
+   "stars": 0,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quoted row is for \\\\texttt{4o-HTML} in the Paper2Poster benchmark table, and the last column under Raw Accuracy / Overall is 56.59. The method name refers to a real system (likely GPT-4o using HTML-based generation).",
+   "bq": "\\texttt{4o-HTML}\n      & \\underline{52.45} & 48.00 & \\cellcolor{direct_gen}50.23\n      & 50.78 & 75.14 & \\cellcolor{direct_gen}62.96\n      & \\cellcolor{direct_gen}56.59",
+   "sq": "\\texttt{4o-HTML}\n      & \\underline{52.45} & 48.00 & \\cellcolor{direct_gen}50.23\n      & 50.78 & 75.14 & \\cellcolor{direct_gen}62.96\n      & \\cellcolor{direct_gen}56.59",
+   "ev": [],
+   "paper": "Paper2Poster: Towards Multimodal Poster Automation from Scientific Papers",
+   "arxiv": "2505.21497",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "PaperQuiz\\ Evaluation on Paper2Poster based on 6 different Readers, including open-source and closed-source VLMs. Both Raw Accuracy and Density-Augmented Score are included for Verbatim and Interpretive settings. Oracle methods together (Paper or au",
+    "row_group": null,
+    "row_label": "4o-HTML",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "[0.5ex]",
+      "direction": null,
+      "value": "4o-HTML"
+     },
+     {
+      "index": 1,
+      "group": "Raw Accuracy",
+      "header": "open-source",
+      "direction": "higher_is_better",
+      "value": "52.45"
+     },
+     {
+      "index": 2,
+      "group": "Raw Accuracy",
+      "header": "closed-source",
+      "direction": "higher_is_better",
+      "value": "48.00"
+     },
+     {
+      "index": 3,
+      "group": "Raw Accuracy",
+      "header": "V-Avg",
+      "direction": "higher_is_better",
+      "value": "50.23"
+     },
+     {
+      "index": 4,
+      "group": "Raw Accuracy",
+      "header": "open-source",
+      "direction": "higher_is_better",
+      "value": "50.78"
+     },
+     {
+      "index": 5,
+      "group": "Raw Accuracy",
+      "header": "closed-source",
+      "direction": "higher_is_better",
+      "value": "75.14"
+     },
+     {
+      "index": 6,
+      "group": "Raw Accuracy",
+      "header": "I-Avg",
+      "direction": "higher_is_better",
+      "value": "62.96"
+     },
+     {
+      "index": 7,
+      "group": "Raw Accuracy",
+      "header": "Raw Accuracy",
+      "direction": "higher_is_better",
+      "value": "56.59"
+     }
+    ]
+   },
+   "col": "Raw Accuracy",
+   "col_dir": "higher_is_better",
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "open-source",
+     "value": "52.45",
+     "group": "Raw Accuracy",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "closed-source",
+     "value": "48.00",
+     "group": "Raw Accuracy",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "V-Avg",
+     "value": "50.23",
+     "group": "Raw Accuracy",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "open-source",
+     "value": "50.78",
+     "group": "Raw Accuracy",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "closed-source",
+     "value": "75.14",
+     "group": "Raw Accuracy",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "I-Avg",
+     "value": "62.96",
+     "group": "Raw Accuracy",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Raw Accuracy",
+     "value": "56.59",
+     "group": "Raw Accuracy",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"Raw Accuracy\" in column 7 exactly matches the benchmark's own metric, while the other columns are grouped as open-source/closed-source and V-Avg/I-Avg rather than the benchmark score itself.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.21497",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "4o-Image",
+   "s": "50.18",
+   "n": 50.18,
+   "sd": "50.2",
+   "conv": true,
+   "mk": "raw accuracy",
+   "mkname": "Raw Accuracy",
+   "metric": "Raw Accuracy / Overall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R1",
+   "rwhy": "R1 (partial) FreedomIntelligence/ShareGPT-4o-Image",
+   "url": "FreedomIntelligence/ShareGPT-4o-Image",
+   "cov": "partial",
+   "pushed": "2025-07-22T06:08:45Z",
+   "archived": false,
+   "stars": 285,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the table row for \\texttt{4o-Image}. The last column under Raw Accuracy / Overall is 50.18, so the claimed score belongs to this method on this benchmark.",
+   "bq": "\\texttt{4o-Image}\n      & 48.97 & 30.89 & \\cellcolor{direct_gen}39.93\n      & 50.19 & 70.67 & \\cellcolor{direct_gen}60.43\n      & \\cellcolor{direct_gen}50.18",
+   "sq": "\\texttt{4o-Image}\n      & 48.97 & 30.89 & \\cellcolor{direct_gen}39.93\n      & 50.19 & 70.67 & \\cellcolor{direct_gen}60.43\n      & \\cellcolor{direct_gen}50.18",
+   "ev": [],
+   "paper": "Paper2Poster: Towards Multimodal Poster Automation from Scientific Papers",
+   "arxiv": "2505.21497",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "PaperQuiz\\ Evaluation on Paper2Poster based on 6 different Readers, including open-source and closed-source VLMs. Both Raw Accuracy and Density-Augmented Score are included for Verbatim and Interpretive settings. Oracle methods together (Paper or au",
+    "row_group": null,
+    "row_label": "4o-Image",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "[0.5ex]",
+      "direction": null,
+      "value": "4o-Image"
+     },
+     {
+      "index": 1,
+      "group": "Raw Accuracy",
+      "header": "open-source",
+      "direction": "higher_is_better",
+      "value": "48.97"
+     },
+     {
+      "index": 2,
+      "group": "Raw Accuracy",
+      "header": "closed-source",
+      "direction": "higher_is_better",
+      "value": "30.89"
+     },
+     {
+      "index": 3,
+      "group": "Raw Accuracy",
+      "header": "V-Avg",
+      "direction": "higher_is_better",
+      "value": "39.93"
+     },
+     {
+      "index": 4,
+      "group": "Raw Accuracy",
+      "header": "open-source",
+      "direction": "higher_is_better",
+      "value": "50.19"
+     },
+     {
+      "index": 5,
+      "group": "Raw Accuracy",
+      "header": "closed-source",
+      "direction": "higher_is_better",
+      "value": "70.67"
+     },
+     {
+      "index": 6,
+      "group": "Raw Accuracy",
+      "header": "I-Avg",
+      "direction": "higher_is_better",
+      "value": "60.43"
+     },
+     {
+      "index": 7,
+      "group": "Raw Accuracy",
+      "header": "Raw Accuracy",
+      "direction": "higher_is_better",
+      "value": "50.18"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.21497",
+   "sysk": "4oimage"
+  },
+  {
+   "m": "OWL-4o",
+   "s": "51.04",
+   "n": 51.04,
+   "sd": "51.0",
+   "conv": true,
+   "mk": "raw accuracy",
+   "mkname": "Raw Accuracy",
+   "metric": "Raw Accuracy / Overall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "4owl7/4owl7",
+   "cov": "minimal",
+   "pushed": "2021-11-12T13:20:52Z",
+   "archived": false,
+   "stars": 0,
+   "official": "no_repo_of_its_own",
+   "attr": "ok",
+   "anote": "The quoted row matches OWL-4o in the Multi-Agent methods section, and 51.04 is the Overall Raw Accuracy score for that row.",
+   "bq": "\\texttt{OWL-4o}\n      & 47.87 & 31.96 & \\cellcolor{multi_agent}39.92\n      & 49.94 & 74.38 & \\cellcolor{multi_agent}62.16\n      & \\cellcolor{multi_agent}51.04",
+   "sq": "\\texttt{OWL-4o}\n      & 47.87 & 31.96 & \\cellcolor{multi_agent}39.92\n      & 49.94 & 74.38 & \\cellcolor{multi_agent}62.16\n      & \\cellcolor{multi_agent}51.04",
+   "ev": [],
+   "paper": "Paper2Poster: Towards Multimodal Poster Automation from Scientific Papers",
+   "arxiv": "2505.21497",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "PaperQuiz\\ Evaluation on Paper2Poster based on 6 different Readers, including open-source and closed-source VLMs. Both Raw Accuracy and Density-Augmented Score are included for Verbatim and Interpretive settings. Oracle methods together (Paper or au",
+    "row_group": null,
+    "row_label": "OWL-4o",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "[0.5ex]",
+      "direction": null,
+      "value": "OWL-4o"
+     },
+     {
+      "index": 1,
+      "group": "Raw Accuracy",
+      "header": "open-source",
+      "direction": "higher_is_better",
+      "value": "47.87"
+     },
+     {
+      "index": 2,
+      "group": "Raw Accuracy",
+      "header": "closed-source",
+      "direction": "higher_is_better",
+      "value": "31.96"
+     },
+     {
+      "index": 3,
+      "group": "Raw Accuracy",
+      "header": "V-Avg",
+      "direction": "higher_is_better",
+      "value": "39.92"
+     },
+     {
+      "index": 4,
+      "group": "Raw Accuracy",
+      "header": "open-source",
+      "direction": "higher_is_better",
+      "value": "49.94"
+     },
+     {
+      "index": 5,
+      "group": "Raw Accuracy",
+      "header": "closed-source",
+      "direction": "higher_is_better",
+      "value": "74.38"
+     },
+     {
+      "index": 6,
+      "group": "Raw Accuracy",
+      "header": "I-Avg",
+      "direction": "higher_is_better",
+      "value": "62.16"
+     },
+     {
+      "index": 7,
+      "group": "Raw Accuracy",
+      "header": "Raw Accuracy",
+      "direction": "higher_is_better",
+      "value": "51.04"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.21497",
+   "sysk": "owl4o"
+  },
+  {
+   "m": "PPTAgent-4o",
+   "s": "31.25",
+   "n": 31.25,
+   "sd": "31.2",
+   "conv": true,
+   "mk": "raw accuracy",
+   "mkname": "Raw Accuracy",
+   "metric": "Raw Accuracy / Overall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": "sas",
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) icip-cas/PPTAgent",
+   "url": "icip-cas/PPTAgent",
+   "cov": "mostly",
+   "pushed": "2026-07-20T20:44:30Z",
+   "archived": false,
+   "stars": 4842,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt matches the row for PPTAgent-4o in the paper's evaluation table. The highlighted 31.25 is the Overall score for the Raw Accuracy / Overall metric in that row.",
+   "bq": "\\texttt{PPTAgent-4o}\n      & 39.63 & 11.99 & \\cellcolor{multi_agent}25.81\n      & 36.22 & 37.15 & \\cellcolor{multi_agent}36.68\n      & \\cellcolor{multi_agent}31.25",
+   "sq": "\\texttt{PPTAgent-4o}\n      & 39.63 & 11.99 & \\cellcolor{multi_agent}25.81\n      & 36.22 & 37.15 & \\cellcolor{multi_agent}36.68\n      & \\cellcolor{multi_agent}31.25",
+   "ev": [],
+   "paper": "Paper2Poster: Towards Multimodal Poster Automation from Scientific Papers",
+   "arxiv": "2505.21497",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "PaperQuiz\\ Evaluation on Paper2Poster based on 6 different Readers, including open-source and closed-source VLMs. Both Raw Accuracy and Density-Augmented Score are included for Verbatim and Interpretive settings. Oracle methods together (Paper or au",
+    "row_group": null,
+    "row_label": "PPTAgent-4o",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "[0.5ex]",
+      "direction": null,
+      "value": "PPTAgent-4o"
+     },
+     {
+      "index": 1,
+      "group": "Raw Accuracy",
+      "header": "open-source",
+      "direction": "higher_is_better",
+      "value": "39.63"
+     },
+     {
+      "index": 2,
+      "group": "Raw Accuracy",
+      "header": "closed-source",
+      "direction": "higher_is_better",
+      "value": "11.99"
+     },
+     {
+      "index": 3,
+      "group": "Raw Accuracy",
+      "header": "V-Avg",
+      "direction": "higher_is_better",
+      "value": "25.81"
+     },
+     {
+      "index": 4,
+      "group": "Raw Accuracy",
+      "header": "open-source",
+      "direction": "higher_is_better",
+      "value": "36.22"
+     },
+     {
+      "index": 5,
+      "group": "Raw Accuracy",
+      "header": "closed-source",
+      "direction": "higher_is_better",
+      "value": "37.15"
+     },
+     {
+      "index": 6,
+      "group": "Raw Accuracy",
+      "header": "I-Avg",
+      "direction": "higher_is_better",
+      "value": "36.68"
+     },
+     {
+      "index": 7,
+      "group": "Raw Accuracy",
+      "header": "Raw Accuracy",
+      "direction": "higher_is_better",
+      "value": "31.25"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "unclear",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.21497",
+   "sysk": "pptagent4o"
+  },
+  {
+   "m": "4o-Image",
+   "s": "2.33",
+   "n": 2.33,
+   "sd": "2.33",
+   "conv": false,
+   "mk": "vlm as judge overall",
+   "mkname": "VLM-as-Judge / Overall",
+   "metric": "VLM-as-Judge / Overall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R1",
+   "rwhy": "R1 (partial) FreedomIntelligence/ShareGPT-4o-Image",
+   "url": "FreedomIntelligence/ShareGPT-4o-Image",
+   "cov": "partial",
+   "pushed": "2025-07-22T06:08:45Z",
+   "archived": false,
+   "stars": 285,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is explicitly for \\texttt{4o-Image}, and the last value in the VLM-as-Judge section under the Overall column is 2.33. This matches the claimed method, benchmark context, and metric.",
+   "bq": "\\texttt{4o-Image}\n      & \\textbf{0.76} & 77.13 & 0.21\n      & 2.93 & 3.02 & 2.75 & \\cellcolor{direct_gen}2.90\n      & 1.05 & 2.04 & 2.22 & \\cellcolor{direct_gen}1.77\n      & \\cellcolor{direct_gen}{2.33}",
+   "sq": "\\texttt{4o-Image}\n      & \\textbf{0.76} & 77.13 & 0.21\n      & 2.93 & 3.02 & 2.75 & \\cellcolor{direct_gen}2.90\n      & 1.05 & 2.04 & 2.22 & \\cellcolor{direct_gen}1.77\n      & \\cellcolor{direct_gen}{2.33}",
+   "ev": [],
+   "paper": "Paper2Poster: Towards Multimodal Poster Automation from Scientific Papers",
+   "arxiv": "2505.21497",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed evaluation of Paper2Poster\\ across four categories of baselines, including Visual Quality \\& Text Coherence and VLM-as-Judge for fine-grained assessments. Oracle methods together (Paper or author-designed poster) serve as upper bounds in theory and strong baselin",
+    "row_group": null,
+    "row_label": "4o-Image",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "5*Model",
+      "header": "[1ex] (lr)5-8(lr)9-12",
+      "direction": null,
+      "value": "4o-Image"
+     },
+     {
+      "index": 1,
+      "group": "Vis. quality \\& Txt. coherence",
+      "header": "Vis. quality \\& Txt. coherence",
+      "direction": "higher_is_better",
+      "value": "0.76"
+     },
+     {
+      "index": 2,
+      "group": "Vis. quality \\& Txt. coherence",
+      "header": "Vis. quality \\& Txt. coherence",
+      "direction": "lower_is_better",
+      "value": "77.13"
+     },
+     {
+      "index": 3,
+      "group": "Vis. quality \\& Txt. coherence",
+      "header": "Vis. quality \\& Txt. coherence",
+      "direction": "higher_is_better",
+      "value": "0.21"
+     },
+     {
+      "index": 4,
+      "group": "VLM-as-Judge",
+      "header": "Element",
+      "direction": "higher_is_better",
+      "value": "2.93"
+     },
+     {
+      "index": 5,
+      "group": "VLM-as-Judge",
+      "header": "Layout",
+      "direction": "higher_is_better",
+      "value": "3.02"
+     },
+     {
+      "index": 6,
+      "group": "VLM-as-Judge",
+      "header": "Engage.",
+      "direction": "higher_is_better",
+      "value": "2.75"
+     },
+     {
+      "index": 7,
+      "group": "VLM-as-Judge",
+      "header": "Avg.",
+      "direction": "higher_is_better",
+      "value": "2.90"
+     },
+     {
+      "index": 8,
+      "group": "VLM-as-Judge",
+      "header": "Clarity",
+      "direction": "higher_is_better",
+      "value": "1.05"
+     },
+     {
+      "index": 9,
+      "group": "VLM-as-Judge",
+      "header": "Content",
+      "direction": "higher_is_better",
+      "value": "2.04"
+     },
+     {
+      "index": 10,
+      "group": "VLM-as-Judge",
+      "header": "Logic",
+      "direction": "higher_is_better",
+      "value": "2.22"
+     },
+     {
+      "index": 11,
+      "group": "VLM-as-Judge",
+      "header": "Avg.",
+      "direction": "higher_is_better",
+      "value": "1.77"
+     },
+     {
+      "index": 12,
+      "group": "VLM-as-Judge",
+      "header": "VLM-as-Judge",
+      "direction": "higher_is_better",
+      "value": "2.33"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.21497",
+   "sysk": "4oimage"
+  },
+  {
+   "m": "OWL-4o",
+   "s": "3.19",
+   "n": 3.19,
+   "sd": "3.19",
+   "conv": false,
+   "mk": "vlm as judge overall",
+   "mkname": "VLM-as-Judge / Overall",
+   "metric": "VLM-as-Judge / Overall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "4owl7/4owl7",
+   "cov": "minimal",
+   "pushed": "2021-11-12T13:20:52Z",
+   "archived": false,
+   "stars": 0,
+   "official": "no_repo_of_its_own",
+   "attr": "ok",
+   "anote": "The quote matches the OWL-4o row in the VLM-as-Judge Overall column for the Paper2Poster benchmark table; the score is 3.19.",
+   "bq": "\\texttt{OWL-4o}\n      & 0.54 & 11.46 & –\n      & 2.76 & 3.62 & 2.56 & \\cellcolor{multi_agent}2.98\n      & 3.92 & 2.89 & 3.36 & \\cellcolor{multi_agent}3.39\n      & \\cellcolor{multi_agent}{3.19}",
+   "sq": "\\texttt{OWL-4o}\n      & 0.54 & 11.46 & –\n      & 2.76 & 3.62 & 2.56 & \\cellcolor{multi_agent}2.98\n      & 3.92 & 2.89 & 3.36 & \\cellcolor{multi_agent}3.39\n      & \\cellcolor{multi_agent}{3.19}",
+   "ev": [],
+   "paper": "Paper2Poster: Towards Multimodal Poster Automation from Scientific Papers",
+   "arxiv": "2505.21497",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed evaluation of Paper2Poster\\ across four categories of baselines, including Visual Quality \\& Text Coherence and VLM-as-Judge for fine-grained assessments. Oracle methods together (Paper or author-designed poster) serve as upper bounds in theory and strong baselin",
+    "row_group": null,
+    "row_label": "OWL-4o",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "5*Model",
+      "header": "[1ex] (lr)5-8(lr)9-12",
+      "direction": null,
+      "value": "OWL-4o"
+     },
+     {
+      "index": 1,
+      "group": "Vis. quality \\& Txt. coherence",
+      "header": "Vis. quality \\& Txt. coherence",
+      "direction": "higher_is_better",
+      "value": "0.54"
+     },
+     {
+      "index": 2,
+      "group": "Vis. quality \\& Txt. coherence",
+      "header": "Vis. quality \\& Txt. coherence",
+      "direction": "lower_is_better",
+      "value": "11.46"
+     },
+     {
+      "index": 3,
+      "group": "Vis. quality \\& Txt. coherence",
+      "header": "Vis. quality \\& Txt. coherence",
+      "direction": "higher_is_better",
+      "value": "–"
+     },
+     {
+      "index": 4,
+      "group": "VLM-as-Judge",
+      "header": "Element",
+      "direction": "higher_is_better",
+      "value": "2.76"
+     },
+     {
+      "index": 5,
+      "group": "VLM-as-Judge",
+      "header": "Layout",
+      "direction": "higher_is_better",
+      "value": "3.62"
+     },
+     {
+      "index": 6,
+      "group": "VLM-as-Judge",
+      "header": "Engage.",
+      "direction": "higher_is_better",
+      "value": "2.56"
+     },
+     {
+      "index": 7,
+      "group": "VLM-as-Judge",
+      "header": "Avg.",
+      "direction": "higher_is_better",
+      "value": "2.98"
+     },
+     {
+      "index": 8,
+      "group": "VLM-as-Judge",
+      "header": "Clarity",
+      "direction": "higher_is_better",
+      "value": "3.92"
+     },
+     {
+      "index": 9,
+      "group": "VLM-as-Judge",
+      "header": "Content",
+      "direction": "higher_is_better",
+      "value": "2.89"
+     },
+     {
+      "index": 10,
+      "group": "VLM-as-Judge",
+      "header": "Logic",
+      "direction": "higher_is_better",
+      "value": "3.36"
+     },
+     {
+      "index": 11,
+      "group": "VLM-as-Judge",
+      "header": "Avg.",
+      "direction": "higher_is_better",
+      "value": "3.39"
+     },
+     {
+      "index": 12,
+      "group": "VLM-as-Judge",
+      "header": "VLM-as-Judge",
+      "direction": "higher_is_better",
+      "value": "3.19"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.21497",
+   "sysk": "owl4o"
+  },
+  {
+   "m": "PPTAgent-4o",
+   "s": "2.11",
+   "n": 2.11,
+   "sd": "2.11",
+   "conv": false,
+   "mk": "vlm as judge overall",
+   "mkname": "VLM-as-Judge / Overall",
+   "metric": "VLM-as-Judge / Overall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": "sas",
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) icip-cas/PPTAgent",
+   "url": "icip-cas/PPTAgent",
+   "cov": "mostly",
+   "pushed": "2026-07-20T20:44:30Z",
+   "archived": false,
+   "stars": 4842,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the row for PPTAgent-4o in the VLM-as-Judge table, and the final cell under Overall is 2.11 for this method on the Paper2Poster benchmark.",
+   "bq": "\\texttt{PPTAgent-4o}\n      & 0.50 & \\underline{6.20} & 0.16\n      & 2.49 & 3.05 & 2.45 & \\cellcolor{multi_agent}2.66\n      & 2.05 & 1.26 & 1.38 & \\cellcolor{multi_agent}1.56\n      & \\cellcolor{multi_agent}{2.11}",
+   "sq": "\\texttt{PPTAgent-4o}\n      & 0.50 & \\underline{6.20} & 0.16\n      & 2.49 & 3.05 & 2.45 & \\cellcolor{multi_agent}2.66\n      & 2.05 & 1.26 & 1.38 & \\cellcolor{multi_agent}1.56\n      & \\cellcolor{multi_agent}{2.11}",
+   "ev": [],
+   "paper": "Paper2Poster: Towards Multimodal Poster Automation from Scientific Papers",
+   "arxiv": "2505.21497",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed evaluation of Paper2Poster\\ across four categories of baselines, including Visual Quality \\& Text Coherence and VLM-as-Judge for fine-grained assessments. Oracle methods together (Paper or author-designed poster) serve as upper bounds in theory and strong baselin",
+    "row_group": null,
+    "row_label": "PPTAgent-4o",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "5*Model",
+      "header": "[1ex] (lr)5-8(lr)9-12",
+      "direction": null,
+      "value": "PPTAgent-4o"
+     },
+     {
+      "index": 1,
+      "group": "Vis. quality \\& Txt. coherence",
+      "header": "Vis. quality \\& Txt. coherence",
+      "direction": "higher_is_better",
+      "value": "0.50"
+     },
+     {
+      "index": 2,
+      "group": "Vis. quality \\& Txt. coherence",
+      "header": "Vis. quality \\& Txt. coherence",
+      "direction": "lower_is_better",
+      "value": "6.20"
+     },
+     {
+      "index": 3,
+      "group": "Vis. quality \\& Txt. coherence",
+      "header": "Vis. quality \\& Txt. coherence",
+      "direction": "higher_is_better",
+      "value": "0.16"
+     },
+     {
+      "index": 4,
+      "group": "VLM-as-Judge",
+      "header": "Element",
+      "direction": "higher_is_better",
+      "value": "2.49"
+     },
+     {
+      "index": 5,
+      "group": "VLM-as-Judge",
+      "header": "Layout",
+      "direction": "higher_is_better",
+      "value": "3.05"
+     },
+     {
+      "index": 6,
+      "group": "VLM-as-Judge",
+      "header": "Engage.",
+      "direction": "higher_is_better",
+      "value": "2.45"
+     },
+     {
+      "index": 7,
+      "group": "VLM-as-Judge",
+      "header": "Avg.",
+      "direction": "higher_is_better",
+      "value": "2.66"
+     },
+     {
+      "index": 8,
+      "group": "VLM-as-Judge",
+      "header": "Clarity",
+      "direction": "higher_is_better",
+      "value": "2.05"
+     },
+     {
+      "index": 9,
+      "group": "VLM-as-Judge",
+      "header": "Content",
+      "direction": "higher_is_better",
+      "value": "1.26"
+     },
+     {
+      "index": 10,
+      "group": "VLM-as-Judge",
+      "header": "Logic",
+      "direction": "higher_is_better",
+      "value": "1.38"
+     },
+     {
+      "index": 11,
+      "group": "VLM-as-Judge",
+      "header": "Avg.",
+      "direction": "higher_is_better",
+      "value": "1.56"
+     },
+     {
+      "index": 12,
+      "group": "VLM-as-Judge",
+      "header": "VLM-as-Judge",
+      "direction": "higher_is_better",
+      "value": "2.11"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.21497",
+   "sysk": "pptagent4o"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 2,
+ "legitimacy": "ok",
+ "independent_adopters": 5,
+ "official": false,
+ "board_failed": null
+}

@@ -1,0 +1,52 @@
+{
+  "benchmark_id": "scitab",
+  "source": "real_dataset",
+  "split": "test",
+  "n_instances": 1224,
+  "evaluator_pattern": "accuracy_3class with 3-class macro-F1 alongside, both computed by aggregate() over the run",
+  "evaluator_source": "Re-implementation from arXiv:2602.17937 (section 4.3, Table 4): XinyuanLu00/SciTab ships no scorer, and xiaodu0123/tabfact-prompt-optimization scores accuracy only (DSPy answer_exact_match in scripts/eval.py).",
+  "aggregation": {
+    "headline": "accuracy_3class",
+    "alongside": "macro_f1_3class",
+    "from": [
+      "predicted_label",
+      "expected_label"
+    ],
+    "labels": [
+      "supports",
+      "refutes",
+      "not enough info"
+    ],
+    "note": "aggregate() builds the fixed 3-way confusion matrix over the full run. Accuracy is the share of instances whose extracted label equals the gold label; macro-F1 is the unweighted mean of per-class F1 and cannot be obtained by averaging per-instance scores."
+  },
+  "resources_used": [
+    "https://github.com/XinyuanLu00/SciTab/tree/217cfbd71ebf39ba26a0938f0d87a9fce560e0fe",
+    "https://raw.githubusercontent.com/XinyuanLu00/SciTab/217cfbd71ebf39ba26a0938f0d87a9fce560e0fe/dataset/sci_tab.json"
+  ],
+  "source_digests_sha256": {
+    "sci_tab.json": "b9371e37ac0a2f5041851d90c3a3b54334e129ab8c4b4184aee4eb00ae2d9304"
+  },
+  "null_solver": {
+    "strategy": "Constant solver: emit FINAL(answer='A') for every instance without reading the table, the claim or the caption. Scored by evaluator.evaluate() and aggregated by evaluator.aggregate(), the same functions the runner calls.",
+    "n": 108,
+    "mean_score": 0.4074,
+    "expected_on_published_task": 0.3734,
+    "per_metric": {
+      "macro_f1": [
+        0.193,
+        0.1812
+      ],
+      "accuracy": [
+        0.4074,
+        0.3734
+      ]
+    },
+    "derivation": "expected_on_published_task is computed from the published label distribution of the full set (n=1224): the constant answer gives accuracy 0.3734 and macro-F1 = (2*0.3734/(0.3734+1))/3 = 0.1812. Measured on 108 materialized instances the same solver gets accuracy 0.4074 and macro-F1 0.1930; the gaps come from sampling. The pair in each per_metric entry is [measured on the materialized set, expected on the published task]."
+  },
+  "limitations": [
+    "The SciTab repository ships data and documentation but no standalone scorer; the evaluator re-implements the accuracy and the 3-class macro-F1 that the SOTA agent's paper reports.",
+    "evaluate() emits strict gold/predicted label pairs per instance; the benchmark-level numbers require aggregate() over the run.",
+    "The SOTA agent's published 70.6 is measured on its own 429-row test portion, not on the 1,224 released claims (paper_test_split_429.json), and its instruction is optimized on data that includes 80 SciTab rows.",
+    "The SOTA agent reads cleaned rows (special tags removed) and the coding agent reads the released rows; run_policy.json describes both pipelines under data_pipeline."
+  ]
+}

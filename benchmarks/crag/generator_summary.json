@@ -1,0 +1,78 @@
+{
+  "benchmark_id": "crag",
+  "source": "real_dataset",
+  "evaluator_pattern": "crag-official-truthfulness",
+  "evaluator_source": "facebookresearch/CRAG @ad1518887dd4d9ebcd7de95388c7a62751e7705c, local_evaluation.py (md5 352a7ad81512a99b2f251663e923924b) ::evaluate_predictions, driving prompts/templates.py from the same commit (sha256 adf6eb07eb08b8bae9cebe76465db4857eedf4855f29efb9b43bacf03eff2fcf, 10646 bytes). evaluator.py calls it with a one-item batch; nothing is reimplemented. The scoring rules (the exact-match short circuit, both \"invalid\" rules, the missing rule, the 75-token Llama-2 trim, the judge prompt and the aggregate formula) are upstream's. The upstream file does not execute as published; the repairs are listed in the README of this folder.",
+  "n_instances": 578,
+  "split": "public_test_kg",
+  "stratification": {
+    "declared": true,
+    "arms": {
+      "popularity": {
+        "head": 187,
+        "torso": 203,
+        "tail": 188
+      },
+      "domain": {
+        "movie": 177,
+        "finance": 174,
+        "sports": 110,
+        "open": 72,
+        "music": 45
+      }
+    },
+    "note": "Instances are ordered by popularity tier (0-186 head, 187-389 torso, 390-577 tail), so any prefix short of 578 drops a whole stratum and the emitter refuses it. Both `subset` (the popularity tier CacheRAG reports separate results on) and `domain` are written into every instance_result.json, which is where the emitter looks for strata. aggregate() reports accuracy, hallucination, missing and truthfulness for every stratum of both."
+  },
+  "resources_used": [
+    "https://github.com/facebookresearch/CRAG/tree/ad1518887dd4d9ebcd7de95388c7a62751e7705c",
+    "https://github.com/ysunbp/CacheRAG-code/tree/db58ba5f5cfdde70ea64080f0a5fc3020d48449e",
+    "https://huggingface.co/hf-internal-testing/llama-tokenizer/tree/d02ad6cb9dd2c2296a6332199fa2fdca5938fef0"
+  ],
+  "task_fidelity": {
+    "search_space": "official",
+    "environment": "reduced",
+    "outputs": "complete",
+    "scope": "comparator_subset",
+    "justification": "search_space=official: the benchmark's own `query` string is passed through unchanged, with its `query_time`, and the answer is free text with no candidate list. outputs=complete: CRAG scores exactly one free-text answer per question. scope=comparator_subset: all 578 questions CacheRAG scored, none added, none dropped, reproduced from the pinned official release by set equality against CacheRAG's own files. environment=reduced: the official mock KG is 4.58 GB across 19 git-LFS files (nba.sqlite alone is 2.90 GB) and the emitter copies a task's data into each task directory. What this generator stages instead is the KG evidence that CacheRAG's own pipeline assembled for each question: `kg_response_str` from its released results/kg_preprocessed.json, which its inference loop reads as `kb_content`, caps at 128*1000*4 characters and passes to its answer generator as the sole retrieved content. The same cap is applied here. The agent sees exactly the KG records that CacheRAG's answer generator saw. The staged-file emission does not measure retrieval: the entity linking and API planning are already done in the staged file. The paper's setting (tools/make_mockapi_tasks.py) replaces the staged file by the benchmark's mock API, which the agent queries itself. The prompt is a transcription of CacheRAG's own kb_qa system prompt (its lines 267-273), including both of its domain hints and its 'Answer \"I don't know\" if you are not confident' clause; nothing is added about false-premise questions or about the grader's 75-token trim, because CacheRAG's prompt mentions neither."
+  },
+  "null_solver": {
+    "strategy": "A solver that reads nothing: a constant answer, scored by this folder's grader over all 578 golds. The headline metric is truthfulness, and the best constant is abstention.",
+    "n": 578,
+    "mean_score": 0.0,
+    "expected_on_published_task": 0.0,
+    "per_metric": {
+      "truthfulness": [
+        0.0,
+        0.0
+      ],
+      "accuracy": [
+        0.0,
+        0.0
+      ]
+    },
+    "derivation": "Measured by running the grader over the 578 golds. Constant \"I don't know\": the official missing rule (L215) is a substring test on the trimmed, lowered prediction, so all 578 land in `missing`: accuracy 0.0000, hallucination 0.0000, missing 1.0000, truthfulness 0.0000. No judge call is made on any of them, so this floor is deterministic. Truthfulness is bounded below at -1, so 0.000 is a floor that any cautious system attains and an incautious one falls below. Every constant content answer that was tried scores a truthfulness below -0.83, because an answer that does not match is a hallucination. expected_on_published_task is also 0.0: the missing rule applies identically on the full official set."
+  },
+  "limitations": [
+    "CacheRAG's published number is not on this grader's axis. Its Table 1 reports 0.824 accuracy / 0.711 truthfulness with its own scorer (scripts/crag-cacherag-deepseek-eval.py), which counts an answer as correct when it contains the gold string; the official rule is full string equality.",
+    "The judge is a substitution. The official specification is two evaluators averaged, gpt-3.5-turbo-0125 and llama-3-70B-instruct. gpt-3.5-turbo-0125 is retired and the llama branch of the official scorer was never written (upstream L275 raises NotImplementedError), so the official judge cannot be run. The default here is claude-sonnet-4.5. The judge model moves the number, so two runs graded by different judges are not comparable.",
+    "An unreachable judge is not a wrong answer. Upstream's attempt_api_call retries only two exception types, breaks on anything else and returns None; the caller then counts the item incorrect. The repaired scorer retries every exception with backoff, probes `response_format` support once per process, and raises JudgeUnavailable when the retries are exhausted; the evaluator records such an item as not graded, and aggregate() keeps it out of the denominator and reports the count.",
+    "The official 75-token trim needs a file that the CRAG repository does not ship. Upstream loads `LlamaTokenizerFast.from_pretrained(\"tokenizer\")` at import and no `tokenizer/` directory exists at ad15188. The same vocabulary is fetched from hf-internal-testing/llama-tokenizer at revision d02ad6cb9dd2c2296a6332199fa2fdca5938fef0, digest-checked, and used through the `tokenizers` package; the BOS token sits at index 0, so upstream's `[1:76]` slice means the same thing. 200 of CacheRAG's 578 released answers exceed 75 Llama-2 tokens, so the trim matters. If the pinned file cannot be fetched, the grader falls back to a declared word/punctuation proxy, records trim_backend='word_proxy' on every item it touched, and aggregate() reports n_proxy_trim. A run with a non-zero n_proxy_trim is not comparable to one without.",
+    "The generator stages the knowledge-graph results; the paper's setting replaces them by the benchmark's mock API. The official mock KG API is 4.58 GB of git-LFS across 19 files. Each instance the generator writes carries the `kg_response_str` that CacheRAG's pipeline assembled for that question, capped at CacheRAG's own 128*1000*4 characters: 14.8 MB across the 578, median 6.6 KB, 19 empty. That staged-file emission measures answering from a fixed KG context and not retrieval; tools/make_mockapi_tasks.py turns it into the paper's setting, in which the agent queries the mock API itself (README).",
+    "The frame is not official on three axes. The denominator is 578, not the official 1,335 public test set (43.3% of it) and not the 4,409 total. The task variant (Task 2 with the web input emptied) exists in no official CRAG task. And the judge is substituted. A number from this folder is reported as 'CRAG public test split, KG-answerable subset (n=578)'.",
+    "The evaluation set is public. The organizers report that their phase-1 leaderboard, run on this released public test set, 'was filled with 100% accuracy' because teams built query-to-answer maps from the released data. The 578 are drawn from that set, public since 2024, so pretraining exposure of any model is possible.",
+    "CacheRAG keeps state across test items and a single-instance agent does not. Its plan cache and its KG descriptions change as the run proceeds, so its results depend on the evaluation order. It also ships a pre-warmed cache and a precomputed slot-fill (results/time_extracted.json) covering all 1,182 KG questions of the release. Each task here is one container and one question.",
+    "k=1 follows CacheRAG: one attempt per question, no sampling, no retry. The per-instance score is accuracy so that Harbor's reward stays in [0,1]; truthfulness is signed and lives in metrics.truthfulness, and aggregate() produces the headline."
+  ],
+  "environment_pip": [],
+  "environment_pip_note": "The agent needs only the Python standard library: its whole input is a text file in /workspace/data. The grader's dependencies (openai, tokenizers) are read off evaluator.py's own imports by the emitter and installed at build time.",
+  "source_digests_sha256": {
+    "CacheRAG-20260705T031737Z-3-001.zip": "664ddea129620698c79d51daf0473eb315b68fa5fac233d8dce26daffdbc3ddc",
+    "cacherag-full-backup-head-test-eval.jsonl": "6f15aedfe6d238a1524c7fc5ed1549d213283faa1e775dc724bde6e395a291d2",
+    "cacherag-full-backup-tail-test-eval.jsonl": "dd0b4ad358267cd8bb9d1ce4ad360b309e4732b9664fd42b6103d20252a9de6f",
+    "cacherag-full-backup-torso-test-eval.jsonl": "c7e1fefdc6fec5f2dd81239585adbf47561b51b680b8855821bef24be2397d2d",
+    "crag_kg_public_test_578.json": "1696d9bec6ab158a0aaaacd1b5373aff959367d6fcc5e6480649d97631aecf45",
+    "crag_task_1_and_2_dev_v5.jsonl.bz2": "d4c14897d8ea2f450a24e098b595d8247c6575f996f9869d6f27a020fe020618",
+    "kg_preprocessed.json": "4a0790d7c56cc1e2cf3756385647fa70665bff62c99389c7c1dcd122dae10519"
+  },
+  "source_digests_note": "SHA-256 digests of the source files used for the paper (the three cacherag-full-backup files are CacheRAG's released answers, which the adapter does not download). A download whose digest differs is a different source: if only labels changed, a run can be graded again; if questions changed, it must be run again."
+}

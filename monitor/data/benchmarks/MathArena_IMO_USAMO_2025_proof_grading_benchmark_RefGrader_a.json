@@ -1,0 +1,1276 @@
+{
+ "name": "MathArena IMO/USAMO 2025 proof-grading benchmark (RefGrader, arXiv:2510.09021)",
+ "short": "MathArena IMO/USAMO 2025 proof-grading…",
+ "tier": "C",
+ "tier_reason": "has an opponent (Single-turn Grader at 0.66 / 0.63 / 2.32 / 2.75 / 0.36 / 0.32 / 0.49 / 0.36 on r mae rmse qwk off1 of) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (Single-turn Grader at 0.66 / 0.63 / 2.32 / 2.75 / 0.36 / 0.32 / 0.49 / 0.36 on r mae rmse qwk off1 of) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "3-step Ref-Grader (No Rubrics)",
+   "score": "0.71 / 0.72 / 2.27 / 2.66 / 0.42 / 0.29 / 0.51 / 0.37",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "Single-turn Grader",
+   "score": "0.66 / 0.63 / 2.32 / 2.75 / 0.36 / 0.32 / 0.49 / 0.36",
+   "metric": "r mae rmse qwk off1 of",
+   "kind": null
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 4,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": null,
+   "holder": null,
+   "why": "the top of this benchmark could not be established: This is flagged legitimacy=single_paper_evalset: all 5 leaderboard rows come from the defining paper (2510.09021) and none of its 5 citers publishes a number on this eval set. One paper's say-so is not an established SOTA. Additionally, our recorded comparator is not even uniformly best within that one paper: 5-step Ref-Grader (Approachab",
+   "version": "sotaholder1"
+  },
+  "eval_n": null,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": true
+ },
+ "domain": "Automated grading of competition mathematics proofs (LLM-as-judge for olympiad proof evaluation)",
+ "year": 2025,
+ "sota_claim": "MathArena: Pearson 0.79 / Spearman 0.77 / QWK 0.73 / AC2 0.72 / MAE 1.26 (best across 5-step Approachability & Milestones variants). IMO Shortlist ensemble: Pearson 0.80 / Spearman 0.80 / MAE 1.11",
+ "openness": "closed-API",
+ "primary_metric": "r mae rmse qwk off1 of",
+ "primary_metric_source": "the defining paper",
+ "primary_metric_group": "r mae rmse qwk off1 of",
+ "metric_defs": {
+  "pearson": {
+   "names": [
+    "Pearson"
+   ],
+   "quote": "To assess agreement between $\\{\\hat{g}_i\\}$ and $\\{g_i\\}$, we report Pearson and Spearman correlations, mean absolute error (MAE), root mean squared error (RMSE), off-by-one and off-by-two tolerance rates, quadratic weighted kappa (QWK), and Gwet's AC2.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "spearman": {
+   "names": [
+    "Spearman"
+   ],
+   "quote": "To assess agreement between $\\{\\hat{g}_i\\}$ and $\\{g_i\\}$, we report Pearson and Spearman correlations, mean absolute error (MAE), root mean squared error (RMSE), off-by-one and off-by-two tolerance rates, quadratic weighted kappa (QWK), and Gwet's AC2.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "mean absolute error ma": {
+   "names": [
+    "mean absolute error (MAE)"
+   ],
+   "quote": "To assess agreement between $\\{\\hat{g}_i\\}$ and $\\{g_i\\}$, we report Pearson and Spearman correlations, mean absolute error (MAE), root mean squared error (RMSE), off-by-one and off-by-two tolerance rates, quadratic weighted kappa (QWK), and Gwet's AC2.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "root mean squared erro": {
+   "names": [
+    "root mean squared error (RMSE)"
+   ],
+   "quote": "To assess agreement between $\\{\\hat{g}_i\\}$ and $\\{g_i\\}$, we report Pearson and Spearman correlations, mean absolute error (MAE), root mean squared error (RMSE), off-by-one and off-by-two tolerance rates, quadratic weighted kappa (QWK), and Gwet's AC2.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "off by one": {
+   "names": [
+    "Off-by-one"
+   ],
+   "quote": "We define the off-by-one and off-by-two metrics as:\n$$\n\\textbf{Off-by-one} = \\frac{1}{n}\\sum_{i=1}^{n}\\mathbf{1}\\{|g_i - \\hat{g}_i|\\le 1\\},\\quad\n\\textbf{Off-by-two} = \\frac{1}{n}\\sum_{i=1}^{n}\\mathbf{1}\\{|g_i - \\hat{g}_i|\\le 2\\}.\n$$",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "off by two": {
+   "names": [
+    "Off-by-two"
+   ],
+   "quote": "We define the off-by-one and off-by-two metrics as:\n$$\n\\textbf{Off-by-one} = \\frac{1}{n}\\sum_{i=1}^{n}\\mathbf{1}\\{|g_i - \\hat{g}_i|\\le 1\\},\\quad\n\\textbf{Off-by-two} = \\frac{1}{n}\\sum_{i=1}^{n}\\mathbf{1}\\{|g_i - \\hat{g}_i|\\le 2\\}.\n$$",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "quadratic weighted kap": {
+   "names": [
+    "quadratic weighted kappa (QWK)"
+   ],
+   "quote": "\\paragraph{Quadratic weighted kappa (QWK).}\nQWK \\citep{cohen1968weighted} measures agreement on ordinal labels while accounting for chance.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "gwet s ac2": {
+   "names": [
+    "Gwet's AC2"
+   ],
+   "quote": "\\paragraph{Gwet's AC2.}\nAC2 \\citep{gwet2014handbook} uses the same ordinal weights but a chance model that is less sensitive to skew.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "r mae rmse qwk off1 of": {
+   "names": [
+    "r / ρ / MAE / RMSE / QWK / Off1 / Off2 / AC2"
+   ],
+   "quote": "A bundle of evaluation metrics: Pearson r, Spearman ρ, MAE, RMSE, quadratic weighted kappa, off-by-one, off-by-two, and AC2; higher is better for r, ρ, QWK, Off1, Off2, and AC2, while lower is better for MAE and RMSE.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 5,
+ "papers": 1,
+ "rowcount": 5,
+ "when": "2025-10",
+ "ver": "e12",
+ "arxiv": "2510.09021",
+ "rows": [
+  {
+   "m": "5-step Ref-Grader (Milestones)",
+   "s": "0.78 / 0.71 / 1.26 / 1.89 / 0.73 / 0.63 / 0.81 / 0.72",
+   "n": 0.78,
+   "sd": "0.78 / 0.71 / 1.26 / 1.89 / 0.73 / 0.63 / 0.81 / 0.72",
+   "conv": false,
+   "mk": "r mae rmse qwk off1 of",
+   "mkname": null,
+   "metric": "r / ρ / MAE / RMSE / QWK / Off1 / Off2 / AC2",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'r / ρ / MAE / RMSE / QWK / Off1 / Off2 / AC2' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": "sas",
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) ref-grader/ref-grader",
+   "url": "ref-grader/ref-grader",
+   "cov": "mostly",
+   "pushed": "2025-10-13T19:58:09Z",
+   "archived": false,
+   "stars": 8,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the table row for 5-step Ref-Grader (Milestones) in the MathArena benchmark, with the exact sequence of metrics r/ρ/MAE/RMSE/QWK/Off1/Off2/AC2 = 0.78/0.71/1.26/1.89/0.73/0.63/0.81/0.72.",
+   "bq": "\n    \\caption{MathArena: Single-turn vs multi-step reference grading.}",
+   "sq": "5-step Ref-Grader (Milestones) & \\textcolor{SecondBest}{0.78} & 0.71 & \\textbf{1.26} & \\textbf{1.89} & \\textbf{0.73} & \\textcolor{SecondBest}{0.63} & \\textbf{0.81} & \\textbf{0.72} \\\\",
+   "ev": [
+    {
+     "quote": "\\begin{table}[h]",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\caption{MathArena: Single-turn vs multi-step reference grading.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "RefGrader: Automated Grading of Mathematical Competition Proofs using Agentic Wo",
+   "arxiv": "2510.09021",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "MathArena: Single-turn vs multi-step reference grading.",
+    "row_group": null,
+    "row_label": "5-step Ref-Grader (Milestones)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "5-step Ref-Grader (Milestones)"
+     },
+     {
+      "index": 1,
+      "group": "\\(r\\,\\)",
+      "header": "\\(r\\,\\)",
+      "direction": "higher_is_better",
+      "value": "0.78"
+     },
+     {
+      "index": 2,
+      "group": "\\(\\,\\)",
+      "header": "\\(\\,\\)",
+      "direction": "higher_is_better",
+      "value": "0.71"
+     },
+     {
+      "index": 3,
+      "group": "MAE\\,\\(\\)",
+      "header": "MAE\\,\\(\\)",
+      "direction": "lower_is_better",
+      "value": "1.26"
+     },
+     {
+      "index": 4,
+      "group": "RMSE\\,\\(\\)",
+      "header": "RMSE\\,\\(\\)",
+      "direction": "lower_is_better",
+      "value": "1.89"
+     },
+     {
+      "index": 5,
+      "group": "QWK\\,\\(\\)",
+      "header": "QWK\\,\\(\\)",
+      "direction": "higher_is_better",
+      "value": "0.73"
+     },
+     {
+      "index": 6,
+      "group": "Off1\\,(\\(\\))",
+      "header": "Off1\\,(\\(\\))",
+      "direction": "higher_is_better",
+      "value": "0.63"
+     },
+     {
+      "index": 7,
+      "group": "Off2\\,(\\(\\))",
+      "header": "Off2\\,(\\(\\))",
+      "direction": "higher_is_better",
+      "value": "0.81"
+     },
+     {
+      "index": 8,
+      "group": "AC2\\,(\\(\\))",
+      "header": "AC2\\,(\\(\\))",
+      "direction": "higher_is_better",
+      "value": "0.72"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": [
+    {
+     "header": "\\(r\\,\\)",
+     "value": "0.78",
+     "group": "\\(r\\,\\)",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "\\(\\,\\)",
+     "value": "0.71",
+     "group": "\\(\\,\\)",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "MAE\\,\\(\\)",
+     "value": "1.26",
+     "group": "MAE\\,\\(\\)",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "RMSE\\,\\(\\)",
+     "value": "1.89",
+     "group": "RMSE\\,\\(\\)",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "QWK\\,\\(\\)",
+     "value": "0.73",
+     "group": "QWK\\,\\(\\)",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Off1\\,(\\(\\))",
+     "value": "0.63",
+     "group": "Off1\\,(\\(\\))",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Off2\\,(\\(\\))",
+     "value": "0.81",
+     "group": "Off2\\,(\\(\\))",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "AC2\\,(\\(\\))",
+     "value": "0.72",
+     "group": "AC2\\,(\\(\\))",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header matches the benchmark’s own metric list (r / ρ / MAE / RMSE / QWK / Off1 / Off2 / AC2), so this row reports only standard evaluation metrics and no paper-defined composite.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": {
+    "claim_quote": "Across our annotated corpus and MathArena, our proposed workflows achieve higher agreement with human grades and more consistent handling of partial credit across metrics.",
+    "claims_to_beat": "human grades",
+    "on_what": "agreement with human grades and more consistent handling of partial credit across metrics",
+    "why_different_measure": "The paper does not say; it is evaluating grading agreement and partial-credit consistency rather than the benchmark’s usual f1 score.",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "(r , )",
+     "score": "0.78"
+    },
+    {
+     "metric": "(, )",
+     "score": "0.71"
+    },
+    {
+     "metric": "MAE , ()",
+     "score": "1.26"
+    },
+    {
+     "metric": "RMSE , ()",
+     "score": "1.89"
+    },
+    {
+     "metric": "QWK , ()",
+     "score": "0.73"
+    },
+    {
+     "metric": "Off1 ,(())",
+     "score": "0.63"
+    },
+    {
+     "metric": "Off2 ,(())",
+     "score": "0.81"
+    },
+    {
+     "metric": "AC2 ,(())",
+     "score": "0.72"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.09021",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "Single-turn Grader",
+   "s": "0.66 / 0.63 / 2.32 / 2.75 / 0.36 / 0.32 / 0.49 / 0.36",
+   "n": 0.66,
+   "sd": "0.66 / 0.63 / 2.32 / 2.75 / 0.36 / 0.32 / 0.49 / 0.36",
+   "conv": false,
+   "mk": "r mae rmse qwk off1 of",
+   "mkname": null,
+   "metric": "r / ρ / MAE / RMSE / QWK / Off1 / Off2 / AC2",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'r / ρ / MAE / RMSE / QWK / Off1 / Off2 / AC2' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "goodfeli/dlbook_notation",
+   "cov": "unrelated",
+   "pushed": "2023-05-08T16:32:31Z",
+   "archived": false,
+   "stars": 1896,
+   "official": "no_repo_of_its_own",
+   "attr": "ok",
+   "anote": "The quote exactly matches the table row for Single-turn Grader in the MathArena IMO/USAMO 2025 proof-grading benchmark, with the same metric order and values.",
+   "bq": "Single-turn Grader & 0.66 & 0.63 & 2.32 & 2.75 & 0.36 & 0.32 & 0.49 & 0.36 \\\\",
+   "sq": "Single-turn Grader & 0.66 & 0.63 & 2.32 & 2.75 & 0.36 & 0.32 & 0.49 & 0.36 \\\\",
+   "ev": [],
+   "paper": "RefGrader: Automated Grading of Mathematical Competition Proofs using Agentic Wo",
+   "arxiv": "2510.09021",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "MathArena: Single-turn vs multi-step reference grading.",
+    "row_group": null,
+    "row_label": "Single-turn Grader",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "Single-turn Grader"
+     },
+     {
+      "index": 1,
+      "group": "\\(r\\,\\)",
+      "header": "\\(r\\,\\)",
+      "direction": "higher_is_better",
+      "value": "0.66"
+     },
+     {
+      "index": 2,
+      "group": "\\(\\,\\)",
+      "header": "\\(\\,\\)",
+      "direction": "higher_is_better",
+      "value": "0.63"
+     },
+     {
+      "index": 3,
+      "group": "MAE\\,\\(\\)",
+      "header": "MAE\\,\\(\\)",
+      "direction": "lower_is_better",
+      "value": "2.32"
+     },
+     {
+      "index": 4,
+      "group": "RMSE\\,\\(\\)",
+      "header": "RMSE\\,\\(\\)",
+      "direction": "lower_is_better",
+      "value": "2.75"
+     },
+     {
+      "index": 5,
+      "group": "QWK\\,\\(\\)",
+      "header": "QWK\\,\\(\\)",
+      "direction": "higher_is_better",
+      "value": "0.36"
+     },
+     {
+      "index": 6,
+      "group": "Off1\\,(\\(\\))",
+      "header": "Off1\\,(\\(\\))",
+      "direction": "higher_is_better",
+      "value": "0.32"
+     },
+     {
+      "index": 7,
+      "group": "Off2\\,(\\(\\))",
+      "header": "Off2\\,(\\(\\))",
+      "direction": "higher_is_better",
+      "value": "0.49"
+     },
+     {
+      "index": 8,
+      "group": "AC2\\,(\\(\\))",
+      "header": "AC2\\,(\\(\\))",
+      "direction": "higher_is_better",
+      "value": "0.36"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "(r , )",
+     "score": "0.66"
+    },
+    {
+     "metric": "(, )",
+     "score": "0.63"
+    },
+    {
+     "metric": "MAE , ()",
+     "score": "2.32"
+    },
+    {
+     "metric": "RMSE , ()",
+     "score": "2.75"
+    },
+    {
+     "metric": "QWK , ()",
+     "score": "0.36"
+    },
+    {
+     "metric": "Off1 ,(())",
+     "score": "0.32"
+    },
+    {
+     "metric": "Off2 ,(())",
+     "score": "0.49"
+    },
+    {
+     "metric": "AC2 ,(())",
+     "score": "0.36"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.09021",
+   "sysk": "singleturngrader"
+  },
+  {
+   "m": "3-step Ref-Grader (No Rubrics)",
+   "s": "0.71 / 0.72 / 2.27 / 2.66 / 0.42 / 0.29 / 0.51 / 0.37",
+   "n": 0.71,
+   "sd": "0.71 / 0.72 / 2.27 / 2.66 / 0.42 / 0.29 / 0.51 / 0.37",
+   "conv": false,
+   "mk": "r mae rmse qwk off1 of",
+   "mkname": null,
+   "metric": "r / ρ / MAE / RMSE / QWK / Off1 / Off2 / AC2",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'r / ρ / MAE / RMSE / QWK / Off1 / Off2 / AC2' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": "sas",
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) ref-grader/ref-grader",
+   "url": "ref-grader/ref-grader",
+   "cov": "mostly",
+   "pushed": "2025-10-13T19:58:09Z",
+   "archived": false,
+   "stars": 8,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row matches the surrounding table exactly for 3-step Ref-Grader (No Rubrics) on the MathArena IMO/USAMO 2025 benchmark, with the stated metrics in the same order.",
+   "bq": "3-step Ref-Grader (No Rubrics) & 0.71 & 0.72 & 2.27 & 2.66 & 0.42 & 0.29 & 0.51 & 0.37 \\\\",
+   "sq": "3-step Ref-Grader (No Rubrics) & 0.71 & 0.72 & 2.27 & 2.66 & 0.42 & 0.29 & 0.51 & 0.37 \\\\",
+   "ev": [],
+   "paper": "RefGrader: Automated Grading of Mathematical Competition Proofs using Agentic Wo",
+   "arxiv": "2510.09021",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "MathArena: Single-turn vs multi-step reference grading.",
+    "row_group": null,
+    "row_label": "3-step Ref-Grader (No Rubrics)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "3-step Ref-Grader (No Rubrics)"
+     },
+     {
+      "index": 1,
+      "group": "\\(r\\,\\)",
+      "header": "\\(r\\,\\)",
+      "direction": "higher_is_better",
+      "value": "0.71"
+     },
+     {
+      "index": 2,
+      "group": "\\(\\,\\)",
+      "header": "\\(\\,\\)",
+      "direction": "higher_is_better",
+      "value": "0.72"
+     },
+     {
+      "index": 3,
+      "group": "MAE\\,\\(\\)",
+      "header": "MAE\\,\\(\\)",
+      "direction": "lower_is_better",
+      "value": "2.27"
+     },
+     {
+      "index": 4,
+      "group": "RMSE\\,\\(\\)",
+      "header": "RMSE\\,\\(\\)",
+      "direction": "lower_is_better",
+      "value": "2.66"
+     },
+     {
+      "index": 5,
+      "group": "QWK\\,\\(\\)",
+      "header": "QWK\\,\\(\\)",
+      "direction": "higher_is_better",
+      "value": "0.42"
+     },
+     {
+      "index": 6,
+      "group": "Off1\\,(\\(\\))",
+      "header": "Off1\\,(\\(\\))",
+      "direction": "higher_is_better",
+      "value": "0.29"
+     },
+     {
+      "index": 7,
+      "group": "Off2\\,(\\(\\))",
+      "header": "Off2\\,(\\(\\))",
+      "direction": "higher_is_better",
+      "value": "0.51"
+     },
+     {
+      "index": 8,
+      "group": "AC2\\,(\\(\\))",
+      "header": "AC2\\,(\\(\\))",
+      "direction": "higher_is_better",
+      "value": "0.37"
+     }
+    ]
+   },
+   "col": "\\(r\\,\\)",
+   "col_dir": "higher_is_better",
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "\\(r\\,\\)",
+     "value": "0.71",
+     "group": "\\(r\\,\\)",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "\\(\\,\\)",
+     "value": "0.72",
+     "group": "\\(\\,\\)",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "MAE\\,\\(\\)",
+     "value": "2.27",
+     "group": "MAE\\,\\(\\)",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "RMSE\\,\\(\\)",
+     "value": "2.66",
+     "group": "RMSE\\,\\(\\)",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "QWK\\,\\(\\)",
+     "value": "0.42",
+     "group": "QWK\\,\\(\\)",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Off1\\,(\\(\\))",
+     "value": "0.29",
+     "group": "Off1\\,(\\(\\))",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Off2\\,(\\(\\))",
+     "value": "0.51",
+     "group": "Off2\\,(\\(\\))",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "AC2\\,(\\(\\))",
+     "value": "0.37",
+     "group": "AC2\\,(\\(\\))",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s own metric is r, which matches the header r in column 1.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "(r , )",
+     "score": "0.71"
+    },
+    {
+     "metric": "(, )",
+     "score": "0.72"
+    },
+    {
+     "metric": "MAE , ()",
+     "score": "2.27"
+    },
+    {
+     "metric": "RMSE , ()",
+     "score": "2.66"
+    },
+    {
+     "metric": "QWK , ()",
+     "score": "0.42"
+    },
+    {
+     "metric": "Off1 ,(())",
+     "score": "0.29"
+    },
+    {
+     "metric": "Off2 ,(())",
+     "score": "0.51"
+    },
+    {
+     "metric": "AC2 ,(())",
+     "score": "0.37"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.09021",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "5-step Ref-Grader (Plain)",
+   "s": "0.73 / 0.75 / 1.49 / 2.09 / 0.67 / 0.63 / 0.77 / 0.63",
+   "n": 0.73,
+   "sd": "0.73 / 0.75 / 1.49 / 2.09 / 0.67 / 0.63 / 0.77 / 0.63",
+   "conv": false,
+   "mk": "r mae rmse qwk off1 of",
+   "mkname": null,
+   "metric": "r / ρ / MAE / RMSE / QWK / Off1 / Off2 / AC2",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'r / ρ / MAE / RMSE / QWK / Off1 / Off2 / AC2' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": "sas",
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) ref-grader/ref-grader",
+   "url": "ref-grader/ref-grader",
+   "cov": "mostly",
+   "pushed": "2025-10-13T19:58:09Z",
+   "archived": false,
+   "stars": 8,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row exactly matches the table entry for 5-step Ref-Grader (Plain) in the MathArena IMO/USAMO 2025 benchmark, with the same eight metrics and values in the same order.",
+   "bq": "5-step Ref-Grader (Plain) & 0.73 & 0.75 & 1.49 & 2.09 & 0.67 & \\textcolor{SecondBest}{0.63} & \\textcolor{SecondBest}{0.77} & 0.63 \\\\",
+   "sq": "5-step Ref-Grader (Plain) & 0.73 & 0.75 & 1.49 & 2.09 & 0.67 & \\textcolor{SecondBest}{0.63} & \\textcolor{SecondBest}{0.77} & 0.63 \\\\",
+   "ev": [],
+   "paper": "RefGrader: Automated Grading of Mathematical Competition Proofs using Agentic Wo",
+   "arxiv": "2510.09021",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "MathArena: Single-turn vs multi-step reference grading.",
+    "row_group": null,
+    "row_label": "5-step Ref-Grader (Plain)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "5-step Ref-Grader (Plain)"
+     },
+     {
+      "index": 1,
+      "group": "\\(r\\,\\)",
+      "header": "\\(r\\,\\)",
+      "direction": "higher_is_better",
+      "value": "0.73"
+     },
+     {
+      "index": 2,
+      "group": "\\(\\,\\)",
+      "header": "\\(\\,\\)",
+      "direction": "higher_is_better",
+      "value": "0.75"
+     },
+     {
+      "index": 3,
+      "group": "MAE\\,\\(\\)",
+      "header": "MAE\\,\\(\\)",
+      "direction": "lower_is_better",
+      "value": "1.49"
+     },
+     {
+      "index": 4,
+      "group": "RMSE\\,\\(\\)",
+      "header": "RMSE\\,\\(\\)",
+      "direction": "lower_is_better",
+      "value": "2.09"
+     },
+     {
+      "index": 5,
+      "group": "QWK\\,\\(\\)",
+      "header": "QWK\\,\\(\\)",
+      "direction": "higher_is_better",
+      "value": "0.67"
+     },
+     {
+      "index": 6,
+      "group": "Off1\\,(\\(\\))",
+      "header": "Off1\\,(\\(\\))",
+      "direction": "higher_is_better",
+      "value": "0.63"
+     },
+     {
+      "index": 7,
+      "group": "Off2\\,(\\(\\))",
+      "header": "Off2\\,(\\(\\))",
+      "direction": "higher_is_better",
+      "value": "0.77"
+     },
+     {
+      "index": 8,
+      "group": "AC2\\,(\\(\\))",
+      "header": "AC2\\,(\\(\\))",
+      "direction": "higher_is_better",
+      "value": "0.63"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "(r , )",
+     "score": "0.73"
+    },
+    {
+     "metric": "(, )",
+     "score": "0.75"
+    },
+    {
+     "metric": "MAE , ()",
+     "score": "1.49"
+    },
+    {
+     "metric": "RMSE , ()",
+     "score": "2.09"
+    },
+    {
+     "metric": "QWK , ()",
+     "score": "0.67"
+    },
+    {
+     "metric": "Off1 ,(())",
+     "score": "0.63"
+    },
+    {
+     "metric": "Off2 ,(())",
+     "score": "0.77"
+    },
+    {
+     "metric": "AC2 ,(())",
+     "score": "0.63"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.09021",
+   "sysk": "5steprefgraderplain"
+  },
+  {
+   "m": "5-step Ref-Grader (Approachability)",
+   "s": "0.79 / 0.77 / 1.33 / 1.98 / 0.72 / 0.67 / 0.81 / 0.68",
+   "n": 0.79,
+   "sd": "0.79 / 0.77 / 1.33 / 1.98 / 0.72 / 0.67 / 0.81 / 0.68",
+   "conv": false,
+   "mk": "r mae rmse qwk off1 of",
+   "mkname": null,
+   "metric": "r / ρ / MAE / RMSE / QWK / Off1 / Off2 / AC2",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'r / ρ / MAE / RMSE / QWK / Off1 / Off2 / AC2' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": "sas",
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R2",
+   "rwhy": "R2 (full) ref-grader/ref-grader",
+   "url": "ref-grader/ref-grader",
+   "cov": "full",
+   "pushed": "2025-10-13T19:58:09Z",
+   "archived": false,
+   "stars": 8,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row matches the surrounding table for MathArena/IMO-USAMO 2025 proof-grading, and the metrics/values align exactly with the 5-step Ref-Grader (Approachability) entry.",
+   "bq": "5-step Ref-Grader (Approachability) & \\textbf{0.79} & \\textbf{0.77} & \\textcolor{SecondBest}{1.33} & \\textcolor{SecondBest}{1.98} & \\textcolor{SecondBest}{0.72} & \\textbf{0.67} & \\textbf{0.81} & \\textcolor{SecondBest}{0.68} \\\\",
+   "sq": "5-step Ref-Grader (Approachability) & \\textbf{0.79} & \\textbf{0.77} & \\textcolor{SecondBest}{1.33} & \\textcolor{SecondBest}{1.98} & \\textcolor{SecondBest}{0.72} & \\textbf{0.67} & \\textbf{0.81} & \\textcolor{SecondBest}{0.68} \\\\",
+   "ev": [],
+   "paper": "RefGrader: Automated Grading of Mathematical Competition Proofs using Agentic Wo",
+   "arxiv": "2510.09021",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "MathArena: Single-turn vs multi-step reference grading.",
+    "row_group": null,
+    "row_label": "5-step Ref-Grader (Approachability)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "5-step Ref-Grader (Approachability)"
+     },
+     {
+      "index": 1,
+      "group": "\\(r\\,\\)",
+      "header": "\\(r\\,\\)",
+      "direction": "higher_is_better",
+      "value": "0.79"
+     },
+     {
+      "index": 2,
+      "group": "\\(\\,\\)",
+      "header": "\\(\\,\\)",
+      "direction": "higher_is_better",
+      "value": "0.77"
+     },
+     {
+      "index": 3,
+      "group": "MAE\\,\\(\\)",
+      "header": "MAE\\,\\(\\)",
+      "direction": "lower_is_better",
+      "value": "1.33"
+     },
+     {
+      "index": 4,
+      "group": "RMSE\\,\\(\\)",
+      "header": "RMSE\\,\\(\\)",
+      "direction": "lower_is_better",
+      "value": "1.98"
+     },
+     {
+      "index": 5,
+      "group": "QWK\\,\\(\\)",
+      "header": "QWK\\,\\(\\)",
+      "direction": "higher_is_better",
+      "value": "0.72"
+     },
+     {
+      "index": 6,
+      "group": "Off1\\,(\\(\\))",
+      "header": "Off1\\,(\\(\\))",
+      "direction": "higher_is_better",
+      "value": "0.67"
+     },
+     {
+      "index": 7,
+      "group": "Off2\\,(\\(\\))",
+      "header": "Off2\\,(\\(\\))",
+      "direction": "higher_is_better",
+      "value": "0.81"
+     },
+     {
+      "index": 8,
+      "group": "AC2\\,(\\(\\))",
+      "header": "AC2\\,(\\(\\))",
+      "direction": "higher_is_better",
+      "value": "0.68"
+     }
+    ]
+   },
+   "col": "\\(r\\,\\)",
+   "col_dir": "higher_is_better",
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "\\(r\\,\\)",
+     "value": "0.79",
+     "group": "\\(r\\,\\)",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "\\(\\,\\)",
+     "value": "0.77",
+     "group": "\\(\\,\\)",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "MAE\\,\\(\\)",
+     "value": "1.33",
+     "group": "MAE\\,\\(\\)",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "RMSE\\,\\(\\)",
+     "value": "1.98",
+     "group": "RMSE\\,\\(\\)",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "QWK\\,\\(\\)",
+     "value": "0.72",
+     "group": "QWK\\,\\(\\)",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Off1\\,(\\(\\))",
+     "value": "0.67",
+     "group": "Off1\\,(\\(\\))",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Off2\\,(\\(\\))",
+     "value": "0.81",
+     "group": "Off2\\,(\\(\\))",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "AC2\\,(\\(\\))",
+     "value": "0.68",
+     "group": "AC2\\,(\\(\\))",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark's own metric r matches the table header r in column 1.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "(r , )",
+     "score": "0.79"
+    },
+    {
+     "metric": "(, )",
+     "score": "0.77"
+    },
+    {
+     "metric": "MAE , ()",
+     "score": "1.33"
+    },
+    {
+     "metric": "RMSE , ()",
+     "score": "1.98"
+    },
+    {
+     "metric": "QWK , ()",
+     "score": "0.72"
+    },
+    {
+     "metric": "Off1 ,(())",
+     "score": "0.67"
+    },
+    {
+     "metric": "Off2 ,(())",
+     "score": "0.81"
+    },
+    {
+     "metric": "AC2 ,(())",
+     "score": "0.68"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.09021",
+   "sysk": "\u0000system"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 4,
+ "legitimacy": "single_paper_evalset",
+ "independent_adopters": 0,
+ "official": false,
+ "board_failed": null
+}

@@ -1,0 +1,2624 @@
+{
+ "name": "ViDoSeek (visual-document RAG benchmark; repo Alibaba-NLP/ViDoRAG)",
+ "short": "ViDoSeek (visual-document RAG benchmark…)",
+ "tier": "C",
+ "tier_reason": "has an opponent (ViDoRAG at 79.4 on overall end to end per) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (ViDoRAG at 79.4 on overall end to end per) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "ViDoRAG",
+   "score": "79.4",
+   "kind": "mas"
+  },
+  "opponent": {
+   "method": "ViDoRAG",
+   "score": "79.4",
+   "metric": "overall end to end per",
+   "kind": "mas"
+  },
+  "model_baseline": null,
+  "n_mas": 1,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "our recorded comparator",
+   "why": "ViDoRAG's 79.4 overall end-to-end accuracy (GPT-4o backbone, multi-agent dynamic-iterative RAG with GMM hybrid retrieval) survives an adversarial pass. Nothing in the 12-row leaderboard beats it on the end-to-end QA frame: next best is Lang2Act 74.87 (Qwen2.5-VL, top-3 pages fixed), then VRAG-RL 57.1 and EVisRAG 52.10. I swept all 37 fulltext papers mentioning ViDoSeek/ViDoRAG looking for a beat a",
+   "version": "sotaholder1"
+  },
+  "eval_n": null,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": true
+ },
+ "domain": "Visual-document retrieval-augmented generation / multimodal document QA over visually-rich documents",
+ "year": 2025,
+ "sota_claim": "79.4% overall (GPT-4o backbone); 71.2% (Llama3.2-Vision-90B); 69.1% (Qwen2.5-VL-7B)",
+ "openness": "open-source",
+ "primary_metric": "performance in end to ",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "recall": {
+   "names": [
+    "recall"
+   ],
+   "quote": "Dynamic retrieval can achieve better recall performance with a smaller context length, while hybrid retrieval combines the results of two pipelines achieving state-of-the-art performance.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  },
+  "average length of resu": {
+   "names": [
+    "average length of results"
+   ],
+   "quote": "Due to the uncertainty of dynamical retrieval across queries, we use the average length of results for analysis.",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "latency": {
+   "names": [
+    "latency"
+   ],
+   "quote": "How does dynamic retrieval balance latency and accuracy?",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "performance in end to ": {
+   "names": [
+    "performance in end-to-end evaluations"
+   ],
+   "quote": "However, because it significantly shortens the generation context, it effectively improves performance in end-to-end evaluations.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": true
+  },
+  "delay": {
+   "names": [
+    "delay"
+   ],
+   "quote": "There is an increase in delay due to the iterative nature of the multi-agent system, as shown in Fig. \\ref{fig:gen_time}.",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "accuracy": {
+   "names": [
+    "accuracy",
+    "accuracy / F1"
+   ],
+   "quote": "However, despite the increase in latency, the overall performance improves due to the higher quality of generated answers, making the trade-off between latency and accuracy highly beneficial for complex RAG tasks.",
+   "hib": true,
+   "scale": "unknown",
+   "headline": false
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 64,
+ "papers": 8,
+ "rowcount": 14,
+ "when": "2025-02",
+ "ver": "e12",
+ "arxiv": "2502.18017",
+ "rows": [
+  {
+   "m": "ViDoRAG",
+   "s": "79.4",
+   "n": 79.4,
+   "sd": "79.4",
+   "conv": false,
+   "mk": "overall end to end per",
+   "mkname": "overall / end-to-end performance",
+   "metric": "Overall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall",
+    "why": "this row reports Overall; this benchmark is scored on performance in end to "
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": "mas",
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) Alibaba-NLP/ViDoRAG",
+   "url": "Alibaba-NLP/ViDoRAG",
+   "cov": "full",
+   "pushed": "2026-01-11T06:47:51Z",
+   "archived": false,
+   "stars": 669,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the GPT-4o section of the ViDoSeek overall generation performance table. For ViDoRAG, the Overall score is 79.4, and the surrounding row confirms it is under GPT-4o (Closed-Sourced Models).",
+   "bq": "\n\\begin{table*}[!ht]\n    \\small\n    \\centering\n    \\caption{\\textbf{Overall Generation performance.}}",
+   "sq": "ViDoRAG (\\textbf{Ours}) & 83.5 & 74.1 & 88.5 & 73.6 & 76.4 & 80.4 & 79.4 \\",
+   "ev": [
+    {
+     "quote": "\\caption{\\textbf{Overall Generation performance.}}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "ViDoRAG (\\textbf{Ours}) & 83.5 & 74.1 & 88.5 & 73.6 & 76.4 & 80.4 & 79.4 \\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "ViDoRAG: Visual Document Retrieval-Augmented Generation via Dynamic Iterative Re",
+   "arxiv": "2502.18017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall Generation performance. 0.80!",
+    "row_group": "GPT-4o (Closed-Sourced Models)",
+    "row_label": "ViDoRAG (Ours)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "ViDoRAG (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "Reasoning Type",
+      "header": "Single-hop",
+      "direction": null,
+      "value": "83.5"
+     },
+     {
+      "index": 2,
+      "group": "Reasoning Type",
+      "header": "Multi-hop",
+      "direction": null,
+      "value": "74.1"
+     },
+     {
+      "index": 3,
+      "group": "Answer Type",
+      "header": "Text",
+      "direction": null,
+      "value": "88.5"
+     },
+     {
+      "index": 4,
+      "group": "Answer Type",
+      "header": "Table",
+      "direction": null,
+      "value": "73.6"
+     },
+     {
+      "index": 5,
+      "group": "Answer Type",
+      "header": "Chart",
+      "direction": null,
+      "value": "76.4"
+     },
+     {
+      "index": 6,
+      "group": "Answer Type",
+      "header": "Layout",
+      "direction": null,
+      "value": "80.4"
+     },
+     {
+      "index": 7,
+      "group": "2*Overall",
+      "header": "2*Overall",
+      "direction": null,
+      "value": "79.4 \\"
+     }
+    ]
+   },
+   "col": "2*Overall",
+   "col_dir": null,
+   "group": "GPT-4o (Closed-Sourced Models)",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Single-hop",
+     "value": "83.5",
+     "group": "Reasoning Type",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Multi-hop",
+     "value": "74.1",
+     "group": "Reasoning Type",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Text",
+     "value": "88.5",
+     "group": "Answer Type",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Table",
+     "value": "73.6",
+     "group": "Answer Type",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Chart",
+     "value": "76.4",
+     "group": "Answer Type",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Layout",
+     "value": "80.4",
+     "group": "Answer Type",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header `2*Overall` is the same benchmark metric as the benchmark’s own `Overall`.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4o (Closed-Sourced Models)",
+   "year": null,
+   "when": "2025-02",
+   "release": null,
+   "maker": null,
+   "pk": "2502.18017",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "VRAG-RL",
+   "s": "57.1",
+   "n": 57.1,
+   "sd": "57.1",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on performance in end to "
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) Alibaba-NLP/VRAG",
+   "url": "Alibaba-NLP/VRAG",
+   "cov": "mostly",
+   "pushed": "2026-04-29T06:43:36Z",
+   "archived": false,
+   "stars": 975,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted sentence explicitly states that VRAG-RL on Qwen2.5-VL-7B-Instruct improves from 34.7 to 57.1, and this is described in the results section for ViDoSeek. The 57.1 is an accuracy score for this method on this benchmark.",
+   "bq": "We evaluate our method on three challenging, visually rich benchmarks: \\textbf{ViDoSeek} \\cite{wang2025vidorag}, \\textbf{SlideVQA} \\cite{tanaka2023slidevqa} and \\textbf{MMLongBench} \\cite{ma2024mmlongbench}.",
+   "sq": "For RL-based baselines, our method also performs better than search-R1-VL on both Qwen2.5-VL-7B-Instruct (34.7 $\\rightarrow$ 57.1) and Qwen2.5-VL-3B-Instruct (21.3 $\\rightarrow$ 53.5).",
+   "ev": [
+    {
+     "quote": "For RL-based baselines, our method also performs better than search-R1-VL on both Qwen2.5-VL-7B-Instruct (34.7 $\\rightarrow$ 57.1) and Qwen2.5-VL-3B-Instruct (21.3 $\\rightarrow$ 53.5).",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "The evaluation results on SlideVQA and ViDoSeek demonstrate our model's significant improvement in reasoning capabilities across various reasoning tasks.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "VRAG-RL: Empower Vision-Perception-Based RAG for Visually Rich Information Under",
+   "arxiv": "2505.22019",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "The model-based evaluation metric is binary 0 or 1, indicating the accuracy of the model's responses.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Extensive experiments on diverse and challenging benchmarks show that our VRAG-RL outperforms existing methods by 20\\% (Qwen2.5-VL-7B) and 30\\% (Qwen2.5-VL-3B), demonstrating the effectiveness of our approach.",
+    "claims_to_beat": "existing methods",
+    "on_what": "the paper does not specify this sentence; it is a general claim about benchmark performance, not explicitly about ViDoSeek accuracy vs. ViDoSeek overall",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "backbone": "Qwen2.5-VL-7B-Instruct",
+     "backbone_quote": "As shown in Table \\ref{tab:ablation}, taking Qwen2.5-VL-7B-Instruct as an example, we decompose the key components of VRAG-RL to examine the impact of different rewards and action space on performance separately.",
+     "method_type_reason": "VRAG-RL is a single solver system that uses one vision-language model with retrieval and action space; it is not described as multiple collaborating agents or merely the benchmark environment.",
+     "score_settings": [
+      {
+       "setting": "Qwen2.5-VL-7B-Instruct",
+       "score": "57.1",
+       "quote": "For RL-based baselines, our method also performs better than search-R1-VL on both Qwen2.5-VL-7B-Instruct (34.7 $\\rightarrow$ 57.1) and Qwen2.5-VL-3B-Instruct (21.3 $\\rightarrow$ 53.5).",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_evidence": [],
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark": false,
+     "repro_evidence": "We conducted SFT and RL on llama-factory \\cite{zheng2024llamafactory} and verl \\cite{sheng2024hybridflow} respectively. We use full parameter fine-tuning and cosine learning scheduler with a warmup ratio of 0.1 during SFT. When training with the GRPO algorithm, we set the group size to 5... During training and inference, we built a search engine from a database of approximately $\\sim$ 70k visual documents.",
+     "parent_score": "34.7",
+     "confidence": 0.93
+    },
+    "n_changed": 11
+   },
+   "backbone": "Qwen2.5-VL-7B-Instruct; Qwen2.5-VL-3B-Instruct",
+   "year": 2025,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.22019",
+   "sysk": "vragrl"
+  },
+  {
+   "m": "Lang2Act",
+   "s": "74.87",
+   "n": 74.87,
+   "sd": "74.9",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy score",
+    "why": "this row reports accuracy score; this benchmark is scored on performance in end to "
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) NEUIR/Lang2Act",
+   "url": "NEUIR/Lang2Act",
+   "cov": "full",
+   "pushed": "2026-04-07T06:08:28Z",
+   "archived": false,
+   "stars": 25,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted table row shows Qwen2.5-VL-7B-Instruct with methods Vanilla VLM, Vanilla DAPO, Lang2Act, w/o Action RL, and w/o Tool-based RL. The Lang2Act row contains 78.74, 74.87, 36.55, 63.39; the second value matches the claimed score. This is on the ViDoSeek/ViDoRAG benchmark table and appears to be an actual system name.",
+   "bq": "We first employ SlideVQA~\\citep{tanaka2023slidevqa} to assess cross-slide reasoning over interconnected text and diagrams, serving as a rigorous testbed for aggregating fragmented visual evidence without the context loss often induced by rigid cropping. To further validate fine-grained perception in dense layouts, we utilize ViDoSeek~\\citep{wang2025vidorag}, which challenges the model to precisely capture specific attributes in visually rich documents where raw image operations often fail.",
+   "sq": "Lang2Act & \\textbf{74.25} & \\textbf{75.35} & \\textbf{74.87} & \\textbf{63.39} \\\\",
+   "ev": [
+    {
+     "quote": "We first employ SlideVQA~\\citep{tanaka2023slidevqa} to assess cross-slide reasoning over interconnected text and diagrams, serving as a rigorous testbed for aggregating fragmented visual evidence without the context loss often induced by rigid cropping. To further validate fine-grained perception in dense layouts, we utilize ViDoSeek~\\citep{wang2025vidorag}, which challenges the model to precisely capture specific attributes in visually rich documents where raw image operations often fail.",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Lang2Act: Fine-Grained Visual Reasoning through Self-Emergent Linguistic Toolcha",
+   "arxiv": "2602.13235",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Unless otherwise specified, we retrieve the top-3 pages for each query and provide the same retrieved evidence to all methods for evaluation.",
+   "fsq_bad": null,
+   "cpq": "To rigorously assess the model's fine-grained visual reasoning capabilities and its resilience to interference, we conducted an oracle setting experiment in Table~\\ref{tab:performance_comparison}, where ground-truth pages containing the answer are directly provided, supplemented by distractor images to ensure a minimum input of three pages per query.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Overall performance. The best results are highlighted in bold, and the second-best are underlined.",
+    "row_group": "Tool-Enhanced VLMs",
+    "row_label": "Lang2Act",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "3*Methods",
+      "header": "(lr)2-4(lr)5-10(lr)11-13",
+      "direction": null,
+      "value": "Lang2Act"
+     },
+     {
+      "index": 1,
+      "group": "In Domain",
+      "header": "Single",
+      "direction": null,
+      "value": "74.25"
+     },
+     {
+      "index": 2,
+      "group": "In Domain",
+      "header": "Multi",
+      "direction": null,
+      "value": "75.35"
+     },
+     {
+      "index": 3,
+      "group": "In Domain",
+      "header": "Overall",
+      "direction": null,
+      "value": "74.87"
+     },
+     {
+      "index": 4,
+      "group": "Out of Domain",
+      "header": "TXT",
+      "direction": null,
+      "value": "63.39"
+     }
+    ]
+   },
+   "col": "Overall",
+   "col_dir": null,
+   "group": "Tool-Enhanced VLMs",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Single",
+     "value": "74.25",
+     "group": "In Domain",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Multi",
+     "value": "75.35",
+     "group": "In Domain",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Overall",
+     "value": "74.87",
+     "group": "In Domain",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "TXT",
+     "value": "63.39",
+     "group": "Out of Domain",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"Overall\" matches ViDoSeek's benchmark metric \"Overall\".",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Single",
+     "score": "74.25"
+    },
+    {
+     "metric": "Multi",
+     "score": "75.35"
+    },
+    {
+     "metric": "Overall",
+     "score": "74.87"
+    },
+    {
+     "metric": "TXT",
+     "score": "63.39"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-VL",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.13235",
+   "sysk": "lang2act"
+  },
+  {
+   "m": "TextlessRAG",
+   "s": "95.4",
+   "n": 95.4,
+   "sd": "95.4",
+   "conv": false,
+   "mk": "overall end to end per",
+   "mkname": "overall / end-to-end performance",
+   "metric": "QA result measured by GPT-4o",
+   "sub": "retrieval",
+   "sub_why": "End-to-end framework for speech-based question answering over documents",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 0,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) xiepeijinhit-hue/textlessrag",
+   "url": "xiepeijinhit-hue/textlessrag",
+   "cov": "partial",
+   "pushed": "2025-10-13T02:37:27Z",
+   "archived": false,
+   "stars": 11,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpted row is TextLessRAG in the retrieval-results table for the ViDoSeek/Vidoseek benchmark, and 95.4 appears in the Vidoseek column for that exact row. The surrounding context also shows a separate QA-results table, so this 95.4 is a retrieval score, not the QA metric, but it still belongs to TextLessRAG on this benchmark as quoted.",
+   "bq": "We further construct the first speech-based visual document RAG benchmark (\\textbf{SV-DOC}), which comprises speech-augmented extensions of existing English visual document QA datasets\\cite{chartqa, infographicvqa, dude, SlideVQA2023, mmlongbenchdoc} and RAGBench\\cite{vidoragvidoseek}, along with a manually annotated Chinese Document RAG dataset (CDR).",
+   "sq": "TextLessRAG &Colqwen-Omni &A &I &99.3  &91.5 &91.6 &94.2 &66.5 &\\textbf{95.4}  &87.4 \\\\",
+   "ev": [
+    {
+     "quote": "We further construct the first speech-based visual document RAG benchmark (\\textbf{SV-DOC}), which comprises speech-augmented extensions of existing English visual document QA datasets\\cite{chartqa, infographicvqa, dude, SlideVQA2023, mmlongbenchdoc} and RAGBench\\cite{vidoragvidoseek}, along with a manually annotated Chinese Document RAG dataset (CDR).",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Experimental results demonstrate that our speech-based visual RAG approach delivers significant improvements in both answer quality and response latency.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "TextlessRAG: End-to-End Visual Document RAG by Speech Without Text",
+   "arxiv": "2509.07538",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Rertrive result. ``T\", ``I\", and ``A\" represent the query and documents in the form of text, image, and audio, respectively.",
+    "row_group": null,
+    "row_label": "TextLessRAG",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "TextLessRAG"
+     },
+     {
+      "index": 1,
+      "group": "Retriver",
+      "header": "Retriver",
+      "direction": null,
+      "value": "Colqwen-Omni"
+     },
+     {
+      "index": 2,
+      "group": "Query",
+      "header": "Query",
+      "direction": null,
+      "value": "A"
+     },
+     {
+      "index": 3,
+      "group": "Doc",
+      "header": "Doc",
+      "direction": null,
+      "value": "I"
+     },
+     {
+      "index": 4,
+      "group": "ChartQA",
+      "header": "ChartQA",
+      "direction": null,
+      "value": "99.3"
+     },
+     {
+      "index": 5,
+      "group": "DUDE",
+      "header": "DUDE",
+      "direction": null,
+      "value": "91.5"
+     },
+     {
+      "index": 6,
+      "group": "Infovqa",
+      "header": "Infovqa",
+      "direction": null,
+      "value": "91.6"
+     },
+     {
+      "index": 7,
+      "group": "SlideVQA",
+      "header": "SlideVQA",
+      "direction": null,
+      "value": "94.2"
+     },
+     {
+      "index": 8,
+      "group": "MMLong",
+      "header": "MMLong",
+      "direction": null,
+      "value": "66.5"
+     },
+     {
+      "index": 9,
+      "group": "Vidoseek",
+      "header": "Vidoseek",
+      "direction": null,
+      "value": "95.4"
+     },
+     {
+      "index": 10,
+      "group": "CDR",
+      "header": "CDR",
+      "direction": null,
+      "value": "87.4"
+     }
+    ]
+   },
+   "col": "Vidoseek",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "ChartQA",
+     "value": "99.3",
+     "group": "ChartQA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "DUDE",
+     "value": "91.5",
+     "group": "DUDE",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Infovqa",
+     "value": "91.6",
+     "group": "Infovqa",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SlideVQA",
+     "value": "94.2",
+     "group": "SlideVQA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MMLong",
+     "value": "66.5",
+     "group": "MMLong",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Vidoseek",
+     "value": "95.4",
+     "group": "Vidoseek",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "CDR",
+     "value": "87.4",
+     "group": "CDR",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"Vidoseek\" matches the benchmark's own metric \"Overall\" for ViDoSeek.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "ChartQA",
+     "score": "99.3"
+    },
+    {
+     "metric": "DUDE",
+     "score": "91.5"
+    },
+    {
+     "metric": "Infovqa",
+     "score": "91.6"
+    },
+    {
+     "metric": "SlideVQA",
+     "score": "94.2"
+    },
+    {
+     "metric": "MMLong",
+     "score": "66.5"
+    },
+    {
+     "metric": "Vidoseek",
+     "score": "95.4"
+    },
+    {
+     "metric": "CDR",
+     "score": "87.4"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-09",
+   "release": null,
+   "maker": null,
+   "pk": "2509.07538",
+   "sysk": "textlessrag"
+  },
+  {
+   "m": "EVisRAG",
+   "s": "52.10",
+   "n": 52.1,
+   "sd": "52.1",
+   "conv": true,
+   "mk": "overall end to end per",
+   "mkname": "overall / end-to-end performance",
+   "metric": "Acc / F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Acc / F1",
+    "why": "this row reports Acc / F1; this benchmark is scored on performance in end to "
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) OpenBMB/VisRAG",
+   "url": "OpenBMB/VisRAG",
+   "cov": "full",
+   "pushed": "2026-07-17T12:51:32Z",
+   "archived": false,
+   "stars": 972,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the ablation table row for EVisRAG on ViDoSeek. In that row, the ViDoSeek columns are Acc = 52.10 and F1 = 65.78, so the claimed score is correct for EVisRAG on this benchmark.",
+   "bq": null,
+   "sq": "EVisRAG & \\textbf{76.80} & \\textbf{76.60} & \\textbf{79.39} & \\textbf{79.80} & \\textbf{85.45} & \\textbf{86.82} & \\textbf{81.29} & \\textbf{80.28} & \\textbf{52.10} & \\textbf{65.78} & \\textbf{75.01} & \\textbf{77.86} \\\\",
+   "ev": [
+    {
+     "quote": "We evaluate our EVisRAG on five visual question answering (VQA) tasks encompassing diverse document types, including ChartQA~\\citep{masry2022chartqa} and InfographicsVQA~\\citep{mathew2022infographicvqa} for various types of figures, MP-DocVQA~\\citep{tito2023hierarchical} for industrial documents, SlideVQA~\\citep{tanaka2023slidevqa} for presentation slides, and ViDoseek~\\citep{wang2025vidorag} for multi-document scenarios.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\multicolumn{2}{c}{\\textbf{ViDoSeek\n      }} & ~ & ~\\\\",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "EVisRAG & \\textbf{76.80} & \\textbf{76.60} & \\textbf{79.39} & \\textbf{79.80} & \\textbf{85.45} & \\textbf{86.82} & \\textbf{81.29} & \\textbf{80.28} & \\textbf{52.10} & \\textbf{65.78} & \\textbf{75.01} & \\textbf{77.86} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "VisRAG 2.0: Evidence-Guided Multi-Image Reasoning in Visual Retrieval-Augmented ",
+   "arxiv": "2510.09733",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "\\begin{table}[htbp]\n\\centering\n\\small \\setlength{\\tabcolsep}{3.5pt}\n\\caption{Datasets used in our experiments.}\n\\label{tab:datasets}\n\\begin{tabular}{lcclc}\n\\toprule\n\\textbf{Name} & \\textbf{\\#Questions} & \\textbf{Description} & \\textbf{Sufficient Context Ratio} \\\\\n\\midrule\nChartQA & 1250& Visual and Logical Reasoning about Charts & 59.36\\% \\\\\nInfoVQA & 718 & Question Answering on Infographic Images & 92.90\\% \\\\\nDocVQA & 591 & Document Visual Question Answering & 83.59\\% \\\\\nSlideVQA & 556 & Question Answering based on Multiple Slides & 89.93\\% \\\\\nViDoSeek & 1142 & Retrieval and Reasoning on Visually Rich Documents & 84.24\\% \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}",
+   "fsq_bad": null,
+   "cpq": "For each question, we retrieved the top-3 images using VisRAG-Ret as contexts. Following \\citet{joren2024sufficient}, we labeled it sufficient if all ground-truth images were included, otherwise insufficient.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Ablation study(\\%): ``w/o Perception\" trains the model with a standard think-then-answer approach on the same data. ``w/o Perception Reward\" uses only answer correctness as the reward, omitting the additional Perception Reward. ``w/o RS-GRPO\" sums all rewards and applies them to every token, corresp",
+    "row_group": null,
+    "row_label": "EVisRAG",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "3*Methods",
+      "header": "(lr)2-5 (lr)6-11 (lr)12-13 ~",
+      "direction": null,
+      "value": "EVisRAG"
+     },
+     {
+      "index": 1,
+      "group": "In Distribution",
+      "header": "Acc",
+      "direction": null,
+      "value": "76.80"
+     },
+     {
+      "index": 2,
+      "group": "In Distribution",
+      "header": "F1",
+      "direction": null,
+      "value": "76.60"
+     },
+     {
+      "index": 3,
+      "group": "In Distribution",
+      "header": "Acc",
+      "direction": null,
+      "value": "79.39"
+     },
+     {
+      "index": 4,
+      "group": "In Distribution",
+      "header": "F1",
+      "direction": null,
+      "value": "79.80"
+     },
+     {
+      "index": 5,
+      "group": "Out of Distribution",
+      "header": "Acc",
+      "direction": null,
+      "value": "85.45"
+     },
+     {
+      "index": 6,
+      "group": "Out of Distribution",
+      "header": "F1",
+      "direction": null,
+      "value": "86.82"
+     },
+     {
+      "index": 7,
+      "group": "Out of Distribution",
+      "header": "Acc",
+      "direction": null,
+      "value": "81.29"
+     },
+     {
+      "index": 8,
+      "group": "Out of Distribution",
+      "header": "F1",
+      "direction": null,
+      "value": "80.28"
+     },
+     {
+      "index": 9,
+      "group": "Out of Distribution",
+      "header": "Acc",
+      "direction": null,
+      "value": "52.10"
+     },
+     {
+      "index": 10,
+      "group": "Out of Distribution",
+      "header": "F1",
+      "direction": null,
+      "value": "65.78"
+     },
+     {
+      "index": 11,
+      "group": "2*Average",
+      "header": "Acc",
+      "direction": null,
+      "value": "75.01"
+     },
+     {
+      "index": 12,
+      "group": "2*Average",
+      "header": "F1",
+      "direction": null,
+      "value": "77.86"
+     }
+    ]
+   },
+   "col": "Acc",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Acc",
+     "value": "76.80",
+     "group": "In Distribution",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "76.60",
+     "group": "In Distribution",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Acc",
+     "value": "79.39",
+     "group": "In Distribution",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "79.80",
+     "group": "In Distribution",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Acc",
+     "value": "85.45",
+     "group": "Out of Distribution",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "86.82",
+     "group": "Out of Distribution",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Acc",
+     "value": "81.29",
+     "group": "Out of Distribution",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "80.28",
+     "group": "Out of Distribution",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Acc",
+     "value": "52.10",
+     "group": "Out of Distribution",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "65.78",
+     "group": "Out of Distribution",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Acc",
+     "value": "75.01",
+     "group": "2*Average",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "77.86",
+     "group": "2*Average",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark's own metric is Overall, and the closest matching reported aggregate is the 2*Average Acc column, but no column is explicitly labeled Overall.",
+   "disagree": {
+    "extracted": "52.10",
+    "column_value": "75.01",
+    "column_header": "Acc"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Compared with the backbone, EVisRAG remains more faithful to the retrieved content in both correct and incorrect retrieval scenarios.",
+    "claims_to_beat": "the backbone",
+    "on_what": "faithfulness to retrieved content in correct and incorrect retrieval scenarios",
+    "why_different_measure": "The paper uses a different measure to capture faithfulness to retrieved evidence, a capability the benchmark’s overall score does not directly isolate.",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "EVisRAG is a solver method for the benchmark, not the environment or benchmark harness. The excerpts describe a single model with retrieval and reasoning, trained and evaluated as one system rather than multiple communicating agents.",
+     "score_settings": [
+      {
+       "setting": "ViDoSeek",
+       "score": "52.10",
+       "quote": "EVisRAG & \\textbf{76.80} & \\textbf{76.60} & \\textbf{79.39} & \\textbf{79.80} & \\textbf{85.45} & \\textbf{86.82} & \\textbf{81.29} & \\textbf{80.28} & \\textbf{52.10} & \\textbf{65.78} & \\textbf{75.01} & \\textbf{77.86} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate our EVisRAG on five visual question answering (VQA) tasks encompassing diverse document types, including ChartQA~\\citep{masry2022chartqa} and InfographicsVQA~\\citep{mathew2022infographicvqa} for various types of figures, MP-DocVQA~\\citep{tito2023hierarchical} for industrial documents, SlideVQA~\\citep{tanaka2023slidevqa} for presentation slides, and ViDoseek~\\citep{wang2025vidorag} for multi-document scenarios.",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "~ & Acc & F1 & Acc & F1 & Acc & F1 & Acc & F1 & Acc & F1 & Acc & F1 \\\\midrule",
+     "evaluated_full_set": false,
+     "full_set_quote": "For each query, we utilize VisRAG-Ret~\\citep{yu2024visrag} to retrieve the top-3 relevant images as context.",
+     "changed_protocol_quote": "For each query, we utilize VisRAG-Ret~\\citep{yu2024visrag} to retrieve the top-3 relevant images as context.",
+     "trained_on_benchmark_quote": null,
+     "sampling": "single",
+     "sampling_quote": "The results presented in Figure~\\ref{fig:time} highlight the trade-off between inference accuracy and computational efficiency on dataset ViDoSeek across different approaches.",
+     "repro_evidence": "We acknowledge the contributions of LLaMA-Factory and EasyR1~\\citep{zheng2025easyr1} for releasing the training frameworks utilized in our SFT and GRPO experiments. We adopt Qwen2.5-VL-7B~\\citep{bai2025qwen2} as the backbone model for our proposed EVisRAG. EVisRAG is trained on 8× NVIDIA A100-80GB GPUs, with hyperparameters as shown in Tables~\\ref{tab:sft_hyperparams} and~\\ref{tab:grpo_hyperparams}."
+    },
+    "n_changed": 12
+   },
+   "backbone": "Qwen2.5-VL-7B",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.09733",
+   "sysk": "evisrag"
+  },
+  {
+   "m": "Prune-then-Merge",
+   "s": "0.81 nDCG@5",
+   "n": 81.0,
+   "sd": "81.0",
+   "conv": true,
+   "mk": "ndcg 5",
+   "mkname": "nDCG@5",
+   "metric": "nDCG@5",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "nDCG@5",
+    "why": "this row reports nDCG@5; this benchmark is scored on performance in end to "
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 0,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly states that on ViDoSeek with Jina-v4, our method scores 0.81 nDCG@5 at an 84% rate. This matches the claimed benchmark and metric. The method name is a placeholder sentence fragment (\\method), not a real system name.",
+   "bq": "For example, on both the ViDoSeek and MMLongBench-Doc, our framework maintains the full baseline performance of the Jina-v4 model up to a 75\\% pruning rate.",
+   "sq": "A clear instance is on ViDoSeek with Jina-v4, where our method scores 0.81 nDCG@5 at an 84% rate, decisively surpassing DocPruner’s 0.78 at a similar compression level.",
+   "ev": [
+    {
+     "quote": "% A clear instance is on ViDoSeek with Jina-v4, where our method scores 0.81 nDCG@5 at an 84\\% rate, decisively surpassing DocPruner’s 0.78 at a similar compression level.",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Sculpting the Vector Space: Towards Efficient Multi-Vector Visual Document Retri",
+   "arxiv": "2602.19549",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "ColQwen2.5, ColNomic, and Jina Embeddings v4",
+     "backbone_quote": "We integrate our framework with three leading multi-vector models to serve as our base models: \\textbf{ColQwen2.5}~\\citep{faysse2024colpali}, \\textbf{ColNomic}~\\citep{nomicembedmultimodal2025}, and \\textbf{Jina Embeddings v4}~\\citep{gunther2025jina}.",
+     "method_type": "single_agent",
+     "method_type_reason": "The named thing is a solver/framework for VDR tasks, not an environment or benchmark reference implementation. It is a single pipeline that first prunes and then merges embeddings; no inter-agent communication is described.",
+     "score_settings": [
+      {
+       "setting": "ViDoSeek with Jina-v4, ~84% compression rate",
+       "score": "0.81 nDCG@5",
+       "quote": "A clear instance is on ViDoSeek with Jina-v4, where our method scores 0.81 nDCG@5 at an 84% rate, decisively surpassing DocPruner’s 0.78 at a similar compression level.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "ViDoSeek\\footnote{\\url{https://huggingface.co/datasets/autumncc/ViDoSeek}} is a novel benchmark specifically designed to evaluate RAG systems on visually rich documents.",
+     "benchmark_binding_evidence": [],
+     "evaluated_full_set": true,
+     "full_set_quote": "The dataset comprises approximately 1,200 questions spanning diverse domains, content types (text, charts, tables, and complex layouts), and reasoning complexities, including both single-hop and multi-hop questions.",
+     "trained_on_benchmark": false,
+     "repro_evidence": "Our evaluation framework is built upon the official ViDoRe Benchmark repository\\footnote{\\url{https://github.com/illuin-tech/vidore-benchmark}}. For \\method, we explore a range of hyperparameters: the adaptation factor $k$ for the pruning stage is selected from $\\{-1, -0.75, -0.5\\}$, and the merging factor $m$ for the merging stage is chosen from $\\{2, 4\\}$.",
+     "parent_score": "0.81 nDCG@5",
+     "confidence": 0.87
+    },
+    "n_changed": 13
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.19549",
+   "sysk": "prunethenmerge"
+  },
+  {
+   "m": "TextRAG",
+   "s": "43.9",
+   "n": 43.9,
+   "sd": "43.9",
+   "conv": false,
+   "mk": "overall end to end per",
+   "mkname": "overall / end-to-end performance",
+   "metric": "Overall",
+   "sub": "retrieval",
+   "sub_why": "TextRAG is a retrieval baseline; paper selects retriever for it.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R1",
+   "rwhy": "R1 (partial) B777B2056-2/textRAG",
+   "url": "B777B2056-2/textRAG",
+   "cov": "partial",
+   "pushed": "2025-07-16T12:40:54Z",
+   "archived": false,
+   "stars": 0,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quoted row matches the Overall Generation performance table for TextRAG on ViDoSeek; 43.9 is the Overall score under the Llama3.2-Vision-90B-Instruct section.",
+   "bq": "TextRAG & 42.6 & 45.7 & 67.6 & 41.8 & 25.4 & 45.9 & 43.9  \\",
+   "sq": "TextRAG & 42.6 & 45.7 & 67.6 & 41.8 & 25.4 & 45.9 & 43.9  \\",
+   "ev": [],
+   "paper": "ViDoRAG: Visual Document Retrieval-Augmented Generation via Dynamic Iterative Re",
+   "arxiv": "2502.18017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall Generation performance. 0.80!",
+    "row_group": "Llama3.2-Vision-90B-Instruct",
+    "row_label": "TextRAG",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "TextRAG"
+     },
+     {
+      "index": 1,
+      "group": "Reasoning Type",
+      "header": "Single-hop",
+      "direction": null,
+      "value": "42.6"
+     },
+     {
+      "index": 2,
+      "group": "Reasoning Type",
+      "header": "Multi-hop",
+      "direction": null,
+      "value": "45.7"
+     },
+     {
+      "index": 3,
+      "group": "Answer Type",
+      "header": "Text",
+      "direction": null,
+      "value": "67.6"
+     },
+     {
+      "index": 4,
+      "group": "Answer Type",
+      "header": "Table",
+      "direction": null,
+      "value": "41.8"
+     },
+     {
+      "index": 5,
+      "group": "Answer Type",
+      "header": "Chart",
+      "direction": null,
+      "value": "25.4"
+     },
+     {
+      "index": 6,
+      "group": "Answer Type",
+      "header": "Layout",
+      "direction": null,
+      "value": "45.9"
+     },
+     {
+      "index": 7,
+      "group": "2*Overall",
+      "header": "2*Overall",
+      "direction": null,
+      "value": "43.9 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Llama3.2-Vision-90B-Instruct",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-02",
+   "release": null,
+   "maker": null,
+   "pk": "2502.18017",
+   "sysk": "textrag"
+  },
+  {
+   "m": "VisualRAG",
+   "s": "61.2",
+   "n": 61.2,
+   "sd": "61.2",
+   "conv": false,
+   "mk": "overall end to end per",
+   "mkname": "overall / end-to-end performance",
+   "metric": "Overall",
+   "sub": "retrieval",
+   "sub_why": "Paper says it selected retrievers for the VisualRAG baseline.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "mustafa-ayyub/VisualRagPipeline",
+   "cov": "partial",
+   "pushed": "2025-11-28T17:49:08Z",
+   "archived": false,
+   "stars": 1,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quote exactly matches the VisualRAG row in the Overall Generation performance table, and 61.2 is the Overall score for VisualRAG under Llama3.2-Vision-90B-Instruct on ViDoSeek/ViDoRAG benchmark.",
+   "bq": "VisualRAG & 61.8 & 60.5 & 82.5 & 48.5 & 52.2 & 63.9 & 61.2 \\",
+   "sq": "VisualRAG & 61.8 & 60.5 & 82.5 & 48.5 & 52.2 & 63.9 & 61.2 \\",
+   "ev": [],
+   "paper": "ViDoRAG: Visual Document Retrieval-Augmented Generation via Dynamic Iterative Re",
+   "arxiv": "2502.18017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall Generation performance. 0.80!",
+    "row_group": "Llama3.2-Vision-90B-Instruct",
+    "row_label": "VisualRAG",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "VisualRAG"
+     },
+     {
+      "index": 1,
+      "group": "Reasoning Type",
+      "header": "Single-hop",
+      "direction": null,
+      "value": "61.8"
+     },
+     {
+      "index": 2,
+      "group": "Reasoning Type",
+      "header": "Multi-hop",
+      "direction": null,
+      "value": "60.5"
+     },
+     {
+      "index": 3,
+      "group": "Answer Type",
+      "header": "Text",
+      "direction": null,
+      "value": "82.5"
+     },
+     {
+      "index": 4,
+      "group": "Answer Type",
+      "header": "Table",
+      "direction": null,
+      "value": "48.5"
+     },
+     {
+      "index": 5,
+      "group": "Answer Type",
+      "header": "Chart",
+      "direction": null,
+      "value": "52.2"
+     },
+     {
+      "index": 6,
+      "group": "Answer Type",
+      "header": "Layout",
+      "direction": null,
+      "value": "63.9"
+     },
+     {
+      "index": 7,
+      "group": "2*Overall",
+      "header": "2*Overall",
+      "direction": null,
+      "value": "61.2 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Llama3.2-Vision-90B-Instruct",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-02",
+   "release": null,
+   "maker": null,
+   "pk": "2502.18017",
+   "sysk": "visualrag"
+  },
+  {
+   "m": "TextRAG",
+   "s": "57.6",
+   "n": 57.6,
+   "sd": "57.6",
+   "conv": false,
+   "mk": "overall end to end per",
+   "mkname": "overall / end-to-end performance",
+   "metric": "Overall",
+   "sub": "retrieval",
+   "sub_why": "TextRAG is a retrieval baseline; paper selected a retriever for it",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R1",
+   "rwhy": "R1 (partial) B777B2056-2/textRAG",
+   "url": "B777B2056-2/textRAG",
+   "cov": "partial",
+   "pushed": "2025-07-16T12:40:54Z",
+   "archived": false,
+   "stars": 0,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The excerpt is from the Overall Generation performance table on ViDoSeek. The TextRAG row under Qwen2.5-VL-7B-Instruct ends with Overall = 57.6, matching the claim.",
+   "bq": "TextRAG & 59.6 & 55.7 & 78.7 & 53.8 & 40.7 & 60.5 & 57.6 \\",
+   "sq": "TextRAG & 59.6 & 55.7 & 78.7 & 53.8 & 40.7 & 60.5 & 57.6 \\",
+   "ev": [],
+   "paper": "ViDoRAG: Visual Document Retrieval-Augmented Generation via Dynamic Iterative Re",
+   "arxiv": "2502.18017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall Generation performance. 0.80!",
+    "row_group": "Qwen2.5-VL-7B-Instruct",
+    "row_label": "TextRAG",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "TextRAG"
+     },
+     {
+      "index": 1,
+      "group": "Reasoning Type",
+      "header": "Single-hop",
+      "direction": null,
+      "value": "59.6"
+     },
+     {
+      "index": 2,
+      "group": "Reasoning Type",
+      "header": "Multi-hop",
+      "direction": null,
+      "value": "55.7"
+     },
+     {
+      "index": 3,
+      "group": "Answer Type",
+      "header": "Text",
+      "direction": null,
+      "value": "78.7"
+     },
+     {
+      "index": 4,
+      "group": "Answer Type",
+      "header": "Table",
+      "direction": null,
+      "value": "53.8"
+     },
+     {
+      "index": 5,
+      "group": "Answer Type",
+      "header": "Chart",
+      "direction": null,
+      "value": "40.7"
+     },
+     {
+      "index": 6,
+      "group": "Answer Type",
+      "header": "Layout",
+      "direction": null,
+      "value": "60.5"
+     },
+     {
+      "index": 7,
+      "group": "2*Overall",
+      "header": "2*Overall",
+      "direction": null,
+      "value": "57.6 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Qwen2.5-VL-7B-Instruct",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-02",
+   "release": null,
+   "maker": null,
+   "pk": "2502.18017",
+   "sysk": "textrag"
+  },
+  {
+   "m": "VisualRAG",
+   "s": "65.7",
+   "n": 65.7,
+   "sd": "65.7",
+   "conv": false,
+   "mk": "overall end to end per",
+   "mkname": "overall / end-to-end performance",
+   "metric": "Overall",
+   "sub": "retrieval",
+   "sub_why": "Paper says VisualRAG is a retriever baseline in a RAG pipeline",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "mustafa-ayyub/VisualRagPipeline",
+   "cov": "partial",
+   "pushed": "2025-11-28T17:49:08Z",
+   "archived": false,
+   "stars": 1,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quote exactly matches the VisualRAG row in the Overall Generation performance table for Qwen2.5-VL-7B-Instruct; 65.7 is the Overall score for VisualRAG on ViDoSeek.",
+   "bq": "VisualRAG & 66.8 & 64.3 & 84.9 & 61.1 & 52.8 & 67.5 & 65.7 \\",
+   "sq": "VisualRAG & 66.8 & 64.3 & 84.9 & 61.1 & 52.8 & 67.5 & 65.7 \\",
+   "ev": [],
+   "paper": "ViDoRAG: Visual Document Retrieval-Augmented Generation via Dynamic Iterative Re",
+   "arxiv": "2502.18017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall Generation performance. 0.80!",
+    "row_group": "Qwen2.5-VL-7B-Instruct",
+    "row_label": "VisualRAG",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "VisualRAG"
+     },
+     {
+      "index": 1,
+      "group": "Reasoning Type",
+      "header": "Single-hop",
+      "direction": null,
+      "value": "66.8"
+     },
+     {
+      "index": 2,
+      "group": "Reasoning Type",
+      "header": "Multi-hop",
+      "direction": null,
+      "value": "64.3"
+     },
+     {
+      "index": 3,
+      "group": "Answer Type",
+      "header": "Text",
+      "direction": null,
+      "value": "84.9"
+     },
+     {
+      "index": 4,
+      "group": "Answer Type",
+      "header": "Table",
+      "direction": null,
+      "value": "61.1"
+     },
+     {
+      "index": 5,
+      "group": "Answer Type",
+      "header": "Chart",
+      "direction": null,
+      "value": "52.8"
+     },
+     {
+      "index": 6,
+      "group": "Answer Type",
+      "header": "Layout",
+      "direction": null,
+      "value": "67.5"
+     },
+     {
+      "index": 7,
+      "group": "2*Overall",
+      "header": "2*Overall",
+      "direction": null,
+      "value": "65.7 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Qwen2.5-VL-7B-Instruct",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-02",
+   "release": null,
+   "maker": null,
+   "pk": "2502.18017",
+   "sysk": "visualrag"
+  },
+  {
+   "m": "TextRAG",
+   "s": "63.5",
+   "n": 63.5,
+   "sd": "63.5",
+   "conv": false,
+   "mk": "overall end to end per",
+   "mkname": "overall / end-to-end performance",
+   "metric": "Overall",
+   "sub": "retrieval",
+   "sub_why": "TextRAG baseline uses a retriever in a RAG pipeline",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R1",
+   "rwhy": "R1 (partial) B777B2056-2/textRAG",
+   "url": "B777B2056-2/textRAG",
+   "cov": "partial",
+   "pushed": "2025-07-16T12:40:54Z",
+   "archived": false,
+   "stars": 0,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quote matches the TextRAG row in the Overall Generation performance table for GPT-4o. The last value is the Overall score, 63.5.",
+   "bq": "TextRAG & 64.3 & 62.6 & 78.7 & 61.0 & 48.4 & 66.1 & 63.5\\",
+   "sq": "TextRAG & 64.3 & 62.6 & 78.7 & 61.0 & 48.4 & 66.1 & 63.5\\",
+   "ev": [],
+   "paper": "ViDoRAG: Visual Document Retrieval-Augmented Generation via Dynamic Iterative Re",
+   "arxiv": "2502.18017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall Generation performance. 0.80!",
+    "row_group": "GPT-4o (Closed-Sourced Models)",
+    "row_label": "TextRAG",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "TextRAG"
+     },
+     {
+      "index": 1,
+      "group": "Reasoning Type",
+      "header": "Single-hop",
+      "direction": null,
+      "value": "64.3"
+     },
+     {
+      "index": 2,
+      "group": "Reasoning Type",
+      "header": "Multi-hop",
+      "direction": null,
+      "value": "62.6"
+     },
+     {
+      "index": 3,
+      "group": "Answer Type",
+      "header": "Text",
+      "direction": null,
+      "value": "78.7"
+     },
+     {
+      "index": 4,
+      "group": "Answer Type",
+      "header": "Table",
+      "direction": null,
+      "value": "61.0"
+     },
+     {
+      "index": 5,
+      "group": "Answer Type",
+      "header": "Chart",
+      "direction": null,
+      "value": "48.4"
+     },
+     {
+      "index": 6,
+      "group": "Answer Type",
+      "header": "Layout",
+      "direction": null,
+      "value": "66.1"
+     },
+     {
+      "index": 7,
+      "group": "2*Overall",
+      "header": "2*Overall",
+      "direction": null,
+      "value": "63.5\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GPT-4o (Closed-Sourced Models)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-02",
+   "release": null,
+   "maker": null,
+   "pk": "2502.18017",
+   "sysk": "textrag"
+  },
+  {
+   "m": "VisualRAG",
+   "s": "72.1",
+   "n": 72.1,
+   "sd": "72.1",
+   "conv": false,
+   "mk": "overall end to end per",
+   "mkname": "overall / end-to-end performance",
+   "metric": "Overall",
+   "sub": "retrieval",
+   "sub_why": "Paper says VisualRAG is a retriever baseline",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "mustafa-ayyub/VisualRagPipeline",
+   "cov": "partial",
+   "pushed": "2025-11-28T17:49:08Z",
+   "archived": false,
+   "stars": 1,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quote matches the VisualRAG row in the ViDoSeek/ViDoRAG overall performance table; 72.1 is the Overall score for VisualRAG under GPT-4o.",
+   "bq": "VisualRAG  & 75.7 & 66.1 & 90.1 & 62.4& 58.5 & 75.4 & 72.1 \\",
+   "sq": "VisualRAG  & 75.7 & 66.1 & 90.1 & 62.4& 58.5 & 75.4 & 72.1 \\",
+   "ev": [],
+   "paper": "ViDoRAG: Visual Document Retrieval-Augmented Generation via Dynamic Iterative Re",
+   "arxiv": "2502.18017",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Overall Generation performance. 0.80!",
+    "row_group": "GPT-4o (Closed-Sourced Models)",
+    "row_label": "VisualRAG",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "VisualRAG"
+     },
+     {
+      "index": 1,
+      "group": "Reasoning Type",
+      "header": "Single-hop",
+      "direction": null,
+      "value": "75.7"
+     },
+     {
+      "index": 2,
+      "group": "Reasoning Type",
+      "header": "Multi-hop",
+      "direction": null,
+      "value": "66.1"
+     },
+     {
+      "index": 3,
+      "group": "Answer Type",
+      "header": "Text",
+      "direction": null,
+      "value": "90.1"
+     },
+     {
+      "index": 4,
+      "group": "Answer Type",
+      "header": "Table",
+      "direction": null,
+      "value": "62.4"
+     },
+     {
+      "index": 5,
+      "group": "Answer Type",
+      "header": "Chart",
+      "direction": null,
+      "value": "58.5"
+     },
+     {
+      "index": 6,
+      "group": "Answer Type",
+      "header": "Layout",
+      "direction": null,
+      "value": "75.4"
+     },
+     {
+      "index": 7,
+      "group": "2*Overall",
+      "header": "2*Overall",
+      "direction": null,
+      "value": "72.1 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GPT-4o (Closed-Sourced Models)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2025-02",
+   "release": null,
+   "maker": null,
+   "pk": "2502.18017",
+   "sysk": "visualrag"
+  },
+  {
+   "m": "UniDoc-RL",
+   "s": "71.0",
+   "n": 71.0,
+   "sd": "71.0",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy rate",
+    "why": "this row reports accuracy rate; this benchmark is scored on performance in end to "
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (full) deepglint/UniDoc-RL",
+   "url": "deepglint/UniDoc-RL",
+   "cov": "full",
+   "pushed": "2026-05-21T01:48:43Z",
+   "archived": false,
+   "stars": 17,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is the ablation '+ r_ir + r_sel + r_vp' under the Qwen2.5-VL-3B-Instruct section, and its Overall accuracy is 71.0 on ViDoSeek. This matches the claimed score and metric, even though the method name 'UniDoc-RL' appears to be the paper's system name rather than the literal table row label.",
+   "bq": "We evaluate performance on three challenging, visually rich benchmarks: ViDoSeek~\\citep{wang2025vidorag}, SlideVQA~\\citep{tanaka2023slidevqa}, and MMLongBench~\\citep{ma2024mmlongbench}.",
+   "sq": "+ $r_{ir}$ + $r_{sel}$ + $r_{vp}$ & 77.2 & 77.4 & 38.0 & 71.0\\",
+   "ev": [
+    {
+     "quote": "We evaluate performance on three challenging, visually rich benchmarks: ViDoSeek~\\citep{wang2025vidorag}, SlideVQA~\\citep{tanaka2023slidevqa}, and MMLongBench~\\citep{ma2024mmlongbench}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Specifically, recall on SlideVQA and ViDoSeek increases from 79.7\\% and 74.8\\% to 85.0\\% and 85.7\\%, respectively, while MMLongBench improves from 48.9\\% to 52.7\\%.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "UniDoc-RL: Coarse-to-Fine Visual RAG with Hierarchical Actions and Dense Rewards",
+   "arxiv": "2604.14967",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "We employ an evaluation model to assess the correctness of generated answers, which returns a binary score. The overall accuracy rate is computed as the evaluation metric.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Ablation on Multi-Rewards. % wraptable table[!t] 1.00! % 1. 将 booktabs 的额外间距设为 0，消除白色空隙 0pt 0pt % 2. 增加行高，防止文字贴着线（因",
+    "row_group": null,
+    "row_label": "+ r_ir + r_sel + r_vp",
+    "n_header_rows": 4,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% --- 第一行 --- % 给第一行上色",
+      "header": "%",
+      "direction": null,
+      "value": "+ r_ir + r_sel + r_vp"
+     },
+     {
+      "index": 1,
+      "group": "Accuracy",
+      "header": "SVQA",
+      "direction": null,
+      "value": "77.2"
+     },
+     {
+      "index": 2,
+      "group": "Accuracy",
+      "header": "VDS",
+      "direction": null,
+      "value": "77.4"
+     },
+     {
+      "index": 3,
+      "group": "Accuracy",
+      "header": "MMLB",
+      "direction": null,
+      "value": "38.0"
+     },
+     {
+      "index": 4,
+      "group": "Accuracy",
+      "header": "Overall",
+      "direction": null,
+      "value": "71.0\\"
+     }
+    ]
+   },
+   "col": "Overall",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "SVQA",
+     "value": "77.2",
+     "group": "Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "VDS",
+     "value": "77.4",
+     "group": "Accuracy",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MMLB",
+     "value": "38.0",
+     "group": "Accuracy",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"Overall\" matches the benchmark's own metric, and none of the columns are paper-defined composite scores.",
+   "disagree": {
+    "extracted": "71.0",
+    "column_value": "77.4",
+    "column_header": "VDS"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "all baselines",
+    "on_what": "in-domain and out-of-domain benchmarks",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "UniDoc-RL outperforms all baselines on both in-domain and out-of-domain benchmarks and only lags behind on ViDoSeek, which indicates its superior capability in this benchmark.",
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "SVQA",
+     "score": "77.2"
+    },
+    {
+     "metric": "VDS",
+     "score": "77.4"
+    },
+    {
+     "metric": "MMLB",
+     "score": "38.0"
+    },
+    {
+     "metric": "Overall",
+     "score": "71.0"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_type_reason": "UniDoc-RL is a single solver agent that uses hierarchical actions (retrieval, selection, visual perception) within one policy; it is not an environment and no inter-agent communication is described.",
+     "score_settings": [
+      {
+       "setting": "Overall",
+       "score": "71.0",
+       "quote": "+ $r_{ir}$ + $r_{sel}$ + $r_{vp}$ & 77.2 & 77.4 & 38.0 & 71.0\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_evidence": [],
+     "metric_quote": "The overall accuracy rate is computed as the evaluation metric.",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark": true,
+     "trained_on_benchmark_quote": "To construct a diverse and comprehensive training corpus, we aggregate samples from several public benchmarks spanning a wide range of document types, languages, and reasoning requirements:",
+     "sampling": "single",
+     "repro_evidence": "The excerpt gives substantial implementation and evaluation details (training on llama-factory and verl, GPUs, benchmark list, metric), but it does not provide a fully runnable public harness for reproducing the reported benchmark result end-to-end.",
+     "confidence": 0.56
+    },
+    "n_changed": 11
+   },
+   "backbone": "Qwen2.5-VL-3B-Instruct",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.14967",
+   "sysk": "unidocrl"
+  },
+  {
+   "m": "M$^3$Prune",
+   "s": "97.41",
+   "n": 97.41,
+   "sd": "97.4",
+   "conv": true,
+   "mk": "overall end to end per",
+   "mkname": "overall / end-to-end performance",
+   "metric": "score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "score",
+    "why": "this row reports score; this benchmark is scored on performance in end to "
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: wrong_benchmark -- The quoted row is from an ablation study table whose columns are Multi",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) ztl-35/M3Prune",
+   "url": "ztl-35/M3Prune",
+   "cov": "partial",
+   "pushed": "2026-08-06T12:38:48Z",
+   "archived": false,
+   "stars": 0,
+   "official": "unclear",
+   "attr": "wrong_benchmark",
+   "anote": "The quoted row is from an ablation study table whose columns are MultimodalQA, ScienceQA, and Average, with base models Llama3.2-VL-11B and Qwen-VL-Max. The extracted 97.41 is the ScienceQA score for M$^3$Prune under Qwen-VL-Max, not a result on the ViDoSeek benchmark. The method name refers to a real system.",
+   "bq": "In our experiments, we evaluate M$^3$Prune against a range of strong baselines, including zero-shot, single-agent, and multi-agent multi-modal settings on mRAG benchmarks: Vidoseek~\\cite{DBLP:journals/corr/abs-2502-18017}, MultimodalQA ~\\cite{talmor2021multimodalqa}, and ScienceQA~\\cite{DBLP:conf/nips/LuMX0CZTCK22}, which cover general and domain-specific tasks.",
+   "sq": "\\textbf{M$^3$Prune} & 76.40 & 97.41 & 86.91",
+   "ev": [],
+   "paper": "M3Prune: Hierarchical Communication Graph Pruning for Efficient Multi-Modal Mult",
+   "arxiv": "2511.19969",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "\\textbf{Vidoseek} is a dataset designed for visual document retrieval and question answering, serving as the first evaluation benchmark for large-scale visual document RAG systems. It overcomes the limitations of traditional single-image or single-document QA datasets and contains approximately 6{,}000 images spanning 12 domains such as economics, technology, and literature. ",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Ablation study of M^3Prune. ``G^intra-txt'' and ``G^intra-vis'' denote the ablation of intra-modalities.",
+    "row_group": "Base model: Qwen-VL-Max",
+    "row_label": "M^3Prune",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Dataset",
+      "header": "Models",
+      "direction": "lower_is_better",
+      "value": "M^3Prune"
+     },
+     {
+      "index": 1,
+      "group": "2*MultimodalQA",
+      "header": "2*MultimodalQA",
+      "direction": null,
+      "value": "76.40"
+     },
+     {
+      "index": 2,
+      "group": "2*ScienceQA",
+      "header": "2*ScienceQA",
+      "direction": null,
+      "value": "97.41"
+     },
+     {
+      "index": 3,
+      "group": "2*Average",
+      "header": "2*Average",
+      "direction": null,
+      "value": "86.91"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Base model: Qwen-VL-Max",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-VL-7B; Llama3.2-VL-11B; Qwen-VL-Max",
+   "year": 2025,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.19969",
+   "sysk": "m3prune"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 1,
+ "n_sas": 0,
+ "legitimacy": "ok",
+ "independent_adopters": 6,
+ "official": false,
+ "board_failed": null
+}

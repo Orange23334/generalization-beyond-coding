@@ -1,0 +1,68 @@
+{
+  "benchmark_id": "gisa",
+  "source": "real_dataset",
+  "split": "the published 373 queries (stable 223 + live 150), HF revision e7d82d2768e9dde310e0c2c39644636a322ceb5d. The live subset is refreshed upstream on the maintainers' schedule; the revision is pinned so a refresh shows up as a digest mismatch rather than as a different corpus.",
+  "n_instances": 373,
+  "evaluator_pattern": "gisa-official-global-em",
+  "evaluator_source": "RUC-NLPIR/GISA @12f615017fd4e8ac0ba853fdac1fe60d5b1296cb eval_script/run_evaluation.py::SimpleEvaluator.evaluate_one, vendored as _official_gisa_eval.py (upstream's code under an origin header)",
+  "environment_pip": [
+    "pandas",
+    "numpy"
+  ],
+  "stratification": {
+    "primary_arm_key": "question_type",
+    "why_it_is_an_arm": "stable (223) and live (150) are not a sample of one another: the live queries are refreshed upstream and are the half that resists memorisation, while stable is the half that stays comparable across time. The file is not shuffled -- the first 37 instances are all live -- so a prefix is a different benchmark, not a sample of this one. answer_type is the second arm (table 253, set 50, list 48, item 22) and the scorer takes a different code path per type, so a prefix that drops a type drops a metric.",
+    "counts": {
+      "question_type": {
+        "stable": 223,
+        "live": 150
+      },
+      "answer_type": {
+        "table": 253,
+        "set": 50,
+        "list": 48,
+        "item": 22
+      }
+    }
+  },
+  "resources_used": [
+    "https://huggingface.co/datasets/RUC-NLPIR/GISA @e7d82d2768e9dde310e0c2c39644636a322ceb5d",
+    "https://huggingface.co/datasets/RUC-NLPIR/GISA/resolve/e7d82d2768e9dde310e0c2c39644636a322ceb5d/encrypted_question.jsonl",
+    "https://huggingface.co/datasets/RUC-NLPIR/GISA/resolve/e7d82d2768e9dde310e0c2c39644636a322ceb5d/answer/<id>.csv  (373 files)",
+    "https://github.com/RUC-NLPIR/GISA @12f615017fd4e8ac0ba853fdac1fe60d5b1296cb",
+    "https://raw.githubusercontent.com/RUC-NLPIR/GISA/12f615017fd4e8ac0ba853fdac1fe60d5b1296cb/eval_script/run_evaluation.py",
+    "https://raw.githubusercontent.com/RUC-NLPIR/GISA/12f615017fd4e8ac0ba853fdac1fe60d5b1296cb/eval_script/prompts.py",
+    "https://arxiv.org/abs/2602.08543"
+  ],
+  "source_digests_sha256": {
+    "encrypted_question.jsonl": "c0293e2a2792c19fd3ae9d139ee74b162f4d12e0dfa2793496fe7cfc20472fd0",
+    "_official_gisa_eval.py": "b744f6d9f138bba96b5b853c1264f55f51caf67b241aa030ac6d42e6e62c4362",
+    "hf_revision": "e7d82d2768e9dde310e0c2c39644636a322ceb5d",
+    "github_commit": "12f615017fd4e8ac0ba853fdac1fe60d5b1296cb",
+    "upstream eval_script/run_evaluation.py": "6c80c9114cca001d353adeed7627fc2108e0f46eb70f970d16fcf25bbaa73c0a"
+  },
+  "not_downloaded": {
+    "trace/<id>.json": "The 373 human search trajectories are deliberately not fetched. They are the annotator's own query and click stream, so they name the exact sources each answer came from."
+  },
+  "null_solver": {
+    "strategy": "Solvers that never search. Measured with the vendored official scorer over all 373 golds: (a) refusals and constants, (b) question-only adversaries that read the query string and nothing else.",
+    "n": 373,
+    "mean_score": 0.0,
+    "expected_on_published_task": 0.0,
+    "per_metric": {
+      "global_em": [
+        0.0,
+        0.0
+      ]
+    },
+    "derivation": "Computed by calling evaluate_one. No answer, an empty string, a header row with no data, the constants 'unknown', 'yes' and '0', and echoing the query's topic all score 0/373. Question-only strategies (every capitalised phrase of the query as a list, every quoted span, every number) also score 0/373."
+  },
+  "limitations": [
+    "The live subset changes upstream by design: 150 of 373 queries are refreshed to resist memorisation. The revision is pinned, so the corpus here is fixed, but a number produced here is comparable only to numbers produced on the same revision. aggregate() reports by_subset so the stable 223 can be read on their own.",
+    "The ceiling of this answer surface is 369/373 = 98.93%, and it is upstream's. GISA asks for the answer as TSV but stores its reference answers as CSV; four reference tables cannot be expressed in TSV (cells with literal quotation marks, blank rows, a cell with a newline). Feeding every reference CSV back on its own file path scores 373/373, so the scorer is sound and the loss is in the answer surface.",
+    "The scorer reads the reference for item/set/list answers without a header but always parses the prediction with an inferred header, so a prediction without a header row loses its first row. The task instruction reuses the benchmark's own format block, which requires a header row.",
+    "The reference answers are public and the network is open: answer/<id>.csv can be downloaded from the public dataset repository. An agent that identified its query and fetched the reference would score without doing the task. The scorer cannot detect this; the traces of a run have to be checked for it.",
+    "Some reference data cells appear in the query text, because the queries enumerate the closed vocabularies their answers draw on. Row identity is never given, and question-only strategies score 0.",
+    "global_em, the per-instance score, is not the column the SOTA agent publishes; SearchOS publishes per-answer-type scores (for example Table-Item-F1). The per-type metrics are recorded for every instance."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "benchmark_id": "medagentsbench",
+  "source": "real_dataset",
+  "evaluator_pattern": "official-exact-option-key",
+  "evaluator_source": "github.com/gersteinlab/MedicalAgentsBench @79dfe97784f0e8e127703d6317ad5c0974e05f97, output/utils.py::get_score_from_file, copied as _official_grader.py and called, not re-implemented. Upstream compares gt == pred where gt = item.get('answer_idx') or item.get('answer') -- plain equality on the option key -- after deduplicate_data() on realidx.",
+  "n_instances": 862,
+  "split": "test_hard",
+  "resources_used": [
+    "https://github.com/gersteinlab/MedicalAgentsBench/tree/79dfe97784f0e8e127703d6317ad5c0974e05f97/data"
+  ],
+  "task_fidelity": {
+    "search_space": "official",
+    "environment": "complete",
+    "outputs": "complete",
+    "scope": "whole_task"
+  },
+  "null_solver": {
+    "strategy": "Two constant solvers, both scored by the vendored official grader over all 862 instances. (a) the strongest single option key, 'A'; (b) the shotgun 'A B C D E F G H I J', an answer that lists every option letter. Neither reads the question.",
+    "n": 862,
+    "mean_score": 0.2123,
+    "expected_on_published_task": 0.2035,
+    "per_metric": {
+      "exact_option_key": [
+        0.2123,
+        0.2035
+      ],
+      "shotgun": [
+        0.0,
+        0.0
+      ]
+    },
+    "note": "expected_on_published_task is the uniform-random baseline computed per question from its own option count over the 862 rows: mean(1/n_options) = 0.2035. The strongest constant key 'A' measures 0.2123; the shotgun scores 0."
+  },
+  "source_digests_sha256": {
+    "medbullets__test_hard.jsonl": "2ca3c84767bfea5a67b2fa80c7f70cd1349bdc86b9e213f62148f448a6d99c30",
+    "medexqa__test_hard.jsonl": "8e2b60ad6f2b32051fbc16a9746f30839c6958e7ebce312da387155d887f7644",
+    "medmcqa__test_hard.jsonl": "2ea559cdcb8efb8fefcbe2ea7545077d068d8db3bf2bfb0266f79d1a1d010ff1",
+    "medqa__test_hard.jsonl": "ba4680bc129139bf8b466d506f077bfce7ac978dfaf2a9367d484d3d91c454bb",
+    "medxpertqa-r__test_hard.jsonl": "0100818865c1cbfb3e22effb740e1c447057e00b4e2282a0e1e52dd974e06cf1",
+    "medxpertqa-u__test_hard.jsonl": "4d73686a46b2a5dfe908a8d32d409608d00af43dc59ee463271626c4a9ec867e",
+    "mmlu-pro__test_hard.jsonl": "534a6d2315a101e985cac9c24641059e2064ac9c9363ac0d3522f3c9837e9fd7",
+    "mmlu__test_hard.jsonl": "b59e43ffb7f6a7a1786317099dea996e80035e167a3a63cca3dea7592e79897d",
+    "pubmedqa__test_hard.jsonl": "868f7cf06b34a77a55341256929985edda5225c61479661a4141db10198e2947"
+  },
+  "source_digests_note": "sha256 of the nine test_hard.jsonl files this build used, as cached by the adapter."
+}

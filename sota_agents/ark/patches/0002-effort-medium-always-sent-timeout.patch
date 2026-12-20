@@ -1,0 +1,39 @@
+Patch against ARK, https://github.com/mims-harvard/ark, commit
+8d3191b9de1ebf05a69ff88821edd08fc050760b. The upstream repository has no LICENSE file; its README
+states: "ARK is released under the MIT License." The context and removed lines are upstream code;
+the added lines are modifications made for the paper's comparison.
+
+diff --git a/src/models/LiteLLMModel.py b/src/models/LiteLLMModel.py
+index e4701b9..b996f74 100644
+--- a/src/models/LiteLLMModel.py
++++ b/src/models/LiteLLMModel.py
+@@ -1,3 +1,5 @@
++import os
++
+ from litellm import completion
+ 
+ 
+@@ -13,13 +15,22 @@ class LiteLLMModel:
+         gpt_args = {}
+         if enable_thinking:
+             gpt_args["reasoning_effort"] = "medium"
++        # patch 0002: reasoning_effort unset or empty means medium, and it
++        # is always sent. GraphExplorerAgent.select_tools passes enable_thinking=False on every step, so without this
++        # no effort would ever reach the endpoint. Applied to the `openai/...` path only; the paper's
++        # azure/gpt-4.1 path is unchanged.
++        if self.name.startswith("openai/"):
++            gpt_args["reasoning_effort"] = os.environ.get("ARK_REASONING_EFFORT") or "medium"
++        # The shipped 30 s suits gpt-4.1. A reasoning model at medium effort can exceed it, and one timed-out call
++        # fails the whole question (main.py records it as an error and moves on). ARK_LLM_TIMEOUT overrides.
++        timeout = float(os.environ.get("ARK_LLM_TIMEOUT") or 30)
+ 
+         response = completion(
+             model=self.name,
+             messages=messages,
+             tools=tools,
+             tool_choice=tool_choice,
+-            timeout=30,
++            timeout=timeout,
+             **gpt_args,
+         )
+         message = response["choices"][0]["message"]

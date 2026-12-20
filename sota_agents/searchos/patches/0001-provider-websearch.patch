@@ -1,0 +1,130 @@
+Patch against SearchOS, https://github.com/antins-labs/SearchOS, commit
+31d9e4248f0256347f208a67346a0e7931553e81. SearchOS is licensed under the MIT License, Copyright (c) 2026 SearchOS contributors
+(licenses/MIT-SearchOS.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/searchos/tools/simple_browser/search/__init__.py b/searchos/tools/simple_browser/search/__init__.py
+index e5170a8..c52af4b 100644
+--- a/searchos/tools/simple_browser/search/__init__.py
++++ b/searchos/tools/simple_browser/search/__init__.py
+@@ -16,6 +16,14 @@ SEARCH_PROVIDER_INFO: dict[str, dict[str, str]] = {
+         "api_key_env": "TAVILY_API_KEY",
+         "doc_url": "https://tavily.com",
+     },
++    # Added for the comparison with a coding agent, not upstream. Uses the model provider's own
++    # web_search tool -- the same mechanism Codex reaches -- so both sides of the
++    # comparison search the same index. See provider_websearch.py.
++    "provider_websearch": {
++        "label": "Model provider web_search (the tool Codex uses)",
++        "api_key_env": "OPENAI_API_KEY",
++        "doc_url": "",
++    },
+     "ragflow": {
+         "label": "RagFlow（蚂蚁内网接口，外部不可用）",
+         "api_key_env": "RAGFLOW_USER_ID",
+@@ -58,6 +66,12 @@ def build_search_provider(name: str = "") -> SearchProvider:
+         return SerperProvider(
+             api_key=os.environ.get("SERPER_API_KEY", "") or settings.serper_api_key,
+         )
++    if name == "provider_websearch":
++        from searchos.tools.simple_browser.search.provider_websearch import (
++            ProviderWebSearchProvider,
++        )
++
++        return ProviderWebSearchProvider()
+     if name == "tavily":
+         from searchos.tools.simple_browser.search.tavily import TavilyProvider
+ 
+diff --git a/searchos/tools/simple_browser/search/provider_websearch.py b/searchos/tools/simple_browser/search/provider_websearch.py
+new file mode 100644
+--- /dev/null
++++ b/searchos/tools/simple_browser/search/provider_websearch.py
+@@ -0,0 +1,87 @@
++"""Web search through the model provider's own `web_search` tool. Not upstream.
++
++An optional search backend, selected with SF_SEARCH_PROVIDER=provider_websearch. It sends each query
++to the provider's `web_search` tool through the same /responses endpoint the backbone uses, which
++is the mechanism Codex's built-in web search reaches. With it, the two agents of a comparison
++search the same index, so a difference between them is not a difference between two search vendors.
++SearchOS's shipped backends (Serper, Tavily) are unchanged and remain the default.
++
++The swap is small because SearchOS's whole provider contract is
++`search(query, max_results) -> list[SearchResult]` with SearchResult(title, url, snippet, score);
++its Serper backend posts {"q", "num"} and reads organic[].{title, link, snippet, position}. No
++knowledge graph, no answer box, no related searches, no pagination.
++
++SEARCH_ALLOWED_DOMAINS narrows the search to a list of hosts. Empty means unrestricted, which is
++correct on a benchmark that allows the open web, such as GISA.
++
++    SF_SEARCH_PROVIDER=provider_websearch
++    OPENAI_BASE_URL=... OPENAI_API_KEY=...
++    SEARCH_MODEL=...                        # default: BACKBONE_MODEL
++    SEARCH_ALLOWED_DOMAINS=host1,host2      # optional
++"""
++
++from __future__ import annotations
++
++import logging
++import os
++
++from searchos.tools.simple_browser.search.base import SearchProvider, SearchResult
++
++logger = logging.getLogger(__name__)
++
++
++class ProviderWebSearchProvider(SearchProvider):
++    """Web search via the model provider's own web_search tool."""
++
++    def __init__(self, api_key: str = "", base_url: str = "", model: str = "") -> None:
++        self._api_key = api_key or os.environ.get("OPENAI_API_KEY", "")
++        self._base_url = base_url or os.environ.get("OPENAI_BASE_URL", "")
++        self._model = model or os.environ.get("SEARCH_MODEL", os.environ.get("BACKBONE_MODEL", "gpt-5.6-sol"))
++        self._allowed = [d.strip() for d in
++                         os.environ.get("SEARCH_ALLOWED_DOMAINS", "").split(",") if d.strip()]
++
++    @property
++    def name(self) -> str:
++        return "provider_websearch"
++
++    async def search(self, query: str, max_results: int = 10) -> list[SearchResult]:
++        if not self._api_key:
++            raise RuntimeError("OPENAI_API_KEY not set")
++
++        from openai import AsyncOpenAI
++
++        tool: dict = {"type": "web_search"}
++        if self._allowed:
++            tool["filters"] = {"allowed_domains": self._allowed}
++
++        client = AsyncOpenAI(api_key=self._api_key, base_url=self._base_url)
++        resp = await client.responses.create(model=self._model, input=query, tools=[tool])
++
++        # The provider answers in prose with url_citation annotations rather than returning a
++        # ranked list, so the citations are the results. `score` is citation order, which is the
++        # closest available analogue to Serper's `position`; it is NOT a relevance score and
++        # anything ranking on it is ranking on the model's citation order.
++        results: list[SearchResult] = []
++        seen: set[str] = set()
++        for item in getattr(resp, "output", []) or []:
++            if getattr(item, "type", "") != "message":
++                continue
++            for content in getattr(item, "content", []) or []:
++                text = getattr(content, "text", "") or ""
++                for ann in getattr(content, "annotations", []) or []:
++                    url = getattr(ann, "url", "") or ""
++                    if not url or url in seen:
++                        continue
++                    seen.add(url)
++                    start = getattr(ann, "start_index", 0) or 0
++                    end = getattr(ann, "end_index", 0) or 0
++                    results.append(SearchResult(
++                        title=getattr(ann, "title", "") or url,
++                        url=url,
++                        snippet=text[max(0, start - 200):end][:400] if end > start else text[:400],
++                        score=len(results),
++                    ))
++        if not results:
++            logger.info("provider_websearch returned no citations for %r "
++                        "(allowed_domains=%s)", query[:80], self._allowed or "unrestricted")
++        return results[:max_results]

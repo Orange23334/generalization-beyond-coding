@@ -1,0 +1,377 @@
+{
+ "name": "CVE-GENIE CVE reproduction benchmark (software security, repo BUseclab/cve-genie)",
+ "short": "CVE-GENIE CVE reproduction benchmark…",
+ "tier": "C",
+ "tier_reason": "has an opponent (CVE-Genie at 428 on success reproduction s) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (CVE-Genie at 428 on success reproduction s) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "CVE-Genie",
+   "score": "428",
+   "kind": "mas"
+  },
+  "opponent": {
+   "method": "CVE-Genie",
+   "score": "428",
+   "metric": "success reproduction s",
+   "kind": "mas"
+  },
+  "model_baseline": null,
+  "n_mas": 2,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": null,
+   "holder": null,
+   "why": "the top of this benchmark could not be established: The record's top comparator, CVE-Factory at 90.3%, is not a full-benchmark result: the paper states plainly that 'Table~\\ref{tab:ablation_study} reports results on a random sample of 31 CVEs in 2025 from CVE-Genie' (arXiv:2602.03012 line 722). On that 31-CVE sample CVE-Factory genuinely beats CVE-Genie head-to-head, 90.3% vs 48.4%, so wit",
+   "version": "sotaholder1"
+  },
+  "eval_n": 841,
+  "needs_env": [
+   "a live web environment"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": true,
+  "author_reported_only": false
+ },
+ "domain": "software security / automated CVE reproduction and exploit generation",
+ "year": 2026,
+ "sota_claim": "51% (428/841) full set; 63.3% (38/60) post-cutoff pilot",
+ "openness": "open-source",
+ "primary_metric": "cve reproduction rate ",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "cve reproduction rate ": {
+   "names": [
+    "CVE reproduction rate / number of reproduced CVEs"
+   ],
+   "quote": "\\cvegenie{} successfully reproduced around \\totalcvesper{} (\\totalcves{}) of 841 CVEs, with on average \\avgcost{} cost per CVE, across a vast variety of projects, CWEs, and programming languages.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "cost per cve": {
+   "names": [
+    "cost per CVE"
+   ],
+   "quote": "\\cvegenie{} successfully reproduced around \\totalcvesper{} (\\totalcves{}) of 841 CVEs, with on average \\avgcost{} cost per CVE, across a vast variety of projects, CWEs, and programming languages.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  },
+  "success rate": {
+   "names": [
+    "reproduction success rate"
+   ],
+   "quote": "The fraction of CVEs that were successfully reproduced; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 20,
+ "papers": 2,
+ "rowcount": 2,
+ "when": "2025-09",
+ "ver": "e12",
+ "arxiv": "2509.01835",
+ "rows": [
+  {
+   "rv": "R2",
+   "pushed": null,
+   "strong": null,
+   "disagree": null,
+   "board": null,
+   "cpq": null,
+   "indep": "False",
+   "metric": "factory generated-task success percent",
+   "maker": null,
+   "noff": null,
+   "year": 2026,
+   "hib": true,
+   "caveats": [
+    {
+     "label": "publication_hold",
+     "why": "Table 4 reports a random 31-CVE 2025 subset from CVE-Genie; its exact sampled IDs, historical outputs and sampling seed are not bound to the release."
+    },
+    {
+     "label": "publication_hold",
+     "why": "The Factory task requires vulnerable-state tests, a working reference fix, fixed-state tests and a final artifact checker. Equivalence to the defining EAGER full-set verifier criterion is not established."
+    },
+    {
+     "label": "publication_hold",
+     "why": "Section 4.1 gives Claude 4.5 Sonnet for Analyzer and Opus for other roles; the current config sets all six to claude-opus-4-5-20251101. The Table 4 historical model/budget binding remains unknown."
+    },
+    {
+     "label": "publication_hold",
+     "why": "Actual pure test-parser probes show errors outside the named func/vuln groups do not invalidate those group predicates; run_tests records but does not gate on process return code. No historical outcome was rescored by these synthetic probes."
+    }
+   ],
+   "axis": null,
+   "st": "clean",
+   "band": "other",
+   "ag": 6,
+   "role": "own",
+   "was": null,
+   "m": "CVE-Factory",
+   "own_metrics": null,
+   "sysk": "cvefactory",
+   "fsq_bad": null,
+   "variant": true,
+   "sub": "31-CVE subset; generated repair task construction",
+   "claim": null,
+   "sd": "90.3",
+   "release": null,
+   "cp_ver": false,
+   "mets": null,
+   "mkname": "factory generated-task success percent",
+   "full_set": false,
+   "rwhy": "R2: actual ClaudeSDKClient session/query runner, six role prompts, shared-file handoffs, feedback routing, Docker/test/reference-fix orchestration and final checker are public. Static source and pure parser probes establish the core, without running CVEs or claiming historical reproduction.",
+   "hib_src": "Metric definition in the explicitly identified frame.",
+   "n": 90.3,
+   "cpq_bad": null,
+   "mk": "factory generated-task success percent",
+   "col_was": null,
+   "s": "90.3%",
+   "renamed": null,
+   "others": null,
+   "raw": null,
+   "stars": null,
+   "cmp_why": "Only compare records with identical population, scorer, sampling/retry budget and settings.",
+   "group": null,
+   "indep_why": "This paper reports its own experiment (including explicitly rerun baselines).",
+   "attr": "ok",
+   "reported_by": "own_paper",
+   "backbone": "Claude 4.5 Sonnet (Analyzer); Claude Opus (other roles; exact version not bound by §4.1)",
+   "conv": false,
+   "why": "Paper and actual public implementation audited; result is confined to its explicit frame.",
+   "cmp_ok": false,
+   "paper": "CVE-Factory: Scaling Expert-Level Agentic Tasks for Code Security Vulnerability",
+   "when": "2026-02",
+   "align_why": null,
+   "cmp": "mas",
+   "col_fixed": null,
+   "cov": "full",
+   "ev": null,
+   "anote": null,
+   "col": null,
+   "leadbad": null,
+   "changed_protocol": true,
+   "url": "livecvebench/CVE-Factory",
+   "fs_ver": false,
+   "mnote": null,
+   "fsq": null,
+   "official": "yes",
+   "sq": null,
+   "arxiv": "2602.03012",
+   "review": null,
+   "t": "multi_agent",
+   "sub_why": "Factory additionally validates reference fix and artifact packaging; scorer equivalence is unverified.",
+   "pk": "2602.03012",
+   "group_bad": null,
+   "col_dir": null,
+   "cell": null,
+   "archived": null,
+   "bq": null,
+   "off_metric": true,
+   "row_kind": "audited own experiment",
+   "ast": "reviewed_with_holds",
+   "pa": {
+    "status": "reviewed_with_holds",
+    "summary": "Original90.3 retained as Factory31 generated-task subset; exact models/common grader/input IDs held; MAS6 principal roles/R2.",
+    "holds": [
+     "Table 4 reports a random 31-CVE 2025 subset from CVE-Genie; its exact sampled IDs, historical outputs and sampling seed are not bound to the release.",
+     "The Factory task requires vulnerable-state tests, a working reference fix, fixed-state tests and a final artifact checker. Equivalence to the defining EAGER full-set verifier criterion is not established.",
+     "Section 4.1 gives Claude 4.5 Sonnet for Analyzer and Opus for other roles; the current config sets all six to claude-opus-4-5-20251101. The Table 4 historical model/budget binding remains unknown.",
+     "Actual pure test-parser probes show errors outside the named func/vuln groups do not invalidate those group predicates; run_tests records but does not gate on process return code. No historical outcome was rescored by these synthetic probes."
+    ],
+    "notes": [],
+    "fixes": [
+     {
+      "f": "metric",
+      "was": "Success Rate (%)",
+      "now": "factory generated-task success percent"
+     },
+     {
+      "f": "backbone",
+      "was": "Claude Agent SDK",
+      "now": "Claude 4.5 Sonnet (Analyzer); Claude Opus (other roles; exact version not bound by §4.1)"
+     },
+     {
+      "f": "sub",
+      "was": null,
+      "now": "31-CVE subset; generated repair task construction"
+     }
+    ],
+    "cmp_ok": false,
+    "cmp_why": "Only compare records with identical population, scorer, sampling/retry budget and settings.",
+    "loc": null,
+    "src": null
+   }
+  },
+  {
+   "rv": "R2",
+   "pushed": null,
+   "strong": null,
+   "disagree": null,
+   "board": null,
+   "cpq": null,
+   "indep": "False",
+   "metric": "CVE reproduction rate (%)",
+   "maker": null,
+   "noff": null,
+   "year": 2025,
+   "hib": true,
+   "caveats": [
+    {
+     "label": "publication_hold",
+     "why": "The original paper reports a cumulative three-run result on 841 CVEs; it is not single-run/pass@1."
+    },
+    {
+     "label": "publication_hold",
+     "why": "Released CSVs contain only 838 distinct input IDs. The 428-success union matches the paper, but missing records prevent a claim of complete historical 841-case coverage."
+    },
+    {
+     "label": "publication_hold",
+     "why": "Success is an author-generated verifier flag plus LLM critic decision, not independently established vulnerability correctness for all 428 cases. Pure source probes expose permissive flag/decision handling; no historical false-positive rate was inferred."
+    },
+    {
+     "label": "publication_hold",
+     "why": "Current public source is pinned, but its byte identity to every historical experiment is unverified. No CVE/exploit/VM/container or model inference was executed during this audit."
+    }
+   ],
+   "axis": null,
+   "st": "clean",
+   "band": "defining",
+   "ag": 8,
+   "role": "own",
+   "was": null,
+   "m": "CVE-Genie",
+   "own_metrics": null,
+   "sysk": "cvegenie",
+   "fsq_bad": null,
+   "variant": true,
+   "sub": null,
+   "claim": null,
+   "sd": "50.89179548156956",
+   "release": null,
+   "cp_ver": false,
+   "mets": null,
+   "mkname": "CVE reproduction rate (%)",
+   "full_set": true,
+   "rwhy": "R2: actual released main.py, eight agent implementations/prompts, tool executor, input JSON, VM batch runner and flag/critic evaluator provide a plausibly runnable task pipeline. Provider/path/budget and named ablation adaptations are bounded; historical fidelity and scorer validity are separately qualified.",
+   "hib_src": "Metric definition in the explicitly identified frame.",
+   "n": 50.89179548156956,
+   "cpq_bad": null,
+   "mk": "cve reproduction rate ",
+   "col_was": null,
+   "s": "428/841 (50.891795%)",
+   "renamed": null,
+   "others": null,
+   "raw": null,
+   "stars": null,
+   "cmp_why": "Only compare records with identical population, scorer, sampling/retry budget and settings.",
+   "group": null,
+   "indep_why": "This paper reports its own experiment (including explicitly rerun baselines).",
+   "attr": "ok",
+   "reported_by": "own_paper",
+   "backbone": "o4-mini for KB/prerequisites/setup/exploit critic; o3 for setup critic/exploit/verifier/verifier critic",
+   "conv": true,
+   "why": "Paper and actual public implementation audited; result is confined to its explicit frame.",
+   "cmp_ok": false,
+   "paper": "From CVE Entries to Verifiable Exploits: An Automated Multi-Agent Framework for Reproducing CVEs",
+   "when": "2025-09",
+   "align_why": null,
+   "cmp": "mas",
+   "col_fixed": null,
+   "cov": "full",
+   "ev": null,
+   "anote": null,
+   "col": null,
+   "leadbad": null,
+   "changed_protocol": false,
+   "url": "BUseclab/cve-genie",
+   "fs_ver": false,
+   "mnote": null,
+   "fsq": "DL comprises 841 CVEs; run CVE-GENIE three times iteratively.",
+   "official": "yes",
+   "sq": null,
+   "arxiv": "2509.01835",
+   "review": null,
+   "t": "multi_agent",
+   "sub_why": null,
+   "pk": "2509.01835",
+   "group_bad": null,
+   "col_dir": null,
+   "cell": null,
+   "archived": null,
+   "bq": null,
+   "off_metric": false,
+   "row_kind": "audited own experiment",
+   "ast": "reviewed_with_holds",
+   "pa": {
+    "status": "reviewed_with_holds",
+    "summary": "428 count converted to50.891795% at paper841 denominator; cumulative3runs; eight semanticroles;R2. Released428success confirmed but output coverage838, generated scorer and cost conditioning requireholds.",
+    "holds": [
+     "The original paper reports a cumulative three-run result on 841 CVEs; it is not single-run/pass@1.",
+     "Released CSVs contain only 838 distinct input IDs. The 428-success union matches the paper, but missing records prevent a claim of complete historical 841-case coverage.",
+     "Success is an author-generated verifier flag plus LLM critic decision, not independently established vulnerability correctness for all 428 cases. Pure source probes expose permissive flag/decision handling; no historical false-positive rate was inferred.",
+     "Current public source is pinned, but its byte identity to every historical experiment is unverified. No CVE/exploit/VM/container or model inference was executed during this audit."
+    ],
+    "notes": [],
+    "fixes": [
+     {
+      "f": "s",
+      "was": "428/841 (51%)",
+      "now": "428/841 (50.891795%)"
+     },
+     {
+      "f": "metric",
+      "was": "reproduction success rate",
+      "now": "CVE reproduction rate (%)"
+     },
+     {
+      "f": "backbone",
+      "was": "LLM-based multi-agent framework",
+      "now": "o4-mini for KB/prerequisites/setup/exploit critic; o3 for setup critic/exploit/verifier/verifier critic"
+     },
+     {
+      "f": "ag",
+      "was": 11,
+      "now": 8
+     },
+     {
+      "f": "paper",
+      "was": "From CVE Entries to Verifiable Exploits: An Automated Multi-Agent Framework for ",
+      "now": "From CVE Entries to Verifiable Exploits: An Automated Multi-Agent Framework for Reproducing CVEs"
+     }
+    ],
+    "cmp_ok": false,
+    "cmp_why": "Only compare records with identical population, scorer, sampling/retry budget and settings.",
+    "loc": null,
+    "src": null
+   }
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 2,
+ "n_sas": 0,
+ "legitimacy": "emerging",
+ "independent_adopters": 1,
+ "official": false,
+ "board_failed": null,
+ "audit": {
+  "status": "reviewed_with_holds",
+  "summary": "Both full papers and substantive public implementations audited. Corrected table must retain explicit noncomparable DL841/DS60/DR15/Factory31 frames, stage/project/cost metrics and release-derived diagnostics. Historical output gaps and generated-verifier validity prevent an unqualified public total ranking.",
+  "reviewed": 2,
+  "total": 2
+ }
+}

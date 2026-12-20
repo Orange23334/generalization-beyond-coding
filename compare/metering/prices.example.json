@@ -1,0 +1,23 @@
+{
+  "_note": "EXAMPLE price table: edit before use. Copy this file to prices.json (read by cost_gate.py by default) or pass it with --prices / METER_PRICES to cost_gate.py and usage_meter.py, and replace the rates by what your endpoint charges. The values are the example rates built into usage_meter.py (GATEWAY_PRICES_PER_1M) and the fallback of cost_gate.py; they are not a quote from any provider.",
+  "unit": "USD per 1M tokens",
+  "key_rule": "model name in lower case, dots written as dashes, without a route path or provider prefix (gpt-5.6-sol -> gpt-5-6-sol)",
+  "models": {
+    "gpt-5-6-sol": {"input": 10.00, "output": 60.00},
+    "gpt-5-6-luna": {"input": 0.20, "output": 1.80},
+    "gpt-5": {"input": 1.25, "output": 20.00},
+    "gpt-5-mini": {"input": 0.45, "output": 2.00},
+    "gpt-5-4-mini": {"input": 1.50, "output": 9.00},
+    "claude-sonnet-4-5": {"input": 6.00, "output": 15.00},
+    "claude-opus-5-5": {"input": 4.00, "output": 20.00},
+    "claude-haiku-5-5": {"input": 0.10, "output": 0.50},
+    "meta-llama-3-3-70b-instruct": {"input": 0.50, "output": 1.50},
+    "llama-4-maverick": {"input": 0.50, "output": 1.50},
+    "qwen3-next-80b-a3b-instruct": {"input": 0.15, "output": 1.20}
+  },
+  "fallback": {
+    "_note": "what the two tools use for a model that is not listed; these two rules are built into the scripts and are shown here for reference",
+    "cost_gate": {"input": 1.25, "output": 10.00},
+    "usage_meter": "the rate of gpt-5-6-sol, and the model is listed under unpriced_models_at_sol_rate"
+  }
+}

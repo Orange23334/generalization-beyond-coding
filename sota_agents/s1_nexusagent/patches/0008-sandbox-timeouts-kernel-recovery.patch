@@ -1,0 +1,315 @@
+Patch against S1-NexusAgent, https://github.com/CASIA-LM/S1-NexusAgent, commit
+be56be5e22b2ca1f4e28011bd81a8e55796b4b73. S1-NexusAgent is licensed under the Apache License, Version 2.0, Copyright 2026
+S1-NexusAgent Contributors (licenses/Apache-2.0.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/workflow/codeact_remote.py b/workflow/codeact_remote.py
+index fc2abf0..50257cb 100644
+--- a/workflow/codeact_remote.py
++++ b/workflow/codeact_remote.py
+@@ -1,5 +1,6 @@
+ import inspect
+ import logging
++import os
+ from typing import Any, Awaitable, Callable, Optional, Sequence, Type, TypeVar, Union, Literal
+ 
+ from langchain_core.language_models import BaseChatModel
+@@ -28,6 +29,103 @@ StateSchemaType = Type[StateSchema]
+ 
+ DEFAULT_ERROR_OUTPUT = "代码执行失败：沙箱在运行您的代码时遇到了一个错误。请检查代码逻辑或输入数据是否正确。"
+ 
++
++# ── Patch 0008 — sandbox timeouts, kernel recovery, honest failure text ───────────────────────
++# Not upstream. The empty KernelError described below also appears when the sandbox runs on the
++# bare host without the network jail, so it is the image's behaviour, not the jail's.
++#
++# What the sandbox actually does (vendor docs, "Timeout Configuration": "Default timeout is 30
++# seconds, maximum is 300 seconds"; JupyterExecuteResponse.status is 'ok', 'error' or 'timeout'):
++# upstream never sends the `timeout` field, so every cell runs under the 30 s default, and on this
++# image (ghcr.io/agent-infra/sandbox 1.11.0) the expiry comes back as an `error` output with
++# ename="KernelError", evalue="" — the same shape as a dead kernel — while the kernel goes on
++# running the cell and later cells queue behind it. That is the whole mechanism: a 30 s cap nobody
++# chose, reported in words that say nothing, on a benchmark whose tools make 30-90 s REST calls.
++#
++# S1_SANDBOX_EXEC_TIMEOUT — seconds the SANDBOX may spend on one cell (the `timeout` field of
++#   POST /v1/jupyter/execute). Default 300, which is the documented ceiling; a larger value is
++#   clamped to it here rather than handed to the server. 0 or empty omits the field again, which is
++#   upstream's exact request (and the 30 s default).
++# S1_SANDBOX_HTTP_TIMEOUT — seconds the CLIENT waits for that request. Upstream builds AsyncSandbox
++#   with no timeout, so the client's 60 s default applies and a cell that legitimately runs past
++#   60 s is reported to the agent as failed while the sandbox is still running it.
++#   Default: 360, the 300 s ceiling plus 60. It is kept strictly greater than the execution
++#   timeout, or the client repeats that mistake one layer up.
++#
++# 300 s is the ceiling the image allows, not a fitted value: under the 30 s default every longer
++# cell ends in KernelError, so run logs cannot show how long a legitimate cell needs.
++def _int_env(name: str, default: int) -> int:
++    raw = os.environ.get(name)
++    if raw is None or not raw.strip():
++        return default
++    try:
++        return int(float(raw.strip()))
++    except ValueError:
++        logging.warning("%s=%r is not a number; using %d", name, raw, default)
++        return default
++
++
++SANDBOX_EXEC_TIMEOUT_MAX_S = 300   # the image's documented ceiling for the `timeout` field
++SANDBOX_EXEC_TIMEOUT_S = _int_env("S1_SANDBOX_EXEC_TIMEOUT", 300)
++if SANDBOX_EXEC_TIMEOUT_S > SANDBOX_EXEC_TIMEOUT_MAX_S:
++    logging.warning("S1_SANDBOX_EXEC_TIMEOUT=%d exceeds the sandbox's documented maximum; using %d",
++                    SANDBOX_EXEC_TIMEOUT_S, SANDBOX_EXEC_TIMEOUT_MAX_S)
++    SANDBOX_EXEC_TIMEOUT_S = SANDBOX_EXEC_TIMEOUT_MAX_S
++SANDBOX_HTTP_TIMEOUT_S = _int_env("S1_SANDBOX_HTTP_TIMEOUT", max(SANDBOX_EXEC_TIMEOUT_S, 300) + 60)
++if SANDBOX_HTTP_TIMEOUT_S <= SANDBOX_EXEC_TIMEOUT_S:
++    logging.warning("S1_SANDBOX_HTTP_TIMEOUT=%d is not longer than the execution timeout %d; using %d",
++                    SANDBOX_HTTP_TIMEOUT_S, SANDBOX_EXEC_TIMEOUT_S, SANDBOX_EXEC_TIMEOUT_S + 60)
++    SANDBOX_HTTP_TIMEOUT_S = SANDBOX_EXEC_TIMEOUT_S + 60
++# Session create/delete are control-plane calls and never long-running.
++SANDBOX_SESSION_REQUEST_OPTS = {"timeout_in_seconds": _int_env("S1_SANDBOX_SESSION_TIMEOUT", 60)}
++
++# An `error` output whose ename names the KERNEL is the sandbox telling us the runtime died, not
++# the user's code raising. Its shape: ename="KernelError", evalue="" (empty).
++_KERNEL_FAILURE_ENAMES = frozenset({"kernelerror", "deadkernelerror", "kerneldied", "nokernelerror"})
++
++
++def _is_kernel_failure(ename) -> bool:
++    e = str(ename or "").strip().lower()
++    return e in _KERNEL_FAILURE_ENAMES or "kernel" in e
++
++
++def outputs_report_kernel_failure(output) -> bool:
++    """True when the sandbox's outputs say the KERNEL failed (as opposed to the code raising)."""
++    if not isinstance(output, list):
++        return False
++    return any(
++        getattr(item, "output_type", None) == "error" and _is_kernel_failure(getattr(item, "ename", ""))
++        for item in output
++    )
++
++
++def did_not_run_notice(reason_zh: str, reason_en: str, detail: str = "") -> str:
++    """Failure text for a cell that DID NOT RUN, as distinct from code that ran and raised.
++
++    Upstream has one failure message, DEFAULT_ERROR_OUTPUT, and its advice — "check your code logic
++    or input data" — is the wrong advice for a dead kernel or a timeout, and reads to the agent as
++    though the code had run and found nothing. On a client timeout upstream hands the agent
++    `<observe>Execution Error: </observe>`: httpx's ReadTimeout stringifies to the empty string, so
++    the observation says nothing beyond "Execution Error". On a kernel failure it is
++    `KernelError: ` with an empty evalue. Either way the agent can carry on and answer from memory.
++    This message says the three things that are missing: the tool did not run, the result is
++    unknown rather than empty, and what to do next.
++    """
++    msg = (
++        f"【工具未执行完成 / TOOL DID NOT RUN】{reason_zh}\n"
++        "这不是你代码的语法或逻辑错误。这次调用的结果是【未知】的，不是空结果：代码可能完全没有运行，"
++        "可能只运行了一部分，也可能仍在后台继续运行。\n"
++        "请不要凭记忆或推测填写这次调用本应返回的内容，也不要据此下结论。下一步请重新 import 需要的模块，"
++        "把这一步拆小（更少的条目、更短的输出、必要时分多次）后重新执行；如果这一步是写文件，"
++        "请重新执行并显式核验文件确实写成了。\n"
++        f"[EN] THE TOOL DID NOT RUN TO COMPLETION — {reason_en}. Its result is UNKNOWN, not empty. "
++        "Re-import what you need, make the step smaller, and run it again; if the step wrote a file, "
++        "re-run it and verify the file exists. Do not substitute remembered or guessed output for "
++        "this call, and do not conclude anything from its absence."
++    )
++    return f"{msg}\n\n[错误详情]: {detail}" if detail else msg
++
++
+ def extract_sandbox_text_with_error_handling(output) -> str:
+     """
+     针对 JupyterOutput 结构优化：
+@@ -39,6 +137,7 @@ def extract_sandbox_text_with_error_handling(output) -> str:
+ 
+     extracted_texts = []
+     error_summaries = []
++    kernel_failed = False
+ 
+     for item in output:
+         # 获取输出类型
+@@ -48,10 +147,14 @@ def extract_sandbox_text_with_error_handling(output) -> str:
+             # 仅提取错误名称 (ename) 和 错误原因 (evalue)
+             ename = getattr(item, 'ename', 'UnknownError')
+             evalue = getattr(item, 'evalue', '未知错误详情')
+-            
++
++            # Patch 0008: a kernel failure is not a code failure and must not be reported as one.
++            if _is_kernel_failure(ename):
++                kernel_failed = True
++
+             # 格式化为：ModuleNotFoundError: No module named 'xxx'
+             error_summaries.append(f"{ename}: {evalue}")
+-            
++
+         elif out_type in ['stream', 'execute_result']:
+             # 正常输出提取
+             content = getattr(item, 'text', '') or getattr(item, 'data', '')
+@@ -61,6 +164,17 @@ def extract_sandbox_text_with_error_handling(output) -> str:
+     # 判定：如果有报错，则只返回报错信息
+     if error_summaries:
+         error_info = "\n".join(error_summaries)
++        if kernel_failed:
++            # Patch 0008: the kernel died. code_executor has already re-created the session, so say
++            # so, and say that the variables and imports of the previous cells are gone with it.
++            return did_not_run_notice(
++                "沙箱在这次执行中报告了内核错误（KernelError：内核崩溃，或这段代码超过了沙箱的执行时限而被中止）；"
++                "会话已经重建，之前定义的变量和 import 全部失效。",
++                "the sandbox reported a kernel error for this cell (KernelError: the kernel died, or "
++                "the cell ran past the sandbox's execution limit and was cut off); the session has "
++                "been re-created, so every variable and import from earlier cells is gone",
++                error_info,
++            )
+         return f"{DEFAULT_ERROR_OUTPUT}\n\n[错误详情]: {error_info}"
+ 
+     # 如果没有报错，返回拼接的正常输出内容
+@@ -165,10 +279,55 @@ def _get_sandbox_client() -> AsyncSandbox:
+     """Return module-level AsyncSandbox singleton (avoids reconnect on every call)."""
+     global _sandbox_client
+     if _sandbox_client is None:
+-        _sandbox_client = AsyncSandbox(base_url=science_config.SandboxConfig().base_url)
++        # Patch 0008: upstream passed no `timeout`, and agent_sandbox/client.py:306-307 then falls
++        # back to httpx's 60 s — a CLIENT-side deadline on work the SANDBOX is still doing.
++        _sandbox_client = AsyncSandbox(
++            base_url=science_config.SandboxConfig().base_url,
++            timeout=SANDBOX_HTTP_TIMEOUT_S,
++        )
+     return _sandbox_client
+ 
+ 
++async def _recreate_jupyter_session(client: AsyncSandbox, session_id: str) -> bool:
++    """Delete and re-create the Jupyter session under the SAME id. Best effort; never raises.
++
++    Patch 0008 (b). A cell that ends in KernelError leaves the kernel wedged, and upstream sends the
++    next cell to the same session, where it queues behind the wreck. Every later cell can fail that
++    way, including a purely local one that writes /workspace/answer.json, and the run then produces
++    no answer file at all.
++
++    Why the same id: the id is generated by the caller (workflow/nodes/execute.py:48) and the server
++    echoes it back verbatim (the agent log shows "Create new Session ID for new subtask:
++    <id>" and the matching DELETE at the end of the run). Re-creating under it keeps the
++    graph's `jupyter_session_id` valid, so this fix needs no change in execute.py. If the server ever
++    returns a different id we log an error and report failure rather than pretend.
++
++    Why nothing is re-bootstrapped: /home/work/sandbox_tools.py lives on the sandbox FILESYSTEM and
++    survives a kernel restart, and PATH_SETUP_LINE (cwd + sys.path) is prepended to EVERY cell by the
++    `sandbox` node below, so the next cell restores its own environment. `cwd` is left unset here for
++    the same reason it is unset in execute.py:49 — parity with the session this replaces.
++    """
++    try:
++        await client.jupyter.delete_session(session_id, request_options=SANDBOX_SESSION_REQUEST_OPTS)
++    except Exception as e:  # a session that is already gone is fine; keep going
++        logging.warning("recreate: delete_session(%s) failed: %s: %s", session_id, type(e).__name__, e)
++    try:
++        resp = await client.jupyter.create_session(
++            session_id=session_id, request_options=SANDBOX_SESSION_REQUEST_OPTS
++        )
++    except Exception as e:
++        logging.error("recreate: create_session(%s) failed: %s: %s", session_id, type(e).__name__, e)
++        return False
++    new_id = getattr(getattr(resp, "data", None), "session_id", session_id)
++    if new_id != session_id:
++        logging.error(
++            "recreate: sandbox returned a DIFFERENT session id (%s != %s); the graph still holds "
++            "the old one and the next cell will not reach this kernel", new_id, session_id)
++        return False
++    logging.info("recreate: Jupyter session %s re-created after a failed cell", session_id)
++    return True
++
++
+ # ── Code executor tool ────────────────────────────────────────────────────────
+ class CodeExecutorInput(BaseModel):
+     code: str = Field(description="The code snippet to execute")
+@@ -181,8 +340,74 @@ async def code_executor(code: str, config: RunnableConfig) -> str:
+     if not session_id:
+         return "Error: No session_id provided in config."
+     client = _get_sandbox_client()
+-    jupyter_result = await client.jupyter.execute_code(code=code, session_id=session_id)
+-    return jupyter_result.data.outputs
++
++    # Patch 0008 (a): an explicit execution deadline on the SERVER, and an HTTP deadline on the
++    # client that is strictly longer. SANDBOX_EXEC_TIMEOUT_S <= 0 omits the field, which is exactly
++    # upstream's request.
++    call_kwargs = {"code": code, "session_id": session_id,
++                   "request_options": {"timeout_in_seconds": SANDBOX_HTTP_TIMEOUT_S}}
++    if SANDBOX_EXEC_TIMEOUT_S > 0:
++        call_kwargs["timeout"] = SANDBOX_EXEC_TIMEOUT_S
++
++    try:
++        jupyter_result = await client.jupyter.execute_code(**call_kwargs)
++    except Exception as e:
++        # The client gave up, or the transport failed, while the sandbox may still be running this
++        # cell. Upstream let this reach the agent through the `sandbox` node as
++        # `Execution Error: {str(e)}`, and str(httpx.ReadTimeout()) is "", so the agent would see
++        # `<observe>Execution Error: </observe>` and could go on to answer from memory.
++        logging.warning("sandbox execute failed (%s: %s); re-creating Jupyter session %s",
++                        type(e).__name__, e, session_id)
++        await _recreate_jupyter_session(client, session_id)
++        return did_not_run_notice(
++            f"客户端在 {SANDBOX_HTTP_TIMEOUT_S} 秒内没有收到沙箱的响应，或与沙箱的连接失败；会话已经重建，"
++            "之前定义的变量和 import 全部失效。",
++            f"the sandbox did not answer within {SANDBOX_HTTP_TIMEOUT_S}s, or the connection to it "
++            "failed; the session has been re-created, so every variable and import from earlier "
++            "cells is gone",
++            f"{type(e).__name__}: {e}",
++        )
++
++    data = getattr(jupyter_result, "data", None)
++    if data is None:
++        # The request succeeded at the HTTP layer and the sandbox still returned no execution record
++        # (its envelope has success/message fields for exactly this). Nothing ran that we can see.
++        msg = getattr(jupyter_result, "message", None) or "no data in the sandbox's reply"
++        logging.warning("sandbox execute returned no data (%s); re-creating Jupyter session %s", msg, session_id)
++        await _recreate_jupyter_session(client, session_id)
++        return did_not_run_notice(
++            "沙箱返回了一个没有执行记录的响应；会话已经重建，之前定义的变量和 import 全部失效。",
++            "the sandbox replied without an execution record; the session has been re-created, so "
++            "every variable and import from earlier cells is gone",
++            str(msg),
++        )
++    outputs = list(getattr(data, "outputs", None) or [])
++    status = str(getattr(data, "status", "") or "").strip().lower()
++    if status == "timeout":
++        # Patch 0008 (a)+(c): the sandbox's own execution deadline expired. Documented as its own
++        # status, and the cell may still be running on the kernel, so the session is rebuilt and the
++        # agent is told the result is unknown rather than shown whatever partial output came back.
++        limit = f"{SANDBOX_EXEC_TIMEOUT_S} 秒" if SANDBOX_EXEC_TIMEOUT_S > 0 else "默认（30 秒）"
++        limit_en = f"{SANDBOX_EXEC_TIMEOUT_S}s" if SANDBOX_EXEC_TIMEOUT_S > 0 else "default (30 s)"
++        errs = "; ".join(
++            f"{getattr(o, 'ename', '') or ''}: {getattr(o, 'evalue', '') or ''}"
++            for o in outputs if getattr(o, "output_type", None) == "error")
++        logging.warning("sandbox execute status=timeout after %s; re-creating Jupyter session %s", limit_en, session_id)
++        await _recreate_jupyter_session(client, session_id)
++        return did_not_run_notice(
++            f"这段代码在沙箱的执行时限（{limit}）内没有跑完（沙箱返回 status=timeout）；会话已经重建，"
++            "之前定义的变量和 import 全部失效。",
++            f"the sandbox reported status=timeout: the cell did not finish within its {limit_en} "
++            "execution limit; the session has been re-created, so every variable and import from "
++            "earlier cells is gone",
++            "status=timeout" + (f"; {errs}" if errs else ""),
++        )
++    # Patch 0008 (b): an empty KernelError is this image's 30 s expiry (or a dead kernel); either
++    # way the kernel is still busy with that cell and the next one would queue behind it. Rebuild
++    # the session now, so the NEXT cell starts on a live kernel.
++    if outputs_report_kernel_failure(outputs):
++        await _recreate_jupyter_session(client, session_id)
++    return outputs
+ 
+ sandbox_code_executor_tool = StructuredTool.from_function(
+     coroutine=code_executor,
+@@ -445,7 +670,15 @@ def create_codeact(
+         try:
+             output = await sandbox_code_executor_tool.ainvoke({"code": final_script}, config=config)
+         except Exception as e:
+-            output = f"Execution Error: {str(e)}"
++            # Patch 0008 (c): was `f"Execution Error: {str(e)}"`. code_executor now handles its own
++            # transport failures, so anything arriving here failed before the cell was ever sent —
++            # and str(e) is routinely empty, so the agent would see only "Execution Error: " and
++            # keep going.
++            output = did_not_run_notice(
++                "调用沙箱时抛出异常，这段代码没有被送到沙箱执行。",
++                "the call into the sandbox raised before the cell was submitted",
++                f"{type(e).__name__}: {e}",
++            )
+ 
+         output = extract_sandbox_text_with_error_handling(output)
+         if len(str(output)) > MAX_OUTPUT_CHARS:

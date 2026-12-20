@@ -1,0 +1,1276 @@
+{
+ "name": "LIVEWEB-IE / LiveWeb-IE: A Benchmark For Online Web Information Extraction",
+ "short": "LIVEWEB-IE / LiveWeb-IE: A Benchmark For…",
+ "tier": "C",
+ "tier_reason": "has an opponent (Reflexion at 48.8 on overall f1) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (Reflexion at 48.8 on overall f1) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "AutoScraper",
+   "score": "26.8",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "Reflexion",
+   "score": "48.8",
+   "metric": "overall f1",
+   "kind": null
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 1,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "VGS (Visual Grounding Scraper) — the defining paper's multi-stage vision-grounded agentic wrapper-generation framework, GPT-4o backbone",
+   "score": "48.58 Overall F1 (vs AutoScraper 26.76)",
+   "source": "arXiv 2603.13773, Table 'main_experiments' (fulltext lines 3280-3345); matches the ledger's 48.58 claim",
+   "correction": "VGS (Visual Grounding Scraper, GPT-4o backbone) at 48.58 Overall F1; next best VGS configuration is Gemini-2.5-Flash 43.44. AutoScraper's best cell across all backbones is 26.76.",
+   "why": "Read the main table directly (2603.13773 lines 3280-3345). The GPT-4o block is COT 24.60 / Reflexion 24.22 / AutoScraper 26.76 / VGS 48.58 in the Overall-F1 column, with VGS bolded; VGS holds the best Overall-F1 cell for every one of the seven backbones. Our comparator AutoScraper is a prior-work baseline the paper reimplements, not the leader, and VGS is a different system, same paper, identical ",
+   "frame_note": "Same frame throughout (zero-shot, Overall F1 over all 342 queries / 4 task types), so this is a clean same-frame ranking. Caveat for the project: the audit record flags this as legitimacy='single_paper_evalset' with n_ci",
+   "version": "sotaholder1"
+  },
+  "eval_n": null,
+  "needs_env": [
+   "a live web environment"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": true
+ },
+ "domain": "web information extraction",
+ "year": 2026,
+ "sota_claim": "48.58 overall F1",
+ "openness": "closed-API",
+ "primary_metric": "f1",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "f1",
+ "metric_defs": {
+  "f1": {
+   "names": [
+    "F1 score"
+   ],
+   "quote": "In line with existing evaluation schemes for WIE, we measure performance using precision, recall, and F1 score~\\citep{10.1145/2009916.2010020,lockard-etal-2019-openceres,huang-etal-2024-autoscraper}.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "precision": {
+   "names": [
+    "precision"
+   ],
+   "quote": "In line with existing evaluation schemes for WIE, we measure performance using precision, recall, and F1 score~\\citep{10.1145/2009916.2010020,lockard-etal-2019-openceres,huang-etal-2024-autoscraper}.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "recall": {
+   "names": [
+    "recall"
+   ],
+   "quote": "In line with existing evaluation schemes for WIE, we measure performance using precision, recall, and F1 score~\\citep{10.1145/2009916.2010020,lockard-etal-2019-openceres,huang-etal-2024-autoscraper}.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 1,
+ "papers": 1,
+ "rowcount": 5,
+ "when": "2026-03",
+ "ver": "e12",
+ "arxiv": "2603.13773",
+ "rows": [
+  {
+   "m": "VGS",
+   "s": "48.58",
+   "n": 48.58,
+   "sd": "48.6",
+   "conv": true,
+   "mk": "f1",
+   "mkname": "F1",
+   "metric": "F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "goodfeli/dlbook_notation",
+   "cov": "unrelated",
+   "pushed": "2023-05-08T16:32:31Z",
+   "archived": false,
+   "stars": 1896,
+   "official": "no_repo_of_its_own",
+   "attr": "ok",
+   "anote": "The quoted row is for VGS on the LiveWeb-IE benchmark, and 48.58 appears as the last value in that VGS row. It matches the surrounding GPT-4o block where the VGS row ends with 48.58.",
+   "bq": "\\caption{Main experimental results on \\dataset, measured by Precision (P), Recall (R), and F1 score (F1). The best score for each metric is highlighted in \\textbf{bold}.}",
+   "sq": " & \\textbf{VGS}        & \\textbf{64.51} & \\textbf{69.78} & \\textbf{65.87} & \\textbf{44.67} & \\textbf{55.49} & \\textbf{46.35} & \\textbf{45.25} & \\textbf{45.73} & \\textbf{45.38} & \\textbf{41.33} & \\textbf{41.86} & \\textbf{41.5}0 & \\textbf{47.78} & \\textbf{52.09} & \\textbf{48.58} \\\\",
+   "ev": [],
+   "paper": "LiveWeb-IE: A Benchmark For Online Web Information Extraction",
+   "arxiv": "2603.13773",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main experimental results on LiveWeb-IE, measured by Precision (P), Recall (R), and F1 score (F1). The best score for each metric is highlighted in bold. !%",
+    "row_group": "GPT\\,-4o",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Models",
+      "header": "(lr)3-5(lr)6-8(lr)9-11(lr)12-14(lr)15-17",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "VGS"
+     },
+     {
+      "index": 2,
+      "group": "Type I",
+      "header": "P",
+      "direction": null,
+      "value": "64.51"
+     },
+     {
+      "index": 3,
+      "group": "Type I",
+      "header": "R",
+      "direction": null,
+      "value": "69.78"
+     },
+     {
+      "index": 4,
+      "group": "Type I",
+      "header": "F1",
+      "direction": null,
+      "value": "65.87"
+     },
+     {
+      "index": 5,
+      "group": "Type II",
+      "header": "P",
+      "direction": null,
+      "value": "44.67"
+     },
+     {
+      "index": 6,
+      "group": "Type II",
+      "header": "R",
+      "direction": null,
+      "value": "55.49"
+     },
+     {
+      "index": 7,
+      "group": "Type II",
+      "header": "F1",
+      "direction": null,
+      "value": "46.35"
+     },
+     {
+      "index": 8,
+      "group": "Type III",
+      "header": "P",
+      "direction": null,
+      "value": "45.25"
+     },
+     {
+      "index": 9,
+      "group": "Type III",
+      "header": "R",
+      "direction": null,
+      "value": "45.73"
+     },
+     {
+      "index": 10,
+      "group": "Type III",
+      "header": "F1",
+      "direction": null,
+      "value": "45.38"
+     },
+     {
+      "index": 11,
+      "group": "Type IV",
+      "header": "P",
+      "direction": null,
+      "value": "41.33"
+     },
+     {
+      "index": 12,
+      "group": "Type IV",
+      "header": "R",
+      "direction": null,
+      "value": "41.86"
+     },
+     {
+      "index": 13,
+      "group": "Type IV",
+      "header": "F1",
+      "direction": null,
+      "value": "41.50"
+     },
+     {
+      "index": 14,
+      "group": "Overall",
+      "header": "P",
+      "direction": null,
+      "value": "47.78"
+     },
+     {
+      "index": 15,
+      "group": "Overall",
+      "header": "R",
+      "direction": null,
+      "value": "52.09"
+     },
+     {
+      "index": 16,
+      "group": "Overall",
+      "header": "F1",
+      "direction": null,
+      "value": "48.58"
+     }
+    ]
+   },
+   "col": "F1",
+   "col_dir": null,
+   "group": "GPT\\,-4o",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "P",
+     "value": "64.51",
+     "group": "Type I",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R",
+     "value": "69.78",
+     "group": "Type I",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "65.87",
+     "group": "Type I",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "P",
+     "value": "44.67",
+     "group": "Type II",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R",
+     "value": "55.49",
+     "group": "Type II",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "46.35",
+     "group": "Type II",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "P",
+     "value": "45.25",
+     "group": "Type III",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R",
+     "value": "45.73",
+     "group": "Type III",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "45.38",
+     "group": "Type III",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "P",
+     "value": "41.33",
+     "group": "Type IV",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R",
+     "value": "41.86",
+     "group": "Type IV",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "41.50",
+     "group": "Type IV",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "P",
+     "value": "47.78",
+     "group": "Overall",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R",
+     "value": "52.09",
+     "group": "Overall",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "F1",
+     "value": "48.58",
+     "group": "Overall",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s own metric is F1, and the matching column header is Type I | F1.",
+   "disagree": {
+    "extracted": "48.58",
+    "column_value": "65.87",
+    "column_header": "F1"
+   },
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "all baseline methods; the previous SOTA",
+    "on_what": "on both Info and Other domains, especially on the Other domain",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "LiveWeb-IE significantly outperforms all baseline methods on both Info and Other domains, especially on the Other domain, where it achieves a 10.63% improvement over the previous SOTA.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.13773",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "COT",
+   "s": "47.78",
+   "n": 47.78,
+   "sd": "47.8",
+   "conv": true,
+   "mk": "overall f1",
+   "mkname": "Overall F1",
+   "metric": "Overall F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall F1",
+    "why": "this row reports Overall F1; this benchmark is scored on f1"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted 47.78 is in the VGS row, not the COT row. In the surroundin",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "goodfeli/dlbook_notation",
+   "cov": "unrelated",
+   "pushed": "2023-05-08T16:32:31Z",
+   "archived": false,
+   "stars": 1896,
+   "official": "no_someone_elses",
+   "attr": "wrong_method",
+   "anote": "The quoted 47.78 is in the VGS row, not the COT row. In the surrounding context, COT under GPT-4o has values ending with 20.36/31.33/20.53, while VGS has 47.78 in the last group.",
+   "bq": " & \\textbf{VGS}        & \\textbf{64.51} & \\textbf{69.78} & \\textbf{65.87} & \\textbf{44.67} & \\textbf{55.49} & \\textbf{46.35} & \\textbf{45.25} & \\textbf{45.73} & \\textbf{45.38} & \\textbf{41.33} & \\textbf{41.86} & \\textbf{41.5}0 & \\textbf{47.78} & \\textbf{52.09} & \\textbf{48.58} \\\\",
+   "sq": " & \\textbf{VGS}        & \\textbf{64.51} & \\textbf{69.78} & \\textbf{65.87} & \\textbf{44.67} & \\textbf{55.49} & \\textbf{46.35} & \\textbf{45.25} & \\textbf{45.73} & \\textbf{45.38} & \\textbf{41.33} & \\textbf{41.86} & \\textbf{41.5}0 & \\textbf{47.78} & \\textbf{52.09} & \\textbf{48.58} \\\\",
+   "ev": [],
+   "paper": "LiveWeb-IE: A Benchmark For Online Web Information Extraction",
+   "arxiv": "2603.13773",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main experimental results on LiveWeb-IE, measured by Precision (P), Recall (R), and F1 score (F1). The best score for each metric is highlighted in bold. !%",
+    "row_group": "GPT\\,-4o",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Models",
+      "header": "(lr)3-5(lr)6-8(lr)9-11(lr)12-14(lr)15-17",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "VGS"
+     },
+     {
+      "index": 2,
+      "group": "Type I",
+      "header": "P",
+      "direction": null,
+      "value": "64.51"
+     },
+     {
+      "index": 3,
+      "group": "Type I",
+      "header": "R",
+      "direction": null,
+      "value": "69.78"
+     },
+     {
+      "index": 4,
+      "group": "Type I",
+      "header": "F1",
+      "direction": null,
+      "value": "65.87"
+     },
+     {
+      "index": 5,
+      "group": "Type II",
+      "header": "P",
+      "direction": null,
+      "value": "44.67"
+     },
+     {
+      "index": 6,
+      "group": "Type II",
+      "header": "R",
+      "direction": null,
+      "value": "55.49"
+     },
+     {
+      "index": 7,
+      "group": "Type II",
+      "header": "F1",
+      "direction": null,
+      "value": "46.35"
+     },
+     {
+      "index": 8,
+      "group": "Type III",
+      "header": "P",
+      "direction": null,
+      "value": "45.25"
+     },
+     {
+      "index": 9,
+      "group": "Type III",
+      "header": "R",
+      "direction": null,
+      "value": "45.73"
+     },
+     {
+      "index": 10,
+      "group": "Type III",
+      "header": "F1",
+      "direction": null,
+      "value": "45.38"
+     },
+     {
+      "index": 11,
+      "group": "Type IV",
+      "header": "P",
+      "direction": null,
+      "value": "41.33"
+     },
+     {
+      "index": 12,
+      "group": "Type IV",
+      "header": "R",
+      "direction": null,
+      "value": "41.86"
+     },
+     {
+      "index": 13,
+      "group": "Type IV",
+      "header": "F1",
+      "direction": null,
+      "value": "41.50"
+     },
+     {
+      "index": 14,
+      "group": "Overall",
+      "header": "P",
+      "direction": null,
+      "value": "47.78"
+     },
+     {
+      "index": 15,
+      "group": "Overall",
+      "header": "R",
+      "direction": null,
+      "value": "52.09"
+     },
+     {
+      "index": 16,
+      "group": "Overall",
+      "header": "F1",
+      "direction": null,
+      "value": "48.58"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GPT\\,-4o",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.13773",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "Reflexion",
+   "s": "48.75",
+   "n": 48.75,
+   "sd": "48.8",
+   "conv": true,
+   "mk": "overall f1",
+   "mkname": "Overall F1",
+   "metric": "Overall F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R1",
+   "rwhy": "R1 (full) noahshinn/reflexion",
+   "url": "noahshinn/reflexion",
+   "cov": "full",
+   "pushed": "2025-01-14T07:54:02Z",
+   "archived": false,
+   "stars": 3209,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the GPT-4o row under Reflexion, and 48.75 is the Overall F1 in that row (first F1 column).",
+   "bq": " & Reflexion   & 47.75 & 50.75 & 48.75 & 39.46 & 43.54 & 39.64 & 15.99 & 10.34 & 10.24 &  7.24 &  3.69 &  3.76 & 26.47 & 25.71 & 24.22 \\\\",
+   "sq": " & Reflexion   & 47.75 & 50.75 & 48.75 & 39.46 & 43.54 & 39.64 & 15.99 & 10.34 & 10.24 &  7.24 &  3.69 &  3.76 & 26.47 & 25.71 & 24.22 \\\\",
+   "ev": [],
+   "paper": "LiveWeb-IE: A Benchmark For Online Web Information Extraction",
+   "arxiv": "2603.13773",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main experimental results on LiveWeb-IE, measured by Precision (P), Recall (R), and F1 score (F1). The best score for each metric is highlighted in bold. !%",
+    "row_group": "GPT\\,-4o",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Models",
+      "header": "(lr)3-5(lr)6-8(lr)9-11(lr)12-14(lr)15-17",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "Reflexion"
+     },
+     {
+      "index": 2,
+      "group": "Type I",
+      "header": "P",
+      "direction": null,
+      "value": "47.75"
+     },
+     {
+      "index": 3,
+      "group": "Type I",
+      "header": "R",
+      "direction": null,
+      "value": "50.75"
+     },
+     {
+      "index": 4,
+      "group": "Type I",
+      "header": "F1",
+      "direction": null,
+      "value": "48.75"
+     },
+     {
+      "index": 5,
+      "group": "Type II",
+      "header": "P",
+      "direction": null,
+      "value": "39.46"
+     },
+     {
+      "index": 6,
+      "group": "Type II",
+      "header": "R",
+      "direction": null,
+      "value": "43.54"
+     },
+     {
+      "index": 7,
+      "group": "Type II",
+      "header": "F1",
+      "direction": null,
+      "value": "39.64"
+     },
+     {
+      "index": 8,
+      "group": "Type III",
+      "header": "P",
+      "direction": null,
+      "value": "15.99"
+     },
+     {
+      "index": 9,
+      "group": "Type III",
+      "header": "R",
+      "direction": null,
+      "value": "10.34"
+     },
+     {
+      "index": 10,
+      "group": "Type III",
+      "header": "F1",
+      "direction": null,
+      "value": "10.24"
+     },
+     {
+      "index": 11,
+      "group": "Type IV",
+      "header": "P",
+      "direction": null,
+      "value": "7.24"
+     },
+     {
+      "index": 12,
+      "group": "Type IV",
+      "header": "R",
+      "direction": null,
+      "value": "3.69"
+     },
+     {
+      "index": 13,
+      "group": "Type IV",
+      "header": "F1",
+      "direction": null,
+      "value": "3.76"
+     },
+     {
+      "index": 14,
+      "group": "Overall",
+      "header": "P",
+      "direction": null,
+      "value": "26.47"
+     },
+     {
+      "index": 15,
+      "group": "Overall",
+      "header": "R",
+      "direction": null,
+      "value": "25.71"
+     },
+     {
+      "index": 16,
+      "group": "Overall",
+      "header": "F1",
+      "direction": null,
+      "value": "24.22"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GPT\\,-4o",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.13773",
+   "sysk": "reflexion"
+  },
+  {
+   "m": "AutoScraper",
+   "s": "26.76",
+   "n": 26.76,
+   "sd": "26.8",
+   "conv": true,
+   "mk": "overall f1",
+   "mkname": "Overall F1",
+   "metric": "Overall F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": {
+    "problem": "score is a sub-task column reported under the Overall metric",
+    "why": "Confirmed at 2603.13773.txt:3283-3285 — header 'Type I | Type II | Type III | Type IV | Overall', each with 'P & R & F1'; the GPT-4o AutoScraper row (line 3304) is '53.23 & 59.52 & 55.22 | 41.93 & 52.79 & 42.65 | 13.95 & 12.10 & 9.10 | 12.60 & 13.37 & 6.92 | 28.94 & 32.86 & 26.76'. 55.22 is the Type-I F1; the Overall F1 (the row's stored metric) is 26.76 in the last column. The value is not labelled as a subset anywhere in the row, and using it would place AutoScraper (26.76 overall) above the paper's own VGS (48.58 overall) on an Overall-F1 leaderboard.",
+    "correct_value": "26.76 (Overall F1, GPT-4o backbone)",
+    "was_score": "55.22",
+    "was_method": "AutoScraper",
+    "version": "cmprev1"
+   },
+   "reviewed": {
+    "was": "55.22",
+    "value": "26.76",
+    "metric": "Overall F1",
+    "quote": "& AutoScraper & 53.23 & 59.52 & 55.22 & 41.93 & 52.79 & 42.65 & 13.95 & 12.10 &  9.10 & 12.60 & 13.37 &  6.92 & 28.94 & 32.86 & 26.76 \\\\",
+    "why": "Paper 2603.13773 main table (line 3282-3304): columns are Type I (P/R/F1), Type II, Type III, Type IV, then Overall (P/R/F1). The old 55.22 was the Type I F1 sub-task column; the Overall F1 for that same AutoScraper row is 26.76. AutoScraper is a baseline in this paper but it is genuinely this row's method and this row's benchmark, so it is writable. Backbone: the GPT-4o block (line 3304) — the exact row the stored quote came from, and also AutoScraper's best Overall F1 across backbones (Gemini-2.5-Flash 22.02, GPT-4o-mini 21.85, Qwen-2.5-72B 23.28).",
+    "version": "revscore1"
+   },
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": "sas",
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) EZ-hwh/AutoScraper",
+   "url": "EZ-hwh/AutoScraper",
+   "cov": "mostly",
+   "pushed": "2025-01-03T03:10:45Z",
+   "archived": false,
+   "stars": 490,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote is an AutoScraper row in the GPT-4o block of the LIVEWEB-IE table, and the last value in the row is 26.76 for Overall F1.",
+   "bq": " & AutoScraper & 53.23 & 59.52 & 55.22 & 41.93 & 52.79 & 42.65 & 13.95 & 12.10 &  9.10 & 12.60 & 13.37 &  6.92 & 28.94 & 32.86 & 26.76 \\\\",
+   "sq": "& AutoScraper & 53.23 & 59.52 & 55.22 & 41.93 & 52.79 & 42.65 & 13.95 & 12.10 &  9.10 & 12.60 & 13.37 &  6.92 & 28.94 & 32.86 & 26.76 \\\\",
+   "ev": [],
+   "paper": "LiveWeb-IE: A Benchmark For Online Web Information Extraction",
+   "arxiv": "2603.13773",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main experimental results on LiveWeb-IE, measured by Precision (P), Recall (R), and F1 score (F1). The best score for each metric is highlighted in bold. !%",
+    "row_group": "GPT\\,-4o",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Models",
+      "header": "(lr)3-5(lr)6-8(lr)9-11(lr)12-14(lr)15-17",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "AutoScraper"
+     },
+     {
+      "index": 2,
+      "group": "Type I",
+      "header": "P",
+      "direction": null,
+      "value": "53.23"
+     },
+     {
+      "index": 3,
+      "group": "Type I",
+      "header": "R",
+      "direction": null,
+      "value": "59.52"
+     },
+     {
+      "index": 4,
+      "group": "Type I",
+      "header": "F1",
+      "direction": null,
+      "value": "55.22"
+     },
+     {
+      "index": 5,
+      "group": "Type II",
+      "header": "P",
+      "direction": null,
+      "value": "41.93"
+     },
+     {
+      "index": 6,
+      "group": "Type II",
+      "header": "R",
+      "direction": null,
+      "value": "52.79"
+     },
+     {
+      "index": 7,
+      "group": "Type II",
+      "header": "F1",
+      "direction": null,
+      "value": "42.65"
+     },
+     {
+      "index": 8,
+      "group": "Type III",
+      "header": "P",
+      "direction": null,
+      "value": "13.95"
+     },
+     {
+      "index": 9,
+      "group": "Type III",
+      "header": "R",
+      "direction": null,
+      "value": "12.10"
+     },
+     {
+      "index": 10,
+      "group": "Type III",
+      "header": "F1",
+      "direction": null,
+      "value": "9.10"
+     },
+     {
+      "index": 11,
+      "group": "Type IV",
+      "header": "P",
+      "direction": null,
+      "value": "12.60"
+     },
+     {
+      "index": 12,
+      "group": "Type IV",
+      "header": "R",
+      "direction": null,
+      "value": "13.37"
+     },
+     {
+      "index": 13,
+      "group": "Type IV",
+      "header": "F1",
+      "direction": null,
+      "value": "6.92"
+     },
+     {
+      "index": 14,
+      "group": "Overall",
+      "header": "P",
+      "direction": null,
+      "value": "28.94"
+     },
+     {
+      "index": 15,
+      "group": "Overall",
+      "header": "R",
+      "direction": null,
+      "value": "32.86"
+     },
+     {
+      "index": 16,
+      "group": "Overall",
+      "header": "F1",
+      "direction": null,
+      "value": "26.76"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GPT\\,-4o",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.13773",
+   "sysk": "autoscraper"
+  },
+  {
+   "m": "Human",
+   "s": "86.60",
+   "n": 86.6,
+   "sd": "86.6",
+   "conv": true,
+   "mk": "overall f1",
+   "mkname": "Overall F1",
+   "metric": "Overall F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "human",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "ceiling",
+   "role": null,
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unusable_method_name",
+   "rwhy": "n/a (human performance)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is explicitly labeled Human, and the last value in the row is 86.60. In the surrounding table, this is the Human row for the benchmark’s Overall F1 column. 'Human' is not a model/system name but a human-baseline label.",
+   "bq": "\\rowcolor{HBg}\\multicolumn{2}{l|}{\\emph{\\textbf{Human}}} & 83.31 & 92.40 & 87.13 & 85.56 & 94.05 & 86.06 & 89.30 & 89.50 & 89.04 & 82.74 & 87.51 & 84.14 & 85.24 & 90.86 & 86.60 \\\\",
+   "sq": "\\rowcolor{HBg}\\multicolumn{2}{l|}{\\emph{\\textbf{Human}}} & 83.31 & 92.40 & 87.13 & 85.56 & 94.05 & 86.06 & 89.30 & 89.50 & 89.04 & 82.74 & 87.51 & 84.14 & 85.24 & 90.86 & 86.60 \\\\",
+   "ev": [],
+   "paper": "LiveWeb-IE: A Benchmark For Online Web Information Extraction",
+   "arxiv": "2603.13773",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main experimental results on LiveWeb-IE, measured by Precision (P), Recall (R), and F1 score (F1). The best score for each metric is highlighted in bold. !%",
+    "row_group": "Qwen-2.5-72B",
+    "row_label": "2l|Human",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Models",
+      "header": "(lr)3-5(lr)6-8(lr)9-11(lr)12-14(lr)15-17",
+      "direction": null,
+      "value": "2l|Human"
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "83.31"
+     },
+     {
+      "index": 2,
+      "group": "Type I",
+      "header": "P",
+      "direction": null,
+      "value": "92.40"
+     },
+     {
+      "index": 3,
+      "group": "Type I",
+      "header": "R",
+      "direction": null,
+      "value": "87.13"
+     },
+     {
+      "index": 4,
+      "group": "Type I",
+      "header": "F1",
+      "direction": null,
+      "value": "85.56"
+     },
+     {
+      "index": 5,
+      "group": "Type II",
+      "header": "P",
+      "direction": null,
+      "value": "94.05"
+     },
+     {
+      "index": 6,
+      "group": "Type II",
+      "header": "R",
+      "direction": null,
+      "value": "86.06"
+     },
+     {
+      "index": 7,
+      "group": "Type II",
+      "header": "F1",
+      "direction": null,
+      "value": "89.30"
+     },
+     {
+      "index": 8,
+      "group": "Type III",
+      "header": "P",
+      "direction": null,
+      "value": "89.50"
+     },
+     {
+      "index": 9,
+      "group": "Type III",
+      "header": "R",
+      "direction": null,
+      "value": "89.04"
+     },
+     {
+      "index": 10,
+      "group": "Type III",
+      "header": "F1",
+      "direction": null,
+      "value": "82.74"
+     },
+     {
+      "index": 11,
+      "group": "Type IV",
+      "header": "P",
+      "direction": null,
+      "value": "87.51"
+     },
+     {
+      "index": 12,
+      "group": "Type IV",
+      "header": "R",
+      "direction": null,
+      "value": "84.14"
+     },
+     {
+      "index": 13,
+      "group": "Type IV",
+      "header": "F1",
+      "direction": null,
+      "value": "85.24"
+     },
+     {
+      "index": 14,
+      "group": "Overall",
+      "header": "P",
+      "direction": null,
+      "value": "90.86"
+     },
+     {
+      "index": 15,
+      "group": "Overall",
+      "header": "R",
+      "direction": null,
+      "value": "86.60"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Qwen-2.5-72B",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "human performance",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.13773",
+   "sysk": "human"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 1,
+ "legitimacy": "single_paper_evalset",
+ "independent_adopters": 0,
+ "official": false,
+ "board_failed": null
+}

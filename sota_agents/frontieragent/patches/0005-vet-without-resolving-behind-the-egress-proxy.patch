@@ -1,0 +1,146 @@
+Patch against FrontierAgent, https://github.com/ApodexAI/FrontierAgent, commit
+9e533db6f6c34d16037ee5ec964c479d0eb51cde. FrontierAgent is licensed under the Apache License, Version 2.0 (licenses/Apache-2.0.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/plugins/tools/_bounded_fetch.py b/plugins/tools/_bounded_fetch.py
+index 5e59110..f97ab5a 100644
+--- a/plugins/tools/_bounded_fetch.py
++++ b/plugins/tools/_bounded_fetch.py
+@@ -138,8 +138,10 @@ async def non_public_url_error(url: str) -> str:
+     Reuses ``download_file``'s vetting so both tools share one definition of
+     "public": http(s) only, no credentials in the URL, and EVERY resolved
+     address global, so a split-horizon DNS answer cannot slip a private address
+-    through. Fail-closed — a name that cannot be resolved cannot be vetted.
+-    Resolution is off-loaded because it blocks.
++    through. Fail-closed — a name that cannot be resolved cannot be vetted —
++    EXCEPT when an env proxy carries the request, where the resolving is the
++    proxy's (see :func:`vet_public_url`). Resolution is off-loaded because it
++    blocks.
+ 
+     Set ``FRONTIER_AGENT_ALLOW_PRIVATE_FETCH=1`` to fetch a localhost or
+     intranet service deliberately.
+@@ -158,10 +160,28 @@ async def vet_public_url(url: str) -> tuple[str, tuple[str, ...]]:
+     addresses to :func:`pin_to_address` so the socket goes where the check
+     looked. ``download_file`` has always pinned for this reason; the scrape
+     paths now do too.
++
++    Behind an env proxy there is no second resolution to defend against and no
++    socket of ours to pin (comparison patch 0005, not upstream):
++    :func:`pin_to_address` already declines to pin, httpx sends the hostname to
++    the proxy, and the proxy resolves it once and enforces the operator's
++    allow/deny list on the name. Resolving here as well only adds a lookup this
++    process does not use — and in a jail whose sidecar passes TCP only, that
++    lookup cannot succeed, so EVERY public URL is refused as unvettable while
++    ``web_search`` (resolution delegated via CONNECT) works. So the proxy case
++    skips resolution and keeps the DNS-free half of the check; a URL that names
++    a literal private address is still refused, which is the metadata-endpoint
++    case. The boundary that matters behind a proxy is the proxy's.
+     """
+     if (os.getenv("FRONTIER_AGENT_ALLOW_PRIVATE_FETCH") or "").strip() == "1":
+         return "", ()
+     from plugins.tools._download_runner import DownloadError, _validate_public_url
++    if _routed_through_env_proxy(url):
++        try:
++            await asyncio.to_thread(_validate_public_url, url, resolve=False)
++        except DownloadError as exc:
++            return str(exc), ()
++        return "", ()
+     try:
+         addresses = await asyncio.to_thread(_validate_public_url, url)
+     except DownloadError as exc:
+diff --git a/plugins/tools/_download_runner.py b/plugins/tools/_download_runner.py
+index d664ef6..2943116 100644
+--- a/plugins/tools/_download_runner.py
++++ b/plugins/tools/_download_runner.py
+@@ -142,9 +142,10 @@ def _env_proxy_for(url: str) -> str | None:
+     outside the proxy's host rules. When HTTP(S)_PROXY is set (and NO_PROXY does
+     not exempt the host) the request goes through that proxy BY HOSTNAME:
+     CONNECT host:443 for https, an absolute-URI request for http. The URL is
+-    still vetted by ``_validate_public_url`` first, so private destinations are
+-    refused exactly as before; the proxy is operator configuration, not input
+-    the model controls. Unset, upstream's pinned direct path is unchanged.
++    still vetted by ``_validate_public_url`` first — with ``resolve=False``
++    since patch 0005, because the proxy, not this process, resolves and applies
++    the host rules; the proxy is operator configuration, not input the model
++    controls. Unset, upstream's pinned direct path is unchanged.
+     """
+     parsed = urllib.parse.urlsplit(url)
+     proxy = urllib.request.getproxies().get(parsed.scheme)
+@@ -163,13 +164,29 @@ def _proxied_opener(scheme: str, proxy: str) -> urllib.request.OpenerDirector:
+     )
+ 
+ 
+-def _validate_public_url(url: str) -> tuple[str, ...]:
++def _validate_public_url(url: str, *, resolve: bool = True) -> tuple[str, ...]:
+     """Vet *url* and return every public IP the request may be sent to.
+ 
+     Every resolved address must be global — retaining only the usable-looking
+     answers would let a split-horizon answer through. IPv4 is attempted first
+     because task containers commonly have no IPv6 route; all other vetted
+     addresses remain available for connection failover.
++
++    ``resolve=False`` (comparison patch 0005, not upstream) is for the
++    case where THIS process never dials the host: an operator proxy is
++    configured for the URL's scheme, so the proxy resolves the name and enforces
++    its own allow/deny list on it, and the connection this function is vetting
++    does not exist. Pre-resolving there is not a weaker check, it is a check of
++    the wrong thing — and on a deployment whose egress sidecar passes TCP only
++    (no UDP, so no DNS) it fails closed on every public URL: each ``web_fetch``
++    and ``download_file`` call is refused with
++    "cannot resolve <host>: [Errno -3] Temporary failure in name resolution"
++    while ``web_search``, which hands resolution to the proxy via CONNECT, works.
++    ``resolve=False`` therefore keeps every check that does not need DNS — scheme,
++    credentials, port — and, when the URL already carries a literal address, the
++    non-public refusal too, which is the metadata-endpoint / private-network case
++    that does not depend on a resolver at all. A host name yields no addresses to
++    pin, which every caller already handles.
+     """
+     parsed = urllib.parse.urlsplit(url)
+     if parsed.scheme not in {"http", "https"}:
+@@ -180,6 +197,16 @@ def _validate_public_url(url: str) -> tuple[str, ...]:
+         port = parsed.port or (443 if parsed.scheme == "https" else 80)
+     except ValueError as exc:
+         raise DownloadError(f"invalid URL port: {exc}") from exc
++    if not resolve:
++        try:
++            literal = ipaddress.ip_address(parsed.hostname)
++        except ValueError:
++            return ()
++        if not literal.is_global:
++            raise DownloadError(
++                f"refusing non-public address for {parsed.hostname}: {literal}",
++            )
++        return (str(literal),)
+     try:
+         resolved = socket.getaddrinfo(
+             parsed.hostname,
+@@ -208,7 +235,13 @@ def _open_once(
+     method: str,
+     timeout: float,
+ ) -> Any:
+-    addresses = _validate_public_url(url)
++    # Patch 0005: the proxy decision comes FIRST, because it decides whether
++    # this process resolves the name at all. Upstream vetted (and therefore
++    # resolved) before looking, which is fine when it also dials; behind an
++    # operator proxy it is a DNS lookup nothing uses, and a jail that allows TCP
++    # only turns it into an unconditional refusal.
++    proxy = _env_proxy_for(url)
++    addresses = _validate_public_url(url, resolve=proxy is None)
+     # Compatibility for callers/tests that patched the former single-address
+     # helper contract while this sandbox-side module rolls forward.
+     if isinstance(addresses, str):
+@@ -222,10 +255,11 @@ def _open_once(
+             "User-Agent": "FrontierAgent-download/1.0",
+         },
+     )
+-    proxy = _env_proxy_for(url)
+     if proxy:
+         # Patch 0002: one attempt through the operator's proxy, by hostname. The
+-        # URL was vetted above; the proxy resolves it once and connects.
++        # URL was vetted above (scheme, credentials, port, and a literal address
++        # if it carried one); the proxy resolves it once, applies its host rules
++        # and connects.
+         try:
+             return _proxied_opener(urllib.parse.urlsplit(url).scheme, proxy).open(request, timeout=timeout)
+         except urllib.error.HTTPError as exc:

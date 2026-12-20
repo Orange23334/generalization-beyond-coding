@@ -1,0 +1,1420 @@
+{
+ "name": "Forest-Change / LEVIR-MCI-Trees remote-sensing forest-change-interpretation benchmark (Forest-Chat, repo JamesBrockUoB/ForestChat)",
+ "short": "Forest-Change / LEVIR-MCI-Trees…",
+ "tier": "C",
+ "tier_reason": "has an opponent (BiFA at 67.3 on miou) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (BiFA at 67.3 on miou) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "Change3D",
+   "score": "66.0",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "BiFA",
+   "score": "67.3",
+   "metric": "miou",
+   "kind": null
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 2,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": false,
+   "holder": "BiFA (bi-temporal supervised change-detection network); FC-Supervised (the paper's own MiT-B1 multi-level change-interpretation backbone) is second at 67.10 and tops LEVIR-MCI-Trees at 88.13",
+   "score": "67.34 mIoU (Forest-Change); 88.13 mIoU (LEVIR-MCI-Trees, FC-Supervised)",
+   "source": "arXiv:2601.14637, main results table (Dataset x Model x mIoU/IoU_nc/IoU_c/B1-B4/METEOR/ROUGE_L/CIDEr-D), Forest-Change and LEVIR-MCI-Trees blocks",
+   "correction": "Forest-Change: 67.34 mIoU — BiFA (bolded best), with FC-Supervised 67.10 underlined second and Change3D 66.01 third. LEVIR-MCI-Trees: 88.13 mIoU — FC-Supervised, ahead of BiFA 87.54 and Change3D 87.48. All from arXiv:2601.14637 Table tab:combined-results.",
+   "why": "Read the table directly (2601.14637 lines 437-480). On the Forest-Change block: U-Net SiamDiff 64.42, BiFA 67.34 (bold), Change3D 66.01, FC-Supervised 67.10 (underlined); the prose confirms it — 'On the Forest-Change dataset, FC-Supervised is marginally outperformed by BiFA for change class identification'. So our comparator Change3D is only third in the single table it comes from, beaten by two d",
+   "frame_note": "Two frame problems. (a) Chg2Cap 59.09 is BLEU-1, a captioning metric, wrongly recorded against a mIoU primary metric. (b) Everything above is a supervised vision model, not an agent; the Forest-Chat LLM-orchestrated agen",
+   "version": "sotaholder1"
+  },
+  "eval_n": null,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": true
+ },
+ "domain": "Remote sensing / Earth observation — bi-temporal satellite image change detection (segmentation) and change captioning for forest/tree monitoring",
+ "year": 2026,
+ "sota_claim": "Forest-Chat agent (LLM-orchestrated): zero-shot pipeline reported on repo as Forest-Change mIoU 60.15%, BLEU-4 34.00; LEVIR-MCI-Trees mIoU 47.32%, BLEU-4 18.23 — BELOW the supervised FC-Supervised SOTA. The agent does not produce the best scored metrics.",
+ "openness": "open-source",
+ "primary_metric": "miou",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "miou",
+ "metric_defs": {
+  "miou": {
+   "names": [
+    "mIoU"
+   ],
+   "quote": "To evaluate the performance of Forest-Chat's supervised and zero-shot settings for binary change detection on RS imagery, the Mean Intersection over Union (mIoU) metric is employed, which quantifies segmentation quality by measuring the average overlap between predicted change masks and ground-truth masks across all classes:",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "iou": {
+   "names": [
+    "IoU"
+   ],
+   "quote": "By analysing both the individual class performances through IoU, as well as mIoU, model predictions for the under-represented change class can be compared.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "bleu n": {
+   "names": [
+    "BLEU-n"
+   ],
+   "quote": "For evaluating the change captioning capabilities of FC-Supervised, FC-Zero-shot, and benchmarked models, common captioning evaluation metrics are applied for ease of comparison to the wider field.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "meteor": {
+   "names": [
+    "METEOR"
+   ],
+   "quote": "For evaluating the change captioning capabilities of FC-Supervised, FC-Zero-shot, and benchmarked models, common captioning evaluation metrics are applied for ease of comparison to the wider field.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "rouge l": {
+   "names": [
+    "ROUGE$_L$"
+   ],
+   "quote": "For evaluating the change captioning capabilities of FC-Supervised, FC-Zero-shot, and benchmarked models, common captioning evaluation metrics are applied for ease of comparison to the wider field.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "cider d": {
+   "names": [
+    "CIDEr-D"
+   ],
+   "quote": "For evaluating the change captioning capabilities of FC-Supervised, FC-Zero-shot, and benchmarked models, common captioning evaluation metrics are applied for ease of comparison to the wider field.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "bertscore": {
+   "names": [
+    "BERTScore"
+   ],
+   "quote": "Additionally, BERTScore \\citep{zhang2019bertscore} is employed to assess LLM-generated caption quality.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "inference time per ite": {
+   "names": [
+    "Inference time per iteration (s)"
+   ],
+   "quote": "Inference time benchmarking is conducted via CPU on an Apple M3 Pro.",
+   "hib": false,
+   "scale": "unbounded",
+   "headline": false
+  }
+ },
+ "own_metric_mix": [
+  [
+   "miou",
+   4
+  ],
+  [
+   "unspecified",
+   2
+  ]
+ ],
+ "citers": 1,
+ "papers": 1,
+ "rowcount": 6,
+ "when": "2026-01",
+ "ver": "e12",
+ "arxiv": "2601.14637",
+ "rows": [
+  {
+   "m": "FC-Supervised",
+   "s": "67.10",
+   "n": 67.1,
+   "sd": "67.1",
+   "conv": true,
+   "mk": "miou",
+   "mkname": "mIoU",
+   "metric": "mIoU",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "junyuchen245/Semi-supervised_FCM_Loss_for_Segmentation",
+   "cov": "mostly",
+   "pushed": "2022-01-14T07:59:42Z",
+   "archived": false,
+   "stars": 17,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the Forest-Change row for FC-Supervised with backbone MiT-B1. The 67.10 value is the mIoU under the Forest-Change dataset, and the surrounding table header confirms the metric columns.",
+   "bq": "Forest-Chat achieves mIoU and BLEU-4 scores of 67.10\\% and 40.17\\% on Forest-Change, and 88.13\\% and 34.41\\% on LEVIR-MCI-Trees, a tree-focused subset of LEVIR-MCI.",
+   "sq": " & FC-Supervised\n & \\underline{67.10} & \\textbf{96.12} & \\underline{38.07} \n & \\textbf{67.54} & \\textbf{56.34} & \\textbf{47.55} & \\textbf{40.17} & \\textbf{28.22} & \\textbf{48.52} & \\textbf{38.79} \\",
+   "ev": [],
+   "paper": "Forest-Chat: Adapting Vision-Language Agents for Interactive Forest Change Analy",
+   "arxiv": "2601.14637",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Change Detection and Change Captioning performances on the test sets of LEVIR-MCI-Trees and Forest-Change datasets Best results per dataset and metric are bold, second-best are underlined. Results are an average of three runs.",
+    "row_group": "Forest-Change",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Dataset",
+      "header": "Dataset",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "FC-Supervised"
+     },
+     {
+      "index": 2,
+      "group": "mIoU",
+      "header": "mIoU",
+      "direction": null,
+      "value": "67.10"
+     },
+     {
+      "index": 3,
+      "group": "IoU_nc",
+      "header": "IoU_nc",
+      "direction": null,
+      "value": "96.12"
+     },
+     {
+      "index": 4,
+      "group": "IoU_c",
+      "header": "IoU_c",
+      "direction": null,
+      "value": "38.07"
+     },
+     {
+      "index": 5,
+      "group": "B1",
+      "header": "B1",
+      "direction": null,
+      "value": "67.54"
+     },
+     {
+      "index": 6,
+      "group": "B2",
+      "header": "B2",
+      "direction": null,
+      "value": "56.34"
+     },
+     {
+      "index": 7,
+      "group": "B3",
+      "header": "B3",
+      "direction": null,
+      "value": "47.55"
+     },
+     {
+      "index": 8,
+      "group": "B4",
+      "header": "B4",
+      "direction": null,
+      "value": "40.17"
+     },
+     {
+      "index": 9,
+      "group": "METEOR",
+      "header": "METEOR",
+      "direction": null,
+      "value": "28.22"
+     },
+     {
+      "index": 10,
+      "group": "ROUGE_L",
+      "header": "ROUGE_L",
+      "direction": null,
+      "value": "48.52"
+     },
+     {
+      "index": 11,
+      "group": "CIDEr-D",
+      "header": "CIDEr-D",
+      "direction": null,
+      "value": "38.79 \\"
+     }
+    ]
+   },
+   "col": "mIoU",
+   "col_dir": null,
+   "group": "Forest-Change",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "mIoU",
+     "value": "67.10",
+     "group": "mIoU",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "IoU_nc",
+     "value": "96.12",
+     "group": "IoU_nc",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "IoU_c",
+     "value": "38.07",
+     "group": "IoU_c",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "B1",
+     "value": "67.54",
+     "group": "B1",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "B2",
+     "value": "56.34",
+     "group": "B2",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "B3",
+     "value": "47.55",
+     "group": "B3",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "B4",
+     "value": "40.17",
+     "group": "B4",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "METEOR",
+     "value": "28.22",
+     "group": "METEOR",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ROUGE_L",
+     "value": "48.52",
+     "group": "ROUGE_L",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"mIoU\" matches the benchmark's own metric exactly.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "mIoU",
+     "score": "67.10"
+    },
+    {
+     "metric": "IoU_nc",
+     "score": "96.12"
+    },
+    {
+     "metric": "IoU_c",
+     "score": "38.07"
+    },
+    {
+     "metric": "B1",
+     "score": "67.54"
+    },
+    {
+     "metric": "B2",
+     "score": "56.34"
+    },
+    {
+     "metric": "B3",
+     "score": "47.55"
+    },
+    {
+     "metric": "B4",
+     "score": "40.17"
+    },
+    {
+     "metric": "METEOR",
+     "score": "28.22"
+    },
+    {
+     "metric": "ROUGE_L",
+     "score": "48.52"
+    },
+    {
+     "metric": "CIDEr-D",
+     "score": "38.79"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "MiT-B1",
+   "year": null,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.14637",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "U-Net SiamDiff",
+   "s": "64.42",
+   "n": 64.42,
+   "sd": "64.4",
+   "conv": true,
+   "mk": "miou",
+   "mkname": "mIoU",
+   "metric": "mIoU",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "isaaccorley/a-change-detection-reality-check",
+   "cov": "partial",
+   "pushed": "2025-04-16T01:13:33Z",
+   "archived": false,
+   "stars": 60,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the Forest-Change row for U-Net SiamDiff in the combined-results table, and 64.42 is listed under the mIoU column for that dataset. U-Net SiamDiff is a real model name.",
+   "bq": "& U-Net SiamDiff & 64.42 & 95.71 & 33.14 & - & - & - & - & - & - & - \\\\",
+   "sq": "& U-Net SiamDiff & 64.42 & 95.71 & 33.14 & - & - & - & - & - & - & - \\\\",
+   "ev": [],
+   "paper": "Forest-Chat: Adapting Vision-Language Agents for Interactive Forest Change Analy",
+   "arxiv": "2601.14637",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Change Detection and Change Captioning performances on the test sets of LEVIR-MCI-Trees and Forest-Change datasets Best results per dataset and metric are bold, second-best are underlined. Results are an average of three runs.",
+    "row_group": "Forest-Change",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Dataset",
+      "header": "Dataset",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "U-Net SiamDiff"
+     },
+     {
+      "index": 2,
+      "group": "mIoU",
+      "header": "mIoU",
+      "direction": null,
+      "value": "64.42"
+     },
+     {
+      "index": 3,
+      "group": "IoU_nc",
+      "header": "IoU_nc",
+      "direction": null,
+      "value": "95.71"
+     },
+     {
+      "index": 4,
+      "group": "IoU_c",
+      "header": "IoU_c",
+      "direction": null,
+      "value": "33.14"
+     },
+     {
+      "index": 5,
+      "group": "B1",
+      "header": "B1",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 6,
+      "group": "B2",
+      "header": "B2",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 7,
+      "group": "B3",
+      "header": "B3",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 8,
+      "group": "B4",
+      "header": "B4",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 9,
+      "group": "METEOR",
+      "header": "METEOR",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 10,
+      "group": "ROUGE_L",
+      "header": "ROUGE_L",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 11,
+      "group": "CIDEr-D",
+      "header": "CIDEr-D",
+      "direction": null,
+      "value": "-"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Forest-Change",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "mIoU",
+     "score": "64.42"
+    },
+    {
+     "metric": "IoU_nc",
+     "score": "95.71"
+    },
+    {
+     "metric": "IoU_c",
+     "score": "33.14"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.14637",
+   "sysk": "unetsiamdiff"
+  },
+  {
+   "m": "BiFA",
+   "s": "67.34",
+   "n": 67.34,
+   "sd": "67.3",
+   "conv": true,
+   "mk": "miou",
+   "mkname": "mIoU",
+   "metric": "mIoU",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "bifang-fyh/bifang",
+   "cov": "unrelated",
+   "pushed": "2022-10-17T04:08:00Z",
+   "archived": false,
+   "stars": 219,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The excerpt matches the Forest-Change row for BiFA under the mIoU column. The surrounding table header confirms this is the Forest-Change benchmark and that mIoU is the first metric listed for change detection.",
+   "bq": "& BiFA\n & \\textbf{67.34} & 95.85 & \\textbf{38.84} \n & - & - & - & - & - & - & - \\\\",
+   "sq": "& BiFA\n & \\textbf{67.34} & 95.85 & \\textbf{38.84} \n & - & - & - & - & - & - & - \\\\",
+   "ev": [],
+   "paper": "Forest-Chat: Adapting Vision-Language Agents for Interactive Forest Change Analy",
+   "arxiv": "2601.14637",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Change Detection and Change Captioning performances on the test sets of LEVIR-MCI-Trees and Forest-Change datasets Best results per dataset and metric are bold, second-best are underlined. Results are an average of three runs.",
+    "row_group": "Forest-Change",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Dataset",
+      "header": "Dataset",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "BiFA"
+     },
+     {
+      "index": 2,
+      "group": "mIoU",
+      "header": "mIoU",
+      "direction": null,
+      "value": "67.34"
+     },
+     {
+      "index": 3,
+      "group": "IoU_nc",
+      "header": "IoU_nc",
+      "direction": null,
+      "value": "95.85"
+     },
+     {
+      "index": 4,
+      "group": "IoU_c",
+      "header": "IoU_c",
+      "direction": null,
+      "value": "38.84"
+     },
+     {
+      "index": 5,
+      "group": "B1",
+      "header": "B1",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 6,
+      "group": "B2",
+      "header": "B2",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 7,
+      "group": "B3",
+      "header": "B3",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 8,
+      "group": "B4",
+      "header": "B4",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 9,
+      "group": "METEOR",
+      "header": "METEOR",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 10,
+      "group": "ROUGE_L",
+      "header": "ROUGE_L",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 11,
+      "group": "CIDEr-D",
+      "header": "CIDEr-D",
+      "direction": null,
+      "value": "-"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Forest-Change",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "mIoU",
+     "score": "67.34"
+    },
+    {
+     "metric": "IoU_nc",
+     "score": "95.85"
+    },
+    {
+     "metric": "IoU_c",
+     "score": "38.84"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.14637",
+   "sysk": "bifa"
+  },
+  {
+   "m": "Chg2Cap",
+   "s": "59.09",
+   "n": 59.09,
+   "sd": "59.09",
+   "conv": false,
+   "mk": "b1",
+   "mkname": "B1",
+   "metric": "B1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": "sas",
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R2",
+   "rwhy": "R2 (full) ShizhenChang/Chg2Cap",
+   "url": "ShizhenChang/Chg2Cap",
+   "cov": "full",
+   "pushed": "2023-10-26T11:37:47Z",
+   "archived": false,
+   "stars": 80,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row matches the Forest-Change section of the combined-results table: Chg2Cap has B1 = 59.09, with the surrounding columns aligning to the captioning metrics. Chg2Cap is a real method/system name in this paper.",
+   "bq": "& Chg2Cap\n & - & - & - \n & 59.09 & 45.12 & 34.59 & 27.10 & 23.50 & 43.41 & 12.97 \\\\",
+   "sq": "& Chg2Cap\n & - & - & - \n & 59.09 & 45.12 & 34.59 & 27.10 & 23.50 & 43.41 & 12.97 \\\\",
+   "ev": [],
+   "paper": "Forest-Chat: Adapting Vision-Language Agents for Interactive Forest Change Analy",
+   "arxiv": "2601.14637",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Change Detection and Change Captioning performances on the test sets of LEVIR-MCI-Trees and Forest-Change datasets Best results per dataset and metric are bold, second-best are underlined. Results are an average of three runs.",
+    "row_group": "Forest-Change",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Dataset",
+      "header": "Dataset",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "Chg2Cap"
+     },
+     {
+      "index": 2,
+      "group": "mIoU",
+      "header": "mIoU",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 3,
+      "group": "IoU_nc",
+      "header": "IoU_nc",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 4,
+      "group": "IoU_c",
+      "header": "IoU_c",
+      "direction": null,
+      "value": "-"
+     },
+     {
+      "index": 5,
+      "group": "B1",
+      "header": "B1",
+      "direction": null,
+      "value": "59.09"
+     },
+     {
+      "index": 6,
+      "group": "B2",
+      "header": "B2",
+      "direction": null,
+      "value": "45.12"
+     },
+     {
+      "index": 7,
+      "group": "B3",
+      "header": "B3",
+      "direction": null,
+      "value": "34.59"
+     },
+     {
+      "index": 8,
+      "group": "B4",
+      "header": "B4",
+      "direction": null,
+      "value": "27.10"
+     },
+     {
+      "index": 9,
+      "group": "METEOR",
+      "header": "METEOR",
+      "direction": null,
+      "value": "23.50"
+     },
+     {
+      "index": 10,
+      "group": "ROUGE_L",
+      "header": "ROUGE_L",
+      "direction": null,
+      "value": "43.41"
+     },
+     {
+      "index": 11,
+      "group": "CIDEr-D",
+      "header": "CIDEr-D",
+      "direction": null,
+      "value": "12.97"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Forest-Change",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "B1",
+     "score": "59.09"
+    },
+    {
+     "metric": "B2",
+     "score": "45.12"
+    },
+    {
+     "metric": "B3",
+     "score": "34.59"
+    },
+    {
+     "metric": "B4",
+     "score": "27.10"
+    },
+    {
+     "metric": "METEOR",
+     "score": "23.50"
+    },
+    {
+     "metric": "ROUGE_L",
+     "score": "43.41"
+    },
+    {
+     "metric": "CIDEr-D",
+     "score": "12.97"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.14637",
+   "sysk": "chg2cap"
+  },
+  {
+   "m": "Change3D",
+   "s": "66.01",
+   "n": 66.01,
+   "sd": "66.0",
+   "conv": true,
+   "mk": "miou",
+   "mkname": "mIoU",
+   "metric": "mIoU",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": "sas",
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "R2",
+   "rwhy": "R2 (full) zhuduowang/Change3D",
+   "url": "zhuduowang/Change3D",
+   "cov": "full",
+   "pushed": "2025-07-24T13:25:58Z",
+   "archived": false,
+   "stars": 92,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted table row explicitly lists Change3D under the Forest-Change dataset with mIoU = 66.01. The surrounding header confirms this is the mIoU column, and the same row contains the associated captioning metrics, matching the extracted number.",
+   "bq": "& Change3D\n & 66.01 & \\underline{95.93} & 36.08 \n & \\underline{61.08} & \\underline{49.18} & 40.46 & 33.32 & 25.65 & \\underline{46.26} & 20.78 \\\\",
+   "sq": "& Change3D\n & 66.01 & \\underline{95.93} & 36.08 \n & \\underline{61.08} & \\underline{49.18} & 40.46 & 33.32 & 25.65 & \\underline{46.26} & 20.78 \\\\",
+   "ev": [],
+   "paper": "Forest-Chat: Adapting Vision-Language Agents for Interactive Forest Change Analy",
+   "arxiv": "2601.14637",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Change Detection and Change Captioning performances on the test sets of LEVIR-MCI-Trees and Forest-Change datasets Best results per dataset and metric are bold, second-best are underlined. Results are an average of three runs.",
+    "row_group": "Forest-Change",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Dataset",
+      "header": "Dataset",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "Change3D"
+     },
+     {
+      "index": 2,
+      "group": "mIoU",
+      "header": "mIoU",
+      "direction": null,
+      "value": "66.01"
+     },
+     {
+      "index": 3,
+      "group": "IoU_nc",
+      "header": "IoU_nc",
+      "direction": null,
+      "value": "95.93"
+     },
+     {
+      "index": 4,
+      "group": "IoU_c",
+      "header": "IoU_c",
+      "direction": null,
+      "value": "36.08"
+     },
+     {
+      "index": 5,
+      "group": "B1",
+      "header": "B1",
+      "direction": null,
+      "value": "61.08"
+     },
+     {
+      "index": 6,
+      "group": "B2",
+      "header": "B2",
+      "direction": null,
+      "value": "49.18"
+     },
+     {
+      "index": 7,
+      "group": "B3",
+      "header": "B3",
+      "direction": null,
+      "value": "40.46"
+     },
+     {
+      "index": 8,
+      "group": "B4",
+      "header": "B4",
+      "direction": null,
+      "value": "33.32"
+     },
+     {
+      "index": 9,
+      "group": "METEOR",
+      "header": "METEOR",
+      "direction": null,
+      "value": "25.65"
+     },
+     {
+      "index": 10,
+      "group": "ROUGE_L",
+      "header": "ROUGE_L",
+      "direction": null,
+      "value": "46.26"
+     },
+     {
+      "index": 11,
+      "group": "CIDEr-D",
+      "header": "CIDEr-D",
+      "direction": null,
+      "value": "20.78"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Forest-Change",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "mIoU",
+     "score": "66.01"
+    },
+    {
+     "metric": "IoU_nc",
+     "score": "95.93"
+    },
+    {
+     "metric": "IoU_c",
+     "score": "36.08"
+    },
+    {
+     "metric": "B1",
+     "score": "61.08"
+    },
+    {
+     "metric": "B2",
+     "score": "49.18"
+    },
+    {
+     "metric": "B3",
+     "score": "40.46"
+    },
+    {
+     "metric": "B4",
+     "score": "33.32"
+    },
+    {
+     "metric": "METEOR",
+     "score": "25.65"
+    },
+    {
+     "metric": "ROUGE_L",
+     "score": "46.26"
+    },
+    {
+     "metric": "CIDEr-D",
+     "score": "20.78"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.14637",
+   "sysk": "change3d"
+  },
+  {
+   "m": "FC-Zero-shot$^S$",
+   "s": "67.56",
+   "n": 67.56,
+   "sd": "67.56",
+   "conv": false,
+   "mk": "b1",
+   "mkname": "B1",
+   "metric": "B1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "same_authors",
+   "indep_why": "the benchmark and this system come from the same paper; no one else has reported on the set",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for LEVIR-MCI-Trees, FC-Zero-shot$^S$, with B1 = 67.56. The extracted backbone 'None' is consistent with this being a zero-shot method rather than a backbone-based model.",
+   "bq": "& FC-Zero-shot$^S$ & 67.56 & 45.68 & 29.45 & 18.23 & 21.19 & 37.20 & 29.95 & 84.27 \\\\",
+   "sq": "& FC-Zero-shot$^S$ & 67.56 & 45.68 & 29.45 & 18.23 & 21.19 & 37.20 & 29.95 & 84.27 \\\\",
+   "ev": [],
+   "paper": "Forest-Chat: Adapting Vision-Language Agents for Interactive Forest Change Analy",
+   "arxiv": "2601.14637",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "FC-Zero-shot Change Captioning and Caption Refinement on the test sets of LEVIR-MCI-Trees and Forest-Change datasets. Results for refined captions are an average of three runs. 4pt",
+    "row_group": "LEVIR-MCI-Trees",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Dataset",
+      "header": "Dataset",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": "FC-Zero-shot^S"
+     },
+     {
+      "index": 2,
+      "group": "B1",
+      "header": "B1",
+      "direction": null,
+      "value": "67.56"
+     },
+     {
+      "index": 3,
+      "group": "B2",
+      "header": "B2",
+      "direction": null,
+      "value": "45.68"
+     },
+     {
+      "index": 4,
+      "group": "B3",
+      "header": "B3",
+      "direction": null,
+      "value": "29.45"
+     },
+     {
+      "index": 5,
+      "group": "B4",
+      "header": "B4",
+      "direction": null,
+      "value": "18.23"
+     },
+     {
+      "index": 6,
+      "group": "METEOR",
+      "header": "METEOR",
+      "direction": null,
+      "value": "21.19"
+     },
+     {
+      "index": 7,
+      "group": "ROUGE_L",
+      "header": "ROUGE_L",
+      "direction": null,
+      "value": "37.20"
+     },
+     {
+      "index": 8,
+      "group": "CIDEr-D",
+      "header": "CIDEr-D",
+      "direction": null,
+      "value": "29.95"
+     },
+     {
+      "index": 9,
+      "group": "BERTScore",
+      "header": "BERTScore",
+      "direction": null,
+      "value": "84.27"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "LEVIR-MCI-Trees",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "B1",
+     "score": "67.56"
+    },
+    {
+     "metric": "B2",
+     "score": "45.68"
+    },
+    {
+     "metric": "B3",
+     "score": "29.45"
+    },
+    {
+     "metric": "B4",
+     "score": "18.23"
+    },
+    {
+     "metric": "METEOR",
+     "score": "21.19"
+    },
+    {
+     "metric": "ROUGE_L",
+     "score": "37.20"
+    },
+    {
+     "metric": "CIDEr-D",
+     "score": "29.95"
+    },
+    {
+     "metric": "BERTScore",
+     "score": "84.27"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.14637",
+   "sysk": "fczeroshots"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 2,
+ "legitimacy": "single_paper_evalset",
+ "independent_adopters": 0,
+ "official": false,
+ "board_failed": null
+}

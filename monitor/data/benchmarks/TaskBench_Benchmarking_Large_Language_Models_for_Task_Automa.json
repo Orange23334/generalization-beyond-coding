@@ -1,0 +1,2033 @@
+{
+ "name": "TaskBench (Benchmarking Large Language Models for Task Automation; Microsoft JARVIS, NeurIPS 2024 D&B)",
+ "short": "TaskBench (Benchmarking Large Language Models…)",
+ "tier": "D1",
+ "tier_reason": "5 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+ "run_value": {
+  "tier": "D1",
+  "reason": "5 clean agent row(s) here, and not one has a repository probed and found to implement it. This benchmark is ONE repository probe away from having a usable opponent",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": null,
+  "opponent": null,
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": null,
+  "eval_n": 17331,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "LLM task automation / tool-graph planning (task decomposition, tool invocation, parameter prediction)",
+ "year": 2023,
+ "sota_claim": "GNNVerifier (verify+correct scaffold on GPT-4o/ReAct planner): HuggingFace n-F1 82.82 / e-F1 60.71; Multimedia n-F1 88.09 / e-F1 70.74; DailyLife n-F1 97.51 / e-F1 87.45. Best across baselines (Raw, +Refine, +VeriCoder, +VeriPlan). GRAFT (graph-tokenized Llama-3.2-3B/Mistral-7B) reports Tool-F1 ~90-",
+ "openness": "open-source",
+ "primary_metric": "accuracy",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "accuracy": {
+   "names": [
+    "graph accuracy",
+    "node set accuracy",
+    "edge set accuracy",
+    "Function Selection Accuracy"
+   ],
+   "quote": "This analysis includes various metrics such as node-wise F1, node set accuracy, edge-wise F1, edge set accuracy, and graph accuracy, which measure the exact-match accuracy of the node set, edge set, and the entire graph, respectively.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "rouge l r l": {
+   "names": [
+    "Rouge-L (R-L)"
+   ],
+   "quote": "Rouge-L (\\textit{R-L}) reflects the performance on task decomposition; Node F1 (\\textit{n-F1}) and Edge F1 (\\textit{e-F1}) indicate the performance on tool selection; and Parameter Name F1 (\\textit{t-F1}) and Parameter Name \\& Value F1 (\\textit{v-F1}) indicate the performance on parameter prediction.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "f1": {
+   "names": [
+    "Node F1 (n-F1)",
+    "Edge F1 (e-F1)",
+    "Parameter Name F1 (t-F1)",
+    "Parameter Name & Value F1 (v-F1)",
+    "n-F1 / v-F1"
+   ],
+   "quote": "Rouge-L (\\textit{R-L}) reflects the performance on task decomposition; Node F1 (\\textit{n-F1}) and Edge F1 (\\textit{e-F1}) indicate the performance on tool selection; and Parameter Name F1 (\\textit{t-F1}) and Parameter Name \\& Value F1 (\\textit{v-F1}) indicate the performance on parameter prediction.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "kendall s tau": {
+   "names": [
+    "Kendall's $\\tau$"
+   ],
+   "quote": "\\paragraph{Kendall's $\\tau$} is calculated based on the consistency and inconsistency of pairs between two rankings.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "spearman s rho": {
+   "names": [
+    "Spearman's $\\rho$"
+   ],
+   "quote": "\\paragraph{Spearman's $\\rho$} measures the strength and direction of the rank association between two variables.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "toolf1": {
+   "names": [
+    "ToolF1"
+   ],
+   "quote": "A benchmark-specific F1-style score for tool prediction/selection; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "score": {
+   "names": [
+    "Clarification Performance Score"
+   ],
+   "quote": "A benchmark-specific score for how well a model performs on clarification behavior; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 165,
+ "papers": 10,
+ "rowcount": 11,
+ "when": "2023-11",
+ "ver": "e12",
+ "arxiv": "2311.18760",
+ "rows": [
+  {
+   "m": "Needle in an Agentic Haystack",
+   "s": "0.8173",
+   "n": 81.73,
+   "sd": "81.7",
+   "conv": true,
+   "mk": "node set accuracy",
+   "mkname": "node set accuracy",
+   "metric": "mAP",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "mAP",
+    "why": "this row reports mAP; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted table row matches the claimed method and metric exactly: 'Ours Retriever + re-ranker (k=10, 10 avg emb, w/ filtering) ... 0.8173' under the mAP column in the TaskBench paper context. 'Needle in an Agentic Haystack' appears to be a paper/section phrase rather than a system name.",
+   "bq": null,
+   "sq": "Ours Retriever + re-ranker (k=10, 10 avg emb, w/ filtering) & gpt4o & 0.7416 & 0.8398 & 0.8173 \\\\",
+   "ev": [
+    {
+     "quote": "Therefore, we also evaluate the planning performance using a smaller public dataset that includes subtasks (i.e., TaskBench \\cite{shen2024taskbench}).",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "We evaluated against 1000 samples from the \\href{https://huggingface.co/datasets/microsoft/Taskbench}{microsoft/Taskbench} dataset, specifically the \\texttt{Dailylifeapis} subset.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "%         \\texttt{mean\\_avg\\_matched\\_bertscore} & 0.728154 & 0.695718 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": false,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "From Intent to Execution: Composing Agentic Workflows with Agent Recommendation",
+   "arxiv": "2605.03986",
+   "raw": "planning/composition framework as proposed in this paper",
+   "renamed": "title",
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We evaluated against 1000 samples from the \\href{https://huggingface.co/datasets/microsoft/Taskbench}{microsoft/Taskbench} dataset, specifically the \\texttt{Dailylifeapis} subset.",
+   "fsq_bad": null,
+   "cpq": "For the evaluation uses BERTScore, where a threshold of $\\ge 0.70$ is considered a match.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Our best methods comparison with Re-invoke paper (Hybrid value = 0.9)",
+    "row_group": null,
+    "row_label": "Ours Retriever + re-ranker (k=10, 10 avg emb, w/ filtering)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "Ours Retriever + re-ranker (k=10, 10 avg emb, w/ filtering)"
+     },
+     {
+      "index": 1,
+      "group": "Re-Ranker",
+      "header": "Re-Ranker",
+      "direction": null,
+      "value": "gpt4o"
+     },
+     {
+      "index": 2,
+      "group": "nDCG",
+      "header": "nDCG",
+      "direction": null,
+      "value": "0.7416"
+     },
+     {
+      "index": 3,
+      "group": "Recall",
+      "header": "Recall",
+      "direction": null,
+      "value": "0.8398"
+     },
+     {
+      "index": 4,
+      "group": "mAP",
+      "header": "mAP",
+      "direction": null,
+      "value": "0.8173"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "nDCG",
+     "score": "0.7416"
+    },
+    {
+     "metric": "Recall",
+     "score": "0.8398"
+    },
+    {
+     "metric": "mAP",
+     "score": "0.8173"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.03986",
+   "sysk": "needleinanagentichaystack"
+  },
+  {
+   "m": "DiG-Plan",
+   "s": "0.729",
+   "n": 72.89999999999999,
+   "sd": "72.9",
+   "conv": true,
+   "mk": "edge set accuracy",
+   "mkname": "edge set accuracy",
+   "metric": "ToolF1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "ToolF1",
+    "why": "this row reports ToolF1; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding text explicitly states: 'DiG-Plan with Dream proposer achieves ToolF1 of 0.729 and EdgeRec of 0.268' on TaskBench-23, matching the claimed method, benchmark, metric, and score.",
+   "bq": "We evaluate on TaskBench-23~\\cite{DBLP:conf/nips/0001STZRY00Z24} and API-Bank~\\cite{DBLP:conf/emnlp/LiZ000YLHL23}, reporting end-to-end tool-graph metrics (ToolF1 and EdgeRec) and candidate-pool diagnostics (Pass@K, Oracle@K).",
+   "sq": "DiG-Plan with Dream proposer achieves ToolF1 of 0.729 and EdgeRec of 0.268, outperforming the AR two-stage baseline with ToolF1 of 0.661 and EdgeRec of 0.242, corresponding to a 10\\% relative improvement.",
+   "ev": [],
+   "paper": "DiG-Plan: Mitigating Early Commitment for Tool-Graph Planning via Diffusion Guid",
+   "arxiv": "2606.05728",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "Table~\\ref{tab:taskbench-main} reports end-to-end results on TaskBench-23 with $N{=}501$ and $K{=}1$. \nDiG-Plan with Dream proposer achieves ToolF1 of 0.729 and EdgeRec of 0.268, outperforming the AR two-stage baseline with ToolF1 of 0.661 and EdgeRec of 0.242, corresponding to a 10\\% relative improvement. \nSince single-tool instances do not require combinatorial search, performance differences mainly arise on chain and DAG instances; we therefore focus additional analyses on the compositional subset of $N{=}334$ instances.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Dream 7B proposer + Qwen2.5-7B-Instruct AR components",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.05728",
+   "sysk": "digplan"
+  },
+  {
+   "m": "Qwen3-32B residual-stream edge probe on TaskBench",
+   "s": "0.894",
+   "n": 89.4,
+   "sd": "89.4",
+   "conv": true,
+   "mk": "rouge l",
+   "mkname": "Rouge-L",
+   "metric": "AUROC",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "AUROC",
+    "why": "this row reports AUROC; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is a table row for TaskBench (single-shot) with AUROC values; the first score is 0.894, matching the claimed number. The surrounding text explicitly identifies this as the single-shot control/boundary case for the probe method on TaskBench.",
+   "bq": "vanishing where call order alone suffices \\citep{taskbench}",
+   "sq": "\n\\quad TaskBench (single-shot) & 0.894 & 0.888 & 0.891 & $-$.02 & 200 \\\\",
+   "ev": [
+    {
+     "quote": "positive on interactive multi-hop benchmarks \\citep{toolhop, complexfuncbench}, vanishing where call order alone suffices \\citep{taskbench} or transitive structure is absent \\citep{bfcl} --- and it reproduces on independently provided ground-truth DAGs \\citep{taskbench}.",
+     "roles": [
+      "locates_score",
+      "links_abbreviation",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\emph{TaskBench}: 200 single-shot planning instances; labels are TaskBench's \\emph{provided} per-instance dependency DAG, not our substring oracle (1{,}504 pairs, 556 direct$+$ / 802 transitive$+$).",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Tool-Call Dependency Structure is Linearly Decodable in LLM Agent Residual Strea",
+   "arxiv": "2605.25310",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "\\emph{TaskBench}: 200 single-shot planning instances; labels are TaskBench's \\emph{provided} per-instance dependency DAG, not our substring oracle (1{,}504 pairs, 556 direct$+$ / 802 transitive$+$).",
+   "fsq_bad": null,
+   "cpq": "\\emph{TaskBench}: 200 single-shot planning instances; labels are TaskBench's \\emph{provided} per-instance dependency DAG, not our substring oracle (1{,}504 pairs, 556 direct$+$ / 802 transitive$+$).",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": {
+    "caption": "The non-positional contribution behaves consistently with a non-positional account: large where call order is a weak proxy, attenuating as position-predictability rises, absent where position suffices or no transitive structure exists. Columns: direct / transitive AUROC, position-only basel",
+    "row_group": "Boundary cases --- contribution not testable, as predicted",
+    "row_label": "TaskBench (single-shot)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Benchmark",
+      "header": "Benchmark",
+      "direction": null,
+      "value": "TaskBench (single-shot)"
+     },
+     {
+      "index": 1,
+      "group": "Dir.",
+      "header": "Dir.",
+      "direction": null,
+      "value": "0.894"
+     },
+     {
+      "index": 2,
+      "group": "Tr.",
+      "header": "Tr.",
+      "direction": null,
+      "value": "0.888"
+     },
+     {
+      "index": 3,
+      "group": "Pos.",
+      "header": "Pos.",
+      "direction": null,
+      "value": "0.891"
+     },
+     {
+      "index": 4,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "-.02"
+     },
+     {
+      "index": 5,
+      "group": "N",
+      "header": "N",
+      "direction": null,
+      "value": "200"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Boundary cases --- contribution not testable, as predicted",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "Dir.",
+     "value": "0.894",
+     "group": "Dir.",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Tr.",
+     "value": "0.888",
+     "group": "Tr.",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "Pos.",
+     "value": "0.891",
+     "group": "Pos.",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "N",
+     "value": "200",
+     "group": "N",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Dir.",
+     "value": "0.894",
+     "group": "Dir."
+    },
+    {
+     "header": "Tr.",
+     "value": "0.888",
+     "group": "Tr."
+    },
+    {
+     "header": "Pos.",
+     "value": "0.891",
+     "group": "Pos."
+    },
+    {
+     "header": "",
+     "value": "-.02",
+     "group": ""
+    }
+   ],
+   "align_why": "None of the columns is labeled F1, so no column reports the benchmark’s own metric; the numeric columns appear to be paper-specific directional contributions (Dir., Tr., Pos., and the unlabeled residual).",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "A low-capacity edge probe on the residual stream of Qwen3-32B decodes the tool-call dependency graph well above both a Hewitt--Liang random-label control and a positional baseline.",
+    "claims_to_beat": "a Hewitt--Liang random-label control and a positional baseline",
+    "on_what": "the tool-call dependency graph decoded from the residual stream of Qwen3-32B",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3-32B",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.25310",
+   "sysk": "qwen332bresidualstreamedgeprobeontaskben"
+  },
+  {
+   "m": "SPIRAL",
+   "s": "83.61%",
+   "n": 83.61,
+   "sd": "83.6",
+   "conv": true,
+   "mk": "node f1",
+   "mkname": "Node F1",
+   "metric": "Overall Accuracy (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Overall Accuracy (%)",
+    "why": "this row reports Overall Accuracy (%); this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) IBM/SPIRAL",
+   "url": "IBM/SPIRAL",
+   "cov": "full",
+   "pushed": "2026-03-01T10:06:20Z",
+   "archived": false,
+   "stars": 13,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpted SPIRAL row contains three accuracy columns for each benchmark/model block, and the third value in the Llama 4 Maverick 17B block is 83.61, matching Overall Accuracy (%).",
+   "bq": "Our evaluation uses two benchmarks for complex, multi-step tool utilization from the TaskBench suite~\\cite{shen2024taskbench}: `dailylifeapis` and `huggingface`.",
+   "sq": "& \\textbf{SPIRAL} & \\bfseries \\datastd{95.77}{2.94} & \\bfseries \\datastd{78.79}{3.50} & \\bfseries \\datastd{83.61}{3.10} & \\bfseries \\datastd{99.06}{0.89} & \\bfseries \\datastd{88.38}{8.76} & \\bfseries \\datastd{92.18}{5.98} \\\\",
+   "ev": [
+    {
+     "quote": "Our evaluation uses two benchmarks for complex, multi-step tool utilization from the TaskBench suite~\\cite{shen2024taskbench}: `dailylifeapis` and `huggingface`.",
+     "roles": [
+      "names_benchmark",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\begin{tabular}{@{}llcccccc@{}}\n\\toprule\n& & \\multicolumn{3}{c}{\\textbf{DailyLifeAPIs}} & \\multicolumn{3}{c}{\\textbf{HuggingFace}} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "SPIRAL: Symbolic LLM Planning via Grounded and Reflective Search",
+   "arxiv": "2512.23167",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "\\caption{\n    Cascaded accuracy comparison on Llama 4, Phi 4, and Qwen 2.5. Each method was applied to the failures of a CoT (k=1) baseline. \n    We report the mean ± standard deviation over 5 runs with fixed seeds. The best result for each metric is highlighted in \\textbf{bold}.\n    \\textbf{Simp. Acc.}: Simple Task Acc. (\\%), \n    \\textbf{Comp. Acc.}: Complex Task Acc. (\\%), \n    \\textbf{Overall Acc.}: Overall Accuracy (\\%). Full hyperparameter details for all methods are listed in Appendix B.\n}",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Cascaded accuracy comparison on Llama 4, Phi 4, and Qwen 2.5. Each method was applied to the failures of a CoT (k=1) baseline. We report the mean ± standard deviation over 5 runs with fixed seeds. The best result for each metric is highlighted in bold. Simp. Acc.: Sim",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)3-5 (lr)6-8 Model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "Method",
+      "direction": null,
+      "value": "SPIRAL"
+     },
+     {
+      "index": 2,
+      "group": "DailyLifeAPIs",
+      "header": "Simp. Acc. (\\%)",
+      "direction": null,
+      "value": "series 95.772.94"
+     },
+     {
+      "index": 3,
+      "group": "DailyLifeAPIs",
+      "header": "Comp. Acc. (\\%)",
+      "direction": null,
+      "value": "series 78.793.50"
+     },
+     {
+      "index": 4,
+      "group": "DailyLifeAPIs",
+      "header": "Overall Acc. (\\%)",
+      "direction": null,
+      "value": "series 83.613.10"
+     },
+     {
+      "index": 5,
+      "group": "HuggingFace",
+      "header": "Simp. Acc. (\\%)",
+      "direction": null,
+      "value": "series 99.060.89"
+     },
+     {
+      "index": 6,
+      "group": "HuggingFace",
+      "header": "Comp. Acc. (\\%)",
+      "direction": null,
+      "value": "series 88.388.76"
+     },
+     {
+      "index": 7,
+      "group": "HuggingFace",
+      "header": "Overall Acc. (\\%)",
+      "direction": null,
+      "value": "series 92.185.98"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "DailyLifeAPIs & 3cHuggingFace",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "all baselines",
+    "on_what": "success rate in React ThinkBench, Logic-based ARC, ALFWorld, and Crosswords across all metrics",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "SPIRAL significantly outperforms all baselines in these environments, achieving the highest success rate in React ThinkBench, Logic-based ARC, ALFWorld, and Crosswords across all metrics.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "DeepSeek-V2.5; Llama 3.3 70B; Llama 4 Maverick 17B; Phi 4 14B; Qwen 2.5 72B",
+   "year": 2025,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.23167",
+   "sysk": "spiral"
+  },
+  {
+   "m": "Dynamic LR (Ours)",
+   "s": "43.3",
+   "n": 43.3,
+   "sd": "43.3",
+   "conv": false,
+   "mk": "edge f1",
+   "mkname": "Edge F1",
+   "metric": "Function Selection Accuracy (FSA), MRR, F$_1$",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Function Selection Acc",
+    "why": "this row reports Function Selection Accuracy (FSA), MRR, F$_1$; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "attribution never checked for this row",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — unresolved macro in the name",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": null,
+   "anote": null,
+   "bq": null,
+   "sq": "& \\cellcolor{verylightgray}Dynamic DR (\\ourscl) (Ours) & \\cellcolor{verylightgray}43.3&\\cellcolor{verylightgray}0.78 &\\cellcolor{verylightgray}\\bfu{0.56}\\\\",
+   "ev": [
+    {
+     "quote": "\\multirowcell{2}{\\textbf{Retrieval Method}} & \\multicolumn{3}{c}{\\textbf{TinyAgent}} & \\multicolumn{3}{c}{\\textbf{Taskbench-HF}} & \\multicolumn{3}{c}{\\textbf{Taskbench-MM}} \\\\",
+     "roles": [
+      "locates_score",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "We benchmark on four function calling datasets: \\emph{TinyAgent} \\citep{erdogan2024tinyagent}, \\emph{TaskBench DailyLife APIs}, \\emph{TaskBench HuggingFace}, and \\emph{TaskBench Multimedia} \\citep{shen2024taskbench}.",
+     "roles": [
+      "names_benchmark",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& \\cellcolor{verylightgray}Dynamic LR (\\oursnn) (Ours)  &  \\cellcolor{verylightgray}\\bfu{13.8}&\t\\cellcolor{verylightgray}\\bfu{0.75}\t&\\cellcolor{verylightgray}\\bfu{0.63}\\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "& \\cellcolor{verylightgray}Dynamic LR (\\oursnn) (Ours)  &  \\cellcolor{verylightgray}13.8&\t\\cellcolor{verylightgray}\\bfu{0.69}\t&\\cellcolor{verylightgray}\\bfu{0.55}\t&\\cellcolor{verylightgray}\\bfu{0.45}  & 0.49 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Dynamic Tool Dependency Retrieval for Lightweight Function Calling",
+   "arxiv": "2512.17052",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For each dataset, we set aside around 30\\% of the data for testing, while the rest is used as demonstration trajectories for tool retrieval and ICL methods.",
+   "fsq_bad": null,
+   "cpq": "For each dataset, we set aside around 30\\% of the data for testing, while the rest is used as demonstration trajectories for tool retrieval and ICL methods.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Retrieval performance for methods from different categories (QTS = Query-Tool Similarity, LR = Learned Retriever, DR = Dependency Retriever). QTS and LR categories are query-conditioned, while DR is history-conditioned. Our Dynamic methods are conditioned on both query and tool history, which yields",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 7,
+    "columns": [
+     {
+      "index": 0,
+      "group": "%",
+      "header": "%",
+      "direction": "higher_is_better",
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "FSA",
+      "direction": "lower_is_better",
+      "value": "Dynamic DR () (Ours)"
+     },
+     {
+      "index": 2,
+      "group": "3Fun. Sel.",
+      "header": "MRR",
+      "direction": "higher_is_better",
+      "value": "43.3"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": "F_1",
+      "direction": "higher_is_better",
+      "value": "0.78"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": "FSA",
+      "direction": "higher_is_better",
+      "value": "u0.56"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "[origin=c]90TinyAgent~~~~~~~",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen 3 0.6B",
+   "year": 2025,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.17052",
+   "sysk": "dynamiclrours"
+  },
+  {
+   "m": "AskToAct",
+   "s": "65.92%",
+   "n": 65.92,
+   "sd": "65.9",
+   "conv": true,
+   "mk": "parameter name f1",
+   "mkname": "Parameter Name F1",
+   "metric": "Clarification Performance Score (CPS)",
+   "sub": "fine_tuned",
+   "sub_why": "We fine-tune Qwen2.5-7B-Instruct on a dataset.",
+   "mnote": {
+    "kind": "other",
+    "label": "Clarification Performa",
+    "why": "this row reports Clarification Performance Score (CPS); this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quote says the fully fine-tuned variant reaches CPS 65.92%, which ",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) NUMB1234/AskToAct",
+   "url": "NUMB1234/AskToAct",
+   "cov": "mostly",
+   "pushed": "2025-10-24T07:00:13Z",
+   "archived": false,
+   "stars": 0,
+   "official": "yes",
+   "attr": "wrong_method",
+   "anote": "The quote says the fully fine-tuned variant reaches CPS 65.92%, which corresponds to AskToAct-Full-SFT-7B, not the generic method name AskToAct or the LoRA variant. The benchmark/context is TaskBench/xlam-IC intent clarification evaluation, and CPS is the correct metric.",
+   "bq": null,
+   "sq": "In particular, the fully fine-tuned variant reaches a CPS  of 65.92\\%, closely approaching the performance of SOTA LLMs such as GPT-4o.",
+   "ev": [
+    {
+     "quote": "To assess the generalization ability of our method, we test on Taskbench-IC, an out-of-domain (OOD) set that consists of entirely unseen API domains.",
+     "roles": [
+      "locates_score",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Our dataset is constructed based on two existing tool learning datasets: xlam-function-calling-60k and TaskBench.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\paragraph{Taskbench} In contrast, {TaskBench} defines three tool-use scenarios across distinct application domains:",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "AskToAct: Enhancing LLMs Tool Use via Self-Correcting Clarification",
+   "arxiv": "2503.01940",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "To assess the generalization ability of our method, we test on Taskbench-IC, an out-of-domain (OOD) set that consists of entirely unseen API domains.",
+   "fsq_bad": null,
+   "cpq": "To assess the generalization ability of our method, we test on Taskbench-IC, an out-of-domain (OOD) set that consists of entirely unseen API domains.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Comprehensive experiments demonstrate that \\textbf{\\textsc{AskToAct}} significantly outperforms existing approaches,  achieving above 57\\% accuracy in recovering critical unspecified intents and enhancing clarification efficiency by an average of 10.46\\% while maintaining high accuracy in tool invocation.",
+    "claims_to_beat": "existing approaches",
+    "on_what": "recovering critical unspecified intents, clarification efficiency, and tool invocation accuracy",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-7B-Instruct",
+   "year": 2025,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.01940",
+   "sysk": "asktoact"
+  },
+  {
+   "m": "DFSDT-EasyTool",
+   "s": "70.0",
+   "n": 70.0,
+   "sd": "70.0",
+   "conv": false,
+   "mk": "parameter name value f",
+   "mkname": "Parameter Name & Value F1",
+   "metric": "Success",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Success",
+    "why": "this row reports Success; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "unknown",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — unresolved macro in the name",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the GPT-4 section of the table on the TaskBench/ToolBench benchmark, and the final value in the DFSDT-\\method row is 70.0 under the Success metric. The method name corresponds to a real system variant (DFSDT with the method abbreviation rendered in LaTeX), not a sentence fragment.",
+   "bq": "\\caption{Results of LLMs on ToolBench. Win rate (denoted as \\textbf{Win}) is calculated by comparing each model with ChatGPT-ReACT. ",
+   "sq": "&DFSDT-\\method & \\textbf{76.5} & \\textbf{78.5} & \\textbf{76.0} & \\textbf{69.0} & \\underline{89.0} & \\textbf{64.0} & \\textbf{72.8}  & \\textbf{83.8}  & \\textbf{70.0}  \\",
+   "ev": [],
+   "paper": "EASYTOOL: Enhancing LLM-based Agents with Concise Tool Instruction",
+   "arxiv": "2401.06201",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "Apart from Retriever, all methods use the ground truth toolset to select tools.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Results of LLMs on ToolBench. Win rate (denoted as Win) is calculated by comparing each model with ChatGPT-ReACT. The win rate higher than 50\\% means the model performs better than ChatGPT-ReACT. Apart from Retriever, all methods use the ground truth toolset to select tools. The best",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2[0]*Model",
+      "header": "(lr)3-5 (lr)6-8 (lr)9-11",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2[0]*Method",
+      "header": "2[0]*Method",
+      "direction": null,
+      "value": "DFSDT-"
+     },
+     {
+      "index": 2,
+      "group": "I2-Category",
+      "header": "Pass",
+      "direction": null,
+      "value": "76.5"
+     },
+     {
+      "index": 3,
+      "group": "I2-Category",
+      "header": "Win",
+      "direction": null,
+      "value": "78.5"
+     },
+     {
+      "index": 4,
+      "group": "I2-Category",
+      "header": "Success",
+      "direction": null,
+      "value": "76.0"
+     },
+     {
+      "index": 5,
+      "group": "I3-Instruction",
+      "header": "Pass",
+      "direction": null,
+      "value": "69.0"
+     },
+     {
+      "index": 6,
+      "group": "I3-Instruction",
+      "header": "Win",
+      "direction": null,
+      "value": "89.0"
+     },
+     {
+      "index": 7,
+      "group": "I3-Instruction",
+      "header": "Success",
+      "direction": null,
+      "value": "64.0"
+     },
+     {
+      "index": 8,
+      "group": "Average",
+      "header": "Pass",
+      "direction": null,
+      "value": "72.8"
+     },
+     {
+      "index": 9,
+      "group": "Average",
+      "header": "Win",
+      "direction": null,
+      "value": "83.8"
+     },
+     {
+      "index": 10,
+      "group": "Average",
+      "header": "Success",
+      "direction": null,
+      "value": "70.0 \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "I2-Category & 3cI3-Instruction & 3cAverage",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-01",
+   "release": null,
+   "maker": null,
+   "pk": "2401.06201",
+   "sysk": "dfsdteasytool"
+  },
+  {
+   "m": "Skill Retrieval With Conformance Checking",
+   "s": "0.90",
+   "n": 0.9,
+   "sd": "0.90",
+   "conv": false,
+   "mk": "kendall s tau",
+   "mkname": "Kendall's tau",
+   "metric": "F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "F1",
+    "why": "this row reports F1; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "mfanisani/LLM4RPA",
+   "cov": "partial",
+   "pushed": "2023-10-22T16:30:38Z",
+   "archived": false,
+   "stars": 3,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted table row matches the claimed method exactly: 'ada-002 X Conformance Checking @ 3' with F1 = 0.90. This is the hybrid retrieval method described in the surrounding table, and the benchmark context is the TaskBench-related paper section citing it.",
+   "bq": "We conducted experiments using the TaskBench dataset, rephrasing 533 problems (queries) 5-6 times each to simulate scenarios where a similar problem requires a relevant solution from the skill library.",
+   "sq": "ada-002 X Conformance Checking @ 3 & 0.90 & 0.93 \\\\",
+   "ev": [
+    {
+     "quote": "We conducted experiments using the TaskBench dataset, rephrasing 533 problems (queries) 5-6 times each to simulate scenarios where a similar problem requires a relevant solution from the skill library.",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "For this task, ProcessTBench uses the \\texttt{GPT-4-0613} model.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Skill Learning Using Process Mining for Large Language Model Plan Generation",
+   "arxiv": "2410.12870",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We conducted experiments using the TaskBench dataset, rephrasing 533 problems (queries) 5-6 times each",
+   "fsq_bad": null,
+   "cpq": "To evaluate the feasibility of our skill learning method, we used conformance checking to compare the LLM-generated plans (traces) from ProcessTBench with the ground truth process models provided by TaskBench.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "F1 score and MRR for the four retrieval methods. The best result across each metric is highlighted in bold. The ada-002 X Conformance Checking @ 3 is the hybrid model described in Section~, with 3 nearest neighbors retrieved during the first stage. tab-search-overall",
+    "row_group": null,
+    "row_label": "ada-002 X Conformance Checking @ 3",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "ada-002 X Conformance Checking @ 3"
+     },
+     {
+      "index": 1,
+      "group": "F1",
+      "header": "F1",
+      "direction": null,
+      "value": "0.90"
+     },
+     {
+      "index": 2,
+      "group": "MRR",
+      "header": "MRR",
+      "direction": null,
+      "value": "0.93"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "F1",
+     "score": "0.90"
+    },
+    {
+     "metric": "MRR",
+     "score": "0.93"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4-0613",
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.12870",
+   "sysk": "skillretrievalwithconformancechecking"
+  },
+  {
+   "m": "mistral-7b-v0.3",
+   "s": "42.41 / 23.40",
+   "n": 42.41,
+   "sd": "42.4",
+   "conv": true,
+   "mk": "graph accuracy",
+   "mkname": "graph accuracy",
+   "metric": "n-F1 / v-F1 (Overall, Tool Parameter Prediction)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the Tool Parameter Prediction table for Hugging Face Tools. For mistral-7b-v0.3, the Overall scores are t-F1 42.41 and v-F1 23.40, exactly as claimed.",
+   "bq": "& mistral-7b-v0.3           & 29.18 & 13.19 & 46.18 & 26.09 & 45.49 & 28.73 & 42.41 & 23.40 \\\\",
+   "sq": "& mistral-7b-v0.3           & 29.18 & 13.19 & 46.18 & 26.09 & 45.49 & 28.73 & 42.41 & 23.40 \\\\",
+   "ev": [],
+   "paper": "TaskBench: Benchmarking Large Language Models for Task Automation",
+   "arxiv": "2311.18760",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Evaluation for parameter prediction of tools. t-F1 evaluate the pair of (task, parameter name), v-F1 evaluate the triple of (task, parameter name, parameter value).",
+    "row_group": "[origin=c]90Hugging Face Tools",
+    "row_label": "",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "mistral-7b-v0.3"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "29.18"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "13.19"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "46.18"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "26.09"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "45.49"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "28.73"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "42.41"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "23.40"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "[origin=c]90Hugging Face Tools",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "n-F1",
+     "score": "28.73"
+    },
+    {
+     "metric": "v-F1 (Overall",
+     "score": "42.41"
+    },
+    {
+     "metric": "Tool Parameter Prediction)",
+     "score": "23.40"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2023-11",
+   "release": null,
+   "maker": null,
+   "pk": "2311.18760",
+   "sysk": "mistral7bv03"
+  },
+  {
+   "m": "codellama-13b",
+   "s": "32.06 / 18.87",
+   "n": 32.06,
+   "sd": "32.1",
+   "conv": true,
+   "mk": "graph accuracy",
+   "mkname": "graph accuracy",
+   "metric": "n-F1 / v-F1 (Overall, Tool Parameter Prediction)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the Tool Parameter Prediction table for Hugging Face Tools, and the codellama-13b row has Overall t-F1/v-F1 = 32.06/18.87 exactly.",
+   "bq": "& codellama-13b             & 20.09 & 12.58 & 36.40 & 21.31 & 33.43 & 20.48 & 32.06 & 18.87 \\\\",
+   "sq": "& codellama-13b             & 20.09 & 12.58 & 36.40 & 21.31 & 33.43 & 20.48 & 32.06 & 18.87 \\\\",
+   "ev": [],
+   "paper": "TaskBench: Benchmarking Large Language Models for Task Automation",
+   "arxiv": "2311.18760",
+   "raw": null,
+   "renamed": null,
+   "board": {
+    "kind": "conflict",
+    "text": "official board #6 says 29.13 (v-F1) -- this row says 32.06 / 18.87",
+    "url": "https://github.com/microsoft/JARVIS/blob/main/taskbench/README.md"
+   },
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Evaluation for parameter prediction of tools. t-F1 evaluate the pair of (task, parameter name), v-F1 evaluate the triple of (task, parameter name, parameter value).",
+    "row_group": "[origin=c]90Hugging Face Tools",
+    "row_label": "",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "codellama-13b"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "20.09"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "12.58"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "36.40"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "21.31"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "33.43"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "20.48"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "32.06"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "18.87"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "[origin=c]90Hugging Face Tools",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "n-F1",
+     "score": "20.48"
+    },
+    {
+     "metric": "v-F1 (Overall",
+     "score": "32.06"
+    },
+    {
+     "metric": "Tool Parameter Prediction)",
+     "score": "18.87"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2023-11",
+   "release": null,
+   "maker": null,
+   "pk": "2311.18760",
+   "sysk": "code"
+  },
+  {
+   "m": "GraphSearch / BeamSearch / AdaptiveSearch / GreedySearch / SGC",
+   "s": "76.37",
+   "n": 76.37,
+   "sd": "76.4",
+   "conv": true,
+   "mk": "node f1",
+   "mkname": "Node F1",
+   "metric": "Node-F1 (n-F1)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Node-F1 (n-F1)",
+    "why": "this row reports Node-F1 (n-F1); this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "lm-sys/FastChat",
+   "cov": "unrelated",
+   "pushed": "2026-05-01T00:25:53Z",
+   "archived": false,
+   "stars": 39499,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The excerpt matches the GPT-3.5-turbo row, method SGC, with Node-F1 = 76.37. The surrounding table is TaskBench and the score is the first metric in the group, consistent with Node-F1.",
+   "bq": "We utilize four datasets across two task planning benchmarks: HuggingFace tasks, Multimedia tasks, and Daily Life API tasks from \\textbf{TaskBench} \\cite{shen2023taskbench}, as well as TMDB API tasks from \\textbf{RestBench} \\cite{song2023restgpt}.",
+   "sq": "& \\textbf{SGC} & 76.37 & 50.04 & 2.02 & 83.65 & 63.65 & 2.09 & 96.38 & 86.19 & 3.16 & 82.63 & 59.15 & 1.61 \\\\",
+   "ev": [
+    {
+     "quote": "We adopt the evaluation metric in TaskBench \\cite{shen2023taskbench} and HuggingGPT \\cite{shen2024hugginggpt}, i.e., Node F1-Score (\\textit{n-F1}) and Link F1-Score (\\textit{l-F1}), which measure the accuracy of invoked tasks and invoked dependencies, respectively.",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Can Graph Learning Improve Planning in LLM-based Agents?",
+   "arxiv": "2405.19119",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For the datasets from TaskBench, we split $3000$ samples for training and $500$ samples for testing, each containing an invocation path with at least two tasks.",
+   "fsq_bad": null,
+   "cpq": "For the datasets from TaskBench, we split $3000$ samples for training and $500$ samples for testing, each containing an invocation path with at least two tasks.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-3.5-turbo and GPT-4-turbo (also open-sourced LLMs: CodeLlama-13B(or 7B)-Instruct-hf, Mistral-7B-Instruct-v0.2, Vicuna-13B-v1.5, Baichuan2-13B-Chat)",
+   "year": 2024,
+   "when": "2024-05",
+   "release": null,
+   "maker": null,
+   "pk": "2405.19119",
+   "sysk": "graphsearchbeamsearchadaptivesearchgreed"
+  }
+ ],
+ "boards": [
+  {
+   "url": "https://github.com/microsoft/JARVIS/blob/main/taskbench/README.md",
+   "kind": "official",
+   "col_metric": "graph accuracy",
+   "by": "The page is published by the Microsoft JARVIS repository team (microsoft/JARVIS), i.e. the TaskBench authors/maintainers.",
+   "at": "2026-08-11",
+   "n": 17,
+   "only": 17,
+   "col": "R1",
+   "e": [
+    {
+     "s": "60.84",
+     "sys": "gpt-4",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "49.66",
+     "sys": "gpt-3.5-turbo",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "49.23",
+     "sys": "text-davinci-003",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "48.85",
+     "sys": "claude-2",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "44.75",
+     "sys": "vicuna-13b-v1.5",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "44.46",
+     "sys": "codellama-13b",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "43.76",
+     "sys": "codellama-7b",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "39.46",
+     "sys": "vicuna-7b-v1.5",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "37.85",
+     "sys": "longchat-7b-v1.5",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "35.87",
+     "sys": "wizardlm-13b",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "35.73",
+     "sys": "nous-hermes-13b",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "34.51",
+     "sys": "llama-2-7b-chat",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "31.27",
+     "sys": "vicuna-33b-v1.3",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "30.94",
+     "sys": "mpt-7b-chat",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "26.16",
+     "sys": "llama-2-13b-chat",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "20.41",
+     "sys": "baichuan-13b-chat",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    },
+    {
+     "s": "16.64",
+     "sys": "internlm-chat-7b",
+     "rank": null,
+     "match": null,
+     "agrees": null,
+     "pscore": null
+    }
+   ]
+  }
+ ],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 0,
+ "legitimacy": "ok",
+ "independent_adopters": 8,
+ "official": true,
+ "board_failed": null
+}

@@ -1,0 +1,53 @@
+Patch against DataSTORM, https://github.com/stanford-oval/DataSTORM,
+commit 29ba2031290e40a388ce548582d4e43bbac05d72. DataSTORM is licensed under the Apache License,
+Version 2.0. The lines below marked + and - are modifications of DataSTORM source files made for
+the paper "Generalization Beyond Coding": the reasoning effort is always sent and defaults to medium.
+The unmarked lines are quoted from DataSTORM for context. DataSTORM's NOTICE file reads:
+
+    DataSTORM
+    Copyright 2026 Stanford Open Virtual Assistant Lab
+
+    Licensed under the Apache License, Version 2.0 (the "License");
+    you may not use this file except in compliance with the License.
+    You may obtain a copy of the License at
+
+        http://www.apache.org/licenses/LICENSE-2.0
+
+    This product includes software developed at the Stanford Open Virtual
+    Assistant Lab as part of the STORM and Co-STORM projects
+    (https://github.com/stanford-oval/storm), previously distributed under the
+    MIT License, Copyright (c) 2024 Stanford Open Virtual Assistant Lab.
+    Portions of knowledge_storm/collaborative_storm/ derive from that work.
+
+diff --git a/knowledge_storm/langfuse_llm.py b/knowledge_storm/langfuse_llm.py
+index 7dcf8b6..b740806 100644
+--- a/knowledge_storm/langfuse_llm.py
++++ b/knowledge_storm/langfuse_llm.py
+@@ -454,9 +454,10 @@ async def call_llm_with_structured_output(
+             _m = re.search(r"gpt-5\.(\d+)", _model_id)
+             llm.reasoning_effort = "low" if (_m and int(_m.group(1)) >= 4) else "minimal"
+         # DATASTORM_REASONING_EFFORT pins the effort explicitly (e.g. to the operating point the
+-        # other arm of an experiment runs at); unset keeps the rule above.
+-        if os.getenv("DATASTORM_REASONING_EFFORT"):
+-            llm.reasoning_effort = os.getenv("DATASTORM_REASONING_EFFORT")
++        # other arm of an experiment runs at). Fail-closed (patch 0002): when the variable is
++        # UNSET the call sends "medium"; only an explicitly EMPTY value omits the field.
++        _pinned_effort = os.environ.get("DATASTORM_REASONING_EFFORT", "medium").strip()
++        llm.reasoning_effort = _pinned_effort or None
+ 
+         # Check cache first if enabled and we have a redis connection
+         # Caching is disabled for non-zero temperature models because their outputs are non-deterministic
+@@ -695,9 +696,10 @@ async def call_llm_with_structured_output_readonly(
+         _m = re.search(r"gpt-5\.(\d+)", _model_id)
+         llm.reasoning_effort = "low" if (_m and int(_m.group(1)) >= 4) else "minimal"
+         # DATASTORM_REASONING_EFFORT pins the effort explicitly (e.g. to the operating point the
+-        # other arm of an experiment runs at); unset keeps the rule above.
+-        if os.getenv("DATASTORM_REASONING_EFFORT"):
+-            llm.reasoning_effort = os.getenv("DATASTORM_REASONING_EFFORT")
++        # other arm of an experiment runs at). Fail-closed (patch 0002): when the variable is
++        # UNSET the call sends "medium"; only an explicitly EMPTY value omits the field.
++        _pinned_effort = os.environ.get("DATASTORM_REASONING_EFFORT", "medium").strip()
++        llm.reasoning_effort = _pinned_effort or None
+ 
+     # Cache read (deterministic models only)
+     if llm.temperature == 0.0 or (llm.model_name and "gpt-5" in llm.model_name) or (getattr(llm, "deployment_name", None) and "gpt-5" in getattr(llm, "deployment_name", "")):  # pragma: no cover

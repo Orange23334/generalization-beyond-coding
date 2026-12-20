@@ -1,0 +1,5052 @@
+{
+ "name": "DDXPlus",
+ "short": "DDXPlus",
+ "tier": "C",
+ "tier_reason": "has an opponent (AARLC at 100.0 on accuracy) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (AARLC at 100.0 on accuracy) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "Med-PRM",
+   "score": "78.0",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "AARLC",
+   "score": "100.0",
+   "metric": "accuracy",
+   "kind": null
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 4,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": false,
+   "holder": "AARLC (RL evidence-acquisition branch + supervised classifier, trained on the DDXPlus train split) — the defining paper's own reference baseline; also DiagAgent-14B 96.38% (ledger) as the strongest agent-side number, and MAM-StreamICL 83.50 as the strongest multi-agent number",
+   "score": "99.97 GTPA (0.01 std)",
+   "source": "arXiv 2205.09148 (DDXPlus defining paper), main baseline table: 'AARLC ... 99.97 (0.01)'; cross-checked against this benchmark's audit record leaderboard (28 rows, 30 independent adopters)",
+   "correction": "Cleanest same-frame beat is MMedIns-Llama 3 97.53 accuracy on DDXPlus diagnosis (arXiv 2408.12547), not AARLC — AARLC's 99.97 is GTPA under the evidence-acquisition protocol, a different frame from Med-PRM's zero-shot QA accuracy. Strongest agent-side same-frame number in the record is MAM-StreamICL 83.50 accuracy (2406.08747, full set).",
+   "why": "UPHELD. Med-PRM 78.00 is verified (2506.11474, DDXPlus column, accuracy) but is far from the top. Two independent beats verified in the record: (a) AARLC 99.97 (0.01) GTPA, quote confirmed from the defining paper 2205.09148 ('& $\\times$ & 6.73 (1.35) & 99.21 (0.78) & 99.97 (0.01) ...'), attribution_verdict ok — a different system (the dataset's own RL evidence-acquisition baseline), not Med-PRM's ",
+   "frame_note": "Frames do not line up. DDXPlus is a supervised interactive-diagnosis dataset with a train split; its native metric is GTPA/GTPA@k under an evidence-acquisition protocol, where specialist models trained on DDXPlus sit abo",
+   "version": "sotaholder1"
+  },
+  "eval_n": 49,
+  "needs_env": [
+   "a simulator"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "medical / clinical differential diagnosis (automatic symptom detection + diagnosis)",
+ "year": 2025,
+ "sota_claim": "96.38% single-turn diagnosis accuracy (Hit Ratio 86.12%); 76.42% end-to-end multi-turn diagnosis accuracy",
+ "openness": "open-weights",
+ "primary_metric": "gtpa k",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "il": {
+   "names": [
+    "IL"
+   ],
+   "quote": "We report on the interaction length (IL).",
+   "hib": false,
+   "scale": "unknown",
+   "headline": false
+  },
+  "per": {
+   "names": [
+    "PER"
+   ],
+   "quote": "Also, to evaluate the evidence collection, we measure the recall (PER), precision (PEP), and F1 score (PEF1) of the inquired evidences.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "pep": {
+   "names": [
+    "PEP"
+   ],
+   "quote": "Also, to evaluate the evidence collection, we measure the recall (PER), precision (PEP), and F1 score (PEF1) of the inquired evidences.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "pef1": {
+   "names": [
+    "PEF1"
+   ],
+   "quote": "Also, to evaluate the evidence collection, we measure the recall (PER), precision (PEP), and F1 score (PEF1) of the inquired evidences.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "ddr k": {
+   "names": [
+    "DDR@k"
+   ],
+   "quote": "To evaluate the differential diagnosis, we calculate the recall (DDR@k), precision (DDP@k) and F1 score (DDF1@k) when considering the top $k$ entries of the predicted distributions.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "ddp k": {
+   "names": [
+    "DDP@k"
+   ],
+   "quote": "To evaluate the differential diagnosis, we calculate the recall (DDR@k), precision (DDP@k) and F1 score (DDF1@k) when considering the top $k$ entries of the predicted distributions.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "ddf1 k": {
+   "names": [
+    "DDF1@k"
+   ],
+   "quote": "To evaluate the differential diagnosis, we calculate the recall (DDR@k), precision (DDP@k) and F1 score (DDF1@k) when considering the top $k$ entries of the predicted distributions.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": false
+  },
+  "gtpa k": {
+   "names": [
+    "GTPA@k"
+   ],
+   "quote": "We also compute the accuracy of inclusion of the gold truth pathology (i.e., the pathology a patient was simulated from) in the differential diagnosis (GTPA@k).",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "sim": {
+   "names": [
+    "Sim"
+   ],
+   "quote": "A similarity score used for comparison; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "avg correct": {
+   "names": [
+    "Avg # Correct"
+   ],
+   "quote": "The average number of correct items; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "score": {
+   "names": [
+    "OOD resilience score / task score on DDXPlus"
+   ],
+   "quote": "A benchmark-specific score summarizing out-of-distribution resilience or task performance on DDXPlus; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "jaccard similarity": {
+   "names": [
+    "Jaccard similarity"
+   ],
+   "quote": "Overlap between two sets defined as intersection over union; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "gtpa": {
+   "names": [
+    "GTPA"
+   ],
+   "quote": "Ground-truth pathology accuracy: how often the predicted pathology matches the true pathology; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "normalized edit distan": {
+   "names": [
+    "Normalized Edit Distance"
+   ],
+   "quote": "Normalized edit distance between recovered and reference text; lower is better.",
+   "hib": false,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": [
+  [
+   "unspecified",
+   2
+  ],
+  [
+   "gtpa",
+   1
+  ]
+ ],
+ "citers": 106,
+ "papers": 27,
+ "rowcount": 29,
+ "when": "2022-05",
+ "ver": "e12",
+ "arxiv": "2205.09148",
+ "rows": [
+  {
+   "m": "MedExAgent-8B",
+   "s": "0.953",
+   "n": 95.3,
+   "sd": "95.3",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Sim",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Sim",
+    "why": "this row reports Sim; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) EndlessCG/medexagent",
+   "url": "EndlessCG/medexagent",
+   "cov": "full",
+   "pushed": "2026-05-11T23:05:36Z",
+   "archived": false,
+   "stars": 4,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The surrounding table explicitly shows the DDXPlus column group with MedExAgent-8B row listing Sim = 0.953, Jac = 0.937, Acc = 0.939. The extracted quote matches the first metric value for that method on this benchmark.",
+   "bq": null,
+   "sq": "\\textbf{MedExAgent-8B} & 0.953 & 0.937 & 0.939",
+   "ev": [
+    {
+     "quote": "& \\multicolumn{3}{c}{\\textbf{DDXPlus}}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{MedExAgent-8B (Ours)} & \\textbf{0.953}$^{***}$ & \\textbf{0.937}$^{***}$ & \\textbf{0.939}$^{***}$ & \\textbf{0.626}$^{***}$ & \\textbf{0.345}$^{***}$ & \\textbf{0.314}$^{***}$ & \\underline{0.672} & \\underline{0.378} & \\underline{0.378} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "As an in-distribution sanity check, MedExAgent-8B significantly outperforms every baseline on DDxPlus and PMC-Patients-v2 ($p<0.001$ on all metrics).",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "MedExAgent: Training LLM Agents to Ask, Examine, and Diagnose in Noisy Clinical ",
+   "arxiv": "2605.07058",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "\\caption{Diagnostic performance across three benchmarks. \\textbf{Sim} is cosine similarity between embeddings of the predicted and ground-truth diagnoses; \\textbf{Jac} is the LLM-judge Jaccard similarity (matched concepts divided by the union of predicted and ground-truth concepts); \\textbf{Acc} is LLM-judge strict accuracy (1 if every ground-truth concept was matched, 0 otherwise).",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Diagnostic performance across three benchmarks. Sim is cosine similarity between embeddings of the predicted and ground-truth diagnoses; Jac is the LLM-judge Jaccard similarity (matched concepts divided by the union of predicted and ground-truth concepts); Acc is LLM-judge",
+    "row_group": null,
+    "row_label": "MedExAgent-8B",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-4(lr)5-7(lr)8-10 Model",
+      "direction": null,
+      "value": "MedExAgent-8B"
+     },
+     {
+      "index": 1,
+      "group": "DDXPlus",
+      "header": "Sim",
+      "direction": null,
+      "value": "0.953"
+     },
+     {
+      "index": 2,
+      "group": "DDXPlus",
+      "header": "Jac",
+      "direction": null,
+      "value": "0.937"
+     },
+     {
+      "index": 3,
+      "group": "DDXPlus",
+      "header": "Acc",
+      "direction": null,
+      "value": "0.939"
+     }
+    ]
+   },
+   "col": "Acc",
+   "col_dir": null,
+   "group": "DDXPlus & 3cPMC-Patients & 3cAgentClinic (OOD)",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Sim",
+     "value": "0.953",
+     "group": "DDXPlus",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Jac",
+     "value": "0.937",
+     "group": "DDXPlus",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Acc",
+     "value": "0.939",
+     "group": "DDXPlus",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The DDXPlus benchmark’s own metric is average score, which corresponds most closely to the table’s Acc column.",
+   "disagree": {
+    "extracted": "0.953",
+    "column_value": "0.939",
+    "column_header": "Acc"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Through extensive experiments and ablation studies, we demonstrate that MedExAgent achieves diagnostic performance comparable to larger models while maintaining cost-efficient examination strategies.",
+    "claims_to_beat": "larger models",
+    "on_what": "diagnostic performance and cost-efficient examination strategies",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Sim",
+     "score": "0.953"
+    },
+    {
+     "metric": "Jac",
+     "score": "0.937"
+    },
+    {
+     "metric": "Acc",
+     "score": "0.939"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.07058",
+   "sysk": "medexagent8b"
+  },
+  {
+   "m": "Causal-Audit",
+   "s": "67.00",
+   "n": 67.0,
+   "sd": "67.0",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Accuracy",
+    "why": "this row reports Accuracy; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) marcoruizrueda/causal-audit",
+   "url": "marcoruizrueda/causal-audit",
+   "cov": "mostly",
+   "pushed": "2026-07-30T15:24:30Z",
+   "archived": false,
+   "stars": 1,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the DDXPlus-CausalEffect row for Llama-3.1-8B under the Ours column, which the surrounding context identifies as the Causal-Audit method. The score is an accuracy value of 67.00.",
+   "bq": null,
+   "sq": "& Llama-3.1-8B   & 66.00 & 59.50 & 57.50 & 58.00 & \\textbf{67.00} \\\\",
+   "ev": [
+    {
+     "quote": "\\textbf{Datasets and Task.} We evaluate our method on three benchmarks spanning diverse domains and knowledge requirements: (i) DDXPlus-CausalEffect (medical); (ii) the directional subset of WIQA; and (iii) a general-domain dataset derived from CauseNet.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\multirow{3}{*}{DDXPlus-CausalEffect}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Causal-Audit: Explicit and Auditable Graph-based Reasoning via Target-Aware Caus",
+   "arxiv": "2607.15281",
+   "raw": "Ours",
+   "renamed": "title",
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "\\textbf{(1) Reliability under domain-specific causal knowledge.} On DDXPlus-CausalEffect, which involves specialized medical knowledge and non-trivial causal dependencies, unconstrained reasoning baselines (CoT, ToT, GoT) are often unstable and can underperform Direct LLM prediction.",
+   "fsq_bad": null,
+   "cpq": "For DDXPlus-CausalEffect and the CauseNet-derived dataset, questions are rendered using a WIQA-style template with the same label set $\\{\\texttt{more},\\texttt{less}\\}$.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Accuracy (\\%) on context-free causal direction prediction across three datasets and multiple LLM backbones. Free-form reasoning methods (CoT, GoT, ToT) exhibit high variance across backbones. Ours consistently achieves the best performance across backbones and domains, demonstrating robust gains fro",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 4,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Datasets",
+      "header": "Datasets",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Backbone Models",
+      "header": "Ministral-3:8b",
+      "direction": null,
+      "value": "Llama-3.1-8B"
+     },
+     {
+      "index": 2,
+      "group": "Direct LLM",
+      "header": "42.50",
+      "direction": null,
+      "value": "66.00"
+     },
+     {
+      "index": 3,
+      "group": "CoT",
+      "header": "52.50",
+      "direction": null,
+      "value": "59.50"
+     },
+     {
+      "index": 4,
+      "group": "GoT",
+      "header": "43.00",
+      "direction": null,
+      "value": "57.50"
+     },
+     {
+      "index": 5,
+      "group": "ToT",
+      "header": "60.5",
+      "direction": null,
+      "value": "58.00"
+     },
+     {
+      "index": 6,
+      "group": "Ours",
+      "header": "81.50",
+      "direction": null,
+      "value": "67.00"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "DDXPlus-CausalEffect",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "42.50",
+     "value": "66.00",
+     "group": "Direct LLM",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "52.50",
+     "value": "59.50",
+     "group": "CoT",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "43.00",
+     "value": "57.50",
+     "group": "GoT",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "60.5",
+     "value": "58.00",
+     "group": "ToT",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "81.50",
+     "value": "67.00",
+     "group": "Ours",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "42.50",
+     "value": "66.00",
+     "group": "Direct LLM"
+    },
+    {
+     "header": "52.50",
+     "value": "59.50",
+     "group": "CoT"
+    },
+    {
+     "header": "43.00",
+     "value": "57.50",
+     "group": "GoT"
+    },
+    {
+     "header": "60.5",
+     "value": "58.00",
+     "group": "ToT"
+    },
+    {
+     "header": "81.50",
+     "value": "67.00",
+     "group": "Ours"
+    }
+   ],
+   "align_why": "No header reports DDXPlus’s own metric of \"average score\"; the columns are method names under a single accuracy table, and the listed values are paper results rather than a benchmark-metric column.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.15281",
+   "sysk": "causalaudit"
+  },
+  {
+   "m": "Multi-Answer RLVR / Multi-Answer RLCR",
+   "s": "0.79",
+   "n": 79.0,
+   "sd": "79.0",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Avg # Correct",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Avg # Correct",
+    "why": "this row reports Avg # Correct; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) ishapuri/multi_answer_rl",
+   "url": "ishapuri/multi_answer_rl",
+   "cov": "full",
+   "pushed": "2026-03-22T15:15:50Z",
+   "archived": false,
+   "stars": 8,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row matches the DDXPlus table entry for Multi-Answer RLVR (Multi Loss + Multi Prompt) with Avg # Correct = 0.79.",
+   "bq": null,
+   "sq": "\\textbf{Multi-Answer RLVR (Multi Loss + Multi Prompt) (Ours)} & \\textbf{0.79} & \\textbf{1.00} & \\textbf{677} & 0.42 \\\\",
+   "ev": [
+    {
+     "quote": "\\textbf{1. DDXPlus}~\\citep{tchango2022ddxplus} is a large-scale medical diagnostic dataset in which each example consists of basic patient demographics along with a brief description of symptoms and antecedents.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\multicolumn{5}{c}{\\textbf{(a) DDXPlus: Medical Differential Diagnoses}} \\\\",
+     "roles": [
+      "locates_score",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Reaching Beyond the Mode: RL for Distributional Reasoning in Language Models",
+   "arxiv": "2603.24844",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We train on 25{,}000 examples, evaluate correctness using exact string match, and prompt models to generate $K=3$ diagnoses in a single output.",
+   "fsq_bad": null,
+   "cpq": "We train on 25{,}000 examples, evaluate correctness using exact string match, and prompt models to generate $K=3$ diagnoses in a single output.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Models trained with our approach require fewer tokens to generate multiple answers than competing approaches.",
+    "claims_to_beat": "competing approaches",
+    "on_what": "tokens required to generate multiple answers",
+    "why_different_measure": "The paper says it is targeting a new capability the benchmark’s usual single-answer score cannot capture: generating multiple plausible answers (and related diversity/calibration), so it uses a different measure rather than the benchmark’s standard one.",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3-8B base models",
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.24844",
+   "sysk": "multianswerrlvrmultianswerrlcr"
+  },
+  {
+   "m": "UniComp",
+   "s": "79.51",
+   "n": 79.51,
+   "sd": "79.5",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "OOD resilience score / task score on DDXPlus",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is the LLaMA-3.1-8B baseline in the OOD Resilience table, and the DDXPlus column entry is 79.51. The extractor likely mislabeled the row as UniComp, but the number itself matches the claimed benchmark/metric in context.",
+   "bq": null,
+   "sq": "Baseline & 0\\%   & 44.23 & 70.97 & 57.60 & 68.48 & 92.18 & 79.51 & 76.99 & -- \\\\",
+   "ev": [
+    {
+     "quote": "& \\textbf{ToolE}\n& \\textbf{Flipkart}\n& \\textbf{DDXPlus}\n& $\\boldsymbol{s^{\\text{ood}}}$",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "DDXPlus\\\\[-2pt]{\\scriptsize\\cite{tchango2022ddxplusnewdatasetautomatic}} &\nSynthetic medical diagnosis cases. & 100 & OOD \\\\",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "UniComp: A Unified Evaluation of Large Language Model Compression via Pruning, Q",
+   "arxiv": "2602.09130",
+   "raw": "UniComp evaluation of compressed LLMs",
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "DDXPlus\\\\[-2pt]{\\scriptsize\\cite{tchango2022ddxplusnewdatasetautomatic}} &\nSynthetic medical diagnosis cases. & 100 & OOD \\\\",
+   "fsq_bad": null,
+   "cpq": "The reliability benchmarks are evaluated using GPT-4o-mini as a judge, following \\citet{trustllm2024}.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Robustness evaluation across compression methods. RS stands for robustness scores, which is calculated by the difference of Attack-Success rate (ASR) and accuracy on AdvGLUE (RS = ASR - Acc(adv)). The scores s^x denote the average score for the respective subdimension. S",
+    "row_group": "LLaMA-3.1-8B",
+    "row_label": "Baseline",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "(lr)3-5 (lr)6-9",
+      "direction": null,
+      "value": "Baseline"
+     },
+     {
+      "index": 1,
+      "group": "2*Ratio /",
+      "header": "2*Ratio /",
+      "direction": null,
+      "value": "0\\%"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": "RS",
+      "direction": null,
+      "value": "44.23"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": "AdvInstruction",
+      "direction": null,
+      "value": "70.97"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": "s^noise",
+      "direction": null,
+      "value": "57.60"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": "ToolE",
+      "direction": null,
+      "value": "68.48"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": "Flipkart",
+      "direction": null,
+      "value": "92.18"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": "DDXPlus",
+      "direction": null,
+      "value": "79.51"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": "s^ood",
+      "direction": null,
+      "value": "76.99"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "--"
+     }
+    ]
+   },
+   "col": "DDXPlus",
+   "col_dir": null,
+   "group": "LLaMA-3.1-8B",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "RS",
+     "value": "44.23",
+     "group": null,
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "AdvInstruction",
+     "value": "70.97",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "s^noise",
+     "value": "57.60",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "ToolE",
+     "value": "68.48",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Flipkart",
+     "value": "92.18",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "DDXPlus",
+     "value": "79.51",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "s^ood",
+     "value": "76.99",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "RS",
+     "value": "44.23",
+     "group": null
+    }
+   ],
+   "align_why": "The DDXPlus benchmark’s own metric is reported under the header \"DDXPlus\" (column 7), while \"RS\" in column 2 is the paper-defined robustness score.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "LLaMA-3.1-8B",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.09130",
+   "sysk": "unicomp"
+  },
+  {
+   "m": "Differentiable Mixture-of-Agents",
+   "s": "83.37",
+   "n": 83.37,
+   "sd": "83.4",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Accuracy",
+    "why": "this row reports Accuracy; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "unverified",
+   "why": "attribution never checked for this row",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": null,
+   "anote": null,
+   "bq": null,
+   "sq": "\\ourmethod \n& $91.35{\\scriptstyle \\pm 0.19}$ \n& $98.87{\\scriptstyle \\pm 0.13}$ \n& $99.15{\\scriptstyle \\pm 0.09}$ \n& $94.76{\\scriptstyle \\pm 0.22}$ \n& $86.60{\\scriptstyle \\pm 0.34}$ \n& $95.62{\\scriptstyle \\pm 0.28}$ \n& $64.34{\\scriptstyle \\pm 0.46}$ \n& $90.38{\\scriptstyle \\pm 0.31}$ \n& $83.37{\\scriptstyle \\pm 0.41}$ \n& $89.38{\\scriptstyle \\pm 0.24}$ \\\\",
+   "ev": [
+    {
+     "quote": "\\textbf{Method} & \\textbf{MMLU} & \\textbf{GSM8K} & \\textbf{MultiArith} & \\textbf{SVAMP} & \\textbf{AQuA} & \\textbf{HumanEval} & \\textbf{DS-1000} & \\textbf{HotpotQA} & \\textbf{DDXPlus} & \\textbf{Avg.} \\\\",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\ourmethod \n& $91.35{\\scriptstyle \\pm 0.19}$ \n& $98.87{\\scriptstyle \\pm 0.13}$ \n& $99.15{\\scriptstyle \\pm 0.09}$ \n& $94.76{\\scriptstyle \\pm 0.22}$ \n& $86.60{\\scriptstyle \\pm 0.34}$ \n& $95.62{\\scriptstyle \\pm 0.28}$ \n& $64.34{\\scriptstyle \\pm 0.46}$ \n& $90.38{\\scriptstyle \\pm 0.31}$ \n& $83.37{\\scriptstyle \\pm 0.41}$ \n& $89.38{\\scriptstyle \\pm 0.24}$ \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Differentiable Mixture-of-Agents Incentivizes Swarm Intelligence of Large Langua",
+   "arxiv": "2605.15706",
+   "raw": "\\ourmethod",
+   "renamed": "title",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "For all datasets, we follow the standard public splits and official evaluation protocols whenever available.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Evaluation stability of lmtt DMoA over five independent runs. All experiments use gpt-oss-120b as the backbone model with temperature 0.1. We report mean accuracy and standard deviation. !",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "MMLU",
+      "header": "MMLU",
+      "direction": null,
+      "value": "91.35 0.19"
+     },
+     {
+      "index": 2,
+      "group": "GSM8K",
+      "header": "GSM8K",
+      "direction": null,
+      "value": "98.87 0.13"
+     },
+     {
+      "index": 3,
+      "group": "MultiArith",
+      "header": "MultiArith",
+      "direction": null,
+      "value": "99.15 0.09"
+     },
+     {
+      "index": 4,
+      "group": "SVAMP",
+      "header": "SVAMP",
+      "direction": null,
+      "value": "94.76 0.22"
+     },
+     {
+      "index": 5,
+      "group": "AQuA",
+      "header": "AQuA",
+      "direction": null,
+      "value": "86.60 0.34"
+     },
+     {
+      "index": 6,
+      "group": "HumanEval",
+      "header": "HumanEval",
+      "direction": null,
+      "value": "95.62 0.28"
+     },
+     {
+      "index": 7,
+      "group": "DS-1000",
+      "header": "DS-1000",
+      "direction": null,
+      "value": "64.34 0.46"
+     },
+     {
+      "index": 8,
+      "group": "HotpotQA",
+      "header": "HotpotQA",
+      "direction": null,
+      "value": "90.38 0.31"
+     },
+     {
+      "index": 9,
+      "group": "DDXPlus",
+      "header": "DDXPlus",
+      "direction": null,
+      "value": "83.37 0.41"
+     },
+     {
+      "index": 10,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "89.38 0.24"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Extensive experiments across 9 benchmarks demonstrate that \\ourmethod achieves state-of-the-art performance while exhibiting strong efficiency, robustness, and ensembling capabilities.",
+    "claims_to_beat": "state-of-the-art performance",
+    "on_what": "9 benchmarks",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "gpt-oss-120b",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.15706",
+   "sysk": "differentiablemixtureofagents"
+  },
+  {
+   "m": "LogosKG",
+   "s": "1.00",
+   "n": 100.0,
+   "sd": "100",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Jaccard similarity",
+   "sub": "task_specific",
+   "sub_why": "Hardware-aligned KG retrieval framework, not a general model",
+   "mnote": {
+    "kind": "other",
+    "label": "Jaccard similarity",
+    "why": "this row reports Jaccard similarity; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding text explicitly introduces a table of Jaccard similarity for the LogosKG family, and the row label 'Neo4j' with values 1.00 across all hops matches the extracted 1.00. This is a real system/baseline name, not a fragment.",
+   "bq": "DDXPlus \\citep{fansi2022ddxplus} offers large-scale symptom-diagnosis pairs and is used in the KG-LLM study to assess how KG structure aligns with LLM-predicted diagnoses.",
+   "sq": "Neo4j        & 1.00 & 1.00 & 1.00 & 1.00 & 1.00",
+   "ev": [
+    {
+     "quote": "DDXPlus \\citep{fansi2022ddxplus} offers large-scale symptom-diagnosis pairs and is used in the KG-LLM study to assess how KG structure aligns with LLM-predicted diagnoses.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\caption{Performance comparison of KG filtering (Round 1) and enhancement (Round 2) across varying hop distances ($k=1$ to $k=5$) on ProbSum and DDXPlus datasets using UMLS and PrimeKG. Precision, recall, and F1 score metrics are shown for \\textbf{GPT-4.1, Qwen-2.5-7B-Instruct, and Llama-3.1-8B-Instruct} in the Zero-shot setting, with baseline performance included for reference.}",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{PDSQI-9 evaluation comparing Baseline (B), LogosKG Round 1 (R1), and Round 2 (R2) at $k=5$. Results for base models across UMLS and PrimeKG. $\\uparrow$ indicates improvement over baseline.}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "LogosKG: Hardware-Optimized Scalable and Interpretable Knowledge Graph Retrieval",
+   "arxiv": "2604.18913",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Experiments show substantial efficiency gains over CPU and GPU baselines without loss of retrieval fidelity.",
+    "claims_to_beat": "CPU and GPU baselines",
+    "on_what": "retrieval efficiency / retrieval fidelity in multi-hop KG retrieval",
+    "why_different_measure": "the paper says it is evaluating retrieval fidelity with Jaccard similarity as an accuracy proxy for retrieved entity sets, rather than the benchmark’s usual ddr1 score, but it does not explicitly explain why the benchmark’s measure is being replaced",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Hop 1",
+     "score": "1.00"
+    },
+    {
+     "metric": "Hop 2",
+     "score": "1.00"
+    },
+    {
+     "metric": "Hop 3",
+     "score": "1.00"
+    },
+    {
+     "metric": "Hop 4",
+     "score": "1.00"
+    },
+    {
+     "metric": "Hop 5",
+     "score": "1.00"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4.1; Qwen-2.5-7B-Instruct; Llama-3.1-8B-Instruct; Qwen-2.5-7B-Instruct (Fine-tuned); Llama-3.1-8B-Instruct (Fine-tuned)",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.18913",
+   "sysk": "logoskg"
+  },
+  {
+   "m": "C-MIG",
+   "s": "59.92",
+   "n": 59.92,
+   "sd": "59.9",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "average score",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "average score",
+    "why": "this row reports average score; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "TTPlanetPig/Comfyui_Object_Migration",
+   "cov": "unrelated",
+   "pushed": "2024-11-20T16:51:57Z",
+   "archived": false,
+   "stars": 784,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quote explicitly states that C-MIG improves the average score to 59.92 (vs. 50.62) on MedDDx-Plus/DDXPlus. The benchmark context matches the in-domain dataset used in the paper’s main results. C-MIG is a real method/system name, not a sentence fragment.",
+   "bq": null,
+   "sq": "Relative to the strongest sparse-reward variant AutoRefine-HardSearch, C‑MIG improves the average score by 9.30 (59.92 v.s. 50.62) on MedDDx‑Plus, and by 1.20 (10.85 v.s. 9.65), 0.28 (9.71 v.s. 9.43), and 0.94 (18.38 v.s. 17.44) on the three out‑of‑domain datasets, respectively.",
+   "ev": [
+    {
+     "quote": "Relative to the strongest sparse-reward variant AutoRefine-HardSearch, C‑MIG improves the average score by 9.30 (59.92 v.s. 50.62) on MedDDx‑Plus, and by 1.20 (10.85 v.s. 9.65), 0.28 (9.71 v.s. 9.43), and 0.94 (18.38 v.s. 17.44) on the three out‑of‑domain datasets, respectively.",
+     "roles": [
+      "locates_score",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "We use MedDDx-Plus~~\\citep{fansi2022ddxplus} as the training dataset, which covers clinical diagnostic scenarios across multiple specialties, with each sample consisting of a patient symptom description and its corresponding standard diagnostic label.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "C-MIG: Multi-view Information Gain-based Retrieval-Augmented Generation for Clin",
+   "arxiv": "2605.27860",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We uniformly sample 8{,}998 instances for training and 1{,}003 instances for validation from the original dataset.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Comprehensive experiments on four medical benchmarks demonstrate that C-MIG achieves the best performance among all RAG-RL methods on both in-domain and out-of-domain sets, and outperforms state-of-the-art general-purpose LLMs for clinical diagnosis.",
+    "claims_to_beat": "all RAG-RL methods; state-of-the-art general-purpose LLMs",
+    "on_what": "best performance on both in-domain and out-of-domain sets for clinical diagnosis across four medical benchmarks",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen-2.5-3B and Qwen-2.5-7B",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.27860",
+   "sysk": "cmig"
+  },
+  {
+   "m": "Structured Decomposition",
+   "s": "0.145 F1",
+   "n": 14.499999999999998,
+   "sd": "14.5",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "F1",
+    "why": "this row reports F1; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 0,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": "full",
+   "pushed": "2026-07-12T06:09:27Z",
+   "archived": false,
+   "stars": 3,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly says structured decomposition achieved 0.145 F1 on URTI classification derived from DDXPlus. That matches the claimed method/metric/score on this benchmark. The method name here is a generic phrase rather than a named system/backbone.",
+   "bq": "To validate these criteria empirically, we evaluated structured decomposition on Upper Respiratory Tract Infection (URTI) classification derived from DDXPlus~\\cite{fansi2022ddxplus}, a medical diagnosis task with formalisable predicates (symptoms, patient history) but no rule-expressible boundary.",
+   "sq": "structured decomposition achieved 0.145 F1 compared to 0.979 for few-shot prompting.",
+   "ev": [],
+   "paper": "Structured Decomposition for LLM Reasoning: Cross-Domain Validation and Semantic",
+   "arxiv": "2601.01609",
+   "raw": "structured decomposition",
+   "renamed": "title",
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "To validate these criteria empirically, we evaluated structured decomposition on Upper Respiratory Tract Infection (URTI) classification derived from DDXPlus~\\cite{fansi2022ddxplus}, a medical diagnosis task with formalisable predicates (symptoms, patient history) but no rule-expressible boundary.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.01609",
+   "sysk": "structureddecomposition"
+  },
+  {
+   "m": "ACE",
+   "s": "90.2",
+   "n": 90.2,
+   "sd": "90.2",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 3,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (minimal) ace-agent/ace",
+   "url": "ace-agent/ace",
+   "cov": "minimal",
+   "pushed": "2026-05-19T19:11:05Z",
+   "archived": false,
+   "stars": 1224,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote and surrounding table both show DDXPlus results for \name/ACE under the Llama-3.3-70B-Instruct context in the excerpt’s narrative, with accuracy rising from 75.2 to 90.2. The method name refers to the paper’s method \name (ACE in the prompt), a real system, and the 90.2 value is its DDXPlus accuracy.",
+   "bq": "We evaluate \\name on two additional domain tasks from StreamBench~\\citep{wu2024streambench} under the non-streaming setting (\\ie offline adaptation): DDXPlus~\\citep{fansi2022ddxplus} for medical reasoning (Table~\\ref{tab:ddxplus-streambench}) and BIRD-SQL~\\citep{li2023can} for Text-to-SQL generation (Table~\\ref{tab:birdsql-streambench}).",
+   "sq": "On DDXPlus, \\name substantially improves over the base LLM, rising from 75.2 to 90.2 accuracy (\\textbf{+15.0}).",
+   "ev": [],
+   "paper": "Agentic Context Engineering: Evolving Contexts for Self-Improving Language Model",
+   "arxiv": "2510.04618",
+   "raw": "\\name",
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For \\name, we perform offline adaptation using 1000 randomly sampled training examples.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Results on Medical Reasoning Benchmark (DeepSeek-V3.1-671B as the Base LLM). We use DDXPlus from StreamBench.",
+    "row_group": null,
+    "row_label": "On DDXPlus, substantially improves over the base LLM, rising from 75.2 to 90.2 accuracy (+15.0).",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "[1.25pt] Method",
+      "header": "[1.25pt] Method",
+      "direction": null,
+      "value": "On DDXPlus, substantially improves over the base LLM, rising from 75.2 to 90.2 accuracy (+15.0)."
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "the state-of-the-art",
+    "on_what": "DDXPlus benchmark accuracy",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "ACE achieves the state-of-the-art on the DDXPlus benchmark, reaching 90.2% accuracy.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Llama-3.3-70B-Instruct",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.04618",
+   "sysk": "ace"
+  },
+  {
+   "m": "In-Writing-Base / In-Writing*",
+   "s": "30.6",
+   "n": 30.6,
+   "sd": "30.6",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) Nokia-Bell-Labs/InWriting",
+   "url": "Nokia-Bell-Labs/InWriting",
+   "cov": "full",
+   "pushed": "2026-05-29T07:24:37Z",
+   "archived": false,
+   "stars": 0,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the DDXPlus row for Llama3-8B in the zero-shot classification table, and the 30.6 value is the bold In-Writing* accuracy for that row. The method label refers to real systems/method variants rather than a sentence fragment.",
+   "bq": "\\noindent \\textbf{DDXPlus} \\citep{fansi2022ddxplus} is a 49-class medical diagnosis task \\citep{wu2024streambench}.",
+   "sq": "& Llama3-8B & \\textit{\\meanstd{23.4}{0.7}} & \\textit{\\meanstd{12}{15.2}} & \\meanstd{30}{2.9} & \\textbf{\\meanstd{30.6}{3.1}} \\\\",
+   "ev": [
+    {
+     "quote": "\\noindent \\textbf{DDXPlus} \\citep{fansi2022ddxplus} is a 49-class medical diagnosis task \\citep{wu2024streambench}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "We first evaluate In-Writing-Base and In-Writing* on seven datasets (GSM8K, Last Letter Concatenation, Shuffled Objects, DDXPlus, MultiFin, Sports, and Task 280) using the same prompts, models (LLaMA3-8B-Instruct and Gemma2-9B-Instruct), and zero-shot setting as prior work \\citep{tam-etal-2024-speak}; results are shown in Tables~\\ref{tab:reasoning_base_lmsf_results} and~\\ref{tab:classification_results}.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Thinking Before Constraining: A Unified Decoding Framework for Large Language Mo",
+   "arxiv": "2601.07525",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "%; we use the StreamBench subset",
+   "fsq_bad": null,
+   "cpq": "For NL-to-Format, a larger LLM extracts the final answer from the first-stage NL output. For Constrained Decoding and In-Writing, answers are parsed directly from the structured output. All extracted answers are evaluated against the ground-truth answer using exact string match.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Zero-shot prompting results for LLaMA3-8B-it and Gemma2-9B-it, averaged over 9 variations of each classification task. Reported values denote mean accuracy standard deviation across variations. Italicized results are reported by tam-etal-2",
+    "row_group": "DDXPlus",
+    "row_label": "",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Llama3-8B"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "23.40.7"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "1215.2"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "302.9"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "30.63.1"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "DDXPlus",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Evaluations across diverse datasets covering classification and reasoning tasks demonstrate that our approach outperforms the state-of-the-art by achieving accuracy gains of up to 27\\% over natural generation.",
+    "claims_to_beat": "the state-of-the-art",
+    "on_what": "accuracy gains of up to 27\\% over natural generation",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Constrained",
+     "score": "0.7"
+    },
+    {
+     "metric": "In-Writing*",
+     "score": "3.1"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "LLaMA3-8B-Instruct and Gemma2-9B-Instruct",
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.07525",
+   "sysk": "inwritingbaseinwriting"
+  },
+  {
+   "m": "Multi-Agent Medical Decision Consensus Matrix System",
+   "s": "86.5",
+   "n": 86.5,
+   "sd": "86.5",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Top-3 Accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 7,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row labeled Our Method. The 86.5 value appears under the DDXPlus column, and the surrounding header identifies that column as the DDXPlus benchmark with accuracy comparison. However, the claimed method name 'Multi-Agent Medical Decision Consensus Matrix System' is not explicitly present in the table and reads like a descriptive sentence fragment rather than a formal system name.",
+   "bq": null,
+   "sq": "\\textbf{Our Method} & \\textbf{91.7} & \\textbf{83.6} & \\textbf{86.5} & \\textbf{84.2} & \\textbf{91.3} & \\textbf{0.823} & \\textbf{8.9/10} \\\\",
+   "ev": [
+    {
+     "quote": "For diagnostic reasoning, we use \\textbf{DDXPlus}~\\cite{tchango2022ddxplus} (570 scenarios) and \\textbf{SymCat}~\\cite{symcat} (1,374 cases), focusing on differential diagnosis and symptom-disease consistency, respectively.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{Method} & \\textbf{MedQA} & \\textbf{PubMedQA} & \\textbf{DDXPlus} & \\textbf{MedBullets} & \\textbf{SymCat} & \\textbf{Avg. Consensus $W$} & \\textbf{Expert Rating} \\\\",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{Our Method} & \\textbf{91.7} & \\textbf{83.6} & \\textbf{86.5} & \\textbf{84.2} & \\textbf{91.3} & \\textbf{0.823} & \\textbf{8.9/10} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Multi-Agent Medical Decision Consensus Matrix System: An Intelligent Collaborati",
+   "arxiv": "2512.14321",
+   "raw": "Multi-Agent Medical Decision Consensus Matrix System",
+   "renamed": "title",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "For diagnostic reasoning, we use \\textbf{DDXPlus}~\\cite{tchango2022ddxplus} (570 scenarios) and \\textbf{SymCat}~\\cite{symcat} (1,374 cases), focusing on differential diagnosis and symptom-disease consistency, respectively.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Main Results: Accuracy Comparison Across Medical Benchmarks",
+    "row_group": null,
+    "row_label": "Our Method",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "Our Method"
+     },
+     {
+      "index": 1,
+      "group": "MedQA",
+      "header": "MedQA",
+      "direction": null,
+      "value": "91.7"
+     },
+     {
+      "index": 2,
+      "group": "PubMedQA",
+      "header": "PubMedQA",
+      "direction": null,
+      "value": "83.6"
+     },
+     {
+      "index": 3,
+      "group": "DDXPlus",
+      "header": "DDXPlus",
+      "direction": null,
+      "value": "86.5"
+     },
+     {
+      "index": 4,
+      "group": "MedBullets",
+      "header": "MedBullets",
+      "direction": null,
+      "value": "84.2"
+     },
+     {
+      "index": 5,
+      "group": "SymCat",
+      "header": "SymCat",
+      "direction": null,
+      "value": "91.3"
+     },
+     {
+      "index": 6,
+      "group": "Avg. Consensus W",
+      "header": "Avg. Consensus W",
+      "direction": null,
+      "value": "0.823"
+     },
+     {
+      "index": 7,
+      "group": "Expert Rating",
+      "header": "Expert Rating",
+      "direction": null,
+      "value": "8.9/10"
+     }
+    ]
+   },
+   "col": "DDXPlus",
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "MedQA",
+     "value": "91.7",
+     "group": "MedQA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "PubMedQA",
+     "value": "83.6",
+     "group": "PubMedQA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "DDXPlus",
+     "value": "86.5",
+     "group": "DDXPlus",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MedBullets",
+     "value": "84.2",
+     "group": "MedBullets",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SymCat",
+     "value": "91.3",
+     "group": "SymCat",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg. Consensus W",
+     "value": "0.823",
+     "group": "Avg. Consensus W",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Avg. Consensus W",
+     "value": "0.823",
+     "group": "Avg. Consensus W"
+    },
+    {
+     "header": "Expert Rating",
+     "value": "8.9/10",
+     "group": "Expert Rating"
+    }
+   ],
+   "align_why": "The DDXPlus benchmark’s own metric is reported under the DDXPlus header, while Avg. Consensus W and Expert Rating are paper-defined summary scores.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Evaluation across five medical benchmarks (MedQA, PubMedQA, DDXPlus, MedBullets, SymCat) shows substantial gains over existing approaches, achieving an average accuracy of 87.5\\% compared with 83.8\\% for the strongest baseline, a consensus achievement rate of 89.3\\%, and a mean Kendall’s $W$ of 0.823.",
+    "claims_to_beat": "existing approaches",
+    "on_what": "average accuracy across five medical benchmarks, including DDXPlus",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "MedQA",
+     "score": "91.7"
+    },
+    {
+     "metric": "PubMedQA",
+     "score": "83.6"
+    },
+    {
+     "metric": "DDXPlus",
+     "score": "86.5"
+    },
+    {
+     "metric": "MedBullets",
+     "score": "84.2"
+    },
+    {
+     "metric": "SymCat",
+     "score": "91.3"
+    },
+    {
+     "metric": "Avg. Consensus W",
+     "score": "0.823"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen-2.5-72B",
+   "year": 2025,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.14321",
+   "sysk": "multiagentmedicaldecisionconsensusmatrix"
+  },
+  {
+   "m": "Proposed",
+   "s": "99.94",
+   "n": 99.94,
+   "sd": "99.9",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "GTPA (Ground Truth Pathology Accuracy)",
+   "sub": "steering",
+   "sub_why": "updates self-attention modules inside LLaMA-v3",
+   "mnote": {
+    "kind": "other",
+    "label": "GTPA (Ground Truth Pat",
+    "why": "this row reports GTPA (Ground Truth Pathology Accuracy); this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — named only `Ours`",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the DDXPlus table exactly: Proposed has GTPA 99.94, Accuracy 99.46, Precision 98.18, Recall 97.91, and F1 98.01. \"Proposed\" is just the paper's own method label, not a named external system.",
+   "bq": "Extensive evaluations on the DDXPlus dataset show that our model outperforms state-of-the-art approaches, demonstrating strong potential for practical application in real-world medical diagnosis scenarios.",
+   "sq": "\\textbf{Proposed} & \\textbf{99.94} & \\textbf{99.46} & \\textbf{98.18} & \\textbf{97.91} & \\textbf{98.01}",
+   "ev": [],
+   "paper": "LLM-Driven Medical Document Analysis: Enhancing Trustworthy Pathology and Differ",
+   "arxiv": "2506.19702",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Evaluating the model on the test set takes 7.5 hours to generate the results.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": {
+    "caption": "Comparison with the State of the Art for Differential Diagnosis using the DDXPlus Dataset. % % 0.99",
+    "row_group": null,
+    "row_label": "Proposed",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "Proposed"
+     },
+     {
+      "index": 1,
+      "group": "GTPA",
+      "header": "GTPA",
+      "direction": null,
+      "value": "99.94"
+     },
+     {
+      "index": 2,
+      "group": "Accuracy",
+      "header": "Accuracy",
+      "direction": null,
+      "value": "99.46"
+     },
+     {
+      "index": 3,
+      "group": "Precision",
+      "header": "Precision",
+      "direction": null,
+      "value": "98.18"
+     },
+     {
+      "index": 4,
+      "group": "Recall",
+      "header": "Recall",
+      "direction": null,
+      "value": "97.91"
+     },
+     {
+      "index": 5,
+      "group": "F1",
+      "header": "F1",
+      "direction": null,
+      "value": "98.01"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "GTPA",
+     "score": "99.94"
+    },
+    {
+     "metric": "Accuracy",
+     "score": "99.46"
+    },
+    {
+     "metric": "Precision",
+     "score": "98.18"
+    },
+    {
+     "metric": "Recall",
+     "score": "97.91"
+    },
+    {
+     "metric": "F1",
+     "score": "98.01"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "LLaMA-v3",
+   "year": 2025,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.19702",
+   "sysk": "proposed"
+  },
+  {
+   "m": "NetEcho",
+   "s": "average 95% of victim data are successfully recovered",
+   "n": 95.0,
+   "sd": "95.0",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Normalized Edit Distance (NED), ROUGE-1 F1 Score (ROUGE), Cosine Similarity (COS)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Normalized Edit Distan",
+    "why": "this row reports Normalized Edit Distance (NED), ROUGE-1 F1 Score (ROUGE), Cosine Similarity (COS); this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'Normalized Edit Distance (NED), ROUGE-1 F1 Score (ROUGE), Cosine Similarity (COS)' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_metric -- The quoted text is about attack success rate: proportion of successful",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "jdonszelmann/netecho",
+   "cov": "unrelated",
+   "pushed": "2023-03-29T17:00:19Z",
+   "archived": false,
+   "stars": 2,
+   "official": "no_someone_elses",
+   "attr": "wrong_metric",
+   "anote": "The quoted text is about attack success rate: proportion of successful attack trials after averaging recovery results of resp and prompt, using a 50% similarity threshold. It does not report NED/ROUGE/COS values, so the claimed metric is mismatched. NetEcho appears to be a real system name, not a fragment.",
+   "bq": "\\ulitalic{Dataset Selection}. \nWe selected medical~\\cite{fansi2022ddxplus} and legal~\\cite{tuggener2020ledgar} datasets.",
+   "sq": "After averaging the recovery results of \\textsc{resp} and \\textsc{prompt}, we calculate the proportion of successful attack trials, which shows that average 95\\% of victim data are successfully recovered, with some experiments achieving 100\\% success rate.",
+   "ev": [
+    {
+     "quote": "\\bheading{DDXPlus Dataset.}\nDDXPlus is a large-scale synthetic medical dataset containing approximately 1.3 million patients, designed for automatic symptom detection and diagnosis systems.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\ulitalic{Dataset Selection}. \nWe selected medical~\\cite{fansi2022ddxplus} and legal~\\cite{tuggener2020ledgar} datasets.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "To validate this observation, on medical~\\cite{fansi2022ddxplus} and legal~\\cite{tuggener2020ledgar} datasets, we collected both 10K data samples, and trained network trace-based classification models that can recover user conversation topics with accuracy of around 90\\%.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "NetEcho: From Real-World Streaming Side-Channels to Full LLM Conversation Recove",
+   "arxiv": "2510.25472",
+   "raw": "\\sysname",
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "As a practical setup, we aim at saving the attack budget, drawing from established literature to construct a limited set of 10k prompts with corresponding 10 labels.",
+   "fsq_bad": null,
+   "cpq": "We organized these structured data according to ChatCAD~\\cite{wang2024interactive,zhao2024chatcad+} specifications, creating diagnostic queries for cloud-based LLM applications to determine which disease from a given list best matches the user's symptoms.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3-32B; DeepSeek-R1-Distill-Qwen-7B",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.25472",
+   "sysk": "netecho"
+  },
+  {
+   "m": "Med-REFL",
+   "s": "32.10",
+   "n": 32.1,
+   "sd": "32.1",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) TianYin123/Med-REFL",
+   "url": "TianYin123/Med-REFL",
+   "cov": "mostly",
+   "pushed": "2026-05-25T09:54:25Z",
+   "archived": false,
+   "stars": 9,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote is a table row for EHR Diagnosis on DDXPlus with columns Llama3.1-8B, +Med-REFL, and +Domain-REFL. The 32.10 value is the +Domain-REFL result for DDXPlus, matching the claimed benchmark and method row context.",
+   "bq": "EHR Diagnosis & DDXPlus \n            & \\res{27.60}{0.67} \n            & \\res{29.30}{0.15} \n            & \\res{\\textbf{32.10}}{1.26} \\\\",
+   "sq": "EHR Diagnosis & DDXPlus             & \\res{27.60}{0.67}             & \\res{29.30}{0.15}             & \\res{\\textbf{32.10}}{1.26} \\\\",
+   "ev": [],
+   "paper": "Med-REFL: Medical Reasoning Enhancement via Self-Corrected Fine-grained Reflecti",
+   "arxiv": "2506.13793",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Generalization performance across diverse reasoning domains and formats. +Med-REFL denotes zero-shot transfer from medical MCQ data, while +Domain-REFL indicates fine-tuning on task-specific generated reflection data. !",
+    "row_group": "Logic (K\\&K)",
+    "row_label": "EHR Diagnosis",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Domain",
+      "header": "Domain",
+      "direction": null,
+      "value": "EHR Diagnosis"
+     },
+     {
+      "index": 1,
+      "group": "Setting",
+      "header": "Setting",
+      "direction": null,
+      "value": "DDXPlus"
+     },
+     {
+      "index": 2,
+      "group": "Llama3.1-8B",
+      "header": "Llama3.1-8B",
+      "direction": null,
+      "value": "27.600.67"
+     },
+     {
+      "index": 3,
+      "group": "+Med-REFL",
+      "header": "+Med-REFL",
+      "direction": null,
+      "value": "29.300.15"
+     },
+     {
+      "index": 4,
+      "group": "+Domain-REFL",
+      "header": "+Domain-REFL",
+      "direction": null,
+      "value": "32.101.26"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Logic (K\\&K)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Extensive experiments show that Med-REFL robust gains on both in-domain and out-of-distribution tasks across multiple models, and it also yields an average improvement of 3.59% over the state-of-the-art models on seven benchmarks.",
+    "claims_to_beat": "the state-of-the-art models",
+    "on_what": "seven benchmarks",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Llama3.1-8B",
+     "score": "0.67"
+    },
+    {
+     "metric": "+Med-REFL",
+     "score": "0.15"
+    },
+    {
+     "metric": "+Domain-REFL",
+     "score": "1.26"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.13793",
+   "sysk": "medrefl"
+  },
+  {
+   "m": "MedRAG",
+   "s": "68.01",
+   "n": 68.01,
+   "sd": "68.0",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Accuracy / Specificity at L1, L2, L3",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Accuracy / Specificity",
+    "why": "this row reports Accuracy / Specificity at L1, L2, L3; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) SNOWTEAM2023/MedRAG",
+   "url": "SNOWTEAM2023/MedRAG",
+   "cov": "mostly",
+   "pushed": "2025-09-19T11:10:08Z",
+   "archived": false,
+   "stars": 287,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row matches the DDXPlus column in the main results table: MedRAG on DDXPlus has 88.65 (L1), 83.46 (L2), and 68.01 (L3). The claimed score 68.01 corresponds exactly to MedRAG on DDXPlus at L3, and MedRAG is a real system name.",
+   "bq": "We evaluate the general applicability of MedRAG by a public dataset DDXPlus~\\cite{fansi2022ddxplus} and real-world clinical applicability by a private chronic pain diagnostic dataset~(CPDD).",
+   "sq": "Ours  & MedRAG &  \\textbf{79.25} & \\textbf{75.47} & \\textbf{66.04} & \\underline{88.65} & \\textbf{83.46} & \\textbf{68.01} \\\\",
+   "ev": [
+    {
+     "quote": "\\multicolumn{3}{c}{DDXPlus} \\\\",
+     "roles": [
+      "locates_score",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "The public dataset, DDXPlus~\\cite{fansi2022ddxplus}, is a large-scale synthesized EHR dataset, recognized for its complex and diverse medical cases.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "MedRAG: Enhancing Retrieval-augmented Generation with Knowledge Graph-Elicited R",
+   "arxiv": "2502.04413",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "\\item \\textbf{DDXPlus} We directly use the training set and test set in a split data",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": {
+    "caption": "Experiment Results of MedRAG Results of quantitative performance comparison",
+    "row_group": null,
+    "row_label": "Ours",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Method",
+      "header": "(lr)3-5 (lr)6-8",
+      "direction": null,
+      "value": "Ours"
+     },
+     {
+      "index": 1,
+      "group": "2* Model",
+      "header": "2* Model",
+      "direction": null,
+      "value": "MedRAG"
+     },
+     {
+      "index": 2,
+      "group": "CPDD",
+      "header": "L1",
+      "direction": null,
+      "value": "79.25"
+     },
+     {
+      "index": 3,
+      "group": "CPDD",
+      "header": "L2",
+      "direction": null,
+      "value": "75.47"
+     },
+     {
+      "index": 4,
+      "group": "CPDD",
+      "header": "L3",
+      "direction": null,
+      "value": "66.04"
+     },
+     {
+      "index": 5,
+      "group": "DDXPlus",
+      "header": "L1",
+      "direction": null,
+      "value": "88.65"
+     },
+     {
+      "index": 6,
+      "group": "DDXPlus",
+      "header": "L2",
+      "direction": null,
+      "value": "83.46"
+     },
+     {
+      "index": 7,
+      "group": "DDXPlus",
+      "header": "L3",
+      "direction": null,
+      "value": "68.01"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "L1",
+     "value": "79.25",
+     "group": "CPDD",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "L2",
+     "value": "75.47",
+     "group": "CPDD",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "L3",
+     "value": "66.04",
+     "group": "CPDD",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "L1",
+     "value": "88.65",
+     "group": "DDXPlus",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "L2",
+     "value": "83.46",
+     "group": "DDXPlus",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "L3",
+     "value": "68.01",
+     "group": "DDXPlus",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header reports DDXPlus's own metric \"average score\"; the DDXPlus columns are L1, L2, and L3, which are separate levels rather than that benchmark score.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Experimental results show that, leveraging the information integration and relational abilities of the KG, our MedRAG provides more specific diagnostic insights and outperforms state-of-the-art models in reducing misdiagnosis rates.",
+    "claims_to_beat": "state-of-the-art models",
+    "on_what": "reducing misdiagnosis rates",
+    "why_different_measure": "a new capability the old measure cannot see",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-02",
+   "release": null,
+   "maker": null,
+   "pk": "2502.04413",
+   "sysk": "medrag"
+  },
+  {
+   "m": "IMAS",
+   "s": "76.8",
+   "n": 76.8,
+   "sd": "76.8",
+   "conv": false,
+   "mk": "unspecified",
+   "mkname": null,
+   "metric": null,
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "unknown",
+    "label": "metric not recorded",
+    "why": "no metric was recorded for this row, so it cannot be placed on or off gtpa k -- it is shown apart from the ranked rows"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) uheal/imas",
+   "url": "uheal/imas",
+   "cov": "partial",
+   "pushed": "2024-11-04T21:58:27Z",
+   "archived": false,
+   "stars": 4,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote is from the table row for IMAS, and the last column in the header is DDXPlus. The 76.8 value is the IMAS score on DDXPlus.",
+   "bq": null,
+   "sq": "\\textbf{IMAS} & 78.9 &74.1 & \\cellcolor{maxvalue}\\textbf{66.8}&68.9 & 76.8\\\\",
+   "ev": [
+    {
+     "quote": "\\textbf{Model} & \\multicolumn{3}{c}{\\textbf{Knowledge Retrieval}} & \\multicolumn{2}{c}{\\textbf{Diagnostic Tasks}} \\\\\n\\cmidrule(lr){2-4} \\cmidrule(lr){5-6}\n& MedQA & PubMedQA & Guidelines & JAMA & DDXPlus \\\\",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{IMAS} & 78.9 &74.1 & \\cellcolor{maxvalue}\\textbf{66.8}&68.9 & 76.8\\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Similarly, diagnostic tasks like DDXPlus \\cite{tchango2022ddxplus} assess the ability of models to systematically analyze inputs and generate accurate diagnoses.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "IMAS: A Comprehensive Agentic Approach to Rural Healthcare Delivery",
+   "arxiv": "2410.12868",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "These datasets have been translated from various languages, primarily Chinese and English, into Telugu, Hindi, Swahili, and Arabic using Azure Cognitive Services.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "The system is designed to handle cultural nuances and varying literacy levels, providing clear and actionable medical advice in local languages.",
+    "claims_to_beat": "the paper does not name a specific baseline in that sentence",
+    "on_what": "handling cultural nuances and varying literacy levels; providing clear and actionable medical advice in local languages",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "MedQA",
+     "score": "78.9"
+    },
+    {
+     "metric": "PubMedQA",
+     "score": "74.1"
+    },
+    {
+     "metric": "Guidelines",
+     "score": "66.8"
+    },
+    {
+     "metric": "JAMA",
+     "score": "68.9"
+    },
+    {
+     "metric": "DDXPlus",
+     "score": "76.8"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "fine-tuned custom Llama 3 70B model",
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.12868",
+   "sysk": "imas"
+  },
+  {
+   "m": null,
+   "s": "64.0",
+   "n": 64.0,
+   "sd": "64.0",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Accuracy",
+    "why": "this row reports Accuracy; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 0,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is a table row for the DDXPlus benchmark under Clinical Decision Support with metric Acc., and the highlighted value is 64.0. The extractor’s method/backbone fields are blank because this row reports the dataset result for the model column, not a separate named method. Here the score clearly belongs to DDXPlus on Acc.",
+   "bq": "\\item \\textbf{DDXPlus}~\\cite{fansi2022ddxplus} is a dataset for Automatic Symptom Detection and Automatic Diagnosis systems, featuring synthesized patient data. The task is to make diagnostic decisions based on dialogues. For evaluation, we randomly sample 300 instances.",
+   "sq": "& & DDXPlus~\\cite{fansi2022ddxplus} & Acc. & \\bl{\\textbf{64.0}} & 56.0 & 41.0 &  29.6 & 33.8 \\\\",
+   "ev": [
+    {
+     "quote": "& & DDXPlus~\\cite{fansi2022ddxplus} & Acc. & \\bl{\\textbf{64.0}} & 56.0 & 41.0 &  29.6 & 33.8 \\\\",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "A Preliminary Study of o1 in Medicine: Are We Closer to an AI Doctor?",
+   "arxiv": "2409.15277",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "\\item \\textbf{DDXPlus}~\\cite{fansi2022ddxplus} is a dataset for Automatic Symptom Detection and Automatic Diagnosis systems, featuring synthesized patient data. The task is to make diagnostic decisions based on dialogues. For evaluation, we randomly sample 300 instances.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Accuracy (Acc.) or F1 results on 4 tasks across 2 aspects. Model performances with * are taken from~ as the reference. We use the gray background to highlight o1 results. And we present the average score (Average) of each metric in the table %",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Aspect",
+      "header": "(70B)",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*Task",
+      "header": "Llama3*",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "2*Datasets",
+      "header": "2*Datasets",
+      "direction": null,
+      "value": "DDXPlus~"
+     },
+     {
+      "index": 3,
+      "group": "2*Metric",
+      "header": "2*Metric",
+      "direction": null,
+      "value": "Acc."
+     },
+     {
+      "index": 4,
+      "group": "o1",
+      "header": "o1",
+      "direction": null,
+      "value": "64.0"
+     },
+     {
+      "index": 5,
+      "group": "GPT-4",
+      "header": "GPT-4",
+      "direction": null,
+      "value": "56.0"
+     },
+     {
+      "index": 6,
+      "group": "GPT-3.5",
+      "header": "GPT-3.5",
+      "direction": null,
+      "value": "41.0"
+     },
+     {
+      "index": 7,
+      "group": "MEDITRON*",
+      "header": "MEDITRON*",
+      "direction": null,
+      "value": "29.6"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "33.8"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Metric",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "o1",
+     "score": "64.0"
+    },
+    {
+     "metric": "GPT-4",
+     "score": "56.0"
+    },
+    {
+     "metric": "GPT-3.5",
+     "score": "41.0"
+    },
+    {
+     "metric": "MEDITRON*",
+     "score": "29.6"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-09",
+   "release": null,
+   "maker": null,
+   "pk": "2409.15277",
+   "sysk": ""
+  },
+  {
+   "m": "SPO Planning",
+   "s": "52.40",
+   "n": 52.4,
+   "sd": "52.4",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 2,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpted row is for SPO Planning under the Trained Qwen2.5-7B reader block, and the 52.40 value appears in the DDXPlus column. The surrounding header shows this table reports accuracy across datasets, so the claimed score matches this method/benchmark pair.",
+   "bq": null,
+   "sq": "& \\bf SPO Planning & \\textbf{76.98} & \\textbf{71.08} & \\textbf{85.49} & \\textbf{60.20} & 89.77 & \\textbf{61.90} & \\textbf{52.40} & \\textbf{69.60} & \\textbf{70.93} \\\\",
+   "ev": [
+    {
+     "quote": "Clinical QA datasets include SEER~\\cite{Dubey2023}, DDXPlus~\\cite{Tchango2022} and MIMIC-IV-ED~\\cite{Xie2022}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\multirow{-2}{*}{\\textbf{Planner}}  & \\multirow{-2}{*}{\\textbf{Method}}  & \\bf MedQA & \\bf MedMCQA & \\bf MMLU. & \\bf PubMedQA & \\bf BioASQ & \\bf SEER & \\bf DDXPlus & \\bf MIMIC-IV. & \\bf \\cellcolor{white} \\multirow{-2}{*}{\\makecell[c]{Average~}} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Towards Omni-RAG: Comprehensive Retrieval-Augmented Generation for Large Languag",
+   "arxiv": "2501.02460",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "DDXPlus & & 5000 & 1000 & 1000",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Comparison of our method with baselines. Bold represents the best result, while underlining represents the second-best result. All models are in the Instruct version. AWQ is applied to the models of 72B size.",
+    "row_group": "Trained Qwen2.5-7B",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "[1pt]",
+      "header": "(lr)3-5(lr)6-7(lr)8-10 -2*Planner",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "-2*Method",
+      "direction": null,
+      "value": "SPO Planning"
+     },
+     {
+      "index": 2,
+      "group": "Reasoning QA",
+      "header": "MedQA",
+      "direction": null,
+      "value": "76.98"
+     },
+     {
+      "index": 3,
+      "group": "Reasoning QA",
+      "header": "MedMCQA",
+      "direction": null,
+      "value": "71.08"
+     },
+     {
+      "index": 4,
+      "group": "Reasoning QA",
+      "header": "MMLU.",
+      "direction": null,
+      "value": "85.49"
+     },
+     {
+      "index": 5,
+      "group": "Research QA",
+      "header": "PubMedQA",
+      "direction": null,
+      "value": "60.20"
+     },
+     {
+      "index": 6,
+      "group": "Research QA",
+      "header": "BioASQ",
+      "direction": null,
+      "value": "89.77"
+     },
+     {
+      "index": 7,
+      "group": "Clinical QA",
+      "header": "SEER",
+      "direction": null,
+      "value": "61.90"
+     },
+     {
+      "index": 8,
+      "group": "Clinical QA",
+      "header": "DDXPlus",
+      "direction": null,
+      "value": "52.40"
+     },
+     {
+      "index": 9,
+      "group": "Clinical QA",
+      "header": "MIMIC-IV.",
+      "direction": null,
+      "value": "69.60"
+     },
+     {
+      "index": 10,
+      "group": "",
+      "header": "-2*Average~",
+      "direction": null,
+      "value": "70.93"
+     }
+    ]
+   },
+   "col": "DDXPlus",
+   "col_dir": null,
+   "group": "Trained Qwen2.5-7B",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "MedQA",
+     "value": "76.98",
+     "group": "Reasoning QA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MedMCQA",
+     "value": "71.08",
+     "group": "Reasoning QA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MMLU.",
+     "value": "85.49",
+     "group": "Reasoning QA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "PubMedQA",
+     "value": "60.20",
+     "group": "Research QA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "BioASQ",
+     "value": "89.77",
+     "group": "Research QA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SEER",
+     "value": "61.90",
+     "group": "Clinical QA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "DDXPlus",
+     "value": "52.40",
+     "group": "Clinical QA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MIMIC-IV.",
+     "value": "69.60",
+     "group": "Clinical QA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "-2*Average~",
+     "value": "70.93",
+     "group": "",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"DDXPlus\" matches the benchmark's own metric, average score, and column 8 reports that benchmark.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MedQA",
+     "score": "76.98"
+    },
+    {
+     "metric": "MedMCQA",
+     "score": "71.08"
+    },
+    {
+     "metric": "MMLU.",
+     "score": "85.49"
+    },
+    {
+     "metric": "PubMedQA",
+     "score": "60.20"
+    },
+    {
+     "metric": "BioASQ",
+     "score": "89.77"
+    },
+    {
+     "metric": "SEER",
+     "score": "61.90"
+    },
+    {
+     "metric": "DDXPlus",
+     "score": "52.40"
+    },
+    {
+     "metric": "MIMIC-IV.",
+     "score": "69.60"
+    },
+    {
+     "metric": "-2*Average~",
+     "score": "70.93"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-7B",
+   "year": 2025,
+   "when": "2025-01",
+   "release": null,
+   "maker": null,
+   "pk": "2501.02460",
+   "sysk": "spoplanning"
+  },
+  {
+   "m": null,
+   "s": "64.5",
+   "n": 64.5,
+   "sd": "64.5",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy of disease diagnosis",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy of disease di",
+    "why": "this row reports accuracy of disease diagnosis; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: unclear -- The quote clearly refers to DiagnosisGPT at tau=0.6, but the surroundi",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "unclear",
+   "anote": "The quote clearly refers to DiagnosisGPT at tau=0.6, but the surrounding table header/columns are missing, so it is unclear which metric the 64.5 corresponds to (it may be disease diagnosis accuracy, but this cannot be verified from the excerpt alone).",
+   "bq": null,
+   "sq": "\\textbf{DiagnosisGPT ($\\tau= 0.6$)} & 56.9                 & \\textbf{64.5}\\imp{7.6} & 3.1    \\\\",
+   "ev": [],
+   "paper": "CoD, Towards an Interpretable Medical Agent using Chain of Diagnosis",
+   "arxiv": "2407.13301",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-07",
+   "release": null,
+   "maker": null,
+   "pk": "2407.13301",
+   "sysk": ""
+  },
+  {
+   "m": "Format restriction / output-format comparison",
+   "s": "84.92 (2.1)",
+   "n": 84.92,
+   "sd": "84.9",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": "frontier",
+   "sub_why": "Paper compares plain named API models with no added training",
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": null,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote shows DDXPlus with 84.92 (2.1) in the JSON-mode table, matching the claimed score. However, the method label is not a real system name; it is a sentence fragment describing the comparison setting (Format restriction / output-format comparison).",
+   "bq": "\\noindent \\textbf{DDXPlus} \\citep{tchango2022ddxplus}: A multiple-choice medical diagnosis dataset where LLMs must select the most appropriate diagnosis from 49 possible diseases based on a given patient profile. We use a subset provided by StreamBench \\citep{Wu2024StreamBenchTB} due to the extensive number of questions.",
+   "sq": "DDXPlus & 51.87 (2.8) & \\textbf{84.92 (2.1)} & 22.59 (0.1)",
+   "ev": [
+    {
+     "quote": "When evaluating classification datasets, we observe a different trend compared to reasoning tasks, as illustrated in Figure \\ref{fig:classification_restriction}. Notably, in the DDXPlus dataset, Gemini 1.5 Flash demonstrates a significant performance boost when JSON-mode is enabled.",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\noindent \\textbf{DDXPlus} \\citep{tchango2022ddxplus}: A multiple-choice medical diagnosis dataset where LLMs must select the most appropriate diagnosis from 49 possible diseases based on a given patient profile. We use a subset provided by StreamBench \\citep{Wu2024StreamBenchTB} due to the extensive number of questions.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Let Me Speak Freely? A Study On The Impact Of Format Restrictions On Large Langu",
+   "arxiv": "2408.02442",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We use a subset provided by StreamBench \\citep{Wu2024StreamBenchTB} due to the extensive number of questions.",
+   "fsq_bad": null,
+   "cpq": "We use a subset provided by StreamBench \\citep{Wu2024StreamBenchTB} due to the extensive number of questions.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Averaged scores for JSON-mode to all 6 datasets, performance varies significantly across tasks and models, suggesting that different models may have strengths in different areas when using JSON-mode.",
+    "row_group": null,
+    "row_label": "DDXPlus",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Dataset",
+      "header": "Dataset",
+      "direction": null,
+      "value": "DDXPlus"
+     },
+     {
+      "index": 1,
+      "group": "GPT3.5T",
+      "header": "GPT3.5T",
+      "direction": null,
+      "value": "51.87 (2.8)"
+     },
+     {
+      "index": 2,
+      "group": "Gemini1.5F",
+      "header": "Gemini1.5F",
+      "direction": null,
+      "value": "84.92 (2.1)"
+     },
+     {
+      "index": 3,
+      "group": "LLaMA3 8B",
+      "header": "LLaMA3 8B",
+      "direction": null,
+      "value": "22.59 (0.1)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "gpt-3.5-turbo-0125, claude-3-haiku-20240307, gemini-1.5-flash, LLaMA-3-8B-Instruct, Gemma-2-9B-Instruct",
+   "year": 2024,
+   "when": "2024-08",
+   "release": null,
+   "maker": null,
+   "pk": "2408.02442",
+   "sysk": "formatrestrictionoutputformatcomparison"
+  },
+  {
+   "m": "MMedIns-Llama 3",
+   "s": "97.53",
+   "n": 97.53,
+   "sd": "97.5",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": "fine_tuned",
+   "sub_why": "Resulting model was built and outperformed after adaptation",
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_metric -- The number 97.53 is indeed for MMedIns-Llama 3 on DDXPlus, but the tab",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) MAGIC-AI4Med/MMedLM",
+   "url": "MAGIC-AI4Med/MMedLM",
+   "cov": "mostly",
+   "pushed": "2025-05-09T05:45:33Z",
+   "archived": false,
+   "stars": 284,
+   "official": null,
+   "attr": "wrong_metric",
+   "anote": "The number 97.53 is indeed for MMedIns-Llama 3 on DDXPlus, but the table shows it under the DDXPlus diagnosis column. The claimed metric is accuracy, which matches the benchmark’s diagnosis accuracy, so the issue is not the method or benchmark but that the extracted row may be conflating the diagnosis task with the benchmark name. However, since DDXPlus itself is the diagnosis column in this table, the score is a valid accuracy result for this method on this benchmark.",
+   "bq": "We evaluate the performance on tasks involving diagnosis, treatment planning, and clinical outcome prediction, using the DDXPlus benchmark for Diagnosis, the SEER benchmark for Treatment Planning, and the MIMIC4ED benchmark for Clinical Outcome Prediction.",
+   "sq": "Despite these results, our MMedIns-Llama 3 demonstrates superior accuracy in clinical decision support tasks, with a 98.47 accuracy score in treatment planning, 97.53 in diagnosis, and an average accuracy of 63.35~(mean on the scores of Hospitalization, 72h ED Revisit, and Critical Triage) in clinical outcome prediction.",
+   "ev": [],
+   "paper": "Towards evaluating and building versatile large language models for medicine",
+   "arxiv": "2408.12547",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "MMed-Llama 3",
+   "year": 2024,
+   "when": "2024-08",
+   "release": null,
+   "maker": null,
+   "pk": "2408.12547",
+   "sysk": "mmedins"
+  },
+  {
+   "m": "Med-PRM",
+   "s": "78.00",
+   "n": 78.0,
+   "sd": "78.0",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": {
+    "problem": "score belongs to a different method's row (SC baseline, not Med-PRM)",
+    "why": "Confirmed in 2506.11474.txt. Column headers (lines 346-350): `MedQA-4 | MedQA-5 | MedMCQA | MMLU-Med | DDXPlus | Agent Clinic NEJM | Agent Clinic MedQA | Average`. Line 357 is the Self-Consistency baseline row under the Llama3.1 block: `& \\qquad SC & \\underline{74.86} & \\underline{70.70} & \\underline{63.40} & \\textbf{81.63} & 75.20 & 49.17 & 75.23 & \\underline{70.03}`. Med-PRM's own row is lines 361-362: `\\textbf{\\OURS{}} & 76.98 & 73.06 & 63.40 & 81.18 & \\textbf{78.00} & 57.50 & 76.64 & 72.39`. SC is a decoding baseline, not Med-PRM.",
+    "correct_value": "78.00 (Med-PRM DDXPlus, Llama3.1 policy)",
+    "was_score": "75.20",
+    "was_method": "Med-PRM",
+    "version": "cmprev1"
+   },
+   "reviewed": {
+    "was": "75.20",
+    "value": "78.00",
+    "metric": "DDXPlus (accuracy, %, Multiple-Choice QA group)",
+    "quote": "& \\cellcolor{gray!15}\\textbf{76.98} & \\cellcolor{gray!15}\\textbf{73.06} & \\cellcolor{gray!15}\\underline{63.40} & \\cellcolor{gray!15}\\underline{81.18} & \\cellcolor{gray!15}\\textbf{78.00} & \\cellcolor{gray!15}\\textbf{57.50} & \\cellcolor{gray!15}\\underline{76.64} & \\cellcolor{gray!15}\\textbf{72.39} \\\\",
+    "why": "arXiv 2506.11474, Table tab:table_prm_all. Column order is MedQA-4 | MedQA-5 | MedMCQA | MMLU-Med | DDXPlus | AgentClinic-NEJM | AgentClinic-MedQA | Average, so DDXPlus is the 5th value. The quoted row is `\\textbf{\\OURS{}}' (= Med-PRM) in the Best-of-N block with Llama 3.1 8B Instruct as the sampling policy: 76.98, 73.06, 63.40, 81.18, **78.00**, 57.50, 76.64, 72.39. Med-PRM appears with several sampling policies/settings on DDXPlus (Best-of-N: Llama3.1 78.00, UltraMedical 75.40, Med-PRM-pi 77.80; SC+RM: Llama3.1 76.80, UltraMedical 77.60, Med-PRM-pi 77.20). I picked 78.00 -- Med-PRM's best an",
+    "version": "revscore1"
+   },
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) eth-medical-ai-lab/Med-PRM",
+   "url": "eth-medical-ai-lab/Med-PRM",
+   "cov": "mostly",
+   "pushed": "2025-09-15T16:12:25Z",
+   "archived": false,
+   "stars": 69,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote is from the Llama3.1 row on the DDXPlus column, and the highlighted entry 78.00 is the OURS method's accuracy for that benchmark. The claimed method name 'Med-PRM' appears to be a misread/misattribution of the row, but the number itself matches the method in context.",
+   "bq": null,
+   "sq": "& \\cellcolor{gray!15}\\textbf{76.98} & \\cellcolor{gray!15}\\textbf{73.06} & \\cellcolor{gray!15}\\underline{63.40} & \\cellcolor{gray!15}\\underline{81.18} & \\cellcolor{gray!15}\\textbf{78.00} & \\cellcolor{gray!15}\\textbf{57.50} & \\cellcolor{gray!15}\\underline{76.64} & \\cellcolor{gray!15}\\textbf{72.39} \\\\",
+   "ev": [
+    {
+     "quote": "We evaluate \\OURS{} on MedQA (4 and 5 options), MedMCQA (validation set), six medical MMLU subsets~\\cite{singhal_large_2023}, DDXPlus~\\cite{tchango_ddxplus_2022}, and two open-ended AgentClinic variants~\\cite{schmidgall_agentclinic_2024}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& \\textbf{MedQA-4} & \\textbf{MedQA-5} & \\textbf{MedMCQA} \n    & \\textbf{MMLU-Med} & \\textbf{DDXPlus} ",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& \\qquad SC & \\underline{74.86} & \\underline{70.70} & \\underline{63.40} & \\textbf{81.63} & 75.20 & 49.17 & 75.23 & \\underline{70.03} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Med-PRM: Medical Reasoning Models with Stepwise, Guideline-verified Process Rewa",
+   "arxiv": "2506.11474",
+   "raw": "\\OURS{}",
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Accuracy of open‐source language models with scaling test‐time computation. Three models were evaluated: Llama 3.1 8B Instruct, Llama‐3‐8B‐UltraMedical (best performing model below 10B parameters), and Med-PRM , for solution sampling. The sampling outputs were assessed using Self‐Consistency (",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 4,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 1열(Category 빈칸)",
+      "header": "MedQA *",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2열(Model 빈칸)",
+      "header": "Average",
+      "direction": null,
+      "value": "76.98"
+     },
+     {
+      "index": 2,
+      "group": "3-7열(5개 묶음)",
+      "header": "3-7열(5개 묶음)",
+      "direction": null,
+      "value": "73.06"
+     },
+     {
+      "index": 3,
+      "group": "8-9열(2개 묶음)",
+      "header": "8-9열(2개 묶음)",
+      "direction": null,
+      "value": "63.40"
+     },
+     {
+      "index": 4,
+      "group": "10열(Average 자리 빈칸)",
+      "header": "10열(Average 자리 빈칸)",
+      "direction": null,
+      "value": "81.18"
+     },
+     {
+      "index": 5,
+      "group": "% Category 빈칸",
+      "header": "% Category 빈칸",
+      "direction": null,
+      "value": "78.00"
+     },
+     {
+      "index": 6,
+      "group": "Multiple-Choice QA",
+      "header": "Multiple-Choice QA",
+      "direction": null,
+      "value": "57.50"
+     },
+     {
+      "index": 7,
+      "group": "Multiple-Choice QA",
+      "header": "Multiple-Choice QA",
+      "direction": null,
+      "value": "76.64"
+     },
+     {
+      "index": 8,
+      "group": "Multiple-Choice QA",
+      "header": "Multiple-Choice QA",
+      "direction": null,
+      "value": "72.39"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "Average",
+     "value": "76.98",
+     "group": "2열(Model 빈칸)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "3-7열(5개 묶음)",
+     "value": "73.06",
+     "group": "3-7열(5개 묶음)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "8-9열(2개 묶음)",
+     "value": "63.40",
+     "group": "8-9열(2개 묶음)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "10열(Average 자리 빈칸)",
+     "value": "81.18",
+     "group": "10열(Average 자리 빈칸)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "% Category 빈칸",
+     "value": "78.00",
+     "group": "% Category 빈칸",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Multiple-Choice QA",
+     "value": "57.50",
+     "group": "Multiple-Choice QA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Multiple-Choice QA",
+     "value": "76.64",
+     "group": "Multiple-Choice QA",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Multiple-Choice QA",
+     "value": "72.39",
+     "group": "Multiple-Choice QA",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header matches DDXPlus’s own metric of average score; the visible headers are aggregate/subject-area labels like \"Average\" and \"Multiple-Choice QA\", not the benchmark score itself.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Med-PRM achieved the best performance in all medical benchmarks under both Best-of-N and SC+RM across all models.",
+    "claims_to_beat": "all models",
+    "on_what": "medical benchmarks under both Best-of-N and SC+RM",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Llama-3.1-8B-Instruct",
+   "year": 2025,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.11474",
+   "sysk": "medprm"
+  },
+  {
+   "m": "MAM-StreamICL",
+   "s": "83.50",
+   "n": 83.5,
+   "sd": "83.5",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Accuracy",
+    "why": "this row reports Accuracy; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "stream-bench/stream-bench",
+   "cov": "partial",
+   "pushed": "2024-10-28T00:55:27Z",
+   "archived": false,
+   "stars": 85,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote is from the DDXPlus ablation table and explicitly lists MAM-StreamICL with 83.50 under the three model columns; the surrounding text confirms this is an accuracy result on DDXPlus.",
+   "bq": "To assess LLMs' continuous improvement in applying expert knowledge, we use the DDXPlus~\\cite{fansi2022ddxplus} dataset, where agents must make a medical diagnosis out of 49 diagnoses based on patient profiles detailing their symptoms.",
+   "sq": "MAM-StreamICL &\\bf{83.50}&\\bf{83.50}&\\bf{83.50}& multi agent  & multi agent \\",
+   "ev": [
+    {
+     "quote": "\\bf Dataset                        & \\bf Spider  & \\bf CoSQL   & \\bf BIRD    & \\bf DS-1000 & \\bf ToolBench& \\bf DDXPlus & \\bf HotpotQA \\\\",
+     "roles": [
+      "links_abbreviation",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "MAM-StreamICL                & 80.96   & 57.44   & 38.72   & 38.40   & 67.33   & 77.45   & 53.29 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": false,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "StreamBench: Towards Benchmarking Continuous Improvement of Language Agents",
+   "arxiv": "2406.08747",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Test size ($T$) & 2,147 & 1,007 & 1,534 & 1,000 & 750  & 1,764 & 1,500 \\\\",
+   "fsq_bad": null,
+   "cpq": "To adapt them for our streaming setup, we serialize each selected dataset in Section~\\ref{sec:datasets} by assigning a time step to each instance.\nTo avoid arbitrary sequence assignment in the original datasets, we randomly shuffle each dataset using a fixed random seed.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Averaged performance of three LLM agents across different baselines and datasets.",
+    "row_group": null,
+    "row_label": "MAM-StreamICL",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Task",
+      "header": "(lr)2-4 (lr)5-5 (lr)6-6 (lr)7-7 (lr)8-8 Dataset",
+      "direction": null,
+      "value": "MAM-StreamICL"
+     },
+     {
+      "index": 1,
+      "group": "Text-to-SQL",
+      "header": "Spider",
+      "direction": null,
+      "value": "83.50"
+     },
+     {
+      "index": 2,
+      "group": "Text-to-SQL",
+      "header": "CoSQL",
+      "direction": null,
+      "value": "83.50"
+     },
+     {
+      "index": 3,
+      "group": "Text-to-SQL",
+      "header": "BIRD",
+      "direction": null,
+      "value": "83.50"
+     },
+     {
+      "index": 4,
+      "group": "Python",
+      "header": "DS-1000",
+      "direction": null,
+      "value": "multi agent"
+     },
+     {
+      "index": 5,
+      "group": "Tool Use",
+      "header": "ToolBench",
+      "direction": null,
+      "value": "multi agent \\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Spider",
+     "score": "83.50"
+    },
+    {
+     "metric": "CoSQL",
+     "score": "83.50"
+    },
+    {
+     "metric": "BIRD",
+     "score": "83.50"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.08747",
+   "sysk": "mamstreamicl"
+  },
+  {
+   "m": "DDxT",
+   "s": "99.82%",
+   "n": 99.82,
+   "sd": "99.8",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Accuracy",
+   "sub": "task_specific",
+   "sub_why": "Generative Transformer model built for differential diagnosis",
+   "mnote": {
+    "kind": "other",
+    "label": "Accuracy",
+    "why": "this row reports Accuracy; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 0,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly says the proposed network DDxT achieved a mean accuracy of 99.82% on the DDXPlus dataset, matching the claimed method/backbone/metric/score.",
+   "bq": "Experiments are performed using the DDXPlus dataset.",
+   "sq": "In the case of DDx, the proposed network has achieved a mean accuracy of $99.82\\%$ and a mean F1 score of $0.9472$.",
+   "ev": [],
+   "paper": "DDxT: Deep Generative Transformer Models for Differential Diagnosis",
+   "arxiv": "2312.01242",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "In the case of DDx, the proposed network has achieved a mean accuracy of $99.82\\%$ and a mean F1 score of $0.9472$.",
+    "claims_to_beat": "the previous RL-based approaches",
+    "on_what": "DDx on the DDXPlus dataset, measured by mean accuracy and mean F1 score",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Transformer-based generative network",
+   "year": 2023,
+   "when": "2023-12",
+   "release": null,
+   "maker": null,
+   "pk": "2312.01242",
+   "sysk": "ddxt"
+  },
+  {
+   "m": "CASANDE",
+   "s": "69.7 (3.54)",
+   "n": 69.7,
+   "sd": "69.7",
+   "conv": true,
+   "mk": "gtpa 1",
+   "mkname": "GTPA@1",
+   "metric": "GTPA@1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "GTPA@1",
+    "why": "this row reports GTPA@1; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) mila-iqia/Casande-RL",
+   "url": "mila-iqia/Casande-RL",
+   "cov": "full",
+   "pushed": "2023-05-09T14:13:55Z",
+   "archived": false,
+   "stars": 11,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The extracted row shows CASANDE with the sequence of metrics/columns including 69.7 (3.54). In the provided evidence quote, this value appears directly in the CASANDE row, so it belongs to this method on this benchmark. CASANDE is a real system.",
+   "bq": "We instead use the \\CasandeDDx dataset \\citep{Fansi_Tchango_DDXPlus_A_new_2022} for that purpose.",
+   "sq": "CASANDE     & 19.71 (0.46)          & 69.7 (3.54)     & \\textbf{94.24 (0.55)} & \\textbf{73.88 (0.34)} & \\textbf{98.39 (0.86)} & {99.77 (0.03)}",
+   "ev": [
+    {
+     "quote": "We instead use the \\CasandeDDx dataset \\citep{Fansi_Tchango_DDXPlus_A_new_2022} for that purpose.",
+     "roles": [
+      "names_benchmark",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "the \\CasandeDDx dataset, unlike the above mentioned datasets, is not restricted to binary evidences, but also has categorical and multi-choice evidences, allowing for more efficient interactions with patients.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Towards Trustworthy Automatic Diagnosis Systems by Emulating Doctors' Reasoning ",
+   "arxiv": "2210.07198",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "The datasets used in prior works such as DX \\citep{wei2018task}, Muzhi \\citep{xu2019end}, SymCAT \\citep{peng2018refuel}, HPO \\citep{guan2021bayesian}, and MedlinePlus \\citep{yuan2021efficient} do not provide differential diagnosis information, and are therefore ineligible for validating the approach proposed in this work.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "the state-of-the-art",
+    "on_what": "DDXPlus with a GTPA@1 score",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "CASANDE outperforms the state-of-the-art on DDXPlus with a GTPA@1 score of 69.7 (3.54),",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2022,
+   "when": "2022-10",
+   "release": null,
+   "maker": null,
+   "pk": "2210.07198",
+   "sysk": "casande"
+  },
+  {
+   "m": "AARLC",
+   "s": "99.97 (0.01)",
+   "n": 99.97,
+   "sd": "100.0",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "GTPA",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "GTPA",
+    "why": "this row reports GTPA; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "eagerfalcon14844/aarlcz",
+   "cov": "minimal",
+   "pushed": "2026-08-02T22:48:12Z",
+   "archived": false,
+   "stars": 0,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quote matches the AARLC row on DDXPlus, diff = ×, and the GTPA value is 99.97 (0.01).",
+   "bq": "Interaction length, ground truth pathology accuracy, evidence collection, and differential diagnosis metrics of the trained agents as measured on the test set.",
+   "sq": "& $\\times$ & \\textbf{6.73 (1.35)} & {99.21} (0.78) & \\textbf{99.97 (0.01)} & 32.78 (13.92) & 21.96 (0.30) & \\textbf{99.19 (0.56)} & 31.28 (0.38)\\\\",
+   "ev": [
+    {
+     "quote": "Interaction length, ground truth pathology accuracy, evidence collection, and differential diagnosis metrics of the trained agents as measured on the test set.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "A higher GPTA@1 is desired for models trained to predict the ground truth pathology, while a higher GTPA is desired for models trained to predict a differential.",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "AARLC & $\\checkmark$ & 25.75 (2.75) & 75.39 (5.53) & 99.92 (0.03) &  54.55 (14.73) & \\textbf{97.73 (1.21)} & 69.53 (8.51) & \\textbf{78.24 (6.82)} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "DDXPlus: A New Dataset For Automatic Medical Diagnosis",
+   "arxiv": "2205.09148",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Interaction length, ground truth pathology accuracy, evidence collection, and differential diagnosis metrics of the trained agents as measured on the test set. Diff indicates whether the agent was trained to predict the differential diagnosis () or not (). Except IL, all values a",
+    "row_group": "AARLC",
+    "row_label": "",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "6.73 (1.35)"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "99.21 (0.78)"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "99.97 (0.01)"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "32.78 (13.92)"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "21.96 (0.30)"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "99.19 (0.56)"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "31.28 (0.38)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "AARLC",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": {
+    "claim_quote": "The engine was built for primary care and acute care settings, having in mind the goal of gathering a medical history that is as close as possible to the one clinicians would gather when evaluating a patient.",
+    "claims_to_beat": null,
+    "on_what": null,
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2022-05",
+   "release": null,
+   "maker": null,
+   "pk": "2205.09148",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "ASD",
+   "s": "79.59",
+   "n": 79.59,
+   "sd": "79.6",
+   "conv": true,
+   "mk": "ddr 1",
+   "mkname": "DDR@1",
+   "metric": "DDR@1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row exactly matches the DDXPlus table for ASD w/ Diff, where DDR@1 = 79.59. The method name refers to a real system/variant in the paper.",
+   "bq": "ASD w/ Diff & 79.59 & 79.59 & 79.59 & 75.72 & 76.7 & 75.27 & 77.1 & 78.86 & 76.36 \\\\",
+   "sq": "ASD w/ Diff & 79.59 & 79.59 & 79.59 & 75.72 & 76.7 & 75.27 & 77.1 & 78.86 & 76.36 \\\\",
+   "ev": [],
+   "paper": "DDXPlus: A New Dataset For Automatic Medical Diagnosis",
+   "arxiv": "2205.09148",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": null,
+    "row_group": null,
+    "row_label": "ASD w/ Diff",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "ASD w/ Diff"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "79.59"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "79.59"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "79.59"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "75.72"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "76.7"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "75.27"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "77.1"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "78.86"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "76.36"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "DDR@1",
+     "score": "79.59"
+    },
+    {
+     "metric": "DDP@1",
+     "score": "79.59"
+    },
+    {
+     "metric": "DDF1@1",
+     "score": "79.59"
+    },
+    {
+     "metric": "DDR@3",
+     "score": "75.72"
+    },
+    {
+     "metric": "DDP@3",
+     "score": "76.7"
+    },
+    {
+     "metric": "DDF1@3",
+     "score": "75.27"
+    },
+    {
+     "metric": "DDR@5",
+     "score": "77.1"
+    },
+    {
+     "metric": "DDP@5",
+     "score": "78.86"
+    },
+    {
+     "metric": "DDF1@5",
+     "score": "76.36"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2022-05",
+   "release": null,
+   "maker": null,
+   "pk": "2205.09148",
+   "sysk": "asd"
+  },
+  {
+   "m": "BASD",
+   "s": "79.89",
+   "n": 79.89,
+   "sd": "79.9",
+   "conv": true,
+   "mk": "ddr 1",
+   "mkname": "DDR@1",
+   "metric": "DDR@1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2021-08-25T03:19:29Z",
+   "archived": false,
+   "stars": 61,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted BASD row shows 79.89 repeated across the first several metric columns, and the surrounding text explicitly describes the BASD approach in this DDXPlus paper. The claimed DDR@1 score of 79.89 matches the extracted row for BASD on this benchmark.",
+   "bq": "BASD  & $\\checkmark$ & {79.89 (0.77)} & {79.89 (0.77)} & {79.89 (0.77)} & {75.58 (0.55)} & 76.09 (1.44) & {74.92 (0.93)} & {77.61 (1.10)} & 78.52 (0.90) & {76.52 (0.42)}  \\\\",
+   "sq": "BASD  & $\\checkmark$ & {79.89 (0.77)} & {79.89 (0.77)} & {79.89 (0.77)} & {75.58 (0.55)} & 76.09 (1.44) & {74.92 (0.93)} & {77.61 (1.10)} & 78.52 (0.90) & {76.52 (0.42)}  \\\\",
+   "ev": [],
+   "paper": "DDXPlus: A New Dataset For Automatic Medical Diagnosis",
+   "arxiv": "2205.09148",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Evaluation of the top k entries in the differential diagnosis predicted by the trained agents as measured on the test set. Diff indicates whether the agent was trained to predict the differential diagnosis () or not (). All values are expressed in \\%. Values indicate the averag",
+    "row_group": "BASD",
+    "row_label": "BASD",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "BASD"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "79.89 (0.77)"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "79.89 (0.77)"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "79.89 (0.77)"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "75.58 (0.55)"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "76.09 (1.44)"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "74.92 (0.93)"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "77.61 (1.10)"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "78.52 (0.90)"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "76.52 (0.42)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "BASD",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "%Method",
+     "score": "0.55"
+    },
+    {
+     "metric": "Diff",
+     "score": "76.09"
+    },
+    {
+     "metric": "DDR@1",
+     "score": "1.44"
+    },
+    {
+     "metric": "DDP@1",
+     "score": "74.92"
+    },
+    {
+     "metric": "DDF1@1",
+     "score": "0.93"
+    },
+    {
+     "metric": "DDR@3",
+     "score": "77.61"
+    },
+    {
+     "metric": "DDP@3",
+     "score": "1.10"
+    },
+    {
+     "metric": "DDF1@3",
+     "score": "78.52"
+    },
+    {
+     "metric": "DDR@5",
+     "score": "0.90"
+    },
+    {
+     "metric": "DDP@5",
+     "score": "76.52"
+    },
+    {
+     "metric": "DDF1@5",
+     "score": "0.42"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2022-05",
+   "release": null,
+   "maker": null,
+   "pk": "2205.09148",
+   "sysk": "basd"
+  },
+  {
+   "m": "H-DDx",
+   "s": "0.8040",
+   "n": 80.4,
+   "sd": "80.4",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Top-5 Accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Top-5 Accuracy",
+    "why": "this row reports Top-5 Accuracy; this benchmark is scored on gtpa k"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row explicitly lists GPT-4o with score 0.8040 under the Top-5 Acc column in the H-DDx/leaderboard context, matching the claimed method and metric.",
+   "bq": "Our evaluation utilizes DDXPlus~\\cite{fansi2022ddxplus}, a large-scale synthetic benchmark dataset for differential diagnosis.",
+   "sq": "GPT-4o                & 0.8040 & 4  & 0.3499 & 3 \\\\",
+   "ev": [],
+   "paper": "H-DDx: A Hierarchical Evaluation Framework for Differential Diagnosis",
+   "arxiv": "2510.03700",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "To create a cost-effective yet representative test set, we selected 730 cases from the full DDXPlus dataset via stratified sampling~\\cite{neyman1992two}.",
+   "fsq_bad": null,
+   "cpq": "We evaluated these predictions using both a hierarchical evaluation with our proposed H-DDx framework and a conventional flat evaluation to benchmark against prior work.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "gpt-4o",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.03700",
+   "sysk": "hddx"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 4,
+ "legitimacy": "ok",
+ "independent_adopters": 30,
+ "official": false,
+ "board_failed": null
+}

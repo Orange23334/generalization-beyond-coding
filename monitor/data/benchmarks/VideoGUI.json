@@ -1,0 +1,4112 @@
+{
+ "name": "VideoGUI",
+ "short": "VideoGUI",
+ "tier": "M",
+ "tier_reason": "the strongest published result here is a plain model, not an agent — GPT-4o + OCR (bare model with an OCR prompting scaffold) — the top row of the benchmark's own table at 56.3 Action (Full). There is no scaffolding advantage to measure: beating it says nothing about multi-agent systems, and losing to it says nothing about what scaffolding buys",
+ "run_value": {
+  "tier": "M",
+  "reason": "the strongest published result here is a plain model, not an agent — GPT-4o + OCR (bare model with an OCR prompting scaffold) — the top row of the benchmark's own table at 56.3 Action (Full). There is no scaffolding advantage to measure: beating it says nothing about multi-agent systems, and losing to it says nothing about what scaffolding buys",
+  "version": "rv1",
+  "scaffold_gain": 2.0,
+  "runnable_opponent": {
+   "method": "CogAgent",
+   "score": "7.5",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "GPT-4o + OCR",
+   "score": "56.3",
+   "metric": "score on a scale from ",
+   "kind": null
+  },
+  "model_baseline": {
+   "method": "GPT-4o + SoM",
+   "score": "54.3"
+  },
+  "n_mas": 0,
+  "n_sas": 1,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": false,
+   "holder": "GPT-4o + OCR (bare model with an OCR prompting scaffold) — the top row of the benchmark's own table",
+   "score": "56.3 Action (Full)",
+   "source": "arXiv 2406.10227 (VideoGUI defining paper), Action (Full) table — GPT-4o + OCR 56.3; GPT-4T + OCR 49.2",
+   "correction": "GPT-4o + OCR 56.3 Action (Full) — the top row of the benchmark's own baseline table; GPT-4o + SoM 54.3, GPT-4T + OCR 49.2 follow",
+   "why": "UPHELD; this is the cleanest call in the batch. I read the defining paper's table directly (2406.10227.txt lines 2495-2520): columns are Click Dist./Recall, Drag Dist./Recall, Type/Press Recall/Prec., Scroll Acc., and the highlighted 'Action | Full' aggregate. Our comparator's row is 'CogAgent & ✓ & 30.9 & 3.4 & 44.7 & 0.0 & -- & -- & 26.6 & 7.5' — 7.5 Action (Full), which is not merely last, it i",
+   "frame_note": "Same table, same 'Action (Full)' metric, so 7.5 vs 56.3 is a clean like-for-like comparison. The one credible independent improvement claim — ShowUI-Aloha's '+11.7 points strict success on VideoGUI' — gives no absolute V",
+   "version": "sotaholder1"
+  },
+  "eval_n": 178,
+  "needs_env": [
+   "a simulator"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": true
+ },
+ "domain": "web_gui",
+ "year": 2024,
+ "sota_claim": null,
+ "openness": null,
+ "primary_metric": "score",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": null,
+ "metric_defs": {
+  "score": {
+   "names": [
+    "score on a scale from 0 to 5"
+   ],
+   "quote": "We score the model's generated procedure steps against the ground truth on a scale from $0$ (totally unrelated) to $5$ (almost correct).",
+   "hib": true,
+   "scale": "unknown",
+   "headline": true
+  },
+  "dist": {
+   "names": [
+    "Dist"
+   ],
+   "quote": "\\textbf{Metrics:} {($i$)} $\\textup{Dist}\\coloneqq\\frac{\\Delta}{L}$, where $\\Delta$ is the pixel difference between the predicted location and the ground-truth coordinate.",
+   "hib": false,
+   "scale": "0-1",
+   "headline": false
+  },
+  "recall": {
+   "names": [
+    "Recall@$d$",
+    "Recall"
+   ],
+   "quote": "($ii$) Recall@$d$: In practice, a click is usually valid when it falls within a very short distance, such as within a button area.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "accuracy": {
+   "names": [
+    "accuracy score"
+   ],
+   "quote": "To prevent bias, we shuffle the choices randomly and calculate the accuracy score.",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "precision": {
+   "names": [
+    "Precision"
+   ],
+   "quote": "This setting is evaluated using Recall (\\ie~whether the GT is produced) and Precision (\\ie~the count number of GT and actual outputs to study redundancy).",
+   "hib": true,
+   "scale": "0-1",
+   "headline": false
+  },
+  "success rate": {
+   "names": [
+    "CUA Success Rate and Function Completeness Rate"
+   ],
+   "quote": "A composite score reporting both CUA success rate and function completeness rate; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "strict binary success ": {
+   "names": [
+    "strict binary success metric"
+   ],
+   "quote": "A binary success measure under a strict criterion; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "mauve": {
+   "names": [
+    "MAUVE"
+   ],
+   "quote": "A distributional similarity metric between generated and reference text; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "action": {
+   "names": [
+    "Action"
+   ],
+   "quote": "null",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 33,
+ "papers": 10,
+ "rowcount": 22,
+ "when": "2024-06",
+ "ver": "e12",
+ "arxiv": "2406.10227",
+ "rows": [
+  {
+   "m": null,
+   "s": "66.4%",
+   "n": 66.4,
+   "sd": "66.4%",
+   "conv": false,
+   "mk": "dist",
+   "mkname": "Dist",
+   "metric": "Exact Match (EM)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Exact Match (EM)",
+    "why": "this row reports Exact Match (EM); this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted text explicitly says the 66.4% EM belongs to Gemini 3.0 Pro",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quoted text explicitly says the 66.4% EM belongs to Gemini 3.0 Pro, not to a method named 'None'. The extracted method name is not a real system name here; it appears to be missing/garbled.",
+   "bq": null,
+   "sq": "Among the proprietary models, Gemini 3.0 Pro achieves the highest overall performance, yielding an Exact Match (EM) of 66.4\\% and a Success Rate (SR) of 33.1\\%.",
+   "ev": [],
+   "paper": "OmniGUI: Benchmarking GUI Agents in Omni-Modal Smartphone Environments",
+   "arxiv": "2605.18758",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "Gemini 3.0 Pro",
+     "backbone": "Gemini 3.0 Pro",
+     "backbone_quote": "We evaluate state-of-the-art proprietary models: Gemini 3.0 Pro~\\cite{gemini3report2025}, Gemini 3.0 Flash~\\cite{gemini3report2025}, Gemini 2.5 Pro~\\cite{comanici2025gemini}, and Gemini 2.5 Flash~\\cite{comanici2025gemini}.",
+     "method_type_reason": "This is a solver model being evaluated on the benchmark, not an environment or harness.",
+     "benchmark_binding_quote": "VideoGUI~\\cite{lin2024videogui}                \n    & Multi   & 178     & 4K+     \n    & \\cmark & \\cmark & \\xmark & \\xmark & Coordinate & \\cmark \\",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "VideoGUI~\\cite{lin2024videogui}                \n    & Multi   & 178     & 4K+     \n    & \\cmark & \\cmark & \\xmark & \\xmark & Coordinate & \\cmark \\",
+       "roles": [
+        "names_benchmark",
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "Among the proprietary models, Gemini 3.0 Pro achieves the highest overall performance, yielding an Exact Match (EM) of 66.4\\% and a Success Rate (SR) of 33.1\\%.",
+     "evaluated_full_set": true,
+     "full_set_quote": "VideoGUI~\\cite{lin2024videogui}                \n    & Multi   & 178     & 4K+     \n    & \\cmark & \\cmark & \\xmark & \\xmark & Coordinate & \\cmark \\\\",
+     "changed_protocol": true,
+     "changed_protocol_quote": "The baseline evaluation utilizes a standardized two-part prompt structure: a System Prompt and an interleaved User Message.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "To minimize sampling variance and obtain the models' most confident decision boundaries, we employ deterministic greedy decoding by setting the generation temperature to $0.0$ and \\texttt{do\\_sample = False} across all frameworks where explicit parameter control is supported.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper provides substantial evaluation protocol and prompt details, including the system prompt, user message structure, metrics, and implementation settings, but no public runnable code is mentioned in the excerpts.",
+     "confidence": 0.91
+    },
+    "n_changed": 18
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.18758",
+   "sysk": ""
+  },
+  {
+   "m": null,
+   "s": "34.7% (53.0%)",
+   "n": 34.7,
+   "sd": "34.7",
+   "conv": true,
+   "mk": "recall d",
+   "mkname": "Recall@$d$",
+   "metric": "CUA Success Rate and Function Completeness Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "CUA Success Rate and F",
+    "why": "this row reports CUA Success Rate and Function Completeness Rate; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": null,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the GPT-5 row, Baseline variant, and the table caption states each cell is 'A (B)' where A is CUA Success Rate and B is Function Completeness Rate. The extracted value 34.7% (53.0%) matches the first cell of that row/column in the provided context.",
+   "bq": null,
+   "sq": "& Baseline             & 34.7\\% (53.0\\%) & 24.8\\% (77.8\\%) &",
+   "ev": [],
+   "paper": "Computer-Use Agents as Judges for Generative User Interface",
+   "arxiv": "2511.15567",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results per model (Operator as CUA policy): Each cell shows A (B), where A represents the CUA Success Rate and (B) in parentheses denotes the Function Completeness Rate. !%",
+    "row_group": "GPT-5",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "Model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Version",
+      "header": "Version",
+      "direction": null,
+      "value": "Baseline"
+     },
+     {
+      "index": 2,
+      "group": "landing",
+      "header": "landing",
+      "direction": null,
+      "value": "34.7\\% (53.0\\%)"
+     },
+     {
+      "index": 3,
+      "group": "game",
+      "header": "game",
+      "direction": null,
+      "value": "24.8\\% (77.8\\%)"
+     },
+     {
+      "index": 4,
+      "group": "app",
+      "header": "app",
+      "direction": null,
+      "value": ""
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "GPT-5",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Version",
+     "score": "34.7"
+    },
+    {
+     "metric": "landing",
+     "score": "53.0"
+    },
+    {
+     "metric": "game",
+     "score": "24.8"
+    },
+    {
+     "metric": "app",
+     "score": "77.8"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "VideoGUI",
+     "backbone": "GPT-5",
+     "backbone_quote": "For the GPT-5 experiments, we configured GPT-5 with high verbosity and high reasoning effort for coding and low verbosity and minimal reasoning effort for commenting.",
+     "method_type": "multi_agent",
+     "method_type_reason": "The excerpt describes a solver/pipeline for revising software UI designs, with multiple roles acting together: Task Proposer, Coder, Verifier, CUA policy, and Dashboard Commenter. That makes it a multi-agent system rather than a single model or single agent. It is the method being evaluated, not the benchmark environment.",
+     "score_settings": [
+      {
+       "setting": "GPT-5, landing",
+       "score": "34.7% (53.0%)",
+       "quote": "& Baseline             & 34.7\\% (53.0\\%) & 24.8\\% (77.8\\%) &",
+       "verified": true
+      },
+      {
+       "setting": "GPT-5, game",
+       "score": "24.8% (77.8%)",
+       "quote": "& Baseline             & 34.7\\% (53.0\\%) & 24.8\\% (77.8\\%) &",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "In Fig.~\\ref{fig:cua-choice}, we compare UI-TARS and Operator as CUA policies within the integrated revision loop.",
+     "metric_quote": "Each cell shows A (B), where A represents the CUA Success Rate and (B) in parentheses denotes the Function Completeness Rate.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "In the CUA policy test we set the maximum steps to 20 to prevent infinite loops and we ran the environment with Playwright. The CUA performed coordinate-based Computer Use actions only and did not interact with elements directly.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The appendix provides concrete experimental configuration, model choices, prompts, and tables of results, but the excerpt does not show full runnable code or complete end-to-end reproduction details.",
+     "evaluated_target": "variant",
+     "parent_score": "34.7% (53.0%)",
+     "confidence": 0.83
+    },
+    "n_changed": 17
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.15567",
+   "sysk": ""
+  },
+  {
+   "m": "CutVerse",
+   "s": "0.683",
+   "n": 0.683,
+   "sd": "0.683",
+   "conv": false,
+   "mk": "dist",
+   "mkname": "Dist",
+   "metric": "Average (Overall) task success rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Average (Overall) task",
+    "why": "this row reports Average (Overall) task success rate; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) CUC-MIPG/CutVerse",
+   "url": "CUC-MIPG/CutVerse",
+   "cov": "partial",
+   "pushed": "2026-06-08T16:14:58Z",
+   "archived": false,
+   "stars": 11,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is the paper's \"Average (Overall)\" result row, and 0.683 appears in that row as one of the benchmark scores. The table excerpt does not show method names, but the surrounding context is clearly the VideoGUI benchmark table; the score is a real result, not a fragment or different metric.",
+   "bq": "\n\\textbf{CutVerse (Ours)} \n& \\textbf{Desktop} \n& \\textbf{186} \n& \\textbf{Pro} \n& \\tabletwocmark \n& \\tabl …",
+   "sq": "\\textbf{Average (Overall)} \n& 0.484 & 0.441 & \\textbf{0.683} & 0.672 & 0.516 \n& 0.532 & 0.502 & \\textbf{0.748} & 0.704 & 0.552 \\\\",
+   "ev": [
+    {
+     "quote": "VideoGUI~\\cite{lin2024videogui}  & Desktop       & 178    & Pro    & \\tabletwoxmark & \\tabletwoxmark & Mix.   & \\tabletwoxmark  \\",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{CutVerse (Ours)} ",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "CutVerse: A Compositional GUI Agents Benchmark for Media Post-Production Editing",
+   "arxiv": "2605.19484",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "To ensure rigorous and fair comparisons, all models execute the identical set of tasks within completely standardized Windows 11 Pro virtual machines powered by Hyper-V.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Extensive evaluations reveal that existing agents achieve only 36.0% task success on realistic media editing tasks, underscoring the challenges posed by complex, long-horizon media post-production workflows in our benchmark.",
+    "claims_to_beat": "existing agents",
+    "on_what": "task success on realistic media editing tasks",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.19484",
+   "sysk": "cutverse"
+  },
+  {
+   "m": "ShowUI-Aloha",
+   "s": "60.1%",
+   "n": 60.1,
+   "sd": "60.1",
+   "conv": false,
+   "mk": "recall d",
+   "mkname": "Recall@$d$",
+   "metric": "strict binary success metric",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "strict binary success ",
+    "why": "this row reports strict binary success metric; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) showlab/ShowUI-Aloha",
+   "url": "showlab/ShowUI-Aloha",
+   "cov": "full",
+   "pushed": "2026-01-20T09:41:09Z",
+   "archived": false,
+   "stars": 318,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly states that across all 361 evaluated tasks, Aloha completed 217, for an overall success rate of 60.1%. The surrounding context says this is evaluated on OSWorld using a strict binary success metric. ShowUI-Aloha appears to be a real system/method name, and the number matches this method on this benchmark.",
+   "bq": null,
+   "sq": "Across all 361 evaluated tasks, Aloha successfully completes 217, corresponding to an overall success rate of \\textbf{60.1\\%}, demonstrating robust performance under diverse GUI environments and heterogeneous task structures.",
+   "ev": [
+    {
+     "quote": "Aloha operates in a \\emph{demonstration-guided} regime, where the agent is explicitly taught the task procedure through a structured trajectory before execution. Unfortunately, no existing benchmark or prior work provides a comparable setting: current OSWorld baselines are all \\emph{unguided, zero-shot} agents, and the official partial-credit scoring system inside the OSWorld evaluator cannot be reproduced outside the closed environment.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Across all 361 evaluated tasks, Aloha successfully completes 217, corresponding to an overall success rate of \\textbf{60.1\\%}, demonstrating robust performance under diverse GUI environments and heterogeneous task structures.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\caption{Aloha OSWorld Task success rate in each category.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "ShowUI-Aloha: Human-Taught GUI Agent",
+   "arxiv": "2601.07181",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "All 361 tasks are evaluated under this protocol, and the resulting data are collected and analyzed accordingly.",
+   "fsq_bad": null,
+   "cpq": "For each task, testers perform a new demonstration using a modified teaching prompt. For example, the original task “Copy all files matching *failed.ipynb in the current directory tree to ./fails while preserving the directory hierarchy” is adapted into “Copy the file ‘pikachu’ from my desktop photos folder to my desktop folder dir2.” This preserves the underlying task logic while altering filenames and paths.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "showing stronger cross-benchmark generalization",
+    "on_what": "strict success on VideoGUI",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "Our method also improves strict success on VideoGUI by 11.7 points, showing stronger cross-benchmark generalization.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_type_reason": "ShowUI-Aloha is the SOLVER: a single demonstration-guided agent that uses a VLM plus an actuator to attempt OSWorld tasks. It is not the benchmark environment or a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "Overall OSWorld tasks",
+       "score": "60.1%",
+       "quote": "Across all 361 evaluated tasks, Aloha successfully completes 217, corresponding to an overall success rate of \\textbf{60.1\\%}, demonstrating robust performance under diverse GUI environments and heterogeneous task structures.",
+       "verified": true
+      },
+      {
+       "setting": "Chrome",
+       "score": "91.3%",
+       "quote": "Aloha demonstrates strong generalization to diverse real-world software, achieving the highest success rates on \\textit{Chrome} (91.3\\%), \\textit{OS operations} (83.3\\%), and \\textit{Thunderbird} (80.0\\%).",
+       "verified": true
+      },
+      {
+       "setting": "OS operations",
+       "score": "83.3%",
+       "quote": "Aloha demonstrates strong generalization to diverse real-world software, achieving the highest success rates on \\textit{Chrome} (91.3\\%), \\textit{OS operations} (83.3\\%), and \\textit{Thunderbird} (80.0\\%).",
+       "verified": true
+      },
+      {
+       "setting": "Thunderbird",
+       "score": "80.0%",
+       "quote": "Aloha demonstrates strong generalization to diverse real-world software, achieving the highest success rates on \\textit{Chrome} (91.3\\%), \\textit{OS operations} (83.3\\%), and \\textit{Thunderbird} (80.0\\%).",
+       "verified": true
+      },
+      {
+       "setting": "VS Code",
+       "score": "73.9%",
+       "quote": "Aloha also performs reliably on development and media applications, including \\textit{VS Code} (73.9\\%), \\textit{LibreOffice Writer} (69.6\\%), \\textit{GIMP} (65.4\\%), and \\textit{VLC} (64.7\\%).",
+       "verified": true
+      },
+      {
+       "setting": "LibreOffice Writer",
+       "score": "69.6%",
+       "quote": "Aloha also performs reliably on development and media applications, including \\textit{VS Code} (73.9\\%), \\textit{LibreOffice Writer} (69.6\\%), \\textit{GIMP} (65.4\\%), and \\textit{VLC} (64.7\\%).",
+       "verified": true
+      },
+      {
+       "setting": "GIMP",
+       "score": "65.4%",
+       "quote": "Aloha also performs reliably on development and media applications, including \\textit{VS Code} (73.9\\%), \\textit{LibreOffice Writer} (69.6\\%), \\textit{GIMP} (65.4\\%), and \\textit{VLC} (64.7\\%).",
+       "verified": true
+      },
+      {
+       "setting": "VLC",
+       "score": "64.7%",
+       "quote": "Aloha also performs reliably on development and media applications, including \\textit{VS Code} (73.9\\%), \\textit{LibreOffice Writer} (69.6\\%), \\textit{GIMP} (65.4\\%), and \\textit{VLC} (64.7\\%).",
+       "verified": true
+      },
+      {
+       "setting": "LibreOffice Calc",
+       "score": "57.4%",
+       "quote": "More complex office-style workflows such as \\textit{Calc} (57.4\\%) and \\textit{Impress} (42.6\\%) show moderate difficulty, while tasks requiring cross-application coordination remain the most challenging (\\textit{Multi-apps}, 37.6\\%).",
+       "verified": true
+      },
+      {
+       "setting": "LibreOffice Impress",
+       "score": "42.6%",
+       "quote": "More complex office-style workflows such as \\textit{Calc} (57.4\\%) and \\textit{Impress} (42.6\\%) show moderate difficulty, while tasks requiring cross-application coordination remain the most challenging (\\textit{Multi-apps}, 37.6\\%).",
+       "verified": true
+      },
+      {
+       "setting": "Multi-apps",
+       "score": "37.6%",
+       "quote": "More complex office-style workflows such as \\textit{Calc} (57.4\\%) and \\textit{Impress} (42.6\\%) show moderate difficulty, while tasks requiring cross-application coordination remain the most challenging (\\textit{Multi-apps}, 37.6\\%).",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "Table~\\ref{fig:osworld_by_category} and Figure~\\ref{fig:fig3} report Aloha’s performance across the ten OSWorld application categories.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "Table~\\ref{fig:osworld_by_category} and Figure~\\ref{fig:fig3} report Aloha’s performance across the ten OSWorld application categories.",
+       "roles": [
+        "names_benchmark",
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "Across all 361 evaluated tasks, Aloha successfully completes 217, corresponding to an overall success rate of \\textbf{60.1\\%}, demonstrating robust performance under diverse GUI environments and heterogeneous task structures.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric": "binary success metric",
+     "changed_protocol_quote": "For each task, testers perform a new demonstration using a modified teaching prompt.",
+     "trained_on_benchmark": false,
+     "repro_evidence": "The excerpt specifies the model, actuator, test devices, protocol, and metric, but does not provide public runnable code for the full benchmark harness.",
+     "evaluated_target": "variant",
+     "confidence": 0.95
+    },
+    "n_changed": 11
+   },
+   "backbone": "GPT-4o",
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.07181",
+   "sysk": "showuialoha"
+  },
+  {
+   "m": "video demo",
+   "s": "43.1",
+   "n": 43.1,
+   "sd": "43.1",
+   "conv": false,
+   "mk": "accuracy score",
+   "mkname": "accuracy score",
+   "metric": "Success Rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Success Rate",
+    "why": "this row reports Success Rate; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is exactly the OSWorld table row for '+ Video demo' with All success rate 43.1. Here 'video demo' is a sentence fragment/abbreviation of the row label, not a standalone named system.",
+   "bq": "We evaluate on two widely used benchmarks for computer-use tasks. \\ding{182} \\textsc{OSWorld-Verified}~\\citep{xie2024osworld,osworld_verified} (hereafter as \\textsc{OSWorld}) contains 369 Ubuntu desktop tasks spanning real applications such as GIMP and VSCode, as well as tasks that involve multiple applications.",
+   "sq": "\\texttt{+ Video demo} & \\textbf{50.3} ($+3.5$) & \\textbf{43.1} ($+2.1$)",
+   "ev": [
+    {
+     "quote": "Table~\\ref{tab:osworld} shows the results on \\textsc{OSWorld}.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "We evaluate on two widely used benchmarks for computer-use tasks. \\ding{182} \\textsc{OSWorld-Verified}~\\citep{xie2024osworld,osworld_verified} (hereafter as \\textsc{OSWorld}) contains 369 Ubuntu desktop tasks spanning real applications such as GIMP and VSCode, as well as tasks that involve multiple applications.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Learning from Online Videos at Inference Time for Computer-Use Agents",
+   "arxiv": "2511.04137",
+   "raw": "Our method",
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "After filtering, we collect videos for 211 out of 361 tasks,\\footnote{The remaining 150 tasks do not have a relevant video. On those tasks, our method behaves the same as the baseline agent.} and on average, each task contains 3.6 videos.",
+   "fsq_bad": null,
+   "cpq": "On the remaining 150 tasks, our method and the transcript baseline behave exactly the same as the \\texttt{Jedi} framework.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "List of prompts in our pipeline. 0.8! tabularllc & & Prompt 3*Video Retrieval & Query generation & Figure~ & Video filtering step 1 & Figure~fig:video-fi",
+    "row_group": null,
+    "row_label": "+ Video demo",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "+ Video demo"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "50.3 (+3.5)"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "43.1 (+2.1)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "gpt-5-mini-2025-08-07",
+   "year": 2025,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.04137",
+   "sysk": "videodemo"
+  },
+  {
+   "m": "TongUI",
+   "s": "24.7",
+   "n": 24.7,
+   "sd": "24.7",
+   "conv": false,
+   "mk": "recall",
+   "mkname": "Recall",
+   "metric": "Avg",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Avg",
+    "why": "this row reports Avg; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": {
+    "problem": "score is another benchmark's column (ScreenSpot-Pro), method never evaluated on this benchmark",
+    "why": "Confirmed in 2504.12679. The quoted row is at line 1635, inside a table whose header is 'Development | Creative | CAD | Scientific | Office | OS | Avg' each with Text/Icon/Avg, captioned 'Results on ScreenSpot-Pro.' (line 1640) -- so TongUI-7B's 24.7 is the final ScreenSpot-Pro overall Avg (also at line 749). Grepping the source for 'VideoGUI' returns only a single citation of lin2024videogui as related work (line 283); the paper's benchmark list at line 871 is 'ScreenSpot, ScreenSpot-V2, ScreenSpot-Pro, AITW, AndroidControl, Mind2Web, and UI-Vision ... MiniWob' -- VideoGUI is never evaluated.",
+    "correct_value": "none -- the TongUI paper reports no VideoGUI result; 24.7 is TongUI-7B's ScreenSpot-Pro Avg",
+    "was_score": "24.7",
+    "was_method": "TongUI",
+    "version": "cmprev1"
+   },
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) TongUI-agent/TongUI-agent",
+   "url": "TongUI-agent/TongUI-agent",
+   "cov": "full",
+   "pushed": "2025-12-01T07:43:39Z",
+   "archived": false,
+   "stars": 114,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is TongUI-7B in the ScreenSpot-Pro table on the VideoGUI benchmark; the final value in the row is the Avg score 24.7. TongUI appears to be a real system/model name, not a fragment.",
+   "bq": "In addition, some efforts focus on evaluating the GUI agents from multiple aspects, including action sequence~\\cite{rawles2024androidinthewild,he2024webvoyager}, grounding precision~\\cite{cheng2024seeclick,liu2024visualwebbench}, trajectory effectiveness~\\cite{lin2024videogui,li2025effects}, and task completion~\\cite{rawles2024androidworld,trivedi2024appworld,xie2025osworld}.",
+   "sq": "TongUI-7B & \\textbf{40.9} & \\textbf{3.5} & \\textbf{22.7} & \\textbf{31.3} & \\textbf{7.0} & \\textbf{21.1} & \\textbf{17.3} & \\textbf{9.4} & \\textbf{15.3} & \\textbf{50.7} & \\textbf{12.7} & \\textbf{34.3} & \\textbf{45.8} & \\textbf{13.2} & \\textbf{38.3} & \\textbf{28.0} & \\textbf{6.7} & \\textbf{18.4} & \\textbf{35.1} & \\textbf{8.0} & \\textbf{24.7}\\",
+   "ev": [
+    {
+     "quote": "trajectory effectiveness~\\cite{lin2024videogui,li2025effects}",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "TongUI: Internet-Scale Trajectories from Multimodal Web Tutorials for Generalize",
+   "arxiv": "2504.12679",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Results on ScreenSpot-Pro. % % -0.2in % %",
+    "row_group": "Office & 3c|OS & 3cAvg",
+    "row_label": "TongUI-7B",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "TongUI-7B"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "40.9"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "3.5"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "22.7"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "31.3"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "7.0"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "21.1"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "17.3"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "9.4"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "15.3"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "50.7"
+     },
+     {
+      "index": 11,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "12.7"
+     },
+     {
+      "index": 12,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "34.3"
+     },
+     {
+      "index": 13,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "45.8"
+     },
+     {
+      "index": 14,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "13.2"
+     },
+     {
+      "index": 15,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "38.3"
+     },
+     {
+      "index": 16,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "28.0"
+     },
+     {
+      "index": 17,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "6.7"
+     },
+     {
+      "index": 18,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "18.4"
+     },
+     {
+      "index": 19,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "35.1"
+     },
+     {
+      "index": 20,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "8.0"
+     },
+     {
+      "index": 21,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "24.7\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Office & 3c|OS & 3cAvg",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": null,
+     "value": "40.9",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "3.5",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "22.7",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "31.3",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "7.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "21.1",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "17.3",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "9.4",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "15.3",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "50.7",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "12.7",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "34.3",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "45.8",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "13.2",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "38.3",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "28.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "6.7",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "18.4",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "35.1",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "8.0",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "None of the visible columns is labeled Action (Full) or an equivalent ScreenSpot-Pro metric, and the row only shows unlabeled per-task scores plus an Avg.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "all baselines",
+    "on_what": "VideoGUI under the Avg metric",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "TongUI-32B outperforms all baselines by 22.4\\% on VideoGUI under the Avg metric, surpassing the previous state-of-the-art with a substantial margin, despite this task having only a small amount of training data.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-VL-3B/7B/32B",
+   "year": 2025,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.12679",
+   "sysk": "tongui"
+  },
+  {
+   "m": null,
+   "s": "Gemini-1.5-Pro outperforms GPT-4o and Claude-3.5-Sonnet on click and drag actions.",
+   "n": 5.0,
+   "sd": "5.00",
+   "conv": true,
+   "mk": "recall",
+   "mkname": "Recall",
+   "metric": "recall",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "recall",
+    "why": "this row reports recall; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The claimed row is not a real method name; it is a sentence fragment s",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The claimed row is not a real method name; it is a sentence fragment summarizing that Gemini-1.5-Pro outperforms the others on click and drag actions. The quoted numbers are recall values for closed-source models in the grounding-after-planning setup, not a single method row. The excerpt explicitly assigns the scores to GPT-4o, Claude, and Gemini.",
+   "bq": null,
+   "sq": "Specifically, GPT-4o achieves 26.7\\% recall, Claude reaches 26.9\\%, and Gemini follows with 25.0\\%, bringing their performance to near parity.",
+   "ev": [],
+   "paper": "UI-Vision: A Desktop-centric GUI Benchmark for Visual Perception and Interaction",
+   "arxiv": "2503.15661",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "GPT-4o, Claude-3.5-Sonnet, Gemini-1.5-Pro, and UI-TARS (planner vs. grounding setup)",
+     "backbone": "GPT-4o / Claude-3.5-Sonnet / Gemini-1.5-Pro / UI-TARS",
+     "backbone_quote": "Among closed-source models, Gemini-1.5-Pro outperforms GPT-4o and Claude-3.5-Sonnet on click and drag actions.",
+     "method_type_reason": "The excerpt describes evaluated solver models/prompting setups on the benchmark, not an environment or harness. The comparison is between models attempting the benchmark tasks.",
+     "score_settings": [
+      {
+       "setting": "planner vs. grounding setup, click action recall",
+       "score": "GPT-4o achieves 26.7% recall",
+       "quote": "Specifically, GPT-4o achieves 26.7\\% recall, Claude reaches 26.9\\%, and Gemini follows with 25.0\\%, bringing their performance to near parity.",
+       "verified": false
+      },
+      {
+       "setting": "planner vs. grounding setup, click action recall",
+       "score": "Claude reaches 26.9%",
+       "quote": "Specifically, GPT-4o achieves 26.7\\% recall, Claude reaches 26.9\\%, and Gemini follows with 25.0\\%, bringing their performance to near parity.",
+       "verified": false
+      },
+      {
+       "setting": "planner vs. grounding setup, click action recall",
+       "score": "Gemini follows with 25.0%",
+       "quote": "Specifically, GPT-4o achieves 26.7\\% recall, Claude reaches 26.9\\%, and Gemini follows with 25.0\\%, bringing their performance to near parity.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "VideoGUI\\small{~\\citep{videogui}} &Desktop  &11 &Offline &\\xmark &\\cmark &\\xmark &86 &N/A &22.7 &\\cmark &N/A \\\\",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "VideoGUI\\small{~\\citep{videogui}} &Desktop  &11 &Offline &\\xmark &\\cmark &\\xmark &86 &N/A &22.7 &\\cmark &N/A \\\\",
+       "roles": [
+        "locates_score",
+        "names_benchmark",
+        "links_abbreviation"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "metric_quote": "Specifically, GPT-4o achieves 26.7\\% recall, Claude reaches 26.9\\%, and Gemini follows with 25.0\\%, bringing their performance to near parity.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "Instead of requiring models to predict both an action and its exact coordinates, we prompt them to generate only a textual description of the action (e.g., \"click the file button\"). A strong grounding model (UGround-v1) then maps these actions onto the screen.",
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The excerpt describes evaluation metrics and an experimental setup, but does not provide runnable code or a complete public harness for reproducing the reported VideoGUI result.",
+     "evaluated_target": "neither",
+     "confidence": 0.76
+    },
+    "n_changed": 16
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.15661",
+   "sysk": ""
+  },
+  {
+   "m": null,
+   "s": "64.24%",
+   "n": 64.24,
+   "sd": "64.24%",
+   "conv": false,
+   "mk": "avg",
+   "mkname": "Avg",
+   "metric": "Avg. over five downstream GUI tasks",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Avg. over five downstr",
+    "why": "this row reports Avg. over five downstream GUI tasks; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is from the table captioned for GUI-Xplore video understanding methods, and the final value in the row for Xplore-Agent under the Avg. column is 64.24%. This matches the claimed metric 'Avg. over five downstream GUI tasks'.",
+   "bq": null,
+   "sq": "Xplore-Agent   & action-aware& \\textbf{99.25\\%}       & \\textbf{92.86\\%}   & \\textbf{68.21\\%}    & \\textbf{24.36\\%}   & \\textbf{36.54\\%}   & \\textbf{64.24\\%} \\\\",
+   "ev": [],
+   "paper": "GUI-Xplore: Empowering Generalizable GUI Agents with One Exploration",
+   "arxiv": "2503.17709",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison of SOTA Video Understanding methods on GUI-Xplore.",
+    "row_group": null,
+    "row_label": "Xplore-Agent",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "Xplore-Agent"
+     },
+     {
+      "index": 1,
+      "group": "Frames",
+      "header": "Frames",
+      "direction": null,
+      "value": "action-aware"
+     },
+     {
+      "index": 2,
+      "group": "Overview",
+      "header": "Overview",
+      "direction": null,
+      "value": "99.25\\%"
+     },
+     {
+      "index": 3,
+      "group": "Page",
+      "header": "Page",
+      "direction": null,
+      "value": "92.86\\%"
+     },
+     {
+      "index": 4,
+      "group": "Usage",
+      "header": "Usage",
+      "direction": null,
+      "value": "68.21\\%"
+     },
+     {
+      "index": 5,
+      "group": "Recall",
+      "header": "Recall",
+      "direction": null,
+      "value": "24.36\\%"
+     },
+     {
+      "index": 6,
+      "group": "Seqverify",
+      "header": "Seqverify",
+      "direction": null,
+      "value": "36.54\\%"
+     },
+     {
+      "index": 7,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "64.24\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Overview",
+     "score": "99.25"
+    },
+    {
+     "metric": "Page",
+     "score": "92.86"
+    },
+    {
+     "metric": "Usage",
+     "score": "68.21"
+    },
+    {
+     "metric": "Recall",
+     "score": "24.36"
+    },
+    {
+     "metric": "Seqverify",
+     "score": "36.54"
+    },
+    {
+     "metric": "Avg.",
+     "score": "64.24"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "Xplore-Agent",
+     "backbone": "QwenVL-7B",
+     "backbone_quote": "In the Action-aware GUI Modeling phase, we fine-tuned QwenVL-7B \\cite{bai2023qwen} to enhance its understanding of visual and textual features.",
+     "method_type": "single_agent",
+     "method_type_reason": "Xplore-Agent is a single solver system for the benchmark tasks, not an environment or harness, and no inter-agent communication is described. It uses a two-stage pipeline with one model plus GPT-guided reasoning.",
+     "score_settings": [
+      {
+       "setting": "GUI-Xplore cross-task evaluation (Avg.)",
+       "score": "64.24%",
+       "quote": "Xplore-Agent   & action-aware& \\textbf{99.25\\%}       & \\textbf{92.86\\%}   & \\textbf{68.21\\%}    & \\textbf{24.36\\%}   & \\textbf{36.54\\%}   & \\textbf{64.24\\%} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "In Table \\ref{tab:performance_comparison}, we present the performance of SOTA long video comprehension methods alongside our proposed Xplore-Agent across five downstream GUI  tasks in GUI-Xplore.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "In Table \\ref{tab:performance_comparison}, we present the performance of SOTA long video comprehension methods alongside our proposed Xplore-Agent across five downstream GUI  tasks in GUI-Xplore.",
+       "roles": [
+        "names_benchmark",
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\\caption{Performance comparison of SOTA Video Understanding methods on GUI-Xplore.}",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "In Table \\ref{tab:performance_comparison}, we present the performance of SOTA long video comprehension methods alongside our proposed Xplore-Agent across five downstream GUI  tasks in GUI-Xplore.",
+     "evaluated_full_set": true,
+     "full_set_quote": "In Table \\ref{tab:performance_comparison}, we present the performance of SOTA long video comprehension methods alongside our proposed Xplore-Agent across five downstream GUI  tasks in GUI-Xplore.",
+     "changed_protocol": false,
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper gives substantial experimental details and tables, including the exact model backbone and task setup, but no public runnable code or fully specified end-to-end harness is shown in the excerpt.",
+     "evaluated_target": "variant",
+     "parent_score": "57.97%",
+     "confidence": 0.97
+    },
+    "n_changed": 19
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-03",
+   "release": null,
+   "maker": null,
+   "pk": "2503.17709",
+   "sysk": ""
+  },
+  {
+   "m": "GPT-5.4",
+   "s": "0.017",
+   "n": 1.7000000000000002,
+   "sd": "1.70",
+   "conv": true,
+   "mk": "mauve",
+   "mkname": "MAUVE",
+   "metric": "MAUVE",
+   "sub": "frontier",
+   "sub_why": "Plain model name with version; paper lists it among selected models",
+   "mnote": {
+    "kind": "other",
+    "label": "MAUVE",
+    "why": "this row reports MAUVE; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "UniDial/UniDial-EvalKit",
+   "cov": "partial",
+   "pushed": "2026-06-25T08:31:22Z",
+   "archived": false,
+   "stars": 11,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the table row for GPT-5.4 in the MAUVE table on the VideoGUI benchmark, with Vanilla/Coach scores 0.017 and 0.018 respectively. The claimed 0.017 MAUVE score belongs to GPT-5.4 (Vanilla).",
+   "bq": "Table~\\ref{tab:mauve} shows MAUVE scores ($[0,1]$, $\\uparrow$; mean $\\pm$ 95\\% CI) between model and human distributions.",
+   "sq": "\\textbf{GPT-5.4} & 0.017$_{\\pm \\text{0.008}}$ & 0.018$_{\\pm \\text{0.009}}$ \\\\",
+   "ev": [
+    {
+     "quote": "We selected 4 closed and 2 open models with multimodal input: GPT-5.4~\\cite{openai_introducing_2026}, Gemini-3.1-Pro and Gemini-3-Flash~\\cite{noauthor_gemini_nodate}, Claude-Sonnet-4.6~\\cite{Claude4.6}, Qwen-3-VL-8B-Instruct~\\cite{bai_qwen3-vl_2025}, and Llama-4-Scout-17B~\\cite{noauthor_llama_nodate}.",
+     "roles": [
+      "links_abbreviation",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Table~\\ref{tab:mauve} shows MAUVE scores ($[0,1]$, $\\uparrow$; mean $\\pm$ 95\\% CI) between model and human distributions.",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "DigitalCoach: Communication and Grounding Gaps in Human and Agentic Computer Use",
+   "arxiv": "2606.31980",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We randomly sampled one complete expert--learner session per task (18 tasks $\\times$ 1 session) and run model generation over each full trajectory, yielding 18 sessions as our evaluation set.",
+   "fsq_bad": null,
+   "cpq": "We compare two prompting conditions: \\emph{(i)}~a \\textbf{vanilla prompt} containing the task description and dialogue history, and \\emph{(ii)}~a \\textbf{coach prompt} that additionally provides our coaching method taxonomy and asks it to choose the most appropriate ones (see Appendix~\\ref{sec:prompts}).",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Our automated evaluation shows that models differ from humans in how they coach: models provide more direct instructions, but fewer explanations, error diagnoses and knowledge-check questions.",
+    "claims_to_beat": "humans",
+    "on_what": "how they coach",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-5.4",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.31980",
+   "sysk": "gpt54"
+  },
+  {
+   "m": "GPT-4o",
+   "s": "56.3",
+   "n": 56.3,
+   "sd": "56.3",
+   "conv": false,
+   "mk": "accuracy score",
+   "mkname": "accuracy score",
+   "metric": "Action",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Action",
+    "why": "this row reports Action; this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for GPT-4o + OCR on the Actions Executions benchmark, and the highlighted Action score is 56.3.",
+   "bq": "\\caption{\\textbf{Detailed evaluation on Actions Executions.}",
+   "sq": "GPT-4o~~$+$ OCR~\\cite{chatgpt}  &    \\cmark    & \\textbf{12.0} & \\textbf{60.1}~$_{(+42.4)}$ & 25.7     & \\textbf{11.3}~$_{(+8.8)}$ & \\textcolor{gray}{92.3}                     & \\textcolor{gray}{89.0}                     & {82.8}~$_{(+1.5)}$ & \\cellcolor{action}\\textbf{56.3}~$_{(+8.7)}$ \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{\\textbf{Detailed evaluation on Actions Executions.}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "GPT-4o~~$+$ OCR~\\cite{chatgpt}  &    \\cmark    & \\textbf{12.0} & \\textbf{60.1}~$_{(+42.4)}$ & 25.7     & \\textbf{11.3}~$_{(+8.8)}$ & \\textcolor{gray}{92.3}                     & \\textcolor{gray}{89.0}                     & {82.8}~$_{(+1.5)}$ & \\cellcolor{action}\\textbf{56.3}~$_{(+8.7)}$ \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "VideoGUI: A Benchmark for GUI Automation from Instructional Videos",
+   "arxiv": "2406.10227",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed evaluation on Actions Executions. We study four types of atomic action execution, where the full score is the sum of Click recall, Drag recall, Type precision, and Scroll accuracy. Grd. indicates whether the model has emplicit grounding ability such as output element's coo",
+    "row_group": "Modular methods: LLMs + Tools",
+    "row_label": "GPT-4o~~+ OCR~",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)3-4 (lr)5-6 (lr)7-8",
+      "direction": null,
+      "value": "GPT-4o~~+ OCR~"
+     },
+     {
+      "index": 1,
+      "group": "2*Grd.?",
+      "header": "2*Grd.?",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "1. Click",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": "12.0"
+     },
+     {
+      "index": 3,
+      "group": "1. Click",
+      "header": "Recall",
+      "direction": "higher_is_better",
+      "value": "60.1~_(+42.4)"
+     },
+     {
+      "index": 4,
+      "group": "2. Drag",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": "25.7"
+     },
+     {
+      "index": 5,
+      "group": "2. Drag",
+      "header": "Recall",
+      "direction": "higher_is_better",
+      "value": "11.3~_(+8.8)"
+     },
+     {
+      "index": 6,
+      "group": "3. Type / Press",
+      "header": "Recall",
+      "direction": null,
+      "value": "92.3"
+     },
+     {
+      "index": 7,
+      "group": "3. Type / Press",
+      "header": "Prec.",
+      "direction": null,
+      "value": "89.0"
+     },
+     {
+      "index": 8,
+      "group": "4. Scroll",
+      "header": "Acc.",
+      "direction": null,
+      "value": "82.8~_(+1.5)"
+     },
+     {
+      "index": 9,
+      "group": "Action",
+      "header": "Full",
+      "direction": null,
+      "value": "56.3~_(+8.7)"
+     }
+    ]
+   },
+   "col": "Full",
+   "col_dir": null,
+   "group": "Modular methods: LLMs + Tools",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Dist.",
+     "value": "12.0",
+     "group": "1. Click",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Dist.",
+     "value": "25.7",
+     "group": "2. Drag",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Recall",
+     "value": "92.3",
+     "group": "3. Type / Press",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Prec.",
+     "value": "89.0",
+     "group": "3. Type / Press",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Full",
+     "value": "56.3~_(+8.7)",
+     "group": "Action"
+    }
+   ],
+   "align_why": "The benchmark’s own metric is Action, which matches the column header \"Action | Full\".",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4o",
+   "year": null,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.10227",
+   "sysk": "gpt4o"
+  },
+  {
+   "m": "LLama3-70B",
+   "s": "20.3",
+   "n": 20.3,
+   "sd": "20.3",
+   "conv": false,
+   "mk": "score on a scale from ",
+   "mkname": "score on a scale from 0 to 5",
+   "metric": "Action (Full)",
+   "sub": "frontier",
+   "sub_why": "Plain named Llama3-70B, listed as a model called as-is",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the Actions Executions table on the VideoGUI benchmark: LLama3-70B has Action (Full) = 20.3. The method name refers to a real system (Llama 3 70B).",
+   "bq": "LLama3-70B~\\cite{llama3}        &    --  &    --   & --  &    --    & -- & {84.9} & {81.3} &  -- & \\cellcolor{action}20.3 \\\\",
+   "sq": "LLama3-70B~\\cite{llama3}        &    --  &    --   & --  &    --    & -- & {84.9} & {81.3} &  -- & \\cellcolor{action}20.3 \\\\",
+   "ev": [],
+   "paper": "VideoGUI: A Benchmark for GUI Automation from Instructional Videos",
+   "arxiv": "2406.10227",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed evaluation on Actions Executions. % We carefully study four type of atomic action execution: Click, Drag, Type and Scroll. All=Click'recall + Drag‘recall + type'prec + scroll'acc % % CogAgent: Update Score all by multiple trying until success % % %",
+    "row_group": "LLMs",
+    "row_label": "LLama3-70B~",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)2-3 (lr)4-5 (lr)6-7 %",
+      "direction": null,
+      "value": "LLama3-70B~"
+     },
+     {
+      "index": 1,
+      "group": "1. Click",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": "--"
+     },
+     {
+      "index": 2,
+      "group": "1. Click",
+      "header": "Recall %",
+      "direction": "higher_is_better",
+      "value": "--"
+     },
+     {
+      "index": 3,
+      "group": "2. Drag",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": "--"
+     },
+     {
+      "index": 4,
+      "group": "2. Drag",
+      "header": "Recall %",
+      "direction": "higher_is_better",
+      "value": "--"
+     },
+     {
+      "index": 5,
+      "group": "3. Type / Press",
+      "header": "Recall",
+      "direction": null,
+      "value": "--"
+     },
+     {
+      "index": 6,
+      "group": "3. Type / Press",
+      "header": "Prec.",
+      "direction": null,
+      "value": "84.9"
+     },
+     {
+      "index": 7,
+      "group": "4. Scroll",
+      "header": "Acc.",
+      "direction": null,
+      "value": "81.3"
+     },
+     {
+      "index": 8,
+      "group": "Action",
+      "header": "Full",
+      "direction": null,
+      "value": "--"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "20.3"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "LLMs",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Prec.",
+     "score": "84.9"
+    },
+    {
+     "metric": "Acc.",
+     "score": "81.3"
+    }
+   ],
+   "noff": false,
+   "leadbad": {
+    "extracted": "20.3",
+    "should_lead": "81.3",
+    "column": "Acc.",
+    "why": "accuracy over a component measure"
+   },
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.10227",
+   "sysk": "llama370b"
+  },
+  {
+   "m": "Mixtral-8x22B",
+   "s": "19.6",
+   "n": 19.6,
+   "sd": "19.6",
+   "conv": false,
+   "mk": "score on a scale from ",
+   "mkname": "score on a scale from 0 to 5",
+   "metric": "Action (Full)",
+   "sub": "frontier",
+   "sub_why": "Plain named Mixtral-8x22B evaluated as an open-source MLLM",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt shows the Mixtral-8x22B row in the Action table, and the highlighted value 19.6 is under the Action Full column for that row.",
+   "bq": "Mixtral-8x22B~\\cite{mixtral}     &   --  &    --  & --  &    --    & --  & {82.6} & {78.5} & --  & \\cellcolor{action}19.6 \\\\",
+   "sq": "Mixtral-8x22B~\\cite{mixtral}     &   --  &    --  & --  &    --    & --  & {82.6} & {78.5} & --  & \\cellcolor{action}19.6 \\\\",
+   "ev": [],
+   "paper": "VideoGUI: A Benchmark for GUI Automation from Instructional Videos",
+   "arxiv": "2406.10227",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed evaluation on Actions Executions. % We carefully study four type of atomic action execution: Click, Drag, Type and Scroll. All=Click'recall + Drag‘recall + type'prec + scroll'acc % % CogAgent: Update Score all by multiple trying until success % % %",
+    "row_group": "LLMs",
+    "row_label": "Mixtral-8x22B~",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)2-3 (lr)4-5 (lr)6-7 %",
+      "direction": null,
+      "value": "Mixtral-8x22B~"
+     },
+     {
+      "index": 1,
+      "group": "1. Click",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": "--"
+     },
+     {
+      "index": 2,
+      "group": "1. Click",
+      "header": "Recall %",
+      "direction": "higher_is_better",
+      "value": "--"
+     },
+     {
+      "index": 3,
+      "group": "2. Drag",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": "--"
+     },
+     {
+      "index": 4,
+      "group": "2. Drag",
+      "header": "Recall %",
+      "direction": "higher_is_better",
+      "value": "--"
+     },
+     {
+      "index": 5,
+      "group": "3. Type / Press",
+      "header": "Recall",
+      "direction": null,
+      "value": "--"
+     },
+     {
+      "index": 6,
+      "group": "3. Type / Press",
+      "header": "Prec.",
+      "direction": null,
+      "value": "82.6"
+     },
+     {
+      "index": 7,
+      "group": "4. Scroll",
+      "header": "Acc.",
+      "direction": null,
+      "value": "78.5"
+     },
+     {
+      "index": 8,
+      "group": "Action",
+      "header": "Full",
+      "direction": null,
+      "value": "--"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "19.6"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "LLMs",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Prec.",
+     "score": "82.6"
+    },
+    {
+     "metric": "Acc.",
+     "score": "78.5"
+    }
+   ],
+   "noff": false,
+   "leadbad": {
+    "extracted": "19.6",
+    "should_lead": "78.5",
+    "column": "Acc.",
+    "why": "accuracy over a component measure"
+   },
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.10227",
+   "sysk": "mixtral8x22b"
+  },
+  {
+   "m": "GPT-3.5",
+   "s": "22.4",
+   "n": 22.4,
+   "sd": "22.4",
+   "conv": false,
+   "mk": "score on a scale from ",
+   "mkname": "score on a scale from 0 to 5",
+   "metric": "Action (Full)",
+   "sub": "frontier",
+   "sub_why": "Plain GPT-3.5 call; paper says they evaluated leading MLLMs.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the Action (Full) column in the VideoGUI table, and the GPT-3.5 row shows 22.4 there. GPT-3.5 is a real system/model name.",
+   "bq": "\\chatgpt         &    --  &    --  & --  &    --    & -- & \\textbf{93.1} & \\textbf{89.5} & --  & \\cellcolor{action}22.4 \\\\",
+   "sq": "\\chatgpt         &    --  &    --  & --  &    --    & -- & \\textbf{93.1} & \\textbf{89.5} & --  & \\cellcolor{action}22.4 \\\\",
+   "ev": [],
+   "paper": "VideoGUI: A Benchmark for GUI Automation from Instructional Videos",
+   "arxiv": "2406.10227",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed evaluation on Actions Executions. % We carefully study four type of atomic action execution: Click, Drag, Type and Scroll. All=Click'recall + Drag‘recall + type'prec + scroll'acc % % CogAgent: Update Score all by multiple trying until success % % %",
+    "row_group": "LLMs",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)2-3 (lr)4-5 (lr)6-7 %",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "1. Click",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": "--"
+     },
+     {
+      "index": 2,
+      "group": "1. Click",
+      "header": "Recall %",
+      "direction": "higher_is_better",
+      "value": "--"
+     },
+     {
+      "index": 3,
+      "group": "2. Drag",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": "--"
+     },
+     {
+      "index": 4,
+      "group": "2. Drag",
+      "header": "Recall %",
+      "direction": "higher_is_better",
+      "value": "--"
+     },
+     {
+      "index": 5,
+      "group": "3. Type / Press",
+      "header": "Recall",
+      "direction": null,
+      "value": "--"
+     },
+     {
+      "index": 6,
+      "group": "3. Type / Press",
+      "header": "Prec.",
+      "direction": null,
+      "value": "93.1"
+     },
+     {
+      "index": 7,
+      "group": "4. Scroll",
+      "header": "Acc.",
+      "direction": null,
+      "value": "89.5"
+     },
+     {
+      "index": 8,
+      "group": "Action",
+      "header": "Full",
+      "direction": null,
+      "value": "--"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "22.4"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "LLMs",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Prec.",
+     "score": "93.1"
+    },
+    {
+     "metric": "Acc.",
+     "score": "89.5"
+    }
+   ],
+   "noff": false,
+   "leadbad": {
+    "extracted": "22.4",
+    "should_lead": "89.5",
+    "column": "Acc.",
+    "why": "accuracy over a component measure"
+   },
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.10227",
+   "sysk": "gpt35"
+  },
+  {
+   "m": "CogAgent",
+   "s": "7.5",
+   "n": 7.5,
+   "sd": "7.5",
+   "conv": false,
+   "mk": "score on a scale from ",
+   "mkname": "score on a scale from 0 to 5",
+   "metric": "Action (Full)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": "sas",
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) THUDM/CogAgent",
+   "url": "THUDM/CogAgent",
+   "cov": "full",
+   "pushed": "2025-04-04T13:29:55Z",
+   "archived": false,
+   "stars": 1190,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The evidence quote exactly matches the CogAgent row in the VideoGUI benchmark table, and the 7.5 value is in the Action Full column.",
+   "bq": "CogAgent~\\cite{cogagent}   &    \\cmark        & 30.9 & 3.4  & 44.7  & 0.0 & --                      & --                      & 26.6 & \\cellcolor{action}7.5  \\\\",
+   "sq": "CogAgent~\\cite{cogagent}   &    \\cmark        & 30.9 & 3.4  & 44.7  & 0.0 & --                      & --                      & 26.6 & \\cellcolor{action}7.5  \\\\",
+   "ev": [],
+   "paper": "VideoGUI: A Benchmark for GUI Automation from Instructional Videos",
+   "arxiv": "2406.10227",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed evaluation on Actions Executions. % We carefully study four type of atomic action execution: Click, Drag, Type and Scroll. All=Click'recall + Drag‘recall + type'prec + scroll'acc % % CogAgent: Update Score all by multiple trying until success % % %",
+    "row_group": "Multi-modal LLMs",
+    "row_label": "CogAgent~",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)2-3 (lr)4-5 (lr)6-7 %",
+      "direction": null,
+      "value": "CogAgent~"
+     },
+     {
+      "index": 1,
+      "group": "1. Click",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "1. Click",
+      "header": "Recall %",
+      "direction": "higher_is_better",
+      "value": "30.9"
+     },
+     {
+      "index": 3,
+      "group": "2. Drag",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": "3.4"
+     },
+     {
+      "index": 4,
+      "group": "2. Drag",
+      "header": "Recall %",
+      "direction": "higher_is_better",
+      "value": "44.7"
+     },
+     {
+      "index": 5,
+      "group": "3. Type / Press",
+      "header": "Recall",
+      "direction": null,
+      "value": "0.0"
+     },
+     {
+      "index": 6,
+      "group": "3. Type / Press",
+      "header": "Prec.",
+      "direction": null,
+      "value": "--"
+     },
+     {
+      "index": 7,
+      "group": "4. Scroll",
+      "header": "Acc.",
+      "direction": null,
+      "value": "--"
+     },
+     {
+      "index": 8,
+      "group": "Action",
+      "header": "Full",
+      "direction": null,
+      "value": "26.6"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "7.5"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Multi-modal LLMs",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.10227",
+   "sysk": "cogagent"
+  },
+  {
+   "m": "Qwen-VL-Max",
+   "s": "28.9",
+   "n": 28.9,
+   "sd": "28.9",
+   "conv": false,
+   "mk": "score on a scale from ",
+   "mkname": "score on a scale from 0 to 5",
+   "metric": "Action (Full)",
+   "sub": "frontier",
+   "sub_why": "Plain named model Qwen-VL-Max, no added task-specific training described",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "syangx39/qwen3-VL-A4X-MAX-NPI",
+   "cov": "minimal",
+   "pushed": "2026-05-24T05:54:33Z",
+   "archived": false,
+   "stars": 0,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The excerpt is from the Action table for VideoGUI, and the Qwen-VL-Max row shows the Action Full score as 28.9.",
+   "bq": "Qwen-VL-Max~\\cite{Qwen_technicalReport}  &    \\cmark     & 46.8 & 0.0  & 42.0 & 0.3 & 84.3                     & 73.0                     & 42.2 & \\cellcolor{action}28.9 \\\\",
+   "sq": "Qwen-VL-Max~\\cite{Qwen_technicalReport}  &    \\cmark     & 46.8 & 0.0  & 42.0 & 0.3 & 84.3                     & 73.0                     & 42.2 & \\cellcolor{action}28.9 \\\\",
+   "ev": [],
+   "paper": "VideoGUI: A Benchmark for GUI Automation from Instructional Videos",
+   "arxiv": "2406.10227",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed evaluation on Actions Executions. % We carefully study four type of atomic action execution: Click, Drag, Type and Scroll. All=Click'recall + Drag‘recall + type'prec + scroll'acc % % CogAgent: Update Score all by multiple trying until success % % %",
+    "row_group": "Multi-modal LLMs",
+    "row_label": "Qwen-VL-Max~",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)2-3 (lr)4-5 (lr)6-7 %",
+      "direction": null,
+      "value": "Qwen-VL-Max~"
+     },
+     {
+      "index": 1,
+      "group": "1. Click",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "1. Click",
+      "header": "Recall %",
+      "direction": "higher_is_better",
+      "value": "46.8"
+     },
+     {
+      "index": 3,
+      "group": "2. Drag",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": "0.0"
+     },
+     {
+      "index": 4,
+      "group": "2. Drag",
+      "header": "Recall %",
+      "direction": "higher_is_better",
+      "value": "42.0"
+     },
+     {
+      "index": 5,
+      "group": "3. Type / Press",
+      "header": "Recall",
+      "direction": null,
+      "value": "0.3"
+     },
+     {
+      "index": 6,
+      "group": "3. Type / Press",
+      "header": "Prec.",
+      "direction": null,
+      "value": "84.3"
+     },
+     {
+      "index": 7,
+      "group": "4. Scroll",
+      "header": "Acc.",
+      "direction": null,
+      "value": "73.0"
+     },
+     {
+      "index": 8,
+      "group": "Action",
+      "header": "Full",
+      "direction": null,
+      "value": "42.2"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "28.9"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Multi-modal LLMs",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.10227",
+   "sysk": "qwenvlmax"
+  },
+  {
+   "m": "Gemini-Pro-Vision",
+   "s": "23.8",
+   "n": 23.8,
+   "sd": "23.8",
+   "conv": false,
+   "mk": "score on a scale from ",
+   "mkname": "score on a scale from 0 to 5",
+   "metric": "Action (Full)",
+   "sub": "frontier",
+   "sub_why": "Plain named Gemini model, no task-specific training or wrapper stated",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row shows Gemini-Pro-Vision on the VideoGUI benchmark with Action Full = 23.8, matching the claim exactly.",
+   "bq": "Gemini-Pro-Vision~\\cite{gemini} &  & 40.7 & 5.0  & 40.8 & 0.0 & 86.4                     & 82.2                     & 7.8 & \\cellcolor{action}23.8 \\\\",
+   "sq": "Gemini-Pro-Vision~\\cite{gemini} &  & 40.7 & 5.0  & 40.8 & 0.0 & 86.4                     & 82.2                     & 7.8 & \\cellcolor{action}23.8 \\\\",
+   "ev": [],
+   "paper": "VideoGUI: A Benchmark for GUI Automation from Instructional Videos",
+   "arxiv": "2406.10227",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed evaluation on Actions Executions. % We carefully study four type of atomic action execution: Click, Drag, Type and Scroll. All=Click'recall + Drag‘recall + type'prec + scroll'acc % % CogAgent: Update Score all by multiple trying until success % % %",
+    "row_group": "Multi-modal LLMs",
+    "row_label": "Gemini-Pro-Vision~",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)2-3 (lr)4-5 (lr)6-7 %",
+      "direction": null,
+      "value": "Gemini-Pro-Vision~"
+     },
+     {
+      "index": 1,
+      "group": "1. Click",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "1. Click",
+      "header": "Recall %",
+      "direction": "higher_is_better",
+      "value": "40.7"
+     },
+     {
+      "index": 3,
+      "group": "2. Drag",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": "5.0"
+     },
+     {
+      "index": 4,
+      "group": "2. Drag",
+      "header": "Recall %",
+      "direction": "higher_is_better",
+      "value": "40.8"
+     },
+     {
+      "index": 5,
+      "group": "3. Type / Press",
+      "header": "Recall",
+      "direction": null,
+      "value": "0.0"
+     },
+     {
+      "index": 6,
+      "group": "3. Type / Press",
+      "header": "Prec.",
+      "direction": null,
+      "value": "86.4"
+     },
+     {
+      "index": 7,
+      "group": "4. Scroll",
+      "header": "Acc.",
+      "direction": null,
+      "value": "82.2"
+     },
+     {
+      "index": 8,
+      "group": "Action",
+      "header": "Full",
+      "direction": null,
+      "value": "7.8"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "23.8"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Multi-modal LLMs",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.10227",
+   "sysk": "geminiprovision"
+  },
+  {
+   "m": "Claude-3-Opus",
+   "s": "39.4",
+   "n": 39.4,
+   "sd": "39.4",
+   "conv": false,
+   "mk": "score on a scale from ",
+   "mkname": "score on a scale from 0 to 5",
+   "metric": "Action (Full)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is for Claude-3-Opus in the Action benchmark, and the highlighted value is the Action (Full) score 39.4. The surrounding table header matches this metric column.",
+   "bq": "Claude-3-Opus~\\cite{claude}  &   & 30.7 & 7.0  & 30.6 & 1.7 & 92.5                     & 88.1                     & 60.9 & \\cellcolor{action}39.4 \\\\",
+   "sq": "Claude-3-Opus~\\cite{claude}  &   & 30.7 & 7.0  & 30.6 & 1.7 & 92.5                     & 88.1                     & 60.9 & \\cellcolor{action}39.4 \\\\",
+   "ev": [],
+   "paper": "VideoGUI: A Benchmark for GUI Automation from Instructional Videos",
+   "arxiv": "2406.10227",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed evaluation on Actions Executions. % We carefully study four type of atomic action execution: Click, Drag, Type and Scroll. All=Click'recall + Drag‘recall + type'prec + scroll'acc % % CogAgent: Update Score all by multiple trying until success % % %",
+    "row_group": "Multi-modal LLMs",
+    "row_label": "Claude-3-Opus~",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)2-3 (lr)4-5 (lr)6-7 %",
+      "direction": null,
+      "value": "Claude-3-Opus~"
+     },
+     {
+      "index": 1,
+      "group": "1. Click",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "1. Click",
+      "header": "Recall %",
+      "direction": "higher_is_better",
+      "value": "30.7"
+     },
+     {
+      "index": 3,
+      "group": "2. Drag",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": "7.0"
+     },
+     {
+      "index": 4,
+      "group": "2. Drag",
+      "header": "Recall %",
+      "direction": "higher_is_better",
+      "value": "30.6"
+     },
+     {
+      "index": 5,
+      "group": "3. Type / Press",
+      "header": "Recall",
+      "direction": null,
+      "value": "1.7"
+     },
+     {
+      "index": 6,
+      "group": "3. Type / Press",
+      "header": "Prec.",
+      "direction": null,
+      "value": "92.5"
+     },
+     {
+      "index": 7,
+      "group": "4. Scroll",
+      "header": "Acc.",
+      "direction": null,
+      "value": "88.1"
+     },
+     {
+      "index": 8,
+      "group": "Action",
+      "header": "Full",
+      "direction": null,
+      "value": "60.9"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "39.4"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Multi-modal LLMs",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.10227",
+   "sysk": "claude3opus"
+  },
+  {
+   "m": "GPT-4-Turbo",
+   "s": "34.4",
+   "n": 34.4,
+   "sd": "34.4",
+   "conv": false,
+   "mk": "score on a scale from ",
+   "mkname": "score on a scale from 0 to 5",
+   "metric": "Action (Full)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for GPT-4-Turbo in the Action column (Full) on the Actions Executions benchmark; 34.4 is the highlighted score for that row/metric.",
+   "bq": "GPT-4-Turbo~\\cite{gpt4report}  &            & 23.8 & 10.0 & 31.3 & 1.4 & 92.3                     & 88.8                     & 37.5 & \\cellcolor{action}34.4 \\\\",
+   "sq": "GPT-4-Turbo~\\cite{gpt4report}  &            & 23.8 & 10.0 & 31.3 & 1.4 & 92.3                     & 88.8                     & 37.5 & \\cellcolor{action}34.4 \\\\",
+   "ev": [],
+   "paper": "VideoGUI: A Benchmark for GUI Automation from Instructional Videos",
+   "arxiv": "2406.10227",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed evaluation on Actions Executions. % We carefully study four type of atomic action execution: Click, Drag, Type and Scroll. All=Click'recall + Drag‘recall + type'prec + scroll'acc % % CogAgent: Update Score all by multiple trying until success % % %",
+    "row_group": "Multi-modal LLMs",
+    "row_label": "GPT-4-Turbo~",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)2-3 (lr)4-5 (lr)6-7 %",
+      "direction": null,
+      "value": "GPT-4-Turbo~"
+     },
+     {
+      "index": 1,
+      "group": "1. Click",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "1. Click",
+      "header": "Recall %",
+      "direction": "higher_is_better",
+      "value": "23.8"
+     },
+     {
+      "index": 3,
+      "group": "2. Drag",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": "10.0"
+     },
+     {
+      "index": 4,
+      "group": "2. Drag",
+      "header": "Recall %",
+      "direction": "higher_is_better",
+      "value": "31.3"
+     },
+     {
+      "index": 5,
+      "group": "3. Type / Press",
+      "header": "Recall",
+      "direction": null,
+      "value": "1.4"
+     },
+     {
+      "index": 6,
+      "group": "3. Type / Press",
+      "header": "Prec.",
+      "direction": null,
+      "value": "92.3"
+     },
+     {
+      "index": 7,
+      "group": "4. Scroll",
+      "header": "Acc.",
+      "direction": null,
+      "value": "88.8"
+     },
+     {
+      "index": 8,
+      "group": "Action",
+      "header": "Full",
+      "direction": null,
+      "value": "37.5"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "34.4"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Multi-modal LLMs",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.10227",
+   "sysk": "gpt4turbo"
+  },
+  {
+   "m": "GPT-4T + OCR",
+   "s": "49.2",
+   "n": 49.2,
+   "sd": "49.2",
+   "conv": false,
+   "mk": "score on a scale from ",
+   "mkname": "score on a scale from 0 to 5",
+   "metric": "Action (Full)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The evidence quote exactly matches the claimed row for GPT-4T + OCR on the Actions Executions table, and 49.2 is the Action (Full) score in that row.",
+   "bq": "GPT-4T~~$+$ OCR~\\cite{chatgpt}  &    \\cmark & 14.8 & 55.1 & 26.6 & 12.2 & \\textcolor{gray}{92.3} & \\textcolor{gray}{88.8} &  40.6 & \\cellcolor{action}{49.2}\\",
+   "sq": "GPT-4T~~$+$ OCR~\\cite{chatgpt}  &    \\cmark & 14.8 & 55.1 & 26.6 & 12.2 & \\textcolor{gray}{92.3} & \\textcolor{gray}{88.8} &  40.6 & \\cellcolor{action}{49.2}\\",
+   "ev": [],
+   "paper": "VideoGUI: A Benchmark for GUI Automation from Instructional Videos",
+   "arxiv": "2406.10227",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed evaluation on Actions Executions. % We carefully study four type of atomic action execution: Click, Drag, Type and Scroll. All=Click'recall + Drag‘recall + type'prec + scroll'acc % % CogAgent: Update Score all by multiple trying until success % % %",
+    "row_group": "Modular methods: LLMs + Tools",
+    "row_label": "GPT-4T~~+ OCR~",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% 2*Model",
+      "header": "% (lr)2-3 (lr)4-5 (lr)6-7 %",
+      "direction": null,
+      "value": "GPT-4T~~+ OCR~"
+     },
+     {
+      "index": 1,
+      "group": "1. Click",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "1. Click",
+      "header": "Recall %",
+      "direction": "higher_is_better",
+      "value": "14.8"
+     },
+     {
+      "index": 3,
+      "group": "2. Drag",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": "55.1"
+     },
+     {
+      "index": 4,
+      "group": "2. Drag",
+      "header": "Recall %",
+      "direction": "higher_is_better",
+      "value": "26.6"
+     },
+     {
+      "index": 5,
+      "group": "3. Type / Press",
+      "header": "Recall",
+      "direction": null,
+      "value": "12.2"
+     },
+     {
+      "index": 6,
+      "group": "3. Type / Press",
+      "header": "Prec.",
+      "direction": null,
+      "value": "92.3"
+     },
+     {
+      "index": 7,
+      "group": "4. Scroll",
+      "header": "Acc.",
+      "direction": null,
+      "value": "88.8"
+     },
+     {
+      "index": 8,
+      "group": "Action",
+      "header": "Full",
+      "direction": null,
+      "value": "40.6"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "49.2\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Modular methods: LLMs + Tools",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.10227",
+   "sysk": "gpt4tocr"
+  },
+  {
+   "m": "GPT-4T + SoM",
+   "s": "44.2",
+   "n": 44.2,
+   "sd": "44.2",
+   "conv": false,
+   "mk": "score on a scale from ",
+   "mkname": "score on a scale from 0 to 5",
+   "metric": "Action (Full)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches GPT-4T + SoM in the Actions Executions table, and the highlighted value 44.2 is under the Action (Full) score. The method name refers to a real system variant.",
+   "bq": "GPT-4T~~$+$ SoM~\\cite{chatgpt}  &  \\cmark  & 19.1 & 30.6 & 25.3 & 4.1 & \\textcolor{gray}{92.3} & \\textcolor{gray}{88.8} & 53.1 & \\cellcolor{action}{44.2} \\\\",
+   "sq": "GPT-4T~~$+$ SoM~\\cite{chatgpt}  &  \\cmark  & 19.1 & 30.6 & 25.3 & 4.1 & \\textcolor{gray}{92.3} & \\textcolor{gray}{88.8} & 53.1 & \\cellcolor{action}{44.2} \\\\",
+   "ev": [],
+   "paper": "VideoGUI: A Benchmark for GUI Automation from Instructional Videos",
+   "arxiv": "2406.10227",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed evaluation on Actions Executions. We study four types of atomic action execution, where the full score is the sum of Click recall, Drag recall, Type precision, and Scroll accuracy. Grd. indicates whether the model has emplicit grounding ability such as output element's coo",
+    "row_group": "Modular methods: LLMs + Tools",
+    "row_label": "GPT-4T~~+ SoM~",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)3-4 (lr)5-6 (lr)7-8",
+      "direction": null,
+      "value": "GPT-4T~~+ SoM~"
+     },
+     {
+      "index": 1,
+      "group": "2*Grd.?",
+      "header": "2*Grd.?",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "1. Click",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": "19.1"
+     },
+     {
+      "index": 3,
+      "group": "1. Click",
+      "header": "Recall",
+      "direction": "higher_is_better",
+      "value": "30.6"
+     },
+     {
+      "index": 4,
+      "group": "2. Drag",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": "25.3"
+     },
+     {
+      "index": 5,
+      "group": "2. Drag",
+      "header": "Recall",
+      "direction": "higher_is_better",
+      "value": "4.1"
+     },
+     {
+      "index": 6,
+      "group": "3. Type / Press",
+      "header": "Recall",
+      "direction": null,
+      "value": "92.3"
+     },
+     {
+      "index": 7,
+      "group": "3. Type / Press",
+      "header": "Prec.",
+      "direction": null,
+      "value": "88.8"
+     },
+     {
+      "index": 8,
+      "group": "4. Scroll",
+      "header": "Acc.",
+      "direction": null,
+      "value": "53.1"
+     },
+     {
+      "index": 9,
+      "group": "Action",
+      "header": "Full",
+      "direction": null,
+      "value": "44.2"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Modular methods: LLMs + Tools",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.10227",
+   "sysk": "gpt4tsom"
+  },
+  {
+   "m": "GPT-4o + OCR",
+   "s": "56.3",
+   "n": 56.3,
+   "sd": "56.3",
+   "conv": false,
+   "mk": "score on a scale from ",
+   "mkname": "score on a scale from 0 to 5",
+   "metric": "Action (Full)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Action (Full)",
+    "why": "this row reports Action (Full); this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The excerpt shows a row for GPT-4o + OCR in the Actions Executions table, and the highlighted Action (Full) value is 56.3. The surrounding caption says the full score is the sum of the atomic action metrics, matching the stated metric.",
+   "bq": "GPT-4o~~$+$ OCR~\\cite{chatgpt}  &    \\cmark    & \\textbf{12.0} & \\textbf{60.1}~$_{(+42.4)}$ & 25.7     & \\textbf{11.3}~$_{(+8.8)}$ & \\textcolor{gray}{92.3}                     & \\textcolor{gray}{89.0}                     & {82.8}~$_{(+1.5)}$ & \\cellcolor{action}\\textbf{56.3}~$_{(+8.7)}$ \\\\",
+   "sq": "GPT-4o~~$+$ OCR~\\cite{chatgpt}  &    \\cmark    & \\textbf{12.0} & \\textbf{60.1}~$_{(+42.4)}$ & 25.7     & \\textbf{11.3}~$_{(+8.8)}$ & \\textcolor{gray}{92.3}                     & \\textcolor{gray}{89.0}                     & {82.8}~$_{(+1.5)}$ & \\cellcolor{action}\\textbf{56.3}~$_{(+8.7)}$ \\\\",
+   "ev": [],
+   "paper": "VideoGUI: A Benchmark for GUI Automation from Instructional Videos",
+   "arxiv": "2406.10227",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed evaluation on Actions Executions. We study four types of atomic action execution, where the full score is the sum of Click recall, Drag recall, Type precision, and Scroll accuracy. Grd. indicates whether the model has emplicit grounding ability such as output element's coo",
+    "row_group": "Modular methods: LLMs + Tools",
+    "row_label": "GPT-4o~~+ OCR~",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)3-4 (lr)5-6 (lr)7-8",
+      "direction": null,
+      "value": "GPT-4o~~+ OCR~"
+     },
+     {
+      "index": 1,
+      "group": "2*Grd.?",
+      "header": "2*Grd.?",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "1. Click",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": "12.0"
+     },
+     {
+      "index": 3,
+      "group": "1. Click",
+      "header": "Recall",
+      "direction": "higher_is_better",
+      "value": "60.1~_(+42.4)"
+     },
+     {
+      "index": 4,
+      "group": "2. Drag",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": "25.7"
+     },
+     {
+      "index": 5,
+      "group": "2. Drag",
+      "header": "Recall",
+      "direction": "higher_is_better",
+      "value": "11.3~_(+8.8)"
+     },
+     {
+      "index": 6,
+      "group": "3. Type / Press",
+      "header": "Recall",
+      "direction": null,
+      "value": "92.3"
+     },
+     {
+      "index": 7,
+      "group": "3. Type / Press",
+      "header": "Prec.",
+      "direction": null,
+      "value": "89.0"
+     },
+     {
+      "index": 8,
+      "group": "4. Scroll",
+      "header": "Acc.",
+      "direction": null,
+      "value": "82.8~_(+1.5)"
+     },
+     {
+      "index": 9,
+      "group": "Action",
+      "header": "Full",
+      "direction": null,
+      "value": "56.3~_(+8.7)"
+     }
+    ]
+   },
+   "col": "Full",
+   "col_dir": null,
+   "group": "Modular methods: LLMs + Tools",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Dist.",
+     "value": "12.0",
+     "group": "1. Click",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Dist.",
+     "value": "25.7",
+     "group": "2. Drag",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Recall",
+     "value": "92.3",
+     "group": "3. Type / Press",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Prec.",
+     "value": "89.0",
+     "group": "3. Type / Press",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "Full",
+     "value": "56.3~_(+8.7)",
+     "group": "Action"
+    }
+   ],
+   "align_why": "The benchmark’s own metric is Action, which matches the column header \"Action | Full\".",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.10227",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "GPT-4o + SoM",
+   "s": "54.3",
+   "n": 54.3,
+   "sd": "54.3",
+   "conv": false,
+   "mk": "score on a scale from ",
+   "mkname": "score on a scale from 0 to 5",
+   "metric": "Action (Full)",
+   "sub": "frontier",
+   "sub_why": "plain model name; paper says it is not a system",
+   "mnote": {
+    "kind": "other",
+    "label": "Action (Full)",
+    "why": "this row reports Action (Full); this benchmark is scored on score"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row explicitly shows \"GPT-4o + SoM\" with the Action column value 54.3, matching the claimed score and metric on the VideoGUI benchmark table.",
+   "bq": "GPT-4o~~$+$ SoM~\\cite{gpt4vsom}   &  \\cmark     & 15.7 & 35.9~$_{(+18.2)}$ & \\textbf{22.9} & {3.0}~$_{(+0.5)}$ & \\textcolor{gray}{92.3}                     & \\textcolor{gray}{89.0}                     & \\textbf{89.0}~$_{(+7.7)}$ & \\cellcolor{action}{54.3}~$_{(+6.7)}$ \\\\",
+   "sq": "GPT-4o~~$+$ SoM~\\cite{gpt4vsom}   &  \\cmark     & 15.7 & 35.9~$_{(+18.2)}$ & \\textbf{22.9} & {3.0}~$_{(+0.5)}$ & \\textcolor{gray}{92.3}                     & \\textcolor{gray}{89.0}                     & \\textbf{89.0}~$_{(+7.7)}$ & \\cellcolor{action}{54.3}~$_{(+6.7)}$ \\\\",
+   "ev": [],
+   "paper": "VideoGUI: A Benchmark for GUI Automation from Instructional Videos",
+   "arxiv": "2406.10227",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Detailed evaluation on Actions Executions. We study four types of atomic action execution, where the full score is the sum of Click recall, Drag recall, Type precision, and Scroll accuracy. Grd. indicates whether the model has emplicit grounding ability such as output element's coo",
+    "row_group": "Modular methods: LLMs + Tools",
+    "row_label": "GPT-4o~~+ SoM~",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Model",
+      "header": "(lr)3-4 (lr)5-6 (lr)7-8",
+      "direction": null,
+      "value": "GPT-4o~~+ SoM~"
+     },
+     {
+      "index": 1,
+      "group": "2*Grd.?",
+      "header": "2*Grd.?",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 2,
+      "group": "1. Click",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": "15.7"
+     },
+     {
+      "index": 3,
+      "group": "1. Click",
+      "header": "Recall",
+      "direction": "higher_is_better",
+      "value": "35.9~_(+18.2)"
+     },
+     {
+      "index": 4,
+      "group": "2. Drag",
+      "header": "Dist.",
+      "direction": "lower_is_better",
+      "value": "22.9"
+     },
+     {
+      "index": 5,
+      "group": "2. Drag",
+      "header": "Recall",
+      "direction": "higher_is_better",
+      "value": "3.0~_(+0.5)"
+     },
+     {
+      "index": 6,
+      "group": "3. Type / Press",
+      "header": "Recall",
+      "direction": null,
+      "value": "92.3"
+     },
+     {
+      "index": 7,
+      "group": "3. Type / Press",
+      "header": "Prec.",
+      "direction": null,
+      "value": "89.0"
+     },
+     {
+      "index": 8,
+      "group": "4. Scroll",
+      "header": "Acc.",
+      "direction": null,
+      "value": "89.0~_(+7.7)"
+     },
+     {
+      "index": 9,
+      "group": "Action",
+      "header": "Full",
+      "direction": null,
+      "value": "54.3~_(+6.7)"
+     }
+    ]
+   },
+   "col": "Full",
+   "col_dir": null,
+   "group": "Modular methods: LLMs + Tools",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Dist.",
+     "value": "15.7",
+     "group": "1. Click",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Dist.",
+     "value": "22.9",
+     "group": "2. Drag",
+     "direction": "lower_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Recall",
+     "value": "92.3",
+     "group": "3. Type / Press",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Prec.",
+     "value": "89.0",
+     "group": "3. Type / Press",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s own metric is Action, and the table’s Action | Full column reports that same measure.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-06",
+   "release": null,
+   "maker": null,
+   "pk": "2406.10227",
+   "sysk": "\u0000system"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 1,
+ "legitimacy": "ok",
+ "independent_adopters": 9,
+ "official": false,
+ "board_failed": null
+}

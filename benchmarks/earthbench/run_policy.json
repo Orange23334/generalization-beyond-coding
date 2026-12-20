@@ -1,0 +1,25 @@
+{
+  "benchmark": "Earth-Bench (Earth-Agent Benchmark) -- 248 expert-curated Earth-observation multiple-choice analysis questions, of which 247 are scorable by the official grader",
+  "web_mode": "corpus_retrieval",
+  "k": 1,
+  "budget_turns": 40,
+  "eval_n": 247,
+  "eval_scope": "full_scorable_set",
+  "metric": "End-to-end final-answer Accuracy (%), computed by the benchmark's own evaluate/end_to_end_single.py::calculate_accuracy against extracted_tool_calls_GT.json, with the denominator pinned at 247 instead of the official floating `evaluated_questions`. aggregate() reports alongside it: the official floating-denominator accuracy, the three modality sub-accuracies under the scorer's own positional slices (Spectrum 0:100, Products 100:188, RGB 188:247), accuracy against the repository's second gold key (benchmark/question.json whitelist) overall and per modality, and a count of which branch of the official answer extractor decided each row",
+  "sota_score": 65.59,
+  "sota_system": "Earth-Agent with a GPT-5 backbone, Auto-Planning (AP) regime -- a LangGraph create_react_agent ReAct loop at temperature 0.1, k=1, over 104 tools served by five local stdio MCP servers. arXiv:2509.23141 v1/v2 Table 1; running the official scorer over the repository's own released evaluate_langchain/gpt5_AP/results_summary_polished.json gives 162/247 = 65.59. Version v3 of the paper prints 65.99 in the same cell, while its Appendix Tables 8/9/10 still carry the per-modality numbers 61.00/75.00/59.32, which weight-average over 247 to 65.59.",
+  "post_cutoff": true,
+  "tools_required": [
+    "shell",
+    "code-execution (python with tifffile, numpy, scipy, pandas, scikit-image, opencv, statsmodels, pyproj, matplotlib)",
+    "image viewing"
+  ],
+  "needs_env": false,
+  "emit_n": 247,
+  "web_mode_source": "The raster and image files of each question are staged with the task (193 MB for the first instance, 16.6 GB for the full set). Earth-Agent is a ReAct loop over 104 tools served by five local MCP servers: local tools over local files, not the open web. Neither agent uses the web.",
+  "comparator_repo": {
+    "system": "Earth-Agent",
+    "url": "https://github.com/opendatalab/Earth-Agent",
+    "commit": "ca1dfaef7506"
+  }
+}

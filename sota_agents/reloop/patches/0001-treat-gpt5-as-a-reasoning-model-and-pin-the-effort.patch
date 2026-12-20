@@ -1,0 +1,56 @@
+Patch against ReLoop, https://github.com/junbolian/ReLoop, commit
+176a79072312db335aaab5169301d98d118a2380. ReLoop is licensed under the ReLoop Research and Education License, Version 1.0,
+Copyright (c) 2025 Junbo Jacob Lian and contributors. That license asks that its copyright
+notice and its text accompany every copy or substantial portion of the software: the full text
+is in sota_agents/reloop/LICENSE.ReLoop and in licenses/ReLoop-Research-and-Education-License-1.0.txt.
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/run_ablation.py b/run_ablation.py
+index 8f1ef33..ce63d05 100644
+--- a/run_ablation.py
++++ b/run_ablation.py
+@@ -46,6 +46,14 @@ class UsageLLM:
+ 
+     # Reasoning models that need max_completion_tokens instead of max_tokens
+     REASONING_MODELS = {"deepseek-r1", "deepseek-reasoner", "o1", "o1-preview", "o1-mini", "o3", "o3-mini"}
++    # LOCAL CHANGE (alignment of the comparison, not a method change).
++    # The set above predates the GPT-5 family, so upstream treats a gpt-5.x backbone as a
++    # non-reasoning model: it gets `max_tokens` and `temperature=0`, and no reasoning effort at
++    # all -- meaning it runs at whatever the endpoint defaults to. The coding agent is pinned to
++    # `medium`, and a comparison across two different reasoning efforts is not a comparison.
++    # Matching prefixes rather than exact names so every `gpt-5.x` name resolves.
++    REASONING_PREFIXES = ("gpt-5", "gpt-6")
++    REASONING_EFFORT = os.environ.get("RELOOP_REASONING_EFFORT", "medium")
+ 
+     def __init__(
+         self,
+@@ -74,7 +82,8 @@ class UsageLLM:
+         self.client = OpenAI(**kwargs)
+         self.model = model
+         self.base_url = base_url
+-        self.is_reasoning = any(model.startswith(r) for r in self.REASONING_MODELS)
++        self.is_reasoning = (any(model.startswith(r) for r in self.REASONING_MODELS)
++                             or any(model.startswith(p) for p in self.REASONING_PREFIXES))
+         self.total_prompt_tokens = 0
+         self.total_completion_tokens = 0
+         self.logs: List[Dict[str, Any]] = []
+@@ -85,6 +94,10 @@ class UsageLLM:
+         (e.g., seed / temperature). Retry with progressively simpler payload.
+         """
+         attempts = [payload]
++        if "reasoning_effort" in payload:
++            no_effort = dict(payload)
++            no_effort.pop("reasoning_effort", None)
++            attempts.append(no_effort)
+         if "seed" in payload:
+             no_seed = dict(payload)
+             no_seed.pop("seed", None)
+@@ -133,6 +146,7 @@ class UsageLLM:
+                     "model": self.model,
+                     "messages": messages,
+                     "max_completion_tokens": 16384,
++                    "reasoning_effort": self.REASONING_EFFORT,
+                 }
+             )
+         else:

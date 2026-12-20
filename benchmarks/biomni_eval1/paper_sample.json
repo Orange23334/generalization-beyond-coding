@@ -1,0 +1,63 @@
+{
+ "benchmark": "biomni_eval1",
+ "name": "Biomni-Eval1",
+ "n": 203,
+ "population": 433,
+ "sample": "two disjoint 25% draws stratified by task (216), minus 13 instances removed in trace screening",
+ "how": "union of two draws minus removed instances",
+ "draws": [
+  {
+   "n": 108,
+   "seed": 20260917,
+   "strata": "task (10 tasks)",
+   "allocation": "proportional to the stratum sizes, largest remainder",
+   "counts": {
+    "crispr_delivery": 3,
+    "gwas_causal_gene_gwas_catalog": 13,
+    "gwas_causal_gene_opentargets": 13,
+    "gwas_causal_gene_pharmaprojects": 12,
+    "gwas_variant_prioritization": 11,
+    "lab_bench_dbqa": 12,
+    "lab_bench_seqqa": 12,
+    "patient_gene_detection": 12,
+    "rare_disease_diagnosis": 8,
+    "screen_gene_retrieval": 12
+   },
+   "generator": "random.Random(20260917), sample() within each stratum, strata in sorted order"
+  },
+  {
+   "n": 108,
+   "seed": 20260921,
+   "strata": "task (10 tasks)",
+   "allocation": "proportional to the stratum sizes, largest remainder, over the instances not in the first draw",
+   "counts": {
+    "crispr_delivery": 2,
+    "gwas_causal_gene_gwas_catalog": 12,
+    "gwas_causal_gene_opentargets": 12,
+    "gwas_causal_gene_pharmaprojects": 13,
+    "gwas_variant_prioritization": 11,
+    "lab_bench_dbqa": 13,
+    "lab_bench_seqqa": 13,
+    "patient_gene_detection": 13,
+    "rare_disease_diagnosis": 7,
+    "screen_gene_retrieval": 12
+   },
+   "generator": "one random.Random(20260921) shared by the strata, strata visited in sorted order, sample() from the sorted ids of the stratum"
+  }
+ ],
+ "removed": {
+  "n": 13,
+  "ids": [119, 134, 192, 302, 313, 384, 395, 400, 406, 412, 418, 424, 431],
+  "reason": "removed from both sides of the comparison in trace screening"
+ },
+ "id_space": "0-based instance index of this benchmark's adapter (benchmarks/biomni_eval1/dataset_adapter.py): the position of the instance in the adapter's order",
+ "order": "ids are listed in the order the statistics read them",
+ "ids": [1, 2, 4, 8, 9, 10, 13, 15, 17, 19, 22, 23, 24, 25, 26, 27, 31, 33, 40, 41, 42, 43, 44, 45, 48, 49, 54, 55, 58, 59, 60, 61, 62, 64, 67, 68, 69, 71, 77, 78, 82, 83, 84, 85, 86, 88, 90, 91, 94, 96, 97, 98, 99, 102, 107, 111, 112, 113, 120, 122, 124, 126, 128, 132, 135, 136, 139, 143, 146, 147, 148, 149, 152, 153, 154, 155, 158, 159, 162, 166, 167, 168, 173, 175, 176, 177, 179, 180, 181, 183, 184, 185, 190, 191, 194, 195, 196, 200, 201, 204, 205, 206, 208, 209, 211, 213, 215, 216, 218, 220, 229, 231, 232, 233, 235, 236, 238, 239, 240, 241, 245, 248, 249, 251, 253, 255, 256, 257, 258, 259, 260, 262, 263, 264, 265, 266, 267, 272, 274, 277, 280, 283, 284, 285, 292, 294, 295, 299, 303, 305, 307, 308, 309, 310, 316, 317, 318, 320, 326, 327, 331, 332, 336, 338, 339, 340, 341, 342, 345, 347, 349, 351, 354, 357, 360, 361, 364, 365, 367, 368, 371, 375, 376, 377, 378, 379, 380, 383, 385, 387, 391, 392, 394, 396, 397, 401, 403, 405, 407, 413, 414, 429, 432],
+ "emit_options": [
+  "materialize: BIOMNI_EVAL1_LABBENCH_FORMAT=letter_only",
+  "emit_tasks: --prompt-form v1",
+  "tool: python benchmarks/biomni_eval1/tools/make_datalake_tasks.py",
+  "run_stages: --tasks $COMPARE_WORK/tasks/biomni_eval1_datalake --mount-ro $BIOMNI_LAKE_DIR:/data/biomni_data/data_lake"
+ ],
+ "emit_note": "Biomni's data lake (76 files, about 15 GB) has to be downloaded with tools/biomni_lake.py and is mounted read-only when the tasks are run, with BIOMNI_LAKE_DIR naming its folder."
+}

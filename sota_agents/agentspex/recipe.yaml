@@ -1,0 +1,44 @@
+# Recipe of one purpose-built SOTA agent. Read by `python -m compare sota <setup|run|score>`.
+id: agentspex
+name: "AgentSPEX"
+benchmarks: [elaipbench]
+upstream:
+  url: https://github.com/ScaleML/AgentSPEX
+  commit: b36677cee53eb5f2557f13bdf25dfb906b862fd1
+  license: Apache-2.0
+python: "3.12"
+lock: requirements.lock
+patches:
+  - 0001-slim-sandbox-profile.patch      # MCP tool server only; the agent's workflow code is unpatched
+patches_included: true
+entry: {run: run.sh, score: score.py, prepare: prepare.sh}
+backbone:
+  api: responses
+  env:                   # variable or setting the agent reads: system variable it is set from ("=x" is the literal x)
+    OPENAI_BASE_URL: OPENAI_BASE_URL
+    OPENAI_API_KEY: OPENAI_API_KEY
+    "workflow config.model": "=openai/responses/<BACKBONE_MODEL>"
+    "workflow config.model_kwargs.reasoning_effort": "=medium"
+  reasoning_effort: medium
+  small_model_roles: []
+services:
+  - kind: docker_image
+    what: "AgentSPEX's MCP tool server (image agentspex-slim:local, profile writing_min). The harness opens a session to it at start although the ELAIPBench workflow enables no tools."
+    start: "build once: docker build -t agentspex-slim:local -f Dockerfile.slim . ; run.sh starts it on 127.0.0.1:8080 with the clone's src mounted read-only, and stops it at the end"
+  - kind: index
+    what: "a local cache of the Hugging Face dataset KangKang625/ELAIPBench (file elabench.jsonl, 403 questions), HF_HOME of the run: AGENTSPEX_HF_HOME, default $COMPARE_WORK/datasets/agentspex_hf"
+    start: "prepare.sh fills it on the host before the run and checks that it loads in offline mode; run.sh starts the runner with HF_HUB_OFFLINE=1 and HF_DATASETS_OFFLINE=1"
+secrets: [OPENAI_API_KEY]
+network: {extra_allow: [], deny: []}
+sandbox: host
+order_dependent: false
+operating_point:
+  - "upstream's ELAIPBench workflow (five steps, enabled_tools: [], max_tokens 4000) through src/benchmarks/elaipbench/run.py"
+  - "all 403 questions of the dataset KangKang625/ELAIPBench (file elabench.jsonl), 4 in parallel, --skip-eval"
+deviations:
+  - "Model line: gpt-5.6-sol through LiteLLM's Responses route (openai/responses/...) instead of upstream's gpt-5."
+  - "temperature is not sent (the upstream workflow sets 1.0)."
+  - "reasoning_effort medium instead of the upstream workflow's high, the effort its published score was obtained at."
+  - "The MCP tool server runs from a slim image with a four-module profile instead of upstream's desktop image; the workflow uses no tool of either."
+  - "Answers are graded by the benchmark's evaluator, which vendors AgentSPEX's own answer parser, instead of by run.py's built-in evaluation."
+  - "Upstream's runner loads the questions from the Hugging Face Hub when it starts; here prepare.sh puts the dataset into a local cache on the host before the run and the runner reads it in offline mode, so the egress proxy of the run admits only the model endpoint."

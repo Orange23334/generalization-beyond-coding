@@ -1,0 +1,24 @@
+{
+  "benchmark": "BRIGHT - biology, earth science, economics, robotics (423 reasoning-intensive retrieval queries)",
+  "web_mode": "corpus_retrieval",
+  "k": 1,
+  "budget_turns": 30,
+  "eval_n": 423,
+  "eval_scope": "full_set_of_the_four_comparator_domains",
+  "metric": "nDCG@10 via pytrec_eval, macro-averaged over the four domains (the Avg. column of the RARG paper); aggregate() also reports the micro average over all 423 queries, per-domain scores, and recall@10",
+  "sota_score": 51.75,
+  "sota_system": "RARG (Relevance-Aware RipGrep Search Agent, relevance-ordered traversal) on GPT-5.4-mini at medium reasoning, with llama-nv-embed-reasoning-3b as retriever, arXiv:2607.24223 Table 3 row 'RARG' = 51.75, code LeqsNaN/RARG. The table's best row, RARG+ (53.36), adds query-relevant entry-point paragraphs; the module that produces them (RARG/qr_head_discovery) is not part of the released code, so RARG is the configuration that can be run. RARG++ (50.55) is a third, distinct row and is not used.",
+  "post_cutoff": false,
+  "tools_required": [
+    "file-read",
+    "code-execution (Python sandbox)"
+  ],
+  "needs_env": false,
+  "emit_n": 423,
+  "web_mode_source": "The corpus of the query's domain is staged with the task (data/corpus.jsonl) and the agent searches it locally; RARG retrieves over the same corpus with ripgrep. Neither agent uses the web.",
+  "comparator_repo": {
+    "system": "RARG",
+    "url": "https://github.com/LeqsNaN/RARG",
+    "commit": "58ba60e93b86"
+  }
+}

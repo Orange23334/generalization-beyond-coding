@@ -1,0 +1,101 @@
+id: s1_nexusagent
+name: S1-NexusAgent
+benchmarks: [biomni_eval1, chembench, matscibench]
+
+upstream:
+  url: https://github.com/CASIA-LM/S1-NexusAgent
+  commit: be56be5e22b2ca1f4e28011bd81a8e55796b4b73
+  license: Apache-2.0
+
+python: "3.14"
+lock: requirements.lock
+
+# Applied in this order with plain `git apply`. 0006 carries the whole diff of workflow/tools/normal.py,
+# 0007 builds on it; 0004, 0005 and 0010 build on 0001 and 0002.
+patches:
+  - 0001-backbone-shim.patch
+  - 0002-process-wide-backbone-shim.patch
+  - 0003-minio-optional.patch
+  - 0004-stop-executor-reply-at-execute.patch
+  - 0005-reasoning-effort-medium.patch
+  - 0006-search-exclude-huggingface.patch
+  - 0007-upstream-search-flag-zero-means-off.patch
+  - 0008-sandbox-timeouts-kernel-recovery.patch
+  - 0009-flatten-tool-call-content-in-execute-result.patch
+  - 0010-executor-supervisor-timeout-600s.patch
+patches_included: true
+
+entry: {run: run.sh, score: score.py}
+
+backbone:
+  api: responses            # patch 0001/0002; NEXUS_USE_RESPONSES_API=0 restores upstream's chat-completions client
+  env:
+    DEEPSEEK_BASE_URL: OPENAI_BASE_URL       # the run's usage meter, re-addressed on the Docker bridge by run.sh
+    OPENAI_BASE_URL: OPENAI_BASE_URL         # read by the in-sandbox tool clients and the provider-search backend
+    DEEPSEEK_API_KEY: OPENAI_API_KEY
+    DEEPSEEK_V3_MODEL: BACKBONE_MODEL
+    DEEPSEEK_V3_2_MODEL: BACKBONE_MODEL
+    SEARCH_MODEL: BACKBONE_MODEL             # used only when NEXUS_UPSTREAM_SEARCH is off
+    S1_REASONING_EFFORT: "=medium"           # a constant set by run.sh in both containers, not a system variable
+  reasoning_effort: medium
+  small_model_roles: []                      # every model role of the agent runs on the backbone model
+
+services:
+  - kind: docker_image
+    what: "ghcr.io/agent-infra/sandbox:latest (the paper's setting uses version 1.11.0), the agent's code sandbox; also used as the runner's image"
+    start: "pulled once (docker pull); run.sh starts one container per question and never pulls"
+  - kind: docker_image
+    what: "the agent's tool layer for that image (its workflow/ package plus a pip --target directory for the image's Python 3.10), mounted read-only"
+    start: "sandbox_site/build_sandbox_site.sh, once; then the import check of NOTES.md and the marker file py310/.complete"
+  - kind: docker_image
+    what: "Harbor's egress-control sidecar image (SIDECAR_IMAGE), one container per question, with the gost configuration compare/metering/harbor_gost_nosniff.yaml"
+    start: "built by the patched Harbor of this repository; run.sh starts it and never pulls"
+  - kind: search
+    what: "Tavily search API (api.tavily.com), the agent's published web_search backend"
+    start: "no local service; needs TAVILY_API_KEY (the open network admits the host)"
+
+  - kind: index
+    what: "biomni_eval1 only: Biomni's E1 data lake (the 76 files of biomni 0.0.8's data_lake_dict, about 15 GB), mounted read-only in the sandbox at /data/biomni_data/data_lake, the path the task's prompt names; BIOMNI_LAKE_DIR, default $COMPARE_WORK/datasets/biomni_data_lake"
+    start: "python benchmarks/biomni_eval1/tools/biomni_lake.py download $BIOMNI_LAKE_DIR, once; run.sh checks it with the same tool before the first question"
+
+secrets: [OPENAI_API_KEY, TAVILY_API_KEY, MP_API_KEY]
+
+# "ALL" is the metering layer's open mode: everything allowed and logged, nothing refused. The three
+# benchmarks are open_web, so the agent has the network of the coding agent's task on each of them.
+network:
+  extra_allow: [ALL]
+  deny: []
+
+sandbox: own               # run.sh builds a sidecar + sandbox + runner jail per question; not the generic sidecar wrapper
+
+order_dependent: false     # questions are independent: fresh containers, read-only checkout, no checkpointer
+
+operating_point:
+  entry_point: "workflow.graph.get_enhanced_science_graph(checkpointer=None), streamed once per question (upstream ships an interactive client only; its paper names no batch settings)"
+  recursion_limit: 200
+  questions_in_parallel: 1
+  question_timeout_s: {biomni_eval1: 3600, chembench: 1800, matscibench: 3600}
+  search: "Tavily, as registered in the released tool registry (NEXUS_UPSTREAM_SEARCH=1), with Hugging Face excluded"
+  sandbox: "a fresh sandbox container per question; answer file /workspace/answer.json cleared before and collected after"
+  sandbox_exec_timeout_s: 300
+  sandbox_http_timeout_s: 360
+  sandbox_session_timeout_s: 60
+  model_client_timeout_s: 600
+  answer_instruction: "the coding agent's task instruction plus a final line asking for `ANSWER: <answer>` (build_questions.py); on biomni_eval1 the instruction of the task set of the official setting (benchmarks/biomni_eval1/tools/make_datalake_tasks.py)"
+  biomni_eval1_setting: "the benchmark's official setting: the E1 data lake read-only at /data/biomni_data/data_lake and open web access"
+
+deviations:
+  - "The backbone is gpt-5.6-sol through the Responses API instead of the model of the agent's paper through chat completions (patches 0001, 0002)."
+  - "temperature is not sent; upstream sets 0.0 to 0.6 by role and the backbone accepts only its default (patches 0001, 0002)."
+  - "Reasoning effort medium is sent on every model call (patch 0005)."
+  - "The executor's reply is cut at the first closing execute tag, so the code runs before a solution is accepted (patch 0004)."
+  - "Report upload to MinIO is skipped when no MinIO is configured; the report text is unaffected (patch 0003)."
+  - "Tavily search excludes huggingface.co, the exclusion upstream wrote in a tool it never registers (patch 0006)."
+  - "Sandbox cells run with a 300 s execution limit and a 360 s client limit instead of the image's 30 s default and the client's 60 s default; the Jupyter session is re-created after a kernel failure; a cell that did not run is reported as such (patch 0008)."
+  - "The executor, supervisor and reflection model clients wait 600 s instead of 30 s (patch 0010)."
+  - "Tool-call content is flattened where the execute node joins it into the subtask result (patch 0009)."
+  - "Each question runs in a fresh sandbox behind an egress-controlled network namespace; upstream runs one long-lived sandbox with a published port."
+  - "The sandbox is the public agent-infra image with the agent's tools installed as a mounted layer, not the authors' own deployment."
+  - "The question is the coding agent's task instruction (answer file /workspace/answer.json) plus a final-line ANSWER instruction; upstream has no released benchmark harness."
+  - "Self-hosted model endpoints of single biology tools (EVO2, ESM3, mass spectrometry) and the image-description model are not configured."
+  - "run.sh ends with exit status 0 even when a requested question has no record, unlike the contract's rule for run.sh; compare the ids of scores.jsonl with sota_ids.json of the run folder."

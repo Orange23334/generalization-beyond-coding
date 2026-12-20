@@ -1,0 +1,129 @@
+Patch against Harbor (https://github.com/harbor-framework/harbor), Apache-2.0.
+Base commit: 66af0501016cb69dd1bb186010d7b02632c7f63b (Harbor 0.20.0).
+Modified file: src/harbor/agents/installed/codex.py.
+Apply from the root of a Harbor checkout: git apply 0001-codex-stdin-prompt.patch
+
+Subject: Send oversized codex prompts via stdin instead of argv
+
+---
+ src/harbor/agents/installed/codex.py | 77 ++++++++++++++++++++++++++--
+ 1 file changed, 74 insertions(+), 3 deletions(-)
+
+diff --git a/src/harbor/agents/installed/codex.py b/src/harbor/agents/installed/codex.py
+index 1f599fe..cb63010 100644
+--- a/src/harbor/agents/installed/codex.py
++++ b/src/harbor/agents/installed/codex.py
+@@ -1,6 +1,7 @@
+ import json
+ import re
+ import shlex
++import tempfile
+ from copy import deepcopy
+ from datetime import datetime, timezone
+ from pathlib import Path, PurePosixPath
+@@ -1333,7 +1334,35 @@ class Codex(BaseInstalledAgent):
+     async def run(
+         self, instruction: str, environment: BaseEnvironment, context: AgentContext
+     ) -> None:
++        # HOW THE PROMPT REACHES CODEX, AND WHY THERE ARE TWO WAYS.
++        #
++        # The prompt is normally an argv argument. Linux caps a single argument at
++        # MAX_ARG_STRLEN = 131072 bytes, and an instruction over that makes execve fail before
++        # codex starts -- the trial records no trajectory at all and reads as a model failure
++        # rather than a harness one. Long-document benchmarks reach the cap: 4 of ELAIPBench's 403
++        # instructions (133-157 KB) are over it, and 33 more sit above 80% of it, so a change to a
++        # prompt template can push them over.
++        #
++        # codex exec accepts `-` to read the prompt from stdin instead, with no limit. Only the
++        # long path uses it. This deliberately does NOT apply to everything: below the threshold
++        # the command stays byte-identical to the unpatched one, so a result measured without the
++        # patch is comparable with one measured with it.
++        #
++        # A heredoc would not work. The whole shell command is itself passed to the container as
++        # an argument, so embedding the prompt in it hits the same ceiling. The file has to be
++        # uploaded out of band.
++        remote_prompt_path = "/tmp/codex_prompt.txt"
+         escaped_instruction = shlex.quote(instruction)
++        # Measured AFTER quoting, not before. shlex.quote wraps the string in single quotes
++        # and rewrites each embedded apostrophe as '"'"' -- five bytes for one -- so a raw
++        # size under the cap says nothing about the size the kernel will see. Apostrophe-dense
++        # prose can grow by percent, and a threshold on the raw length would let exactly that
++        # text through to the failure it is meant to prevent.
++        #
++        # 125 KB leaves 6 KB under MAX_ARG_STRLEN for the flags on either side of the prompt,
++        # which run to a few hundred bytes.
++        instruction_bytes = len(escaped_instruction.encode("utf-8"))
++        use_stdin = instruction_bytes > 125_000
+ 
+         if not self.model_name:
+             raise ValueError("Model name is required")
+@@ -1431,12 +1460,51 @@ class Codex(BaseInstalledAgent):
+                 command=setup_command,
+                 env=env,
+             )
++        if use_stdin:
++            # Too long for argv, so it travels as a file and codex reads it from stdin.
++            # The upload is out of band deliberately: the shell command below is ITSELF an
++            # argument to the container exec, so a heredoc carrying the prompt would hit
++            # the same 128 KB ceiling it is meant to escape.
++            self.logger.debug(
++                "Codex prompt is %d bytes, over the argv limit; sending it via stdin",
++                instruction_bytes,
++            )
++            with tempfile.NamedTemporaryFile(
++                "w", suffix=".txt", delete=False, encoding="utf-8"
++            ) as _pf:
++                _pf.write(instruction)
++                _local_prompt = _pf.name
++            try:
++                await environment.upload_file(_local_prompt, remote_prompt_path)
++            finally:
++                Path(_local_prompt).unlink(missing_ok=True)
++            # upload_file copies as root, same as auth.json above.
++            if environment.default_user is not None:
++                await self.exec_as_root(
++                    environment,
++                    command=f"chown {environment.default_user} {remote_prompt_path}",
++                )
++
+         try:
+             await self.exec_as_agent(
+                 environment,
+                 command=(
+                     "if [ -s ~/.nvm/nvm.sh ]; then . ~/.nvm/nvm.sh; fi; "
+-                    f"codex exec {'resume --last ' if resume_run else ''}"
++                    # Open the prompt file, then UNLINK IT before codex starts, and read from the
++                    # still-open descriptor. The file must not survive into the agent's workspace:
++                    # an agent that finds /tmp/codex_prompt.txt can parse it with a script and
++                    # answer from the file -- which is precisely the staged-file condition that
++                    # putting the context in the prompt is meant to remove. Uploading the prompt is
++                    # a transport detail; leaving it on disk hands the agent a different task.
++                    # The prompt reaches codex through a PIPE, not through an inherited descriptor:
++                    # `exec 3< file; rm file; cat <&3` runs in the pipeline's left-hand subshell,
++                    # which exits when cat is done, so no process the agent can reach holds an fd
++                    # on the unlinked inode. With `codex exec - <&3` the deleted file would stay
++                    # readable from /proc/<pid>/fd/0 (and fd 3) for the whole run.
++                    + (f"{{ exec 3< {remote_prompt_path}; rm -f {remote_prompt_path}; "
++                       f"cat <&3 3<&-; }} | "
++                       if use_stdin else "")
++                    + f"codex exec {'resume --last ' if resume_run else ''}"
+                     "--dangerously-bypass-approvals-and-sandbox "
+                     "--skip-git-repo-check "
+                     f"--model {model} "
+@@ -1444,8 +1512,11 @@ class Codex(BaseInstalledAgent):
+                     "--enable unified_exec "
+                     f"{cli_flags_arg}"
+                     "-- "  # end of flags
+-                    f"{escaped_instruction} "
+-                    f"2>&1 </dev/null | tee {
++                    # `-` tells codex to take the prompt from stdin. Passing an argument AND piped
++                    # stdin would make codex append the pipe as a separate <stdin> block instead of
++                    # treating it as the prompt.
++                    + ("- " if use_stdin else f"{escaped_instruction} ")
++                    + f"2>&1 {'' if use_stdin else '</dev/null '}| tee {
+                         EnvironmentPaths.agent_dir / self._OUTPUT_FILENAME
+                     }"
+                 ),
+-- 
+2.50.1
+

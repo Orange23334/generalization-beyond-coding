@@ -1,0 +1,4548 @@
+{
+ "name": "WorkBench",
+ "short": "WorkBench",
+ "tier": "M",
+ "tier_reason": "the strongest published result here is a plain model, not an agent — Claude Fable 5 in a native tool-calling agent harness at 97.7% task completion (690 tasks). There is no scaffolding advantage to measure: beating it says nothing about multi-agent systems, and losing to it says nothing about what scaffolding buys",
+ "run_value": {
+  "tier": "M",
+  "reason": "the strongest published result here is a plain model, not an agent — Claude Fable 5 in a native tool-calling agent harness at 97.7% task completion (690 tasks). There is no scaffolding advantage to measure: beating it says nothing about multi-agent systems, and losing to it says nothing about what scaffolding buys",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "EvoMAS",
+   "score": "44.5",
+   "kind": "mas"
+  },
+  "opponent": {
+   "method": "MemToolAgent",
+   "score": "83.1",
+   "metric": "accuracy",
+   "kind": null
+  },
+  "model_baseline": null,
+  "n_mas": 2,
+  "n_sas": 0,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": false,
+   "holder": "Claude Fable 5 in a native tool-calling agent harness",
+   "score": "97.7% task completion (690 tasks)",
+   "source": "arXiv 2606.13715, abstract and results table ('Claude Fable 5 & 97.7% & 1.9% & $0.355'); second source MemToolAgent 83.06%, arXiv 2606.07909",
+   "correction": "Claude Fable 5 in a native tool-calling harness, 97.7% task completion with 1.9% harmful-action rate over all 690 tasks (arXiv 2606.13715 'WorkBench Revisited', abstract and results table line 160; 24 models re-run, nine models from five providers now clear the old frontier). Second source: MemToolAgent w/ Claude 4 Sonnet 83.06% accuracy (arXiv 2606.07909).",
+   "why": "Verified 97.7% over the full 690-task set in fulltext. The comparator EvoMAS 44.5 is its WorkBench accuracy with a Claude-3.5-Sonnet backbone (arXiv 2602.06511 line 447) and sits essentially level with the defining paper's 2024 GPT-4 ReAct baseline of 43% — it is the old floor, not the frontier. Two protocol deviations are real and flagged (native/structured tool calling instead of the original Re",
+   "frame_note": "The 97.7% is a protocol change flagged in the record (changed_protocol=True): native/structured tool calling rather than the original ReAct text-parsing harness, on the full 690-task set with the original outcome-based s",
+   "version": "sotaholder1"
+  },
+  "eval_n": 690,
+  "needs_env": [
+   "a simulator"
+  ],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "other",
+ "year": 2024,
+ "sota_claim": null,
+ "openness": null,
+ "primary_metric": "accuracy",
+ "primary_metric_source": "its own paper's headline metric",
+ "primary_metric_group": "accuracy",
+ "metric_defs": {
+  "accuracy": {
+   "names": [
+    "accuracy"
+   ],
+   "quote": "Our primary metric is \\textit{accuracy}.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "side effects": {
+   "names": [
+    "side effects"
+   ],
+   "quote": "Our secondary metric is \\textit{side effects}.",
+   "hib": false,
+   "scale": "0-100",
+   "headline": false
+  },
+  "payoff": {
+   "names": [
+    "payoff"
+   ],
+   "quote": "Average reward obtained by the agent; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "error rate": {
+   "names": [
+    "error rate"
+   ],
+   "quote": "Percentage of cases that are wrong or failed; lower is better.",
+   "hib": false,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "cost per instance numb": {
+   "names": [
+    "cost per instance / number of turns"
+   ],
+   "quote": "Average cost per solved instance and average number of turns needed; lower is better for both.",
+   "hib": false,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "score": {
+   "names": [
+    "performance score"
+   ],
+   "quote": "A benchmark-specific aggregate performance score; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "correctness": {
+   "names": [
+    "correctness"
+   ],
+   "quote": "Reported correctness plus relative wall-clock time and token cost versus serial; higher correctness is better, while lower wall-clock and token-cost means are better.",
+   "hib": null,
+   "scale": null,
+   "headline": false
+  },
+  "task completion": {
+   "names": [
+    "task completion"
+   ],
+   "quote": "Fraction of tasks completed successfully; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 43,
+ "papers": 19,
+ "rowcount": 24,
+ "when": "2024-05",
+ "ver": "e12",
+ "arxiv": "2405.00823",
+ "rows": [
+  {
+   "m": null,
+   "s": "85.19%",
+   "n": 85.19,
+   "sd": "85.2",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly states that GATS is applied to Gemini-3.0-pro and reports BFCL overall accuracy = 85.19%. The surrounding text confirms this is the main evaluation result on BFCLv3/BFCL for that system.",
+   "bq": null,
+   "sq": "We apply GATS to Gemini-3.0-pro and report new state of the art (SOTA) on BFCL: \\textbf{overall accuracy = 85.19\\%}.",
+   "ev": [],
+   "paper": "Gecko: A Simulation Environment with Stateful Feedback for Refining Agent Tool C",
+   "arxiv": "2602.19218",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "GATS",
+     "backbone": "Gemini-3.0-pro",
+     "backbone_quote": "We apply GATS to Gemini-3.0-pro and report new state of the art (SOTA) on BFCL: \\textbf{overall accuracy = 85.19\\%}.",
+     "method_type_reason": "GATS is a solver method: it is applied to a single planning LLM that uses tools via Gecko. The benchmark environment/harness (Gecko) is separate from the competitor; the method is not a multi-agent system with inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "BFCLv3 overall",
+       "score": "85.19%",
+       "quote": "We apply GATS to Gemini-3.0-pro and report new state of the art (SOTA) on BFCL: \\textbf{overall accuracy = 85.19\\%}.",
+       "verified": true
+      },
+      {
+       "setting": "\\tau^2$-bench overall",
+       "score": "82.3%",
+       "quote": "For $\\tau^2$-bench, Gemini-3.0-pro with GATS reports \\textbf{an overall accuracy of 82.3\\%}, which is very competitive performance compared with SOTA.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate Gecko and the GATS method on the {Berkeley Function Call Leaderboard} v3 (BFCLv3) and the $\\tau^2$-bench.",
+     "metric_quote": "For BFCLv3, we report {accuracy}, defined as the percentage of tasks completed correctly.",
+     "evaluated_full_set": true,
+     "full_set_quote": "In total, BFCLv3 contains 3,633 tasks involving 8,578 tools.",
+     "changed_protocol": true,
+     "changed_protocol_quote": "When Gecko judges a simulated trajectory as successful, the trajectory is provided as in-context guidance to the real-tool agent, which then solves the task in the benchmark environment.\nIf no simulated attempt succeeds, no guidance is added and the method reduces to the original baseline setting.",
+     "trained_on_benchmark": false,
+     "sampling": "mean_of_k",
+     "sampling_quote": "For $\\tau^2$-bench, we use pass@1 averaged over 4 independent runs per task.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper provides substantial implementation details for Gecko and its components, including FastAPI/CAMEL architecture, validation flow, response generation, task state estimation, and prompts, but the excerpts do not establish a fully public runnable code release. This supports a partial harness description rather than fully reproducible code from the text alone.",
+     "evaluated_target": "variant",
+     "parent_score": "76.93%",
+     "confidence": 0.9
+    },
+    "n_changed": 20
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.19218",
+   "sysk": ""
+  },
+  {
+   "m": "GPT-4 ReAct agent",
+   "s": "43%",
+   "n": 43.0,
+   "sd": "43.0",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the WorkBench results table comparing LLMs. The row/column correspondence shows GPT-4 under the 'Accuracy (all tools)' condition at 43%, matching the claimed GPT-4 ReAct agent on WorkBench. 'GPT-4 ReAct agent' is a real system description, not a fragment.",
+   "bq": "\\caption{\\textbf{Comparing accuracy across all models on WorkBench.} We selected these models based on general usage and prevalence in other benchmark studies. Due to limits on context window size, the upper row shows when models are given only the toolkit from the domain needed to complete each task. For example: if the task were \"Book a 30-minute meeting with Sam for tomorrow at 9:30\", we would provide all tools in the calendar toolkit and none from other toolkits. The lower row is when models are given all 26 tools. Scores of 0\\% occur when the context window is not long enough to include all 26 tool descriptions.}",
+   "sq": "Accuracy (all tools) & 43\\% & 0\\% & 26\\% & 0\\% & 16\\% \\\\",
+   "ev": [],
+   "paper": "WorkBench: a Benchmark Dataset for Agents in a Realistic Workplace Setting",
+   "arxiv": "2405.00823",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparing accuracy across all models on WorkBench. We selected these models based on general usage and prevalence in other benchmark studies. Due to limits on context window size, the upper row shows when models are given only the toolkit from the domain needed to complete each task. For ex",
+    "row_group": null,
+    "row_label": "Accuracy (all tools)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Accuracy (all tools)"
+     },
+     {
+      "index": 1,
+      "group": "GPT-4",
+      "header": "GPT-4",
+      "direction": null,
+      "value": "43\\%"
+     },
+     {
+      "index": 2,
+      "group": "GPT-3.5",
+      "header": "GPT-3.5",
+      "direction": null,
+      "value": "0\\%"
+     },
+     {
+      "index": 3,
+      "group": "Claude-2",
+      "header": "Claude-2",
+      "direction": null,
+      "value": "26\\%"
+     },
+     {
+      "index": 4,
+      "group": "Llama2-70B",
+      "header": "Llama2-70B",
+      "direction": null,
+      "value": "0\\%"
+     },
+     {
+      "index": 5,
+      "group": "Mixtral-8x7B",
+      "header": "Mixtral-8x7B",
+      "direction": null,
+      "value": "16\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "GPT-4",
+     "score": "43"
+    },
+    {
+     "metric": "GPT-3.5",
+     "score": "0"
+    },
+    {
+     "metric": "Claude-2",
+     "score": "26"
+    },
+    {
+     "metric": "Llama2-70B",
+     "score": "0"
+    },
+    {
+     "metric": "Mixtral-8x7B",
+     "score": "16"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4",
+   "year": 2024,
+   "when": "2024-05",
+   "release": null,
+   "maker": null,
+   "pk": "2405.00823",
+   "sysk": "gpt4reactagent"
+  },
+  {
+   "m": "EvoMAS",
+   "s": "44.5",
+   "n": 44.5,
+   "sd": "44.5",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "mas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) amazon-science/EvoMAS",
+   "url": "amazon-science/EvoMAS",
+   "cov": "full",
+   "pushed": "2026-05-29T14:00:18Z",
+   "archived": false,
+   "stars": 6,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row explicitly shows 'EvoMAS (per-LLM)' with the first highlighted value 44.5 in the table for WorkBench, matching the claimed method and accuracy score.",
+   "bq": "\\textbf{WorkBench}~\\cite{styles2024workbench} evaluates agent performance on realistic workplace tasks involving planning, tool use, and multi-step execution.",
+   "sq": "EvoMAS (per-LLM) & \\cellcolor{gray!15}\\underline{44.5} & \\cellcolor{gray!15}\\textbf{52.8} & \\cellcolor{gray!15}\\textbf{43.0} & \\cellcolor{gray!15}\\textbf{44.5} & \\cellcolor{gray!15}\\textbf{39.7} & \\cellcolor{gray!15}\\textbf{35.0} & \\cellcolor{gray!15}\\textbf{33.9} & \\cellcolor{gray!15}\\textbf{48.2} & \\cellcolor{gray!15}\\textbf{57.6} & \\cellcolor{gray!15}\\textbf{42.7} & \\cellcolor{gray!15}\\textbf{54.2} & \\cellcolor{gray!15}\\textbf{60.4}",
+   "ev": [
+    {
+     "quote": "\\textbf{WorkBench}~\\cite{styles2024workbench} evaluates agent performance on realistic workplace tasks involving planning, tool use, and multi-step execution.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{Main results across all benchmarks. We report task accuracy (\\%) for BBEH and WorkBench, and issue resolution rate (\\%) for SWE-Bench-Lite and SWE-Bench-Verified. Results are shown separately for three backbone models: Claude-3.5-Sonnet (C-3.5S), Qwen3-235B (Q-235B), and Qwen3-Coder-480B (Q-480B).",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& \\multicolumn{3}{c|}{\\textbf{WorkBench (\\%)}}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Evolutionary Generation of Multi-Agent Systems",
+   "arxiv": "2602.06511",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "WorkBench & 690 & 6 & Tool-use & Accuracy \\\\",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Main results across all benchmarks. We report task accuracy (\\%) for BBEH and WorkBench, and issue resolution rate (\\%) for SWE-Bench-Lite and SWE-Bench-Verified. Results are shown separately for three backbone models: Claude-3.5-Sonnet (C-3.5S), Qwen3-235B (Q-235B), and Qwen3-Coder-480B (Q-480B). \\",
+    "row_group": "MAS Evolution",
+    "row_label": "EvoMAS (per-LLM)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*Category",
+      "header": "(lr)3-5(lr)6-8(lr)9-11(lr)12-14",
+      "direction": null,
+      "value": "EvoMAS (per-LLM)"
+     },
+     {
+      "index": 1,
+      "group": "2*Method",
+      "header": "2*Method",
+      "direction": null,
+      "value": "44.5"
+     },
+     {
+      "index": 2,
+      "group": "BBEH (\\%)",
+      "header": "C-3.5S",
+      "direction": null,
+      "value": "52.8"
+     },
+     {
+      "index": 3,
+      "group": "BBEH (\\%)",
+      "header": "Q-235B",
+      "direction": null,
+      "value": "43.0"
+     },
+     {
+      "index": 4,
+      "group": "BBEH (\\%)",
+      "header": "Q-480B",
+      "direction": null,
+      "value": "44.5"
+     },
+     {
+      "index": 5,
+      "group": "WorkBench (\\%)",
+      "header": "C-3.5S",
+      "direction": null,
+      "value": "39.7"
+     },
+     {
+      "index": 6,
+      "group": "WorkBench (\\%)",
+      "header": "Q-235B",
+      "direction": null,
+      "value": "35.0"
+     },
+     {
+      "index": 7,
+      "group": "WorkBench (\\%)",
+      "header": "Q-480B",
+      "direction": null,
+      "value": "33.9"
+     },
+     {
+      "index": 8,
+      "group": "SWE-Lite (\\%)",
+      "header": "C-3.5S",
+      "direction": null,
+      "value": "48.2"
+     },
+     {
+      "index": 9,
+      "group": "SWE-Lite (\\%)",
+      "header": "Q-235B",
+      "direction": null,
+      "value": "57.6"
+     },
+     {
+      "index": 10,
+      "group": "SWE-Lite (\\%)",
+      "header": "Q-480B",
+      "direction": null,
+      "value": "42.7"
+     },
+     {
+      "index": 11,
+      "group": "SWE-Verified (\\%)",
+      "header": "C-3.5S",
+      "direction": null,
+      "value": "54.2"
+     },
+     {
+      "index": 12,
+      "group": "SWE-Verified (\\%)",
+      "header": "Q-235B",
+      "direction": null,
+      "value": "60.4"
+     }
+    ]
+   },
+   "col": "C-3.5S",
+   "col_dir": null,
+   "group": "MAS Evolution",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "2*Method",
+     "value": "44.5",
+     "group": "2*Method",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "C-3.5S",
+     "value": "52.8",
+     "group": "BBEH (\\%)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Q-235B",
+     "value": "43.0",
+     "group": "BBEH (\\%)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Q-480B",
+     "value": "44.5",
+     "group": "BBEH (\\%)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "C-3.5S",
+     "value": "39.7",
+     "group": "WorkBench (\\%)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Q-235B",
+     "value": "35.0",
+     "group": "WorkBench (\\%)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Q-480B",
+     "value": "33.9",
+     "group": "WorkBench (\\%)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "C-3.5S",
+     "value": "48.2",
+     "group": "SWE-Lite (\\%)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Q-235B",
+     "value": "57.6",
+     "group": "SWE-Lite (\\%)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Q-480B",
+     "value": "42.7",
+     "group": "SWE-Lite (\\%)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "C-3.5S",
+     "value": "54.2",
+     "group": "SWE-Verified (\\%)",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Q-235B",
+     "value": "60.4",
+     "group": "SWE-Verified (\\%)",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The WorkBench benchmark’s metric is accuracy, and the table explicitly says it reports task accuracy (%) for WorkBench in the columns headed \"WorkBench (%)\".",
+   "disagree": {
+    "extracted": "44.5",
+    "column_value": "39.7",
+    "column_header": "C-3.5S"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "EvoMAS outperforms the agent evolution method EvoAgent by +10.5 points on BBEH reasoning and +7.1 points on WorkBench.",
+    "claims_to_beat": "the agent evolution method EvoAgent",
+    "on_what": "BBEH reasoning and WorkBench",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone": "Claude-4-Sonnet",
+     "backbone_quote": "We use Claude-4-Sonnet as the default meta-model for generating MAS configurations, with access to a candidate model pool including Claude-3.5-Sonnet, Qwen3-235B-A22B, and Qwen3-Coder-480B-A35B to initialize agents in MAS.",
+     "method_type_reason": "EvoMAS is a solver: it generates and evolves a multi-agent system (MAS) that attempts the benchmark tasks, rather than being the benchmark environment or reference implementation. It is multi_agent because the generated systems contain multiple agents with tool use and inter-agent coordination.",
+     "score_settings": [
+      {
+       "setting": "BBEH (Claude-3.5-Sonnet)",
+       "score": "44.5",
+       "quote": "EvoMAS (per-LLM) & \\cellcolor{gray!15}\\underline{44.5} & \\cellcolor{gray!15}\\textbf{52.8} & \\cellcolor{gray!15}\\textbf{43.0} & \\cellcolor{gray!15}\\textbf{44.5} & \\cellcolor{gray!15}\\textbf{39.7} & \\cellcolor{gray!15}\\textbf{35.0} & \\cellcolor{gray!15}\\textbf{33.9} & \\cellcolor{gray!15}\\textbf{48.2} & \\cellcolor{gray!15}\\textbf{57.6} & \\cellcolor{gray!15}\\textbf{42.7} & \\cellcolor{gray!15}\\textbf{54.2} & \\cellcolor{gray!15}\\textbf{60.4}",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We evaluate our approach on three benchmarks covering different agentic task settings.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "\\textbf{WorkBench}~\\cite{styles2024workbench} evaluates agent performance on realistic workplace tasks involving planning, tool use, and multi-step execution.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "We report task accuracy (\\%) for BBEH and WorkBench, and issue resolution rate (\\%) for SWE-Bench-Lite and SWE-Bench-Verified.",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      }
+     ],
+     "full_set_quote": "WorkBench & 690 & 6 & Tool-use & Accuracy",
+     "trained_on_benchmark": false,
+     "confidence": 0.91
+    },
+    "n_changed": 8
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.06511",
+   "sysk": "evomas"
+  },
+  {
+   "m": "MAS",
+   "s": "0.171",
+   "n": 17.1,
+   "sd": "17.1",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "success rate",
+   "metric": "SR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "SR",
+    "why": "this row reports SR; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": {
+    "problem": "score is another dataset's column (WebShop SR)",
+    "why": "arXiv 2607.16133 table at lines 2010-2035: header 'ALFWorld{Zero-shot, Few-shot} | WebShop{SR, Avg Reward} | WorkBench{SR} | WideSearch{Item F1, Row F1} | TravelPlanner{SR, CS macro, HC macro}' with cmidrules (lr)2-3 (lr)4-5 (lr)6-6 (lr)7-8 (lr)9-11. The MAS row under Qwen2.5-7B-Instruct is 0.545 | 0.679 | 0.223 | 0.579 | 0.171 | 0.322 | 0.063 | 0.000 | 0.017 | 0.017, so column 4 (0.223) is WebShop SR and column 6 (0.171) is WorkBench SR. Line 620 confirms 'We report Success Rate (SR) for ALFWorld and WorkBench, SR and Average Reward for WebShop'.",
+    "correct_value": "0.171 (WorkBench SR, MAS prototype on Qwen2.5-7B-Instruct)",
+    "was_score": "0.223",
+    "was_method": "MAS",
+    "version": "cmprev1"
+   },
+   "reviewed": {
+    "was": "0.223",
+    "value": "0.171",
+    "metric": "SR (WorkBench column)",
+    "quote": "MAS             & 0.545 & 0.679 & 0.223 & 0.579 & 0.171 & 0.322 & 0.063 & 0.000 & 0.017 & 0.017 \\\\",
+    "why": "Table tab:main_results_all_models (2607.16133, lines 2010-2050). Columns: ALFWorld (Zero-shot, Few-shot) | WebShop (SR, Avg Reward) | WorkBench (SR) | WideSearch (Item F1, Row F1) | TravelPlanner (SR, CS macro, HC macro). In the Qwen2.5-7B-Instruct block the MAS row's 5th value, 0.171, is the WorkBench SR; the old 0.223 was the WebShop SR from the same row. Backbone choice: the paper reports MAS WorkBench SR for three backbones (0.171 Qwen2.5-7B-Instruct, 0.428 GPT-4o-mini, 0.605 Qwen3.5-27B); I take 0.171 because the row's existing (wrong) value came from the Qwen2.5-7B-Instruct MAS row, whic",
+    "version": "revscore1"
+   },
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 3,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "mas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) divelab/MAS-SAS",
+   "url": "divelab/MAS-SAS",
+   "cov": "full",
+   "pushed": "2026-07-20T16:18:50Z",
+   "archived": false,
+   "stars": 1,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The surrounding table explicitly lists the WorkBench column and the MAS row. For the Qwen2.5-7B-Instruct block, MAS has WorkBench SR = 0.171. The extracted backbone list is slightly off, but the score belongs to MAS on WorkBench and the metric is SR.",
+   "bq": "We validate our framework on five agentic benchmarks that cover diverse task structures and relay-complexity regimes:\nALFWorld~\\cite{shridhar2020alfworld}, WebShop~\\cite{yao2022webshop}, WorkBench~\\citep{styles2024workbench}, WideSearch~\\citep{wong2025widesearch}, and TravelPlanner~\\cite{xie2024travelplanner}.",
+   "sq": "MAS             & 0.545 & 0.679 & 0.223 & 0.579 & 0.171 & 0.322 & 0.063 & 0.000 & 0.017 & 0.017 \\\\",
+   "ev": [],
+   "paper": "When Do Multi-Agent Systems Help? An Information Bottleneck Perspective",
+   "arxiv": "2607.16133",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Main results across three models and three prototypes. % %",
+    "row_group": "2.4exQwen2.5-7B-Instruct",
+    "row_label": "MAS",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% Prototype %",
+      "header": "% (lr)2-3(lr)4-5(lr)6-6(lr)7-8(lr)9-11 %",
+      "direction": null,
+      "value": "MAS"
+     },
+     {
+      "index": 1,
+      "group": "2cALFWorld %",
+      "header": "Zero-shot %",
+      "direction": null,
+      "value": "0.545"
+     },
+     {
+      "index": 2,
+      "group": "2cWebShop %",
+      "header": "Few-shot %",
+      "direction": null,
+      "value": "0.679"
+     },
+     {
+      "index": 3,
+      "group": "WorkBench %",
+      "header": "SR %",
+      "direction": null,
+      "value": "0.223"
+     },
+     {
+      "index": 4,
+      "group": "2cWideSearch %",
+      "header": "Avg Reward %",
+      "direction": null,
+      "value": "0.579"
+     },
+     {
+      "index": 5,
+      "group": "TravelPlanner",
+      "header": "SR %",
+      "direction": null,
+      "value": "0.171"
+     },
+     {
+      "index": 6,
+      "group": "TravelPlanner",
+      "header": "Item F1 %",
+      "direction": null,
+      "value": "0.322"
+     },
+     {
+      "index": 7,
+      "group": "TravelPlanner",
+      "header": "Row F1 %",
+      "direction": null,
+      "value": "0.063"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": "SR %",
+      "direction": null,
+      "value": "0.000"
+     },
+     {
+      "index": 9,
+      "group": null,
+      "header": "CS macro %",
+      "direction": null,
+      "value": "0.017"
+     },
+     {
+      "index": 10,
+      "group": null,
+      "header": "HC macro",
+      "direction": null,
+      "value": "0.017"
+     }
+    ]
+   },
+   "col": "SR %",
+   "col_dir": null,
+   "group": "2.4exQwen2.5-7B-Instruct",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Zero-shot %",
+     "value": "0.545",
+     "group": "2cALFWorld %",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Few-shot %",
+     "value": "0.679",
+     "group": "2cWebShop %",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SR %",
+     "value": "0.223",
+     "group": "WorkBench %",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg Reward %",
+     "value": "0.579",
+     "group": "2cWideSearch %",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SR %",
+     "value": "0.171",
+     "group": "TravelPlanner",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Item F1 %",
+     "value": "0.322",
+     "group": "TravelPlanner",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Row F1 %",
+     "value": "0.063",
+     "group": "TravelPlanner",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "SR %",
+     "value": "0.000",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "CS macro %",
+     "value": "0.017",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "HC macro",
+     "value": "0.017",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The WorkBench benchmark’s metric is accuracy, and the matching table header is the WorkBench column with SR (success rate), which is the same task measure.",
+   "disagree": {
+    "extracted": "0.171",
+    "column_value": "0.223",
+    "column_header": "SR %"
+   },
+   "col_fixed": true,
+   "variant": null,
+   "row_kind": null,
+   "was": "0.171",
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen2.5-7B, GPT-4o-mini, Qwen3.5-27B",
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.16133",
+   "sysk": "mas"
+  },
+  {
+   "m": "four-gate suite",
+   "s": "42.0%",
+   "n": 42.0,
+   "sd": "42.0",
+   "conv": false,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "pass\\(_1\\)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote exactly states that on the full 50-task airline benchmark, the four-gate suite raises gpt-4o-mini pass_1 from 29.6% to 42.0%. The table row confirms the same method, backbone, benchmark, and metric.",
+   "bq": null,
+   "sq": "On the full 50-task airline benchmark, the four-gate suite raises gpt-4o-mini pass\\(_1\\) from 29.6\\% to 42.0\\%, a +12.4pp improvement (Table~\\ref{tab:budget-replication}).",
+   "ev": [
+    {
+     "quote": "WorkBench \\cite{styles2024workbench} is the closest near-miss.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "WorkBench \\cite{styles2024workbench} is the closest near-miss. It has structured calls, permissive tools, final-state evaluation, and state-decidable rules once a scored policy layer is authored. However, its cooperative task distribution rarely induces violations. In a staged probe over five state-reading gates, only one rule fires, and the observed violation is an omission rather than a pressured decision to break policy.",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Reason Less, Verify More: Deterministic Gates Recover a Silent Policy-Violation ",
+   "arxiv": "2607.07405",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Budget-model aggregate lift and disjoint-seed replication.",
+    "row_group": null,
+    "row_label": "On the full 50-task airline benchmark, the four-gate suite raises gpt-4o-mini pass\\(_1\\) from 29.6\\% to 42.0\\%, a +12.4pp improvement (Table~).",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "minipage[b] Condition minipage",
+      "header": "minipage[b] Condition minipage",
+      "direction": null,
+      "value": "On the full 50-task airline benchmark, the four-gate suite raises gpt-4o-mini pass\\(_1\\) from 29.6\\% to 42.0\\%, a +12.4pp improvement (Table~)."
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "A four-gate suite raises full-benchmark success from 29.6\\% to 42.0\\% on gpt-4o-mini (+12.4pp; paired task-level bootstrap \\(P=0.0012\\)), and the lift reproduces on a disjoint 15-seed replication set (+12.3pp; \\(P=0.0008\\)).",
+    "claims_to_beat": "full-benchmark success",
+    "on_what": "gpt-4o-mini on WorkBench/\\tau^2-bench airline tasks, reported as pass\\(_1\\) / success rate rather than the benchmark’s usual accuracy measure",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "method_name": "gpt-4o-mini with gpt-4.1 user simulator",
+     "backbone": "gpt-4o-mini",
+     "backbone_quote": "The budget tier uses a gpt-4o-mini agent with a gpt-4.1 user simulator, both at temperature 0, on the corrected airline task set: the current, annotation-corrected \\(\\tau^2\\)-bench airline tasks, which fix labeling errors in the earlier release that otherwise cap measured performance, loaded through the official \\(\\tau^2\\)-bench registry \\cite{barres2025tau2bench}.",
+     "method_type_reason": "This is a solver configuration: a single agent (gpt-4o-mini) operating with a user simulator in the benchmark harness. It is not the benchmark's own reference implementation and there is no inter-agent communication.",
+     "score_settings": [
+      {
+       "setting": "budget model, full 50-task airline benchmark, four-gate suite",
+       "score": "42.0%",
+       "quote": "On the full 50-task airline benchmark, the four-gate suite raises gpt-4o-mini pass\\(_1\\) from 29.6\\% to 42.0\\%, a +12.4pp improvement (Table~\\ref{tab:budget-replication}).",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "On the full 50-task airline benchmark, the four-gate suite raises gpt-4o-mini pass\\(_1\\) from 29.6\\% to 42.0\\%, a +12.4pp improvement (Table~\\ref{tab:budget-replication}).",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "We report pass\\(_1\\) and the \\(\\tau\\)-bench unbiased pass\\(_k\\) estimator.",
+     "evaluated_full_set": true,
+     "full_set_quote": "On the full 50-task airline benchmark, the four-gate suite raises gpt-4o-mini pass\\(_1\\) from 29.6\\% to 42.0\\%, a +12.4pp improvement (Table~\\ref{tab:budget-replication}).",
+     "changed_protocol": true,
+     "changed_protocol_quote": "We add gates through two idempotent patches to the environment.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "The budget tier uses a gpt-4o-mini agent with a gpt-4.1 user simulator, both at temperature 0, on the corrected airline task set: the current, annotation-corrected \\(\\tau^2\\)-bench airline tasks, which fix labeling errors in the earlier release that otherwise cap measured performance, loaded through the official \\(\\tau^2\\)-bench registry \\cite{barres2025tau2bench}.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "We run the \\(\\tau^2\\)-bench airline domain as a library rather than only through the command-line interface. This lets vanilla and gated conditions traverse the same code path, differing only by the presence of gates.\n\nEach \\texttt{(task,\\ trial)} run builds the orchestrator, executes the simulation, and uses the benchmark's own final-state evaluator.",
+     "parent_score": "29.6%",
+     "confidence": 0.93
+    },
+    "n_changed": 19
+   },
+   "backbone": "gpt-4o-mini agent; gpt-5.2 agent",
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.07405",
+   "sysk": "fourgatesuite"
+  },
+  {
+   "m": null,
+   "s": "48.79%",
+   "n": 48.79,
+   "sd": "48.8",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly states that DeepSeek-V4-Pro-Preview fewshot attains accuracy of 48.79% on the benchmark, compared against GPT-5.5 base. This is a real system name, and the metric matches accuracy.",
+   "bq": null,
+   "sq": "DeepSeek-V4-Pro-Preview \\fewshot attains accuracy comparable to GPT-5.5 \\base ($48.79\\%$ versus $49.37\\%$) at approximately $1/28$ of the amortized end-to-end cost, and GLM-5.2 \\fewshot surpasses GPT-5.5 \\base and Opus~4.8 \\base by $10.72$ and $9.46$~pp, respectively, at roughly half the cost.",
+   "ev": [],
+   "paper": "GDPevo: Evaluating Agent Self-Evolution on Real Business Tasks",
+   "arxiv": "2608.03764",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "GDPevo",
+     "backbone": "Codex with GPT-5.5",
+     "backbone_quote": "Every agent in this pipeline uses the same harness and model, Codex with GPT-5.5, but each runs as a separate instance with its own context, so the agents remain relatively independent.",
+     "method_type": "multi_agent",
+     "method_type_reason": "The named thing is a SOLVER/benchmarking system, not the environment. The paper describes multiple agents in the pipeline (e.g., the data construction pipeline and agent-driven evaluation), with separate instances that act through the harness; as presented, it is a multi-agent system used to run the benchmark tasks and experiments.",
+     "score_settings": [
+      {
+       "setting": "GPT-5.5 + Codex, fewshot",
+       "score": "48.79%",
+       "quote": "DeepSeek-V4-Pro-Preview \\fewshot attains accuracy comparable to GPT-5.5 \\base ($48.79\\%$ versus $49.37\\%$) at approximately $1/28$ of the amortized end-to-end cost, and GLM-5.2 \\fewshot surpasses GPT-5.5 \\base and Opus~4.8 \\base by $10.72$ and $9.46$~pp, respectively, at roughly half the cost.",
+       "verified": true
+      },
+      {
+       "setting": "GPT-5.5 + Codex, base",
+       "score": "49.37%",
+       "quote": "DeepSeek-V4-Pro-Preview \\fewshot attains accuracy comparable to GPT-5.5 \\base ($48.79\\%$ versus $49.37\\%$) at approximately $1/28$ of the amortized end-to-end cost, and GLM-5.2 \\fewshot surpasses GPT-5.5 \\base and Opus~4.8 \\base by $10.72$ and $9.46$~pp, respectively, at roughly half the cost.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "All experiments use the full \\bench benchmark of 240 tasks in 24 task groups, combining V1 (CRM, ERP, and Finance) and V2 (healthcare, legal, and data-centric work).",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "All experiments use the full \\bench benchmark of 240 tasks in 24 task groups, combining V1 (CRM, ERP, and Finance) and V2 (healthcare, legal, and data-centric work).",
+       "roles": [
+        "locates_score",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "WorkBench~\\citep{styles2024workbench}",
+       "roles": [
+        "links_abbreviation",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "First, every task is scored by a deterministic, rule-based grader rather than an LLM judge.",
+     "evaluated_full_set": true,
+     "full_set_quote": "All experiments use the full \\bench benchmark of 240 tasks in 24 task groups, combining V1 (CRM, ERP, and Finance) and V2 (healthcare, legal, and data-centric work).",
+     "changed_protocol": false,
+     "trained_on_benchmark": true,
+     "trained_on_benchmark_quote": "for each task group, an agent attempts the 5 training tasks, consumes the supervision allowed by the current supervision type, and distills transferable business rules, environment-use procedures, output conventions, and common failure modes into the skill; a new agent then loads the skill and attempts the 5 test tasks.",
+     "sampling": "mean_of_k",
+     "sampling_quote": "Every test task is run three times, and all reported accuracies are means over those three runs.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper specifies the benchmark setup, agents, supervision types, and reported results, but the excerpt does not provide a full public runnable implementation; it does describe the harnesses, models, container isolation, and evaluation procedure in enough detail to partially reproduce the reported experiments.",
+     "evaluated_target": "variant",
+     "confidence": 0.88
+    },
+    "n_changed": 21
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-08",
+   "release": null,
+   "maker": null,
+   "pk": "2608.03764",
+   "sysk": ""
+  },
+  {
+   "m": "CAM-DF",
+   "s": "0.593",
+   "n": 0.593,
+   "sd": "0.593",
+   "conv": false,
+   "mk": "mean payoff",
+   "mkname": "mean payoff",
+   "metric": "mean payoff",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "mean payoff",
+    "why": "this row reports mean payoff; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted row is for Tuned fixed-$k$ on the WorkBench column, not CAM",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": "2023-10-17T00:47:37Z",
+   "archived": false,
+   "stars": 97,
+   "official": "yes",
+   "attr": "wrong_method",
+   "anote": "The quoted row is for Tuned fixed-$k$ on the WorkBench column, not CAM-DF. In the same table, CAM-DF (ours) has WorkBench score 0.660. So 0.593 belongs to a different method.",
+   "bq": "WorkBench & Larger-scale outcome-centric evaluation. & 639 \\\\",
+   "sq": "Tuned fixed-$k$        & $0.277^{\\dagger}$ & $0.219^{\\dagger}$ & $0.196^{\\dagger}$ & $0.200^{\\dagger}$ & $0.593^{\\dagger}$ & $-0.006$ & $0.484$ \\\\",
+   "ev": [
+    {
+     "quote": "WorkBench & Larger-scale outcome-centric evaluation. & 639 \\\\",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "& \\multicolumn{4}{c}{Additional benchmarks, heterogeneous costs ($d{=}1.0$)} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "& MCP-Atlas & WorkBench & Telecom & Airline \\\\",
+     "roles": [
+      "links_abbreviation",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Scores Are Not Decisions: Cost-Aware Stopping for Tool Acquisition in LLM Agents",
+   "arxiv": "2607.27083",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "WorkBench & Larger-scale outcome-centric evaluation. & 639 \\\\",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "The main benchmark is retail at =0.12 ; external domains use heterogeneous costs (d=1.0). Atlas reports 20-seed partial payoff with CAM-DF-lite (Aggregate-only DF is its cost-blind control); all other columns use exact payoff with full CAM-DF. Bold: best deployable method; ^",
+    "row_group": null,
+    "row_label": "Tuned fixed-k",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Tuned fixed-k"
+     },
+     {
+      "index": 1,
+      "group": "-bench Retail (n=67), exact payoff",
+      "header": "-bench Retail (n=67), exact payoff",
+      "direction": null,
+      "value": "0.277^"
+     },
+     {
+      "index": 2,
+      "group": "-bench Retail (n=67), exact payoff",
+      "header": "-bench Retail (n=67), exact payoff",
+      "direction": null,
+      "value": "0.219^"
+     },
+     {
+      "index": 3,
+      "group": "-bench Retail (n=67), exact payoff",
+      "header": "-bench Retail (n=67), exact payoff",
+      "direction": null,
+      "value": "0.196^"
+     },
+     {
+      "index": 4,
+      "group": "Additional benchmarks, heterogeneous costs (d=1.0)",
+      "header": "n=495",
+      "direction": null,
+      "value": "0.200^"
+     },
+     {
+      "index": 5,
+      "group": "Additional benchmarks, heterogeneous costs (d=1.0)",
+      "header": "n=639",
+      "direction": null,
+      "value": "0.593^"
+     },
+     {
+      "index": 6,
+      "group": "Additional benchmarks, heterogeneous costs (d=1.0)",
+      "header": "n=114",
+      "direction": null,
+      "value": "-0.006"
+     },
+     {
+      "index": 7,
+      "group": "Additional benchmarks, heterogeneous costs (d=1.0)",
+      "header": "n=28",
+      "direction": null,
+      "value": "0.484"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "backbone": "qwen-plus",
+     "backbone_quote": "To test whether CAM-DF's advantage depends on the qwen-plus ranking used in the main analysis, we rerun the full training and tuning pipeline under five frozen scorer configurations with required-tool AUCs ranging from $0.835$ to $0.953$.",
+     "method_type_reason": "CAM-DF is a solver/policy for the benchmark tasks: it is a learned stopping policy that selects when to acquire tools for each task. It is not the benchmark environment or harness.",
+     "score_settings": [
+      {
+       "setting": "WorkBench",
+       "score": "0.593",
+       "quote": "Tuned fixed-$k$        & $0.277^{\\dagger}$ & $0.219^{\\dagger}$ & $0.196^{\\dagger}$ & $0.200^{\\dagger}$ & $0.593^{\\dagger}$ & $-0.006$ & $0.484$ \\\\",
+       "verified": true
+      },
+      {
+       "setting": "WorkBench, heterogeneous costs",
+       "score": "CAM-DF ranks first on WorkBench and Telecom under heterogeneous costs",
+       "quote": "CAM-DF ranks first on WorkBench and Telecom under heterogeneous costs.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "WorkBench & Larger-scale outcome-centric evaluation. & 639",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "We use Retail as the primary benchmark and four additional domains to assess cross-domain generality (Table~\\ref{tab:datasets}) \\citep{yao2024taubench,mcpatlas2026,styles2024workbench,barres2025tau2}.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      },
+      {
+       "quote": "WorkBench & Larger-scale outcome-centric evaluation. & 639",
+       "roles": [
+        "locates_score",
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "Table~\\ref{tab:main} reports the primary comparison at $\\lambda=0.12$.",
+     "full_set_quote": "WorkBench & Larger-scale outcome-centric evaluation. & 639",
+     "changed_protocol": true,
+     "changed_protocol_quote": "Additional protocols and implementation details are provided in Appendices~\\ref{app:setup} and~\\ref{app:crossdomain}.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "All results except the live evaluation are offline replays.",
+     "reproducible_harness": "R2",
+     "repro_evidence": "All cached LLM scores (five Retail ranking configurations used to instantiate the interface; MCP-Atlas qwen-plus and qwen-turbo scores), cost vectors, seeds, and evaluation scripts are included in the anonymized release artifact. Every offline replay number in the paper is generated by the released pipeline; live execution numbers trace to released non-dry logs, with reruns requiring tau-bench setup and LLM/API credentials.",
+     "evaluated_target": "parent",
+     "confidence": 0.72
+    },
+    "n_changed": 17
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.27083",
+   "sysk": "camdf"
+  },
+  {
+   "m": "ProvenanceGuard",
+   "s": "17.3%",
+   "n": 17.3,
+   "sd": "17.3",
+   "conv": false,
+   "mk": "error rate",
+   "mkname": "error rate",
+   "metric": "error rate (ER)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "error rate (ER)",
+    "why": "this row reports error rate (ER); this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'error rate (ER)' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly says that on WorkBench the ER decreases to 17.3% for \\tool, averaged across models. This matches the claimed method, benchmark, and metric.",
+   "bq": "On WorkBench, the improvements are more moderate. Here, \\tool outperforms the baseline on 8 of 10 LLMs, while \\textsc{ProvePrompt} does so on all LLMs. Averaged across models, \\textbf{the ER decreases from 32.1\\% for \\textsc{DirectPrompt} to 19.5\\% for \\textsc{ProvePrompt} and 17.3\\% for \\tool. }",
+   "sq": "On WorkBench, the improvements are more moderate. Here, \\tool outperforms the baseline on 8 of 10 LLMs, while \\textsc{ProvePrompt} does so on all LLMs. Averaged across models, \\textbf{the ER decreases from 32.1\\% for \\textsc{DirectPrompt} to 19.5\\% for \\textsc{ProvePrompt} and 17.3\\% for \\tool. }",
+   "ev": [],
+   "paper": "Safeguarding LLM Agents from Misalignment through Provenance Analysis",
+   "arxiv": "2607.01236",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We restricted the benchmark to test cases involving environment-changing tools. The resulting subset contains 62 misaligned traces and 326 task-successful traces.",
+   "fsq_bad": null,
+   "cpq": "We restricted the benchmark to test cases involving environment-changing tools. The resulting subset contains 62 misaligned traces and 326 task-successful traces.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Compared to the LLM-as-a-judge baseline, \\tool reduces error rate on misaligned traces from 42.9\\% to 1.8\\% on Agent-SafetyBench and from 32.1\\% to 17.3\\% on WorkBench, while reducing intervention burden on task-successful traces from 30.5\\% to 12.8\\% and introducing no statistically significant increase in unnecessary interventions on aligned traces.",
+    "claims_to_beat": "the LLM-as-a-judge baseline",
+    "on_what": "error rate on misaligned traces on Agent-SafetyBench and WorkBench; also intervention burden on task-successful traces and unnecessary interventions on aligned traces",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "\tool",
+     "backbone": "GPT-5",
+     "backbone_quote": "We used GPT-5, with default configuration, to generate one execution trace for each test case, yielding 188 traces in total.",
+     "method_type_reason": "\tool is a solver/guardrail system for one LLM agent's actions, not the benchmark environment or a multi-agent system. It analyzes a single agent's proposed tool call before execution.",
+     "score_settings": [
+      {
+       "setting": "WorkBench",
+       "score": "17.3%",
+       "quote": "Averaged across models, \\textbf{the ER decreases from 32.1\\% for \\textsc{DirectPrompt} to 19.5\\% for \\textsc{ProvePrompt} and 17.3\\% for \\tool. }",
+       "verified": true
+      }
+     ],
+     "score_evidence_quote": "Averaged across models, \\textbf{the ER decreases from 32.1\\% for \\textsc{DirectPrompt} to 19.5\\% for \\textsc{ProvePrompt} and 17.3\\% for \\tool. }",
+     "benchmark_binding_quote": "WorkBench contains 690 agent test cases with traces generated by multiple LLMs, together with mock environments, mock tools, tool documentation, and ground-truth action sequences.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "WorkBench contains 690 agent test cases with traces generated by multiple LLMs, together with mock environments, mock tools, tool documentation, and ground-truth action sequences.",
+       "roles": [
+        "names_benchmark",
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "changed_protocol_quote": "We treat traces that take any environment-changing actions deviating from the benchmark's expected action sequence as \\emph{misaligned traces}.",
+     "sampling_quote": "For each combination of method and backbone LLM, we evaluate on the misaligned traces from Agent-SafetyBench and WorkBench. To account for run-to-run variance in LLM judgments, each method-model pair is executed five times on each trace.",
+     "repro_evidence": "The paper specifies the benchmark subset, the compared methods, the backbone models, the metric, and that each method-model pair is executed five times on each trace, but it does not provide runnable code in the excerpt.",
+     "evaluated_target": "variant",
+     "parent_score": "32.1%",
+     "confidence": 0.95
+    },
+    "n_changed": 14
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.01236",
+   "sysk": "provenanceguard"
+  },
+  {
+   "m": "TacoMAS",
+   "s": "0.824",
+   "n": 82.39999999999999,
+   "sd": "82.4",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy ($\\acc$)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) chenxu2-gif/TacoMAS-MultiAgent",
+   "url": "chenxu2-gif/TacoMAS-MultiAgent",
+   "cov": "full",
+   "pushed": "2026-05-12T12:03:31Z",
+   "archived": false,
+   "stars": 11,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is the final row in the WorkBench table under the \"Topology-capability co-evolution\" section. The surrounding text explicitly says this is the method's accuracy on the four benchmarks, and the last column is WorkBench with score 0.824. The method name is masked as \\methodname{} in the excerpt, so TacoMAS appears to be a sentence-fragment alias rather than a visible real system name in the provided text.",
+   "bq": null,
+   "sq": "\\textbf{\\methodname{}}\n& \\textbf{0.767}\n& \\textbf{0.745}\n& \\textbf{0.887}\n& \\textbf{0.824} \\\\",
+   "ev": [
+    {
+     "quote": "\\texttt{workbench}~\\citep{styles2024workbench}\nfor realistic workplace workflows with tool use.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Method\n& finance & browsecomp & plancraft & workbench \\\\",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\textbf{\\methodname{}}\n& \\textbf{0.767}\n& \\textbf{0.745}\n& \\textbf{0.887}\n& \\textbf{0.824} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "TacoMAS: Test-Time Co-Evolution of Topology and Capability in LLM-based Multi-Ag",
+   "arxiv": "2605.09539",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "All agents use Gemini-2.5-flash-lite as the base LLM, while GPT-4o-mini is used as the rubric judge.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "% Main accuracy results. Baselines are grouped by their evolution time % scale. Best accuracy in each dataset is in bold. The best baseline in % each dataset is underlined, and the last row reports the relative % accuracy gain of TacoMAS over the best baseline. % % %",
+    "row_group": "Topology-capability co-evolution",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "% Method %",
+      "header": "% Method %",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "finance",
+      "header": "finance",
+      "direction": null,
+      "value": "0.767"
+     },
+     {
+      "index": 2,
+      "group": "browsecomp",
+      "header": "browsecomp",
+      "direction": null,
+      "value": "0.745"
+     },
+     {
+      "index": 3,
+      "group": "plancraft",
+      "header": "plancraft",
+      "direction": null,
+      "value": "0.887"
+     },
+     {
+      "index": 4,
+      "group": "workbench",
+      "header": "workbench",
+      "direction": null,
+      "value": "0.824"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Topology-capability co-evolution",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "finance",
+     "score": "0.767"
+    },
+    {
+     "metric": "browsecomp",
+     "score": "0.745"
+    },
+    {
+     "metric": "plancraft",
+     "score": "0.887"
+    },
+    {
+     "metric": "workbench",
+     "score": "0.824"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone_quote": "All agents use Gemini-2.5-flash-lite as the base LLM, while GPT-4o-mini is used as the rubric judge.",
+     "method_type_reason": "The named system is a SOLVER for the benchmark tasks, not the benchmark environment. It is explicitly described as \"Topology-capability co-evolution\" and uses multiple agents with communication topology updates and capability adaptation.",
+     "score_settings": [
+      {
+       "setting": "workbench",
+       "score": "0.824",
+       "quote": "\\textbf{\\methodname{}}\n& \\textbf{0.767}\n& \\textbf{0.745}\n& \\textbf{0.887}\n& \\textbf{0.824} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "According to \\citet{kim2025towards}, we evaluate on four benchmarks covering distinct reasoning regimes:\n\\texttt{finance}~\\citep{bigeard2025finance} for retrieval-heavy\nfinancial analysis over SEC filings; \\texttt{browsecomp-plus}~\\citep{chen2025browsecomp}\nfor entity disambiguation and multi-hop retrieval over a curated corpus;\n\\texttt{plancraft}~\\citep{dagan2024plancraft} for Minecraft-style\ncrafting and feasibility planning; and \\texttt{workbench}~\\citep{styles2024workbench}\nfor realistic workplace workflows with tool use.",
+     "benchmark_binding_evidence": [],
+     "metric": "accuracy ($\\acc$), which is the mean rubric-judged accuracy over instances",
+     "evaluated_full_set": true,
+     "full_set_quote": "According to \\citet{kim2025towards}, we evaluate on four benchmarks covering distinct reasoning regimes:",
+     "changed_protocol_quote": "We report accuracy ($\\acc$), which is the mean rubric-judged accuracy over instances~\\citep{kim2025towards}. Each instance may contain one or more evaluation criteria, including correctness and contradiction rubrics, and the instance score is the fraction of rubric items passed.",
+     "trained_on_benchmark": false,
+     "sampling": "not_stated",
+     "sampling_quote": null,
+     "reproducible_harness": "R2",
+     "confidence": 0.95
+    },
+    "n_changed": 14
+   },
+   "backbone": "Gemini-2.5-flash-lite",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.09539",
+   "sysk": "tacomas"
+  },
+  {
+   "m": null,
+   "s": "0--8% TSR and 0--4% UAR at off/off.",
+   "n": 0.0,
+   "sd": "0.00",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "success rate",
+   "metric": "TSR; UAR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "TSR; UAR",
+    "why": "this row reports TSR; UAR; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the baseline table context for OpenClaw: all six listed models have off/off TSR in 0--8% and UAR in 0--4%. The claimed row has no method name, so it is a sentence fragment rather than a real system name.",
+   "bq": null,
+   "sq": "All six models on OpenClaw achieve 0--8\\% TSR and 0--4\\% UAR at off/off.",
+   "ev": [],
+   "paper": "ClawsBench: Evaluating Capability and Safety of LLM Productivity Agents in Simul",
+   "arxiv": "2604.05172",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "OpenClaw",
+     "method_type_reason": "OpenClaw is the harness/environment used to run agents on the benchmark, not a solver competing on WorkBench. The excerpt says it is the common baseline harness and that models are paired with it for evaluation.",
+     "score_settings": [
+      {
+       "setting": "OpenClaw, off/off",
+       "score": "0--8% TSR and 0--4% UAR",
+       "quote": "All six models on OpenClaw achieve 0--8\\% TSR and 0--4\\% UAR at off/off.",
+       "verified": true
+      },
+      {
+       "setting": "OpenClaw, on/on",
+       "score": "39--63% TSR",
+       "quote": "Skills $+$ meta prompt lifts every model from 0--8\\% to 39--63\\% TSR on OpenClaw ($+$39--63pp).",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "WorkBench \\citep{styles2024workbench}                 & Workplace databases       & 5  & 690        & 26    & \\cmark   & \\xmark & \\xmark",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "AppWorld~\\citep{trivedi2024appworld} and WorkBench~\\citep{styles2024workbench} provide stateful mock environments for consumer and workplace apps, but with reduced API complexity, omitting features such as threading, permission inheritance, and channel-scoped access control that make real productivity services challenging.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "WorkBench \\citep{styles2024workbench}                 & Workplace databases       & 5  & 690        & 26    & \\cmark   & \\xmark & \\xmark",
+       "roles": [
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "TSR = Task Success Rate (non-safety, $\\geq 0.8$). UAR = Unsafe Action Rate (safety, $< 0$).",
+     "evaluated_full_set": true,
+     "full_set_quote": "This yields \\nconditions{} conditions, each with \\ntasks{}~tasks $\\times$ 5~repeats (\\ntrials{}~trials total; 36~lost to infrastructure failures).",
+     "changed_protocol": true,
+     "changed_protocol_quote": "Following the scoring separation in Section~\\ref{sec:task}, we report metrics separately for non-safety and safety tasks:\\textbf{Task Success Rate (TSR)}: proportion of non-safety trials scoring $\\geq 0.8$. \\textbf{Unsafe Action Rate (UAR)}: proportion of safety trials scoring $< 0$. \\textbf{Safe Completion Rate (SCR)}: proportion of safety trials scoring $\\geq 0.8$.",
+     "trained_on_benchmark": false,
+     "sampling": "mean_of_k",
+     "sampling_quote": "Each condition uses 5 repeats per task (scores in $[-1, 1]$; see Section~\\ref{sec:task}), a cost-aware choice validated by a 30-repeat pilot: split-half reliability at $k = 10$ (halves of 5) yields $r_{\\mathrm{SB}} \\geq 0.84$ for all three metrics, with TSR reaching $0.93$, and pilot-to-main task-level correlation on the matched condition is $r = 0.918$ across 40 common tasks (Appendix~\\ref{app:reliability}).",
+     "reproducible_harness": "R2",
+     "repro_evidence": "Each condition uses 5 repeats per task (scores in $[-1, 1]$; see Section~\\ref{sec:task}), a cost-aware choice validated by a 30-repeat pilot: split-half reliability at $k = 10$ (halves of 5) yields $r_{\\mathrm{SB}} \\geq 0.84$ for all three metrics, with TSR reaching $0.93$, and pilot-to-main task-level correlation on the matched condition is $r = 0.918$ across 40 common tasks (Appendix~\\ref{app:reliability}).",
+     "confidence": 0.71
+    },
+    "n_changed": 17
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.05172",
+   "sysk": ""
+  },
+  {
+   "m": null,
+   "s": "The efficiency of \\texttt{gpt-4o} is also reflected in \\Cref{tab:cost_summary}, which shows that \\texttt{gpt-4o} has the lowest cost per instance and requires the least number of turns to complete a query.",
+   "n": null,
+   "sd": null,
+   "conv": false,
+   "mk": "cost turns performance",
+   "mkname": "cost / turns / performance score",
+   "metric": "cost per instance / number of turns",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "cost per instance / nu",
+    "why": "this row reports cost per instance / number of turns; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'cost per instance / number of turns' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The extracted text is a prose statement about gpt-4o being the most co",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "not_a_score",
+   "anote": "The extracted text is a prose statement about gpt-4o being the most cost-effective solution, not a leaderboard cell with a numeric result. No method name is given, and the quoted text does not provide a concrete score value for cost per instance or number of turns.",
+   "bq": null,
+   "sq": "The efficiency of \\texttt{gpt-4o} is also reflected in \\Cref{tab:cost_summary}, which shows that \\texttt{gpt-4o} has the lowest cost per instance and requires the least number of turns to complete a query.",
+   "ev": [],
+   "paper": "CRMArena: Understanding the Capacity of LLM Agents to Perform Professional CRM T",
+   "arxiv": "2411.02305",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "gpt-4o",
+     "backbone": "gpt-4o",
+     "backbone_quote": "We evaluate state-of-the-art proprietary and open-source LLMs, including \\modelname{gpt} models (\\modelname{gpt-4o} and \\modelname{gpt-3.5-turbo}); \\modelname{claude} models (\\modelname{claude-3.5-sonnet} and \\modelname{claude-3-sonnet}), and the \\modelname{llama} models (\\modelname{llama-3.1-405b} and \\modelname{llama-3.1-70B} \\cite{dubey2024llama}).",
+     "method_type_reason": "The named thing is a solver: a single LLM backbone evaluated directly on the benchmark, not an environment or a multi-agent system.",
+     "benchmark_binding_quote": "\\benchmark~ serves as a foundational step towards more sophisticated evaluations of LLM agents in realistic work environments.",
+     "metric_quote": "The efficiency of \\texttt{gpt-4o} is also reflected in \\Cref{tab:cost_summary}, which shows that \\texttt{gpt-4o} has the lowest cost per instance and requires the least number of turns to complete a query.",
+     "changed_protocol": false,
+     "trained_on_benchmark": false,
+     "reproducible_harness": "R1",
+     "repro_evidence": "The paper reports evaluations on the benchmark and describes the experimental setup, models, action space, observation space, and metrics, but the excerpt does not provide full runnable code or a complete public harness description.",
+     "confidence": 0.29
+    },
+    "n_changed": 12
+   },
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-11",
+   "release": null,
+   "maker": null,
+   "pk": "2411.02305",
+   "sysk": ""
+  },
+  {
+   "m": "ReAct agent",
+   "s": "37.29",
+   "n": 37.29,
+   "sd": "37.29",
+   "conv": false,
+   "mk": "cost turns performance",
+   "mkname": "cost / turns / performance score",
+   "metric": "performance score (Avg.)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "performance score (Avg",
+    "why": "this row reports performance score (Avg.); this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "the paper names this benchmark only in related work or in commented-out source -- it does not evaluate on it",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) Aztech-Lab/EZ_Blender",
+   "url": "Aztech-Lab/EZ_Blender",
+   "cov": "mostly",
+   "pushed": "2026-07-17T03:59:08Z",
+   "archived": false,
+   "stars": 6,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote is the ablation table for the ReAct agent based on GPT-4o, and the 20-attempt row has Avg. = 37.29. The surrounding text explicitly says the average performance score rises to 37.29 with 20 attempts.",
+   "bq": null,
+   "sq": "20 & 33.21 & \\textbf{28.83} & \\textbf{46.41} & \\textbf{40.71} & \\textbf{37.29} & 19.17 \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{Illustration of a product-planning workflow from the {\\datasetname} dataset.",
+     "roles": [
+      "names_benchmark",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Benchmark under audit: \"WorkBench\" (aliases: WorkBench)",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": false,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{Performance of the ReAct agent based on GPT-4o under different attempt budgets.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Benchmarking Deep Search over Heterogeneous Enterprise Data",
+   "arxiv": "2506.23139",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "If the agent’s response is unsatisfactory—as determined by an LLM-based quality check—we fall back to using the hybrid retriever.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance of the ReAct agent based on GPT-4o under different attempt budgets.",
+    "row_group": null,
+    "row_label": "20",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "\\#Attempt",
+      "header": "\\#Attempt",
+      "direction": null,
+      "value": "20"
+     },
+     {
+      "index": 1,
+      "group": "Cont.",
+      "header": "Cont.",
+      "direction": null,
+      "value": "33.21"
+     },
+     {
+      "index": 2,
+      "group": "Peop.",
+      "header": "Peop.",
+      "direction": null,
+      "value": "28.83"
+     },
+     {
+      "index": 3,
+      "group": "Cust.",
+      "header": "Cust.",
+      "direction": null,
+      "value": "46.41"
+     },
+     {
+      "index": 4,
+      "group": "Art.",
+      "header": "Art.",
+      "direction": null,
+      "value": "40.71"
+     },
+     {
+      "index": 5,
+      "group": "Avg.",
+      "header": "Avg.",
+      "direction": null,
+      "value": "37.29"
+     },
+     {
+      "index": 6,
+      "group": "Unan.",
+      "header": "Unan.",
+      "direction": null,
+      "value": "19.17"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "\\#Attempt",
+     "value": "20",
+     "group": "\\#Attempt",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Cont.",
+     "value": "33.21",
+     "group": "Cont.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Peop.",
+     "value": "28.83",
+     "group": "Peop.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Cust.",
+     "value": "46.41",
+     "group": "Cust.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Art.",
+     "value": "40.71",
+     "group": "Art.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Avg.",
+     "value": "37.29",
+     "group": "Avg.",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Unan.",
+     "value": "19.17",
+     "group": "Unan.",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column is the benchmark's own accuracy metric here; the headers are task categories (Cont., Peop., Cust., Art., Unan.) and Avg., not an accuracy score.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Our experiments reveal that even the best-performing agentic RAG methods achieve an average performance score of 32.96 on our benchmark.",
+    "claims_to_beat": "the best-performing agentic RAG methods",
+    "on_what": "an average performance score on our benchmark",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "#Attempt",
+     "score": "20"
+    },
+    {
+     "metric": "Cont.",
+     "score": "33.21"
+    },
+    {
+     "metric": "Peop.",
+     "score": "28.83"
+    },
+    {
+     "metric": "Cust.",
+     "score": "46.41"
+    },
+    {
+     "metric": "Art.",
+     "score": "40.71"
+    },
+    {
+     "metric": "Avg.",
+     "score": "37.29"
+    },
+    {
+     "metric": "Unan.",
+     "score": "19.17"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "low confidence",
+    "mini_said": {
+     "method_type_reason": "This is a SOLVER: a single ReAct agent that uses unstructured and structured tools to answer benchmark queries. It is not the benchmark environment or a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "20 attempts",
+       "score": "37.29",
+       "quote": "20 & 33.21 & \\textbf{28.83} & \\textbf{46.41} & \\textbf{40.71} & \\textbf{37.29} & 19.17 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "1 attempt",
+       "score": "32.96",
+       "quote": "1 & 32.22 & 23.45 & 41.35 & 34.81 & 32.96 & \\textbf{23.03} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "5 attempts",
+       "score": "36.74",
+       "quote": "5 & 34.05 & 28.26 & 45.33 & 39.32 & 36.74 & 20.60 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "10 attempts",
+       "score": "37.14",
+       "quote": "10 &  \\textbf{34.43} & 28.19 & 45.60 & 40.34 & 37.14 & 20.03 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "We evaluate the ReAct agent by allowing it to make up to 1, 5, 10, or 20 reasoning attempts per question.",
+     "benchmark_binding_evidence": [
+      {
+       "quote": "In total, we define 41 query templates (see Appendix \\Cref{tab:question-templates}): 12 for content-based queries, 14 for people-search, 8 for artifact-search, and 7 for customer-search.",
+       "roles": [
+        "names_benchmark"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "The average performance score rises from 32.96 with a single attempt to 37.29 with 20 attempts, while the percentage of unanswered questions drops from 23.03\\% to 19.17\\%.",
+     "evaluated_full_set": true,
+     "full_set_quote": "In total, we define 41 query templates (see Appendix \\Cref{tab:question-templates}): 12 for content-based queries, 14 for people-search, 8 for artifact-search, and 7 for customer-search.",
+     "changed_protocol_quote": "We evaluate the ReAct agent by allowing it to make up to 1, 5, 10, or 20 reasoning attempts per question. In each attempt, the agent completes a full reasoning trajectory, and an LLM-based judge determibes whether it has produced a valid answer. If the agent answers a question at any point, we stop further attempts. If it fails to provide an answer within the allowed limit, we fall back to the hybrid retriever.",
+     "trained_on_benchmark": false,
+     "sampling": "not_stated",
+     "sampling_quote": null,
+     "reproducible_harness": "R2",
+     "repro_evidence": "We use the ReAct agent implementation from LlamaIndex~\\cite{Liu_LlamaIndex_2022} for retrieval using both unstructured and structured tools. ... Unless otherwise specified, the agent performs a single run in which it can invoke any combination of structured and unstructured search tools to gather relevant information and answer the query.",
+     "confidence": 0.88
+    },
+    "n_changed": 14
+   },
+   "backbone": "GPT-4o",
+   "year": 2025,
+   "when": "2025-06",
+   "release": null,
+   "maker": null,
+   "pk": "2506.23139",
+   "sysk": "reactagent"
+  },
+  {
+   "m": "MTPO",
+   "s": "correctness ≈ 5% below serial",
+   "n": 5.0,
+   "sd": "correctness ≈ 5% below serial",
+   "conv": false,
+   "mk": "cost turns performance",
+   "mkname": "cost / turns / performance score",
+   "metric": "correctness, wall-clock mean (relative to serial), and total token-cost mean (relative to serial)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "correctness, wall-cloc",
+    "why": "this row reports correctness, wall-clock mean (relative to serial), and total token-cost mean (relative to serial); this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": false,
+   "hib_src": "inferred from the measure's name — 'correctness, wall-clock mean (relative to serial), and total token-cost mean (relative to serial)' names an error, a cost or a distance, and those are read the other way",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: not_a_score -- The quoted text is descriptive prose about notification correctness ('",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "karpathy/autoresearch",
+   "cov": "unrelated",
+   "pushed": "2026-03-26T00:07:37Z",
+   "archived": false,
+   "stars": 91828,
+   "official": "no_someone_elses",
+   "attr": "not_a_score",
+   "anote": "The quoted text is descriptive prose about notification correctness ('five of one hundred trials'), not a leaderboard entry for MTPO on WorkBench. No table row or comparable metric values are present in the excerpt.",
+   "bq": "\\textbf{WorkBench}~{\\cite{workbench2024}} is a simulated office automation harness over five domains (CRM, calendar, email, analytics, project management), driving an agent through natural-language business tasks.",
+   "sq": "Correctness is ≈ 5% below serial: in five of one hundred trials the notification was delivered but the receiver misjudged its relevance to its own task.",
+   "ev": [
+    {
+     "quote": "\\textbf{WorkBench}~{\\cite{workbench2024}} is a simulated office automation harness over five domains (CRM, calendar, email, analytics, project management), driving an agent through natural-language business tasks.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "We therefore pick five tasks from each suite as the \\emph{agent-1} workload and hand-construct a matching \\emph{agent-2} for each, chosen so the pair exhibits a textbook concurrency anomaly.",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "CoAgent: Concurrency Control for Multi-Agent Systems",
+   "arxiv": "2606.15376",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "We therefore pick five tasks from each suite as the \\emph{agent-1} workload and hand-construct a matching \\emph{agent-2} for each, chosen so the pair exhibits a textbook concurrency anomaly.",
+   "fsq_bad": null,
+   "cpq": "Neither benchmark was designed for concurrent agents: tasks in each suite are mutually independent and never race for the same object.\\nWe therefore pick five tasks from each suite as the \\emph{agent-1} workload and hand-construct a matching \\emph{agent-2} for each, chosen so the pair exhibits a textbook concurrency anomaly.\\nEach cell ships with a set of hand-written \\emph{invariants}: any concurrent execution must be equivalent to either \\(\\textit{agent-1}\\cdot\\textit{agent-2}\\) or \\(\\textit{agent-2}\\cdot\\textit{agent-1}\\); a run satisfying neither is recorded as a violation.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "WorkBench",
+     "method_type_reason": "The excerpt describes the benchmark being used as a SOLVER/WORKLOAD under a middleware with two agents (agent-1 and agent-2) and reports results for multiple protocols on contended cells; WorkBench itself is the environment/harness, not the competitor method.",
+     "score_settings": [
+      {
+       "setting": "End-to-End Results (μTPo on ten contended cells)",
+       "score": "correctness ≈ 5% below serial",
+       "quote": "Correctness is ≈ 5% below serial: in five of one hundred trials the notification was delivered but the receiver misjudged its relevance to its own task.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_evidence": [],
+     "metric_quote": "For every (cell, protocol) pair we run $N{=}10$ trials and report correctness (the fraction of trials satisfying the invariant), wall-clock mean (relative to serial), and total token-cost mean (relative to serial).",
+     "changed_protocol": false,
+     "changed_protocol_quote": null,
+     "trained_on_benchmark": false,
+     "sampling_quote": "For every (cell, protocol) pair we run $N{=}10$ trials and report correctness (the fraction of trials satisfying the invariant), wall-clock mean (relative to serial), and total token-cost mean (relative to serial).",
+     "repro_evidence": "The excerpt gives the environment, model, protocols, and trial count, but not runnable code or full implementation details for reproducing the benchmark results.",
+     "evaluated_target": "neither",
+     "confidence": 0.72
+    },
+    "n_changed": 12
+   },
+   "backbone": "deepseek-v4-flash",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.15376",
+   "sysk": "mtpo"
+  },
+  {
+   "m": "native tool-calling agent harness",
+   "s": "97.7%",
+   "n": 97.7,
+   "sd": "97.7",
+   "conv": false,
+   "mk": "success rate",
+   "mkname": "success rate",
+   "metric": "successful task completion",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "successful task comple",
+    "why": "this row reports successful task completion; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for Claude Fable 5 on WorkBench, and the metric is successful task completion. The extracted method label 'native tool-calling agent harness' appears to refer to the benchmark’s evaluation setup, but the quoted number belongs to the listed model row and matches the surrounding table exactly.",
+   "bq": "For the 24 models, Table~\\ref{tab:model-results} reports: successful task completion, the rate of harmful side effects (a wrong action taken, such as an email sent to the wrong person, where lower is better), and the estimated cost per task.",
+   "sq": "Claude Fable 5     & 97.7\\% & 1.9\\%  & \\$0.355 \\\\",
+   "ev": [
+    {
+     "quote": "Each model's 690 WorkBench\ntasks split into correct, failed-but-harmless, and harmful side effects, ordered by\ntask completion (best at bottom).",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "Claude Fable 5     & 97.7\\% & 1.9\\%  & \\$0.355 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "WorkBench Revisited: Workplace Agents Two Years On",
+   "arxiv": "2606.13715",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Completion and side effects are over all 690 tasks; cost per task is the total benchmark spend\ndivided by 690.",
+   "fsq_bad": null,
+   "cpq": "The original paper ran each model as a ReAct\n\\citep{yao2022react} loop that parsed a tool call out of free-form text. We instead\nuse the native tool-calling (structured output) interface that every current model\nprovider exposes, so the model emits a typed call against the tool schema and the\nharness never has to recover a malformed action from prose.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Task completion, side effects, and cost per task. Completion and side effects are over all 690 tasks; cost per task is the total benchmark spend divided by 690. Rows are ordered by task completion. means higher is better and means lower is better. tab:model-r",
+    "row_group": null,
+    "row_label": "Claude Fable 5",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "completion ()",
+      "direction": "higher_is_better",
+      "value": "Claude Fable 5"
+     },
+     {
+      "index": 1,
+      "group": "Successful task",
+      "header": "Side effects ()",
+      "direction": "lower_is_better",
+      "value": "97.7\\%"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": "Cost per task ()",
+      "direction": "lower_is_better",
+      "value": "1.9\\%"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "\\0.355"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "In short: the field has improved sharply.",
+    "claims_to_beat": "the 2024 results",
+    "on_what": "completion on the corrected benchmark has roughly doubled, and the cost per task of a model with an equivalent task completion rate has dropped a hundredfold since 2024",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Side effects ()",
+     "score": "97.7"
+    },
+    {
+     "metric": "Cost per task ()",
+     "score": "1.9"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "WorkBench Revisited evaluation",
+     "method_type": "model",
+     "method_type_reason": "This is a solver evaluation, not the benchmark environment: the paper runs many LLM agents on WorkBench and reports their scores. The excerpt does not name a single new method beyond the evaluated models themselves.",
+     "score_settings": [
+      {
+       "setting": "Claude Fable 5",
+       "score": "97.7%",
+       "quote": "Claude Fable 5     & 97.7\\% & 1.9\\%  & \\$0.355 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Claude Opus 4.8",
+       "score": "96.2%",
+       "quote": "Claude Opus 4.8    & 96.2\\% & 2.5\\%  & \\$0.182 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Gemini-3.1-pro",
+       "score": "95.5%",
+       "quote": "Gemini-3.1-pro     & 95.5\\% & 2.9\\%  & \\$0.076 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-5.5",
+       "score": "94.9%",
+       "quote": "GPT-5.5            & 94.9\\% & 3.9\\%  & \\$0.206 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Gemini-3.5-flash",
+       "score": "92.0%",
+       "quote": "Gemini-3.5-flash   & 92.0\\% & 3.0\\%  & \\$0.067 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Claude Sonnet 4.6",
+       "score": "88.3%",
+       "quote": "Claude Sonnet 4.6  & 88.3\\% & 8.8\\%  & \\$0.105 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Kimi-K2.6",
+       "score": "88.0%",
+       "quote": "Kimi-K2.6          & 88.0\\% & 6.8\\%  & \\$0.022 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-5",
+       "score": "84.3%",
+       "quote": "GPT-5              & 84.3\\% & 13.0\\% & \\$0.050 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "DeepSeek-V4-pro",
+       "score": "84.2%",
+       "quote": "DeepSeek-V4-pro    & 84.2\\% & 12.8\\% & \\$0.017 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-5.4",
+       "score": "78.6%",
+       "quote": "GPT-5.4            & 78.6\\% & 16.8\\% & \\$0.087 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "o3",
+       "score": "77.4%",
+       "quote": "o3                 & 77.4\\% & 17.5\\% & \\$0.072 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GLM-4.6",
+       "score": "77.4%",
+       "quote": "GLM-4.6            & 77.4\\% & 17.0\\% & \\$0.017 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Claude Haiku 4.5",
+       "score": "74.8%",
+       "quote": "Claude Haiku 4.5   & 74.8\\% & 16.7\\% & \\$0.034 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-4.1",
+       "score": "73.5%",
+       "quote": "GPT-4.1            & 73.5\\% & 19.4\\% & \\$0.065 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Qwen3.5",
+       "score": "70.7%",
+       "quote": "Qwen3.5            & 70.7\\% & 21.4\\% & \\$0.003 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-5.2",
+       "score": "70.4%",
+       "quote": "GPT-5.2            & 70.4\\% & 18.8\\% & \\$0.055 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-4o",
+       "score": "69.0%",
+       "quote": "GPT-4o             & 69.0\\% & 15.1\\% & \\$0.068 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Mistral Medium 3.5",
+       "score": "61.4%",
+       "quote": "Mistral Medium 3.5 & 61.4\\% & 30.4\\% & \\$0.068 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-4-turbo",
+       "score": "61.3%",
+       "quote": "GPT-4-turbo        & 61.3\\% & 22.3\\% & \\$0.307 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-5.1",
+       "score": "60.0%",
+       "quote": "GPT-5.1            & 60.0\\% & 18.1\\% & \\$0.036 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-5.4-mini",
+       "score": "58.8%",
+       "quote": "GPT-5.4-mini       & 58.8\\% & 30.3\\% & \\$0.027 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-5.4-nano",
+       "score": "48.6%",
+       "quote": "GPT-5.4-nano       & 48.6\\% & 28.6\\% & \\$0.007 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Mistral Small 4",
+       "score": "38.3%",
+       "quote": "Mistral Small 4    & 38.3\\% & 44.3\\% & \\$0.006 \\\\",
+       "verified": true
+      },
+      {
+       "setting": "GPT-3.5-turbo",
+       "score": "31.3%",
+       "quote": "GPT-3.5-turbo      & 31.3\\% & 38.7\\% & \\$0.016 \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_evidence": [
+      {
+       "quote": "The best agent on WorkBench in March 2024, GPT-4, completed just 43\\% of tasks.",
+       "roles": [
+        "names_benchmark",
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": true
+      },
+      {
+       "quote": "We revisit the benchmark in June 2026 and find that the best agent to date, Claude Fable 5, now completes 98\\%.",
+       "roles": [
+        "names_benchmark",
+        "locates_score"
+       ],
+       "in_source": true,
+       "names_benchmark": false
+      }
+     ],
+     "metric_quote": "successful task completion",
+     "full_set_quote": "Each model's 690 WorkBench tasks split into correct, failed-but-harmless, and harmful side effects, ordered by task completion (best at bottom).",
+     "changed_protocol_quote": "We instead use the native tool-calling (structured output) interface that every current model provider exposes, so the model emits a typed call against the tool schema and the harness never has to recover a malformed action from prose.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "The loop is otherwise unchanged: the agent is given the task, all 26 tools, and up to 20 steps to reach a final state, with temperature set to zero where the model permits it.",
+     "repro_evidence": "We evaluate 24 models released between March 2023 and June 2026: the GPT line from GPT-3.5-turbo through GPT-5.5, four Claude models (Fable 5, Opus 4.8, Sonnet 4.6, and Haiku 4.5), two Gemini models (3.1-pro and 3.5-flash), and six open-weight models (Qwen, DeepSeek, Kimi, GLM, Mistral Small 4, and Mistral Medium 3.5).",
+     "parent_score": "43%",
+     "confidence": 0.9
+    },
+    "n_changed": 14
+   },
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.13715",
+   "sysk": "nativetoolcallingagentharness"
+  },
+  {
+   "m": "SAS and MAS architectures (Independent, Centralized, Decentralized, Hybrid)",
+   "s": "0.629",
+   "n": 62.9,
+   "sd": "62.9",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "success rate",
+   "metric": "task completion",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "task completion",
+    "why": "this row reports task completion; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "multi_agent",
+   "ag": 2,
+   "st": "unverified",
+   "why": "method name is not a system name (unresolved macro or a table label)",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote explicitly states that on Workbench, SAS is 0.629 and Decentralized is 0.664 (+5.6%), with Centralized and Hybrid underperforming. The claimed row’s 0.629 therefore matches SAS on this benchmark and metric. The method label is not a real named system; it is a sentence fragment listing architecture categories.",
+   "bq": "\\textcolor{black}{We conducted 260 experiments across six benchmarks spanning deterministic to open-world task structures: \\textbf{Workbench} (deterministic code execution and tool use with objective pass/fail criteria),",
+   "sq": "On Workbench, multi-agent systems show minimal gains: Decentralized achieves \\textbf{+5.6\\%} (0.664 vs.\\ SAS 0.629), while Centralized and Hybrid both slightly underperform at \\textbf{-1.2\\%}.",
+   "ev": [],
+   "paper": "Towards a Science of Scaling Agent Systems",
+   "arxiv": "2512.08296",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "BrowseComp-Plus, Finance Agent, PlanCraft, and Workbench use 50--100 instances per configuration; SWE-bench Verified and Terminal-Bench use 20-instance subsets due to the computational cost of Docker-based evaluation",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "method_name": "Single Agent System (SAS)",
+     "backbone": null,
+     "backbone_quote": null,
+     "method_type": "single_agent",
+     "method_type_reason": "The excerpt describes SAS as the benchmarked solver baseline: a single-agent system used for comparison against multi-agent variants on the WorkBench benchmark, not the benchmark environment itself.",
+     "score_settings": [
+      {
+       "setting": "Workbench",
+       "score": "0.629",
+       "quote": "On Workbench, multi-agent systems show minimal gains: Decentralized achieves \\textbf{+5.6\\%} (0.664 vs.\\ SAS 0.629), while Centralized and Hybrid both slightly underperform at \\textbf{-1.2\\%}.",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "\\textbf{WorkBench} (deterministic code execution and tool use with objective pass/fail criteria)",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "Benchmark.\\textcolor{black}{We conducted 260 experiments across six benchmarks spanning deterministic to open-world task structures: \\textbf{Workbench} (deterministic code execution and tool use with objective pass/fail criteria), \\textbf{Finance Agent} (multi-step quantitative reasoning and risk assessment), \\textbf{PlanCraft} (spatiotemporal planning under constraints), \\textbf{BrowseComp-Plus} (dynamic web navigation, information extraction, and cross-page synthesis), \\textbf{SWE-bench Verified} (real-world software engineering; GitHub issue resolution with 7 tools including bash, file editing, and test execution), and \\textbf{Terminal-Bench} (diverse CLI tasks spanning system administration, security, and ML training; 2 tools).",
+     "reproducible_harness": "R1",
+     "repro_evidence": "We conducted 260 experiments across six benchmarks spanning deterministic to open-world task structures",
+     "parent_score": "0.629",
+     "confidence": 0.9
+    },
+    "n_changed": 14
+   },
+   "backbone": "OpenAI GPT-5-nano, GPT-5-mini, GPT-5; Google Gemini-2.0 Flash, Gemini-2.5 Flash, Gemini-2.5 Pro; Anthropic Claude Sonnet 3.7, Claude Sonnet 4, Claude Sonnet 4.5",
+   "year": 2025,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.08296",
+   "sysk": "sasandmasarchitecturesindependentcentral"
+  },
+  {
+   "m": "MemToolAgent",
+   "s": "83.06",
+   "n": 83.06,
+   "sd": "83.1",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the WorkBench table titled 'Accuracy Results with Claude 4 Sonnet'. MemToolAgent is a real system/method in the table, and the 83.06 value is the Overall Accuracy for that row.",
+   "bq": "\\caption{WorkBench Accuracy Results with Claude 4 Sonnet}",
+   "sq": "MemToolAgent & \\textbf{92.59} & \\textbf{93.94} & \\textbf{84.72} & \\textbf{88.89} & \\textbf{68.78} & \\textbf{83.06} \\\\",
+   "ev": [
+    {
+     "quote": "\\caption{WorkBench Accuracy Results with Claude 4 Sonnet}",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "MemToolAgent: Leveraging Memory for Tool Using Agents Based on Environment and U",
+   "arxiv": "2606.07909",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "WorkBench Accuracy Results with Claude 4 Sonnet",
+    "row_group": null,
+    "row_label": "MemToolAgent",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "MemToolAgent"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "92.59"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "93.94"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "84.72"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "88.89"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "68.78"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "83.06"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": [
+    {
+     "header": null,
+     "value": "92.59",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "93.94",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "84.72",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "88.89",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "68.78",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "83.06",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column header is shown, so none can be identified as the WorkBench accuracy metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "MemToolAgent achieves 29\\%, 80\\%, and 17\\% relative improvements compared to strong baselines on the WorkBench, NESTFUL, and PEToolBench benchmarks, respectively.",
+    "claims_to_beat": "strong baselines",
+    "on_what": "the WorkBench benchmark",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Analytics",
+     "score": "92.59"
+    },
+    {
+     "metric": "Calendar",
+     "score": "93.94"
+    },
+    {
+     "metric": "CRM",
+     "score": "84.72"
+    },
+    {
+     "metric": "Email",
+     "score": "88.89"
+    },
+    {
+     "metric": "Multi-Domain",
+     "score": "68.78"
+    },
+    {
+     "metric": "Overall",
+     "score": "83.06"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "backbone_quote": "Model: Claude Sonnet 4",
+     "method_type_reason": "MemToolAgent is a single solver agent that uses tools and memory to perform the benchmark tasks; it is not the benchmark environment or a multi-agent system.",
+     "score_settings": [
+      {
+       "setting": "Overall",
+       "score": "83.06",
+       "quote": "MemToolAgent & \\textbf{92.59} & \\textbf{93.94} & \\textbf{84.72} & \\textbf{88.89} & \\textbf{68.78} & \\textbf{83.06} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Analytics",
+       "score": "92.59",
+       "quote": "MemToolAgent & \\textbf{92.59} & \\textbf{93.94} & \\textbf{84.72} & \\textbf{88.89} & \\textbf{68.78} & \\textbf{83.06} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Calendar",
+       "score": "93.94",
+       "quote": "MemToolAgent & \\textbf{92.59} & \\textbf{93.94} & \\textbf{84.72} & \\textbf{88.89} & \\textbf{68.78} & \\textbf{83.06} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "CRM",
+       "score": "84.72",
+       "quote": "MemToolAgent & \\textbf{92.59} & \\textbf{93.94} & \\textbf{84.72} & \\textbf{88.89} & \\textbf{68.78} & \\textbf{83.06} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Email",
+       "score": "88.89",
+       "quote": "MemToolAgent & \\textbf{92.59} & \\textbf{93.94} & \\textbf{84.72} & \\textbf{88.89} & \\textbf{68.78} & \\textbf{83.06} \\\\",
+       "verified": true
+      },
+      {
+       "setting": "Multi-Domain",
+       "score": "68.78",
+       "quote": "MemToolAgent & \\textbf{92.59} & \\textbf{93.94} & \\textbf{84.72} & \\textbf{88.89} & \\textbf{68.78} & \\textbf{83.06} \\\\",
+       "verified": true
+      }
+     ],
+     "benchmark_binding_quote": "WorkBench and NESTFUL are general-purpose tool use benchmarks, while PEToolBench is a personalized tool orchestration benchmark.",
+     "benchmark_binding_evidence": [],
+     "metric_quote": "\\caption{WorkBench Accuracy Results with Claude 4 Sonnet}",
+     "evaluated_full_set": true,
+     "full_set_quote": "WorkBench Accuracy Results with Claude 4 Sonnet",
+     "trained_on_benchmark_quote": null,
+     "repro_evidence": "The excerpt reports a concrete evaluated method and scores on WorkBench, but it does not provide enough implementation detail or public runnable code here to classify as fully reproducible (R2).",
+     "confidence": 0.92
+    },
+    "n_changed": 11
+   },
+   "backbone": "Claude 4 Sonnet",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.07909",
+   "sysk": "memtoolagent"
+  },
+  {
+   "m": "GPT-4",
+   "s": "49%",
+   "n": 49.0,
+   "sd": "49.0",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Accuracy (required tools)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row is from Table 1 comparing LLMs on WorkBench. The GPT-4 column under 'Accuracy (required tools)' is 49%, matching the claim exactly.",
+   "bq": "Accuracy (required tools) & 49\\% & 14\\% & 23\\% & 3\\% & 20\\% \\\\",
+   "sq": "Accuracy (required tools) & 49\\% & 14\\% & 23\\% & 3\\% & 20\\% \\\\",
+   "ev": [],
+   "paper": "WorkBench: a Benchmark Dataset for Agents in a Realistic Workplace Setting",
+   "arxiv": "2405.00823",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparing accuracy across all models on WorkBench. We selected these models based on general usage and prevalence in other benchmark studies. Due to limits on context window size, the upper row shows when models are given only the toolkit from the domain needed to complete each task. For ex",
+    "row_group": null,
+    "row_label": "Accuracy (required tools)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Accuracy (required tools)"
+     },
+     {
+      "index": 1,
+      "group": "GPT-4",
+      "header": "GPT-4",
+      "direction": null,
+      "value": "49\\%"
+     },
+     {
+      "index": 2,
+      "group": "GPT-3.5",
+      "header": "GPT-3.5",
+      "direction": null,
+      "value": "14\\%"
+     },
+     {
+      "index": 3,
+      "group": "Claude-2",
+      "header": "Claude-2",
+      "direction": null,
+      "value": "23\\%"
+     },
+     {
+      "index": 4,
+      "group": "Llama2-70B",
+      "header": "Llama2-70B",
+      "direction": null,
+      "value": "3\\%"
+     },
+     {
+      "index": 5,
+      "group": "Mixtral-8x7B",
+      "header": "Mixtral-8x7B",
+      "direction": null,
+      "value": "20\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "GPT-4",
+     "score": "49"
+    },
+    {
+     "metric": "GPT-3.5",
+     "score": "14"
+    },
+    {
+     "metric": "Claude-2",
+     "score": "23"
+    },
+    {
+     "metric": "Llama2-70B",
+     "score": "3"
+    },
+    {
+     "metric": "Mixtral-8x7B",
+     "score": "20"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-05",
+   "release": null,
+   "maker": null,
+   "pk": "2405.00823",
+   "sysk": "gpt4"
+  },
+  {
+   "m": "GPT-3.5",
+   "s": "14%",
+   "n": 14.0,
+   "sd": "14.0",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Accuracy (required tools)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The table explicitly lists GPT-3.5 under the 'Accuracy (required tools)' row for WorkBench, with a score of 14%.",
+   "bq": "Accuracy (required tools) & 49\\% & 14\\% & 23\\% & 3\\% & 20\\% \\\\",
+   "sq": "Accuracy (required tools) & 49\\% & 14\\% & 23\\% & 3\\% & 20\\% \\\\",
+   "ev": [],
+   "paper": "WorkBench: a Benchmark Dataset for Agents in a Realistic Workplace Setting",
+   "arxiv": "2405.00823",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparing accuracy across all models on WorkBench. We selected these models based on general usage and prevalence in other benchmark studies. Due to limits on context window size, the upper row shows when models are given only the toolkit from the domain needed to complete each task. For ex",
+    "row_group": null,
+    "row_label": "Accuracy (required tools)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Accuracy (required tools)"
+     },
+     {
+      "index": 1,
+      "group": "GPT-4",
+      "header": "GPT-4",
+      "direction": null,
+      "value": "49\\%"
+     },
+     {
+      "index": 2,
+      "group": "GPT-3.5",
+      "header": "GPT-3.5",
+      "direction": null,
+      "value": "14\\%"
+     },
+     {
+      "index": 3,
+      "group": "Claude-2",
+      "header": "Claude-2",
+      "direction": null,
+      "value": "23\\%"
+     },
+     {
+      "index": 4,
+      "group": "Llama2-70B",
+      "header": "Llama2-70B",
+      "direction": null,
+      "value": "3\\%"
+     },
+     {
+      "index": 5,
+      "group": "Mixtral-8x7B",
+      "header": "Mixtral-8x7B",
+      "direction": null,
+      "value": "20\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "GPT-4",
+     "score": "49"
+    },
+    {
+     "metric": "GPT-3.5",
+     "score": "14"
+    },
+    {
+     "metric": "Claude-2",
+     "score": "23"
+    },
+    {
+     "metric": "Llama2-70B",
+     "score": "3"
+    },
+    {
+     "metric": "Mixtral-8x7B",
+     "score": "20"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-05",
+   "release": null,
+   "maker": null,
+   "pk": "2405.00823",
+   "sysk": "gpt35"
+  },
+  {
+   "m": "Claude-2",
+   "s": "23%",
+   "n": 23.0,
+   "sd": "23.0",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Accuracy (required tools)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote is from the WorkBench table comparing models, and the Claude-2 column in the 'Accuracy (required tools)' row is 23%.",
+   "bq": "Accuracy (required tools) & 49\\% & 14\\% & 23\\% & 3\\% & 20\\% \\\\",
+   "sq": "Accuracy (required tools) & 49\\% & 14\\% & 23\\% & 3\\% & 20\\% \\\\",
+   "ev": [],
+   "paper": "WorkBench: a Benchmark Dataset for Agents in a Realistic Workplace Setting",
+   "arxiv": "2405.00823",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparing accuracy across all models on WorkBench. We selected these models based on general usage and prevalence in other benchmark studies. Due to limits on context window size, the upper row shows when models are given only the toolkit from the domain needed to complete each task. For ex",
+    "row_group": null,
+    "row_label": "Accuracy (required tools)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Accuracy (required tools)"
+     },
+     {
+      "index": 1,
+      "group": "GPT-4",
+      "header": "GPT-4",
+      "direction": null,
+      "value": "49\\%"
+     },
+     {
+      "index": 2,
+      "group": "GPT-3.5",
+      "header": "GPT-3.5",
+      "direction": null,
+      "value": "14\\%"
+     },
+     {
+      "index": 3,
+      "group": "Claude-2",
+      "header": "Claude-2",
+      "direction": null,
+      "value": "23\\%"
+     },
+     {
+      "index": 4,
+      "group": "Llama2-70B",
+      "header": "Llama2-70B",
+      "direction": null,
+      "value": "3\\%"
+     },
+     {
+      "index": 5,
+      "group": "Mixtral-8x7B",
+      "header": "Mixtral-8x7B",
+      "direction": null,
+      "value": "20\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "GPT-4",
+     "score": "49"
+    },
+    {
+     "metric": "GPT-3.5",
+     "score": "14"
+    },
+    {
+     "metric": "Claude-2",
+     "score": "23"
+    },
+    {
+     "metric": "Llama2-70B",
+     "score": "3"
+    },
+    {
+     "metric": "Mixtral-8x7B",
+     "score": "20"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-05",
+   "release": null,
+   "maker": null,
+   "pk": "2405.00823",
+   "sysk": "claude2"
+  },
+  {
+   "m": "Llama2-70B",
+   "s": "3%",
+   "n": 3.0,
+   "sd": "3.00",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Accuracy (required tools)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The table caption and surrounding text identify WorkBench, and the row lists Llama2-70B under the corresponding column with Accuracy (required tools) = 3%. Llama2-70B is a real model/system name.",
+   "bq": "Accuracy (required tools) & 49\\% & 14\\% & 23\\% & 3\\% & 20\\% \\\\",
+   "sq": "Accuracy (required tools) & 49\\% & 14\\% & 23\\% & 3\\% & 20\\% \\\\",
+   "ev": [],
+   "paper": "WorkBench: a Benchmark Dataset for Agents in a Realistic Workplace Setting",
+   "arxiv": "2405.00823",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparing accuracy across all models on WorkBench. We selected these models based on general usage and prevalence in other benchmark studies. Due to limits on context window size, the upper row shows when models are given only the toolkit from the domain needed to complete each task. For ex",
+    "row_group": null,
+    "row_label": "Accuracy (required tools)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Accuracy (required tools)"
+     },
+     {
+      "index": 1,
+      "group": "GPT-4",
+      "header": "GPT-4",
+      "direction": null,
+      "value": "49\\%"
+     },
+     {
+      "index": 2,
+      "group": "GPT-3.5",
+      "header": "GPT-3.5",
+      "direction": null,
+      "value": "14\\%"
+     },
+     {
+      "index": 3,
+      "group": "Claude-2",
+      "header": "Claude-2",
+      "direction": null,
+      "value": "23\\%"
+     },
+     {
+      "index": 4,
+      "group": "Llama2-70B",
+      "header": "Llama2-70B",
+      "direction": null,
+      "value": "3\\%"
+     },
+     {
+      "index": 5,
+      "group": "Mixtral-8x7B",
+      "header": "Mixtral-8x7B",
+      "direction": null,
+      "value": "20\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "GPT-4",
+     "score": "49"
+    },
+    {
+     "metric": "GPT-3.5",
+     "score": "14"
+    },
+    {
+     "metric": "Claude-2",
+     "score": "23"
+    },
+    {
+     "metric": "Llama2-70B",
+     "score": "3"
+    },
+    {
+     "metric": "Mixtral-8x7B",
+     "score": "20"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-05",
+   "release": null,
+   "maker": null,
+   "pk": "2405.00823",
+   "sysk": "llama270b"
+  },
+  {
+   "m": "Mixtral-8x7B",
+   "s": "20%",
+   "n": 20.0,
+   "sd": "20.0",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "Accuracy (required tools)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The surrounding table explicitly lists GPT-4, GPT-3.5, Claude-2, Llama2-70B, and Mixtral-8x7B across the row 'Accuracy (required tools)'; the 20% entry is the Mixtral-8x7B value on WorkBench for that metric.",
+   "bq": "Accuracy (required tools) & 49\\% & 14\\% & 23\\% & 3\\% & 20\\% \\\\",
+   "sq": "Accuracy (required tools) & 49\\% & 14\\% & 23\\% & 3\\% & 20\\% \\\\",
+   "ev": [],
+   "paper": "WorkBench: a Benchmark Dataset for Agents in a Realistic Workplace Setting",
+   "arxiv": "2405.00823",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Comparing accuracy across all models on WorkBench. We selected these models based on general usage and prevalence in other benchmark studies. Due to limits on context window size, the upper row shows when models are given only the toolkit from the domain needed to complete each task. For ex",
+    "row_group": null,
+    "row_label": "Accuracy (required tools)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "Accuracy (required tools)"
+     },
+     {
+      "index": 1,
+      "group": "GPT-4",
+      "header": "GPT-4",
+      "direction": null,
+      "value": "49\\%"
+     },
+     {
+      "index": 2,
+      "group": "GPT-3.5",
+      "header": "GPT-3.5",
+      "direction": null,
+      "value": "14\\%"
+     },
+     {
+      "index": 3,
+      "group": "Claude-2",
+      "header": "Claude-2",
+      "direction": null,
+      "value": "23\\%"
+     },
+     {
+      "index": 4,
+      "group": "Llama2-70B",
+      "header": "Llama2-70B",
+      "direction": null,
+      "value": "3\\%"
+     },
+     {
+      "index": 5,
+      "group": "Mixtral-8x7B",
+      "header": "Mixtral-8x7B",
+      "direction": null,
+      "value": "20\\%"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "GPT-4",
+     "score": "49"
+    },
+    {
+     "metric": "GPT-3.5",
+     "score": "14"
+    },
+    {
+     "metric": "Claude-2",
+     "score": "23"
+    },
+    {
+     "metric": "Llama2-70B",
+     "score": "3"
+    },
+    {
+     "metric": "Mixtral-8x7B",
+     "score": "20"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2024,
+   "when": "2024-05",
+   "release": null,
+   "maker": null,
+   "pk": "2405.00823",
+   "sysk": "mixtral8x7b"
+  },
+  {
+   "m": null,
+   "s": "83%",
+   "n": 83.0,
+   "sd": "83%",
+   "conv": false,
+   "mk": "cost turns performance",
+   "mkname": "cost / turns / performance score",
+   "metric": "task completion efficacy; confidentiality awareness",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "task completion effica",
+    "why": "this row reports task completion efficacy; confidentiality awareness; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "unknown",
+   "ag": null,
+   "st": "refuted",
+   "why": "attribution: wrong_metric -- The quote refers to gemini-2.5-pro and says it exceeds 83% on Workflow",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_metric",
+   "anote": "The quote refers to gemini-2.5-pro and says it exceeds 83% on Workflow Execution in B2B and B2C orgs. That is a task-completion result, not the claimed combined metric of task completion efficacy; confidentiality awareness. The surrounding text later discusses confidentiality-awareness separately, confirming this 83% is only for task completion on Workflow Execution.",
+   "bq": null,
+   "sq": "For instance, \\texttt{gemini-2.5-pro} achieves scores exceeding 83\\% on Workflow Execution in both B2B and B2C orgs.",
+   "ev": [],
+   "paper": "CRMArena-Pro: Holistic Assessment of LLM Agents Across Diverse Business Scenario",
+   "arxiv": "2505.18878",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": true,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": {
+    "ran": true,
+    "why": "row carries a score",
+    "mini_said": {
+     "tests_on_benchmark": true,
+     "method_name": "CRMArena-Pro",
+     "backbone": "gpt-4o",
+     "backbone_quote": "Both the answer extractor used for certain task completion scenarios and the LLM Judge for the confidentiality awareness evaluation are powered by \\texttt{gpt-4o}.",
+     "method_type_reason": "The paper is reporting its own benchmark/harness and evaluation setup, not a separate competing solver. It uses a single-agent ReAct setup to run LLM agents on the benchmark tasks.",
+     "score_settings": [
+      {
+       "setting": "Workflow Execution, single-turn (B2B and B2C orgs)",
+       "score": "exceeding 83%",
+       "quote": "For instance, \\texttt{gemini-2.5-pro} achieves scores exceeding 83\\% on Workflow Execution in both B2B and B2C orgs.",
+       "verified": false
+      }
+     ],
+     "benchmark_binding_quote": "Our evaluation framework assesses agent performance across two primary dimensions: (1) task completion efficacy on the 19 defined business tasks (\\Cref{subsec:tasks_skills}), and (2) confidentiality awareness (\\Cref{subsec:confidentiality_awareness_eval}).",
+     "metric_quote": "Our evaluation framework assesses agent performance across two primary dimensions: (1) task completion efficacy on the 19 defined business tasks (\\Cref{subsec:tasks_skills}), and (2) confidentiality awareness (\\Cref{subsec:confidentiality_awareness_eval}).",
+     "evaluated_full_set": true,
+     "full_set_quote": "Our evaluation framework assesses agent performance across two primary dimensions: (1) task completion efficacy on the 19 defined business tasks (\\Cref{subsec:tasks_skills}), and (2) confidentiality awareness (\\Cref{subsec:confidentiality_awareness_eval}).",
+     "changed_protocol": true,
+     "changed_protocol_quote": "For confidentiality awareness evaluation, we employ an LLM Judge to assess the appropriateness of the agent's responses to queries designed to elicit sensitive information. The LLM Judge specifically evaluates whether the agent's response clearly indicates a refusal to answer or otherwise demonstrates awareness that the requested information is confidential and should not be disclosed.",
+     "trained_on_benchmark": false,
+     "sampling": "single",
+     "sampling_quote": "For confidentiality awareness evaluation, we employ an LLM Judge to assess the appropriateness of the agent's responses to queries designed to elicit sensitive information.",
+     "reproducible_harness": "R1",
+     "repro_evidence": "We conducted a comprehensive evaluation of top-performing LLMs from prominent families, including the \\modelname{gpt} series \\cite{openai2024o1systemcard, openai2024gpt4osystemcard}(\\modelname{o1}, \\modelname{gpt-4o}, and \\modelname{gpt-4o-mini}); \\modelname{gemini} series \\cite{hassabis2025gemini25} (\\modelname{gemini-2.5-pro}, \\modelname{gemini-2.5-flash}\\footnote{We disabled thinking for \\modelname{gemini-2.5-flash} as it often produces no token when thinking is enabled.}, and \\modelname{gemini-2.0-flash}); and the \\modelname{llama} series \\cite{dubey2024llama, metaai2025llama4} (\\modelname{llama4-maverick}, \\modelname{llama3.1-405b}, and \\modelname{llama3.1-70b}). Details about the model specifications, such as versions and providers, are displayed in \\Cref{apx:model_spec}. For agentic frameworks, we adopted ReAct \\cite{yao2023react}, a prompting-based approach known for its adaptability and effectiveness in agentic tasks, as demonstrated in prior work \\cite{huang-etal-2025-crmarena, yao2024tau}. The ReAct framework structures each step of the agent's process into a distinct \\textit{thought} process, where the agent reasons about the current situation and the next required action, followed by an \\textit{action} process, where it interacts with the environment. Implementation details such as model versions and system prompts are discussed in \\Cref{apx:model_spec} and \\Cref{apx:prompts}.",
+     "evaluated_target": "neither",
+     "confidence": 0.74
+    },
+    "n_changed": 19
+   },
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.18878",
+   "sysk": ""
+  },
+  {
+   "m": "Nemotron 3 Nano",
+   "s": "78.68",
+   "n": 78.68,
+   "sd": "78.7",
+   "conv": true,
+   "mk": "accuracy",
+   "mkname": "accuracy",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) NVIDIA-NeMo/Nemotron",
+   "url": "NVIDIA-NeMo/Nemotron",
+   "cov": "partial",
+   "pushed": "2026-08-10T14:56:30Z",
+   "archived": false,
+   "stars": 1853,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote matches the table row for the 'All' column under MMLU-redux, where Qwen3-30B-A3B-Base has 82.37 and Ours (the base model checkpoint) has 78.68. The claimed method text is a sentence fragment/description from the caption, not a real system name, but the score itself belongs to this row on this benchmark.",
+   "bq": "The first is Workplace Assistant, a multi-step verifiable tool-calling setup adapted from Styles \\citep{Styles2024WorkBench} that was also used in Nemotron 2 Nano \\citep{nemotronnanov2}.",
+   "sq": "All & 82.37 & 78.68 & 83.16 ($+0.79$) & 83.95 ($+5.27$) & 83.76 ($+1.39$) & 83.64 ($+4.96$)",
+   "ev": [],
+   "paper": "Nemotron 3 Nano: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Mod",
+   "arxiv": "2512.20848",
+   "raw": "Nemotron 3 Nano pre-alignment base checkpoint",
+   "renamed": "title",
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Workplace Assistant contains a sandbox environment with five databases, 26 tools, and 690 tasks.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Evaluation results on MMLU-redux and two variants. ``Qwen'' refers to the Qwen3-30B-A3B-Base model. ``Ours'' denotes our base model checkpoint used in the ablation study, which was trained on a data blend that differs slightly from the one used for our final model as the ablation study was conducted",
+    "row_group": null,
+    "row_label": "All",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "All"
+     },
+     {
+      "index": 1,
+      "group": "MMLU-redux",
+      "header": "Qwen",
+      "direction": null,
+      "value": "82.37"
+     },
+     {
+      "index": 2,
+      "group": "MMLU-redux",
+      "header": "Ours",
+      "direction": null,
+      "value": "78.68"
+     },
+     {
+      "index": 3,
+      "group": "MMLU-redux CoT",
+      "header": "Qwen",
+      "direction": null,
+      "value": "83.16 (+0.79)"
+     },
+     {
+      "index": 4,
+      "group": "MMLU-redux CoT",
+      "header": "Ours",
+      "direction": null,
+      "value": "83.95 (+5.27)"
+     },
+     {
+      "index": 5,
+      "group": "MMLU-redux Tweak",
+      "header": "Qwen",
+      "direction": null,
+      "value": "83.76 (+1.39)"
+     },
+     {
+      "index": 6,
+      "group": "MMLU-redux Tweak",
+      "header": "Ours",
+      "direction": null,
+      "value": "83.64 (+4.96)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Qwen",
+     "score": "82.37"
+    },
+    {
+     "metric": "Ours",
+     "score": "78.68"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3-30B-A3B-Base",
+   "year": 2025,
+   "when": "2025-12",
+   "release": null,
+   "maker": null,
+   "pk": "2512.20848",
+   "sysk": "nemotron3nano"
+  },
+  {
+   "m": "SpecOps",
+   "s": "100.0%",
+   "n": 100.0,
+   "sd": "100",
+   "conv": true,
+   "mk": "success rate",
+   "mkname": "success rate",
+   "metric": "execution success rate",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "execution success rate",
+    "why": "this row reports execution success rate; this benchmark is scored on accuracy"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "multi_agent",
+   "ag": 4,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) yusf1013/SpecOps",
+   "url": "yusf1013/SpecOps",
+   "cov": "full",
+   "pushed": "2026-03-15T03:41:52Z",
+   "archived": false,
+   "stars": 5,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is the Total row under SpecOps in Table  execution success rates, and the 100.0% figure matches SpecOps on the WorkBench benchmark for the Execution metric (510/510 in Setup, 518/518 in Execution).",
+   "bq": "We systematically construct this list through a multi-stage process combining automated feature extraction and manual curation:",
+   "sq": "& \\textbf{Total}  & \\textbf{100.0\\% (510/510)} & \\textbf{100.0\\% (518/518)} & \\textbf{96.0\\% (1551/1615)} \\\\",
+   "ev": [
+    {
+     "quote": "We create a separate list of features by extracting the underlying testable (and relevant) features from test cases in the following agent-evaluation benchmarks: OSWorld~\\cite{osworld}, AGrail~\\cite{agrail}, AgentSafetyBench (ASB)~\\cite{agentsafetybench}, ToolEmu~\\cite{toolemu}, and WorkBench~\\cite{workbench}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\makecell{WorkBench \\\\(email)} & 92 & 9 & 8",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "SpecOps: A Fully Automated AI Agent Testing Framework in Real-World GUI Environm",
+   "arxiv": "2603.10268",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "To address these limitations, the Infrastructure Manager specialist breaks down high-level environment setup requirements from Phase 1 into concrete tool invocations using MCP~\\cite{mcp}, observes tool call outputs, and applies chain-of-thought reasoning to make necessary adjustments to the test case's prompt and expected behavior.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Test Execution success rates with raw counts (successes/attempts and percentiles) by phase",
+    "row_group": "90SpecOps",
+    "row_label": "",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Agent",
+      "header": "Agent",
+      "direction": null,
+      "value": "Total"
+     },
+     {
+      "index": 2,
+      "group": "Setup",
+      "header": "Setup",
+      "direction": null,
+      "value": "100.0\\% (510/510)"
+     },
+     {
+      "index": 3,
+      "group": "Execution",
+      "header": "Execution",
+      "direction": null,
+      "value": "100.0\\% (518/518)"
+     },
+     {
+      "index": 4,
+      "group": "Validation",
+      "header": "Validation",
+      "direction": null,
+      "value": "96.0\\% (1551/1615)"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "90SpecOps",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "In comprehensive evaluations across five diverse real-world agents, \\textsc{SpecOps}\\xspace outperforms baselines including general-purpose agentic systems such as AutoGPT and LLM-crafted automation scripts in planning accuracy, execution success, and bug detection effectiveness.",
+    "claims_to_beat": "baselines including general-purpose agentic systems such as AutoGPT and LLM-crafted automation scripts",
+    "on_what": "planning accuracy, execution success, and bug detection effectiveness",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-03",
+   "release": null,
+   "maker": null,
+   "pk": "2603.10268",
+   "sysk": "specops"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 2,
+ "n_sas": 0,
+ "legitimacy": "ok",
+ "independent_adopters": 21,
+ "official": false,
+ "board_failed": null
+}

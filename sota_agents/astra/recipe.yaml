@@ -1,0 +1,60 @@
+id: astra
+name: ASTRA
+benchmarks: [sstqa_zh]
+upstream:
+  url: https://github.com/zjukg/ASTRA
+  commit: b12d12a5e9fe011d46c2943adde75d96b3982d61
+  license: none stated
+python: "3.11"
+lock: requirements.lock
+patches:
+  - 0001-embedding-endpoint-env-sstqa-split-omit-temperature.patch
+  - 0002-reasoning-effort-env.patch
+  - 0003-default-str-for-datetime-cells.patch
+patches_included: false
+entry:
+  run: run.sh
+  score: score.py
+  prepare: prepare.sh
+backbone:
+  api: chat
+  env:
+    OPENAI_BASE_URL: OPENAI_BASE_URL
+    OPENAI_API_KEY: OPENAI_API_KEY
+    "--model-name-table2tree, --model-name-treeqa": BACKBONE_MODEL
+    "sstqa_zh_select.py --model": SMALL_MODEL
+  reasoning_effort: medium
+  small_model_roles: [answer selector of Adaptive Selection]
+services:
+  - kind: embedding
+    what: intfloat/multilingual-e5-large (revision 3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3), loaded in-process by sentence-transformers for path retrieval; CPU is enough
+    start: nothing to start; download the snapshot once into $HF_HOME and point ASTRA_E5_PATH at it (default location is derived from HF_HOME); the run is offline (HF_HUB_OFFLINE=1)
+  - kind: docker_image
+    what: the egress-control sidecar image and python:3.12-slim, used by the sidecar sandbox
+    start: provided by the comparison system (compare/metering)
+secrets: [OPENAI_API_KEY]
+network:
+  extra_allow: []
+  deny: []
+sandbox: sidecar
+sandbox_entry: runner
+mounts: {file: mounts.txt}
+order_dependent: false
+operating_point:
+  - Adaptive Selection, the headline configuration of the ASTRA paper (textual answer, symbolic answer, selector between them)
+  - Multilingual-E5-Large for path retrieval, as the paper states (the code names no default model)
+  - the Chinese split SSTQA-zh, the only split the released code reads
+  - LLM-based tree construction in normal mode, embedding-assisted retrieval and tree quality evaluation on (the CLI defaults)
+  - judge model gpt-5, as the paper states, with the judge prompt of the released evaluate.py
+deviations:
+  - backbone gpt-5.6-sol at reasoning effort medium for table-to-tree and TreeQA (paper DeepSeek-V3)
+  - no temperature is sent (paper 0 for tree construction and 0.3 for question answering; the backbone accepts only its default temperature)
+  - request timeout 600 s instead of the client's 30 s
+  - selector on the small model gpt-5.6-luna (paper Qwen3-8B; released llm_select.py hard-codes gpt-4o-mini), reading this run's records and the sstqa branch of the dataset loader
+  - a failed selector call is retried after 20 s, at most 3 attempts (the release stops on the first failure)
+  - json.dumps(..., default=str) at three call sites so that workbooks with datetime cells do not lose their first question (patch 0003)
+  - one tableqa.py invocation per instance id, with one tree cache per run, outside the clone (ASTRA_CACHE_ROOT)
+  - the dataset given to the agent has every label blanked; the clone's own dataset folder is hidden from it
+  - judge without temperature (paper 0.3, released code 0), without the 10-token reply cap, and with a strict parse of the verdict instead of the released substring test
+  - the agent runs on a stratified 25% sample (191 of 764 questions)
+  - the selector (stage 2 of run.sh) runs in the sandbox of stage 1, after it, so one usage log covers both stages and the selector can write the whole run folder; neither stage has the gold answers in reach

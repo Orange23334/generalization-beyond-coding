@@ -1,0 +1,29 @@
+Patch against REMem, https://github.com/intuit-ai-research/REMem, commit
+d87840be922c9815a3c97ec24d9c25e4af5c295a (upstream license: Apache-2.0). The context and removed
+lines are upstream code; the added lines are modifications made for the paper's comparison.
+
+diff --git a/examples/tot_semantic.py b/examples/tot_semantic.py
+index a7ccce2..2fa5a95 100644
+--- a/examples/tot_semantic.py
++++ b/examples/tot_semantic.py
+@@ -167,7 +167,7 @@ def process_single_sample(sample_data):
+ 
+         # Setup dataset-specific configuration (create a copy for thread safety)
+         thread_config = BaseConfig(**config.__dict__)
+-        dataset_name = f"tot_semantic_{sample_idx}"
++        dataset_name = f"tot_semantic_{sample.get('_dataset_idx', sample_idx)}"
+         thread_config.dataset = dataset_name
+         thread_config.__post_init__()
+ 
+@@ -338,7 +338,10 @@ def main():
+     # Filter samples if indices are provided
+     if args.indices:
+         indices = json.load(open(args.indices))
+-        samples = [samples[i] for i in indices if i < len(samples)]
++        # Keep the DATASET row number on each sample: the per-sample memory index below is keyed by
++        # it, not by the run-local position (which collides across runs: with --indices [k], row k
++        # would be answered on the graph of row 0).
++        samples = [dict(samples[i], _dataset_idx=i) for i in indices if i < len(samples)]
+         logging.info(f"Filtered to {len(samples)} samples using provided indices")
+ 
+     # Limit number of samples if specified

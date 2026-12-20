@@ -1,0 +1,32 @@
+# A minimal image for AgentSPEX's MCP tool server. NOT upstream's config/Dockerfile.
+#
+# The harness opens a session to the MCP server at start, also for a workflow that enables no
+# tools (ELAIPBench), so a server has to be up. Upstream ships a desktop image (Xvfb, fluxbox,
+# x11vnc, noVNC, Chromium, playwright browsers, micromamba) because its sandbox also offers browser
+# and computer-use tools. The profile `writing_min` of patches/0001-slim-sandbox-profile.patch
+# registers four tool modules (app_control.terminal, app_control.file, app_control.text_edit,
+# web.web_search), none of which imports playwright, PIL, pyautogui, opencv or an X server, so this
+# image of about 250 MB is enough.
+#
+# The image carries no source: mount the patched clone's src/ at /app/src (run.sh does).
+#     docker build -t agentspex-slim:local -f Dockerfile.slim .
+FROM python:3.12-slim
+
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      tmux procps ca-certificates curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Only what the four reachable tool modules and the MCP server itself need.
+RUN pip install --no-cache-dir \
+      fastmcp==2.12.2 \
+      httpx==0.28.1 \
+      PyYAML==6.0.2 \
+      openai==1.99.9 \
+      pexpect==4.9.0 \
+      beautifulsoup4==4.13.4 \
+      firecrawl-py \
+      aiofiles
+
+WORKDIR /app
+ENV PYTHONPATH=/app/src

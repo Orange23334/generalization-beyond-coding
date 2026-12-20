@@ -1,0 +1,162 @@
+Patch against S1-NexusAgent, https://github.com/CASIA-LM/S1-NexusAgent, commit
+be56be5e22b2ca1f4e28011bd81a8e55796b4b73. S1-NexusAgent is licensed under the Apache License, Version 2.0, Copyright 2026
+S1-NexusAgent Contributors (licenses/Apache-2.0.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/workflow/__init__.py b/workflow/__init__.py
+index e69de29..ec435fb 100644
+--- a/workflow/__init__.py
++++ b/workflow/__init__.py
+@@ -0,0 +1,151 @@
++"""Backbone shim, applied process-wide before any workflow module imports a chat client.
++
++Added for the comparison with a coding agent, not upstream. This file was empty.
++
++WHY IT IS HERE AND NOT IN nodes/models.py. `models.py::_chat` already drops `temperature` and
++routes through `/v1/responses`, but it only governs the nine node models. SEVEN OTHER MODULES
++construct their own client and never go through it:
++
++    tool_retriever.py:157        temperature=0.3   <- the first one a run reaches, at unknown_retrieval_tools
++    tool_retriever_optimized.py:181
++    utils/retriever.py:74
++    tools/bio_genomics.py:30
++    tools/bio_database.py:35
++    tools/tools_config.py:17
++    tools/biomini_eval_tools.py:38  (ChatDeepSeek)
++
++Editing seven call sites would fix the seven that exist today and miss the next one. This
++replaces the class in `langchain_openai`'s namespace instead, so every later
++`from langchain_openai import ChatOpenAI` in this process resolves to the shimmed subclass. It
++must run before those modules import, which it does: they are all `workflow.*`, so this package
++initialiser executes first.
++
++WHAT IT CHANGES, and both are forced by the backbone rather than chosen:
++
++1. `temperature` is DROPPED. gpt-5.6-sol serves only its default and 400s on any explicit value.
++   Upstream varies temperature by role (0.6 for chat, 0.0 to 0.3 for every other role), and
++   that gradient does not survive. This is S1-NexusAgent's SCAFFOLD under a backbone with no
++   temperature, not S1-NexusAgent's CONFIGURATION, and a null result must not be read as "the
++   scaffold does not help" without saying which was measured. It does not make the comparison
++   unfair -- the coding agent runs under the identical constraint.
++
++2. `use_responses_api=True`. Binding tools on this backbone is refused on /v1/chat/completions
++   ("use /v1/responses or set reasoning_effort to 'none'"), and setting reasoning_effort to none
++   would remove the reasoning the coding agent runs with, which is a different experiment.
++
++3. All-text response content is FLATTENED BACK TO A STRING. This is the consequence of (2), not a
++   separate choice: on /v1/responses langchain-openai >=1.0 returns `AIMessage.content` as a list
++   of content blocks, and `output_version="v0"` does not restore the string form.
++   `workflow/` reads `.content` in 64 places. Some raise -- `nodes/report.py:104,119` call
++   `.strip()` and stop a run at `unknown_report`, its last node, after all the work is done
++   -- and the quieter ones do `str(m.content)` (`execute.py:213,235`,
++   `intent.py:34`, `context_optimizer.py:17`), which stringifies the list into a Python repr and
++   feeds it onward WITHOUT raising. The second kind is the dangerous kind: it turns a type change
++   into wrong data.
++
++   ONLY lists whose blocks are all `text` or `reasoning` are flattened. A list containing a
++   `function_call` block is left exactly as it is, because those blocks are how langchain
++   re-serialises an assistant tool call back to the Responses API on the next turn; collapsing
++   them breaks the tool-call / tool-result pairing. Tool calls are unaffected either way -- they
++   live on `.tool_calls`, not in `.content`.
++
++`NEXUS_USE_RESPONSES_API=0` disables the whole shim and restores upstream's clients.
++"""
++
++import logging as _logging
++import os as _os
++
++_DROP_UNSUPPORTED = ("temperature",)
++_log = _logging.getLogger(__name__)
++
++
++_PASSTHROUGH_BLOCKS = {"text", "reasoning"}
++
++
++def _flatten_text_content(message):
++    """All-text content back to a string; anything with a structural block is left alone."""
++    content = getattr(message, "content", None)
++    if not isinstance(content, list) or not content:
++        return message
++    if not all(isinstance(b, dict) and b.get("type") in _PASSTHROUGH_BLOCKS for b in content):
++        return message
++    try:
++        message.additional_kwargs["_responses_content_blocks"] = content
++    except Exception:
++        pass
++    message.content = "".join(b.get("text", "") for b in content if b.get("type") == "text")
++    return message
++
++
++def _install_backbone_shim() -> None:
++    if _os.environ.get("NEXUS_USE_RESPONSES_API", "1") == "0":
++        return
++    try:
++        import langchain_openai as _lco
++    except ImportError:
++        return
++    if getattr(_lco.ChatOpenAI, "_codexgen_shimmed", False):
++        return
++
++    _Base = _lco.ChatOpenAI
++
++    class _ShimmedChatOpenAI(_Base):  # type: ignore[misc,valid-type]
++        _codexgen_shimmed = True
++
++        def __init__(self, **kwargs):
++            dropped = {k: kwargs.pop(k) for k in _DROP_UNSUPPORTED if k in kwargs}
++            if dropped:
++                _log.info("backbone shim: dropped %s (rejected by this endpoint) for model %r",
++                          dropped, kwargs.get("model"))
++            kwargs.setdefault("use_responses_api", True)
++            super().__init__(**kwargs)
++
++        # Hooked here and not on `_create_chat_result`: the Responses path never calls that one.
++        # It builds its result through the module-level `_construct_lc_result_from_responses_api`,
++        # which cannot be overridden per class. Both sync and async -- the graph is async.
++        @staticmethod
++        def _flatten(result):
++            for gen in getattr(result, "generations", []) or []:
++                _flatten_text_content(getattr(gen, "message", None))
++            return result
++
++        def _generate(self, *a, **kw):
++            return self._flatten(super()._generate(*a, **kw))
++
++        async def _agenerate(self, *a, **kw):
++            return self._flatten(await super()._agenerate(*a, **kw))
++
++    _ShimmedChatOpenAI.__name__ = "ChatOpenAI"
++    _lco.ChatOpenAI = _ShimmedChatOpenAI
++    # Some modules import from the submodule path rather than the package.
++    try:
++        _lco.chat_models.base.ChatOpenAI = _ShimmedChatOpenAI
++        _lco.chat_models.ChatOpenAI = _ShimmedChatOpenAI
++    except AttributeError:
++        pass
++
++    # ChatDeepSeek rejects the same parameter for the same reason; tools/biomini_eval_tools.py
++    # builds one directly. It is left on its own client -- only the parameter is dropped -- because
++    # nothing there binds tools, so it has no reason to move to /v1/responses.
++    try:
++        import langchain_deepseek as _lds
++    except ImportError:
++        return
++    if getattr(_lds.ChatDeepSeek, "_codexgen_shimmed", False):
++        return
++
++    _DSBase = _lds.ChatDeepSeek
++
++    class _ShimmedChatDeepSeek(_DSBase):  # type: ignore[misc,valid-type]
++        _codexgen_shimmed = True
++
++        def __init__(self, **kwargs):
++            for k in _DROP_UNSUPPORTED:
++                kwargs.pop(k, None)
++            super().__init__(**kwargs)
++
++    _ShimmedChatDeepSeek.__name__ = "ChatDeepSeek"
++    _lds.ChatDeepSeek = _ShimmedChatDeepSeek
++
++
++_install_backbone_shim()

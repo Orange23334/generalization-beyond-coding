@@ -1,0 +1,2916 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benchmark audit — leaderboards, evidence, and what can be measured against</title>
+<style>
+  :root {
+    --ground:      #FAFAF9;
+    --raised:      #FFFFFF;
+    --sunken:      #F1F1EE;
+    --ink:         #1A1C22;
+    --ink-2:       #55596A;
+    --ink-3:       #8A8FA3;
+    --rule:        #E2E2DE;
+    --rule-2:      #CFCFC9;
+    --accent:      #38477A;
+    --accent-soft: #EBEDF6;
+    --clean:       #2E6B4F;
+    --clean-bg:    #E7F1EB; --sas: #7A5AA6; --sas-bg: #EEE9F5; --mark-bg: #FFF8E1;
+    --unver:       #8A5E14;
+    --unver-bg:    #F7EFDD;
+    --refut:       #9C4221;
+    --refut-bg:    #F8EAE4;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground:#14161B; --raised:#1B1E25; --sunken:#101216; --ink:#E7E8EE; --ink-2:#9CA1B4;
+      --ink-3:#6C7189; --rule:#282C36; --rule-2:#3A3F4D; --accent:#93A5E0; --accent-soft:#20263A;
+      --sas:#B79CE0; --sas-bg:#221A30; --mark-bg:#2B2716; --clean:#79C9A0; --clean-bg:#16281F; --unver:#D6A64B; --unver-bg:#2A2114;
+      --refut:#E08A66; --refut-bg:#2C1A13;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground:#14161B; --raised:#1B1E25; --sunken:#101216; --ink:#E7E8EE; --ink-2:#9CA1B4;
+    --ink-3:#6C7189; --rule:#282C36; --rule-2:#3A3F4D; --accent:#93A5E0; --accent-soft:#20263A;
+    --clean:#79C9A0; --clean-bg:#16281F; --unver:#D6A64B; --unver-bg:#2A2114;
+    --refut:#E08A66; --refut-bg:#2C1A13;
+  }
+  :root[data-theme="light"] {
+    --ground:#FAFAF9; --raised:#FFFFFF; --sunken:#F1F1EE; --ink:#1A1C22; --ink-2:#55596A;
+    --ink-3:#8A8FA3; --rule:#E2E2DE; --rule-2:#CFCFC9; --accent:#38477A; --accent-soft:#EBEDF6;
+    --clean:#2E6B4F; --clean-bg:#E7F1EB; --unver:#8A5E14; --unver-bg:#F7EFDD;
+    --refut:#9C4221; --refut-bg:#F8EAE4;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font-family: var(--ui); font-size: 14px; line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 0 20px 80px; }
+
+  header { padding: 34px 0 22px; border-bottom: 1px solid var(--rule); margin-bottom: 22px; }
+  h1 { font-size: 21px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: var(--ink-2); max-width: 66ch; font-size: 13.5px; }
+  .sub code { font-family: var(--mono); font-size: 12.5px; background: var(--sunken);
+              padding: 1px 5px; border-radius: 3px; }
+
+  /* `[hidden]` is a UA rule at the lowest specificity, so any class that sets `display` beats it.
+     `#auditview` carries `.layout { display: grid }`; without this rule both views would stay in
+     the flow, the shortlist would render a screenful below the audit, and the sticky rail of one
+     would overlap the other. Hidden has to mean hidden. */
+  [hidden] { display: none !important; }
+  .layout { display: grid; grid-template-columns: 380px minmax(0,1fr); gap: 26px; align-items: start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+  /* ---- benchmark rail ---- */
+  .rail { display: flex; flex-direction: column; gap: 3px; position: sticky; top: 14px;
+          max-height: calc(100vh - 28px); min-height: 0; }
+  /* One column per kind. A single list flowing through two columns puts a benchmark and an own
+     evaluation set beside each other at the same height, which is exactly the confusion the split
+     exists to prevent. Each scrolls on its own; the two columns do not have to be the same
+     length. */
+  /* `max-height` bounds the grid's own box; it does not bound the ROW, which is still sized to the
+     tallest column. With `overflow: visible` a long column would then paint straight out of the
+     box and spill down the page instead of scrolling. `minmax(0, 1fr)` makes the row take its
+     height from the container, which is what lets each column's own `overflow-y: auto` do its job. */
+  .rail-cols { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr);
+               gap: 0 10px; min-height: 0; max-height: calc(100vh - 90px); }
+  .rail-col { overflow-y: auto; display: flex; flex-direction: column; gap: 2px;
+              padding-right: 4px; min-height: 0; }
+  .rail-col:first-child { border-right: 1px solid var(--rule); }
+  #q { font: inherit; font-size: 12.5px; padding: 6px 9px; margin: 0 0 8px; width: 100%;
+       border: 1px solid var(--rule-2); border-radius: 6px; background: var(--raised);
+       color: var(--ink); }
+  #q::placeholder { color: var(--ink-3); }
+  #bmcount { font-family: var(--mono); font-weight: 400; text-transform: none;
+             letter-spacing: 0; color: var(--ink-3); }
+  .rail h2 { font-size: 10.5px; text-transform: uppercase; letter-spacing: .09em;
+             color: var(--ink-3); margin: 0 0 8px 9px; font-weight: 600; }
+  .bm {
+    display: block; width: 100%; text-align: left; cursor: pointer;
+    background: none; border: 1px solid transparent; border-radius: 7px;
+    padding: 9px 10px; color: inherit; font: inherit;
+  }
+  .bm:hover { background: var(--sunken); }
+  .bm[aria-current="true"] { background: var(--raised); border-color: var(--rule-2);
+                             box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .bm { padding: 7px 8px; }
+  .bm .nm { font-weight: 600; font-size: 12px; display: flex; justify-content: space-between;
+            align-items: baseline; gap: 6px; }
+  .bm .nm span.ct { flex: none; }
+  .bm .nm .nmt { flex: 1 1 auto; min-width: 0; font-style: normal; }
+  .bm .nm .skiptag { flex: none; }
+  .bm .ct { font-family: var(--mono); font-size: 11px; color: var(--ink-3);
+            font-variant-numeric: tabular-nums; }
+  .bar { display: flex; height: 4px; border-radius: 2px; overflow: hidden; margin-top: 7px;
+         background: var(--sunken); }
+  .bar i { display: block; }
+  .bar .c { background: var(--clean); } .bar .u { background: var(--unver); }
+  .bar .r { background: var(--refut); }
+  .bm .cmp { font-size: 10.5px; color: var(--accent); margin-top: 5px; font-weight: 500; }
+  .bm .cmp.none { color: var(--ink-3); font-weight: 400; }
+
+  /* ---- panel ---- */
+  .panel { min-width: 0; }
+  .head { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: baseline;
+          padding-bottom: 14px; border-bottom: 1px solid var(--rule); }
+  /* Not truncated. Many benchmark names are long, and for an evaluation set the tail is what says
+     which set it is. It wraps. */
+  .head h2 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em;
+             line-height: 1.3; max-width: 70ch; overflow-wrap: anywhere; }
+  .meta { color: var(--ink-2); font-size: 12.5px; font-family: var(--mono);
+          font-variant-numeric: tabular-nums; }
+  .meta a { color: var(--accent); }
+
+  .verdict { margin: 16px 0 4px; padding: 13px 15px; border-radius: 8px;
+             background: var(--accent-soft); border: 1px solid transparent; }
+  .verdict.none { background: var(--sunken); }
+  .verdict b { font-weight: 600; }
+  .verdict .list { font-family: var(--mono); font-size: 12.5px; margin-top: 6px;
+                   color: var(--ink-2); line-height: 1.65; }
+  .near { margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--rule-2);
+          font-size: 12.5px; color: var(--ink-2); }
+  .near b { color: var(--unver); }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 10px; align-items: center; }
+  .chip { font: inherit; font-size: 12px; cursor: pointer; padding: 4px 11px; border-radius: 999px;
+          border: 1px solid var(--rule-2); background: transparent; color: var(--ink-2); }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+  .chip.c[aria-pressed="true"] { background: var(--clean); border-color: var(--clean); color: #fff; }
+  .chip.u[aria-pressed="true"] { background: var(--unver); border-color: var(--unver); color: #fff; }
+  .chip.r[aria-pressed="true"] { background: var(--refut); border-color: var(--refut); color: #fff; }
+  .spacer { flex: 1; }
+  .count { font-family: var(--mono); font-size: 12px; color: var(--ink-3);
+           font-variant-numeric: tabular-nums; }
+
+  .grp { margin-top: 22px; }
+  .grp h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3);
+            margin: 0 0 7px; font-weight: 600; display: flex; gap: 9px; align-items: baseline; }
+  .grp h3 span { font-family: var(--mono); text-transform: none; letter-spacing: 0; }
+
+  /* Declared widths must win. The evidence drawer holds a mini-table of a paper's own columns
+     with `white-space: nowrap`, and with auto layout that content decides the OUTER table's
+     column widths too -- squeezing METHOD to about ten characters and pushing Score, Type and
+     Code off where the header still rendered but nothing lined up under it. */
+  .tbl { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .tbl td.m, .tbl td.co { overflow-wrap: anywhere; }
+  .tbl th { text-align: left; font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em;
+            color: var(--ink-3); font-weight: 600; padding: 0 9px 6px; border-bottom: 1px solid var(--rule); }
+  .tbl th.num { text-align: right; }
+  .tbl td { padding: 7px 9px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .tbl tr.row { cursor: pointer; }
+  .tbl tr.row:hover td { background: var(--sunken); }
+  .tbl tr.row.open td { background: var(--sunken); }
+
+  .st { display: inline-block; font-size: 10.5px; font-weight: 600; padding: 2px 7px;
+        border-radius: 4px; letter-spacing: .02em; white-space: nowrap; }
+  .st.clean { background: var(--clean-bg); color: var(--clean); }
+  .st.unverified { background: var(--unver-bg); color: var(--unver); }
+  .st.refuted { background: var(--refut-bg); color: var(--refut); }
+  /* A row the publication audit reviewed shows the audit's own verdict, in the colour of the
+     bucket it ranks and folds with, outlined so it is not mistaken for the extraction's label. */
+  .st.aud { box-shadow: inset 0 0 0 1px currentColor; white-space: normal; line-height: 1.3; }
+  .cav.aud { background: var(--accent-soft); color: var(--accent); }
+  .auditbox { margin: 16px 0 4px; padding: 12px 15px; border-radius: 8px; background: var(--raised);
+              border: 1px solid var(--rule); border-left: 3px solid var(--accent);
+              font: 400 12.5px/1.6 var(--ui); color: var(--ink-2); }
+  .auditbox b { color: var(--ink); font-weight: 600; }
+  .framenote { margin: 2px 0 9px; font-size: 12px; line-height: 1.5; color: var(--ink-3); max-width: 86ch; }
+  .pq { font-family: var(--mono); font-size: 11.5px; line-height: 1.5; margin: 2px 0 5px; white-space: pre-wrap;
+        overflow-wrap: anywhere; }
+  .pq span { color: var(--ink-3); font-family: inherit; }
+  .audtag { font: 600 9px/1.6 var(--ui); letter-spacing: .06em; text-transform: uppercase;
+            color: var(--accent); background: var(--accent-soft); border-radius: 3px;
+            padding: 0 4px; margin-right: 5px; vertical-align: 1px; }
+  .audlist { margin: 4px 0 0; padding-left: 18px; }
+  .audlist li { margin: 2px 0; }
+  .fix { font-family: var(--mono); font-size: 11.5px; }
+  .fix s { color: var(--refut); opacity: .8; } .fix i { color: var(--clean); font-style: normal; }
+
+  td.m { font-family: var(--mono); font-size: 12.5px; }
+  td.m .star { color: var(--accent); font-weight: 700; margin-right: 4px; }
+  td.m .star.nr { color: var(--unver); }
+  td.m .paper { display: block; color: var(--ink-3); font-family: var(--ui); font-size: 11.5px;
+                margin-top: 2px; }
+  td.sc { font-family: var(--mono); font-size: 13px; text-align: right;
+          font-variant-numeric: tabular-nums; }
+  td.sc .scv { display: block; white-space: nowrap; font-weight: 600; }
+  /* The paper's own string, kept visible and kept subordinate. Long ones wrap here instead of
+     running across the next two columns. */
+  td.sc .asprinted { display: block; font-size: 10.5px; color: var(--ink-3); margin-top: 2px;
+                     white-space: normal; overflow-wrap: anywhere; line-height: 1.35; }
+  td.sc .flags { display: flex; flex-wrap: wrap; gap: 3px; justify-content: flex-end;
+                 margin-top: 4px; }
+  .cav { font: 600 9.5px/1.4 var(--ui); letter-spacing: .04em; text-transform: uppercase;
+         padding: 2px 6px; border-radius: 3px; white-space: nowrap;
+         background: var(--sunken); color: var(--ink-3); }
+  /* A subset narrows what a number covers without making it a different measurement, so it is a
+     caveat a reader must see and not a reason to drop the row. Amber, and never quiet. */
+  .cav.sub  { background: var(--unver-bg); color: var(--unver); }
+  .cav.axis { background: var(--unver-bg); color: var(--unver); }
+  /* Louder than the amber ones on purpose. `subset` and `off-axis` qualify a number that was read
+     correctly; this one says the page is showing a number that contradicts its own evidence, and a
+     reader who scrolls past it has been misled rather than under-informed. */
+  .cav.bad  { background: var(--refut-bg); color: var(--refut); }
+  .cav.off  { background: var(--sunken); color: var(--ink-2); text-transform: none;
+              letter-spacing: 0; font-weight: 500; font-family: var(--mono); font-size: 10px; }
+  .cav.unk  { background: var(--sunken); color: var(--ink-3); text-transform: none;
+              letter-spacing: 0; font-weight: 400; }
+  .cav.cp   { background: var(--refut-bg); color: var(--refut); }
+  .cav.lead { background: var(--unver-bg); color: var(--unver); text-transform: none;
+              letter-spacing: 0; font-family: var(--mono); font-size: 10px; }
+  /* The rest of the row's table, so a reader can see what the single number left out.
+     A GRID, one measure per line, name left and number right. Inline spans separated by a margin
+     would put a name on one line and its number on the next in a column narrow enough to wrap, or
+     run `Faithfulness0.8Robustness0.8` together with nothing between them -- six measures in 132px
+     is not something a margin can hold apart. A name and its number are a pair and the layout
+     says so. */
+  td.sc .allmets { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px;
+                   margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--rule);
+                   font-size: 10px; line-height: 1.45; color: var(--ink-3); }
+  td.sc .allmets i { font-style: normal; text-align: left; overflow-wrap: anywhere;
+                     opacity: .8; font-family: var(--ui); }
+  td.sc .allmets b { font-weight: 400; text-align: right; white-space: nowrap; }
+  td.ty { font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); white-space: nowrap; }
+  td.ty b { color: var(--ink); font-weight: 600; }
+  td.co { font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); }
+  td.co .ok { color: var(--clean); font-weight: 600; }
+  td.co .no { color: var(--ink-3); }
+  td.co .mid { color: var(--unver); font-weight: 600; }
+  td.age { font-family: var(--mono); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  td.age .d { display: block; white-space: nowrap; margin-bottom: 3px; }
+  td.age .d i { font: 400 9.5px/1.3 var(--ui); font-style: normal; color: var(--ink-3);
+                display: block; letter-spacing: .04em; text-transform: uppercase; }
+  td.age .d.paper { color: var(--ink-2); }
+  td.age .d.rel { color: var(--accent); }
+  td.age .d.warn i { color: var(--unver); }
+  td.age .d.bad { color: var(--refut); }
+  td.age .d.bad i { color: var(--refut); font-weight: 600; }
+  td.age .fresh { color: var(--clean); }
+  td.age .mid   { color: var(--ink-2); }
+  td.age .old   { color: var(--unver); }
+  td.age .stale { color: var(--refut); }
+  td.age .no    { color: var(--ink-3); }
+
+  /* ---- evidence drawer ---- */
+  .ev td { background: var(--raised); padding: 0; }
+  .evbox { padding: 14px 16px 16px; border-left: 3px solid var(--accent); }
+  .evrow { display: grid; grid-template-columns: 118px minmax(0,1fr); gap: 4px 14px;
+           padding: 6px 0; border-top: 1px solid var(--rule); }
+  .evrow:first-child { border-top: none; padding-top: 0; }
+  .evrow > dt { font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em;
+                color: var(--ink-3); font-weight: 600; padding-top: 2px; }
+  .evrow > dd { margin: 0; min-width: 0; }
+  .q { font-family: var(--mono); font-size: 12px; line-height: 1.6; background: var(--sunken);
+       padding: 7px 9px; border-radius: 5px; overflow-x: auto; white-space: pre-wrap;
+       word-break: break-word; color: var(--ink-2); }
+  .q.bad { background: var(--refut-bg); color: var(--refut); }
+  .chain { display: flex; flex-direction: column; gap: 6px; }
+  .link { display: grid; grid-template-columns: 16px minmax(0,1fr); gap: 8px; align-items: start; }
+  .link .tick { font-family: var(--mono); font-size: 12px; line-height: 1.8; }
+  .link .tick.y { color: var(--clean); } .link .tick.n { color: var(--refut); }
+  .roles { font-family: var(--mono); font-size: 10.5px; color: var(--accent);
+           letter-spacing: .01em; margin-bottom: 3px; }
+  .note { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+  .repo a { font-family: var(--mono); font-size: 12px; color: var(--accent);
+            word-break: break-all; }
+  .rv { font-family: var(--mono); font-size: 11px; font-weight: 700; margin-right: 6px; }
+  .rv.R2 { color: var(--clean); } .rv.R1 { color: var(--unver); }
+  .rv.R0, .rv.unknown, .rv.unusable_method_name { color: var(--ink-3); }
+
+  .official { margin-top: 30px; padding: 15px 17px; background: var(--raised);
+              border: 1px solid var(--rule); border-radius: 9px; }
+  .official h3 { margin: 0 0 3px; font-size: 13px; font-weight: 600; }
+  .sub { color: var(--ink-3); font-size: 10.5px; }
+  .official .cap a { color: var(--accent); text-decoration: none; }
+  .official .cap a:hover { text-decoration: underline; }
+  .official .cap { color: var(--ink-3); font-size: 11.5px; margin-bottom: 11px;
+                   font-family: var(--mono); word-break: break-all; }
+  .official ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+  .official li { display: grid; grid-template-columns: 68px minmax(0,1fr); gap: 12px;
+                 font-family: var(--mono); font-size: 12px; }
+  .official li b { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .official .foot { margin-top: 11px; font-size: 11.5px; color: var(--ink-3);
+                    font-family: var(--ui); line-height: 1.5; }
+
+  .empty { color: var(--ink-3); font-size: 13px; padding: 26px 0; }
+  button:focus-visible, .bm:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.bandrow td{padding:14px 10px 4px;border:0}
+.bandname{font:600 11px/1 ui-sans-serif,system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.bandwhy{font:400 11px/1 ui-sans-serif,system-ui;color:var(--dim);opacity:.7;margin-left:10px}
+.bd{display:block;margin-top:4px;font:500 11px/1.35 ui-sans-serif,system-ui}
+.bd.agree{color:#2f855a}.bd.conflict{color:#c05621}.bd.configs,.bd.nocmp{color:var(--dim)}
+.official .only{margin:6px 0 10px;font:400 12.5px/1.5 ui-sans-serif,system-ui;color:var(--fg)}
+.official .more{margin:8px 0 0;font:400 12px/1.5 ui-sans-serif,system-ui;color:var(--dim)}
+.official ol li em{font-style:normal;margin-left:8px;font-size:11.5px}
+.official ol li em.ag{color:#2f855a}.official ol li em.cf{color:#c05621}
+.official ol li em.nc{color:var(--dim)}
+.offm{display:block;margin-top:3px;font:500 10.5px/1.3 ui-sans-serif,system-ui;color:#c05621;letter-spacing:.02em}
+.offm.cp{color:#8a6d3b}
+.unc{color:var(--dim);font-size:11.5px;opacity:.75}
+
+/* Stars. Hollow until clicked, so an unstarred page is not a wall of filled glyphs, and the
+   accent only appears where someone put it. */
+.bstar,.mstar{background:none;border:0;cursor:pointer;color:var(--ink-3);padding:0 5px 0 0;
+  font-size:13px;line-height:1}
+.bstar{font-size:17px;vertical-align:1px}
+.bstar:hover,.mstar:hover{color:var(--accent)}
+.bstar.on,.mstar.on{color:var(--accent)}
+.bm .rstar{color:var(--accent);margin-left:4px;font-size:10px}
+
+/* An excluded benchmark stays in the rail -- it was audited and the audit's answer is part of the
+   record -- but it must not read as a candidate. Dimmed, not hidden. */
+.bm.excluded{opacity:.42}
+.bm.starred{box-shadow:inset 3px 0 0 var(--accent)}
+.bm.excluded:hover,.bm.excluded[aria-current="true"]{opacity:1}
+
+/* ---- benchmark header card: the decision this page supports, in one place ---- */
+.card{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:9px;overflow:hidden;margin:0 0 22px}
+.card .k{background:var(--raised);padding:11px 13px}
+.card .kv{font:600 19px/1.15 var(--ui);letter-spacing:-.01em}
+.card .kl{font:500 10.5px/1.4 var(--ui);color:var(--ink-3);text-transform:uppercase;letter-spacing:.07em;margin-top:3px}
+.card .kn{font:400 11.5px/1.4 var(--ui);color:var(--ink-2);margin-top:4px}
+.card .k.good .kv{color:var(--clean)} .card .k.warn .kv{color:var(--unver)} .card .k.bad .kv{color:var(--refut)}
+.bar{height:4px;background:var(--sunken);border-radius:2px;margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.bar i.g{background:var(--clean)}
+
+/* ---- comparability ribbon on a row ---- */
+.ncmp{display:block;margin-left:0;margin-top:3px;font:600 10px/1.4 var(--ui);text-transform:uppercase;letter-spacing:.06em;
+  color:var(--refut);background:var(--refut-bg);padding:2px 6px;border-radius:3px;margin-left:7px}
+.axis-off{display:block;margin-left:0;margin-top:3px;font:600 10px/1.4 var(--ui);color:var(--unver);background:var(--unver-bg);
+  padding:2px 6px;border-radius:3px;margin-left:7px}
+
+/* ---- the source cell, drawn as the table it came from ---- */
+.cell{margin:10px 0 4px;border:1px solid var(--rule);border-radius:7px;overflow:hidden}
+.cell .cap{background:var(--sunken);padding:6px 10px;font:400 11.5px/1.4 var(--ui);color:var(--ink-2)}
+.cell table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:11.5px}
+.cell th,.cell td{padding:5px 9px;text-align:right;border-top:1px solid var(--rule);white-space:nowrap}
+.cell th{text-align:right;font-weight:600;color:var(--ink-2);background:var(--raised)}
+.cell th:first-child,.cell td:first-child{text-align:left}
+.cell .grp{font:500 10px/1.3 var(--ui);color:var(--ink-3);display:block}
+.cell .used{background:var(--accent-soft);font-weight:700}
+.cell .dirdn::after{content:" ↓";color:var(--ink-3)} .cell .dirup::after{content:" ↑";color:var(--ink-3)}
+
+/* ---- other metrics / paper-defined ---- */
+.mets{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 2px}
+.met{font-family:var(--mono);font-size:11px;background:var(--sunken);border:1px solid var(--rule);
+  border-radius:4px;padding:2px 7px;color:var(--ink-2)}
+.met b{color:var(--ink);font-weight:600}
+.met.own{background:var(--unver-bg);border-color:transparent;color:var(--unver)}
+
+/* ---- the paper's claim: quoted, and never styled like a result ---- */
+.claim{margin:10px 0 2px;border-left:3px solid var(--rule-2);padding:2px 0 2px 12px}
+.claim .lab{font:600 10px/1.4 var(--ui);text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3)}
+.claim q{display:block;font-style:italic;color:var(--ink-2);margin:3px 0;font-size:12.5px}
+.claim .meta{font:400 11.5px/1.5 var(--ui);color:var(--ink-3)}
+
+/* ---- header: the corpus in one line ---- */
+.htop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:34px;align-items:start}
+.totals{display:grid;grid-template-columns:repeat(3,minmax(104px,auto));gap:1px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.totals .t{background:var(--raised);padding:10px 13px;text-align:right;min-width:96px}
+.totals .tv{font:600 19px/1.1 var(--ui);letter-spacing:-.01em;white-space:nowrap}
+.totals .tl{font:500 10px/1.4 var(--ui);color:var(--ink-3);text-transform:uppercase;
+  letter-spacing:.07em;margin-top:3px}
+.totals .t.acc .tv{color:var(--accent)}
+@media (max-width:980px){.htop{grid-template-columns:1fr}}
+
+.cfg{display:inline-block;font:500 10px/1.4 var(--ui);color:var(--ink-3);background:var(--sunken);
+  border-radius:3px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.varbtn{display:inline-block;font:500 10px/1.4 var(--ui);color:var(--accent);background:var(--accent-soft);
+  border:0;border-radius:3px;padding:2px 7px;margin-left:6px;cursor:pointer;vertical-align:1px}
+.varbtn:hover{text-decoration:underline}
+tr.row.isvar td{background:var(--sunken);opacity:.86}
+tr.row.isvar td.m{box-shadow:inset 3px 0 0 var(--rule-2);padding-left:20px}
+td.m .varmark{color:var(--ink-3);margin-right:5px}
+.morebtn{font:500 11.5px/1.4 var(--ui);color:var(--accent);background:none;border:0;cursor:pointer;padding:2px 0}
+.morebtn:hover{text-decoration:underline}
+
+.tier{display:inline-block;font:700 10.5px/1.4 var(--ui);letter-spacing:.06em;color:var(--accent);
+  background:var(--accent-soft);border-radius:4px;padding:2px 7px;margin-right:9px;vertical-align:3px}
+.dom{font:400 12px/1.55 var(--ui);color:var(--ink-2);margin-top:5px;max-width:96ch}
+.dom.sota{color:var(--ink-3)}
+/* the two bands a reader is actually looking for */
+tr.row.isbase td{background:var(--sunken)}
+tr.row.isbase td.m{box-shadow:inset 3px 0 0 var(--rule-2)}
+/* After isbase, deliberately: a row can be both, and which of the two a reader needs to see is
+   the comparator one. Declared in this order rather than with a heavier selector so the next
+   band rule added here does not silently take it back. */
+tr.row.iscmp td{background:var(--clean-bg)}
+tr.row.iscmp td.m{box-shadow:inset 3px 0 0 var(--clean)}
+
+.dom.warnbox{background:var(--unver-bg);color:var(--unver);border-radius:6px;padding:7px 11px;
+  margin-top:7px;font-weight:500}
+
+.selfrep{display:inline-block;font:500 10px/1.4 var(--ui);color:var(--unver);background:var(--unver-bg);
+  border-radius:3px;padding:1px 6px;margin-top:3px}
+.minidiff{margin-top:7px;display:flex;flex-direction:column;gap:4px}
+.mini{font-family:var(--mono);font-size:11.5px;display:grid;grid-template-columns:150px 1fr 1fr;gap:8px}
+.mini b{color:var(--ink-3);font-weight:600}
+.mini s{color:var(--refut);opacity:.8}
+.mini i{color:var(--clean);font-style:normal}
+/* ---- metric tabs: one group on screen, not all of them stacked ---- */
+.mtabs{display:flex;flex-wrap:wrap;gap:4px;margin:20px 0 2px;border-bottom:1px solid var(--rule);
+  padding-bottom:0}
+.mtab{font:500 12.5px/1.4 var(--ui);color:var(--ink-2);background:none;border:1px solid transparent;
+  border-bottom:0;border-radius:6px 6px 0 0;padding:7px 13px 8px;cursor:pointer;position:relative;top:1px}
+.mtab:hover{color:var(--ink);background:var(--sunken)}
+.mtab.on{color:var(--ink);background:var(--raised);border-color:var(--rule);font-weight:600}
+.mtab i{font-family:var(--mono);font-style:normal;font-size:10.5px;color:var(--ink-3);margin-left:7px}
+.mtab.on i{color:var(--accent)}
+.mtab em{font:600 9px/1.3 var(--ui);font-style:normal;text-transform:uppercase;letter-spacing:.06em;
+  background:var(--accent-soft);color:var(--accent);border-radius:3px;padding:1px 5px;margin-left:6px}
+
+/* ---- comments ---- */
+/* The per-row note button. Nearly invisible until a row has one, because it appears on every
+   row and a column of speech bubbles reads as decoration rather than as a control. Once a row
+   carries an OPEN note it is loud: that is the state a reader has to be able to spot while
+   scanning, and the whole reason the note lives on the row instead of in a list. */
+.rnote{font:500 10px/1.4 var(--ui);color:var(--ink-3);background:none;border:1px solid transparent;
+  border-radius:3px;padding:0 4px;margin-left:7px;cursor:pointer;opacity:.28;vertical-align:1px}
+tr.row:hover .rnote,tr.row:focus-within .rnote{opacity:.75}
+.rnote:hover{color:var(--accent);border-color:var(--accent);opacity:1}
+.rnote.has{opacity:1;color:var(--ink-2);border-color:var(--rule-2)}
+.rnote.openn{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+tr.row.hasnote td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+tr.rowcmt>td{padding:0 0 10px 0;background:var(--sunken)}
+.rowcmtin{border-left:3px solid var(--accent);margin:0 14px;padding:9px 13px;background:var(--raised)}
+.rowcmthead{font:400 11px/1.5 var(--ui);color:var(--ink-3);margin-bottom:6px}
+.rowcmtlist{margin-top:9px;border-top:1px dashed var(--rule-2);padding-top:8px}
+.rowcmtgrp{margin-top:8px}
+.rowcmton{font:500 11px/1.5 var(--ui);color:var(--ink-3)}
+.cmtbtn{font:500 10px/1.4 var(--ui);color:var(--ink-3);background:none;border:1px solid var(--rule-2);
+  border-radius:3px;padding:1px 6px;margin-left:6px;cursor:pointer;vertical-align:1px}
+.cmtbtn:hover{color:var(--accent);border-color:var(--accent)}
+.cmtbtn.has{color:var(--accent);border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.cmtbox{background:var(--accent-soft);border-left:3px solid var(--accent);padding:10px 12px;margin:6px 0}
+.cmtbox textarea{width:100%;font:inherit;font-size:12.5px;padding:6px 8px;border:1px solid var(--rule-2);
+  border-radius:4px;background:var(--raised);color:var(--ink);min-height:56px;resize:vertical}
+.cmtbox input{font:inherit;font-size:12px;padding:4px 7px;border:1px solid var(--rule-2);
+  border-radius:4px;background:var(--raised);color:var(--ink);margin-right:6px}
+.cmtbox .row{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.cmtbox button{font:600 12px/1.4 var(--ui);padding:5px 13px;border-radius:5px;border:0;cursor:pointer;
+  background:var(--accent);color:#fff}
+.cmtbox .cancel{background:none;color:var(--ink-3);border:1px solid var(--rule-2)}
+.cmt{border-left:3px solid var(--rule-2);padding:6px 0 6px 11px;margin:7px 0}
+.cmt .who{font:600 11px/1.4 var(--ui);color:var(--accent)}
+.cmt .when{font:400 10.5px/1.4 var(--mono);color:var(--ink-3);margin-left:7px}
+.cmt .what{font:400 12.5px/1.55 var(--ui);color:var(--ink);margin-top:3px;white-space:pre-wrap}
+.cmt .kindtag{font:600 9.5px/1.4 var(--ui);text-transform:uppercase;letter-spacing:.05em;
+  background:var(--sunken);color:var(--ink-2);border-radius:3px;padding:1px 6px;margin-left:7px}
+.cmt.resolved{opacity:.5}
+.cmt.resolved .what{text-decoration:line-through}
+.cmt .act{font:500 10.5px/1.4 var(--ui);color:var(--ink-3);background:none;border:0;cursor:pointer;
+  padding:0;margin-left:9px}
+.cmt .act:hover{color:var(--accent);text-decoration:underline}
+.cmtoff{font:400 11px/1.4 var(--ui);color:var(--unver);background:var(--unver-bg);
+  border-radius:4px;padding:6px 10px;margin:6px 0}
+.grp:not(.showref) tr.isref{display:none}
+.refbtn{margin-left:10px;font:500 11px/1.3 var(--ui);border:1px solid var(--rule-2);
+  background:var(--raised);color:var(--ink-3);border-radius:999px;padding:2px 10px;cursor:pointer}
+.refbtn:hover{border-color:var(--bad);color:var(--bad)}
+.grp.showref .refbtn{border-color:var(--bad);color:var(--bad)}
+.whobar{font:400 11px/1.5 var(--ui);color:var(--ink-3);margin-bottom:7px;display:flex;
+  gap:5px;align-items:center;flex-wrap:wrap}
+.whobar b{color:var(--accent)}
+.whopick,.whoswap{font:500 11px/1.3 var(--ui);border:1px solid var(--rule-2);background:var(--raised);
+  color:var(--ink-2);border-radius:999px;padding:2px 10px;cursor:pointer}
+.whopick:hover,.whoswap:hover{border-color:var(--accent);color:var(--accent)}
+.whoswap{border:0;text-decoration:underline;padding:0 2px}
+.cmtbox.isreply{background:none;border-left:2px solid var(--rule-2);padding:6px 0 2px 10px;margin:4px 0 4px 0}
+.replyhere{margin-top:4px}
+.hright{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.sugg{border:1px solid var(--rule-2);border-radius:8px;background:var(--raised);max-width:420px}
+.sugg>summary{cursor:pointer;list-style:none;padding:7px 13px;font:500 12px/1.4 var(--ui);
+  color:var(--ink-2);white-space:nowrap}
+.sugg>summary::-webkit-details-marker{display:none}
+.sugg>summary:hover{color:var(--accent)}
+.sugg>summary b{color:var(--accent)}
+.sugg .inner{padding:0 13px 12px;border-top:1px solid var(--rule);max-height:52vh;overflow-y:auto}
+.drole{display:inline-block;font:600 9.5px/1.4 var(--ui);letter-spacing:.04em;
+  text-transform:uppercase;padding:2px 6px;border-radius:3px;margin-left:6px;
+  background:var(--accent-soft);color:var(--accent)}
+tr.row.iscmp.sas td{background:var(--sas-bg)}
+tr.row.iscmp.sas td.m{box-shadow:inset 3px 0 0 var(--sas)}
+.star.sas{color:var(--sas)}
+.kv2{color:var(--sas)}
+tr.row.ismark td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+tr.row.ismark td{background:var(--mark-bg)}
+.skiptag{display:inline-block;margin-right:5px;padding:0 4px;border-radius:3px;
+  background:var(--rule-2);color:var(--ink-3);font:600 9px/1.6 var(--ui);
+  letter-spacing:.06em;text-transform:uppercase;vertical-align:1px}
+.bm[aria-current="true"] .skiptag{background:var(--bad);color:#fff}
+.macro{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+  border-bottom:1px dotted var(--rule-2);cursor:help}
+.runval{margin:0 0 12px;padding:10px 13px;border:1px solid var(--rule-2);
+  border-left:3px solid var(--rule-2);border-radius:6px;background:var(--sunken);
+  font:400 12px/1.6 var(--ui);color:var(--ink-2)}
+.runval.a{border-left-color:var(--clean)} .runval.b{border-left-color:var(--accent)}
+.runval.d,.runval.x{border-left-color:var(--rule-2);opacity:.85}
+.runval b{color:var(--ink-1)}
+.rvnum{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;font:400 11.5px/1.5 var(--mono)}
+.rvg.pos{color:var(--accent)} .rvg.neg{color:var(--clean)}
+.sasname{color:var(--sas)}
+.cmpline{margin:1px 0}
+/* In the table the as-printed value sits under the number; on one line it would collide with it --
+   `14.4` then `0.144` reads as `14.40.144`. */
+.cmpline .asprinted{margin-left:5px;font-size:10.5px;color:var(--ink-3)}
+.cmpline .asprinted::before{content:"("}
+.cmpline .asprinted::after{content:")"}
+.cmpmore{display:none}
+.cmpmore.on{display:block}
+.cmpbtn{margin-top:6px;font:500 11px/1.3 var(--ui);border:1px solid var(--rule-2);
+  background:none;color:var(--ink-2);border-radius:5px;padding:3px 9px;cursor:pointer}
+.cmpbtn:hover{border-color:var(--accent);color:var(--accent)}
+.cmpmet{margin-left:6px;font:400 10px/1.4 var(--ui);color:var(--ink-3);
+  border:1px solid var(--rule-2);border-radius:4px;padding:0 4px}
+.chip.sasc[aria-pressed="true"]{background:var(--sas);border-color:var(--sas);color:#fff}
+.bm .cmp b{font-weight:600}
+.bm .cmp b.sas{color:var(--sas);margin-left:7px}
+.mark{border:0;background:none;cursor:pointer;font-size:13px;color:var(--ink-3);padding:0 5px 0 0;line-height:1}
+.mark.on{color:var(--accent)}
+.mark:hover{color:var(--accent)}
+.qtab{border-collapse:collapse;font:400 12px/1.5 var(--mono);margin:2px 0;max-width:100%}
+.qtab td{border:1px solid var(--rule-2);padding:3px 9px;white-space:nowrap}
+.qtab td:first-child{font-family:var(--ui)}
+.qraw{margin-top:5px}
+.qraw>summary{cursor:pointer;font:400 10.5px/1.4 var(--ui);color:var(--ink-3)}
+.repolink{color:var(--accent);text-decoration:none;word-break:break-all}
+.repolink:hover{text-decoration:underline}
+.ownmet{display:block;font:400 10px/1.4 var(--mono);color:var(--ink-3);margin-top:1px;
+  white-space:normal;word-break:break-word}
+.gloss{display:inline-block;width:14px;height:14px;line-height:14px;text-align:center;border-radius:50%;
+  background:var(--rule);color:var(--ink-2);font:600 9px/14px var(--ui);cursor:help;vertical-align:1px}
+.scalewarn{font:500 10px/1.4 var(--ui);text-transform:none;letter-spacing:0;color:var(--unver);
+  background:var(--unver-bg);border-radius:3px;padding:2px 7px;cursor:help}
+.gnote{font:500 10px/1.4 var(--ui);text-transform:none;letter-spacing:0;border-radius:3px;
+  padding:2px 7px;cursor:help;background:var(--sunken);color:var(--ink-2)}
+.gnote.unk{color:var(--ink-3)}
+.chaind > summary{cursor:pointer;font:400 11.5px/1.5 var(--ui);color:var(--ink-2)}
+.chaind[open] > summary{margin-bottom:7px}
+
+/* ---- rail: two kinds of object, never one list ---- */
+.railsec{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;padding:16px 9px 5px;
+  border-top:1px solid var(--rule)}
+.railsec:first-child{border-top:0;padding-top:2px}
+.railsec span{font:600 10.5px/1.3 var(--ui);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+.railsec i{font:400 10.5px/1.3 var(--mono);color:var(--ink-3);font-style:normal}
+.railsec em{flex-basis:100%;font:400 10.5px/1.4 var(--ui);font-style:normal;color:var(--ink-3);margin-top:2px}
+
+/* ---- about: everything that is background, behind one click ---- */
+.about{margin:0 0 20px;border:1px solid var(--rule);border-radius:9px;background:var(--sunken);
+  overflow:hidden}
+.about > summary{cursor:pointer;padding:11px 15px;font:500 12.5px/1.5 var(--ui);color:var(--ink-2);
+  display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;list-style:none}
+.about > summary::-webkit-details-marker{display:none}
+.about > summary::before{content:"▸";color:var(--ink-3);font-size:10px;margin-right:-3px}
+.about[open] > summary::before{content:"▾"}
+.about > summary b{color:var(--ink);font-weight:600}
+.about > summary .sm{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);
+  font-variant-numeric:tabular-nums}
+.about .inner{padding:2px 15px 15px;border-top:1px solid var(--rule)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 22px;
+  margin:13px 0 4px}
+.facts dt{font:600 10px/1.4 var(--ui);text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3)}
+.facts dd{margin:2px 0 0;font:400 12.5px/1.5 var(--ui);color:var(--ink)}
+.facts dd.mono{font-family:var(--mono);font-size:12px}
+.about .card{margin:14px 0 0}
+
+/* ---- legend: what the words on this page mean ---- */
+.legend{margin:14px 0 0;padding:12px 14px;background:var(--raised);border:1px solid var(--rule);
+  border-radius:8px}
+.legend dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:0}
+.legend dt{white-space:nowrap}
+.legend dd{margin:0;font:400 12px/1.5 var(--ui);color:var(--ink-2)}
+.legend .kbd{font:600 10.5px/1.4 var(--ui);border-radius:3px;padding:2px 7px;display:inline-block}
+.legend .kbd.ok{background:var(--clean-bg);color:var(--clean);font-family:var(--mono)}
+.legend .kbd.mid{background:var(--unver-bg);color:var(--unver);font-family:var(--mono)}
+.legend .kbd.no{background:var(--sunken);color:var(--ink-3);font-family:var(--mono)}
+.legend code{font:400 11px/1.4 var(--mono);color:var(--ink-2)}
+/* Whether the shortlist made it off this machine. Silent success is fine for most things; not
+   for the one piece of data on this page that cannot be recomputed. */
+.starsync{font:400 11px/1.5 var(--ui);color:var(--ink-3);margin-top:6px;text-align:right}
+.starsync.synced{color:var(--clean)}
+.starsync.offline{color:var(--refut)}
+/* The move control lives on the rail entry, appears on hover, and never competes with the name. */
+.colmv{display:none;align-self:flex-start;margin:3px 0 0;padding:2px 6px;border:1px solid var(--rule-2);
+  border-radius:4px;background:var(--raised);color:var(--ink-3);font:600 9.5px/1.4 var(--ui);cursor:pointer}
+.bm:hover .colmv,.bm:focus-within .colmv{display:inline-block}
+.colmv:hover{color:var(--accent);border-color:var(--accent)}
+.bcmt{font:600 9.5px/1.4 var(--ui);color:var(--ink-3);margin-left:6px;white-space:nowrap}
+.bcmt.open{color:var(--accent)}
+.grpby{display:flex;gap:4px;margin:0 0 8px}
+.grpby button{flex:1;border:1px solid var(--rule-2);background:var(--raised);color:var(--ink-3);
+  border-radius:5px;padding:4px 0;font:600 10.5px/1.4 var(--ui);cursor:pointer}
+.grpby button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+/* ---- candidate set tab ---------------------------------------------------
+   A second view over the same data, not a second copy of it. The audit page answers "what does
+   the evidence say about this benchmark"; this one answers "which of these did a human pick, and
+   who would the agent actually be running against". Everything it renders is carried over verbatim
+   from the main payload, so the two views cannot drift apart. */
+.tabs{display:flex;gap:2px;margin:18px 0 0;border-bottom:1px solid var(--rule)}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;
+  padding:9px 16px;cursor:pointer;font:600 13px/1.4 var(--ui);color:var(--ink-3);border-radius:6px 6px 0 0}
+.tabs button:hover{color:var(--ink-2);background:var(--sunken)}
+.tabs button.on{color:var(--accent);border-bottom-color:var(--accent);background:none}
+.tabs .n{font:400 11px/1 var(--mono);color:var(--ink-3);margin-left:6px}
+.cwrap{padding:22px 0 60px;max-width:1180px}
+.chead{background:var(--raised);border:1px solid var(--rule);border-radius:9px;padding:16px 18px;margin-bottom:20px}
+.chead h2{margin:0 0 8px;font:600 15px/1.4 var(--ui)}
+.chead p{margin:0 0 10px;font:400 12.5px/1.65 var(--ui);color:var(--ink-2)}
+.cstat{display:flex;flex-wrap:wrap;gap:8px 22px;font:400 12px/1.5 var(--ui);color:var(--ink-2)}
+.cstat b{font:600 15px/1.2 var(--mono);color:var(--ink);display:block}
+.cg{background:var(--raised);border:1px solid var(--rule);border-radius:9px;padding:14px 16px;margin-bottom:12px}
+.cg.reach{border-style:dashed}
+.cg.none{background:var(--sunken)}
+.cg>h3{margin:0 0 4px;font:600 13.5px/1.45 var(--ui);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.cg .meta{font:400 11.5px/1.6 var(--ui);color:var(--ink-3);margin-bottom:9px}
+.cg .meta code{font:400 11px/1.4 var(--mono);color:var(--ink-2)}
+.pill{font:600 10px/1 var(--ui);padding:3px 7px;border-radius:10px;white-space:nowrap;
+  background:var(--sunken);color:var(--ink-3)}
+.pill.pick{background:var(--accent-soft);color:var(--accent)}
+.pill.mas{background:var(--accent-soft);color:var(--accent)}
+.pill.sas{background:var(--sas-bg);color:var(--sas)}
+.pill.ok{background:var(--clean-bg);color:var(--clean)}
+.pill.warn{background:var(--unver-bg);color:var(--unver)}
+.pill.no{background:var(--refut-bg);color:var(--refut)}
+.ctab{width:100%;border-collapse:collapse;font:400 12px/1.5 var(--ui);margin-top:4px}
+.ctab th{text-align:left;font:600 10.5px/1.4 var(--ui);text-transform:uppercase;letter-spacing:.04em;
+  color:var(--ink-3);padding:5px 9px 5px 0;border-bottom:1px solid var(--rule)}
+.ctab td{padding:7px 9px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ctab tr:last-child td{border-bottom:0}
+.ctab .sc{font:600 12.5px/1.4 var(--mono);white-space:nowrap}
+.ctab .mn{font-weight:600}
+.ctab .q{font:400 11px/1.55 var(--ui);color:var(--ink-3);max-width:520px}
+.ctab .carries{font:400 10.5px/1.5 var(--ui);color:var(--sas)}
+.cnote{font:400 11.5px/1.6 var(--ui);color:var(--ink-2);background:var(--mark-bg);
+  border-radius:5px;padding:6px 9px;margin:6px 0 0}
+.ctab .fix{font:400 11px/1.55 var(--ui);color:var(--refut);background:var(--refut-bg);
+  border-radius:4px;padding:4px 7px;margin-top:5px;max-width:340px}
+.cxref{font:400 11.5px/1.6 var(--ui);color:var(--ink-2);margin-top:7px}
+.cxref b{color:var(--ink)}
+.leadgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:7px;margin-top:10px}
+.lead{border:1px solid var(--rule);border-radius:7px;padding:8px 10px;background:var(--raised)}
+.lead.have{background:var(--sunken);opacity:.72}
+.lead .nm{font:600 12px/1.4 var(--ui)}
+.lead .src{font:400 10.5px/1.5 var(--ui);color:var(--ink-3);margin-top:2px}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="htop">
+      <div>
+        <h1>Benchmark audit</h1>
+        <p class="sub">
+      Every row is a score some paper reported on this benchmark, with the evidence that was
+      checked against the paper's own text. <b>clean</b> means the number has a verified quote, a
+      binding to this benchmark, and an attribution check that passed; <b>unverified</b> means
+      something could not be established; <b>refuted</b> means a check found it wrong, and the
+      reason is shown. A <span style="color:var(--accent);font-weight:700">★</span> marks a usable
+      <b>multi-agent</b> comparator and a <span class="sasname" style="font-weight:700">◆</span> a
+      usable <b>single-agent</b> one — both have verified evidence and a repository that was probed
+      and found to implement them, and they are counted apart because beating a multi-agent system
+      and beating a single agent are different claims. Click any row to read the
+      evidence. The hollow <span style="color:var(--ink-3)">☆</span> beside a method name is
+      yours: click it to follow that system on every benchmark it appears on, and the one beside
+      the title to put the benchmark on your shortlist.
+      Benchmarks tagged <span class="audtag">audited</span> were re-read against every paper and
+      its code; their rows show that audit's verdict, corrections and holds in place of the labels
+      above.
+        </p>
+      </div>
+      <div class="hright">
+        <div class="totals" id="totals"></div>
+        <div id="starsync" class="starsync"></div>
+        <div id="suggest"></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Views">
+    <button data-view="audit" class="on">Audit<span class="n" id="tabn1"></span></button>
+    <button data-view="cand">Candidate set<span class="n" id="tabn2"></span></button>
+  </nav>
+
+  <div class="layout" id="auditview">
+    <nav class="rail" id="rail" aria-label="Benchmarks">
+      <h2>Benchmarks <span id="bmcount"></span></h2>
+      <input id="q" type="search" placeholder="filter by name…" aria-label="Filter benchmarks">
+      <div class="rail-cols">
+        <div class="rail-col" id="railbench"></div>
+        <div class="rail-col" id="railown"></div>
+      </div>
+    </nav>
+    <main class="panel" id="panel"></main>
+  </div>
+  <div id="candview" hidden>
+    <div class="chead" id="chead"></div>
+    <div class="layout">
+      <nav class="rail" id="crail" aria-label="Shortlisted benchmarks">
+        <h2>Shortlist <span id="cbmcount"></span></h2>
+        <input id="cq" type="search" placeholder="filter by name…" aria-label="Filter shortlist">
+        <div class="grpby"><button data-grp="domain">by domain</button><button data-grp="flat">one list</button></div>
+        <div class="rail-cols">
+          <div class="rail-col" id="crailbench"></div>
+          <div class="rail-col" id="crailown"></div>
+        </div>
+      </nav>
+      <main class="panel" id="cpanel"></main>
+    </div>
+    <div id="cleads"></div>
+  </div>
+</div>
+
+<script>
+const DATA = /*__DATA__*/;
+// The shortlist shown in the Candidate set tab: the starred benchmarks and methods, resolved
+// against the audit data. Null when the page was built without a candidate set, and the tab says
+// so rather than rendering an empty set that looks like a finding.
+const CAND = /*__CAND__*/null;
+
+// ---- comments -------------------------------------------------------------
+// Anchored by identity, never by the `g0r3` ids the renderer hands out: those are positional, so
+// one extra row from a re-audit slides every comment below it onto somebody else's number.
+let COMMENTS = [], CMT_OK = true;
+// Per benchmark AND per row. Most of what a reader wants to say is about one row: this score is
+// off the benchmark's metric, this repository is a name collision, this is a benchmark sitting in
+// the method column. So the note attaches to the row. A row note must not be buried where nobody
+// finds it, so the row carries its own count, and every row note is repeated in the benchmark's
+// thread under the method it is about. Nothing is reachable only by opening a row.
+const cmtFor = bench => COMMENTS.filter(c => (c.benchmark || null) === (bench || null));
+// Identity, not position, and deliberately not the score. `g0r3` is assigned at render time, so a
+// single row added by a re-audit slides every id below it onto somebody else's number. And a note
+// that says "this number is wrong" has to outlive the number being corrected, or it detaches at
+// the one moment it matters -- when someone has acted on it. Method name plus the paper the row
+// came from is what stays put.
+// `rkm` is the name a row had before the publication audit renamed it, so its notes stay on it.
+const rowKey = (b, r) => [b.name, r.rkm || r.m || "", r.arxiv || r.pk || ""].join("␟");
+const cmtForRow = key => COMMENTS.filter(c => c.row === key);
+const openOn = key => cmtForRow(key).filter(c => !c.resolved).length;
+// One implementation, because there are FOUR row templates -- the main row, a variant of it, a
+// collapsed baseline, and a variant of that -- and a reviewer has no idea which one they are
+// looking at. Putting the control on only the template that was open at the time is how a feature
+// ends up working on three rows out of seven.
+function noteBtn(b, r) {
+  const k = rowKey(b, r), n = cmtForRow(k).length, o = openOn(k);
+  return `<button class="rnote ${n ? "has" : ""} ${o ? "openn" : ""}" data-note="${esc(k)}"
+    title="${n ? n + ` note${n > 1 ? "s" : ""} on this row` + (o ? `, ${o} open` : ", all handled")
+              : "Something wrong with this row? Say so here"}">💬${n ? " " + n : ""}</button>`;
+}
+// A browser with storage disabled, or a page opened from a file:// URL under a strict policy,
+// throws on localStorage rather than returning null. A name field is not worth a blank page.
+// Who is commenting, without a login. Asking for a name on every comment is a field nobody fills
+// in twice, and an unsigned comment is not much use when the point is knowing who disagreed. So
+// it is a choice made once and remembered. PEOPLE holds names offered as one-click choices; it is
+// empty here, and the picker always offers "someone else", which asks for a name. A deployment
+// with a known group of readers can list them.
+const PEOPLE = [];
+const who = () => { try { return localStorage.getItem("audit_author") || ""; } catch (e) { return ""; } };
+const setWho = v => { try { localStorage.setItem("audit_author", v); } catch (e) {} };
+
+// Wires just the identity controls inside `root`. Split out of wireComments so a who-bar that was
+// replaced in place can be made live again without re-wiring (or re-rendering) anything else.
+function wireWho(root) {
+  if (!root) return;
+  root.querySelectorAll(".whopick").forEach(b => {
+    b.onclick = e => {
+      e.stopPropagation();
+      let v = b.dataset.who;
+      if (v === "__other") { v = (prompt("Your name?") || "").trim(); if (!v) return; }
+      setWho(v);
+      document.querySelectorAll(".whobar").forEach(bar => { bar.outerHTML = whoBar(); });
+      document.querySelectorAll(".whobar").forEach(bar => wireWho(bar.parentElement || bar));
+      totals();
+    };
+  });
+  root.querySelectorAll(".whoswap").forEach(b => {
+    b.onclick = e => {
+      e.stopPropagation(); setWho("");
+      document.querySelectorAll(".whobar").forEach(bar => { bar.outerHTML = whoBar(); });
+      document.querySelectorAll(".whobar").forEach(bar => wireWho(bar.parentElement || bar));
+      totals();
+    };
+  });
+}
+
+function whoBar() {
+  const me = who();
+  return `<div class="whobar">${me
+    ? `commenting as <b>${esc(me)}</b> <button class="whoswap">not you?</button>`
+    : `<span>You are:</span>` + PEOPLE.map(p =>
+        `<button class="whopick" data-who="${esc(p)}">${esc(p)}</button>`).join("") +
+      `<button class="whopick" data-who="__other">someone else…</button>`}</div>`;
+}
+
+// Relative to whatever URL this page is served from. Behind a reverse proxy the page can live
+// under a path prefix, and an absolute "/api/comments" would leave that prefix behind and hit the
+// host root -- which is a 404 that looks exactly like "comments are turned off".
+const API = p => new URL(p, document.baseURI).toString();
+
+async function cmtLoad() {
+  try {
+    const r = await fetch(API("api/comments"), { cache: "no-store" });
+    if (!r.ok) throw 0;
+    COMMENTS = (await r.json()).comments || [];
+    CMT_OK = true;
+  } catch (e) {
+    // The page is also read as a downloaded file, where there is no server to talk to. Say so
+    // rather than showing a comment box that quietly throws the note away.
+    COMMENTS = []; CMT_OK = false;
+  }
+}
+
+async function cmtPost(body) {
+  const r = await fetch(API("api/comments"), {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body) });
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.statusText);
+  COMMENTS.push((await r.json()).comment);
+}
+
+async function cmtResolve(id, resolved) {
+  await fetch(API("api/comments/resolve"), {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id, resolved, author: who() }) });
+  const c = COMMENTS.find(x => x.id === id);
+  if (c) c.resolved = resolved;
+}
+
+// Everything in `list`, plus every reply that hangs off it, however deep. Each caller selects
+// the comments it owns by a property the REPLY does not necessarily share -- the suggestions box
+// selects `kind === "suggest"`, a row thread selects its row key -- so a reply that matched its
+// parent but not the filter was dropped from the render and simply never appeared.
+function withReplies(list) {
+  const out = list.slice(), have = new Set(list.map(c => c.id));
+  for (let grew = true; grew; ) {
+    grew = false;
+    COMMENTS.forEach(c => {
+      if (c.parent && have.has(c.parent) && !have.has(c.id)) {
+        have.add(c.id); out.push(c); grew = true;
+      }
+    });
+  }
+  return out;
+}
+
+function cmtRender(list) {
+  list = withReplies(list);
+  // Threaded: a reply sits under what it answers, so a disagreement and its resolution stay
+  // together instead of being two entries whose relationship is guessed from their timestamps.
+  const kids = {};
+  list.forEach(c => { if (c.parent) (kids[c.parent] = kids[c.parent] || []).push(c); });
+  const one = (c, depth) => `<div class="cmt ${c.resolved ? "resolved" : ""}"
+       style="margin-left:${depth * 22}px">
+    <span class="who">${esc(c.author)}</span><span class="when">${esc(c.at)}</span>
+    <button class="act" data-reply="${c.id}">reply</button>
+    <button class="act" data-resolve="${c.id}" data-to="${c.resolved ? "0" : "1"}">${
+      c.resolved ? "reopen" : "mark handled"}</button>
+    <div class="what">${esc(c.text)}</div>
+    <div class="replyhere" id="rh-${c.id}"></div></div>` +
+    (kids[c.id] || []).map(k => one(k, depth + 1)).join("");
+  return list.filter(c => !c.parent).map(c => one(c, 0)).join("");
+}
+
+function wireComments(root) {
+  if (!root) return;
+  // Saying who you are must not re-render the page. panel() rebuilds the table -- and the comment
+  // box with it, so text typed before signing would be destroyed by the act of identifying
+  // yourself, and the sensible order is write first, sign second. Only the who-bars are swapped,
+  // in place, and re-wired.
+  const refreshWho = () => {
+    document.querySelectorAll(".whobar").forEach(bar => {
+      bar.outerHTML = whoBar();
+    });
+    document.querySelectorAll(".whobar").forEach(bar => wireWho(bar.parentElement || bar));
+    totals();
+  };
+  root.querySelectorAll(".whopick").forEach(b => {
+    b.onclick = e => {
+      e.stopPropagation();
+      let v = b.dataset.who;
+      if (v === "__other") { v = (prompt("Your name?") || "").trim(); if (!v) return; }
+      setWho(v); refreshWho();
+    };
+  });
+  root.querySelectorAll(".whoswap").forEach(b => {
+    b.onclick = e => { e.stopPropagation(); setWho(""); refreshWho(); };
+  });
+  root.querySelectorAll("[data-reply]").forEach(b => {
+    b.onclick = e => {
+      e.stopPropagation();
+      const slot = root.querySelector("#rh-" + b.dataset.reply);
+      if (!slot) return;
+      if (slot.innerHTML) { slot.innerHTML = ""; return; }
+      // A reply inherits its anchor from what it ANSWERS, never from the container it is drawn
+      // in. `.cmtsec` carries no `data-bench`, so a reply that read its anchor from the container
+      // would be posted with `benchmark: null` -- stored fine, attached to nothing, and invisible
+      // under the benchmark it answered.
+      const par = COMMENTS.find(c => c.id === b.dataset.reply);
+      slot.innerHTML = cmtForm(par ? par.benchmark : null, par ? par.kind : "note",
+                               b.dataset.reply, par ? par.row : null);
+      wireComments(slot);
+    };
+  });
+  root.querySelectorAll("[data-resolve]").forEach(b => {
+    b.onclick = async e => {
+      e.stopPropagation();
+      await cmtResolve(b.dataset.resolve, b.dataset.to === "1");
+      suggestBox(); panel();
+    };
+  });
+  root.querySelectorAll(".cmtbox").forEach(box => {
+    // The box sits inside a row whose own click opens the evidence drawer, so every control here
+    // has to stop there or typing a comment closes the thing being commented on.
+    box.onclick = e => e.stopPropagation();
+    const ta = box.querySelector("textarea");
+    const cancel = box.querySelector(".cancel");
+    if (cancel) cancel.onclick = () => { ta.value = ""; };
+    const send = box.querySelector(".send");
+    if (!send) return;
+    send.onclick = async () => {
+      const text = ta.value.trim();
+      if (!text) return;
+      if (!who()) { alert("Say who you are first — the buttons above the box."); return; }
+      send.disabled = true; send.textContent = "Posting…";
+      try {
+        await cmtPost({ text, author: who(), kind: box.dataset.kind,
+                        benchmark: box.dataset.bench || null,
+                        row: box.dataset.row || null,
+                        parent: box.dataset.parent || null });
+        suggestBox(); panel();
+      } catch (err) {
+        send.disabled = false; send.textContent = "Post";
+        alert("Could not save the comment: " + err.message);
+      }
+    };
+  });
+}
+
+
+function cmtForm(bench, kind, parent, row) {
+  if (!CMT_OK) return `<div class="cmtoff">Comments need the review server —
+    run <code>python monitor/web/serve.py</code> and open the page it serves.
+    Read-only for now.</div>`;
+  const ph = kind === "suggest"
+      ? "Which benchmark should be added, and why? A link or arXiv id helps."
+      : parent ? "Reply…"
+      : row ? "What is wrong with this row? The score, the method type, the repository, the metric…"
+      : "What looks wrong here, or what should be checked?";
+  return `<div class="cmtbox ${parent ? "isreply" : ""}" data-bench="${esc(bench || "")}"
+       data-kind="${esc(kind || "note")}" data-parent="${esc(parent || "")}"
+       data-row="${esc(row || "")}">
+
+    <textarea placeholder="${ph}"></textarea>
+    ${parent ? "" : whoBar()}
+    <div class="row"><button class="send">Post</button>
+      <button class="cancel">Cancel</button></div></div>`;
+}
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// Two views over ONE renderer. The audit view is the corpus; the shortlist view is the benchmarks
+// a human picked, carrying only their starred opponents and the scores that were settled against
+// the papers. They render through the same functions on purpose: a second copy of the row
+// template is a second place for the two to disagree about what a score means. Each view keeps
+// its own selection and its own filter, so switching tabs does not move the other one.
+const CANDDATA = (CAND && CAND.benchmarks) ? CAND.benchmarks : [];
+const VIEWS = {
+  audit: { data: () => DATA, cur: 0, filter: "", metric: null,
+           panel: "#panel", bench: "#railbench", own: "#railown", count: "#bmcount" },
+  cand:  { data: () => CANDDATA, cur: 0, filter: "", metric: null,
+           panel: "#cpanel", bench: "#crailbench", own: "#crailown", count: "#cbmcount" },
+};
+let V = VIEWS.audit;
+const CUR = () => V.data()[V.cur];
+VIEWS.audit.cur = Math.max(0, DATA.findIndex(b => (b.n_comparators || 0) > 0));
+const anyCmp = b => (b.n_comparators || 0) + (b.n_sas || 0);
+// Tiers that are OUT, not merely low. `M` is "the strongest published result here is a plain
+// model", so no scaffolding advantage exists to measure in either direction; `X` is out of scope.
+// Such a benchmark is still audited and still shown -- the rows behind it are evidence either
+// way -- but it is not a candidate ranked last: it is excluded, and a reader scanning the rail
+// for something to run should be able to see that without opening the card.
+const EXCLUDED_TIERS = new Set(["M", "X"]);
+// The audit's verdict that a benchmark is out of scope, or topped by a plain model with no
+// scaffolding advantage to measure. It belongs on the audit list, where it is the page's own
+// finding. It does NOT belong on the shortlist: a benchmark is there because a human put it
+// there, and marking their pick "skip" is the page arguing with the reader rather than informing
+// them. The tier and its reason still show in the panel head, so nothing is hidden -- only the
+// dimming and the tag, which read as "this has already been decided for you", come off.
+const isSkip = b => V !== VIEWS.cand && EXCLUDED_TIERS.has(String(b.tier || "").toUpperCase());
+const filt = { st: new Set(), ty: new Set(), cmp: false, sas: false, cmpo: false, off: false, marked: false };
+
+// Stars only: on the METHOD, and on the BENCHMARK. There is no per-row flag: every row already
+// carries a star on its method, and a second marker on the same line that does not follow the
+// system would be one too many.
+
+// Two things are worth keeping, and they are not the same thing, so they are two sets.
+//
+//   a BENCHMARK "this one is worth running". Survives a re-audit that renumbers every row and
+//              is what the shortlist is actually made of.
+//   a METHOD   "track this system wherever it appears". A comparator worth re-running shows up on
+//              several benchmarks, and a mark that only lives on one of them loses that.
+//
+// Kept apart rather than folded into one starred-things list: a starred benchmark with no starred
+// methods means something ("worth running, opponent not picked yet") and so does the reverse.
+const bmarks = new Set(JSON.parse((() => { try { return localStorage.getItem("audit_bmarks") || "[]"; } catch (e) { return "[]"; } })()));
+const mmarks = new Set(JSON.parse((() => { try { return localStorage.getItem("audit_mmarks") || "[]"; } catch (e) { return "[]"; } })()));
+// Stars live on the server as well as in this browser. localStorage stays as the immediate
+// write -- the star has to light up on click whether or not the network is there -- and the
+// server copy is what makes the shortlist survive a cleared cache, a second machine, or the page
+// being rebuilt. The reason this matters more than it sounds: a star is the one thing on this
+// page that cannot be recomputed from the papers. Everything else is evidence; this is judgement.
+// Which column a benchmark sits in, when the reviewer disagrees with the automatic split. The
+// columns default to "has an opponent" / "has none", which is right most of the time and is a
+// judgement the reviewer is entitled to overrule: a benchmark whose only opponent they do not
+// believe belongs in the pending column, and one they intend to find an opponent for belongs in
+// the shortlist. Stored beside the stars, and for the same reason -- it cannot be recomputed.
+const moved = new Map(JSON.parse((() => { try { return localStorage.getItem("audit_moved") || "[]"; } catch (e) { return "[]"; } })()));
+// Which column a benchmark belongs in: the reviewer's override if they set one, otherwise
+// whether anything can be run against it.
+const sideOf = b => moved.get(b.name) || ((b.rows || []).length ? "ready" : "pending");
+// Flat list or grouped by domain. Flat is the right default when you are looking for one
+// benchmark you already have in mind; grouped is the right one when you are choosing what to run.
+let candGroupBy = (() => { try { return localStorage.getItem("audit_groupby") || "domain"; } catch (e) { return "domain"; } })();
+function saveMoved() {
+  try { localStorage.setItem("audit_moved", JSON.stringify([...moved])); } catch (e) {}
+  pushStars();
+}
+let STAR_SYNC = "local";                  // local | synced | offline
+function pushStars() {
+  fetch(API("api/stars"), {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({benchmarks: [...bmarks], methods: [...mmarks],
+                          moved: [...moved], author: who()}),
+  }).then(r => { STAR_SYNC = r.ok ? "synced" : "offline"; starNote(); })
+    .catch(() => { STAR_SYNC = "offline"; starNote(); });
+}
+function saveBmarks() { try { localStorage.setItem("audit_bmarks", JSON.stringify([...bmarks])); } catch (e) {} pushStars(); }
+function saveMmarks() { try { localStorage.setItem("audit_mmarks", JSON.stringify([...mmarks])); } catch (e) {} pushStars(); }
+
+// On load the two copies are reconciled by UNION, once, and the result pushed back. Union rather
+// than last-write-wins because the failure that matters is losing a star: a set that came from a
+// browser the server has never seen is not stale, it is unsynced, and treating it as stale would
+// throw away exactly the work this is meant to protect. An unstar made on another machine will
+// come back once, and can be undone; a star silently dropped cannot be recovered at all.
+function loadStars() {
+  return fetch(API("api/stars"), { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d) { STAR_SYNC = "offline"; return; }
+    const nb = (d.benchmarks || []).filter(x => !bmarks.has(x)).length;
+    const nm = (d.methods || []).filter(x => !mmarks.has(x)).length;
+    (d.benchmarks || []).forEach(x => bmarks.add(x));
+    (d.methods || []).forEach(x => mmarks.add(x));
+    (d.moved || []).forEach(([k, v]) => { if (!moved.has(k)) moved.set(k, v); });
+    STAR_SYNC = "synced";
+    // Only write back when this browser actually adds something the server does not have;
+    // otherwise every page load rewrites the file for nothing.
+    const extra = [...bmarks].length !== (d.benchmarks || []).length ||
+                  [...mmarks].length !== (d.methods || []).length;
+    if (extra) pushStars();
+    else if (nb + nm) starNote();
+  }).catch(() => { STAR_SYNC = "offline"; });
+}
+
+function starNote() {
+  const el = $("#starsync");
+  if (!el) return;
+  el.className = "starsync " + STAR_SYNC;
+  el.textContent = STAR_SYNC === "synced" ? `★ ${bmarks.size} benchmarks · ${mmarks.size} methods · saved on the server`
+                 : STAR_SYNC === "offline" ? `★ ${bmarks.size} · ${mmarks.size} — this browser only, the server did not answer`
+                 : `★ ${bmarks.size} · ${mmarks.size}`;
+}
+// A method is one string across the corpus. Normalised, because `ReFT-r1` and `ReFT‑r1` (non-ASCII
+// hyphen) are the same system and a mark that misses one of them is worse than no mark.
+const mmKey = m => String(m || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+const isBmarked = b => bmarks.has(b.name);
+const isMmarked = m => mmarks.has(mmKey(m));
+// Which metric group is on screen. HLE carries six of them -- accuracy, pass, score, unspecified,
+// f1, "iteration gain" -- and stacking all six vertically, each with its own band headers, is how
+// 76 rows became a dozen layers you have to scroll past. One at a time, the benchmark's own metric
+// first, the rest one click away.
+let curMetric = null;
+
+// The status cell. A row the publication audit reviewed carries the audit's own verdict (`ast`);
+// `st` stays one of the three buckets every count, fold and sort on this page is built on.
+function stPill(r) {
+  if (!r.pa) return `<span class="st ${r.st}">${r.st}</span>`;
+  // A row of a row check keeps the page's own three words. What the check did to the
+  // row (a correction, a hold, a row that was not there before) is in the drawer, not in the label.
+  if (r.pa.kind === "row_check")
+    return `<span class="st ${r.st}"${r.pa.summary ? ` title="${esc(r.pa.summary)}"` : ""}>${r.st}</span>`;
+  return `<span class="st ${r.st} aud" title="publication audit: ${esc(r.ast)}${
+    r.pa.summary ? " — " + esc(r.pa.summary) : ""}">${esc(String(r.ast || r.st).replace(/_/g, " "))}</span>`;
+}
+
+// What the publication audit found on this benchmark, above everything else in the panel.
+function auditBox(b) {
+  const a = b.audit;
+  if (!a) return "";
+  // A row check: every row read against its paper, rows regrouped by frame, results the page
+  // lacked added. It is done by AI readers with a second independent reading, and the box says
+  // so -- a reader has to know what kind of check stands behind the labels.
+  if (a.kind === "row_check")
+    return `<div class="auditbox"><b>Rows checked against the papers</b> —
+      ${a.reviewed} of ${a.total} rows carry the check's verdict${a.added ? `, ${a.added} of them added from
+      papers or configurations the page lacked` : ""}${a.left ? `; ${a.left} folded rows were not re-read` : ""}.
+      Tabs are frames: a row is ranked only against rows on the same split, subset and setting.
+      ${a.summary ? `<div class="note" style="margin-top:5px">${esc(a.summary)}</div>` : ""}
+      <div class="note" style="margin-top:5px">The check was done by AI readers, each finding re-read
+      by a second one; a person has not reviewed it yet. Open a row to see the quote it rests on.</div>
+      ${a.prior ? `<div class="note" style="margin-top:5px">Earlier review of this benchmark (papers and
+      code): ${esc(a.prior)}</div>` : ""}</div>`;
+  const done = a.status === "reviewed" || a.status === "reviewed_with_holds";
+  return `<div class="auditbox"><b>Re-audited against the papers and code</b> —
+    ${done ? "every starting record reviewed" : "in progress"}: ${a.reviewed} of ${a.total} rows
+    here carry the audit's verdict${a.reviewed < a.total ? ", the rest still show the extraction's" : ""}.
+    ${a.status === "reviewed_with_holds" ? "Some records keep <b>holds</b> — open a row to read them." : ""}
+    ${a.summary ? `<div class="note" style="margin-top:5px">${esc(a.summary)}</div>` : ""}
+    <div class="note" style="margin-top:5px">The audit also recorded every other cell of these
+    papers' tables; they are not shown here, which keeps one headline result per paper.</div></div>`;
+}
+
+function counts(rows) {
+  const c = { clean: 0, unverified: 0, refuted: 0 };
+  rows.forEach(r => c[r.st]++);
+  return c;
+}
+
+function suggestBox() {
+  // One place, in the header, rather than repeated under every benchmark. A benchmark the page
+  // lacks is by definition not on any benchmark's panel.
+  const open = COMMENTS.filter(c => c.kind === "suggest" && !c.resolved).length;
+  $("#suggest").innerHTML = `<details class="sugg">
+    <summary>&#xFF0B; Suggest a benchmark${open ? ` <b>${open}</b>` : ""}</summary>
+    <div class="inner">${cmtRender(COMMENTS.filter(c => c.kind === "suggest"))}
+      ${cmtForm(null, "suggest")}</div></details>`;
+  wireComments($("#suggest"));
+}
+
+function totals() {
+  // The corpus in one line. A reader needs to know what the whole set looks like before picking
+  // one benchmark out of it.
+  const nb = DATA.length;
+  const rows = DATA.reduce((a, b) => a + b.rows.length, 0);
+  const comp = DATA.reduce((a, b) => a + (b.n_comparators || 0), 0);
+  const sas = DATA.reduce((a, b) => a + (b.n_sas || 0), 0);
+  const withC = DATA.filter(b => b.n_comparators || b.n_sas).length;
+  const papers = DATA.reduce((a, b) => a + (b.papers || 0), 0);
+  // The header counts what the audit found. Counts and costs of a deployment's own runs belong to
+  // a per-benchmark decision; in the header they would read as the headline result of the audit,
+  // which they are not. The result is how many of these benchmarks can host a comparison at all.
+  $("#totals").innerHTML = `
+    <div class="t"><div class="tv">${nb}</div><div class="tl">benchmarks</div></div>
+    <div class="t"><div class="tv">${rows.toLocaleString()}</div>
+      <div class="tl">rows from<br>${papers.toLocaleString()} papers</div></div>
+    <div class="t acc"><div class="tv">${comp}<span class="kv2"> + ${sas}</span></div>
+      <div class="tl">★ multi-agent + ◆ single-agent<br>opponents on ${withC} benchmarks</div></div>`;
+}
+
+// A benchmark other groups adopted and a results table a paper shipped with itself are two
+// different objects, and mixing them in one list is how "52 opponents" reads as 52 independent
+// results. The second kind is not worthless -- a multi-agent system with running code is an
+// opponent whoever reported it -- but a reader has to be told which list they are in before the
+// scores mean anything.
+const isOwnSet = b => b.legitimacy === "single_paper_evalset";
+
+function railGroup(el, list, title, why) {
+  if (!list.length) return;
+  const h = document.createElement("div");
+  h.className = "railsec";
+  h.innerHTML = `<span>${esc(title)}</span><i>${list.length}</i>` +
+                (why ? `<em>${esc(why)}</em>` : "");
+  el.appendChild(h);
+  list.forEach(([b, i]) => {
+    const c = counts(b.rows), t = b.rows.length;
+    // MAS and SAS counted apart, never summed. A single-agent system with running code is a real
+    // opponent, but it is not the same claim as beating a multi-agent one, and one number covering
+    // both would let the weaker comparison stand in for the stronger.
+    // On the shortlist every row IS an opponent -- that is what the list is -- so the badge counts
+    // what is shown and says what kind. `cmp` is only set by the audit's own admission stage, and
+    // rows that arrived by a star or were established by hand never went through it; counting only
+    // `cmp` would advertise "no comparator" above a list of comparators.
+    const isMas = r => r.cmp === "mas" || r.mas === true || r.t === "multi_agent";
+    const nM = b.rows.filter(isMas).length;
+    const nS = V === VIEWS.cand ? b.rows.length - nM : b.rows.filter(r => r.cmp === "sas").length;
+    const btn = document.createElement("button");
+    btn.className = "bm" + (isSkip(b) ? " excluded" : "") + (isBmarked(b) ? " starred" : "");
+    if (isSkip(b)) btn.title = b.name + "\n\nExcluded: " + (b.tier_reason || b.tier);
+    btn.setAttribute("aria-current", i === V.cur ? "true" : "false");
+    // The rail label is abbreviated by construction; the full name has to be one hover away.
+    // On the shortlist the provenance rides along, because it decides what counts as an opponent
+    // on that benchmark: a starred pick shows the methods its reviewer starred, a benchmark named
+    // in a comment shows whatever the audit admitted.
+    const _rk = (V === VIEWS.cand && CAND && CAND.domains && CAND.domains[b.name]) || null;
+    btn.title = b.name
+      + (_rk && Object.keys(_rk.parts || {}).length
+          ? `\n\nRanked here because: ${Object.keys(_rk.parts).join("; ")}` : "")
+      + (b.pick ? `\n\n${b.pick === "starred"
+      ? "Starred — you picked this benchmark and the methods on it"
+      : "Named in a comment — audited afterwards, opponents are the ones the audit admitted"}` : "");
+    btn.innerHTML =
+      // The name is wrapped so it, and not the citation count, is what gives way when the SKIP
+      // tag takes room: `.nm` is a flex row, and a bare text node beside two fixed items would
+      // push the citation count off the end of the button.
+      `<span class="nm">${isSkip(b) ? '<span class="skiptag">skip</span>' : ""}` +
+      (b.audit ? `<span class="audtag" title="re-audited against the papers and code: ${
+        b.audit.reviewed} of ${b.audit.total} rows">audited</span>` : "") +
+      `<i class="nmt">${esc(b.short)}</i>` +
+      `<span class="ct">${b.citers != null ? b.citers.toLocaleString() + " cit" : t}</span></span>` +
+      `<span class="bar">` +
+        `<i class="c" style="width:${c.clean / t * 100}%"></i>` +
+        `<i class="u" style="width:${c.unverified / t * 100}%"></i>` +
+        `<i class="r" style="width:${c.refuted / t * 100}%"></i>` +
+      `</span>` +
+      // A comment is the only thing on this page a person put there by hand. The count sits on
+      // the rail, and an unresolved one is coloured, so "somebody raised something here and it is
+      // still open" is visible from the list without opening the benchmark.
+      (() => { const n = cmtFor(b.name).length, o = cmtFor(b.name).filter(c => !c.resolved).length;
+               return n ? `<span class="bcmt ${o ? "open" : ""}" title="${o ? o + " open of " + n : n} comment${n > 1 ? "s" : ""}">💬 ${n}</span>` : ""; })() +
+      (V === VIEWS.cand
+        ? `<button class="colmv" data-mv="${esc(b.name)}" title="${sideOf(b) === "ready"
+             ? "move to “No opponent yet” — you do not accept the opponent it has"
+             : "move to the candidate set — you intend to run it anyway"}">${
+             sideOf(b) === "ready" ? "↓ set aside" : "↑ add to set"}</button>`
+        : "") +
+      `<span class="cmp ${(nM || nS) ? "" : "none"}">${
+          (nM || nS)
+            ? [nM ? `<b>★ ${nM} MAS</b>` : "", nS ? `<b class="sas">◆ ${nS} ${V === VIEWS.cand ? "agent" : "SAS"}</b>` : ""]
+                .filter(Boolean).join(" ")
+            : "no comparator"}</span>`;
+    btn.onclick = () => { V.cur = i; curMetric = null; rail(); panel(); };
+    const mv = btn.querySelector(".colmv");
+    if (mv) mv.onclick = e => {
+      e.stopPropagation();          // moving a benchmark is not selecting it
+      const now = sideOf(b);
+      // An override is only stored when it disagrees with the default, so a benchmark that later
+      // gains an opponent stops being pinned rather than staying where a stale click put it.
+      const want = now === "ready" ? "pending" : "ready";
+      if (want === ((b.rows || []).length ? "ready" : "pending")) moved.delete(b.name);
+      else moved.set(b.name, want);
+      saveMoved(); rail();
+    };
+    el.appendChild(btn);
+  });
+}
+
+function rail() {
+  // Two columns, one per kind, side by side rather than one list flowing through both. They are
+  // different objects and the reader has to know which one they are looking at before any score on
+  // it means anything -- and on an own evaluation set that is not a nuance: every comparator on
+  // such a set is reported by the set's own authors. Not one is independent.
+  const bench = $(V.bench), own = $(V.own);
+  bench.innerHTML = own.innerHTML = "";
+  // Something to measure against first, then reach. A benchmark with no opponent cannot host the
+  // comparison this page exists to support, however heavily it is cited -- so it sorts below one
+  // that can, and citations decide the order inside each half.
+  const D = V.data();
+  const shown = D.map((b, i) => [b, i])
+    .filter(([b]) => !V.filter || b.name.toLowerCase().includes(V.filter))
+    .sort((a, x) => ((isSkip(a[0]) ? 1 : 0) - (isSkip(x[0]) ? 1 : 0))
+                 || ((anyCmp(x[0]) ? 1 : 0) - (anyCmp(a[0]) ? 1 : 0))
+                 || ((x[0].n_comparators ? 1 : 0) - (a[0].n_comparators ? 1 : 0))
+                 || ((x[0].citers || 0) - (a[0].citers || 0)));
+  // On the corpus the question is "how many benchmarks"; on the shortlist it is "how many can I
+  // actually run", which is not the list length but the list length minus the pending column.
+  // Both numbers, named.
+  if (V === VIEWS.cand) {
+    const nReady = shown.filter(([b]) => sideOf(b) === "ready").length;
+    const nPend = shown.length - nReady;
+    $(V.count).textContent = `${nReady} candidate${nReady === 1 ? "" : "s"}`
+      + (nPend ? ` · ${nPend} not scheduled` : "")
+      + (V.filter ? ` (of ${D.length})` : "");
+  } else {
+    $(V.count).textContent = V.filter ? `${shown.length}/${D.length}` : D.length;
+  }
+
+  // No note above the list explains the dimming: each dimmed entry already carries the fact in
+  // its own tier chip and hover text.
+  // The two columns split on whatever distinction matters for the list being shown. On the corpus
+  // that is benchmark vs own evaluation set, because a score on a set only its authors report is
+  // a different kind of claim. On the shortlist almost nothing is an own set, so the split there
+  // is whether the comparison can be run.
+  if (V === VIEWS.cand) {
+    // Split on whether the experiment can actually be run, not on how the benchmark got here.
+    // "Named in a comment" is a provenance label, and once such a benchmark has an opponent it
+    // is a candidate like any other -- a column of its own would make the shortlist look
+    // shorter than it is. Provenance stays on the row, where it explains what "opponent" means
+    // there; the columns answer the question a reader actually has.
+    const ready = shown.filter(([b]) => sideOf(b) === "ready");
+    const pending = shown.filter(([b]) => sideOf(b) === "pending");
+    // Grouped by what the benchmark measures, ranked inside each group by how much running it
+    // would tell. The choice this list exists to support is "one per area" -- a result that
+    // holds across domains says something about generalisation; five wins in web agents does not.
+    const DM = (CAND && CAND.domains) || {};
+    const dom = b => (DM[b.name] || {}).domain || "unassigned";
+    const sc = b => (DM[b.name] || {}).score;
+    if (candGroupBy === "domain") {
+      const by = new Map();
+      ready.forEach(e => { const d = dom(e[0]); if (!by.has(d)) by.set(d, []); by.get(d).push(e); });
+      // Bigger groups first, and inside each the highest score first, so the top line of every
+      // block is that domain's leading candidate.
+      [...by.entries()]
+        .sort((a, z) => z[1].length - a[1].length || a[0].localeCompare(z[0]))
+        .forEach(([d, list]) => {
+          list.sort((a, z) => (sc(z[0]) ?? -99) - (sc(a[0]) ?? -99));
+          railGroup(bench, list, d, `${list.length} candidate${list.length > 1 ? "s" : ""}, best first`);
+        });
+    } else {
+      railGroup(bench, ready, "Candidate set", "selected for running a general-purpose agent");
+    }
+    railGroup(own, pending, "Not scheduled to run",
+              "on the shortlist, but not planned — no opponent, or set aside");
+    document.querySelectorAll("#crail .grpby button").forEach(x =>
+      x.classList.toggle("on", x.dataset.grp === candGroupBy));
+    return;
+  }
+  const bs = shown.filter(([b]) => !isOwnSet(b)), os_ = shown.filter(([b]) => isOwnSet(b));
+  railGroup(bench, bs, "Benchmarks", "others have reported on it");
+  railGroup(own, os_, "Own evaluation sets",
+            "only the introducing paper reports on it — every comparator here is its own authors'");
+}
+
+function chip(label, on, cls, fn) {
+  return `<button class="chip ${cls || ""}" aria-pressed="${on}" data-a="${fn}">${label}</button>`;
+}
+
+function visible(rows) {
+  return rows.filter(r =>
+    (!filt.st.size || filt.st.has(r.st)) &&
+    (!filt.ty.size || filt.ty.has(r.t || "?")) &&
+    // The two comparator chips are a UNION, not an intersection: ticking both asks for every
+    // opponent, which is the one reading of "MAS and SAS" a person clicking both could mean.
+    ((!filt.cmp && !filt.sas)
+      || (filt.cmp && r.cmp === "mas") || (filt.sas && r.cmp === "sas")) &&
+    (!filt.cmpo || r.cmp_ok) &&
+    (!filt.off || r.axis === false || (r.own_metrics || []).length || r.disagree) &&
+    (!filt.marked || isMmarked(r.m)));
+}
+
+// How long ago the code was last touched. A comparator whose repository has not moved in two
+// years is a different proposition from one pushed last month -- someone deciding whether to
+// re-run it needs that before they clone anything.
+// A URL is shown only when the repository was ACCEPTED as this method's. Printing it beside a
+// negative verdict reads as an endorsement: R0 means precisely that the paper's own link does NOT
+// implement the method, and `unknown` often means an unrelated namesake.
+function codeNote(r) {
+  // The WORDS come from the data (`rwhy`, `code_note`), written by the audit's exporter, so there
+  // is one definition of what this column says and not a second copy here that drifts from it.
+  // Only the styling and the link are decided here.
+  if (r.rv === "R2" || r.rv === "R1")
+    return `<span class="${r.rv === "R2" ? "ok" : "mid"}">${esc(r.rv)}</span>` +
+           (r.cov ? ` <span class="no" title="how much of the method the repository covers">${esc(r.cov)}</span>` : "") +
+           (r.url ? ` <a class="repolink" href="${/^https?:/.test(r.url) ? esc(r.url) : "https://github.com/" + esc(r.url)}" target="_blank"
+                       rel="noopener" title="${esc(r.url)}">${esc(r.url)}</a>` : "");
+  return `<span class="no">${esc(r.rwhy || "not checked")}</span>`;
+}
+
+function dates(r) {
+  // Three different dates answer three different questions, and a reader cannot use any of them
+  // unless they are told which is which: when the result was published, when the code was last
+  // touched, when the model shipped.
+  const out = [];
+  const when = r.when || (r.year ? String(r.year) : null);
+  if (when) out.push(`<span class="d paper" title="when the paper reporting this number first appeared">${esc(when)}<i>paper</i></span>`);
+  if (r.release) out.push(`<span class="d rel" title="when this model was released${r.maker ? " by " + esc(r.maker) : ""}">${esc(r.release)}<i>released</i></span>`);
+  if (r.pushed) {
+    const d = new Date(r.pushed);
+    // A repository whose last commit predates the paper by years is usually a name collision:
+    // `WAREX` matched `acuminous/warexec`, last touched in 2012, against a 2025 paper. It is NOT
+    // automatically wrong -- an older BASELINE legitimately points at its own original repo, which
+    // is why `Lang2Logic -> donglixp/lang2logic` is five years older and correct. So this is shown,
+    // never used to reject: red where the row is somebody's new method and the gap is over five
+    // years, amber for the rest.
+    const gapMo = (when && r.pushed) ?
+      (new Date(when + "-01") - new Date(r.pushed.slice(0, 7) + "-01")) / 2629800000 : 0;
+    const stale = gapMo > 12 ? (gapMo > 60 && r.band === "other" ? "bad" : "warn") : "";
+    if (!isNaN(d)) {
+      const months = (Date.now() - d) / 2629800000;
+      const cls = r.archived ? "stale" : months > 24 ? "old" : months > 12 ? "mid" : "fresh";
+      out.push(`<span class="d ${cls} ${stale}" title="${stale
+          ? `the repository's last commit is ${Math.round(gapMo/12*10)/10} years OLDER than the paper` +
+            (stale === "bad" ? " — for a new method that usually means the name matched an unrelated project"
+                             : " — normal for an older baseline pointing at its own repository")
+          : "the last commit pushed to the repository"} — ${r.pushed.slice(0,10)}">`
+             + `${esc(r.pushed.slice(0, 7))}<i>code${r.archived ? ", archived" : ""}${
+                 stale === "bad" ? " ⚠" : ""}</i></span>`);
+    }
+  }
+  return out.length ? out.join("") : '<span class="no">—</span>';
+}
+
+function cellTable(r) {
+  // The row as it stands in the paper, with the column the score was taken from highlighted.
+  // A number alone cannot be checked; a number in its column, under its header, in its group, can.
+  if (!r.cell || !(r.cell.columns || []).length) return "";
+  const cs = r.cell.columns;
+  const used = cs.find(x => r.s != null && String(x.value).includes(String(r.s).match(/-?\d+(\.\d+)?/)?.[0]));
+  return `<div class="cell">
+    <div class="cap">${esc(r.cell.caption || "table")}${r.cell.row_group
+      ? ` &nbsp;·&nbsp; row group <b>${esc(r.cell.row_group)}</b>${r.group_bad
+        ? ' <span class="ncmp">aggregate — not this benchmark</span>' : ""}` : ""}</div>
+    <div style="overflow-x:auto"><table><thead><tr>${cs.map(x =>
+      `<th>${x.group && x.group !== x.header ? `<span class="grp">${esc(x.group)}</span>` : ""}
+        <span class="${x.direction === "lower_is_better" ? "dirdn" : x.direction === "higher_is_better" ? "dirup" : ""}">${esc(x.header || "")}</span></th>`).join("")}</tr></thead>
+    <tbody><tr>${cs.map(x => `<td class="${used && x.index === used.index ? "used" : ""}">${esc(x.value)}</td>`).join("")}</tr></tbody>
+    </table></div></div>`;
+}
+
+function otherMetrics(r) {
+  if (!(r.others || []).length) return "";
+  return `<div class="mets">${r.others.map(x =>
+    `<span class="met ${x.paper_defined ? "own" : ""}" title="${x.paper_defined
+      ? "a metric this paper defines itself — not comparable with anything" : ""}">${esc(x.header)} <b>${esc(x.value)}</b>${
+      x.direction === "lower_is_better" ? " ↓" : x.direction === "higher_is_better" ? " ↑" : ""}</span>`).join("")}
+    ${r.own_metrics && r.own_metrics.length ? `<span class="met own">${r.own_metrics.length} defined by this paper</span>` : ""}</div>`;
+}
+
+function claimBlock(r) {
+  const c = r.claim;
+  if (!c || (!c.claim_quote && !c.why_different_measure)) return "";
+  return `<div class="claim">
+    <div class="lab">what the paper claims — its own words, not a verified result</div>
+    ${c.claim_quote ? `<q>${esc(tex(c.claim_quote) || c.claim_quote)}</q>` : `<div class="meta">no claim of superiority found in the paper</div>`}
+    <div class="meta">${c.claims_to_beat ? `beats: ${esc(tex(c.claims_to_beat) || c.claims_to_beat)} · ` : ""}${
+      c.on_what ? `on: ${esc(tex(c.on_what) || c.on_what)} · ` : ""}why a different measure: ${esc(tex(c.why_different_measure || "") || "—")}</div>
+  </div>`;
+}
+
+function evidence(r) {
+  const p = [];
+  const row = (k, v) => p.push(`<div class="evrow"><dt>${k}</dt><dd>${v}</dd></div>`);
+
+  // The publication audit's reading leads: it re-read the paper and the code, so where it and the
+  // extraction's notes below disagree, it is the later and closer reading.
+  if (r.pa) {
+    const a = r.pa;
+    row(a.kind === "row_check" ? "Row check" : "Publication audit", `<div class="note"><b>${esc(String(a.kind === "row_check" ? r.st : (r.ast || a.status)).replace(/_/g, " "))}</b>${
+      a.summary ? " — " + esc(a.summary) : ""}</div>` +
+      (a.loc || a.src ? `<div class="note" style="margin-top:3px">${a.loc ? "Read from " + esc(a.loc) : ""}${
+        /^https?:\/\//.test(a.src || "") ? ` <a class="repolink" href="${esc(a.src)}" target="_blank" rel="noopener">${esc(a.src)}</a>` : ""}</div>` : ""));
+    if ((a.fixes || []).length)
+      row("Corrected", a.fixes.map(x => `<div class="fix">${esc(x.f)}: <s>${esc(x.was)}</s> → <i>${esc(x.now)}</i></div>`).join(""));
+    if ((a.quotes || []).length)
+      row("Quoted", a.quotes.map(q => `<div class="pq">${esc(q.quote)}${q.loc ? ` <span>— ${esc(q.loc)}</span>` : ""}</div>`).join(""));
+    if ((a.holds || []).length)
+      row("Holds", `<ul class="audlist note">${a.holds.map(h => `<li>${esc(h)}</li>`).join("")}</ul>`);
+    if ((a.notes || []).length)
+      row("Caveats", `<ul class="audlist note">${a.notes.map(h => `<li>${esc(h)}</li>`).join("")}</ul>`);
+    if (a.cmp_ok === false && a.cmp_why)
+      row("Comparable?", `<div class="note">No — ${esc(a.cmp_why)}</div>`);
+  }
+
+  if (r.st === "refuted") {
+    row("Why refuted", `<div class="note">${esc(r.anote || r.why)}</div>`);
+  } else if (r.st === "unverified") {
+    row("Not established", `<div class="note">${esc(r.why)}</div>`);
+  }
+
+  // The two caveats that decide usability, with the evidence each rests on. A subset is runnable
+  // -- you run a general-purpose agent on the same part -- but only if the page says which part; a changed
+  // protocol disqualifies, and a reader is entitled to see the sentence it was judged on.
+  (r.caveats || []).forEach(c => {
+    if (c.label === "subset" && (r.fsq || r.fs_ver != null)) {
+      row("Which subset",
+          `<div class="note">${esc(c.why)}.${r.fs_ver === false
+            ? " The check did not establish this from the paper." : ""}</div>` +
+          (r.fsq ? quoteHtml(r.fsq) : "") +
+          (r.fsq_bad ? `<div class="note">The quote above was judged not to support the
+             claim — treat the subset as unestablished rather than as a fact.</div>` : ""));
+    }
+    if (c.label === "protocol changed") {
+      row("What was changed",
+          `<div class="note">${esc(c.why)} — there is no version of running a coding agent that
+           reproduces this comparison, because the task itself was replaced.${r.cp_ver === false
+             ? " Note the check did not verify this against the paper." : ""}</div>` +
+          (r.cpq ? quoteHtml(r.cpq) : "") +
+          (r.cpq_bad ? `<div class="note">The quote above was judged not to support the
+             claim.</div>` : ""));
+    }
+  });
+
+  if (offAxis(r)) {
+    const pm = (CUR() || {}).primary_metric_group || (CUR() || {}).primary_metric;
+    row("Off this benchmark's axis",
+        `<div class="note">The table this number was taken from has no column on
+         ${pm ? `<b>${esc(pm)}</b>` : "this benchmark's own metric"}${r.metric
+           ? `; the row reports <b>${esc(r.metric)}</b>` : ""}. Whatever it measures, it is not
+         that — a warning about comparing it, not a claim that the number is wrong.</div>`);
+  }
+
+  if (r.sq) row("Score quote", quoteHtml(r.sq));
+
+  // The binding chain is not rendered. It is the audit's internal working -- N spans it checked
+  // to satisfy itself the row belongs here -- and for a row that already reads `clean` that
+  // question is settled; the space is better spent on the two facts that decide whether the
+  // number can be RUN against. The binding quote is shown when there is no chain, since then it
+  // is the only thing tying the row to the benchmark.
+  if (!(r.ev && r.ev.length) && r.bq) {
+    row("Binding quote", `<div class="q">${esc(r.bq)}</div>`);
+  }
+
+  if (r.via) row("Bound by", `<span class="note">${r.via === "evidence_chain"
+      ? "a chain of separately verified spans" : "one sentence carrying the whole binding"}</span>`);
+
+  // The strong-reader diff is recorded in the data and deliberately NOT rendered. It answers
+  // "was the second read worth what it cost", which is a question about the audit pipeline;
+  // in a drawer whose every other line is about the BENCHMARK, it read as one more verdict.
+
+  if (r.reviewed) {
+    row("Number read off the paper",
+        `<div class="note">This row carried <b>${esc(String(r.reviewed.was ?? "—").slice(0, 60))}</b>.
+         A reader opened the paper and took <b>${esc(r.reviewed.value)}</b> from${
+         r.reviewed.metric ? ` the <b>${esc(r.reviewed.metric)}</b> column of` : ""} the table
+         below. It is the one number on this page no stage can re-derive, so the line is here to
+         be checked — and the row stays <b>unverified</b> until the ordinary quote and attribution
+         checks run on it.</div>` + quoteHtml(r.reviewed.quote) +
+        (r.reviewed.why ? `<div class="note">${esc(tex(r.reviewed.why) || r.reviewed.why)}</div>` : ""));
+  }
+
+  if (r.review) {
+    // Every one of these was read against the paper by one reader and then sent to a second
+    // reader told to refute it. What the second reader could not refute is printed here with the
+    // line of the paper it rests on, because "withdrawn" without the sentence behind it asks a
+    // reader to take the page's word for it -- which is the thing this page exists not to do.
+    row("Read against the paper",
+        `<div class="note"><b>${esc(r.review.problem || "unusable as a comparator")}</b></div>
+         <div class="q">${esc(tex(r.review.why) || r.review.why)}</div>` +
+        (r.review.correct_value
+          ? `<div class="note">What the paper's own table holds:
+             <b>${esc(r.review.correct_value)}</b> — not written here, because a number no stage
+             can re-derive is one the next sweep would silently disagree with.</div>` : "") +
+        (r.review.was_score && String(r.review.was_score) !== String(r.s)
+          ? `<div class="note">This row carried <b>${esc(String(r.review.was_score))}</b>.</div>` : ""));
+  }
+
+  if (r.mtr) row("Solver or environment", `<div class="note">${esc(r.mtr)}</div>`);
+
+  if (r.rv) {
+    const official = r.official && r.official !== "yes"
+      ? ` <span class="note">— judged <code>${esc(r.official)}</code></span>` : "";
+    row("Code", `<div class="repo"><span class="rv ${esc(r.rv)}">${esc(r.rv)}</span>` +
+      (r.url ? `<a href="${/^https?:/.test(r.url) ? esc(r.url) : "https://github.com/" + esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a>` : "")
+      + official + `</div>` + (r.rwhy ? `<div class="note" style="margin-top:4px">${esc(r.rwhy)}</div>` : "")
+      + (r.code_note ? `<div class="note" style="margin-top:4px">${esc(r.code_note)}</div>` : "")
+      + (r.code_quote ? `<div class="pq">${esc(r.code_quote)} <span>— the repository's README</span></div>` : ""));
+  } else if (r.code_note) {
+    row("Code", `<div class="note">${esc(r.rwhy || "")}${r.rwhy ? " — " : ""}${esc(r.code_note)}</div>`);
+  }
+
+  if (r.pushed) row("Code last pushed",
+    `<span class="note">${esc(r.pushed.slice(0, 10))}` +
+    (r.archived ? " — <b>repository archived</b>" : "") +
+    (r.stars != null ? ` · ${r.stars} stars` : "") + `</span>`);
+  if (r.samp) row("Sampling", `<span class="note">${esc(r.samp)}</span>`);
+  if (r.paper) row("Paper", `<div class="note">${esc(r.paper)}` +
+    (r.arxiv ? ` <a href="https://arxiv.org/abs/${esc(r.arxiv)}" target="_blank" rel="noopener"
+       style="font-family:var(--mono);font-size:11.5px">arXiv:${esc(r.arxiv)}</a>` : "") + `</div>`);
+
+  return `<div class="evbox"><dl style="margin:0">${p.join("")}</dl></div>`;
+}
+
+function rowExtras(r) {
+  return cellTable(r) + otherMetrics(r) + claimBlock(r)
+    + (r.disagree ? `<div class="claim"><div class="lab">column in dispute — left for a human</div>
+        <div class="meta">the extractor read <b>${esc(r.disagree.extracted || r.disagree.recorded_from || "?")}</b>,
+        the aligner names <b>${esc(r.disagree.column_header || r.disagree.aligned_to || "?")}</b>${
+        r.disagree.column_value ? ` at <b>${esc(r.disagree.column_value)}</b>` : ""}${
+        r.disagree.why ? ` — ${esc(r.disagree.why)}` : ""}
+        <span class="note">Neither is evidence about the other, so nothing was rewritten.</span></div></div>` : "")
+    + (r.col_fixed ? `<div class="claim"><div class="lab">column corrected</div>
+        <div class="meta">was <b>${esc(texScore(String(r.was == null ? "" : r.was)))}</b> from <b>${
+          esc(tex(String(r.col_was || "")) || "another column")}</b>;
+        this benchmark's own column <b>${esc(r.col)}</b> was used instead</div>${
+        r.cols_are_datasets ? `<q>${esc(tex(r.cols_are_datasets).replace(/^.*?:\s*/, ""))}</q>
+          <div class="meta">the columns of that table are datasets, not measures — so the other
+          numbers on the row belong to other benchmarks and are not shown as this row's</div>` : ""}</div>` : "");
+}
+
+// A metric name is an abbreviation to everyone except the people who work on that benchmark, so
+// the page expands `EM`, `EX`, `AUROC` and the like.
+const GLOSSARY = {
+  "exact match": "Exact Match (EM) \u2014 the answer string equals the gold answer exactly, after normalising case and punctuation. Scored 1 or 0 per question, so a nearly-right answer earns nothing.",
+  "f1": "F1 \u2014 the harmonic mean of precision and recall over the answer's tokens. Unlike exact match it gives partial credit, so F1 normally sits several points above EM for the same system.",
+  "accuracy": "Accuracy \u2014 the share of instances answered correctly.",
+  "execution accuracy": "Execution Accuracy (EX) \u2014 for text-to-SQL: the generated query is RUN, and it counts if its result matches the gold query's result. A differently written query returning the same rows still passes.",
+  "success rate": "Success Rate \u2014 the share of tasks the agent completed, judged by the benchmark's own end-state check rather than by the text it produced.",
+  "pass": "Pass@k \u2014 the share of problems solved by at least one of k sampled attempts. Pass@1 is a single attempt.",
+  "recall": "Recall \u2014 the share of the gold items that were retrieved or returned.",
+  "auc": "AUC / AUROC \u2014 the area under the ROC curve: the probability a randomly chosen positive is ranked above a randomly chosen negative. 0.5 is chance, 1.0 is perfect.",
+  "reward": "Reward \u2014 the environment's own return, on whatever scale that environment defines.",
+  "score": "Score \u2014 the paper's own composite. What it combines is in the paper, not in the name.",
+  // Abbreviations that appear as bare column headings. A reader who cannot expand `R1` cannot
+  // read the row, and every one of these turned up as a metric group in this data.
+  "rouge 1": "ROUGE-1 \u2014 overlap of single words between the generated text and the reference. A recall-flavoured surface measure; it says nothing about whether the text is correct.",
+  "rouge 2": "ROUGE-2 \u2014 overlap of adjacent word PAIRS with the reference. Stricter than ROUGE-1 because it rewards word order.",
+  "rouge l": "ROUGE-L \u2014 the longest common subsequence with the reference, as a fraction. Rewards the same words in the same order without requiring them to be adjacent.",
+  "bleu": "BLEU \u2014 n-gram precision against one or more references, with a penalty for output shorter than the reference. From machine translation.",
+  "meteor": "METEOR \u2014 like BLEU but matches stems and synonyms as well as exact words, and weights recall above precision.",
+  "bertscore": "BERTScore \u2014 similarity of the generated and reference texts in a language model's embedding space, rather than by word overlap. Values sit high (0.8+) even for poor text, so only differences are informative.",
+  "mauve": "MAUVE \u2014 how close the distribution of generated text is to the distribution of human text. A measure of style, not of correctness.",
+  "ndcg": "nDCG@k \u2014 discounted cumulative gain over the top k retrieved items, normalised so 1.0 is the ideal ranking. Rewards putting the relevant item HIGH, not just retrieving it.",
+  "map": "MAP \u2014 mean average precision: precision measured at every rank where a relevant item appears, averaged. One number for a whole ranking.",
+  "mrr": "MRR \u2014 mean reciprocal rank: 1/(rank of the first correct answer), averaged. Only the first hit counts.",
+  "hit 1": "Hit@1 \u2014 the share of queries whose top-ranked item is correct.",
+  "p 1": "P@1 \u2014 precision at rank 1: the share of queries whose first returned item is relevant.",
+  "asr": "ASR \u2014 attack success rate: the share of adversarial attempts that got through. LOWER is better for a defence, higher for an attack, and which is being reported depends on the paper.",
+  "mae": "MAE \u2014 mean absolute error, in the units of whatever is being predicted. Lower is better, and it is not a rate: it cannot be compared across benchmarks.",
+  "rmse": "RMSE \u2014 root mean squared error, in the units of the prediction. Lower is better; large errors weigh more than in MAE.",
+  "aupr": "AUPR \u2014 area under the precision-recall curve. Unlike AUC it does not flatter a classifier on an imbalanced set.",
+  "win rate": "Win Rate \u2014 the share of head-to-head comparisons this system won, usually judged by a model or by people. It is relative to whatever it was compared against, so it is not portable between papers.",
+  "reward": "Reward \u2014 the environment's own return, on whatever scale that environment defines.",
+  "avg": "Avg \u2014 a mean the paper computed over its own sub-tasks or splits. Which ones, and whether they are weighted, is in the paper.",
+  "average": "Average \u2014 a mean the paper computed over its own sub-tasks or splits.",
+  "overall": "Overall \u2014 the paper's own aggregate over its sub-tasks. Not comparable to another paper's `Overall` unless both aggregate the same parts.",
+  "unspecified": "No metric was recorded for these rows. The number is real and quoted; what it measures was not captured, so it cannot be placed beside anything.",
+};
+
+function glossaryFor(mk) {
+  // The defining paper's own words first. `Score`, `R1` and `Doc-Acc` are column headings, and a
+  // generic gloss for "score" cannot say what THIS benchmark's score is out of or who assigned it.
+  // The paper can: "each generated report is independently scored by two experts on multiple
+  // dimensions, totaling 100 points" is the sentence a reader needs and it was already on record.
+  const d = ((CUR() || {}).metric_defs || {})[mk];
+  const g = GLOSSARY[mk];
+  if (!d && !g) return "";
+  const parts = [];
+  if (d) {
+    if (d.names && d.names.length) parts.push("in this paper: " + d.names.join(", "));
+    if (d.quote) parts.push("\u201c" + tex(d.quote) + "\u201d");
+    if (d.hib === false) parts.push("lower is better");
+  }
+  if (g) parts.push(g);
+  return ` <span class="gloss" title="${esc(parts.join("\n\n"))}" tabindex="0">?</span>`;
+}
+
+// The quotes come out of LaTeX source and carry its macros. A reader should not have to know that
+// `\sysname{}` is the paper's name for itself.
+function cmpLine(r, b) {
+  // The metric is named whenever it is not the one this benchmark is read on. Without it the list
+  // is a column of numbers from different measures, which is the thing the ordering is careful
+  // about and the display was not.
+  // On a benchmark with frame tabs the row's group is a frame key; it is compared with the
+  // official frame and printed by its label, not by the key.
+  const pmk = b.tab_order ? b.primary_metric_group : b.primary_metric;
+  const offm = r.mk && pmk && r.mk !== pmk;
+  // The one-scale number, as in the table. The raw string would put `0.144` next to `48.8` and
+  // `87.2%` in a list whose whole point is that the reader can compare them, and the rows are
+  // ORDERED by the converted value -- so the display would contradict the order.
+  const shown = texScore(r.sd == null ? String(r.s == null ? "" : r.s) : String(r.sd));
+  const raw = texScore(String(r.s == null ? "" : r.s));
+  // ScienceWorld's PGPO row has `score` = `PGPO&\textbf{75.5}&\textbf{75.8}&...` -- a whole table
+  // line -- and CUARewardBench's SeekJudge a whole sentence. Those are extraction failures, not
+  // what the paper printed, and repeating them beside the number they were parsed out of makes
+  // the list unreadable. Shown only when it is short and number-shaped.
+  const printable = raw && raw !== shown && raw.length <= 18 && /\d/.test(raw)
+                    && !/[&\\]|\s\S+\s\S+\s/.test(raw);
+  const met = r.mk === "unspecified" ? "measure not named"
+            : ((b.tab_labels && b.tab_labels[r.mk]) || tex(r.mk) || r.mk);
+  return `<div class="cmpline"><span class="${r.cmp === "sas" ? "sasname" : ""}">${
+      r.cmp === "sas" ? "\u25C6" : "\u2605"} ${esc(dispName(r.m))}</span> &nbsp;${esc(shown)}${
+      r.conv && printable
+        ? `<span class="asprinted" title="exactly as the paper printed it">${esc(raw)}</span>` : ""}${
+      offm ? `<span class="cmpmet" title="${r.mk === "unspecified"
+        ? "the metric string on this row does not name a measure"
+        : b.tab_order ? "not on this benchmark's standard frame" : "not this benchmark's own measure"}">${esc(met)}</span>` : ""}${
+      r.t === "multi_agent" && r.ag > 1 ? " \u00B7 " + r.ag + " agents" : ""}${
+      r.url ? ` \u00B7 <a class="repolink" href="${/^https?:/.test(r.url) ? esc(r.url) : "https://github.com/" + esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a>` : ""}${
+      r.pushed ? ` <span style="color:var(--ink-3)">\u00B7 code last pushed ${esc(r.pushed.slice(0, 7))}</span>` : ""}</div>`;
+}
+
+function quoteHtml(q) {
+  // A score quote is usually a LaTeX table line -- `& 44.5 & \\textbf{52.8} & ...` -- and showing
+  // the source verbatim makes the one piece of evidence a reader most needs the hardest thing on
+  // the page to read. Cells split on `&`, macros stripped, raw kept one click away because the
+  // evidence has to stay checkable against the paper verbatim.
+  const raw = String(q == null ? "" : q);
+  const inner = raw.includes("&")
+    ? `<table class="qtab"><tr>${raw.replace(/\\\\\s*$/, "").split("&").map(c => {
+         const t = tex(c).trim();
+         return `<td>${esc(t)}</td>`;
+       }).join("")}</tr></table>`
+    : `<div class="q">${esc(tex(raw))}</div>`;
+  return inner + `<details class="qraw"><summary>LaTeX source</summary>` +
+         `<div class="q">${esc(raw)}</div></details>`;
+}
+
+function dispName(m) {
+  // `\textit{\ours}` is not a name a reader can use, but stripping it to nothing is worse --
+  // these rows are already flagged "name not lookupable", and an empty cell would hide WHICH
+  // macro failed to resolve. Cleaned when cleaning leaves something, verbatim when it does not.
+  const t = tex(String(m == null ? "" : m)).trim();
+  return t || String(m == null ? "" : m);
+}
+
+function runValue(b) {
+  // The tier says whether this benchmark is worth running a general-purpose agent on. That is a claim about
+  // an experiment, and the two numbers it rests on -- what the specialist scores and what a plain
+  // frontier model scores on the same measure -- have to be printed with it or the tier is a
+  // verdict a reader has to take on faith.
+  const v = b.run_value || {};
+  if (!b.tier) return "";
+  const g = v.scaffold_gain, o = v.opponent, m = v.model_baseline;
+  const bits = [];
+  if (v.eval_n) bits.push(`${v.eval_n.toLocaleString()} instances`);
+  if ((v.needs_env || []).length) bits.push("needs " + v.needs_env.join(", "));
+  if (v.saturated) bits.push("little headroom left");
+  // Who actually holds the top of this benchmark. A comparator does not have to be the SOTA --
+  // but a reader deciding where to spend compute has to know whether the thing to beat is an
+  // agent or a plain model, because only one of those is a claim about multi-agent systems.
+  const sh = v.sota_holder || {};
+  if (sh.is_agent === false)
+    bits.push(`the top here is held by a plain model: ${esc(String(sh.holder || "a frontier model").slice(0, 44))}`);
+  else if (sh.holder && sh.holder !== "our recorded comparator")
+    bits.push(`a stronger agent exists: ${esc(String(sh.holder).slice(0, 40))}`);
+  if ((v.codex_covered || []).length)
+    bits.push(`a coding agent has been measured here: ${esc(v.codex_covered.slice(0, 2).join(", "))}`
+              + (v.codex_covered_clean ? "" : " (not a citable number)"));
+  if (v.author_reported_only) bits.push("the only comparator is its own authors'");
+  return `<div class="runval ${String(b.tier)[0].toLowerCase()}">
+    <b>${esc(b.tier)}</b> — ${esc(b.tier_reason || "")}
+    ${(g != null && o && m) ? `<div class="rvnum">
+       <span>specialist <b>${esc(String(o.method).slice(0, 30))}</b> ${esc(String(o.score))}</span>
+       <span>plain model <b>${esc(String(m.method).slice(0, 24))}</b> ${esc(String(m.score))}</span>
+       <span class="rvg ${g >= 0 ? "pos" : "neg"}">scaffold gain ${g >= 0 ? "+" : ""}${g}</span>
+       </div>` : ""}
+    ${(v.runnable_opponent && o && v.runnable_opponent.method !== o.method)
+      ? `<div class="note">The bar and the opponent are not the same row: the strongest agent
+         published here is <b>${esc(String(o.method).slice(0, 30))}</b>, but the one whose
+         repository was probed and found to implement it — the one that can actually be run against —
+         is <b>${esc(String(v.runnable_opponent.method).slice(0, 30))}</b> at
+         ${esc(String(v.runnable_opponent.score))}.</div>` : ""}
+    ${bits.length ? `<div class="note">${bits.join(" · ")}</div>` : ""}</div>`;
+}
+
+function cmpStar(r) {
+  // One marker for every row template. A comparator routed to the folded-baseline or the
+  // backbone-variant template must not render as an ordinary row while the verdict block above
+  // counts it.
+  return r.cmp === "mas" ? '<span class="star" title="multi-agent comparator">\u2605</span>'
+       : r.cmp === "sas" ? '<span class="star sas" title="single-agent comparator">\u25C6</span>'
+       : "";
+}
+
+function methodStar(m) {
+  // On the NAME, not on the row: the point of this one is to follow a system across benchmarks,
+  // so it has to key on the name alone. A starred method lights up on every benchmark it appears
+  // on, which is what makes it different from the row bookmark beside it.
+  if (!m) return "";
+  const on = isMmarked(m);
+  return `<button class="mstar ${on ? "on" : ""}" data-mstar="${esc(mmKey(m))}"
+    title="${on ? "tracking this method everywhere it appears" : "track this method across benchmarks"}"
+    aria-pressed="${on}">${on ? "★" : "☆"}</button>`;
+}
+
+
+function nameCell(m) {
+  // Some names are still LaTeX macros after the audit's macro resolution, because the paper's
+  // stored source never defines the macro. Printed plain they look like a rendering bug; what
+  // they are is a fact about the paper, and the row's own status already says the name cannot be
+  // looked up. Saying so here costs one tooltip and stops a reader debugging the page instead of
+  // reading the audit.
+  const raw = String(m == null ? "" : m);
+  const shown = dispName(m);
+  if (!/\\[a-zA-Z@]/.test(shown)) return `<span title="${esc(raw)}">${esc(shown)}</span>`;
+  return `<span class="macro" title="The paper's table cell holds this LaTeX macro and its source ` +
+         `never defines it, so there is no name to expand it to. The paper is named beside it.">` +
+         `${esc(shown)}</span>`;
+}
+
+function tex(t) {
+  return String(t || "")
+    // A cross-reference is not prose. Keeping the label left `Figure fig:iterative_improvement`
+    // in the middle of a sentence a reader is trying to read.
+    .replace(/\\(?:ref|eqref|label|cite[a-z]*|autoref|Cref|cref)\s*\{[^{}]*\}/g, "")
+    .replace(/\b(?:Fig|Figure|Table|Tab|Sec|Section|Eq)\.?~?\s*(?:fig|tab|sec|eq|thm):[\w:-]+/g, "")
+    .replace(/\\%/g, "\u0000PCT\u0000")
+    .replace(/\\(?:textbf|textit|emph|text|mathrm|mathit)\s*\{([^{}]*)\}/g, "$1")
+    .replace(/\\sysname\s*\{\}/g, "the paper's system")
+    .replace(/\\(alpha|beta|gamma|delta|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|pi|rho|sigma|tau|upsilon|phi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Phi|Psi|Omega|times|pm|cdot|leq|geq|neq|approx|infty|rightarrow|to)\b/g,
+             (m, g) => ({alpha:"\u03b1",beta:"\u03b2",gamma:"\u03b3",delta:"\u03b4",epsilon:"\u03b5",zeta:"\u03b6",eta:"\u03b7",theta:"\u03b8",iota:"\u03b9",kappa:"\u03ba",lambda:"\u03bb",mu:"\u03bc",nu:"\u03bd",xi:"\u03be",pi:"\u03c0",rho:"\u03c1",sigma:"\u03c3",tau:"\u03c4",upsilon:"\u03c5",phi:"\u03c6",chi:"\u03c7",psi:"\u03c8",omega:"\u03c9",Gamma:"\u0393",Delta:"\u0394",Theta:"\u0398",Lambda:"\u039b",Xi:"\u039e",Pi:"\u03a0",Sigma:"\u03a3",Phi:"\u03a6",Psi:"\u03a8",Omega:"\u03a9",times:"\u00d7",pm:"\u00b1",cdot:"\u00b7",leq:"\u2264",geq:"\u2265",neq:"\u2260",approx:"\u2248",infty:"\u221e",rightarrow:"\u2192",to:"\u2192"})[g] || "")
+    .replace(/\\[a-zA-Z@]+\s*\{([^{}]*)\}/g, "$1")
+    .replace(/\\[a-zA-Z@]+/g, "")
+    .replace(/[\\${}~]/g, "")
+    .replace(/\u0000PCT\u0000/g, "%")
+    .replace(/\s+/g, " ").trim();
+}
+
+function texScore(t) {
+  // Scores keep more than prose does: `\pm` is a symbol a reader wants, and stripping it turns
+  // `44.5 ± 0.3` into `44.5 0.3`, which reads as two numbers.
+  return tex(String(t == null ? "" : t).replace(/\\pm/g, "\u00B1")
+                                       .replace(/\\times/g, "\u00D7")
+                                       .replace(/\\%/g, "%")
+                                       .replace(/\\dagger|\\ast|\\star/g, "*")
+                                       .replace(/\\[A-Za-z@]{2,}\{?\}?/g, "")
+                                       .replace(/\s{2,}/g, " ").trim()) || String(t == null ? "" : t);
+}
+
+// `on_benchmark_axis: false` says the table this number came from had no column on the
+// benchmark's own metric. The stage that withdraws the flag when that turns out to be untrue
+// can run before `primary_metric_group` is set, so a flag can be stale against the metric the
+// page shows: a row reporting "Answer Correctness" on a benchmark whose metric is "answer
+// correctness". Re-applying the same rule here costs nothing and shows no flag the data does not
+// still support. It is the rule of the audit's column-alignment stage -- same NOISE list, same
+// whole-token test -- so the page and the stage cannot disagree about what "the same measure" is.
+const _MNORM = s => String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9]/g, "");
+const _MTOK = s => String(s == null ? "" : s).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+const _VACUOUS = new Set(["", "score", "scores", "unspecified", "notestablished", "performance",
+                          "result", "results", "metric", "value", "na", "none", "unknown"]);
+function sameMeasure(a, b) {
+  const NOISE = new Set(["score", "scores", "the", "overall", "avg", "average", "percent", "pct", "value"]);
+  const f = x => _MTOK(x).filter(t => !NOISE.has(t) && !/^(\d+|%)$/.test(t));
+  const A = f(a), B = f(b);
+  return A.length > 0 && B.length > 0 && A.length === B.length && A.every(t => B.includes(t));
+}
+function offAxis(r) {
+  if (r.axis !== false) return false;
+  const b = CUR() || {};
+  const pm = b.primary_metric_group || b.primary_metric;
+  const pmn = _MNORM(pm);
+  if (!pm || _VACUOUS.has(pmn)) return false;              // no axis to be off
+  if (_MNORM(r.metric) === pmn || sameMeasure(r.metric, pm)) return false;
+  if (_MNORM(r.mk) === pmn) return false;                  // its metric group IS the benchmark's
+  return true;
+}
+
+function scoreCell(r) {
+  // One number on one scale, then what the paper printed if that differs, then what a reader must
+  // know about it. The paper's string alone would put `0.456` beside `39.8` beside
+  // `48.00 EM / 58.66 F1` in the same column, ranked by the number as written, so a 0-1 score
+  // would sit below a 0-100 one on the same metric. The flags get their own block, so a long one
+  // such as `protocol changed` does not run across Type and Code.
+  const f = [];
+  if (r.pa && ((r.pa.holds || []).length || (r.pa.fixes || []).length))
+    f.push(`<span class="cav aud" title="${esc([
+      ...(r.pa.fixes || []).map(x => `corrected ${x.f}: ${x.was} → ${x.now}`),
+      ...(r.pa.holds || []).map(h => "hold: " + h)].join("\n"))}">${
+      (r.pa.fixes || []).length ? "corrected" : "holds"}</span>`);
+  (r.caveats || []).forEach(c =>
+    f.push(`<span class="cav ${c.label === "subset" ? "sub" : ""}" title="${esc(c.why)}">${esc(c.label)}</span>`));
+  // Off-axis is deliberately NOT a chip. It is a comparability caveat, not a defect, and beside
+  // a clean verdict a red-looking chip reads as one. It sits in the drawer, where `unverified`
+  // explains itself, and where there is room to say which metric the table actually had.
+  // The extraction checks the number against the whole paper, not against the SENTENCE the row
+  // cites for it; `noff` marks a row whose number does not occur in its own quote (a row
+  // displaying 26% over a quote whose only number is 63.33). Mechanical, and narrow on purpose:
+  // asking whether the number is among the row's parsed COLUMNS instead would flag almost only
+  // false alarms, because an incomplete column parse looks identical to a contradiction.
+  if (r.noff === true)
+    f.push(`<span class="cav bad" title="the number shown does not occur in the quote this row cites as its evidence — so whatever supports it, that sentence does not">number not in its own quote</span>`);
+  // Two readings of the same table row disagree: the extractor took one number, and the aligner --
+  // shown the benchmark's metric and every column with its header -- points at another. The stage
+  // records this and rewrites nothing, on the ground that it is evidence one of them is wrong and
+  // no evidence of which; that reasoning only pays off if a reader can see it. Both values are
+  // named, so the reader can settle it.
+  if (r.disagree && r.disagree.column_value)
+    f.push(`<span class="cav bad" title="${esc(`the extractor read ${r.disagree.extracted} from this row; asked which column reports this benchmark's metric, the aligner points at ${r.disagree.column_header || "another column"} = ${r.disagree.column_value}. One of the two is wrong and nothing here says which`)}">column says ${esc(String(r.disagree.column_value).slice(0, 8))}</span>`);
+  // The metric note is NOT a property of the row. Rows are grouped by metric, so every row in a
+  // group carries the identical note, which the group heading already names. It belongs once, on
+  // the group. `protocol changed` is not repeated either: the row's `caveats` already hold it.
+  // The "not the leading column" flag is deliberately not shown. Every measure of the row is
+  // printed under the number anyway, so a reader can see that a recall of 98.5 sits beside an F1
+  // of 88.2 and judge it -- which is the useful form. A chip asserting which one SHOULD lead adds
+  // a verdict on top of the evidence, and the rule behind it is the page's, not the benchmark's.
+  // The paper's own name for this measure, when it is not simply the group heading. `f1` groups
+  // `F1 %`, `Mic-F1` and `F1 Score`, and which one a row reports changes what the number means.
+  const gm = (r.mk || "").replace(/[^a-z0-9]/g, "");
+  const own = (tex(String(r.metric || "")) || String(r.metric || "").replace(/\\%/g, "%")).trim();
+  const ownIsMacro = /^\\[A-Za-z@]{2,}\s*\{?\s*\}?$/.test(String(r.metric || "").trim());
+  const showMetric = own && !ownIsMacro && own.toLowerCase().replace(/[^a-z0-9]/g, "") !== gm;
+  // `44.5 $\pm$ 0.3` is a LaTeX cell, not a score string. The same cleaning the quotes get.
+  const printed = texScore(String(r.s == null ? "" : r.s).trim());
+  const shown = texScore(r.sd == null ? printed : String(r.sd));
+  const SC_MAX = 22;
+  const clipped = shown.length > SC_MAX ? shown.slice(0, SC_MAX - 1) + "…" : shown;
+  return `<span class="scv"${shown.length > SC_MAX ? ` title="${esc(shown)}"` : ""}>${esc(clipped)}</span>` +
+         (r.conv && printed && printed !== shown
+            ? `<span class="asprinted" title="exactly as the paper printed it">${esc(printed)}</span>` : "") +
+         (r.hib === false
+            ? `<span class="cav" title="${esc(String(r.hib_src || "lower is better on this measure"))}">lower is better</span>` : "") +
+         (showMetric && !(r.mets && r.mets.length > 1)
+            ? `<span class="ownmet" title="what the paper calls this column">${esc(own.slice(0, 20))}</span>` : "") +
+         ((r.mets && r.mets.length > 1)
+            ? `<span class="allmets">${r.mets.slice(0, 6).map(m =>
+                `<i>${esc(tex(String(m.metric)).slice(0, 22))}</i><b>${esc(m.score)}</b>`
+              ).join("")}</span>` : "") +
+         (f.length ? `<span class="flags">${f.join("")}</span>` : "");
+}
+
+function mixedScale(rs) {
+  // For a rate the scale is settled -- 0.456 is 45.6% and the builder converted it. For `score`,
+  // `avg` and the unspecified ones it cannot be, and eight groups hold both magnitudes. Ranking
+  // them anyway would put a 0.9 under a 39.8 with nothing on the page to say so.
+  const v = rs.filter(r => r.n != null && !String(r.s || "").includes("%")).map(r => r.n);
+  return v.length >= 3 && v.some(x => x !== 0 && Math.abs(x) <= 1.0) && v.some(x => Math.abs(x) > 1.5);
+}
+
+function legend(b) {
+  // Every label on this page is a judgment with a rule behind it, and the rules were only in the
+  // code. A reader who cannot tell `off-metric` from `off-axis` cannot use either.
+  const d = (t, v) => `<dt>${t}</dt><dd>${v}</dd>`;
+  return `<details class="legend"><summary style="cursor:pointer;font:500 12.5px/1.5 var(--ui);
+      color:var(--ink-2)">What the labels mean</summary>
+    <dl style="margin-top:11px">
+      ${d(`<span class="kbd st clean">clean</span>`,
+          `The score has a quote from the paper that contains it, a passage binding the row to
+           <b>this</b> benchmark, and an attribution check that found the paper is claiming the
+           number for the system named. All three passed.`)}
+      ${d(`<span class="kbd st unverified">unverified</span>`,
+          `One of those three could not be established. Of the 3,724 such rows in the released
+           snapshot, 1,229 have no quote tying the number to this benchmark, 505 have a method name
+           that is a LaTeX macro or a table label rather than a system, and 1,852 were never put
+           through the attribution check; on the other 138 the score quote did not check out or a
+           second audit gave its own reason. It is not a claim
+           that the row is wrong; it is a claim that nothing here stands behind it yet.
+           <b>These are work, not verdicts</b> — each is fixable by re-extracting that row, and a
+           row that clears its check becomes clean.`)}
+      ${d(`<span class="kbd st refuted">refuted</span>`,
+          `A check ran and came back negative — the quote does not contain the number, or the
+           passage binds the row to a different benchmark. The reason is in the row's drawer.`)}
+      ${d(`<span class="kbd st clean aud">verified with caveats</span>`,
+          `On a benchmark tagged <span class="audtag">audited</span>, the status is the publication
+           audit's verdict after re-reading the paper and its code, outlined and coloured by what it
+           means for the number: green when the paper supports it (with or without
+           <b>holds</b> — open questions such as an unstated split or an unreplayed score, listed in
+           the row's drawer), amber when it could not be established, red when it was wrong,
+           excluded, or belongs to another benchmark. <span class="cav aud" style="position:static">corrected</span>
+           means the audit changed a field of the row; the old and new values are in the drawer.`)}
+      ${d(`<span style="color:var(--accent);font-weight:700">★</span> multi-agent comparator`,
+          `Two or more agents that communicate, with the evidence above verified, and a repository
+           that was fetched and read and found to implement the system. These are the rows a
+           comparison of a general-purpose agent against a real multi-agent system depends on.`)}
+      ${d(`<span class="sasname" style="font-weight:700">◆</span> single-agent comparator`,
+          `The same three checks, passed by a <b>single</b>-agent system — one agent with tools,
+           memory or a reasoning loop. Runnable, so a real opponent; but beating it says one
+           scaffold beat another, not that a direct model beat multi-agent coordination. Counted
+           and listed apart everywhere on this page, never added to the ★ number.`)}
+      ${d(`<span style="color:var(--accent)">★</span> starred`,
+          `Kept in this browser and, when the page is served by its comment server, saved there
+           with your name: the server holds one shared set, and every reader's page adds it to their
+           own. Two kinds: the star beside a METHOD follows that system onto every benchmark it
+           appears on, and the one beside the title puts the BENCHMARK on the shortlist. Both are
+           keyed by name, so they survive a re-audit that renumbers every row.`)}
+      ${d(`<b>comparable only</b>`,
+          `Hides rows carrying a caveat that stops the number being read beside another —
+           a changed protocol, or a score taken from an aggregate row rather than a system's own.
+           A <span class="cav sub" style="position:static">subset</span> is not one of those: it
+           narrows what the number covers without making it a different measurement, so subset rows
+           stay and are marked.`)}
+      ${d(`<span class="cav off" style="position:static">F1</span>`,
+          `A metric name in the score column is this row's OWN measure, shown because it differs
+           from what this benchmark is scored on${b.primary_metric ? ` (<b>${esc(b.primary_metric)}</b>)` : ""}.
+           The number is real and answers a different question. It does not say that the row is
+           on another benchmark: a table column is often named after a BENCHMARK rather than a
+           metric, and the number under it is on the right benchmark.`)}
+      ${d(`<span class="cav sub" style="position:static">45.6</span> <span style="color:var(--ink-3);font-size:10.5px">0.456</span>`,
+          `Scores are carried to one scale — a rate strictly inside (0, 1] is a fraction, so 0.456
+           is shown as 45.6 with the paper's own string kept underneath. Nothing else is rescaled:
+           an RMSE, a rank and a latency have their own units. Without the conversion a metric
+           group that holds both scales would be ranked by the number as written.`)}
+      ${d(`<span class="cav axis" style="position:static">off-axis</span>`,
+          `About the SOURCE rather than the row: the table this number was taken from has
+           <b>no column at all</b> on this benchmark's metric${b.primary_metric ? ` (<b>${esc(b.primary_metric)}</b>)` : ""},
+           so whatever the row reports, it is not that. It is a comparability warning, not an
+           accusation that the extraction is broken — a paper measuring F1 where the benchmark is
+           read on accuracy is doing something legitimate that cannot be put in the same column as
+           the others.
+           <div class="note">The flag is withdrawn where it cannot be a finding: on benchmarks
+           whose own metric is not established, so there is no axis to be off, and on rows whose
+           own metric <i>is</i> this benchmark's — the row and the flag contradicting each other.
+           That is done mechanically and without re-judging anything; what is left is rows
+           genuinely reporting another measure.</div>`)}
+      ${d(`<span class="offm cp" style="display:inline-block">protocol changed</span>`,
+          `The paper says it altered how the benchmark is run — a different split, a different
+           budget, a relaxed grader. Whatever it measured, it is not what the other rows measured.`)}
+      ${d(`<span class="kbd ok">R2</span> <span class="kbd mid">R1</span> <span class="kbd no">R0</span>`,
+          `The <b>Code</b> column. Not what the paper claims — what a probe of the repository
+           found. <b>R2</b>: the repo was fetched, judged to implement this method, and carries a
+           dependency file or an entry point, so it can plausibly be run. <b>R1</b>: it implements
+           the method but ships nothing to install or launch it, or covers only part of it.
+           <b>R0</b>: the paper's own link is dead, private, or points at something that is not
+           this method — only the paper's OWN link can earn an R0, because a search that finds a
+           popular namesake (SCOPE, TIGER, FLARE) is the audit's bad guess, not the author's missing code.
+           A comparator has to reach R2: R1 and R0 cannot be re-run.
+           <i>Unrelated to ROUGE-1/ROUGE-2, which appear as metric names.</i>`)}
+      ${d(`<span class="kbd no">code not established</span>`,
+          `No repository could be tied to this method — none linked, or search returned only
+           namesakes. It is the absence of an answer, not a negative one: the code may well exist.`)}
+      ${d(`<span class="kbd no">n/a (plain model)</span>`,
+          `The row is a model, not a harness — <code>GPT-4o</code>, <code>Claude-3-opus</code>. A
+           plain model has no repository to reproduce, so no tier applies. It is the commonest
+           value in this column, and it is not a gap.`)}
+      ${d(`<span class="kbd no">not checked</span>`,
+          `The probe has not run on this row, and nothing is claimed either way.
+           <b>This is a gap that closes by running a stage</b>,
+           not a property of the papers.`)}
+      ${d(`<span class="kbd no">no repo to look for</span>`,
+          `There is no repository to find, and the reason is printed after the dash. Five different
+           situations share this label, and only two of them
+           are the audit's to fix: <b>a model, not a harness</b> (<code>GPT-4</code>,
+           <code>Llama3-8b</code> — a model has no harness to reproduce);
+           <b>the name field holds a description</b> ("feedback learning loop with critic models" —
+           the extractor put prose where a name goes); <b>named only \`Ours\`</b>;
+           <b>somebody else's method, modified</b>; and <b>unresolved macro in the name</b>
+           (<code>\\methodname{}</code>). In the released snapshot 2,622 rows carry this label:
+           1,682 are bare models, 534 hold a description, 204 are named only \`Ours\`, 163 are
+           somebody else's method, modified, and 39 have an unresolved macro.`)}
+      ${d(`<span class="selfrep" style="display:inline-block">author-reported</span>`,
+          `The number comes from the paper that defines this benchmark. It still counts — a
+           multi-agent system with running code is an opponent whoever reported it — but nobody
+           independent has checked it.`)}
+    </dl></details>`;
+}
+
+const rowOf = new Map();   // data-id -> the row object, so a click can re-derive its mark key
+
+function markLabel() {
+  const n = CUR() ? CUR().rows.filter(r => isMmarked(r.m)).length : 0;
+  return n ? `\u2605 starred (${n})` : "\u2605 starred only";
+}
+
+function panel() {
+  const b = CUR(), el = $(V.panel);
+  rowOf.clear();
+  const vis = visible(b.rows), c = counts(b.rows);
+  // Bamboogle has 42 single-agent comparators across SEVEN measures, so "the best five by score"
+  // is not a sort that exists: a success rate of 61.3 and an accuracy of 48.8 are not two values
+  // of one thing.
+  //
+  // A pairwise comparison -- same measure? then by score; different measure? then by repository
+  // date -- is not a total order. On Bamboogle it gives MASA > PL-Search > GenEnv > MASA, a cycle,
+  // and `Array.prototype.sort` with an inconsistent comparator returns whatever the engine's merge
+  // happens to produce, so the top five would not be well-defined. So the order is a KEY, not a
+  // comparison:
+  //
+  //   1. measure -- this benchmark's own first, then the other measures by how many comparators
+  //      each holds, then by name so the result never depends on input order
+  //   2. score within a measure, in the direction the metric records (`hib`). 5 comparator rows
+  //      are on lower-is-better metrics -- perplexity, cost gap, average turns -- and a blind
+  //      descending sort puts the worst of them on top
+  //   3. repository recency, newest first
+  //   4. name, so equal rows never swap between renders
+  //
+  // Direction is unrecorded on 279 comparator rows; those are ordered as if higher were better,
+  // which is right for accuracy, F1, EM and success rate, and is what the tooltip says.
+  const allCmp = b.rows.filter(r => r.cmp);
+  const grpSize = {};
+  allCmp.forEach(r => (grpSize[r.mk] = (grpSize[r.mk] || 0) + 1));
+  const grpRank = {};
+  // `unspecified` is the bucket of rows whose metric string did not name a measure. Ranked by
+  // size like the rest it would win whenever it is the biggest, and a benchmark such as UI-Vision
+  // would lead with four rows of unknown measure while its largest named-measure score sat fifth.
+  // The metric tabs already forbid exactly this ("it must never lead the tabs"); the same rule here.
+  const unspecMk = k => k === "unspecified" || !k;
+  Object.keys(grpSize)
+    .sort((a, x) => (a === b.primary_metric ? -1 : x === b.primary_metric ? 1 : 0)
+                 || (unspecMk(a) - unspecMk(x))
+                 || (grpSize[x] - grpSize[a])
+                 || String(a).localeCompare(String(x)))
+    .forEach((mk, i) => { grpRank[mk] = i; });
+  const cmpKey = (r) => {
+    const hib = ((b.metric_defs || {})[r.mk] || {}).hib;
+    const n = typeof r.n === "number" ? r.n : null;
+    return [grpRank[r.mk] ?? 999,
+            n == null ? 1 : 0,
+            n == null ? 0 : (hib === false ? n : -n),
+            String(r.pushed || "").padEnd(20),
+            String(r.m || "")];
+  };
+  const cmpOrder = (x, y) => {
+    const a = cmpKey(x), c = cmpKey(y);
+    for (let i = 0; i < a.length; i++) {
+      if (a[i] === c[i]) continue;
+      if (i === 3) return c[i] < a[i] ? -1 : 1;      // newest repository first
+      return a[i] < c[i] ? -1 : 1;
+    }
+    return 0;
+  };
+  const compsM = b.rows.filter(r => r.cmp === "mas").sort(cmpOrder);
+  const compsS = b.rows.filter(r => r.cmp === "sas").sort(cmpOrder);
+  const comps = compsM.concat(compsS);
+  // Multi-agent comparators are few on any one benchmark and are the stronger claim, so their
+  // list is never cut. Single-agent ones can be dozens and are the weaker claim, so that list
+  // leads with five and opens.
+  const SAS_SHOWN = 5;
+  const sasCut = Math.max(0, compsS.length - SAS_SHOWN);
+  const near = b.rows.filter(r => r.near);
+
+  const groups = {};
+  vis.forEach(r => (groups[r.mk] = groups[r.mk] || []).push(r));
+  // A group is ordered by whether it answers the question first, and by size second. The
+  // defining paper's baselines share one metric, so they form the largest group on benchmarks
+  // where few papers report -- and sorting by size alone put the reference frame above the
+  // results it is a frame for.
+  const hasMethod = g => g.some(r => r.band === "other");
+  // `unspecified` is not a measure -- it is the rows whose metric string turned out not to name
+  // one. It can be the biggest group on a benchmark and it must never lead the tabs.
+  const unspec = k => k === "unspecified";
+  // A metric group is derived from the metric STRING, and papers write one measure many ways:
+  // GRBENCH's 16 rows split into seven groups because `Rouge-L (R-L) and GPT4score`,
+  // `Rouge-L (RL) and QwenScore (QS)` and `ROUGE-L (R-L) and GPTScore` are three different
+  // strings. 188 benchmarks have four or more groups with three or more holding a single row;
+  // MoleculeNet has 38 groups over 357 rows. The tab strip becomes a wall of near-identical
+  // labels, and a reader cannot tell which of them is the benchmark.
+  //
+  // They are NOT merged. `GPT4Score` and `QwenScore` are different judges and pooling them would
+  // assert a comparability nobody established. Instead the one-row groups go behind a single tab
+  // that says what they are: measures with one row each, which cannot be ranked against anything.
+  // Each row still carries its own metric name, so nothing is hidden — only un-promoted.
+  // `mk` is a key: punctuation stripped and cut to 22 characters, so `harmonic mean (HM / HMean)`
+  // becomes `harmonic mean hm hmean` -- readable as a key, not as a label. The judge's own name
+  // for the group is on the rows; use it for the tab and keep the key for grouping.
+  const mkName = {};
+  b.rows.forEach(r => { if (r.mkname && !mkName[r.mk]) mkName[r.mk] = r.mkname; });
+  const mkLabel = k => (b.tab_labels && b.tab_labels[k]) || tex(mkName[k] || k) || mkName[k] || k;
+
+  const ONE_OFF = "__oneoff__";
+  const singles = Object.keys(groups).filter(
+    k => groups[k].length === 1 && k !== (b.primary_metric_group || b.primary_metric)
+         && !unspec(k));
+  // A benchmark whose rows were checked against the papers carries its own tabs: one per frame
+  // (split, subset, setting), in the order the check wrote. A frame with one row keeps its tab --
+  // folding it into "one-row measures" would hide exactly the distinction the check established.
+  if (singles.length >= 3 && !b.tab_order) {
+    groups[ONE_OFF] = singles.flatMap(k => groups[k]);
+    singles.forEach(k => { delete groups[k]; });
+  }
+  const order = Object.keys(groups).sort((a, x) =>
+    ((a === ONE_OFF ? 1 : 0) - (x === ONE_OFF ? 1 : 0)) ||
+    (unspec(a) - unspec(x)) ||
+    (hasMethod(groups[x]) - hasMethod(groups[a])) ||
+    (groups[x].filter(r => r.band === "other").length - groups[a].filter(r => r.band === "other").length) ||
+    (groups[x].length - groups[a].length));
+  const rank = { clean: 0, unverified: 1, refuted: 2 };
+
+  // The row id prefix is the group's ordinal, not the metric name: two groups whose names differ
+  // only in non-word characters -- `acc.` and `acc` -- would give the same prefix, their rows would
+  // collide on `data-id`, and clicking one would open the other's evidence. An ordinal cannot collide.
+  // The benchmark's own metric leads; the rest follow by how much they carry.
+  // The benchmark's own metric is a NAME; the tabs are metric GROUPS. `primary_metric_group`
+  // resolves one to the other through the metric's recorded names; comparing the two directly is
+  // false on most benchmarks. Agent-SafetyBench would open on Attack Success Rate showing
+  // `STAC 91.2%`, a defence that failed nine times in ten, while its own safety score sat two tabs
+  // along.
+  const PM = b.primary_metric_group || b.primary_metric;
+  const pmIdx = order.findIndex(mk => mk === PM);
+  if (pmIdx > 0) order.unshift(order.splice(pmIdx, 1)[0]);
+  if (b.tab_order) {
+    const pos = k => { const i = b.tab_order.indexOf(k); return i < 0 ? 999 : i; };
+    order.sort((a, x) => pos(a) - pos(x));
+  }
+  if (curMetric === null || !order.includes(curMetric)) curMetric = order[0];
+
+  const tabs = order.length < 2 ? "" : `<div class="mtabs">` + order.map(mk => {
+    const g = groups[mk], n = g.length;
+    const cmp = g.filter(r => r.cmp === "mas").length;
+    const cmpS = g.filter(r => r.cmp === "sas").length;
+    return `<button class="mtab ${mk === curMetric ? "on" : ""}" data-metric="${esc(mk)}">` +
+      `${mk === ONE_OFF ? "one-row measures" : esc(mkLabel(mk))}${mk === PM
+        ? `<em title="${esc("the measure this benchmark is officially read on"
+            + (b.primary_metric_source ? " \u2014 " + b.primary_metric_source : "")
+            + ((b.own_metric_mix || []).length > 1
+               ? ".\n\nThe defining paper does not measure on one thing: "
+                 + b.own_metric_mix.map(x => x[0] + " (" + x[1] + " rows)").join(", ")
+                 + ". A record that bundles two tasks has no single official metric, and this "
+                 + "badge marks the paper's headline, not a settled answer."
+               : ""))}">official</em>` : ""}` +
+      `<i>${n}${cmp ? " · ★" + cmp : ""}${cmpS ? ' · <span class="sasname">◆' + cmpS + "</span>" : ""}</i></button>`;
+  }).join("") + `</div>`;
+
+  let body = tabs + order.filter(mk => mk === curMetric).map((mk, _gi) => {
+    // Prefixed by view. Both panels live in the same document at once -- one is hidden, not
+    // removed -- and without the prefix they would generate the same `g0r0` ids, so `$("#ev-g0r0")`
+    // would resolve to whichever came first in the DOM, and clicking a row on the shortlist would
+    // open the drawer of an invisible row in the audit panel.
+    const gi = order.indexOf(mk), gid = (V === VIEWS.cand ? "c" : "a") + "g" + gi;
+    // Three kinds of number share this array and must not share a ranking: a human-performance
+    // figure is the scale, a defining-paper baseline is the reference frame the benchmark shipped
+    // with, and a method row is somebody claiming a result. Sorting them together is how a
+    // benchmark reads as solved because its own human score sits at the top of the table.
+    // Who reported the number, not what role it played in the paper that reported it. The
+    // third-party results first -- they are what the reader came to check -- then the defining
+    // paper's own system, then the frame it compared against.
+    const bandRank = { ceiling: 0, other: 1, defining: 2 };
+    // Which way is better is a property of the COLUMN, not of the number. `Rank ↓` and the error
+    // rates read the other way, and sorting them descending puts the winner last -- then the
+    // baseline band, which shows only the top two, shows the two worst. The direction was captured
+    // when the cell was recorded; this is where it has to be used.
+    const grpDir = groups[mk].some(r => r.col_dir === "lower_is_better")
+                && !groups[mk].some(r => r.col_dir === "higher_is_better") ? -1 : 1;
+    // Direction, most specific first: what the ROW's own metric string states, then the column's
+    // recorded direction, then the group's. The row wins because a group is a clustering of names
+    // and `SelfReflect score ↓` clustered with `F-score` loses the arrow -- which put SimpleQA's
+    // worst row (96.60 on a measure where lower is better) at the top of its own leaderboard.
+    const dirOf = r => r.hib === false ? -1
+                     : r.hib === true ? 1
+                     : r.col_dir === "lower_is_better" ? -1
+                     : r.col_dir === "higher_is_better" ? 1
+                     : (grpDir < 0 ? -1 : 1);
+    const key = r => (r.n == null ? null : r.n * dirOf(r));
+    const rows = groups[mk].slice().sort((a, x) => {
+      const ka = key(a), kx = key(x);
+      return (bandRank[a.band] - bandRank[x.band]) ||
+             (rank[a.st] - rank[x.st]) ||
+             ((kx == null ? -1e9 : kx) - (ka == null ? -1e9 : ka));
+    });
+    // The defining paper's baselines are a reference frame, not a ranking, and a frame does not
+    // need every rung. 26% of baseline rows are the same system under a different configuration --
+    // `Copilot Pro` twice, `Llama3.1` three times -- and 26 benchmarks carry more than ten. So the
+    // band shows the strongest of each system, then the top two of those, and puts the rest behind
+    // a click. Nothing is dropped: this is a display rule, and it lives in the renderer for the
+    // same reason `status` does.
+    const BASE_SHOWN = 2;
+    const bandLabel = {
+      ceiling: ["human performance", "a ceiling, not a competitor"],
+      other: ["reported by other papers", "somebody else's system, measured on this benchmark"],
+      defining: ["from the paper that defines this benchmark",
+                 "its own system and the baselines it ran \u2014 all of it by the benchmark's own authors"] };
+    let lastBand = null;
+
+    // One paper running its system on five backbones puts five rows in the table, and reading them
+    // as five methods is how a benchmark with one paper reported thirteen results. They are one
+    // system measured five times. The strongest stands for it and the others fold underneath, so
+    // the table counts systems and the row count still counts rows. Rows only ever cluster inside
+    // ONE paper -- two groups reporting the same system is two results, and always was.
+    const varOf = new Map(), folded = new Set();
+    {
+      const cl = new Map();
+      rows.forEach(r => {
+        if (!r.pk) return;
+        const k = r.pk + "\u241F" + r.sysk;
+        (cl.get(k) || cl.set(k, []).get(k)).push(r);
+      });
+      cl.forEach(g => {
+        if (g.length < 2) return;
+        // The best of the group leads it -- highest score in the column's own direction, and a
+        // refuted number never speaks for a system when a verified one is available.
+        const lead = g.slice().sort((a, x) =>
+          (rank[a.st] - rank[x.st]) ||
+          ((key(x) == null ? -1e9 : key(x)) - (key(a) == null ? -1e9 : key(a))))[0];
+        varOf.set(lead, g.filter(r => r !== lead));
+        g.forEach(r => { if (r !== lead) folded.add(r); });
+      });
+    }
+
+    // What this whole section measures, relative to what the benchmark is scored on. Said once.
+    const mn = (groups[mk].find(r => r.mnote) || {}).mnote;
+    const gnote = !mn ? null
+      : mn.kind === "unknown"
+        ? { kind: "unk", text: "metric not recorded",
+            why: "no metric was recorded for these rows, so they cannot be placed on or off "
+                 + (b.primary_metric || "this benchmark's measure") }
+        : { kind: "off", text: `this benchmark is scored on ${b.primary_metric}`,
+            why: `these rows report ${mk}; ${b.short} is scored on ${b.primary_metric}, so they `
+               + `answer a different question and are ranked separately` };
+
+    // Two baseline rows under one name are one system run twice. A bare "2 configurations" count
+    // would leave the second number rendered nowhere. That a quarter of baseline rows are the
+    // same system under a different configuration is a reason to fold them, not a reason to
+    // delete them. They fold like backbone variants do: behind the leader, one click away,
+    // carrying their own evidence.
+    // Refuted rows stay on the page and start folded. They are about a fifth of all rows, and a
+    // reviewer scanning for what a benchmark's best independent result is does not want them in
+    // the way. Deleting them is worse than showing them: "94.15, refuted: this number is
+    // Spider2-snow's" is the audit showing its work, and a row that silently disappears leaves a
+    // reader unable to tell a checked benchmark from an unchecked one. So: one click, per group.
+    //
+    // A group where EVERY row is refuted folds too, although an empty group can look broken.
+    // That is the case where folding matters most: a table of numbers a check
+    // has already found wrong, laid out exactly like a table of results, is the most misleading
+    // thing this page can put in front of someone. Folded, the group states what it is and the
+    // button opens it. The one exception is a reader who asked for refuted rows by ticking the
+    // filter — then they are what the page is for.
+    const seenBase = new Map();
+    const baseHidden = [];
+    const cfgOf = new Map();
+    const rowsShown = rows.filter(r => {
+      if (folded.has(r)) return false;
+      if (r.band !== "defining" || r.role !== "ran") return true;
+      const key = String(r.m || "").toLowerCase();
+      const prev = seenBase.get(key);
+      if (prev) { (cfgOf.get(prev) || cfgOf.set(prev, []).get(prev)).push(r); return false; }
+      seenBase.set(key, r);
+      if (seenBase.size > BASE_SHOWN) { baseHidden.push(r); return false; }
+      return true;
+    });
+
+    // Counted over `rowsShown` -- the rows this group actually lays out -- and not over the whole
+    // group. Counting the group would include rows already hidden as backbone variants or folded
+    // away behind "N more baselines", and the button would then offer to reveal refuted rows that
+    // are hidden for a different reason, and clicking it would change nothing. So `rowsShown` has
+    // to be computed first.
+    //
+    // `unverified` folds with `refuted`. They are different facts -- one check came back
+    // negative, one could not be run -- but they are the same fact about the NUMBER: nothing
+    // stands behind it. Shown inline they would outrank verified rows by score, so the first number
+    // a stranger reads on LegalBench would be 99.8% from a row with no method name whose paper is
+    // about petroleum geoscience. The status filter still opens either kind on demand.
+    const HIDDEN = new Set(["refuted", "unverified"]);
+    const asked = [...HIDDEN].filter(k => filt.st.has(k));
+    const hides = k => HIDDEN.has(k) && !asked.length;
+    const nRef = rowsShown.filter(r => hides(r.st)).length;
+    const foldRef = nRef > 0;
+    const isRef = r => foldRef && hides(r.st);
+    const allRef = foldRef && nRef === rowsShown.length;
+    const refKinds = [...new Set(rowsShown.filter(r => hides(r.st)).map(r => r.st))];
+
+    return `<section class="grp" id="grp-${gid}">
+      <h3>${mk === ONE_OFF
+          ? `<span title="Each of these rows is the only one on its measure, so none of them can be ranked against another. They are collected here rather than each taking a tab of its own — the metric each row reports is printed beside its score.">one-row measures</span>`
+          : (b.tab_labels && b.tab_labels[mk]) ? esc(b.tab_labels[mk])
+          : esc(mk) + glossaryFor(mk)} <span>${allRef
+          ? `nothing here has evidence behind it yet · ${rows.length} row${rows.length > 1 ? "s" : ""}`
+          : `${rowsShown.length - (foldRef ? nRef : 0)} shown · ${rows.length} row${rows.length > 1 ? "s" : ""}`}${
+        folded.size ? ` · ${folded.size} backbone variant${folded.size > 1 ? "s" : ""} folded in` : ""}</span>${
+        foldRef ? `<button class="refbtn" data-grp="grp-${gid}">${nRef} ${
+          refKinds.sort().join(" / ")} — show</button>` : ""}${
+        gnote ? `<span class="gnote ${gnote.kind}" title="${esc(gnote.why)}">${esc(gnote.text)}</span>` : ""}${
+        mixedScale(groups[mk]) ? `<span class="scalewarn" title="some rows here are on 0-1 and some on 0-100, and this metric is not one whose scale can be settled from its name \u2014 so the order within this group is not reliable">scales differ \u2014 order not reliable</span>` : ""}</h3>
+      ${b.tab_notes && b.tab_notes[mk] ? `<p class="framenote">${esc(b.tab_notes[mk])}</p>` : ""}
+      <div style="overflow-x:auto"><table class="tbl">
+        <thead><tr>
+          <th style="width:96px">Status</th><th>Method</th>
+          <th class="num" style="width:158px">Score</th>
+          <th style="width:104px">Type</th><th style="width:180px">Code</th>
+          <th style="width:104px" title="paper = when the result was published · released = when the model shipped · code = last push to the repository">Dated</th>
+        </tr></thead>
+        <tbody>${rowsShown.map((r, i) => {
+          const id = gid + "r" + i;
+          const code = codeNote(r);
+          let head = "";
+          if (r.band !== lastBand) {
+            lastBand = r.band;
+            const L = bandLabel[r.band];
+            const bandAllRef = foldRef && !rowsShown.some(x => x.band === r.band && x.st !== "refuted");
+            head = `<tr class="bandrow ${bandAllRef ? "isref" : ""}"><td colspan="6"><span class="bandname">${esc(L[0])}</span>`
+                 + (L[1] ? `<span class="bandwhy">${esc(L[1])}</span>` : "") + `</td></tr>`;
+          }
+          const vs = (varOf.get(r) || []).map(x => [x, "backbone"]);
+          const cfgs = (cfgOf.get(r) || []).map(x => [x, "config"]);
+          const extra = vs.concat(cfgs);
+          rowOf.set(String(id), r);
+          const rk = rowKey(b, r), rkn = cmtForRow(rk).length, rko = openOn(rk);
+          return head + `<tr class="row ${r.cmp === "mas" ? "iscmp" : r.cmp === "sas" ? "iscmp sas" : ""} ${r.band === "defining" && r.role === "ran" ? "isbase" : ""} ${isRef(r) ? "isref" : ""} ${rko ? "hasnote" : ""}" data-id="${id}" data-rk="${esc(rk)}" tabindex="0">
+            <td>${stPill(r)}</td>
+            <td class="m">${
+                          r.cmp === "mas" ? '<span class="star" title="multi-agent comparator">★</span>'
+                          : r.cmp === "sas" ? '<span class="star sas" title="single-agent comparator">◆</span>'
+                          : (r.near ? '<span class="star nr">☆</span>' : "")}${methodStar(r.m)}${nameCell(r.m)}
+              ${extra.length ? `<button class="varbtn" data-var="v${id}" title="${
+                vs.length && cfgs.length ? "the same system again — on another model, and under another configuration; the best of them is shown"
+                : vs.length ? "the same system from the same paper, run on another model — the best of them is shown"
+                : "the same baseline under another configuration — the best of them is shown"
+              }">+${extra.length} more ${
+                vs.length && cfgs.length ? `row${extra.length>1?"s":""} for this system`
+                : vs.length ? `backbone${vs.length>1?"s":""} in this paper`
+                : `configuration${cfgs.length>1?"s":""} of this baseline`}</button>` : ""}
+              ${r.role === "own" ? `<span class="drole" title="the system this paper proposes, scored on the benchmark the same paper defines">its own system</span>` : ""}
+              ${r.paper ? `<span class="paper">${esc(r.paper).slice(0, 88)}</span>` : ""}
+              ${r.indep === "same_authors"
+                ? `<span class="selfrep" title="${esc(r.indep_why)}">same authors as the benchmark</span>`
+                : r.indep === "author_reported"
+                ? `<span class="selfrep" title="${esc(r.indep_why)}">author-reported</span>` : ""}
+              ${noteBtn(b, r)}</td>
+            <td class="sc">${scoreCell(r)}</td>
+            <td class="ty">${r.t === "multi_agent" ? "<b>multi-agent</b>"
+              : r.t ? esc(r.t.replace("_", " "))
+              : '<span class="unc" title="the method-type stage has not run on this row">not classified</span>'}${
+              // `model` covers a general model anyone can call, a fine-tune, an intervention on
+              // the model's activations, a retrieval pipeline and a purpose-built architecture.
+              // Only the first is a plain model, and only the first means "no scaffolding
+              // advantage to measure here" -- which is what excludes a benchmark from the
+              // shortlist. The distinction was judged; it belongs on the line.
+              r.t === "model" && r.sub
+                ? ` <span class="sub" title="${esc(r.sub_why || "")}">(${esc(r.sub.replace("_", " "))})</span>` : ""}
+              ${r.t === "multi_agent" && r.ag > 1
+                  ? ` <span title="agents in the system">${r.ag}a</span>` : ""}</td>
+            <td class="co">${r.band === "defining" && r.role === "ran" ? (r.backbone ? esc(r.backbone) : "—")
+              : r.variant ? '<span class="unc" title="this row is the paper\'s own system under a different backbone; the repository belongs to the system, not to this row\'s label">backbone variant — see the system row</span>'
+              : code}${r.board ? `<span class="bd ${r.board.kind}">${esc(r.board.text)}</span>` : ""}</td>
+            <td class="age">${dates(r)}</td>
+          </tr>
+          <tr class="ev ${isRef(r) ? "isref" : ""}" id="ev-${id}" hidden><td colspan="6">${rowExtras(r)}${evidence(r)}</td></tr>`
+          + extra.map(([v, ekind], j) => {
+              const vid = id + "v" + j;
+              return `<tr class="row isvar v${id} ${isRef(v) ? "isref" : ""}" data-id="${vid}" tabindex="0" hidden>
+                <td>${stPill(v)}</td>
+                <td class="m"><span class="varmark">↳</span>${cmpStar(v)}${methodStar(v.m)}${nameCell(v.m)}${noteBtn(b, v)}
+                  <span class="paper">${ekind === "config" ? "same baseline, another configuration"
+                    : `same system, ${v.backbone ? esc(v.backbone) : "another backbone"}`}</span></td>
+                <td class="sc">${scoreCell(v)}</td>
+                <td class="ty">${v.t ? esc(v.t.replace("_"," ")) : '<span class="unc">not classified</span>'}${
+                  v.t === "model" && v.sub ? ` <span class="sub">(${esc(v.sub.replace("_"," "))})</span>` : ""}</td>
+                <td class="co">${v.backbone ? esc(v.backbone) : "—"}</td>
+                <td class="age">${dates(v)}</td></tr>
+                <tr class="ev ${isRef(v) ? "isref" : ""}" id="ev-${vid}" hidden><td colspan="6">${rowExtras(v)}${evidence(v)}</td></tr>`;
+            }).join("");
+        }).join("")}${baseHidden.length ? `<tr class="bandrow morebase" data-mk="${gid}">
+          <td colspan="6"><button class="morebtn">${baseHidden.length} more baseline${baseHidden.length>1?"s":""} from the defining paper — show</button></td></tr>`
+          + baseHidden.map((r, i) => {
+            const id = gid + "h" + i;
+            const hv = (varOf.get(r) || []).map(x => [x, "backbone"])
+                       .concat((cfgOf.get(r) || []).map(x => [x, "config"]));
+            rowOf.set(String(id), r);
+            return `<tr class="row hidbase ${r.cmp === "mas" ? "iscmp " : r.cmp === "sas" ? "iscmp sas " : ""}${gid} ${isRef(r) ? "isref" : ""}" data-id="${id}" tabindex="0" hidden>
+              <td>${stPill(r)}</td>
+              <td class="m">${cmpStar(r)}${methodStar(r.m)}${nameCell(r.m)}${noteBtn(b, r)}${
+                hv.length?`<span class="cfg">${hv.length} more row${hv.length>1?"s":""}</span>`:""}
+                ${r.paper ? `<span class="paper">${esc(r.paper).slice(0,88)}</span>` : ""}</td>
+              <td class="sc">${scoreCell(r)}</td>
+              <td class="ty">${r.t ? esc(r.t.replace("_"," ")) : '<span class="unc">not classified</span>'}</td>
+              <td class="co">${r.backbone ? esc(r.backbone) : "—"}</td>
+              <td class="age">${dates(r)}</td></tr>
+              <tr class="ev" id="ev-${id}" hidden><td colspan="6">${rowExtras(r)}${evidence(r)}</td></tr>`
+              + hv.map(([v, ekind], k) => {
+                  const vid = id + "v" + k;
+                  return `<tr class="row hidbase isvar ${gid}" data-id="${vid}" tabindex="0" hidden>
+                    <td>${stPill(v)}</td>
+                    <td class="m"><span class="varmark">↳</span>${cmpStar(v)}${methodStar(v.m)}${nameCell(v.m)}${noteBtn(b, v)}
+                      <span class="paper">${ekind === "config" ? "same baseline, another configuration"
+                        : `same system, ${v.backbone ? esc(v.backbone) : "another backbone"}`}</span></td>
+                    <td class="sc">${scoreCell(v)}</td>
+                    <td class="ty">${v.t ? esc(v.t.replace("_"," ")) : '<span class="unc">not classified</span>'}${
+                  v.t === "model" && v.sub ? ` <span class="sub">(${esc(v.sub.replace("_"," "))})</span>` : ""}</td>
+                    <td class="co">${v.backbone ? esc(v.backbone) : "—"}</td>
+                    <td class="age">${dates(v)}</td></tr>
+                    <tr class="ev" id="ev-${vid}" hidden><td colspan="6">${rowExtras(v)}${evidence(v)}</td></tr>`;
+                }).join("");
+          }).join("") : ""}</tbody>
+      </table></div>
+    </section>`;
+  }).join("");
+
+  if (!vis.length) {
+    // Rows are split across metric tabs and the filters apply within the open one, so filtering to
+    // SAS comparators on a tab that has none reads as "this benchmark has none" -- which is a
+    // different and wrong claim. Where they went has to be said.
+    // `groups` is built from the already-filtered rows, so when a filter empties the benchmark
+    // there are no groups, `order[0]` is undefined and curMetric with it; the sentence below then
+    // leaves out the measure rather than printing an empty bold.
+    const elsewhere = order.filter(mk => mk !== curMetric && visible(groups[mk]).length);
+    const cm = curMetric == null ? null : (tex(curMetric) || String(curMetric));
+    body = `<p class="empty">No rows match these filters${cm ? ` under <b>${esc(cm)}</b>` : " on this benchmark"}.` +
+           (elsewhere.length
+             ? ` They are under ${elsewhere.map(mk => `<b>${esc(tex(mk) || mk)}</b>`).join(", ")} — the
+                filters apply inside the open measure, not across all of them.`
+             : ` No other measure on this benchmark has any either.`) + `</p>`;
+  }
+
+  const T = b.traces;
+  const pct = (x) => x == null ? "—" : (100*x).toFixed(0) + "%";
+  const card = `<div class="card">
+    <div class="k ${(b.n_comparators || b.n_sas) ? "good" : "bad"}">
+      <div class="kv">${b.n_comparators || 0}<span class="kv2">${b.n_sas ? ` + ${b.n_sas}` : ""}</span></div>
+      <div class="kl">usable opponents</div>
+      <div class="kn">${(b.n_comparators || b.n_sas)
+        ? [b.n_comparators ? `★ ${b.n_comparators} multi-agent` : "",
+           b.n_sas ? `◆ ${b.n_sas} single-agent` : ""].filter(Boolean).join(" · ")
+          + " — verified, code runs"
+        : "nothing to measure against"}</div></div>
+    <div class="k"><div class="kv">${b.rows.length}</div><div class="kl">extracted rows</div>
+      <div class="kn">${c.clean} clean · ${c.unverified} unverified · ${c.refuted} refuted</div></div>
+    <div class="k"><div class="kv">${esc(b.primary_metric || "—")}</div><div class="kl">its own metric</div>
+      <div class="kn">rows on another axis are marked</div></div>
+    ${T && T.unusable ? `<div class="k warn"><div class="kv">—</div>
+      <div class="kl">coding-agent runs</div><div class="kn">${esc(T.why)}</div></div>`
+    : T && T.usable ? `<div class="k good">
+      <div class="kv">${T.usable}</div><div class="kl">usable runs</div>
+      <div class="kn">${T.mean_score != null ? `mean score ${(100*T.mean_score).toFixed(1)}%` : "not yet scored"}</div></div>
+    <div class="k"><div class="kv">${T.full ? pct(T.coverage) : "—"}</div>
+      <div class="kl">${T.full ? (T.full_scope === "full_test_set" ? "of the full test set"
+        : T.full_scope ? "of the evaluated " + esc(String(T.full_scope).replace(/_/g," ")) : "of the set") : "coverage"}</div>
+      <div class="kn">${T.full ? `${T.usable} of ${T.full} tasks · per the ${esc(T.full_source)}`
+        : "the benchmark's set size is not established here"}</div>
+      ${T.full ? `<div class="bar"><i style="width:${Math.min(100,(T.coverage||0)*100)}%"></i></div>` : ""}</div>
+    <div class="k"><div class="kv">$${T.cost.toFixed(T.cost < 10 ? 1 : 0)}</div>
+      <div class="kl">spent on these runs</div>
+      <div class="kn">${(T.tokens/1e6).toFixed(1)}M tokens${
+        T.cached_share != null ? ` · ${(100*T.cached_share).toFixed(0)}% cached` : ""}</div></div>
+    <div class="k"><div class="kv">$${T.full && T.usable ? (T.cost / T.usable * T.full).toFixed(0) : "—"}</div>
+      <div class="kl">to finish the set</div>
+      <div class="kn">${T.full && T.usable ? `at this rate, ${T.full - T.usable} runs left` : "set size not established"}</div></div>`
+    : ""}
+  </div>`;
+
+  const bfail = (b.board_failed || []).length ? `
+    <div class="official" style="border-color:var(--unver)">
+      <h3>An official leaderboard could not be read</h3>
+      <div class="cap">${b.board_failed.map(x =>
+        `${esc(x.url)} — ${esc(x.error)}${x.status ? " " + esc(String(x.status)) : ""}, tried ${esc(String(x.at).slice(0,10))}`).join("<br>")}</div>
+      <p class="foot">This is not evidence that the benchmark has no leaderboard. The page did not
+        answer when it was asked, and a page that was rate-limited for an afternoon looks exactly
+        like a page that has been dead for a year — so the attempt is recorded rather than the
+        silence.</p>
+    </div>` : "";
+
+  const off = (b.boards || []).map(o => `
+    <div class="official">
+      <h3>${o.kind === "official" ? "Official leaderboard" : "Third-party aggregator"}
+          — ${o.n} entries</h3>
+      <div class="cap"><a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.url)}</a>
+        · read ${esc(o.at)} · ranked by ${esc(o.col)}${
+        o.col_metric ? ` <span title="which of the benchmark's own measures that column reports, judged against its defining paper">(${esc(o.col_metric)})</span>` : ""}
+        ${o.kind !== "official" ? ` · published by ${esc(o.by)}` : ""}</div>
+      ${o.note ? `<div class="cap" style="margin-top:-6px">${esc(o.note)}</div>` : ""}
+      ${o.only < o.n
+        ? `<p class="only"><b>${o.n - o.only} of ${o.n}</b> entries are tied to a row of this record
+           (marked below); the other ${o.only} ${o.only === 1 ? "has" : "have"} no paper here.</p>`
+        : `<p class="only"><b>${o.only} of ${o.n}</b> entries appear in no paper in this record —
+        systems that post a score and never publish are invisible to a citation-based sweep, and
+        they are usually at the top.</p>`}
+      <ol>${o.e.slice(0, 20).map(e => {
+        // A board's system name is written for a README, so it carries the markdown the README
+        // had: `RePS [[Wu et. al., 2025]](https://arxiv.org/pdf/2505.20809)`. Printed raw it
+        // buries the name, and it is also why that entry matched no paper row.
+        const sys = String(e.sys || "").replace(/\[+([^\]]*)\]+\([^)]*\)/g, "$1")
+                                        .replace(/\s{2,}/g, " ").trim();
+        // `matches <name>` would print the name a second time whenever the match succeeds, which
+        // is most of them. When the two strings are the same the useful information is only that
+        // it agreed; the name is already on the line.
+        const same = e.match && sys.toLowerCase() === String(e.match).toLowerCase();
+        const tag = !e.match ? ""
+          : e.agrees === true ? (same ? "✓ matches the row here" : `matches ${esc(e.match)}`)
+          : e.agrees === false ? `≠ ${esc(e.pscore)} ${same ? "" : esc(e.match)}`
+          : `~ ${same ? "" : esc(e.match)}`;
+        return `<li><b>${esc(e.s)}</b><span>${esc(sys)}${e.date ? ` <i style="color:var(--ink-3);font-style:normal;font-size:11px">${esc(e.date)}</i>` : ""}</span>` +
+               (tag ? `<em class="${e.agrees === true ? "ag" : e.agrees === false ? "cf" : "nc"}">${tag}</em>` : "") +
+               `</li>`;
+      }).join("")}</ol>
+      ${o.n > 20 ? `<p class="more">… ${o.n - 20} more entries, all stored in the record —
+        a leaderboard is a live page and a truncated capture cannot be recovered later, so the
+        cut is in the display only.</p>` : ""}
+      ${o.only < o.n
+        ? `<p class="foot">An entry without a mark has no paper in this record, so there is no quote
+           to verify behind it.</p>`
+        : `<p class="foot">Entries here have no paper, so there is no quote to verify, no citation to
+        anchor and no repository checked — a published ceiling, not a comparator.</p>`}
+    </div>`).join("");
+
+  const when = b.when || (b.year ? String(b.year) : null);
+  const kind = isOwnSet(b) ? "the paper's own evaluation set" : "adopted by others";
+
+  el.innerHTML = `
+    <div class="head">
+      <h2><button class="bstar ${isBmarked(b) ? "on" : ""}" data-bstar="1"
+            title="${isBmarked(b) ? "starred — on your shortlist" : "star this benchmark"}"
+            aria-pressed="${isBmarked(b)}">${isBmarked(b) ? "★" : "☆"}</button>${
+        // The tier is the AUDIT's verdict on a benchmark, and on the shortlist it is both
+        // redundant and contradictory: these are benchmarks a human already decided to run, so a
+        // letter grade beside the name argues with the list it sits on. The box that explains
+        // the letter is left out on the shortlist for the same reason; keeping the letter alone
+        // would keep the verdict and drop its reasoning, which is the worse half to keep.
+        b.tier && V !== VIEWS.cand ? `<span class="tier">${esc(String(b.tier))}</span>` : ""}${esc(b.name)}</h2>
+      <span class="meta">${when ? esc(when) + " · " : ""}${(b.citers || 0).toLocaleString()} citing ·
+        ${b.papers} paper${b.papers === 1 ? " reports" : "s report"} on it · ${b.rows.length} rows</span>
+    </div>
+
+    ${auditBox(b)}
+
+    <!-- The tier box and the comparator summary are AUDIT views. Both are computed over every
+         row the corpus holds, and this tab shows a hand-picked subset -- so on the shortlist
+         they contradict the list printed directly beneath them: "1 single-agent comparator"
+         above four opponents, and a scaffold gain measured against a row that is not shown.
+         Absent rather than recomputed: the shortlist already answers "is this worth running"
+         by how it is ordered, and a second verdict derived a different way beside it is what
+         made the panel confusing. -->
+    ${V === VIEWS.cand ? "" : runValue(b)}
+
+    ${V === VIEWS.cand ? "" : `<div class="verdict ${comps.length ? "" : "none"}">
+      ${comps.length
+        ? `<b>${[compsM.length ? `★ ${compsM.length} multi-agent` : "",
+                 compsS.length ? `<span class="sasname">◆ ${compsS.length} single-agent</span>` : ""]
+                .filter(Boolean).join(" and ")} comparator${comps.length > 1 ? "s" : ""}</b> —
+           verified evidence, and a repository probed and found to implement the method.
+           ${compsM.length && compsS.length
+             ? `<div class="note">They are not the same claim. Beating a multi-agent system is the
+                comparison this page is built to support; beating a single agent says only that one
+                scaffold beat another. They are listed apart and counted apart everywhere.</div>` : ""}
+           <div class="list">${compsM.map(r => cmpLine(r, b)).join("")}${
+             compsS.slice(0, SAS_SHOWN).map(r => cmpLine(r, b)).join("")}${
+             sasCut ? `<div class="cmpmore">${
+               compsS.slice(SAS_SHOWN).map(r => cmpLine(r, b)).join("")}</div>
+               <button class="cmpbtn" data-cmpmore="1">${sasCut} more single-agent comparator${
+                 sasCut > 1 ? "s" : ""} — show</button>
+               <div class="note">Ordered by measure — this benchmark's own first${
+                 b.primary_metric ? ` (<b>${esc(b.primary_metric)}</b>)` : ""}, then the measures
+                 holding the most comparators — and inside a measure by score, then by how recently
+                 the code was pushed.${
+                 new Set(compsS.slice(0, SAS_SHOWN).map(r => r.mk)).size > 1
+                   ? ` The five shown are not all on one measure, so between measures the order is
+                      by that priority and not by the numbers — two of these scores are not
+                      comparable with each other.` : ""}</div>` : ""}</div>`
+        : `<b>No usable comparator, multi-agent or single-agent.</b> ${b.rows.filter(r => r.t === "multi_agent" && r.st !== "refuted").length}
+           multi-agent row(s) here, none with ${b.tab_order
+             ? "verified evidence, running code and an unchanged protocol on the standard frame"
+             : "both verified evidence and running code"} — so this
+           benchmark cannot host a direct comparison, which is itself a result.`}
+    </div>`}
+
+    <details class="about">
+      <summary><b>About this ${isOwnSet(b) ? "evaluation set" : "benchmark"}</b>
+        <span class="sm">${when ? esc(when) : "date unknown"} · ${esc(String(b.domain || "").split(/[;,·]/)[0].slice(0, 46) || "domain not recorded")}
+          · its metric is ${esc(b.primary_metric || "not established")}${b.traces && b.traces.usable ? ` · ${b.traces.usable} runs recorded` : ""}</span></summary>
+      <div class="inner">
+        ${isOwnSet(b)
+          ? `<div class="dom warnbox">Only the paper that introduced this set has ever reported on
+             it. Its systems can still be measured against — running a general-purpose agent against a
+             multi-agent system with working code is a real comparison whoever published it — but
+             across all 76 sets of this kind in the released snapshot, <b>every one of the 45
+             comparators is reported by the authors of the set</b>: 26 are their own system and 19
+             are systems they ran as baselines. Not one is independent.</div>` : ""}
+        <dl class="facts">
+          <div><dt>Kind</dt><dd>${esc(kind)}</dd></div>
+          <div><dt>First published</dt><dd class="mono">${esc(when || "—")}${
+            b.when ? "" : b.year ? " <span style=\"color:var(--ink-3)\">year only</span>" : ""}</dd></div>
+          <div><dt>Citations of the defining paper</dt><dd class="mono">${(b.citers || 0).toLocaleString()}</dd></div>
+          <div><dt>Papers reporting a score</dt><dd class="mono">${b.papers} <span style="color:var(--ink-3)">in ${b.rows.length} rows</span></dd></div>
+          <div><dt>Its own metric</dt><dd class="mono">${esc(b.primary_metric || "not established")}
+            ${b.primary_metric_source ? `<span style="color:var(--ink-3)">· ${esc(b.primary_metric_source)}</span>` : ""}</dd></div>
+          ${b.tier ? `<div><dt>Tier</dt><dd>${esc(String(b.tier))}${b.tier_reason ? ` <span style="color:var(--ink-3)">— ${esc(String(b.tier_reason).slice(0,90))}</span>` : ""}</dd></div>` : ""}
+          ${b.arxiv ? `<div><dt>Defining paper</dt><dd class="mono"><a href="https://arxiv.org/abs/${esc(b.arxiv)}" target="_blank" rel="noopener">arXiv:${esc(b.arxiv)}</a></dd></div>` : ""}
+          <div><dt>Extraction</dt><dd class="mono">${esc(b.ver)}</dd></div>
+        </dl>
+        ${b.domain ? `<div class="dom">${esc(b.domain).slice(0,300)}${b.openness ? ` · SOTA holder ${esc(b.openness)}` : ""}</div>` : ""}
+        ${b.sota_claim ? `<div class="dom sota">published SOTA: ${esc(String(b.sota_claim)).slice(0,200)}</div>` : ""}
+        ${card}
+      </div>
+    </details>
+
+    ${legend(b)}
+
+    <details class="legend cmtsec" style="margin-top:10px" ${cmtFor(b.name).some(c => !c.resolved) ? "open" : ""}>
+      <summary style="cursor:pointer;font:500 12.5px/1.5 var(--ui);color:var(--ink-2)">
+        💬 Comments on ${esc(b.short)}${(() => { const n = cmtFor(b.name).filter(c => !c.resolved).length;
+          return n ? ` <b style="color:var(--accent)">${n}</b>` : ""; })()}</summary>
+      <div style="margin-top:10px">
+        <div style="font:400 11.5px/1.5 var(--ui);color:var(--ink-3);margin-bottom:7px">
+          Wrong verdict, missing comparator, a metric read incorrectly — say so here. For one
+          row, the 💬 beside its method attaches the note to that row; those appear below too.</div>
+        ${cmtRender(cmtFor(b.name).filter(c => !c.row))}
+        ${(() => {
+          // Row notes, repeated here under the method they are on. This is what keeps a row-level
+          // thread from being a place where notes go to be unfindable: the benchmark's comment
+          // list is still the one place that holds everything said about the benchmark.
+          const rn = cmtFor(b.name).filter(c => c.row && !c.parent);
+          if (!rn.length) return "";
+          const by = new Map();
+          rn.forEach(c => { const m = (c.row || "").split("␟")[1] || "(row)";
+                            (by.get(m) || by.set(m, []).get(m)).push(c); });
+          return `<div class="rowcmtlist">` + [...by].map(([m, list]) =>
+            `<div class="rowcmtgrp"><div class="rowcmton">on <b>${esc(m)}</b></div>` +
+            cmtRender(list.concat(cmtFor(b.name).filter(c => c.parent &&
+                list.some(p => p.id === c.parent)))) + `</div>`).join("") + `</div>`;
+        })()}
+        ${cmtForm(b.name, "benchmark")}
+      </div>
+    </details>
+
+    <div class="controls">
+      ${chip("clean " + c.clean, filt.st.has("clean"), "c", "st:clean")}
+      ${chip("unverified " + c.unverified, filt.st.has("unverified"), "u", "st:unverified")}
+      ${chip("refuted " + c.refuted, filt.st.has("refuted"), "r", "st:refuted")}
+      <span style="width:10px"></span>
+      ${chip("multi-agent", filt.ty.has("multi_agent"), "", "ty:multi_agent")}
+      ${chip("single-agent", filt.ty.has("single_agent"), "", "ty:single_agent")}
+      ${chip("model", filt.ty.has("model"), "", "ty:model")}
+      <span style="width:10px"></span>
+      ${chip("★ MAS comparators", filt.cmp, "", "cmp")}
+      ${chip("◆ SAS comparators", filt.sas, "sasc", "sas")}
+      ${chip(markLabel(), filt.marked, "", "marked")}
+      ${chip("comparable only", filt.cmpo, "", "cmpo")}
+      ${chip("off-axis / own metric", filt.off, "", "off")}
+      <span class="spacer"></span>
+      <span class="count">${vis.length} of ${b.rows.length}</span>
+    </div>
+
+    ${body}${off}${bfail}`;
+
+  el.querySelectorAll(".morebtn").forEach(btn => {
+    btn.onclick = () => {
+      const mk = btn.closest("tr").dataset.mk;
+      const hid = el.querySelectorAll("tr.hidbase." + mk);
+      const show = hid[0] && hid[0].hidden;
+      hid.forEach(t => { t.hidden = !show; });
+      btn.textContent = btn.textContent.replace(show ? "show" : "hide", show ? "hide" : "show");
+    };
+  });
+  el.querySelectorAll(".chip").forEach(btn => {
+    btn.onclick = () => {
+      const a = btn.dataset.a;
+      if (a === "cmp") filt.cmp = !filt.cmp;
+      else if (a === "marked") filt.marked = !filt.marked;
+      else if (a === "sas") filt.sas = !filt.sas;
+      else if (a === "cmpo") filt.cmpo = !filt.cmpo;
+      else if (a === "off") filt.off = !filt.off;
+      else {
+        const [k, v] = a.split(":");
+        const s = filt[k];
+        s.has(v) ? s.delete(v) : s.add(v);
+      }
+      panel();
+    };
+  });
+  const toggle = tr => {
+    // Scoped to the panel the row is in, so a duplicate id elsewhere in the document cannot win.
+    const d = (tr.closest(".panel") || document).querySelector('[id="ev-' + tr.dataset.id + '"]');
+    if (!d) return;
+    d.hidden = !d.hidden;
+    tr.classList.toggle("open", !d.hidden);
+  };
+  // A link in a row must open the link, not the row's drawer underneath it.
+  el.querySelectorAll("a.repolink").forEach(a => { a.onclick = e => e.stopPropagation(); });
+  el.querySelectorAll("tr.row").forEach(tr => {
+    tr.onclick = () => toggle(tr);
+    tr.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(tr); } };
+  });
+  // The note button sits inside a row whose own click opens the evidence drawer, so it stops there
+  // -- and the thread it opens is a sibling `<tr>`, not a nested one: a table row cannot contain
+  // another, and putting the form inside the method cell makes every column jump when it opens.
+  el.querySelectorAll(".rnote").forEach(btn => {
+    btn.onclick = e => {
+      e.stopPropagation();
+      const tr = btn.closest("tr.row"), key = btn.dataset.note;
+      const next = tr.nextElementSibling;
+      if (next && next.classList.contains("rowcmt")) { next.remove(); return; }
+      const bn = (CUR() || {}).name || null;
+      const holder = document.createElement("tr");
+      holder.className = "rowcmt";
+      holder.dataset.bench = bn || "";
+      holder.innerHTML = `<td colspan="6"><div class="rowcmtin">
+        <div class="rowcmthead">On <b>${esc(key.split("␟")[1] || "this row")}</b>
+          — a note here also appears in this benchmark's comment list below.</div>
+        ${cmtRender(cmtForRow(key))}
+        ${cmtForm(bn, "row", null, key)}</div></td>`;
+      tr.after(holder);
+      holder.onclick = ev => ev.stopPropagation();
+      wireComments(holder);
+      holder.querySelector("textarea") && holder.querySelector("textarea").focus();
+    };
+  });
+  // A metric tab shows one metric group; the panel is rendered again for it.
+  el.querySelectorAll(".mtab").forEach(t => {
+    t.onclick = () => { curMetric = t.dataset.metric; panel(); };
+  });
+
+  el.querySelectorAll(".refbtn").forEach(btn => {
+    btn.onclick = e => {
+      e.stopPropagation();
+      const g = el.querySelector("#" + btn.dataset.grp);
+      if (!g) return;
+      const on = g.classList.toggle("showref");
+      btn.textContent = btn.textContent.replace(on ? "— show" : "— hide", on ? "— hide" : "— show");
+    };
+  });
+
+  el.querySelectorAll("[data-bstar]").forEach(btn => {
+    btn.onclick = e => {
+      e.stopPropagation();
+      const b = CUR();
+      bmarks.has(b.name) ? bmarks.delete(b.name) : bmarks.add(b.name);
+      saveBmarks(); panel(); rail();
+    };
+  });
+  el.querySelectorAll("[data-mstar]").forEach(btn => {
+    btn.onclick = e => {
+      e.stopPropagation();
+      const k = btn.dataset.mstar;
+      mmarks.has(k) ? mmarks.delete(k) : mmarks.add(k);
+      saveMmarks(); panel();
+    };
+  });
+
+  wireComments(el);
+
+  el.querySelectorAll(".cmpbtn").forEach(btn => {
+    btn.onclick = () => {
+      const box = el.querySelector(".cmpmore");
+      if (!box) return;
+      const on = box.classList.toggle("on");
+      btn.textContent = btn.textContent.replace(on ? "— show" : "— hide", on ? "— hide" : "— show");
+    };
+  });
+
+  // The button lives inside a row whose own click opens the evidence drawer, so it has to stop
+  // there or expanding the backbones also opens a drawer nobody asked for.
+  el.querySelectorAll(".varbtn").forEach(btn => {
+    btn.onclick = e => {
+      e.stopPropagation();
+      const rows = el.querySelectorAll("tr." + btn.dataset.var);
+      const show = rows[0] && rows[0].hidden;
+      rows.forEach(t => { t.hidden = !show; });
+      btn.textContent = (show ? "− hide " : "+") + btn.textContent.replace(/^[+−]\s*(hide )?/, "");
+    };
+  });
+}
+
+// ---- candidate set (shortlist view) ---------------------------------------
+// The shortlist, rendered from CAND. This view shows only the opponent rows of each shortlisted
+// benchmark: the audit view already shows every row, and the question here is narrower -- for
+// each benchmark a human chose, who is the opponent and is that opponent's number trustworthy
+// enough to run against.
+//
+// The shortlist renders through the audit's own rail and panel, so a row here shows exactly what
+// the same row shows there -- evidence, quotes, metric notes, comment threads and all. What
+// differs is the DATA, not the presentation: only benchmarks a human picked, only the opponents
+// they starred, and scores that were taken back to the papers and settled.
+
+function candHead() {
+  if (!CAND || !CAND.benchmarks) {
+    $("#chead").innerHTML = `<h2>Shortlist not built</h2><p>This page was built without a candidate
+      set. Put the shortlist in <code>candidates.json</code> in the data folder and build the page
+      again.</p>`;
+    return;
+  }
+  const bs = CAND.benchmarks;
+  const rows = bs.flatMap(b => b.rows);
+  const changed = rows.filter(r => r.settled && r.settled.action === "correct");
+  const est = rows.filter(r => r.established_from_comment);
+  const picked = bs.filter(b => b.pick === "starred").length;
+  const ready = bs.filter(b => (b.rows || []).length).length;
+  // Rows the automatic repository test rejected and a hand check reinstated -- worth counting,
+  // because it is the difference between "no opponent exists" and "the probe looked in the wrong
+  // place".
+  const probed = rows.filter(r => r.settled && r.settled.probed);
+  const none = (CAND.no_comparator || []).length;
+  const drop = (CAND.dropped || []).length;
+  $("#chead").innerHTML = `
+    <h2>Shortlist — the benchmarks to run a general-purpose agent on, and who it runs against</h2>
+    <p><b>${ready}</b> of these have an opponent and can host the experiment today; <b>${bs.length - ready}</b>
+    are wanted but have nothing published on them that can. How each one got here decides what
+    counts as an opponent on it: <b>${picked} were starred</b> along with the methods on them, so
+    those methods are the opponents and nothing else is; <b>${bs.length - picked} were named in a
+    comment</b> and audited afterwards, so the opponents are whatever the audit admitted —
+    verified evidence plus a repository probed and found to implement the method. Hover a name in
+    the list to see which it is.</p>
+    <div class="cstat">
+      <span><b>${ready}</b> ready to run</span>
+      <span><b>${rows.length}</b> opponents</span>
+      <span><b>${changed.length}</b> scores corrected from the papers</span>
+      ${est.length ? `<span><b>${est.length}</b> established from a comment</span>` : ""}
+      ${probed.length ? `<span><b>${probed.length}</b> admitted after a repository re-check</span>` : ""}
+      <span><b>${bs.length - ready}</b> with no opponent yet</span>
+      ${drop ? `<span><b>${drop}</b> dropped — the paper reports nothing there</span>` : ""}
+    </div>`;
+}
+
+function candLeads() {
+  const leads = (CAND && CAND.leads) || [];
+  if (!leads.length) { $("#cleads").innerHTML = ""; return; }
+  const todo = leads.filter(l => !l.in_corpus);
+  $("#cleads").innerHTML = `<div class="chead" style="margin-top:22px">
+    <h2>Named in a comment${todo.length ? `, ${todo.length} still unaudited` : ""}</h2>
+    <p>Benchmarks named in a suggestion or in an "also a comparator of…" note. The greyed ones
+    resolve to a benchmark already in the corpus; the rest are what a further run would cover.</p>
+    <div class="leadgrid">${leads.map(l => `<div class="lead ${l.in_corpus ? "have" : ""}">
+      <div class="nm">${esc(l.name)}${l.in_corpus ? ' <span class="pill ok">in corpus</span>' : ""}</div>
+      <div class="src">${esc(l.in_corpus ? l.corpus_name : l.source)}</div></div>`).join("")}</div>
+    </div>`;
+}
+
+function candTabs() {
+  $("#tabn1").textContent = DATA.length;
+  $("#tabn2").textContent = CANDDATA.length;
+  let built = false;
+  $("#tabs").querySelectorAll("button").forEach(btn => {
+    btn.onclick = () => {
+      const want = btn.dataset.view;
+      $("#tabs").querySelectorAll("button").forEach(b => b.classList.toggle("on", b === btn));
+      $("#auditview").hidden = want !== "audit";
+      $("#candview").hidden = want !== "cand";
+      V = VIEWS[want] || VIEWS.audit;
+      curMetric = V.metric;
+      if (want === "cand" && !built) { built = true; candHead(); candLeads(); }
+      // Re-rendered on every switch rather than kept warm: each view owns its selection, and a
+      // stale panel from the other one is the first thing a reader would mistrust.
+      rail(); panel();
+      // Switching view is arriving somewhere new. Keeping the scroll offset drops the reader into
+      // the middle of a page they have not seen, which reads as the tab having done nothing.
+      window.scrollTo({ top: 0 });
+    };
+  });
+}
+
+// Each view filters its own list. With one shared `filter`, typing in one tab would silently
+// narrow the other, which the reader only discovers after wondering where a benchmark went.
+$("#q").addEventListener("input", e => { VIEWS.audit.filter = e.target.value.trim().toLowerCase(); if (V === VIEWS.audit) rail(); });
+$("#cq").addEventListener("input", e => { VIEWS.cand.filter = e.target.value.trim().toLowerCase(); if (V === VIEWS.cand) rail(); });
+$("#crail").querySelectorAll(".grpby button").forEach(b => {
+  b.onclick = () => {
+    candGroupBy = b.dataset.grp;
+    try { localStorage.setItem("audit_groupby", candGroupBy); } catch (e) {}
+    rail();
+  };
+});
+// Stars are loaded before the first render, so a benchmark starred on another machine already
+// shows its star rather than appearing unstarred and then jumping.
+Promise.all([cmtLoad(), loadStars()]).then(() => {
+  totals(); suggestBox(); rail(); panel(); candTabs(); starNote();
+});
+</script>

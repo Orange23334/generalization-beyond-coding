@@ -1,0 +1,37 @@
+Patch against FrontierAgent, https://github.com/ApodexAI/FrontierAgent, commit
+9e533db6f6c34d16037ee5ec964c479d0eb51cde. FrontierAgent is licensed under the Apache License, Version 2.0 (licenses/Apache-2.0.txt).
+The context and removed lines are upstream code; the added lines are modifications made for
+the paper's comparison. Apply from the root of a clone at that commit: git apply <this file>
+
+diff --git a/benchmarks/public/judges/_common.py b/benchmarks/public/judges/_common.py
+index 276c3ef..144606f 100644
+--- a/benchmarks/public/judges/_common.py
++++ b/benchmarks/public/judges/_common.py
+@@ -109,10 +109,24 @@ def _model_supports_reasoning_effort(model: str) -> bool:
+ 
+     OpenAI o-series (o1 / o3 / o4) and gpt-5 family accept it; classic
+     chat models (gpt-4.1 / gpt-4o / gpt-4) reject it with a 400.
++
++    The name is reduced to the bare model first (comparison patch
++    0006, not upstream). Upstream strips only an ``openai/`` prefix, so every
++    route-qualified name — ``<route>-gpt-5``, ``<route>-gpt-5-6-sol`` —
++    answers False, :func:`_effort_chain` returns ``[""]`` and
++    :func:`_judge_call_with_effort_fallback` POPS the kwarg. The effect is
++    silent and it lands on the score: FrontierScience-Research pins
++    ``reasoning_effort="high"`` (``frontier_science.py``
++    ``_FS_DEFAULT_REASONING_EFFORT``), and the judge call then goes
++    out with no ``reasoning_effort`` field — the paper-pinned judge setting
++    discarded without a line in the log, and the effort fallback ladder
++    (high → medium → low) disabled with it. The reduction drops any
++    provider path segment, then every route prefix named in the comma list
++    ``FRONTIERAGENT_MODEL_PREFIXES`` (unset: only the path segment is dropped).
+     """
+-    m = (model or "").lower()
+-    if m.startswith("openai/"):
+-        m = m[len("openai/"):]
++    m = (model or "").strip().lower().rsplit("/", 1)[-1]
++    for _p in filter(None, (p.strip().lower() for p in os.environ.get("FRONTIERAGENT_MODEL_PREFIXES", "").split(","))):
++        m = m[len(_p):] if m.startswith(_p) else m
+     if m.startswith(("o1", "o3", "o4")):
+         return True
+     return m.startswith("gpt-5")

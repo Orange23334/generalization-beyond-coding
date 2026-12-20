@@ -1,0 +1,80 @@
+{
+  "benchmark_id": "insightbench",
+  "source": "real_dataset",
+  "evaluator_pattern": "insightbench-geval-o2m-soft-logprob",
+  "evaluator_source": "github.com/ServiceNow/insight-bench @33c27c1282cb7ed73267d36fb84e27b6ea8aac2b, copied and called: insightbench/utils/eval_utils.py -> _official_eval_utils.py (compute_llm_eval: the per-pair soft score), insightbench/metrics.py -> _official_metrics.py (compute_g_eval_o2m: Eq. 1 argmax-per-gold then mean, and the /10.0), insightbench/utils/metrics_utils.py -> _official_metrics_utils.py (score_insight, the summary path), insightbench/prompts/__init__.py -> _official_prompts.py (G_EVAL_BASIC_TEMPLATE and its system message). The score is not the integer the judge prints: compute_llm_eval calls the judge at temperature=0, max_tokens=50, top_p=1, logprobs=True, top_logprobs=5, extracts the rating, exponentiates the five top logprobs, renormalises over those five only, scores every non-digit alternative as 0 and returns the expectation; the caller divides by 10.0. Two decisions the upstream code does not make: a pair the judge failed on is dropped from that gold's pool rather than scored 0.0, and a gold whose pool is empty scores 0.0 and is counted in n_unscored_golds. The one behavioural patch is a retry cap in the injected client; the copied files are not edited.",
+  "n_instances": 100,
+  "split": "test",
+  "resources_used": [
+    "https://github.com/ServiceNow/insight-bench (commit 33c27c1282cb7ed73267d36fb84e27b6ea8aac2b)",
+    "https://huggingface.co/datasets/ServiceNow/insight_bench (revision fd1a1cad6ee96be83d1949db1a3eef6b7b992934, mirror fallback)",
+    "https://github.com/stanford-oval/DataSTORM (commit 29ba2031290e40a388ce548582d4e43bbac05d72, published per-instance scores only)"
+  ],
+  "environment_pip": [
+    "pandas",
+    "numpy"
+  ],
+  "stratification": {
+    "arms": "domain",
+    "values": {
+      "incident": 34,
+      "finance": 28,
+      "goal": 20,
+      "user": 8,
+      "asset": 6,
+      "asset_and_user": 2,
+      "finance_and_user": 2
+    },
+    "note": "The release has no difficulty field. `category` is free text with eleven spellings; `domain` is its normalisation, mapped explicitly in dataset_adapter._DOMAIN_MAP, and an unmapped category raises. A second structure is not a stratum: 48 distinct primary tables underlie the 100 instances, one of them serving 31. aggregate() handles that by clustering."
+  },
+  "task_fidelity": {
+    "search_space": "official",
+    "environment": "complete",
+    "outputs": "complete",
+    "scope": "whole_task"
+  },
+  "null_solver": {
+    "strategy": "Twelve fixed generic analytics sentences ('One category accounts for a disproportionately large share of the records.', 'A small number of entities are responsible for most of the volume.', ...) submitted IDENTICALLY on all 100 instances, plus one generic summary. The CSV is never opened and the goal is never read. Scored with the vendored official scorer, same code path as a real run.",
+    "n": 100,
+    "mean_score": 28.81,
+    "expected_on_published_task": 27.89,
+    "per_metric": {
+      "insight_level_geval_o2m": [
+        28.81,
+        27.89
+      ],
+      "insight_level_at_budget_12": [
+        28.81,
+        null
+      ],
+      "insight_level_at_budget_90": [
+        30.58,
+        null
+      ],
+      "insight_level_nonempty_golds": [
+        26.88,
+        null
+      ],
+      "insight_level_table_weighted": [
+        33.03,
+        null
+      ],
+      "summary_level_geval": [
+        15.87,
+        32.15
+      ],
+      "empty_answer_json": [
+        0.0,
+        0.0
+      ]
+    },
+    "note": "mean_score was measured on all 100 instances at a 12-insight budget with a meta-llama-3.3-70b-instruct judge, not with gpt-4o. expected_on_published_task is the published gpt-4o-judge value of a no-data baseline on the same 100 datasets (DataSage, arXiv:2511.14299v2 Table 1, 'GPT4o only': 0.2789 insight-level, 0.3215 summary-level). The floor is far from zero because Eq. 1 takes the best-matching prediction per gold with no precision penalty."
+  },
+  "source_digests_sha256": {
+    "_mode": "manifest_rollup",
+    "_n_files": 415,
+    "_total_bytes": 46315356,
+    "_manifest_sha256": "3f08f47989a3d2545c6e33dda0fcbdf1707e039d32f6095193464799c66c4d1e"
+  },
+  "source_digests_note": "Rollup over the files of the source cache (both pinned archives and their extracted files): sort (relative_path, sha256) pairs, concatenate, sha256 the stream."
+}

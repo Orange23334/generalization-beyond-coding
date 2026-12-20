@@ -1,0 +1,29 @@
+{
+  "benchmark": "ELAIPBench (403 questions over 137 AI research papers)",
+  "web_mode": "none",
+  "k": 1,
+  "budget_turns": 8,
+  "eval_n": 403,
+  "eval_scope": "full_test_set",
+  "metric": "Exact Match pass@1 via the runner's own parse_answer. SA-MCQ: a single letter. MA-MCQ: the alphabetically sorted set; any missing or extra letter scores zero.",
+  "sota_score": 43.7,
+  "sota_system": "AgentSPEX (GPT-5, high reasoning effort, temperature 1.0, max_tokens 4000/step, enabled_tools:[]), arXiv:2604.13346, code ScaleML/AgentSPEX @b36677cee53eb5f2557f13bdf25dfb906b862fd1",
+  "post_cutoff": false,
+  "tools_required": [],
+  "needs_env": false,
+  "emit_n": 403,
+  "emit_n_note": "The number of instances to emit: the full test set, which is also the set AgentSPEX's published score is reported on.",
+  "web_mode_source": "AgentSPEX runs this benchmark with `enabled_tools: []`, that is, with no tools at all (arXiv:2604.13346, code ScaleML/AgentSPEX @b36677ce). The full paper is part of every prompt.",
+  "metric_source": {
+    "scorer": "ScaleML/AgentSPEX @b36677cee53eb5f2557f13bdf25dfb906b862fd1 src/benchmarks/elaipbench/evaluate.py::parse_answer, copied verbatim and called; the parser is not widened."
+  },
+  "k_source": {
+    "our_k": 1,
+    "note": "One attempt per question, as in AgentSPEX's run (GPT-5, high reasoning effort, temperature 1.0, max_tokens 4000 per step, enabled_tools: []). The benchmark's own paper reports the mean of 3 independent calls."
+  },
+  "comparator_repo": {
+    "system": "AgentSPEX",
+    "url": "https://github.com/ScaleML/AgentSPEX",
+    "commit": "b36677cee53e"
+  }
+}

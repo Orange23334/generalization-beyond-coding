@@ -1,0 +1,6008 @@
+{
+ "name": "STaRK (Semi-structured Textual and Relational Knowledge base retrieval) — Amazon / MAG / Prime",
+ "short": "STaRK (Semi-structured Textual and Relational…)",
+ "tier": "C",
+ "tier_reason": "has an opponent (Adaptive Retriever of Knowledge (ARK) at 59.14 on hit 1 hits 1 h 1 hit 1) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+ "run_value": {
+  "tier": "C",
+  "reason": "has an opponent (Adaptive Retriever of Knowledge (ARK) at 59.14 on hit 1 hits 1 h 1 hit 1) but the value of running it cannot be judged: no general frontier-model row on that metric to compare against",
+  "version": "rv1",
+  "scaffold_gain": null,
+  "runnable_opponent": {
+   "method": "Adaptive Retriever of Knowledge (ARK)",
+   "score": "59.14",
+   "kind": "sas"
+  },
+  "opponent": {
+   "method": "Adaptive Retriever of Knowledge (ARK)",
+   "score": "59.14",
+   "metric": "hit 1 hits 1 h 1 hit 1",
+   "kind": "sas"
+  },
+  "model_baseline": null,
+  "n_mas": 0,
+  "n_sas": 3,
+  "saturated": false,
+  "sota_holder": {
+   "is_agent": true,
+   "holder": "GraphRAFT (retrieval-augmented fine-tuning, LLM text2cypher over a graph DB) — 26-row leaderboard also contains AF-Retriever (training-free multi-stage LLM pipeline), which holds Amazon and MAG",
+   "score": "63.71% Hit@1 / 68.99% MRR on STaRK-Prime (GraphRAFT); AF-Retriever Amazon Hit@1 61.2 / MAG Hit@1 78.6 / MRR 84.0",
+   "source": "arXiv 2504.05478 (GraphRAFT) and arXiv 2505.09246 (Autofocus/AF-Retriever); both in this benchmark's audit record leaderboard",
+   "correction": "Zero-shot: AF-Retriever (Autofocus) — PRIME MRR 54.0 / hit@1 46.2, MAG MRR 84.0 / hit@1 78.6, AMAZON MRR 67.3 / hit@1 61.2 (arXiv 2505.09246, full pipeline 'steps 1 to 8'). Fine-tuned: GraphRAFT PRIME Hit@1 63.71 / MRR 68.99 (2504.05478).",
+   "why": "Upheld, though one supporting number in the 'why' is a frame error I had to discard: Claude3-Reranker's 64.39 MRR is the AMAZON column of the defining paper's table, not Prime (its Prime MRR is 36.23, below TEP). The call still stands on evidence I read directly. In 2505.09246 Table tab:ablation, AF-Retriever's complete pipeline gives PRIME mrr 54.0 and AMAZON hit@1 61.2 — training-free, same thre",
+   "frame_note": "STaRK is three datasets (Amazon/MAG/Prime) × four metrics; TEP's 42.72 is Prime-MRR only. GraphRAFT is fine-tuned on the benchmark's training data (trained_on_benchmark=True) while TEP and AF-Retriever are training-free ",
+   "version": "sotaholder1"
+  },
+  "eval_n": 274,
+  "needs_env": [],
+  "codex_covered": [],
+  "codex_covered_clean": false,
+  "software_domain": false,
+  "author_reported_only": false
+ },
+ "domain": "Information retrieval / RAG over semi-structured (textual + relational / knowledge-graph) knowledge bases; domains: e-commerce (Amazon), academic papers (MAG), precision medicine (Prime).",
+ "year": 2024,
+ "sota_claim": "AF-Retriever (Autofocus, zero-shot pipeline): Amazon Hit@1 61.2 / MRR 67.3; MAG Hit@1 78.6 / MRR 84.0; Prime Hit@1 46.2 / MRR 54.0. Holds Amazon+MAG. GraphRAFT (fine-tuned) holds Prime Hit@1 63.71 / MRR 68.99 (MAG 71.05). Papr v2 (HF leaderboard, Jan 2026) MAG-only Hit@1 83.19 / Hit@5 92.04. Best AV",
+ "openness": "open-source",
+ "primary_metric": "mrr",
+ "primary_metric_source": "the defining paper",
+ "primary_metric_group": "mrr mean reciprocal ra",
+ "metric_defs": {
+  "recall": {
+   "names": [
+    "Recall@k",
+    "Recall@50"
+   ],
+   "quote": "The fraction of relevant items found within the top 50 retrieved results; higher is better.",
+   "hib": true,
+   "scale": "0-100",
+   "headline": true
+  },
+  "hits 1": {
+   "names": [
+    "Hits@1"
+   ],
+   "quote": "The fraction of queries where the correct answer appears in the top 1 retrieved results; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "h 1": {
+   "names": [
+    "H@1"
+   ],
+   "quote": "The fraction of queries where the correct answer appears in the top 1 retrieved results; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  },
+  "hit 1": {
+   "names": [
+    "hit@1",
+    "Hit@1"
+   ],
+   "quote": "The fraction of queries where the correct answer appears in the top 1 retrieved results; higher is better.",
+   "hib": true,
+   "scale": null,
+   "headline": false,
+   "hib_from": "the metric's own definition"
+  }
+ },
+ "own_metric_mix": null,
+ "citers": 73,
+ "papers": 19,
+ "rowcount": 29,
+ "when": "2024-04",
+ "ver": "e12",
+ "arxiv": "2404.13207",
+ "rows": [
+  {
+   "m": "self-patching",
+   "s": "0.440",
+   "n": 44.0,
+   "sd": "44.0",
+   "conv": true,
+   "mk": "accuracy accuracy",
+   "mkname": "accuracy / Accuracy (%)",
+   "metric": "accuracy",
+   "sub": "steering",
+   "sub_why": "Self-patching is a causal intervention inside the model.",
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on mrr"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (full) aws-samples/self-service-patching-solution-for-multi-account-organisation",
+   "url": "aws-samples/self-service-patching-solution-for-multi-account-organisation",
+   "cov": "full",
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote matches the table row for self-patching (abbrev. pat.) on STaRK-Prime/MAG. The 0.440 value is the chaining accuracy under STaRK-Prime for Qwen-2.5-1.5B, not a different method or metric.",
+   "bq": "The default domain is \\textsc{STaRK-Prime}, with \\textsc{STaRK-MAG} used for cross-domain replication.",
+   "sq": "Qwen-2.5-1.5B & 0.998 & 0.078 & \\cellcolor{gray!15}0.440 & 0.793 & \\cellcolor{gray!15}0.987 & 0.991 & 0.046 & \\cellcolor{gray!15}0.286 & 0.928 & \\cellcolor{gray!15}0.994 \\\\",
+   "ev": [
+    {
+     "quote": "\\textbf{Model}\n      & \\multicolumn{5}{c}{\\makecell[c]{\\textbf{STaRK-Prime}}}\n      & \\multicolumn{5}{c}{\\makecell[c]{\\textbf{STaRK-MAG}}} \\\\",
+     "roles": [
+      "locates_score",
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Qwen-2.5-1.5B & 0.998 & 0.078 & \\cellcolor{gray!15}0.440 & 0.793 & \\cellcolor{gray!15}0.987 & 0.991 & 0.046 & \\cellcolor{gray!15}0.286 & 0.928 & \\cellcolor{gray!15}0.994 \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Towards Mechanistically Understanding Why Memorized Knowledge Fails to Generaliz",
+   "arxiv": "2607.08393",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "Unless otherwise stated, experiments are run on a fixed 1{,}000-sample split of injected facts to reduce sampling noise; smaller counts only arise after task-specific filtering or when a diagnostic scan is intentionally run on a smaller subset for computational cost.",
+   "fsq_bad": null,
+   "cpq": "Before patching, we filter out instances already answered correctly by the base model on either the memorization or generalization prompt, so the measured gains cannot be attributed to pre-existing knowledge leakage.",
+   "cpq_bad": null,
+   "cp_ver": true,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Oracle self-patching recovers downstream use across models, architectures, and knowledge domains. ``pat.'' denotes head-entity self-patching at the most effective layer, averaged over 1000 injected facts. Full 95\\% Wilson score confidence intervals are in Appendix~.",
+    "row_group": null,
+    "row_label": "Qwen-2.5-1.5B",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Model",
+      "header": "(lr)3-4 (lr)5-6 (lr)8-9 (lr)10-11",
+      "direction": null,
+      "value": "Qwen-2.5-1.5B"
+     },
+     {
+      "index": 1,
+      "group": "STaRK-Prime",
+      "header": "STaRK-Prime",
+      "direction": null,
+      "value": "0.998"
+     },
+     {
+      "index": 2,
+      "group": "STaRK-Prime",
+      "header": "w/o",
+      "direction": null,
+      "value": "0.078"
+     },
+     {
+      "index": 3,
+      "group": "STaRK-Prime",
+      "header": "pat.",
+      "direction": null,
+      "value": "0.440"
+     },
+     {
+      "index": 4,
+      "group": "STaRK-Prime",
+      "header": "w/o",
+      "direction": null,
+      "value": "0.793"
+     },
+     {
+      "index": 5,
+      "group": "STaRK-Prime",
+      "header": "pat.",
+      "direction": null,
+      "value": "0.987"
+     },
+     {
+      "index": 6,
+      "group": "STaRK-MAG",
+      "header": "STaRK-MAG",
+      "direction": null,
+      "value": "0.991"
+     },
+     {
+      "index": 7,
+      "group": "STaRK-MAG",
+      "header": "w/o",
+      "direction": null,
+      "value": "0.046"
+     },
+     {
+      "index": 8,
+      "group": "STaRK-MAG",
+      "header": "pat.",
+      "direction": null,
+      "value": "0.286"
+     },
+     {
+      "index": 9,
+      "group": "STaRK-MAG",
+      "header": "w/o",
+      "direction": null,
+      "value": "0.928"
+     },
+     {
+      "index": 10,
+      "group": "STaRK-MAG",
+      "header": "pat.",
+      "direction": null,
+      "value": "0.994"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "STaRK-Prime & 5cSTaRK-MAG",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "STaRK-Prime",
+     "value": "0.998",
+     "group": "STaRK-Prime",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "w/o",
+     "value": "0.078",
+     "group": "STaRK-Prime",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "pat.",
+     "value": "0.440",
+     "group": "STaRK-Prime",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "w/o",
+     "value": "0.793",
+     "group": "STaRK-Prime",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "pat.",
+     "value": "0.987",
+     "group": "STaRK-Prime",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "STaRK-MAG",
+     "value": "0.991",
+     "group": "STaRK-MAG",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "w/o",
+     "value": "0.046",
+     "group": "STaRK-MAG",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "pat.",
+     "value": "0.286",
+     "group": "STaRK-MAG",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "w/o",
+     "value": "0.928",
+     "group": "STaRK-MAG",
+     "direction": null,
+     "paper_defined": true
+    },
+    {
+     "header": "pat.",
+     "value": "0.994",
+     "group": "STaRK-MAG",
+     "direction": null,
+     "paper_defined": true
+    }
+   ],
+   "own_metrics": [
+    {
+     "header": "STaRK-Prime",
+     "value": "0.998",
+     "group": "STaRK-Prime"
+    },
+    {
+     "header": "w/o",
+     "value": "0.078",
+     "group": "STaRK-Prime"
+    },
+    {
+     "header": "pat.",
+     "value": "0.440",
+     "group": "STaRK-Prime"
+    },
+    {
+     "header": "w/o",
+     "value": "0.793",
+     "group": "STaRK-Prime"
+    },
+    {
+     "header": "pat.",
+     "value": "0.987",
+     "group": "STaRK-Prime"
+    },
+    {
+     "header": "STaRK-MAG",
+     "value": "0.991",
+     "group": "STaRK-MAG"
+    },
+    {
+     "header": "w/o",
+     "value": "0.046",
+     "group": "STaRK-MAG"
+    },
+    {
+     "header": "pat.",
+     "value": "0.286",
+     "group": "STaRK-MAG"
+    },
+    {
+     "header": "w/o",
+     "value": "0.928",
+     "group": "STaRK-MAG"
+    },
+    {
+     "header": "pat.",
+     "value": "0.994",
+     "group": "STaRK-MAG"
+    }
+   ],
+   "align_why": "No column is labeled MRR or an equivalent retrieval metric; the table only shows STaRK-Prime/STaRK-MAG scores and ablations, which are paper-specific results rather than the benchmark’s own metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "a patch can rescue factual recall across domains, even in more realistic scenarios where no knowledge-related oracle channels are present",
+    "on_what": "factual recall across domains",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "The observation hints at a potential one-shot augmentation strategy, where an intervention to a patch can rescue factual recall across domains, even in more realistic scenarios where no knowledge-related oracle channels are present.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen-2.5 and LLaMA models",
+   "year": 2026,
+   "when": "2026-07",
+   "release": null,
+   "maker": null,
+   "pk": "2607.08393",
+   "sysk": "selfpatching"
+  },
+  {
+   "m": "Ex-GraphRAG / M-GNAN",
+   "s": "0.293",
+   "n": 0.293,
+   "sd": "0.293",
+   "conv": false,
+   "mk": "hit 1 hits 1 h 1 hit 1",
+   "mkname": "Hit@1 / Hits@1 / H@1 / hit@1",
+   "metric": "Hits@1",
+   "sub": "task_specific",
+   "sub_why": "Paper-built M-GNAN encoder, a non-LLM graph architecture",
+   "mnote": {
+    "kind": "other",
+    "label": "Hits@1",
+    "why": "this row reports Hits@1; this benchmark is scored on mrr"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row exactly matches the multi-hop PCST table: M-GNAN with context PCST has Hits@1 = 0.293, Hits@5 = 0.337, F1 = 0.239, MRR = 0.312. The claimed row’s method/backbone wording is a bit different, but the numeric score is correctly attributed to M-GNAN on this benchmark and metric.",
+   "bq": "STaRK-Prime~\\citep{wu2024stark}, a knowledge graph QA benchmark built on a biomedical knowledge graph.",
+   "sq": "M-GNAN & PCST & 0.293 & 0.337 & 0.239 & 0.312",
+   "ev": [],
+   "paper": "Ex-GraphRAG: Interpretable Evidence Routing for Graph-Augmented LLMs",
+   "arxiv": "2605.21994",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We use the standard train/val/test splits.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Multi-hop PCST-merge retrieval. In the more challenging multi-hop setting, M-GNAN remains competitive with GAT and GCN but trails GIN, reflecting the expressiveness--auditability tradeoff. Best results in bold.",
+    "row_group": "Auditable (Ours)",
+    "row_label": "M-GNAN",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "GNN",
+      "header": "GNN",
+      "direction": null,
+      "value": "M-GNAN"
+     },
+     {
+      "index": 1,
+      "group": "Context",
+      "header": "Context",
+      "direction": null,
+      "value": "PCST"
+     },
+     {
+      "index": 2,
+      "group": "Hits@1",
+      "header": "Hits@1",
+      "direction": null,
+      "value": "0.293"
+     },
+     {
+      "index": 3,
+      "group": "Hits@5",
+      "header": "Hits@5",
+      "direction": null,
+      "value": "0.337"
+     },
+     {
+      "index": 4,
+      "group": "F1",
+      "header": "F1",
+      "direction": null,
+      "value": "0.239"
+     },
+     {
+      "index": 5,
+      "group": "MRR",
+      "header": "MRR",
+      "direction": null,
+      "value": "0.312"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Auditable (Ours)",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "Hits@1",
+     "score": "0.293"
+    },
+    {
+     "metric": "Hits@5",
+     "score": "0.337"
+    },
+    {
+     "metric": "F1",
+     "score": "0.239"
+    },
+    {
+     "metric": "MRR",
+     "score": "0.312"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Llama 3.1 8B",
+   "year": 2026,
+   "when": "2026-05",
+   "release": null,
+   "maker": null,
+   "pk": "2605.21994",
+   "sysk": "exgraphragmgnan"
+  },
+  {
+   "m": "SAGE / SAPAR-KG",
+   "s": "41.66",
+   "n": 41.66,
+   "sd": "41.66",
+   "conv": false,
+   "mk": "mrr mean reciprocal ra",
+   "mkname": "MRR / Mean Reciprocal Rank",
+   "metric": "Hits@1, Hits@5, and Mean Reciprocal Rank (MRR)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Hits@1, Hits@5, and Me",
+    "why": "this row reports Hits@1, Hits@5, and Mean Reciprocal Rank (MRR); this benchmark is scored on mrr"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (partial) CoRAL-ASU/sage",
+   "url": "CoRAL-ASU/sage",
+   "cov": "partial",
+   "pushed": "2026-05-26T04:11:26Z",
+   "archived": false,
+   "stars": 0,
+   "official": "unclear",
+   "attr": "ok",
+   "anote": "The quoted row is in the STaRK Amazon/MAG/Prime results table under \"Ours\" and the extracted value 41.66 matches the first value of the A+G+E row in the 13th triplet (H@1/H@5/MRR) for the Amazon/MAG/Prime benchmark. The method label SAGE / SAPAR-KG appears to refer to a real system name used in the paper’s table row. ",
+   "bq": "Table~\\ref{tab:hmetrics_compact} presents Hits@1, Hits@5, and MRR scores for all methods across AMAZON, MAG, and PRIME datasets.",
+   "sq": "A+G+E & 25.18 & 55.13 & 37.75 & 25.18 & 53.45 & 36.18\n    & 45.10 & 55.60 & 48.90 & 41.70 & 57.20 & 48.80\n    & 42.20 & 61.60 & 51.53 & 30.14 & 49.56 & 42.79 \\\\\n\\hline\\noalign{\\vskip 1pt}\n\\multicolumn{19}{c}{\\textbf{Ours}} \\\\\n\\hline\\noalign{\\vskip 1pt}\n\\agentname & 22.22 & 58.03 & 39.93 & 26.72 & 54.27 & 36.24\n      & 44.40 & 54.80 & 49.40 & 41.00 & 56.41 & 49.30\n      & 41.66 & 61.14 & 52.53 & 29.12 & 48.31 & 41.94 \\",
+   "ev": [
+    {
+     "quote": "Table~\\ref{tab:hmetrics_compact} presents Hits@1, Hits@5, and MRR scores for all methods across AMAZON, MAG, and PRIME datasets.",
+     "roles": [
+      "names_benchmark",
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\section{Additional Metrics for STaRK}",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{Hits@1 (H@1), Hits@5 (H@5), and Mean Reciprocal Rank (MRR) scores on STaRK datasets. A = \\agentname, G=\\methodname, E=Edge}",
+     "roles": [
+      "names_benchmark",
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "SAGE: Structure Aware Graph Expansion for Retrieval of Heterogeneous Data",
+   "arxiv": "2602.16964",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Hits@1 (H@1), Hits@5 (H@5), and Mean Reciprocal Rank (MRR) scores on STaRK datasets. A = SPARK, G=SAGE, E=Edge",
+    "row_group": "Ours",
+    "row_label": "A+G+E",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "A+G+E"
+     },
+     {
+      "index": 1,
+      "group": "Amazon",
+      "header": "H1",
+      "direction": null,
+      "value": "25.18"
+     },
+     {
+      "index": 2,
+      "group": "Amazon",
+      "header": "H5",
+      "direction": null,
+      "value": "55.13"
+     },
+     {
+      "index": 3,
+      "group": "Amazon",
+      "header": "M",
+      "direction": null,
+      "value": "37.75"
+     },
+     {
+      "index": 4,
+      "group": "Amazon",
+      "header": "H1",
+      "direction": null,
+      "value": "25.18"
+     },
+     {
+      "index": 5,
+      "group": "Amazon",
+      "header": "H5",
+      "direction": null,
+      "value": "53.45"
+     },
+     {
+      "index": 6,
+      "group": "Amazon",
+      "header": "M",
+      "direction": null,
+      "value": "36.18"
+     },
+     {
+      "index": 7,
+      "group": "MAG",
+      "header": "H1",
+      "direction": null,
+      "value": "45.10"
+     },
+     {
+      "index": 8,
+      "group": "MAG",
+      "header": "H5",
+      "direction": null,
+      "value": "55.60"
+     },
+     {
+      "index": 9,
+      "group": "MAG",
+      "header": "M",
+      "direction": null,
+      "value": "48.90"
+     },
+     {
+      "index": 10,
+      "group": "MAG",
+      "header": "H1",
+      "direction": null,
+      "value": "41.70"
+     },
+     {
+      "index": 11,
+      "group": "MAG",
+      "header": "H5",
+      "direction": null,
+      "value": "57.20"
+     },
+     {
+      "index": 12,
+      "group": "MAG",
+      "header": "M",
+      "direction": null,
+      "value": "48.80"
+     },
+     {
+      "index": 13,
+      "group": "Prime",
+      "header": "H1",
+      "direction": null,
+      "value": "42.20"
+     },
+     {
+      "index": 14,
+      "group": "Prime",
+      "header": "H5",
+      "direction": null,
+      "value": "61.60"
+     },
+     {
+      "index": 15,
+      "group": "Prime",
+      "header": "M",
+      "direction": null,
+      "value": "51.53"
+     },
+     {
+      "index": 16,
+      "group": "Prime",
+      "header": "H1",
+      "direction": null,
+      "value": "30.14"
+     },
+     {
+      "index": 17,
+      "group": "Prime",
+      "header": "H5",
+      "direction": null,
+      "value": "49.56"
+     },
+     {
+      "index": 18,
+      "group": "Prime",
+      "header": "M",
+      "direction": null,
+      "value": "42.79 1pt 19cOurs 1pt"
+     },
+     {
+      "index": 19,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "22.22"
+     },
+     {
+      "index": 20,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "58.03"
+     },
+     {
+      "index": 21,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "39.93"
+     },
+     {
+      "index": 22,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "26.72"
+     },
+     {
+      "index": 23,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "54.27"
+     },
+     {
+      "index": 24,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "36.24"
+     },
+     {
+      "index": 25,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "44.40"
+     },
+     {
+      "index": 26,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "54.80"
+     },
+     {
+      "index": 27,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "49.40"
+     },
+     {
+      "index": 28,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "41.00"
+     },
+     {
+      "index": 29,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "56.41"
+     },
+     {
+      "index": 30,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "49.30"
+     },
+     {
+      "index": 31,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "41.66"
+     },
+     {
+      "index": 32,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "61.14"
+     },
+     {
+      "index": 33,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "52.53"
+     },
+     {
+      "index": 34,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "29.12"
+     },
+     {
+      "index": 35,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "48.31"
+     },
+     {
+      "index": 36,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "41.94 \\"
+     }
+    ]
+   },
+   "col": "M",
+   "col_dir": null,
+   "group": "Ours",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "H1",
+     "value": "25.18",
+     "group": "Amazon",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "H5",
+     "value": "55.13",
+     "group": "Amazon",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "M",
+     "value": "37.75",
+     "group": "Amazon",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "H1",
+     "value": "25.18",
+     "group": "Amazon",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "H5",
+     "value": "53.45",
+     "group": "Amazon",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "M",
+     "value": "36.18",
+     "group": "Amazon",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "H1",
+     "value": "45.10",
+     "group": "MAG",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "H5",
+     "value": "55.60",
+     "group": "MAG",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "M",
+     "value": "48.90",
+     "group": "MAG",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "H1",
+     "value": "41.70",
+     "group": "MAG",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "H5",
+     "value": "57.20",
+     "group": "MAG",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "M",
+     "value": "48.80",
+     "group": "MAG",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "H1",
+     "value": "42.20",
+     "group": "Prime",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "H5",
+     "value": "61.60",
+     "group": "Prime",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "M",
+     "value": "51.53",
+     "group": "Prime",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "H1",
+     "value": "30.14",
+     "group": "Prime",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "H5",
+     "value": "49.56",
+     "group": "Prime",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "22.22",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "58.03",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "39.93",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "26.72",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "54.27",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "36.24",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "44.40",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "54.80",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "49.40",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "41.00",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "56.41",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "49.30",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "41.66",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "61.14",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "52.53",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "29.12",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "48.31",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s own metric is MRR, which matches the column header 'M' in the Amazon group.",
+   "disagree": {
+    "extracted": "41.66",
+    "column_value": "37.75",
+    "column_header": "M"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "On OTT-QA and STaRK, \\methodname improves retrieval recall by 5.7 and 8.5 points over baselines.",
+    "claims_to_beat": "baselines",
+    "on_what": "retrieval recall on OTT-QA and STaRK",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4o-mini-2024-07-18",
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.16964",
+   "sysk": "sagesaparkg"
+  },
+  {
+   "m": "Agentic RAG scenarios (Scenarios 7-9)",
+   "s": "Hit@1: 0.6972",
+   "n": 69.72,
+   "sd": "69.7",
+   "conv": true,
+   "mk": "recall 20 r 20",
+   "mkname": "Recall@20 / R@20",
+   "metric": "Hit@1 / Hit@5 / Recall@20 (R@20) / Mean Reciprocal Rank (MRR)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Hit@1 / Hit@5 / Recall",
+    "why": "this row reports Hit@1 / Hit@5 / Recall@20 (R@20) / Mean Reciprocal Rank (MRR); this benchmark is scored on mrr"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted text explicitly says the Hit@1 of 0.6972 is for Scenario 2,",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — the name field holds a description",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "wrong_method",
+   "anote": "The quoted text explicitly says the Hit@1 of 0.6972 is for Scenario 2, the enhanced regular RAG version with LLM processing, not for Agentic RAG scenarios 7-9. The claimed method label is also not a real system name; it is a sentence fragment describing a group of scenarios.",
+   "bq": "We evaluate our proposed RAG scenarios on a semi-structured knowledge base dataset: STaRK-Prime~\\cite{wu2024stark}.",
+   "sq": "Scenario 2, incorporating both entity description and relations documents, showed consistent improvements across all metrics. The retrieval-only approach achieved Hit@1 of 0.5596 and MRR of 0.6647, while the enhanced version with LLM processing reached the highest performance among basic RAG methods with Hit@1 of 0.6972 and MRR of 0.7531.",
+   "ev": [],
+   "paper": "Is GraphRAG Needed? From Basic RAG to Graph-/Agentic Solutions with Context Opti",
+   "arxiv": "2606.25656",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We use the official test set of human-generated queries",
+   "fsq_bad": null,
+   "cpq": "Importantly, unlike the original STaRK benchmark~\\cite{wu2024stark}, which evaluates raw retrieval rankings, our metrics assess end-to-end generation quality: the LLM generates a natural language answer and returns a narrowed set of entity IDs, which are then evaluated against ground truth.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Anthropic Claude 3.7 Sonnet",
+   "year": 2026,
+   "when": "2026-06",
+   "release": null,
+   "maker": null,
+   "pk": "2606.25656",
+   "sysk": "agenticragscenariosscenarios79"
+  },
+  {
+   "m": "Bio-KCoT",
+   "s": "0.816",
+   "n": 81.6,
+   "sd": "81.6",
+   "conv": true,
+   "mk": "accuracy accuracy",
+   "mkname": "accuracy / Accuracy (%)",
+   "metric": "accuracy",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "accuracy",
+    "why": "this row reports accuracy; this benchmark is scored on mrr"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "Hexaster/Bio-KCoT",
+   "cov": "unrelated",
+   "pushed": "2026-07-21T02:06:37Z",
+   "archived": false,
+   "stars": 0,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quote is from the PrimeKGQA/PrimeKG benchmark table, and the Bio-KCoT(8B) row shows 0.816 in the All Avg. column. The surrounding context matches the claimed benchmark and metric (accuracy).",
+   "bq": null,
+   "sq": "& \\makecell[l]{\\textbf{Bio-KCoT(8B)}} & 0.901  & 0.807 & 0.839 & \\textbf{0.930} & 0.793    & \\underline{0.908} & \\textbf{0.864} & \\textbf{0.848} & 0.643 & \\textbf{0.736} & \\textbf{0.816} \\\\",
+   "ev": [],
+   "paper": "Knowledge-Augmented Long-CoT Generation for Complex Biomolecular Reasoning",
+   "arxiv": "2511.08024",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance comparison of Open-source, Closed-source, Reasoning-oriented models, and our proposed model on the PrimeKGQA benchmark test set. The table shows accuracy scores across task categories of varying difficulty levels. % (Basic, Medium, Hard) and includes averaged results for each category as",
+    "row_group": "Ours",
+    "row_label": "",
+    "n_header_rows": 8,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2*[-1.5ex]Type",
+      "header": "indication",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "2*[-1.5ex]Model",
+      "header": "DDI",
+      "direction": null,
+      "value": "Bio-KCoT(8B)"
+     },
+     {
+      "index": 2,
+      "group": "Basic",
+      "header": "Avg.",
+      "direction": null,
+      "value": "0.901"
+     },
+     {
+      "index": 3,
+      "group": "Basic",
+      "header": "Basic",
+      "direction": null,
+      "value": "0.807"
+     },
+     {
+      "index": 4,
+      "group": "Basic",
+      "header": "Basic",
+      "direction": null,
+      "value": "0.839"
+     },
+     {
+      "index": 5,
+      "group": "Medium",
+      "header": "Medium",
+      "direction": null,
+      "value": "0.930"
+     },
+     {
+      "index": 6,
+      "group": "Medium",
+      "header": "Medium",
+      "direction": null,
+      "value": "0.793"
+     },
+     {
+      "index": 7,
+      "group": "Medium",
+      "header": "Medium",
+      "direction": null,
+      "value": "0.908"
+     },
+     {
+      "index": 8,
+      "group": "Medium",
+      "header": "Medium",
+      "direction": null,
+      "value": "0.864"
+     },
+     {
+      "index": 9,
+      "group": "Hard",
+      "header": "Hard",
+      "direction": null,
+      "value": "0.848"
+     },
+     {
+      "index": 10,
+      "group": "Hard",
+      "header": "Hard",
+      "direction": null,
+      "value": "0.643"
+     },
+     {
+      "index": 11,
+      "group": "Hard",
+      "header": "Hard",
+      "direction": null,
+      "value": "0.736"
+     },
+     {
+      "index": 12,
+      "group": "2*[-1.5ex]All Avg.",
+      "header": "2*[-1.5ex]All Avg.",
+      "direction": null,
+      "value": "0.816"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Ours",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Qwen3-4B and Qwen3-8B",
+   "year": 2025,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.08024",
+   "sysk": "biokcot"
+  },
+  {
+   "m": null,
+   "s": "93.2",
+   "n": 93.2,
+   "sd": "93.2",
+   "conv": false,
+   "mk": "recall 50",
+   "mkname": "Recall@50",
+   "metric": "Recall@50",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Recall@50",
+    "why": "this row reports Recall@50; this benchmark is scored on mrr"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "not checked",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row shows Mistral-7B with Hit@1 58.7, Hit@5 72.0, Recall@50 93.2, and MRR 64.6 in the retrieval results table for the STaRK benchmark. The claimed metric matches the third value exactly.",
+   "bq": null,
+   "sq": "Mistral-7B         & 58.7 & 72.0 & 93.2 & 64.6",
+   "ev": [],
+   "paper": "Towards LLM-Powered Task-Aware Retrieval of Scientific Workflows for Galaxy",
+   "arxiv": "2511.01757",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Retrieval Performance Across Models of Testing Queries",
+    "row_group": null,
+    "row_label": "Mistral-7B",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Mistral-7B"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "58.7"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "72.0"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "93.2"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "64.6"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-11",
+   "release": null,
+   "maker": null,
+   "pk": "2511.01757",
+   "sysk": ""
+  },
+  {
+   "m": "TEP",
+   "s": "42.72±0.65",
+   "n": 42.72,
+   "sd": "42.72±0.65",
+   "conv": false,
+   "mk": "mrr mean reciprocal ra",
+   "mkname": "MRR / Mean Reciprocal Rank",
+   "metric": "Mean Reciprocal Rank (MRR)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Mean Reciprocal Rank (",
+    "why": "this row reports Mean Reciprocal Rank (MRR); this benchmark is scored on mrr"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) MinghuiChen43/TEP",
+   "url": "MinghuiChen43/TEP",
+   "cov": "full",
+   "pushed": "2026-04-02T17:38:53Z",
+   "archived": false,
+   "stars": 4,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quote is a table row for TEP (Ours) and the second value in the row matches the claimed 42.72±0.65 under the STARK-PRIME column, whose metric is MRR in the surrounding header/context. The benchmark name aligns with STaRK/STARK-PRIME retrieval. TEP is a real method/system, not a sentence fragment.",
+   "bq": null,
+   "sq": "TEP (Ours)              & \\textbf{62.02$\\pm$1.31} & \\textbf{42.72$\\pm$0.65} & \\textbf{48.72$\\pm$1.32} & \\textbf{38.97$\\pm$0.39} \\\\",
+   "ev": [
+    {
+     "quote": "\\item \\textbf{STARK-PRIME} \\citep{wu2024stark} (retrieval over semi-structured biomedical corpora). We use the original split 495/51/96 queries. Metric: Mean Reciprocal Rank (MRR). Base model: \\texttt{Claude~3~Haiku}. Prompt-optimization modules: \\emph{Text Scorer}, \\emph{Relation Scorer}.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "Method & \\shortstack[c]{\\textbf{PubMedQA}\\\\Medical Analysis\\\\(Acc.)} & \\shortstack[c]{\\textbf{STARK-PRIME}\\\\Complex Retrieval\\\\(MRR)} & \\shortstack[c]{\\textbf{HotpotQA}\\\\RAG\\\\(F1)} & \\shortstack[c]{\\textbf{BigCodeBench}\\\\Verified Code Gen.\\\\(Pass Rate)} \\\\",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "TEP (Ours)              & \\textbf{62.02$\\pm$1.31} & \\textbf{42.72$\\pm$0.65} & \\textbf{48.72$\\pm$1.32} & \\textbf{38.97$\\pm$0.39} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "Textual Equilibrium Propagation for Deep Compound AI Systems",
+   "arxiv": "2601.21064",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We use the original split 495/51/96 queries.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance comparison across compound AI benchmarks. Best in bold. 6pt 1.11.1",
+    "row_group": null,
+    "row_label": "TEP (Ours)",
+    "n_header_rows": 4,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "(F1)",
+      "direction": null,
+      "value": "TEP (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "[c]PubMedQA",
+      "header": "[c]BigCodeBench",
+      "direction": null,
+      "value": "62.021.31"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "42.720.65"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "48.721.32"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "38.970.39"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": null,
+    "claims_to_beat": "combined metrics that go beyond static task-specific accuracy",
+    "on_what": "flexible and diverse generation tasks",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": "TEP shows the most significant gains in flexible and diverse generation tasks, boosting performance on combined metrics that go beyond static task-specific accuracy.",
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Claude 3 Haiku",
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.21064",
+   "sysk": "tep"
+  },
+  {
+   "m": "TextResNet",
+   "s": "41.75 ± 0.85",
+   "n": 41.75,
+   "sd": "41.75 ± 0.85",
+   "conv": false,
+   "mk": "mrr mean reciprocal ra",
+   "mkname": "MRR / Mean Reciprocal Rank",
+   "metric": "MRR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "MRR",
+    "why": "this row reports MRR; this benchmark is scored on mrr"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "unknown",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (minimal) JeanDiable/TextResNet",
+   "url": "JeanDiable/TextResNet",
+   "cov": "minimal",
+   "pushed": "2026-02-09T06:35:44Z",
+   "archived": false,
+   "stars": 2,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The excerpt shows a table for STARK-PRIME (the Prime split of STaRK) with metric MRR, and the row for TextResNet reports 41.75 ± 0.85 in the last column. That matches the claimed method and score. TextResNet appears to be a real system/method name in the paper.",
+   "bq": null,
+   "sq": "\\textbf{\\textsc{TextResNet} (Ours)} & \\textbf{46.23 $\\pm$ 1.15} & \\textbf{37.86 $\\pm$ 0.45} & \\textbf{60.31 $\\pm$ 1.51} & \\textbf{41.75 $\\pm$ 0.85} \\\\",
+   "ev": [
+    {
+     "quote": "\\textbf{STARK-PRIME}~\\citep{stark} focuses on semi-structured retrieval and query optimization (495/51/96 queries).",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{Performance comparison across compound AI benchmarks. Best in bold and second best with underline.}",
+     "roles": [
+      "links_abbreviation"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "\\textbf{\\textsc{TextResNet} (Ours)} & \\textbf{46.23 $\\pm$ 1.15} & \\textbf{37.86 $\\pm$ 0.45} & \\textbf{60.31 $\\pm$ 1.51} & \\textbf{41.75 $\\pm$ 0.85} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    }
+   ],
+   "paper": "TextResNet: Decoupling and Routing Optimization Signals in Compound AI Systems v",
+   "arxiv": "2602.08306",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "subset",
+     "why": "measured on a subset, not the full evaluation set"
+    },
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": false,
+   "fsq": "\\textbf{STARK-PRIME}~\\citep{stark} focuses on semi-structured retrieval and query optimization (495/51/96 queries).",
+   "fsq_bad": null,
+   "cpq": "For each query, we retrieve candidate entities using dense similarity (precomputed embeddings). We then form a 5-candidate set containing (i) at least one gold answer when possible and (ii) distractor candidates.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Performance comparison across compound AI benchmarks. Best in bold and second best with underline. !%",
+    "row_group": null,
+    "row_label": "TextResNet (Ours)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Method",
+      "header": "Method",
+      "direction": null,
+      "value": "TextResNet (Ours)"
+     },
+     {
+      "index": 1,
+      "group": "HotpotQA (F1)",
+      "header": "HotpotQA (F1)",
+      "direction": null,
+      "value": "46.23 1.15"
+     },
+     {
+      "index": 2,
+      "group": "BigCodeBench (Pass\\%)",
+      "header": "BigCodeBench (Pass\\%)",
+      "direction": null,
+      "value": "37.86 0.45"
+     },
+     {
+      "index": 3,
+      "group": "PubMedQA (Acc)",
+      "header": "PubMedQA (Acc)",
+      "direction": null,
+      "value": "60.31 1.51"
+     },
+     {
+      "index": 4,
+      "group": "STARK-PRIME (MRR)",
+      "header": "STARK-PRIME (MRR)",
+      "direction": null,
+      "value": "41.75 0.85"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2026,
+   "when": "2026-02",
+   "release": null,
+   "maker": null,
+   "pk": "2602.08306",
+   "sysk": "textresnet"
+  },
+  {
+   "m": "mFAR",
+   "s": "0.437",
+   "n": 0.437,
+   "sd": "0.437",
+   "conv": false,
+   "mk": "hit 1 hits 1 h 1 hit 1",
+   "mkname": "Hit@1 / Hits@1 / H@1 / hit@1",
+   "metric": "H@1",
+   "sub": "retrieval",
+   "sub_why": "Described as a retrieval approach with fields and scorers",
+   "mnote": {
+    "kind": "other",
+    "label": "H@1",
+    "why": "this row reports H@1; this benchmark is scored on mrr"
+   },
+   "off_metric": true,
+   "hib": true,
+   "hib_src": "this benchmark's own definition of the measure",
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "model",
+   "ag": null,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row \\oursHybrid has H@1 = 0.437 in the averages table for Amazon, matching the claimed score. mFAR appears to be a mistaken method label for this row, but the number itself belongs to \\\\oursHybrid on this benchmark.",
+   "bq": "We use STaRK \\citep{wu2024starkbenchmarkingllmretrieval}, a collection of three retrieval datasets in the domains of product reviews (Amazon), academic articles (MAG), and biomedical knowledge (Prime), each derived from knowledge graphs.",
+   "sq": "\\oursHybrid &  0.437 &  0.675 &  0.662 &0.545 \\\\",
+   "ev": [],
+   "paper": "Multi-Field Adaptive Retrieval",
+   "arxiv": "2410.20056",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Because Contriever has a 512-token context window, we prioritize maximizing this window size for each field, which ultimately reduces the batch size we can select for each dataset, resulting in 96 for Amazon and Prime, and 192 for MAG.",
+   "fsq_bad": null,
+   "cpq": "Because parsing documents is error-prone, we decide to reproduce the document creation process from \\citep{wu2024starkbenchmarkingllmretrieval}.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "The averages for Table . center",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(llll)2-5 Model",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Averages",
+      "header": "H@1",
+      "direction": null,
+      "value": "0.437"
+     },
+     {
+      "index": 2,
+      "group": "Averages",
+      "header": "H@5",
+      "direction": null,
+      "value": "0.675"
+     },
+     {
+      "index": 3,
+      "group": "Averages",
+      "header": "R@20",
+      "direction": null,
+      "value": "0.662"
+     },
+     {
+      "index": 4,
+      "group": "Averages",
+      "header": "MRR",
+      "direction": null,
+      "value": "0.545"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Averages",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "H@1",
+     "score": "0.437"
+    },
+    {
+     "metric": "H@5",
+     "score": "0.675"
+    },
+    {
+     "metric": "R@20",
+     "score": "0.662"
+    },
+    {
+     "metric": "MRR",
+     "score": "0.545"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "BM25 and Contriever embeddings",
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.20056",
+   "sysk": "mfar"
+  },
+  {
+   "m": "MoR",
+   "s": "88.85 / 70.03 / 60.44",
+   "n": 88.85,
+   "sd": "88.8",
+   "conv": true,
+   "mk": "accuracy accuracy",
+   "mkname": "accuracy / Accuracy (%)",
+   "metric": "Accuracy (%)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Accuracy (%)",
+    "why": "this row reports Accuracy (%); this benchmark is scored on mrr"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted table is captioned as 'Performance of planning graph genera",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) Yoega/MoR",
+   "url": "Yoega/MoR",
+   "cov": "mostly",
+   "pushed": "2025-05-25T06:50:42Z",
+   "archived": false,
+   "stars": 14,
+   "official": "yes",
+   "attr": "wrong_method",
+   "anote": "The quoted table is captioned as 'Performance of planning graph generator on three datasets' with datasets MAG, Amazon, and Prime. The row has only the metric 'Accuracy (%)' and the values 88.85 / 70.03 / 60.44, which match the claimed score but belong to the planning graph generator result in the additional results section, not a leaderboard row for MoR retrieval performance. The method name MoR is a real system from the paper, but this specific number is not a benchmark leaderboard score for MoR.",
+   "bq": "To evaluate the effectiveness of our proposed framework, we conduct experiments using three Text-rich Graph Knowledge Bases (TG-KBs) from STaRK~\\cite{wu2024stark}.",
+   "sq": "\\textbf{Accuracy (\\%)} & 88.85 & 70.03 & 60.44 \\\\",
+   "ev": [],
+   "paper": "Mixture of Structural-and-Textual Retrieval over Text-rich Graph Knowledge Bases",
+   "arxiv": "2502.20317",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance of planning graph generator on three datasets.",
+    "row_group": null,
+    "row_label": "Accuracy (\\%)",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "Dataset",
+      "header": "Dataset",
+      "direction": null,
+      "value": "Accuracy (\\%)"
+     },
+     {
+      "index": 1,
+      "group": "MAG",
+      "header": "MAG",
+      "direction": null,
+      "value": "88.85"
+     },
+     {
+      "index": 2,
+      "group": "Amazon",
+      "header": "Amazon",
+      "direction": null,
+      "value": "70.03"
+     },
+     {
+      "index": 3,
+      "group": "Prime",
+      "header": "Prime",
+      "direction": null,
+      "value": "60.44"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": [
+    {
+     "metric": "MAG",
+     "score": "88.85"
+    },
+    {
+     "metric": "Amazon",
+     "score": "70.03"
+    },
+    {
+     "metric": "Prime",
+     "score": "60.44"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Llama 3.2-3B",
+   "year": 2025,
+   "when": "2025-02",
+   "release": null,
+   "maker": null,
+   "pk": "2502.20317",
+   "sysk": "mor"
+  },
+  {
+   "m": "GraphRAG",
+   "s": "63.71% Hit@1 and 68.99% Mean Reciprocal Rank (MRR)",
+   "n": 63.71,
+   "sd": "63.71% Hit@1 and 68.99% Mean Reciprocal Rank (MRR)",
+   "conv": false,
+   "mk": "mrr mean reciprocal ra",
+   "mkname": "MRR / Mean Reciprocal Rank",
+   "metric": "Hit@1; Mean Reciprocal Rank (MRR)",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Hit@1; Mean Reciprocal",
+    "why": "this row reports Hit@1; Mean Reciprocal Rank (MRR); this benchmark is scored on mrr"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "unverified",
+   "why": "no quote ties this number to this benchmark",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "haoyuhan1/RAGvsGraphRAG",
+   "cov": "partial",
+   "pushed": "2026-02-27T02:12:12Z",
+   "archived": false,
+   "stars": 2,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The surrounding context explicitly says the method GraphRAG achieves 63.71% Hit@1 and 68.99% MRR on STaRK-prime, matching the claimed row and metrics. GraphRAG is a real system/method name in this paper.",
+   "bq": "In addition, benchmarks show that our method achieves significantly beyond SOTA results across all 4 metrics on STaRK-prime and STaRK-mag, two large text-attributed KGs with Q\\&As for GraphRAG.",
+   "sq": "For example, our method achieves 63.71\\% Hit@1 and 68.99\\% Mean Reciprocal Rank (MRR), which is an improvement of 22.81 and 17.79 percentage points, respectively, over the best previous baselines on STaRK-prime.",
+   "ev": [],
+   "paper": "GraphRAFT: Retrieval Augmented Fine-Tuning for Knowledge Graphs on Graph Databas",
+   "arxiv": "2504.05478",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "gemma2-9b-text2cypher; Llama-3.1-8B-Instruct",
+   "year": 2025,
+   "when": "2025-04",
+   "release": null,
+   "maker": null,
+   "pk": "2504.05478",
+   "sysk": "graphrag"
+  },
+  {
+   "m": "AF-Retriever",
+   "s": "62.0",
+   "n": 62.0,
+   "sd": "62.0",
+   "conv": false,
+   "mk": "hit 1 hits 1 h 1 hit 1",
+   "mkname": "Hit@1 / Hits@1 / H@1 / hit@1",
+   "metric": "hit@1",
+   "sub": "retrieval",
+   "sub_why": "Combines structural and textual retrieval in a pipeline",
+   "mnote": {
+    "kind": "other",
+    "label": "hit@1",
+    "why": "this row reports hit@1; this benchmark is scored on mrr"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The table is for STaRK benchmark test sets, and the AF-Retriever row shows hit@1 = 62.0 on the synthetic set (with other metrics following). The claimed score matches the quoted row.",
+   "bq": "We evaluate AF-Retriever on the three STaRK QA benchmark datasets~\\citep{wu24}: PRIME, MAG, and AMAZON, each paired with a semi-structured knowledge base (SKB).",
+   "sq": "AF-Retriever&\\textbf{62.0}&\\textbf{76.7}&\\textbf{68.4}&\\textbf{55.8}&\\textbf{66.4}&\\textbf{60.7}",
+   "ev": [],
+   "paper": "Autofocus Retrieval: An Effective Pipeline for Multi-Hop Question Answering With",
+   "arxiv": "2505.09246",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We evaluate AF-Retriever on the three STaRK QA benchmark datasets~\\citep{wu24}: PRIME, MAG, and AMAZON, each paired with a semi-structured knowledge base (SKB).",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": {
+    "caption": "Performance of zero- and one-shot benchmark methods including AF-Retriever averaged over the three synthetic and human-generated STaRK benchmark test sets. See Section~ and Appendix~ for full method names, references, and used base LLMs. A dash indicates that n",
+    "row_group": null,
+    "row_label": "AF-Retriever",
+    "n_header_rows": 1,
+    "columns": [
+     {
+      "index": 0,
+      "group": "STaRK test sets",
+      "header": "STaRK test sets",
+      "direction": null,
+      "value": "AF-Retriever"
+     },
+     {
+      "index": 1,
+      "group": "synthetically generated",
+      "header": "synthetically generated",
+      "direction": null,
+      "value": "62.0"
+     },
+     {
+      "index": 2,
+      "group": "synthetically generated",
+      "header": "synthetically generated",
+      "direction": null,
+      "value": "76.7"
+     },
+     {
+      "index": 3,
+      "group": "synthetically generated",
+      "header": "synthetically generated",
+      "direction": null,
+      "value": "68.4"
+     },
+     {
+      "index": 4,
+      "group": "human-generated",
+      "header": "human-generated",
+      "direction": null,
+      "value": "55.8"
+     },
+     {
+      "index": 5,
+      "group": "human-generated",
+      "header": "human-generated",
+      "direction": null,
+      "value": "66.4"
+     },
+     {
+      "index": 6,
+      "group": "human-generated",
+      "header": "human-generated",
+      "direction": null,
+      "value": "60.7"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "synthetically generated &3|c|human-generated",
+   "group_bad": null,
+   "axis": false,
+   "others": [
+    {
+     "header": "synthetically generated",
+     "value": "62.0",
+     "group": "synthetically generated",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "synthetically generated",
+     "value": "76.7",
+     "group": "synthetically generated",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "synthetically generated",
+     "value": "68.4",
+     "group": "synthetically generated",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "human-generated",
+     "value": "55.8",
+     "group": "human-generated",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "human-generated",
+     "value": "66.4",
+     "group": "human-generated",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "human-generated",
+     "value": "60.7",
+     "group": "human-generated",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "No column is labeled MRR or an equivalent of Mean Reciprocal Rank; the numeric columns are just synthetic/human-generated results, not the benchmark metric.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "AF-Retriever’s average first-hit rate surpasses the second-best method by 32.1%.",
+    "claims_to_beat": "the second-best method",
+    "on_what": "average first-hit rate",
+    "why_different_measure": "The paper does not say why it uses a different measure than STaRK’s usual MRR.",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": 2025,
+   "when": "2025-05",
+   "release": null,
+   "maker": null,
+   "pk": "2505.09246",
+   "sysk": "afretriever"
+  },
+  {
+   "m": "KAR",
+   "s": "54.20",
+   "n": 54.2,
+   "sd": "54.2",
+   "conv": true,
+   "mk": "recall 20 r 20",
+   "mkname": "Recall@20 / R@20",
+   "metric": "Hit@1, Hit@5, Recall@20 (R@20), and Mean Reciprocal Rank (MRR)",
+   "sub": "retrieval",
+   "sub_why": "Document-based relation filtering in a knowledge-aware retrieval pipeline",
+   "mnote": {
+    "kind": "other",
+    "label": "Hit@1, Hit@5, Recall@2",
+    "why": "this row reports Hit@1, Hit@5, Recall@20 (R@20), and Mean Reciprocal Rank (MRR); this benchmark is scored on mrr"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The table lists KAR under the Amazon/MAG/Prime benchmark with four metrics per dataset (Hit@1, Hit@5, R@20, MRR). The first Amazon value for KAR is 54.20, matching the claimed row. The method name KAR appears to be a real system/abbreviation in the paper, not a fragment.",
+   "bq": "Extensive experiments are conducted on three textual and relational semi-structured retrieval datasets in the STaRK benchmark \\cite{wu2024stark} for product, %\\cite{he2016ups}\nacademic paper, %\\cite{wang2020microsoft}\nand biomedical search, respectively.",
+   "sq": "\\textbf{KAR} & \\textbf{54.20} & \\underline{68.70} & \\underline{57.24} & \\textbf{61.29} & \\textbf{50.47} & \\textbf{65.37} & \\textbf{60.28} & \\textbf{57.51} & \\textbf{30.35} & \\textbf{49.30} & \\textbf{50.81} & \\textbf{39.22} \\\\",
+   "ev": [
+    {
+     "quote": "We evaluate our method on three textual and relational semi-structured retrieval datasets from the STaRK benchmark \\cite{wu2024stark}:",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    },
+    {
+     "quote": "\\caption{Retrieval results on test sets of synthetic search queries.}",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": " & \\multicolumn{4}{c}{\\textbf{AMAZON}} & \\multicolumn{4}{c}{\\textbf{MAG}} & \\multicolumn{4}{c}{\\textbf{PRIME}} \\\\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Knowledge-Aware Query Expansion with Large Language Models for Textual and Relat",
+   "arxiv": "2410.13765",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We use the official test sets of synthetic queries and leave-out sets of human-generated queries in the STaRK benchmark as well as the following evaluation metrics: \\textbf{Hit@1}, \\textbf{Hit@5}, Recall@20 (\\textbf{R@20}), and Mean Reciprocal Rank (\\textbf{MRR}).",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": {
+    "caption": "Retrieval results on test sets of synthetic search queries.",
+    "row_group": null,
+    "row_label": "KAR",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "(lr)2-5 (lr)6-9 (lr)10-13 Method",
+      "direction": null,
+      "value": "KAR"
+     },
+     {
+      "index": 1,
+      "group": "AMAZON",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "54.20"
+     },
+     {
+      "index": 2,
+      "group": "AMAZON",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "68.70"
+     },
+     {
+      "index": 3,
+      "group": "AMAZON",
+      "header": "R@20",
+      "direction": null,
+      "value": "57.24"
+     },
+     {
+      "index": 4,
+      "group": "AMAZON",
+      "header": "MRR",
+      "direction": null,
+      "value": "61.29"
+     },
+     {
+      "index": 5,
+      "group": "MAG",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "50.47"
+     },
+     {
+      "index": 6,
+      "group": "MAG",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "65.37"
+     },
+     {
+      "index": 7,
+      "group": "MAG",
+      "header": "R@20",
+      "direction": null,
+      "value": "60.28"
+     },
+     {
+      "index": 8,
+      "group": "MAG",
+      "header": "MRR",
+      "direction": null,
+      "value": "57.51"
+     },
+     {
+      "index": 9,
+      "group": "PRIME",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "30.35"
+     },
+     {
+      "index": 10,
+      "group": "PRIME",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "49.30"
+     },
+     {
+      "index": 11,
+      "group": "PRIME",
+      "header": "R@20",
+      "direction": null,
+      "value": "50.81"
+     },
+     {
+      "index": 12,
+      "group": "PRIME",
+      "header": "MRR",
+      "direction": null,
+      "value": "39.22"
+     }
+    ]
+   },
+   "col": "MRR",
+   "col_dir": null,
+   "group": "AMAZON & 4cMAG & 4cPRIME",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Hit@1",
+     "value": "54.20",
+     "group": "AMAZON",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Hit@5",
+     "value": "68.70",
+     "group": "AMAZON",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R@20",
+     "value": "57.24",
+     "group": "AMAZON",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MRR",
+     "value": "61.29",
+     "group": "AMAZON",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Hit@1",
+     "value": "50.47",
+     "group": "MAG",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Hit@5",
+     "value": "65.37",
+     "group": "MAG",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R@20",
+     "value": "60.28",
+     "group": "MAG",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MRR",
+     "value": "57.51",
+     "group": "MAG",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Hit@1",
+     "value": "30.35",
+     "group": "PRIME",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Hit@5",
+     "value": "49.30",
+     "group": "PRIME",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R@20",
+     "value": "50.81",
+     "group": "PRIME",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MRR",
+     "value": "39.22",
+     "group": "PRIME",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s own metric is MRR, which matches the AMAZON column header \"MRR\".",
+   "disagree": {
+    "extracted": "54.20",
+    "column_value": "61.29",
+    "column_header": "MRR"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "The results show that our method outperforms state-of-the-art query expansion methods and achieves at least on par performances compared to LLM-based retrieval agent.",
+    "claims_to_beat": "state-of-the-art query expansion methods; LLM-based retrieval agent",
+    "on_what": "textual and relational semi-structured retrieval on the STaRK benchmark",
+    "why_different_measure": "The paper says STaRK includes both textual and relational semi-structured retrieval, so it is using a broader retrieval claim than the benchmark’s usual single score to evaluate that capability.",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4o (2024-02-01)",
+   "year": 2024,
+   "when": "2024-10",
+   "release": null,
+   "maker": null,
+   "pk": "2410.13765",
+   "sysk": "kar"
+  },
+  {
+   "m": "4StepFocus",
+   "s": "0.476",
+   "n": 0.476,
+   "sd": "0.476",
+   "conv": false,
+   "mk": "hit 1 hits 1 h 1 hit 1",
+   "mkname": "Hit@1 / Hits@1 / H@1 / hit@1",
+   "metric": "Hit@1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Hit@1",
+    "why": "this row reports Hit@1; this benchmark is scored on mrr"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (mostly) kramerlab/4StepFocus",
+   "url": "kramerlab/4StepFocus",
+   "cov": "mostly",
+   "pushed": "2025-05-14T07:45:51Z",
+   "archived": false,
+   "stars": 7,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted table row is for STaRK AMAZON, Hit@1, and the last column is 4Step Focus using GPT4-o. The bold 0.476 is the 4StepFocus score on this benchmark and metric.",
+   "bq": "We evaluate our method on the three STaRK benchmark datasets~\\cite{wu24} and associated SKBs \\textit{AMAZON}, \\textit{MAG}, and \\textit{PRIME}.",
+   "sq": "\\multirow{4}{*}{AMAZON} & Hit@1 &0.153&0.266&0.392&0.401&0.455&0.448&\\textbf{0.476}\\ ",
+   "ev": [],
+   "paper": "Harnessing the Power of Semi-Structured Knowledge and LLMs with Triplet-Based Pr",
+   "arxiv": "2409.00861",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Test results on STaRK benchmark datasets. The upper three datasets are synthetically generated, the three datasets below are built by humans directly. For methods that use proprietary LLMs, only 10\\% of synthetic test sets are used.",
+    "row_group": "AMAZON",
+    "row_label": "4*AMAZON",
+    "n_header_rows": 0,
+    "columns": [
+     {
+      "index": 0,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "4*AMAZON"
+     },
+     {
+      "index": 1,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "Hit@1"
+     },
+     {
+      "index": 2,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.153"
+     },
+     {
+      "index": 3,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.266"
+     },
+     {
+      "index": 4,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.392"
+     },
+     {
+      "index": 5,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.401"
+     },
+     {
+      "index": 6,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.455"
+     },
+     {
+      "index": 7,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.448"
+     },
+     {
+      "index": 8,
+      "group": null,
+      "header": null,
+      "direction": null,
+      "value": "0.476\\"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "AMAZON",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": null,
+     "value": "0.153",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.266",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.392",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.401",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.455",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": null,
+     "value": "0.448",
+     "group": null,
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"Hit@1\" is the benchmark metric counterpart here, since STaRK Amazon is reported with MRR and the table provides Hit@1 rather than a paper-defined composite score.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "Experiments on a medical, a product recommendation, and an academic paper search test set demonstrate that this approach is indeed a powerful augmentation.",
+    "claims_to_beat": "state-of-the-art methods",
+    "on_what": "question answering on the medical, product recommendation, and academic paper search test sets",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": [
+    {
+     "metric": "Retriever",
+     "score": "0.153"
+    },
+    {
+     "metric": "GNN",
+     "score": "0.266"
+    },
+    {
+     "metric": "VSS",
+     "score": "0.401"
+    },
+    {
+     "metric": "Claude3 Rer.",
+     "score": "0.455"
+    },
+    {
+     "metric": "GPT4 Rer.",
+     "score": "0.448"
+    },
+    {
+     "metric": "Focus",
+     "score": "0.476"
+    }
+   ],
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT4-o",
+   "year": 2024,
+   "when": "2024-09",
+   "release": null,
+   "maker": null,
+   "pk": "2409.00861",
+   "sysk": "4stepfocus"
+  },
+  {
+   "m": "HybGRAG",
+   "s": "Hit@1 47% on STaRK-MAG and 55% on STaRK-Prime",
+   "n": 47.0,
+   "sd": "Hit@1 47% on STaRK-MAG and 55% on STaRK-Prime",
+   "conv": false,
+   "mk": "hit 1 hits 1 h 1 hit 1",
+   "mkname": "Hit@1 / Hits@1 / H@1 / hit@1",
+   "metric": "Hit@1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Hit@1",
+    "why": "this row reports Hit@1; this benchmark is scored on mrr"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "AlpKaraagac/MediumBlog-HybGRAG",
+   "cov": "partial",
+   "pushed": "2026-02-27T10:28:00Z",
+   "archived": false,
+   "stars": 0,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The surrounding text explicitly says that “method” (Hybrid Graph RAG / HybGRAG) achieves relative improvements in Hit@1 of 47% on STaRK-MAG and 55% on STaRK-Prime. This matches the claimed benchmark, metric, and numbers. The method is a real system, not a sentence fragment.",
+   "bq": "As shown in Fig.~\\ref{fig:crown_jewel}, when evaluated on the \\problem benchmark \\stark, \\method outperforms the second-best baseline, achieving relative improvements in Hit@$1$ of \\textit{47\\%} on \\textsc{STaRK-MAG} and \\textit{55\\%} on \\textsc{STaRK-Prime}, respectively.",
+   "sq": "As shown in Fig.~\\ref{fig:crown_jewel}, when evaluated on the \\problem benchmark \\stark, \\method outperforms the second-best baseline, achieving relative improvements in Hit@$1$ of \\textit{47\\%} on \\textsc{STaRK-MAG} and \\textit{55\\%} on \\textsc{STaRK-Prime}, respectively.",
+   "ev": [],
+   "paper": "HybGRAG: Hybrid Retrieval-Augmented Generation on Textual and Relational Knowled",
+   "arxiv": "2412.16311",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "We use the testing set from \\stark for evaluation, which contains $2665$ and $2801$ questions for \\textsc{STaRK-MAG} and \\textsc{STaRK-Prime}, respectively.",
+   "fsq_bad": null,
+   "cpq": "When extracting the entity name from the question, multiple entities in the knowledge base may have exactly the same name.\nIn these cases, we select the entity that has the answer in its one-hop neighborhood for disambiguation, since it is not the focus of our paper.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": true,
+   "cell": null,
+   "col": null,
+   "col_dir": null,
+   "group": null,
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": {
+    "claim_quote": "In experiments on the \\stark benchmark, \\method achieves significant performance gains, with an average relative improvement in Hit@$1$ of \\textit{51\\%}.",
+    "claims_to_beat": "all baselines",
+    "on_what": "Hit@1 on the STaRK benchmark",
+    "why_different_measure": "the paper does not say",
+    "claim_quote_rejected": null,
+    "version": "cl1"
+   },
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Claude 3 Sonnet",
+   "year": 2024,
+   "when": "2024-12",
+   "release": null,
+   "maker": null,
+   "pk": "2412.16311",
+   "sysk": "hybgrag"
+  },
+  {
+   "m": "CLAUDE3 Reranker",
+   "s": "64.39",
+   "n": 64.39,
+   "sd": "64.39",
+   "conv": false,
+   "mk": "mrr mean reciprocal ra",
+   "mkname": "MRR / Mean Reciprocal Rank",
+   "metric": "MRR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "MRR",
+    "why": "this row reports MRR; this benchmark is scored on mrr"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "own",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "mlcommons/croissant",
+   "cov": "unrelated",
+   "pushed": "2026-07-15T08:18:26Z",
+   "archived": false,
+   "stars": 878,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quote is from the STaRK table for Amazon/MAG/Prime. For Claude3 Reranker on Amazon, the MRR is 64.39, matching the claimed row exactly.",
+   "bq": "\\caption{Testing results on \\benchmarkt-Human(-Generated).}",
+   "sq": "Claude3 Reranker & \\textbf{56.02} & \\textbf{72.84} & 35.46 & \\textbf{64.39} & \\textbf{38.10} & \\textbf{46.43} & \\textbf{35.95} & \\textbf{42.43} & \\textbf{28.44} & 47.71 & 43.83 & \\textbf{36.23} \\\\",
+   "ev": [],
+   "paper": "STaRK: Benchmarking LLM Retrieval on Textual and Relational Knowledge Bases",
+   "arxiv": "2404.13207",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Testing results on STaRK-Human(-Generated). 1.0!",
+    "row_group": null,
+    "row_label": "Claude3 Reranker",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "Method",
+      "direction": null,
+      "value": "Claude3 Reranker"
+     },
+     {
+      "index": 1,
+      "group": "STaRK-Amazon",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "56.02"
+     },
+     {
+      "index": 2,
+      "group": "STaRK-Amazon",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "72.84"
+     },
+     {
+      "index": 3,
+      "group": "STaRK-Amazon",
+      "header": "R@20",
+      "direction": null,
+      "value": "35.46"
+     },
+     {
+      "index": 4,
+      "group": "STaRK-Amazon",
+      "header": "MRR",
+      "direction": null,
+      "value": "64.39"
+     },
+     {
+      "index": 5,
+      "group": "STaRK-MAG",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "38.10"
+     },
+     {
+      "index": 6,
+      "group": "STaRK-MAG",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "46.43"
+     },
+     {
+      "index": 7,
+      "group": "STaRK-MAG",
+      "header": "R@20",
+      "direction": null,
+      "value": "35.95"
+     },
+     {
+      "index": 8,
+      "group": "STaRK-MAG",
+      "header": "MRR",
+      "direction": null,
+      "value": "42.43"
+     },
+     {
+      "index": 9,
+      "group": "STaRK-Prime",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "28.44"
+     },
+     {
+      "index": 10,
+      "group": "STaRK-Prime",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "47.71"
+     },
+     {
+      "index": 11,
+      "group": "STaRK-Prime",
+      "header": "R@20",
+      "direction": null,
+      "value": "43.83"
+     },
+     {
+      "index": 12,
+      "group": "STaRK-Prime",
+      "header": "MRR",
+      "direction": null,
+      "value": "36.23"
+     }
+    ]
+   },
+   "col": "MRR",
+   "col_dir": null,
+   "group": "4c| & 4c",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Hit@1",
+     "value": "56.02",
+     "group": "STaRK-Amazon",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Hit@5",
+     "value": "72.84",
+     "group": "STaRK-Amazon",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R@20",
+     "value": "35.46",
+     "group": "STaRK-Amazon",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MRR",
+     "value": "64.39",
+     "group": "STaRK-Amazon",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Hit@1",
+     "value": "38.10",
+     "group": "STaRK-MAG",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Hit@5",
+     "value": "46.43",
+     "group": "STaRK-MAG",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R@20",
+     "value": "35.95",
+     "group": "STaRK-MAG",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MRR",
+     "value": "42.43",
+     "group": "STaRK-MAG",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Hit@1",
+     "value": "28.44",
+     "group": "STaRK-Prime",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Hit@5",
+     "value": "47.71",
+     "group": "STaRK-Prime",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R@20",
+     "value": "43.83",
+     "group": "STaRK-Prime",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MRR",
+     "value": "36.23",
+     "group": "STaRK-Prime",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark's own metric is MRR, which is reported in the column header \"MRR\" under STaRK-Amazon.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": true,
+   "row_kind": "the paper's own system",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "Claude3",
+   "year": null,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.13207",
+   "sysk": "\u0000system"
+  },
+  {
+   "m": "BM25",
+   "s": "55.30",
+   "n": 55.3,
+   "sd": "55.30",
+   "conv": false,
+   "mk": "mrr mean reciprocal ra",
+   "mkname": "MRR / Mean Reciprocal Rank",
+   "metric": "MRR",
+   "sub": "task_specific",
+   "sub_why": "BM25 is a classical retrieval baseline, not a general model",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 0,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) xhluca/bm25s",
+   "url": "xhluca/bm25s",
+   "cov": "full",
+   "pushed": "2026-07-22T20:53:49Z",
+   "archived": false,
+   "stars": 1742,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is BM25 on the STaRK Amazon/MAG/Prime benchmark, and the 55.30 value appears in the Amazon MRR column in the full testing dataset table.",
+   "bq": "BM25 & 44.94 & \\textbf{67.42} & 53.77 & 55.30 & 25.85 & 45.25 & 45.69 & 34.91 & 12.75 & 27.92 & 31.25 & 19.84 \\\\",
+   "sq": "BM25 & 44.94 & \\textbf{67.42} & 53.77 & 55.30 & 25.85 & 45.25 & 45.69 & 34.91 & 12.75 & 27.92 & 31.25 & 19.84 \\\\",
+   "ev": [],
+   "paper": "STaRK: Benchmarking LLM Retrieval on Textual and Relational Knowledge Bases",
+   "arxiv": "2404.13207",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Testing results on STaRK-Syn(thesized). 1.0!",
+    "row_group": "Full Testing Dataset",
+    "row_label": "BM25",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "BM25"
+     },
+     {
+      "index": 1,
+      "group": "STaRK-Amazon",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "44.94"
+     },
+     {
+      "index": 2,
+      "group": "STaRK-Amazon",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "67.42"
+     },
+     {
+      "index": 3,
+      "group": "STaRK-Amazon",
+      "header": "R@20",
+      "direction": null,
+      "value": "53.77"
+     },
+     {
+      "index": 4,
+      "group": "STaRK-Amazon",
+      "header": "MRR",
+      "direction": null,
+      "value": "55.30"
+     },
+     {
+      "index": 5,
+      "group": "STaRK-MAG",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "25.85"
+     },
+     {
+      "index": 6,
+      "group": "STaRK-MAG",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "45.25"
+     },
+     {
+      "index": 7,
+      "group": "STaRK-MAG",
+      "header": "R@20",
+      "direction": null,
+      "value": "45.69"
+     },
+     {
+      "index": 8,
+      "group": "STaRK-MAG",
+      "header": "MRR",
+      "direction": null,
+      "value": "34.91"
+     },
+     {
+      "index": 9,
+      "group": "STaRK-Prime",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "12.75"
+     },
+     {
+      "index": 10,
+      "group": "STaRK-Prime",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "27.92"
+     },
+     {
+      "index": 11,
+      "group": "STaRK-Prime",
+      "header": "R@20",
+      "direction": null,
+      "value": "31.25"
+     },
+     {
+      "index": 12,
+      "group": "STaRK-Prime",
+      "header": "MRR",
+      "direction": null,
+      "value": "19.84"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Full Testing Dataset",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.13207",
+   "sysk": "bm25"
+  },
+  {
+   "m": "DPR (roberta)",
+   "s": "30.20",
+   "n": 30.2,
+   "sd": "30.20",
+   "conv": false,
+   "mk": "mrr mean reciprocal ra",
+   "mkname": "MRR / Mean Reciprocal Rank",
+   "metric": "MRR",
+   "sub": "fine_tuned",
+   "sub_why": "The paper says it finetunes encoders with contrastive loss.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The evidence quote matches the table row for DPR (roberta). In the Full Testing Dataset section for Amazon, the MRR value is 30.20, so the claimed score belongs to this method and benchmark.",
+   "bq": "DPR (roberta) & 15.29 & 47.93 & 44.49 & 30.20 & 10.51 & 35.23 & 42.11 & 21.34 & 4.46 & 21.85 & 30.13 & 12.38 \\\\",
+   "sq": "DPR (roberta) & 15.29 & 47.93 & 44.49 & 30.20 & 10.51 & 35.23 & 42.11 & 21.34 & 4.46 & 21.85 & 30.13 & 12.38 \\\\",
+   "ev": [],
+   "paper": "STaRK: Benchmarking LLM Retrieval on Textual and Relational Knowledge Bases",
+   "arxiv": "2404.13207",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Testing results on STaRK-Syn(thesized). 1.0!",
+    "row_group": "Full Testing Dataset",
+    "row_label": "DPR (roberta)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "DPR (roberta)"
+     },
+     {
+      "index": 1,
+      "group": "STaRK-Amazon",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "15.29"
+     },
+     {
+      "index": 2,
+      "group": "STaRK-Amazon",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "47.93"
+     },
+     {
+      "index": 3,
+      "group": "STaRK-Amazon",
+      "header": "R@20",
+      "direction": null,
+      "value": "44.49"
+     },
+     {
+      "index": 4,
+      "group": "STaRK-Amazon",
+      "header": "MRR",
+      "direction": null,
+      "value": "30.20"
+     },
+     {
+      "index": 5,
+      "group": "STaRK-MAG",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "10.51"
+     },
+     {
+      "index": 6,
+      "group": "STaRK-MAG",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "35.23"
+     },
+     {
+      "index": 7,
+      "group": "STaRK-MAG",
+      "header": "R@20",
+      "direction": null,
+      "value": "42.11"
+     },
+     {
+      "index": 8,
+      "group": "STaRK-MAG",
+      "header": "MRR",
+      "direction": null,
+      "value": "21.34"
+     },
+     {
+      "index": 9,
+      "group": "STaRK-Prime",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "4.46"
+     },
+     {
+      "index": 10,
+      "group": "STaRK-Prime",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "21.85"
+     },
+     {
+      "index": 11,
+      "group": "STaRK-Prime",
+      "header": "R@20",
+      "direction": null,
+      "value": "30.13"
+     },
+     {
+      "index": 12,
+      "group": "STaRK-Prime",
+      "header": "MRR",
+      "direction": null,
+      "value": "12.38"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Full Testing Dataset",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.13207",
+   "sysk": "dprroberta"
+  },
+  {
+   "m": "ANCE (roberta)",
+   "s": "40.66",
+   "n": 40.66,
+   "sd": "40.66",
+   "conv": false,
+   "mk": "mrr mean reciprocal ra",
+   "mkname": "MRR / Mean Reciprocal Rank",
+   "metric": "MRR",
+   "sub": "task_specific",
+   "sub_why": "ANCE (roberta) is a retrieval baseline encoder, not a general model",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quote shows the exact row for ANCE (roberta) on STaRK Amazon/MAG/Prime synthetic testing results. In the Amazon column, the MRR value is 40.66, matching the claim.",
+   "bq": "ANCE (roberta) & 30.96 & 51.06 & 41.95 & 40.66 & 21.96 & 36.50 & 35.32 & 29.14 & 6.53 & 15.67 & 16.52 & 11.05 \\\\",
+   "sq": "ANCE (roberta) & 30.96 & 51.06 & 41.95 & 40.66 & 21.96 & 36.50 & 35.32 & 29.14 & 6.53 & 15.67 & 16.52 & 11.05 \\\\",
+   "ev": [],
+   "paper": "STaRK: Benchmarking LLM Retrieval on Textual and Relational Knowledge Bases",
+   "arxiv": "2404.13207",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Testing results on STaRK-Syn(thesized). 1.0!",
+    "row_group": "Full Testing Dataset",
+    "row_label": "ANCE (roberta)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "ANCE (roberta)"
+     },
+     {
+      "index": 1,
+      "group": "STaRK-Amazon",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "30.96"
+     },
+     {
+      "index": 2,
+      "group": "STaRK-Amazon",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "51.06"
+     },
+     {
+      "index": 3,
+      "group": "STaRK-Amazon",
+      "header": "R@20",
+      "direction": null,
+      "value": "41.95"
+     },
+     {
+      "index": 4,
+      "group": "STaRK-Amazon",
+      "header": "MRR",
+      "direction": null,
+      "value": "40.66"
+     },
+     {
+      "index": 5,
+      "group": "STaRK-MAG",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "21.96"
+     },
+     {
+      "index": 6,
+      "group": "STaRK-MAG",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "36.50"
+     },
+     {
+      "index": 7,
+      "group": "STaRK-MAG",
+      "header": "R@20",
+      "direction": null,
+      "value": "35.32"
+     },
+     {
+      "index": 8,
+      "group": "STaRK-MAG",
+      "header": "MRR",
+      "direction": null,
+      "value": "29.14"
+     },
+     {
+      "index": 9,
+      "group": "STaRK-Prime",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "6.53"
+     },
+     {
+      "index": 10,
+      "group": "STaRK-Prime",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "15.67"
+     },
+     {
+      "index": 11,
+      "group": "STaRK-Prime",
+      "header": "R@20",
+      "direction": null,
+      "value": "16.52"
+     },
+     {
+      "index": 12,
+      "group": "STaRK-Prime",
+      "header": "MRR",
+      "direction": null,
+      "value": "11.05"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Full Testing Dataset",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.13207",
+   "sysk": "anceroberta"
+  },
+  {
+   "m": "QAGNN (roberta)",
+   "s": "37.75",
+   "n": 37.75,
+   "sd": "37.75",
+   "conv": false,
+   "mk": "mrr mean reciprocal ra",
+   "mkname": "MRR / Mean Reciprocal Rank",
+   "metric": "MRR",
+   "sub": "fine_tuned",
+   "sub_why": "roberta-base fine-tuned on the training split",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the Full Testing Dataset table for STaRK-Syn, with QAGNN (roberta) having MRR 37.75 on the Amazon column. This is a real system name and the number aligns with the stated method/metric/benchmark.",
+   "bq": "QAGNN (roberta) & 26.56 & 50.01 & 52.05 & 37.75 & 12.88 & 39.01 & 46.97 & 29.12 & 8.85 & 21.35 & 29.63 & 14.73 \\\\",
+   "sq": "QAGNN (roberta) & 26.56 & 50.01 & 52.05 & 37.75 & 12.88 & 39.01 & 46.97 & 29.12 & 8.85 & 21.35 & 29.63 & 14.73 \\\\",
+   "ev": [],
+   "paper": "STaRK: Benchmarking LLM Retrieval on Textual and Relational Knowledge Bases",
+   "arxiv": "2404.13207",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Testing results on STaRK-Syn(thesized). 1.0!",
+    "row_group": "Full Testing Dataset",
+    "row_label": "QAGNN (roberta)",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "QAGNN (roberta)"
+     },
+     {
+      "index": 1,
+      "group": "STaRK-Amazon",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "26.56"
+     },
+     {
+      "index": 2,
+      "group": "STaRK-Amazon",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "50.01"
+     },
+     {
+      "index": 3,
+      "group": "STaRK-Amazon",
+      "header": "R@20",
+      "direction": null,
+      "value": "52.05"
+     },
+     {
+      "index": 4,
+      "group": "STaRK-Amazon",
+      "header": "MRR",
+      "direction": null,
+      "value": "37.75"
+     },
+     {
+      "index": 5,
+      "group": "STaRK-MAG",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "12.88"
+     },
+     {
+      "index": 6,
+      "group": "STaRK-MAG",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "39.01"
+     },
+     {
+      "index": 7,
+      "group": "STaRK-MAG",
+      "header": "R@20",
+      "direction": null,
+      "value": "46.97"
+     },
+     {
+      "index": 8,
+      "group": "STaRK-MAG",
+      "header": "MRR",
+      "direction": null,
+      "value": "29.12"
+     },
+     {
+      "index": 9,
+      "group": "STaRK-Prime",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "8.85"
+     },
+     {
+      "index": 10,
+      "group": "STaRK-Prime",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "21.35"
+     },
+     {
+      "index": 11,
+      "group": "STaRK-Prime",
+      "header": "R@20",
+      "direction": null,
+      "value": "29.63"
+     },
+     {
+      "index": 12,
+      "group": "STaRK-Prime",
+      "header": "MRR",
+      "direction": null,
+      "value": "14.73"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Full Testing Dataset",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.13207",
+   "sysk": "qagnnroberta"
+  },
+  {
+   "m": "ada-002",
+   "s": "50.35",
+   "n": 50.35,
+   "sd": "50.35",
+   "conv": false,
+   "mk": "mrr mean reciprocal ra",
+   "mkname": "MRR / Mean Reciprocal Rank",
+   "metric": "MRR",
+   "sub": "frontier",
+   "sub_why": "Plainly named model ada-002, not built or adapted",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — a model, not a harness",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table entry for ada-002 on the STaRK Amazon benchmark; the MRR value in that row is 50.35.",
+   "bq": "ada-002 & 39.16 & 62.73 & 53.29 & 50.35 & 29.08 & 49.61 & 48.36 & 38.62 & 12.63 & 31.49 & 36.00 & 21.41 \\\\",
+   "sq": "ada-002 & 39.16 & 62.73 & 53.29 & 50.35 & 29.08 & 49.61 & 48.36 & 38.62 & 12.63 & 31.49 & 36.00 & 21.41 \\\\",
+   "ev": [],
+   "paper": "STaRK: Benchmarking LLM Retrieval on Textual and Relational Knowledge Bases",
+   "arxiv": "2404.13207",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Testing results on STaRK-Syn(thesized). 1.0!",
+    "row_group": "Full Testing Dataset",
+    "row_label": "ada-002",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "ada-002"
+     },
+     {
+      "index": 1,
+      "group": "STaRK-Amazon",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "39.16"
+     },
+     {
+      "index": 2,
+      "group": "STaRK-Amazon",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "62.73"
+     },
+     {
+      "index": 3,
+      "group": "STaRK-Amazon",
+      "header": "R@20",
+      "direction": null,
+      "value": "53.29"
+     },
+     {
+      "index": 4,
+      "group": "STaRK-Amazon",
+      "header": "MRR",
+      "direction": null,
+      "value": "50.35"
+     },
+     {
+      "index": 5,
+      "group": "STaRK-MAG",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "29.08"
+     },
+     {
+      "index": 6,
+      "group": "STaRK-MAG",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "49.61"
+     },
+     {
+      "index": 7,
+      "group": "STaRK-MAG",
+      "header": "R@20",
+      "direction": null,
+      "value": "48.36"
+     },
+     {
+      "index": 8,
+      "group": "STaRK-MAG",
+      "header": "MRR",
+      "direction": null,
+      "value": "38.62"
+     },
+     {
+      "index": 9,
+      "group": "STaRK-Prime",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "12.63"
+     },
+     {
+      "index": 10,
+      "group": "STaRK-Prime",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "31.49"
+     },
+     {
+      "index": 11,
+      "group": "STaRK-Prime",
+      "header": "R@20",
+      "direction": null,
+      "value": "36.00"
+     },
+     {
+      "index": 12,
+      "group": "STaRK-Prime",
+      "header": "MRR",
+      "direction": null,
+      "value": "21.41"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Full Testing Dataset",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.13207",
+   "sysk": "ada002"
+  },
+  {
+   "m": "LLM2Vec",
+   "s": "31.47",
+   "n": 31.47,
+   "sd": "31.47",
+   "conv": false,
+   "mk": "mrr mean reciprocal ra",
+   "mkname": "MRR / Mean Reciprocal Rank",
+   "metric": "MRR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R2",
+   "rwhy": "R2 (full) McGill-NLP/llm2vec",
+   "url": "McGill-NLP/llm2vec",
+   "cov": "full",
+   "pushed": "2026-04-04T14:53:36Z",
+   "archived": false,
+   "stars": 1709,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is for LLM2Vec in the Full Testing Dataset on STaRK Amazon, and the 4th value in that row is MRR = 31.47. The surrounding header confirms the Amazon/MAG/Prime columns and the metrics order Hit@1, Hit@5, R@20, MRR.",
+   "bq": "LLM2Vec & 21.74 & 41.65 & 33.22 & 31.47 & 18.01 & 34.85 & 35.46 & 26.10 & 10.10 & 22.49 & 26.34 & 16.12 \\\\",
+   "sq": "LLM2Vec & 21.74 & 41.65 & 33.22 & 31.47 & 18.01 & 34.85 & 35.46 & 26.10 & 10.10 & 22.49 & 26.34 & 16.12 \\\\",
+   "ev": [],
+   "paper": "STaRK: Benchmarking LLM Retrieval on Textual and Relational Knowledge Bases",
+   "arxiv": "2404.13207",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Testing results on STaRK-Syn(thesized). 1.0!",
+    "row_group": "Full Testing Dataset",
+    "row_label": "LLM2Vec",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "LLM2Vec"
+     },
+     {
+      "index": 1,
+      "group": "STaRK-Amazon",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "21.74"
+     },
+     {
+      "index": 2,
+      "group": "STaRK-Amazon",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "41.65"
+     },
+     {
+      "index": 3,
+      "group": "STaRK-Amazon",
+      "header": "R@20",
+      "direction": null,
+      "value": "33.22"
+     },
+     {
+      "index": 4,
+      "group": "STaRK-Amazon",
+      "header": "MRR",
+      "direction": null,
+      "value": "31.47"
+     },
+     {
+      "index": 5,
+      "group": "STaRK-MAG",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "18.01"
+     },
+     {
+      "index": 6,
+      "group": "STaRK-MAG",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "34.85"
+     },
+     {
+      "index": 7,
+      "group": "STaRK-MAG",
+      "header": "R@20",
+      "direction": null,
+      "value": "35.46"
+     },
+     {
+      "index": 8,
+      "group": "STaRK-MAG",
+      "header": "MRR",
+      "direction": null,
+      "value": "26.10"
+     },
+     {
+      "index": 9,
+      "group": "STaRK-Prime",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "10.10"
+     },
+     {
+      "index": 10,
+      "group": "STaRK-Prime",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "22.49"
+     },
+     {
+      "index": 11,
+      "group": "STaRK-Prime",
+      "header": "R@20",
+      "direction": null,
+      "value": "26.34"
+     },
+     {
+      "index": 12,
+      "group": "STaRK-Prime",
+      "header": "MRR",
+      "direction": null,
+      "value": "16.12"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Full Testing Dataset",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.13207",
+   "sysk": "llm2vec"
+  },
+  {
+   "m": "GritLM-7b",
+   "s": "53.46",
+   "n": 53.46,
+   "sd": "53.46",
+   "conv": false,
+   "mk": "mrr mean reciprocal ra",
+   "mkname": "MRR / Mean Reciprocal Rank",
+   "metric": "MRR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": null,
+   "rwhy": "n/a (plain model)",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table for STaRK Amazon/MAG/Prime under Full Testing Dataset. For GritLM-7b, the Amazon MRR is 53.46, exactly as claimed.",
+   "bq": "GritLM-7b & 42.08 & 66.87 & \\textbf{56.52} & 53.46 & \\textbf{37.90} & \\textbf{56.74} & 46.40 & \\textbf{47.25} & \\textbf{15.57} & 33.42 & \\textbf{39.09} & \\textbf{24.11} \\\\",
+   "sq": "GritLM-7b & 42.08 & 66.87 & \\textbf{56.52} & 53.46 & \\textbf{37.90} & \\textbf{56.74} & 46.40 & \\textbf{47.25} & \\textbf{15.57} & 33.42 & \\textbf{39.09} & \\textbf{24.11} \\\\",
+   "ev": [],
+   "paper": "STaRK: Benchmarking LLM Retrieval on Textual and Relational Knowledge Bases",
+   "arxiv": "2404.13207",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Testing results on STaRK-Syn(thesized). 1.0!",
+    "row_group": "Full Testing Dataset",
+    "row_label": "GritLM-7b",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "GritLM-7b"
+     },
+     {
+      "index": 1,
+      "group": "STaRK-Amazon",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "42.08"
+     },
+     {
+      "index": 2,
+      "group": "STaRK-Amazon",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "66.87"
+     },
+     {
+      "index": 3,
+      "group": "STaRK-Amazon",
+      "header": "R@20",
+      "direction": null,
+      "value": "56.52"
+     },
+     {
+      "index": 4,
+      "group": "STaRK-Amazon",
+      "header": "MRR",
+      "direction": null,
+      "value": "53.46"
+     },
+     {
+      "index": 5,
+      "group": "STaRK-MAG",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "37.90"
+     },
+     {
+      "index": 6,
+      "group": "STaRK-MAG",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "56.74"
+     },
+     {
+      "index": 7,
+      "group": "STaRK-MAG",
+      "header": "R@20",
+      "direction": null,
+      "value": "46.40"
+     },
+     {
+      "index": 8,
+      "group": "STaRK-MAG",
+      "header": "MRR",
+      "direction": null,
+      "value": "47.25"
+     },
+     {
+      "index": 9,
+      "group": "STaRK-Prime",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "15.57"
+     },
+     {
+      "index": 10,
+      "group": "STaRK-Prime",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "33.42"
+     },
+     {
+      "index": 11,
+      "group": "STaRK-Prime",
+      "header": "R@20",
+      "direction": null,
+      "value": "39.09"
+     },
+     {
+      "index": 12,
+      "group": "STaRK-Prime",
+      "header": "MRR",
+      "direction": null,
+      "value": "24.11"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Full Testing Dataset",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.13207",
+   "sysk": "gritlm7b"
+  },
+  {
+   "m": "multi-ada-002",
+   "s": "51.55",
+   "n": 51.55,
+   "sd": "51.55",
+   "conv": false,
+   "mk": "mrr mean reciprocal ra",
+   "mkname": "MRR / Mean Reciprocal Rank",
+   "metric": "MRR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unusable_method_name",
+   "rwhy": "no repo to look for — somebody else's method, modified",
+   "url": null,
+   "cov": null,
+   "pushed": null,
+   "archived": null,
+   "stars": null,
+   "official": null,
+   "attr": "ok",
+   "anote": "The quoted row matches the table’s 'Full Testing Dataset' on STaRK Amazon/MAG/Prime, and 51.55 is the MRR for multi-ada-002 on the Amazon column. multi-ada-002 appears to be a real model/system name.",
+   "bq": "multi-ada-002 & 40.07 & 64.98 & 55.12 & 51.55 & 25.92 & 50.43 & 50.80 & 36.94 & 15.10 & \\textbf{33.56} & 38.05 & 23.49 \\\\",
+   "sq": "multi-ada-002 & 40.07 & 64.98 & 55.12 & 51.55 & 25.92 & 50.43 & 50.80 & 36.94 & 15.10 & \\textbf{33.56} & 38.05 & 23.49 \\\\",
+   "ev": [],
+   "paper": "STaRK: Benchmarking LLM Retrieval on Textual and Relational Knowledge Bases",
+   "arxiv": "2404.13207",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Testing results on STaRK-Syn(thesized). 1.0!",
+    "row_group": "Full Testing Dataset",
+    "row_label": "multi-ada-002",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "multi-ada-002"
+     },
+     {
+      "index": 1,
+      "group": "STaRK-Amazon",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "40.07"
+     },
+     {
+      "index": 2,
+      "group": "STaRK-Amazon",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "64.98"
+     },
+     {
+      "index": 3,
+      "group": "STaRK-Amazon",
+      "header": "R@20",
+      "direction": null,
+      "value": "55.12"
+     },
+     {
+      "index": 4,
+      "group": "STaRK-Amazon",
+      "header": "MRR",
+      "direction": null,
+      "value": "51.55"
+     },
+     {
+      "index": 5,
+      "group": "STaRK-MAG",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "25.92"
+     },
+     {
+      "index": 6,
+      "group": "STaRK-MAG",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "50.43"
+     },
+     {
+      "index": 7,
+      "group": "STaRK-MAG",
+      "header": "R@20",
+      "direction": null,
+      "value": "50.80"
+     },
+     {
+      "index": 8,
+      "group": "STaRK-MAG",
+      "header": "MRR",
+      "direction": null,
+      "value": "36.94"
+     },
+     {
+      "index": 9,
+      "group": "STaRK-Prime",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "15.10"
+     },
+     {
+      "index": 10,
+      "group": "STaRK-Prime",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "33.56"
+     },
+     {
+      "index": 11,
+      "group": "STaRK-Prime",
+      "header": "R@20",
+      "direction": null,
+      "value": "38.05"
+     },
+     {
+      "index": 12,
+      "group": "STaRK-Prime",
+      "header": "MRR",
+      "direction": null,
+      "value": "23.49"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Full Testing Dataset",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.13207",
+   "sysk": "multiada002"
+  },
+  {
+   "m": "ColBERTv2",
+   "s": "55.51",
+   "n": 55.51,
+   "sd": "55.51",
+   "conv": false,
+   "mk": "mrr mean reciprocal ra",
+   "mkname": "MRR / Mean Reciprocal Rank",
+   "metric": "MRR",
+   "sub": "task_specific",
+   "sub_why": "ColBERTv2 is named as a multivector retriever.",
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "unknown",
+   "rwhy": "code not established",
+   "url": "UKPLab/beir",
+   "cov": "partial",
+   "pushed": "2025-10-16T06:38:03Z",
+   "archived": false,
+   "stars": 2263,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The quote matches the ColBERTv2 row in the Full Testing Dataset table for Amazon; the 4th value under Amazon is MRR = 55.51.",
+   "bq": "ColBERTv2 & \\textbf{46.10} & 66.02 & 53.44 & \\textbf{55.51} & 31.18 & 46.42 & 43.94 & 38.39 & 11.75 & 23.85 & 25.04 & 17.39 \\\\",
+   "sq": "ColBERTv2 & \\textbf{46.10} & 66.02 & 53.44 & \\textbf{55.51} & 31.18 & 46.42 & 43.94 & 38.39 & 11.75 & 23.85 & 25.04 & 17.39 \\\\",
+   "ev": [],
+   "paper": "STaRK: Benchmarking LLM Retrieval on Textual and Relational Knowledge Bases",
+   "arxiv": "2404.13207",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Testing results on STaRK-Syn(thesized). 1.0!",
+    "row_group": "Full Testing Dataset",
+    "row_label": "ColBERTv2",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "ColBERTv2"
+     },
+     {
+      "index": 1,
+      "group": "STaRK-Amazon",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "46.10"
+     },
+     {
+      "index": 2,
+      "group": "STaRK-Amazon",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "66.02"
+     },
+     {
+      "index": 3,
+      "group": "STaRK-Amazon",
+      "header": "R@20",
+      "direction": null,
+      "value": "53.44"
+     },
+     {
+      "index": 4,
+      "group": "STaRK-Amazon",
+      "header": "MRR",
+      "direction": null,
+      "value": "55.51"
+     },
+     {
+      "index": 5,
+      "group": "STaRK-MAG",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "31.18"
+     },
+     {
+      "index": 6,
+      "group": "STaRK-MAG",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "46.42"
+     },
+     {
+      "index": 7,
+      "group": "STaRK-MAG",
+      "header": "R@20",
+      "direction": null,
+      "value": "43.94"
+     },
+     {
+      "index": 8,
+      "group": "STaRK-MAG",
+      "header": "MRR",
+      "direction": null,
+      "value": "38.39"
+     },
+     {
+      "index": 9,
+      "group": "STaRK-Prime",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "11.75"
+     },
+     {
+      "index": 10,
+      "group": "STaRK-Prime",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "23.85"
+     },
+     {
+      "index": 11,
+      "group": "STaRK-Prime",
+      "header": "R@20",
+      "direction": null,
+      "value": "25.04"
+     },
+     {
+      "index": 12,
+      "group": "STaRK-Prime",
+      "header": "MRR",
+      "direction": null,
+      "value": "17.39"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Full Testing Dataset",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.13207",
+   "sysk": "colbertv2"
+  },
+  {
+   "m": "GPT4 Reranker",
+   "s": "55.69",
+   "n": 55.69,
+   "sd": "55.69",
+   "conv": false,
+   "mk": "mrr mean reciprocal ra",
+   "mkname": "MRR / Mean Reciprocal Rank",
+   "metric": "MRR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": null,
+   "off_metric": false,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": null,
+   "t": "model",
+   "ag": null,
+   "st": "clean",
+   "why": "",
+   "band": "defining",
+   "role": "ran",
+   "cmp": null,
+   "indep": "author_reported",
+   "indep_why": "reported by the paper that defines this benchmark",
+   "rv": "R0",
+   "rwhy": "R0 no working code",
+   "url": "mlcommons/croissant",
+   "cov": "unrelated",
+   "pushed": "2026-07-15T08:18:26Z",
+   "archived": false,
+   "stars": 878,
+   "official": "no_someone_elses",
+   "attr": "ok",
+   "anote": "The evidence quote directly matches the row labeled GPT4 Reranker, and the extracted 55.69 appears in that row. The surrounding context indicates this is a results table for STaRK benchmark variants, so the number is the method's MRR on this benchmark.",
+   "bq": "GPT4 Reranker & 44.79 & 71.17 & 55.35 & 55.69 & \\textbf{40.90} & 58.18 & 48.60 & \\textbf{49.00} & \\textbf{18.28} & \\textbf{37.28} & 34.05 & \\textbf{26.55} \\\\",
+   "sq": "GPT4 Reranker & 44.79 & 71.17 & 55.35 & 55.69 & \\textbf{40.90} & 58.18 & 48.60 & \\textbf{49.00} & \\textbf{18.28} & \\textbf{37.28} & 34.05 & \\textbf{26.55} \\\\",
+   "ev": [],
+   "paper": "STaRK: Benchmarking LLM Retrieval on Textual and Relational Knowledge Bases",
+   "arxiv": "2404.13207",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "author_reported_only",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": null,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Testing results on STaRK-Syn(thesized). 1.0!",
+    "row_group": "Random 10\\% Sample",
+    "row_label": "GPT4 Reranker",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "",
+      "direction": null,
+      "value": "GPT4 Reranker"
+     },
+     {
+      "index": 1,
+      "group": "STaRK-Amazon",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "44.79"
+     },
+     {
+      "index": 2,
+      "group": "STaRK-Amazon",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "71.17"
+     },
+     {
+      "index": 3,
+      "group": "STaRK-Amazon",
+      "header": "R@20",
+      "direction": null,
+      "value": "55.35"
+     },
+     {
+      "index": 4,
+      "group": "STaRK-Amazon",
+      "header": "MRR",
+      "direction": null,
+      "value": "55.69"
+     },
+     {
+      "index": 5,
+      "group": "STaRK-MAG",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "40.90"
+     },
+     {
+      "index": 6,
+      "group": "STaRK-MAG",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "58.18"
+     },
+     {
+      "index": 7,
+      "group": "STaRK-MAG",
+      "header": "R@20",
+      "direction": null,
+      "value": "48.60"
+     },
+     {
+      "index": 8,
+      "group": "STaRK-MAG",
+      "header": "MRR",
+      "direction": null,
+      "value": "49.00"
+     },
+     {
+      "index": 9,
+      "group": "STaRK-Prime",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "18.28"
+     },
+     {
+      "index": 10,
+      "group": "STaRK-Prime",
+      "header": "Hit@5",
+      "direction": null,
+      "value": "37.28"
+     },
+     {
+      "index": 11,
+      "group": "STaRK-Prime",
+      "header": "R@20",
+      "direction": null,
+      "value": "34.05"
+     },
+     {
+      "index": 12,
+      "group": "STaRK-Prime",
+      "header": "MRR",
+      "direction": null,
+      "value": "26.55"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "Random 10\\% Sample",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": "baseline",
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": null,
+   "year": null,
+   "when": "2024-04",
+   "release": null,
+   "maker": null,
+   "pk": "2404.13207",
+   "sysk": "gpt4reranker"
+  },
+  {
+   "m": "Adaptive Retriever of Knowledge (ARK)",
+   "s": "59.14",
+   "n": 59.14,
+   "sd": "59.14",
+   "conv": false,
+   "mk": "hit 1 hits 1 h 1 hit 1",
+   "mkname": "Hit@1 / Hits@1 / H@1 / hit@1",
+   "metric": "Hit@1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "Hit@1",
+    "why": "this row reports Hit@1; this benchmark is scored on mrr"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "single_agent",
+   "ag": 3,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": "sas",
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R2",
+   "rwhy": "R2 (full) mims-harvard/ark",
+   "url": "mims-harvard/ark",
+   "cov": "full",
+   "pushed": "2026-04-18T16:59:54Z",
+   "archived": false,
+   "stars": 15,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The evidence quote matches the ARK row in the STaRK results table. The final three values correspond to Average Hit@1, R@20, MRR, and 59.14 is the Average Hit@1 score for ARK. GPT-4.1 appears to be the backbone used for this row in the paper’s surrounding context/table grouping.",
+   "bq": "We measure retrieval performance on STaRK, a benchmark for entity-level retrieval over heterogeneous, text-rich KGs \\cite{wu_stark_2024}.",
+   "sq": "& ARK                                  & 55.82 & 60.61          & 64.77 & 73.40 & 84.47 & 79.87 & 48.20    & 69.46    & 57.68    & 59.14 & 71.51 & 67.44 \\\\",
+   "ev": [],
+   "paper": "Autonomous Knowledge Graph Exploration with Adaptive Breadth-Depth Retrieval",
+   "arxiv": "2601.13969",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": true,
+   "fsq": "Results for KAR, mFAR, MoR, AvaTaR, and GraphFlow are reported as in their respective papers, which evaluate on the official STaRK splits and metrics.",
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": false,
+   "cell": {
+    "caption": "Retrieval performance on STaRK synthetic test sets. [fill=tabledarkgreen!100] Dark green and [fill=tablelightgreen!100] light green indicate best and second-best in the training-free category, respectively. [fill=tabledarkblue!100] Dark blue and [fill=",
+    "row_group": "Agent-based",
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "",
+      "header": "Category",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "",
+      "header": "Method",
+      "direction": null,
+      "value": "ARK"
+     },
+     {
+      "index": 2,
+      "group": "AMAZON",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "55.82"
+     },
+     {
+      "index": 3,
+      "group": "AMAZON",
+      "header": "R@20",
+      "direction": null,
+      "value": "60.61"
+     },
+     {
+      "index": 4,
+      "group": "AMAZON",
+      "header": "MRR",
+      "direction": null,
+      "value": "64.77"
+     },
+     {
+      "index": 5,
+      "group": "MAG",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "73.40"
+     },
+     {
+      "index": 6,
+      "group": "MAG",
+      "header": "R@20",
+      "direction": null,
+      "value": "84.47"
+     },
+     {
+      "index": 7,
+      "group": "MAG",
+      "header": "MRR",
+      "direction": null,
+      "value": "79.87"
+     },
+     {
+      "index": 8,
+      "group": "PRIME",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "48.20"
+     },
+     {
+      "index": 9,
+      "group": "PRIME",
+      "header": "R@20",
+      "direction": null,
+      "value": "69.46"
+     },
+     {
+      "index": 10,
+      "group": "PRIME",
+      "header": "MRR",
+      "direction": null,
+      "value": "57.68"
+     },
+     {
+      "index": 11,
+      "group": "Average",
+      "header": "Hit@1",
+      "direction": null,
+      "value": "59.14"
+     },
+     {
+      "index": 12,
+      "group": "Average",
+      "header": "R@20",
+      "direction": null,
+      "value": "71.51"
+     },
+     {
+      "index": 13,
+      "group": "Average",
+      "header": "MRR",
+      "direction": null,
+      "value": "67.44"
+     }
+    ]
+   },
+   "col": "MRR",
+   "col_dir": null,
+   "group": "Agent-based",
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Hit@1",
+     "value": "55.82",
+     "group": "AMAZON",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R@20",
+     "value": "60.61",
+     "group": "AMAZON",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MRR",
+     "value": "64.77",
+     "group": "AMAZON",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Hit@1",
+     "value": "73.40",
+     "group": "MAG",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R@20",
+     "value": "84.47",
+     "group": "MAG",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MRR",
+     "value": "79.87",
+     "group": "MAG",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Hit@1",
+     "value": "48.20",
+     "group": "PRIME",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R@20",
+     "value": "69.46",
+     "group": "PRIME",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MRR",
+     "value": "57.68",
+     "group": "PRIME",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "Hit@1",
+     "value": "59.14",
+     "group": "Average",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "R@20",
+     "value": "71.51",
+     "group": "Average",
+     "direction": null,
+     "paper_defined": false
+    },
+    {
+     "header": "MRR",
+     "value": "67.44",
+     "group": "Average",
+     "direction": null,
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The benchmark’s own metric is MRR, which matches the column header \"MRR\" under AMAZON.",
+   "disagree": {
+    "extracted": "59.14",
+    "column_value": "64.77",
+    "column_header": "MRR"
+   },
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4.1",
+   "year": 2026,
+   "when": "2026-01",
+   "release": null,
+   "maker": null,
+   "pk": "2601.13969",
+   "sysk": "adaptiveretrieverofknowledgeark"
+  },
+  {
+   "m": "GraphFlow",
+   "s": "31.66",
+   "n": 31.66,
+   "sd": "31.66",
+   "conv": false,
+   "mk": "mrr mean reciprocal ra",
+   "mkname": "MRR / Mean Reciprocal Rank",
+   "metric": "MRR",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "MRR",
+    "why": "this row reports MRR; this benchmark is scored on mrr"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": false,
+   "t": "model",
+   "ag": 1,
+   "st": "clean",
+   "why": "",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (mostly) Samyu0304/GraphFlow",
+   "url": "Samyu0304/GraphFlow",
+   "cov": "mostly",
+   "pushed": "2026-08-10T15:51:07Z",
+   "archived": false,
+   "stars": 0,
+   "official": "yes",
+   "attr": "ok",
+   "anote": "The quoted row is GraphFlow, and the surrounding table header shows the columns are STaRK-AMAZON / STaRK-MAG / STaRK-PRIME with metrics Hit@1, Hit@5, and MRR. The claimed score 31.66 is the MRR for GraphFlow on STaRK-AMAZON.",
+   "bq": "We employ the STaRK \\cite{wu2024stark} benchmark to validate the retrieval quality of the proposed GraphFlow to support complex queries.",
+   "sq": "& \\textbf{GraphFlow} &  19.63&  44.17& \t31.66   & 29.32\t& 58.64\t&41.32\t &  39.84& \t71.71\t& 54.58    \\\\",
+   "ev": [
+    {
+     "quote": "GraphFlow & \\textbf{0.097 $\\pm$ 0.158} & \\textbf{0.219 $\\pm$ 0.257} & \\textbf{0.081 $\\pm$ 0.137} & \\textbf{0.145 $\\pm$ 0.112} & \\textbf{0.091 $\\pm$ 0.147} & \\textbf{0.206 $\\pm$ 0.192} \\",
+     "roles": [
+      "locates_score"
+     ],
+     "in_source": true,
+     "names_benchmark": false
+    },
+    {
+     "quote": "We employ the STaRK \\cite{wu2024stark} benchmark to validate the retrieval quality of the proposed GraphFlow to support complex queries.",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": true,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Can Knowledge-Graph-based Retrieval Augmented Generation Really Retrieve What Yo",
+   "arxiv": "2510.16582",
+   "raw": null,
+   "renamed": null,
+   "board": null,
+   "cmp_ok": true,
+   "cmp_why": "",
+   "caveats": [],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": null,
+   "cpq_bad": null,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance of retrieval accuracy of KG-based RAG methods on STaRK benchmark. Our GraphFlow outperforms baselines with higher hit rates and MRR scores. GraphFlow also surpasses strong baselines implemented with GPT-4o on most metrics. 0.7mm",
+    "row_group": null,
+    "row_label": "",
+    "n_header_rows": 2,
+    "columns": [
+     {
+      "index": 0,
+      "group": "2[4]*Method",
+      "header": "2-11",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 1,
+      "group": "Dataset",
+      "header": "Metric",
+      "direction": null,
+      "value": "GraphFlow"
+     },
+     {
+      "index": 2,
+      "group": "STaRK-AMAZON",
+      "header": "Hit@1",
+      "direction": "higher_is_better",
+      "value": "19.63"
+     },
+     {
+      "index": 3,
+      "group": "STaRK-AMAZON",
+      "header": "Hit@5",
+      "direction": "higher_is_better",
+      "value": "44.17"
+     },
+     {
+      "index": 4,
+      "group": "STaRK-AMAZON",
+      "header": "MRR",
+      "direction": "higher_is_better",
+      "value": "31.66"
+     },
+     {
+      "index": 5,
+      "group": "STaRK-MAG",
+      "header": "Hit@1",
+      "direction": "higher_is_better",
+      "value": "29.32"
+     },
+     {
+      "index": 6,
+      "group": "STaRK-MAG",
+      "header": "Hit@5",
+      "direction": "higher_is_better",
+      "value": "58.64"
+     },
+     {
+      "index": 7,
+      "group": "STaRK-MAG",
+      "header": "MRR",
+      "direction": "higher_is_better",
+      "value": "41.32"
+     },
+     {
+      "index": 8,
+      "group": "STaRK-PRIME",
+      "header": "Hit@1",
+      "direction": "higher_is_better",
+      "value": "39.84"
+     },
+     {
+      "index": 9,
+      "group": "STaRK-PRIME",
+      "header": "Hit@5",
+      "direction": "higher_is_better",
+      "value": "71.71"
+     },
+     {
+      "index": 10,
+      "group": "STaRK-PRIME",
+      "header": "MRR",
+      "direction": "higher_is_better",
+      "value": "54.58"
+     }
+    ]
+   },
+   "col": "MRR",
+   "col_dir": "higher_is_better",
+   "group": null,
+   "group_bad": null,
+   "axis": true,
+   "others": [
+    {
+     "header": "Hit@1",
+     "value": "19.63",
+     "group": "STaRK-AMAZON",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Hit@5",
+     "value": "44.17",
+     "group": "STaRK-AMAZON",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "MRR",
+     "value": "31.66",
+     "group": "STaRK-AMAZON",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Hit@1",
+     "value": "29.32",
+     "group": "STaRK-MAG",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Hit@5",
+     "value": "58.64",
+     "group": "STaRK-MAG",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "MRR",
+     "value": "41.32",
+     "group": "STaRK-MAG",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Hit@1",
+     "value": "39.84",
+     "group": "STaRK-PRIME",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "Hit@5",
+     "value": "71.71",
+     "group": "STaRK-PRIME",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    },
+    {
+     "header": "MRR",
+     "value": "54.58",
+     "group": "STaRK-PRIME",
+     "direction": "higher_is_better",
+     "paper_defined": false
+    }
+   ],
+   "own_metrics": [],
+   "align_why": "The header \"MRR\" matches the benchmark's own metric Mean Reciprocal Rank.",
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "LLaMA3-8B-Instruct",
+   "year": 2025,
+   "when": "2025-10",
+   "release": null,
+   "maker": null,
+   "pk": "2510.16582",
+   "sysk": "graphflow"
+  },
+  {
+   "m": "XoT",
+   "s": "88.44",
+   "n": 88.44,
+   "sd": "88.4",
+   "conv": true,
+   "mk": "f1",
+   "mkname": "F1",
+   "metric": "F1",
+   "sub": null,
+   "sub_why": null,
+   "mnote": {
+    "kind": "other",
+    "label": "F1",
+    "why": "this row reports F1; this benchmark is scored on mrr"
+   },
+   "off_metric": true,
+   "hib": null,
+   "hib_src": null,
+   "review": null,
+   "reviewed": null,
+   "col_was": null,
+   "changed_protocol": true,
+   "t": "single_agent",
+   "ag": 1,
+   "st": "refuted",
+   "why": "attribution: wrong_method -- The quoted row is for the GPT-4o backbone in the General LLMs section ",
+   "band": "other",
+   "role": null,
+   "cmp": null,
+   "indep": "independent",
+   "indep_why": "",
+   "rv": "R1",
+   "rwhy": "R1 (minimal) Tianzhe26/ConflictQA",
+   "url": "Tianzhe26/ConflictQA",
+   "cov": "minimal",
+   "pushed": "2026-04-10T09:12:33Z",
+   "archived": false,
+   "stars": 1,
+   "official": "yes",
+   "attr": "wrong_method",
+   "anote": "The quoted row is for the GPT-4o backbone in the General LLMs section of the complementary-setting table. The claimed method text ('Direct QA prompt / CoT prompting with LLMs') is a description, not a specific system name, and the number 88.44 belongs to GPT-4o on this benchmark, not to that method label.",
+   "bq": "We evaluate all LLMs under a zero-shot setting, without any task-specific fine-tuning on ConflictQA.",
+   "sq": "GPT-4o & \n\\cellcolor{lightgray}88.44 & 54.39 & 34.05{39} & & \n\\cellcolor{lightgray}85.41 & 32.67 & 52.74{62} & \n\\cellcolor{lightgray}88.44 & 70.43 & 18.01{20} & & \n\\cellcolor{lightgray}85.41 & 46.57 & 38.84{45} \\\\",
+   "ev": [
+    {
+     "quote": "STaRK (Semi-structured Textual and Relational Knowledge base retrieval) — Amazon / MAG / Prime",
+     "roles": [
+      "names_benchmark"
+     ],
+     "in_source": false,
+     "names_benchmark": true
+    }
+   ],
+   "paper": "Exploring Knowledge Conflicts for Faithful LLM Reasoning: Benchmark and Method",
+   "arxiv": "2604.11209",
+   "raw": "Direct QA prompt / CoT prompting with LLMs",
+   "renamed": "abstract",
+   "board": null,
+   "cmp_ok": false,
+   "cmp_why": "the paper altered the benchmark's own evaluation protocol",
+   "caveats": [
+    {
+     "label": "protocol changed",
+     "why": "the paper altered the benchmark's own evaluation protocol"
+    }
+   ],
+   "reported_by": "independent",
+   "full_set": null,
+   "fsq": null,
+   "fsq_bad": null,
+   "cpq": "For each question, the model is provided with the corresponding factual and textual evidence and is required to generate answers directly.",
+   "cpq_bad": true,
+   "cp_ver": false,
+   "fs_ver": null,
+   "cell": {
+    "caption": "Performance (\\%) of LLMs on ConflictQA under the non-complementary setting. Pos and Conf denote performance with positive and conflicting evidence, respectively. indicates the resulting performance degradation. Bold and underline values denote optimal and sub-optimal re",
+    "row_group": "General LLMs",
+    "row_label": "GPT-4o",
+    "n_header_rows": 3,
+    "columns": [
+     {
+      "index": 0,
+      "group": "3*Large Language Model",
+      "header": "2-4 6-8 9-11 13-15",
+      "direction": null,
+      "value": "GPT-4o"
+     },
+     {
+      "index": 1,
+      "group": "TripleConf",
+      "header": "Pos",
+      "direction": null,
+      "value": "88.44"
+     },
+     {
+      "index": 2,
+      "group": "TripleConf",
+      "header": "Conf",
+      "direction": null,
+      "value": "54.39"
+     },
+     {
+      "index": 3,
+      "group": "TripleConf",
+      "header": "TripleConf",
+      "direction": null,
+      "value": "34.0539"
+     },
+     {
+      "index": 4,
+      "group": "TripleConf",
+      "header": "TripleConf",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 5,
+      "group": "TripleConf",
+      "header": "Pos",
+      "direction": null,
+      "value": "85.41"
+     },
+     {
+      "index": 6,
+      "group": "TripleConf",
+      "header": "Conf",
+      "direction": null,
+      "value": "32.67"
+     },
+     {
+      "index": 7,
+      "group": "TripleConf",
+      "header": "TripleConf",
+      "direction": null,
+      "value": "52.7462"
+     },
+     {
+      "index": 8,
+      "group": "TextConf",
+      "header": "Pos",
+      "direction": null,
+      "value": "88.44"
+     },
+     {
+      "index": 9,
+      "group": "TextConf",
+      "header": "Conf",
+      "direction": null,
+      "value": "70.43"
+     },
+     {
+      "index": 10,
+      "group": "TextConf",
+      "header": "TextConf",
+      "direction": null,
+      "value": "18.0120"
+     },
+     {
+      "index": 11,
+      "group": "TextConf",
+      "header": "TextConf",
+      "direction": null,
+      "value": ""
+     },
+     {
+      "index": 12,
+      "group": "TextConf",
+      "header": "Pos",
+      "direction": null,
+      "value": "85.41"
+     },
+     {
+      "index": 13,
+      "group": "TextConf",
+      "header": "Conf",
+      "direction": null,
+      "value": "46.57"
+     },
+     {
+      "index": 14,
+      "group": "TextConf",
+      "header": "TextConf",
+      "direction": null,
+      "value": "38.8445"
+     }
+    ]
+   },
+   "col": null,
+   "col_dir": null,
+   "group": "General LLMs",
+   "group_bad": null,
+   "axis": null,
+   "others": null,
+   "own_metrics": null,
+   "align_why": null,
+   "disagree": null,
+   "col_fixed": null,
+   "variant": null,
+   "row_kind": null,
+   "was": null,
+   "claim": null,
+   "mets": null,
+   "noff": false,
+   "leadbad": null,
+   "strong": null,
+   "backbone": "GPT-4o",
+   "year": 2026,
+   "when": "2026-04",
+   "release": null,
+   "maker": null,
+   "pk": "2604.11209",
+   "sysk": "xot"
+  }
+ ],
+ "boards": [],
+ "traces": null,
+ "n_comparators": 0,
+ "n_sas": 3,
+ "legitimacy": "ok",
+ "independent_adopters": 19,
+ "official": false,
+ "board_failed": null
+}
